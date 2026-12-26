@@ -17,7 +17,6 @@ en = ["dot you drag on a line", "volume control", "knob on a bar"]
 
 [[parts]]
 name = "value label"
-tip = "above"
 ru = "Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator."
 en = "A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator."
 
@@ -72,25 +71,18 @@ ru = "Деления на дорожке. Помогают, когда шаго�
 en = "Marks along the track. Helpful when there are only a few steps."
 
 [[knobs]]
-id = "min"
-ru = "min"
-en = "min"
-value = 0
-min = 0
-max = 50
-
-[[knobs]]
-id = "max"
-ru = "max"
-en = "max"
-value = 100
-min = 60
-max = 1000
+id = "thumb"
+ru = "Размер thumb"
+en = "Thumb size"
+unit = "px"
+value = 32
+min = 12
+max = 48
 
 [[knobs]]
 id = "step"
-ru = "step"
-en = "step"
+ru = "Шаг"
+en = "Step"
 value = 5
 min = 1
 max = 50
@@ -105,13 +97,21 @@ min = 2
 max = 24
 
 [[knobs]]
-id = "thumb"
-ru = "Размер thumb"
-en = "Thumb size"
-unit = "px"
-value = 32
-min = 12
-max = 48
+id = "min"
+ru = "Минимум"
+en = "Minimum"
+value = 0
+min = 0
+max = 50
+
+[[knobs]]
+id = "max"
+ru = "Максимум"
+en = "Maximum"
+value = 100
+min = 60
+max = 1000
+step = 10
 
 [prompt]
 ru = "Добавь слайдер от {min} до {max} с шагом {step}. Track толщиной {track} px, thumb {thumb} px, fill цветом акцента, текущее значение в value label над thumb."
@@ -135,34 +135,31 @@ en = "Also a dot on a track, but with only two positions: on and off."
 [demo]
 html = '''
 <div class="rail">
-  <label class="hidden" for="slider-input"><span class="ru" lang="ru">Пример слайдера</span><span class="en" lang="en">Slider example</span></label>
-  <span class="bubble" aria-hidden="true"></span>
+  <label class="hidden" for="slider-input">[[Пример слайдера|Slider example]]</label>
+  <span class="bubble" data-is="value label" aria-hidden="true"></span>
   <input type="range" id="slider-input" value="60">
-  {{value label}}
-  {{fill}}
-  {{thumb}}
-  {{track}}
+  <span class="spot" data-is="fill"></span>
+  <span class="spot" data-is="thumb"></span>
+  <span class="spot" data-is="track"></span>
 </div>
 '''
 css = '''
---track-c: #9DB1F5;
+--track-c: #9db1f5;
 --fill-c: #fff;
 --thumb-c: #fff;
---bubble-c: #fff;
-&[data-hot="track"] { --track-c: var(--point); }
-&[data-hot="fill"] { --fill-c: var(--point); }
-&[data-hot="thumb"] { --thumb-c: var(--point); }
-&[data-hot="value label"] { --bubble-c: var(--point); }
+.rail:has(.hot[data-is="track"]) { --track-c: var(--point); }
+.rail:has(.hot[data-is="fill"]) { --fill-c: var(--point); }
+.rail:has(.hot[data-is="thumb"]) { --thumb-c: var(--point); }
 
 .rail {
   --at: calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb)));
   position: relative;
-  height: 264px;
+  height: 88px;
 }
 input {
   appearance: none;
   position: absolute;
-  top: 100px;
+  top: 36px;
   left: 0;
   width: 100%;
   height: 48px;
@@ -171,7 +168,6 @@ input {
   cursor: grab;
 }
 input:active { cursor: grabbing; }
-input:focus-visible { outline: 3px solid var(--point); outline-offset: 8px; border-radius: 4px; }
 input::-webkit-slider-runnable-track {
   height: var(--track);
   border-radius: 99px;
@@ -198,37 +194,38 @@ input::-moz-range-thumb {
 }
 .bubble {
   position: absolute;
-  top: 56px;
-  left: var(--at);
+  top: 0;
+  left: clamp(24px, var(--at), 100% - 24px);
   translate: -50%;
   min-width: 48px;
   padding: 2px 8px;
   border-radius: 8px;
-  background: var(--bubble-c);
+  background: #fff;
   color: var(--ink);
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-[data-part="value label"] { --x: var(--at); --t: var(--p); --y: 0px; --leader: 24px; }
-[data-part="thumb"] { --x: var(--at); --t: var(--p); --y: 180px; --leader: calc(56px - var(--thumb) / 2); }
-[data-part="fill"] { --x: calc(var(--at) / 2); --t: calc(var(--p) / 2); --y: 232px; --leader: calc(108px - var(--track) / 2); }
-[data-part="track"] { --x: calc((var(--at) + 100%) / 2); --t: calc((var(--p) + 1) / 2); --y: 232px; --leader: calc(108px - var(--track) / 2); }
+.spot { position: absolute; top: 60px; translate: 0 -50%; height: var(--track); pointer-events: none; }
+.spot.hot { outline: none; }
+[data-is="fill"] { left: 0; width: var(--at); }
+[data-is="track"] { right: 0; width: calc(100% - var(--at)); }
+[data-is="thumb"] { left: var(--at); width: var(--thumb); height: var(--thumb); translate: -50% -50%; }
 '''
 js = '''
-const input = stage.querySelector("input");
-const bubble = stage.querySelector(".bubble");
+const input = demo.querySelector("input");
+const bubble = demo.querySelector(".bubble");
 const draw = () => {
   bubble.textContent = input.value;
-  stage.style.setProperty("--p", (input.value - input.min) / (input.max - input.min));
+  demo.style.setProperty("--p", (input.value - input.min) / (input.max - input.min));
 };
 input.addEventListener("input", draw);
 return (knobs) => {
   input.min = knobs.min;
   input.max = knobs.max;
   input.step = knobs.step;
-  stage.style.setProperty("--track", knobs.track + "px");
-  stage.style.setProperty("--thumb", knobs.thumb + "px");
+  demo.style.setProperty("--track", knobs.track + "px");
+  demo.style.setProperty("--thumb", knobs.thumb + "px");
   draw();
 };
 '''

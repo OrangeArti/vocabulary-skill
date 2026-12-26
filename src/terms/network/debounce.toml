@@ -1,0 +1,102 @@
+term = "Debounce"
+level = "base"
+kind = "standard"
+aliases = ["debouncing"]
+sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Debounce"]
+
+[what]
+ru = "Приём, при котором действие ждёт паузы. Пока человек печатает, запросы не уходят; замолчал — ушёл один."
+en = "A way to make an action wait for a pause. While you type, nothing is sent; once you stop, one request goes out."
+
+[search]
+ru = ["не отправлять запрос на каждую букву", "подождать, пока человек допечатает", "слишком много запросов при вводе"]
+en = ["do not send a request on every key", "wait until the user stops typing"]
+
+[[parts]]
+name = "events"
+side = "below"
+ru = "Все нажатия клавиш. Каждое заново запускает ожидание."
+en = "Every key press. Each one restarts the wait."
+
+[[parts]]
+name = "delay"
+ru = "Сколько ждать тишины. Полоса заполняется после каждого нажатия с нуля."
+en = "How long to wait for silence. The bar starts from zero after every key."
+
+[[parts]]
+name = "calls"
+side = "below"
+ru = "Запросы, которые действительно ушли на сервер."
+en = "Requests that actually went to the server."
+
+[[options]]
+name = "delay"
+ru = "Пауза в миллисекундах (ms). Для поиска при вводе часто берут от 200 до 500."
+en = "The pause in milliseconds (ms). Search as you type often uses 200 to 500."
+
+[[options]]
+name = "trailing"
+ru = "Действие срабатывает после паузы. Обычный вариант."
+en = "The action runs after the pause. The usual choice."
+
+[[options]]
+name = "leading"
+ru = "Действие срабатывает сразу, а повторы до паузы пропускаются. Подходит для кнопки, которую нажимают дважды."
+en = "The action runs at once and repeats are skipped until a pause. Good for buttons people click twice."
+
+[[knobs]]
+id = "delay"
+ru = "Пауза"
+en = "Delay"
+unit = "ms"
+value = 600
+min = 100
+max = 2000
+step = 100
+
+[prompt]
+ru = "Добавь debounce {delay} ms на поле поиска: запрос уходит, только когда человек перестал печатать. Предыдущий незавершённый запрос отменяй."
+en = "Debounce the search field by {delay} ms: send the request only after the user stops typing. Cancel the previous unfinished request."
+
+[[confused]]
+name = "throttle"
+ru = "Не ждёт паузы, а пропускает действие не чаще одного раза за промежуток. Нужен для прокрутки."
+en = "Does not wait for a pause: it lets the action through at most once per interval. Used for scrolling."
+
+[[confused]]
+name = "delay"
+ru = "Простая задержка сдвигает каждое действие, но не уменьшает их число."
+en = "A plain delay shifts every action but does not reduce their number."
+
+[demo]
+html = '''
+<div class="col">
+  <label for="debounce-input">[[Печатайте здесь|Type here]]</label>
+  <input class="field" id="debounce-input" autocomplete="off">
+  <span class="wait" data-is="delay"><span class="fill"></span></span>
+  <div class="counts">
+    <p data-is="events"><b class="keys">0</b> [[нажатий|keys]]</p>
+    <p data-is="calls"><b class="sent">0</b> [[запросов|requests]]</p>
+  </div>
+</div>
+'''
+css = '''
+.wait { display: block; height: 12px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.fill { display: block; width: 0; height: 100%; background: #fff; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+.counts p { border-radius: 8px; }
+b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const fill = demo.querySelector(".fill");
+let delay = 0, keys = 0, sent = 0, timer = 0;
+input.addEventListener("input", () => {
+  demo.querySelector(".keys").textContent = ++keys;
+  clearTimeout(timer);
+  fill.getAnimations().forEach((animation) => animation.cancel());
+  fill.animate([{ width: "0" }, { width: "100%" }], delay);
+  timer = setTimeout(() => { demo.querySelector(".sent").textContent = ++sent; }, delay);
+});
+return (knobs) => { delay = knobs.delay; };
+'''

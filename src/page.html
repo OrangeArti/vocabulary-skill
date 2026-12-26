@@ -13,16 +13,33 @@
 </head>
 <body>
 <header class="top">
-  <span class="name">Vocabulary</span>
+  <a class="name" href="#">Vocabulary</a>
+  <button type="button" class="open-menu" popovertarget="menu">[[Разделы|Sections]]</button>
+  <label class="search">
+    <span class="hidden">[[Поиск термина|Search for a term]]</span>
+    <input type="search" autocomplete="off" data-ru="Опишите своими словами" data-en="Describe it in your own words">
+  </label>
   <div class="langs" role="group" aria-label="Язык, language">
     <button type="button" data-lang="ru" aria-label="RU, русский">RU</button>
     <button type="button" data-lang="en" aria-label="EN, English">EN</button>
   </div>
 </header>
 <div class="page">
-  <nav aria-label="Разделы, sections"><!--NAV--></nav>
-  <main><!--CARDS--></main>
+  <nav id="menu" popover aria-label="Разделы, sections"><!--NAV--></nav>
+  <main>
+    <div class="title">
+      <h1 tabindex="-1" aria-live="polite"></h1>
+      <div class="levels" role="group" aria-label="Уровень, level">
+        <button type="button" data-level="all">[[Все|All]]</button>
+        <button type="button" data-level="base">[[База|Basics]]</button>
+        <button type="button" data-level="advanced">[[Продвинутое|Advanced]]</button>
+      </div>
+    </div>
+    <p class="nothing" hidden></p>
+    <div class="cards"></div>
+  </main>
 </div>
+<template id="store"><!--CARDS--></template>
 <script>/*SCRIPT*/</script>
 </body>
 </html>

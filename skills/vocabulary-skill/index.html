@@ -28,11 +28,12 @@ body {
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
-button, input { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-underline-offset: 3px; }
 code { padding: 0 2px; border-radius: 4px; background: var(--surface); font: inherit; font-weight: 600; }
 :focus-visible { outline: 3px solid var(--visual); outline-offset: 2px; }
+[hidden] { display: none !important; }
 
 :root[lang="ru"] .en, :root[lang="en"] .ru { display: none; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -40,77 +41,144 @@ code { padding: 0 2px; border-radius: 4px; background: var(--surface); font: inh
 /* Каркас страницы */
 
 .top {
-  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 8px 12px;
   background: var(--ink);
   color: #fff;
 }
 .top :focus-visible { outline-color: var(--point); }
-.name { font-size: 1.25rem; font-weight: 700; }
-.langs { display: flex; gap: 4px; }
-.langs button {
-  min-width: 44px;
+.name { font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.search { grid-column: 1 / -1; grid-row: 2; }
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.langs { display: flex; }
+.open-menu, .langs button {
+  min-width: 36px;
   min-height: 40px;
+  padding: 0 8px;
   border: 0;
   border-radius: 8px;
   background: none;
   font-weight: 600;
 }
+.open-menu { border: 1px solid #fff; }
 .langs button[aria-pressed="true"] { background: #fff; color: var(--ink); }
 
-nav { display: none; }
+nav {
+  inset: 0 auto 0 0;
+  width: min(320px, 100%);
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+}
+nav::backdrop { background: rgb(22 32 58 / 0.6); }
+nav details { margin-bottom: 8px; }
+nav summary { padding: 8px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+nav summary::marker { color: var(--plate); }
+nav a { display: block; padding: 8px 8px 8px 24px; border-radius: 8px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav a[aria-current] { background: var(--plate); color: #fff; font-weight: 600; }
+
 main { padding: 24px 16px 64px; }
+.title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+h1:focus { outline: none; }
+h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.levels { display: flex; padding: 4px; border-radius: 12px; background: var(--surface); }
+.levels button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font-weight: 600; }
+.levels button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.nothing { max-width: 60ch; font-size: 1.25rem; }
 
-/* Карточка */
+/* Список: у соседних карточек выровнены название, пример и настройки */
 
-.group { margin-bottom: 24px; color: var(--muted); font-size: 1.25rem; font-weight: 600; }
-.card { max-width: 960px; }
-.card h2 { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-.card h3 { margin-bottom: 16px; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 24px; }
+.cards.single { display: block; max-width: 960px; }
+.card { min-width: 0; }
+.card h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .aliases, .facts { color: var(--muted); }
-.what { max-width: 60ch; margin: 16px 0 24px; font-size: 1.25rem; line-height: 1.45; }
+.what { margin-top: 8px; }
 
-/* Цветное поле с примером. Метка части: --x и --y — место, --t — доля ширины, --leader — длина выноски */
+.cards:not(.single) .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.cards:not(.single) :is(.aliases, .facts, .rest, .knobs p, .knobs label:nth-of-type(n + 3)) { display: none; }
+.cards:not(.single) .card:has(.tag.open) { z-index: 2; }
+.cards:not(.single) .plate { display: grid; align-items: center; }
+.cards:not(.single) .plate:last-of-type:not(:has(+ .knobs)) { grid-row: span 2; border-radius: 12px; }
+.intro { position: relative; padding-bottom: 16px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.more { flex: none; font-weight: 600; }
+.more::after { content: ""; position: absolute; inset: 0; }
+.single .more { display: none; }
 
-.plate { margin: 0 -16px; padding: 40px 32px; background: var(--plate); color: #fff; }
-.stage { max-width: 720px; margin: 0 auto; }
-.tag { display: contents; --t: 0.5; }
+.single .card h2 { font-size: 2.25rem; }
+.single .what { max-width: 60ch; margin: 16px 0 8px; font-size: 1.25rem; line-height: 1.45; }
+
+/* Цветное поле с примером и метки частей. Координаты меток считает app.js */
+
+.plate { position: relative; min-width: 0; padding: 24px; border-radius: 12px 12px 0 0; background: var(--plate); color: var(--on-plate); }
+.single .plate { padding: 40px 24px; }
+.plate:not(:has(+ .knobs)) { border-radius: 12px; }
+.stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+.demo { position: relative; }
+.tag { display: contents; }
+.tag.off { display: none; }
 .tag button {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  translate: calc(var(--t) * -100%);
   height: 32px;
   padding: 0 8px;
-  border: 2px solid #fff;
+  border: 2px solid var(--on-plate);
   border-radius: 6px;
   background: var(--plate);
+  color: var(--on-plate);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
-.tag button::before {
+.tag button::before, .tag button::after {
   content: "";
   position: absolute;
-  left: calc(var(--t) * 100% - 1px);
-  bottom: calc(100% + 2px);
+  left: calc(var(--at) - 3px);
+  top: 30px;
   width: 2px;
-  height: var(--leader);
-  background: #fff;
+  height: var(--lead);
+  background: var(--on-plate);
+  pointer-events: none;
 }
-.tag.above button::before { bottom: auto; top: calc(100% + 2px); }
+.tag button::before { box-shadow: 0 0 0 1px var(--plate); }
+.tag button::after { left: calc(var(--at) - 5px); top: calc(27px + var(--lead)); width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 1px var(--plate); }
+.tag:not(.above) button::before { top: auto; bottom: 30px; }
+.tag:not(.above) button::after { top: auto; bottom: calc(27px + var(--lead)); }
 .tag button:focus-visible { outline-color: var(--point); }
-.tag.hot button { border-color: var(--point); background: var(--point); color: var(--ink); }
-.tag.hot button::before { background: var(--point); }
+.tag.hot button { z-index: 1; border-color: var(--point); background: var(--point); color: var(--ink); }
+.tag.hot button::before, .tag.hot button::after { background: var(--point); }
+.demo .hot[data-is] { outline: 3px solid var(--point); outline-offset: 2px; }
 
 .tip {
   --w: min(280px, 100%);
   display: none;
   position: absolute;
-  z-index: 1;
-  left: clamp(0px, var(--x) - 140px, 100% - var(--w));
+  z-index: 2;
+  left: clamp(0px, var(--middle) - 140px, 100% - var(--w));
   top: calc(var(--y) + 40px);
   width: var(--w);
   padding: 8px 16px;
@@ -125,27 +193,16 @@ main { padding: 24px 16px 64px; }
 .tag.above .tip::before { top: auto; bottom: -10px; }
 .tag.open .tip { display: block; }
 
-.knobs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin: 0 -16px;
-  padding: 16px 16px 24px;
-  background: var(--surface);
-}
+.knobs { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 24px; border-radius: 0 0 12px 12px; background: var(--surface); }
 .knobs p { width: 100%; font-weight: 700; }
-.knobs label { display: grid; gap: 4px; color: var(--muted); }
-.knobs input {
-  width: 88px;
-  min-height: 40px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
-}
+.knobs label { flex: 1 1 120px; max-width: 240px; }
+.knobs input, .knobs select { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--plate); }
+.knobs select { border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.knobs b { font-variant-numeric: tabular-nums; }
 
+/* Подробности: видны только в открытой карточке */
+
+.rest h3 { margin-bottom: 16px; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 .columns { display: grid; gap: 40px; margin: 40px 0; }
 .list { display: grid; gap: 16px; }
 .list dt, .parts button { font-weight: 700; }
@@ -154,12 +211,13 @@ main { padding: 24px 16px 64px; }
   padding: 0;
   border: 0;
   background: none;
+  text-align: left;
   text-decoration: underline 2px var(--plate);
   text-underline-offset: 4px;
 }
 .parts button.hot { background: var(--point); box-shadow: 0 0 0 4px var(--point); text-decoration: none; }
 
-.say { margin: 0 -16px 40px; padding: 24px 16px; background: var(--surface); }
+.say { margin: 0 0 40px; padding: 24px; border-radius: 12px; background: var(--surface); }
 .say p { max-width: 60ch; font-size: 1.25rem; line-height: 1.5; }
 .say b { font-weight: 700; }
 .copy {
@@ -172,51 +230,84 @@ main { padding: 24px 16px 64px; }
   color: #fff;
   font-weight: 600;
 }
-.copy:hover { background: var(--plate); }
+.copy:hover { background: var(--border); }
 .say [role="status"] { display: inline-block; margin: 8px 0 0 8px; }
 .sources { margin-top: 40px; color: var(--muted); }
 .sources a { overflow-wrap: anywhere; }
 
+/* Готовые детали для примеров, описаны в src/README.md */
+
+.demo .panel { padding: 16px; border-radius: 10px; background: #fff; color: var(--ink); }
+.demo .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo .col { display: grid; gap: 8px; }
+.demo .btn { min-height: 36px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
+.demo .btn.ghost { background: #fff; color: var(--ink); }
+.demo .field { width: 100%; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); }
+.demo .line { display: block; width: 100%; height: 8px; border-radius: 4px; background: #c6cedd; }
+.demo .pic { display: block; width: 100%; height: 72px; border-radius: 6px; background: linear-gradient(135deg, #b9c5e6, #dfe5f3); }
+.demo .note { min-height: 24px; font-weight: 600; }
+.demo .net { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.demo .node { min-width: 72px; padding: 12px 8px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; text-align: center; }
+.demo .packet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--point);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.demo .packet.bad { background: #ffb4a8; }
+.demo :focus-visible { outline-color: var(--point); }
+.demo .panel :focus-visible { outline-color: var(--visual); }
+
 @media (min-width: 720px) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto auto; padding: 8px 16px; }
+  .name { font-size: 1.25rem; }
+  .search { grid-column: 2; grid-row: 1; }
   main { padding: 40px 40px 64px; }
-  .card h2 { font-size: 3rem; }
-  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
-  .plate { margin: 0; padding: 40px 64px; border-radius: 12px 12px 0 0; }
-  .knobs { margin: 0; padding: 16px 24px 24px; border-radius: 0 0 12px 12px; }
+  .single .card h2 { font-size: 3rem; }
+  .single .plate { padding: 40px 64px; }
   .columns { grid-template-columns: 1fr 1fr; }
-  .say { margin: 0 0 40px; padding: 24px; border-radius: 12px; }
 }
 
 @media (min-width: 1024px) {
-  .page { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: calc(100vh - 56px); }
-  nav { display: block; padding: 40px 16px; background: var(--surface); }
-  nav h2 { padding: 0 8px; font-size: 1rem; font-weight: 700; }
-  nav h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--plate); }
-  nav a { display: block; margin-top: 4px; padding: 8px 8px 8px 28px; border-radius: 8px; text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  nav a[aria-current] { background: #fff; font-weight: 600; }
-  main { padding: 40px 64px 64px; }
+  .top { grid-template-columns: 248px minmax(0, 560px) 1fr; }
+  .open-menu { display: none; }
+  .langs { grid-column: 3; justify-self: end; }
+  .page { display: grid; grid-template-columns: 264px minmax(0, 1fr); }
+  nav { display: block; position: sticky; top: 60px; width: auto; height: calc(100vh - 60px); padding: 24px 16px; }
+  main { padding: 40px 48px 64px; }
 }
 
-#slider .stage {
---track-c: #9DB1F5;
+#corner-radius .demo {
+.box { position: relative; height: 120px; border-radius: var(--r); background: #fff; }
+.corner { position: absolute; right: 0; top: 0; width: max(12px, var(--r)); height: max(12px, var(--r)); }
+.circle { position: absolute; left: 0; top: 0; width: max(4px, 2 * var(--r)); height: max(4px, 2 * var(--r)); border: 2px dashed var(--visual); border-radius: 50%; }
+}
+
+#slider .demo {
+--track-c: #9db1f5;
 --fill-c: #fff;
 --thumb-c: #fff;
---bubble-c: #fff;
-&[data-hot="track"] { --track-c: var(--point); }
-&[data-hot="fill"] { --fill-c: var(--point); }
-&[data-hot="thumb"] { --thumb-c: var(--point); }
-&[data-hot="value label"] { --bubble-c: var(--point); }
+.rail:has(.hot[data-is="track"]) { --track-c: var(--point); }
+.rail:has(.hot[data-is="fill"]) { --fill-c: var(--point); }
+.rail:has(.hot[data-is="thumb"]) { --thumb-c: var(--point); }
 
 .rail {
   --at: calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb)));
   position: relative;
-  height: 264px;
+  height: 88px;
 }
 input {
   appearance: none;
   position: absolute;
-  top: 100px;
+  top: 36px;
   left: 0;
   width: 100%;
   height: 48px;
@@ -225,7 +316,6 @@ input {
   cursor: grab;
 }
 input:active { cursor: grabbing; }
-input:focus-visible { outline: 3px solid var(--point); outline-offset: 8px; border-radius: 4px; }
 input::-webkit-slider-runnable-track {
   height: var(--track);
   border-radius: 99px;
@@ -252,22 +342,36 @@ input::-moz-range-thumb {
 }
 .bubble {
   position: absolute;
-  top: 56px;
-  left: var(--at);
+  top: 0;
+  left: clamp(24px, var(--at), 100% - 24px);
   translate: -50%;
   min-width: 48px;
   padding: 2px 8px;
   border-radius: 8px;
-  background: var(--bubble-c);
+  background: #fff;
   color: var(--ink);
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-[data-part="value label"] { --x: var(--at); --t: var(--p); --y: 0px; --leader: 24px; }
-[data-part="thumb"] { --x: var(--at); --t: var(--p); --y: 180px; --leader: calc(56px - var(--thumb) / 2); }
-[data-part="fill"] { --x: calc(var(--at) / 2); --t: calc(var(--p) / 2); --y: 232px; --leader: calc(108px - var(--track) / 2); }
-[data-part="track"] { --x: calc((var(--at) + 100%) / 2); --t: calc((var(--p) + 1) / 2); --y: 232px; --leader: calc(108px - var(--track) / 2); }
+.spot { position: absolute; top: 60px; translate: 0 -50%; height: var(--track); pointer-events: none; }
+.spot.hot { outline: none; }
+[data-is="fill"] { left: 0; width: var(--at); }
+[data-is="track"] { right: 0; width: calc(100% - var(--at)); }
+[data-is="thumb"] { left: var(--at); width: var(--thumb); height: var(--thumb); translate: -50% -50%; }
+}
+
+#debounce .demo {
+.wait { display: block; height: 12px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.fill { display: block; width: 0; height: 100%; background: #fff; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+.counts p { border-radius: 8px; }
+b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+}
+
+#webhook .demo {
+.net { margin-bottom: 16px; }
+.data { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
 }
 </style>
 <script>
@@ -278,141 +382,502 @@ input::-moz-range-thumb {
 </head>
 <body>
 <header class="top">
-  <span class="name">Vocabulary</span>
+  <a class="name" href="#">Vocabulary</a>
+  <button type="button" class="open-menu" popovertarget="menu"><span class="ru" lang="ru">Разделы</span><span class="en" lang="en">Sections</span></button>
+  <label class="search">
+    <span class="hidden"><span class="ru" lang="ru">Поиск термина</span><span class="en" lang="en">Search for a term</span></span>
+    <input type="search" autocomplete="off" data-ru="Опишите своими словами" data-en="Describe it in your own words">
+  </label>
   <div class="langs" role="group" aria-label="Язык, language">
     <button type="button" data-lang="ru" aria-label="RU, русский">RU</button>
     <button type="button" data-lang="en" aria-label="EN, English">EN</button>
   </div>
 </header>
 <div class="page">
-  <nav aria-label="Разделы, sections"><div style="--plate: var(--visual)"><h2><span class="ru" lang="ru">Фронтенд: видимое</span><span class="en" lang="en">Frontend: visible</span></h2><a href="#controls" aria-current="true"><span class="ru" lang="ru">Элементы управления</span><span class="en" lang="en">Controls</span></a></div></nav>
-  <main><h1 class="group" id="controls"><span class="ru" lang="ru">Элементы управления</span><span class="en" lang="en">Controls</span></h1><div style="--plate: var(--visual)">
-<article class="card" id="slider">
-  <div class="head"><h2>Slider</h2><p class="facts"><span class="ru" lang="ru">База, стандарт</span><span class="en" lang="en">Basics, standard</span></p></div>
-  <p class="aliases">range input, input type=&quot;range&quot;</p>
-  <p class="what"><span class="ru" lang="ru">Элемент, которым выбирают значение из диапазона: точку двигают по дорожке. Например, громкость или цену.</span><span class="en" lang="en">A control for picking a value from a range by moving a dot along a line. Volume and price are typical uses.</span></p>
-  <div class="plate"><div class="stage"><div class="rail">
-  <label class="hidden" for="slider-input"><span class="ru" lang="ru">Пример слайдера</span><span class="en" lang="en">Slider example</span></label>
-  <span class="bubble" aria-hidden="true"></span>
-  <input type="range" id="slider-input" value="60">
-  <span class="tag above" data-part="value label"><button type="button" aria-describedby="slider-tip-0">value label</button><span class="tip" role="tooltip" id="slider-tip-0"><span class="ru" lang="ru">Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator.</span><span class="en" lang="en">A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator.</span></span></span>
-  <span class="tag" data-part="fill"><button type="button" aria-describedby="slider-tip-1">fill</button><span class="tip" role="tooltip" id="slider-tip-1"><span class="ru" lang="ru">Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track.</span><span class="en" lang="en">The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track.</span></span></span>
-  <span class="tag" data-part="thumb"><button type="button" aria-describedby="slider-tip-2">thumb</button><span class="tip" role="tooltip" id="slider-tip-2"><span class="ru" lang="ru">Точка, которую двигают. В Material Design — handle.</span><span class="en" lang="en">The dot you drag. Material Design calls it handle.</span></span></span>
-  <span class="tag" data-part="track"><button type="button" aria-describedby="slider-tip-3">track</button><span class="tip" role="tooltip" id="slider-tip-3"><span class="ru" lang="ru">Дорожка, по которой движется thumb. Её длина — весь диапазон.</span><span class="en" lang="en">The line the thumb moves along. Its length is the whole range.</span></span></span>
+  <nav id="menu" popover aria-label="Разделы, sections"><details name="sections" style="--plate: var(--visual)"><summary><span class="ru" lang="ru">Фронтенд: видимое</span><span class="en" lang="en">Frontend: visible</span></summary><a href="#surface"><span class="ru" lang="ru">Форма и поверхность</span><span class="en" lang="en">Shape and surface</span></a><a href="#controls"><span class="ru" lang="ru">Элементы управления</span><span class="en" lang="en">Controls</span></a></details><details name="sections" style="--plate: var(--logic)"><summary><span class="ru" lang="ru">Фронтенд: невидимое</span><span class="en" lang="en">Frontend: behind the scenes</span></summary><a href="#network"><span class="ru" lang="ru">Связь с сервером</span><span class="en" lang="en">Talking to the server</span></a></details><details name="sections" style="--plate: var(--backend)"><summary><span class="ru" lang="ru">Бэкенд</span><span class="en" lang="en">Backend</span></summary><a href="#api-basics"><span class="ru" lang="ru">Как программы общаются: API</span><span class="en" lang="en">How programs talk: API</span></a></details></nav>
+  <main>
+    <div class="title">
+      <h1 tabindex="-1" aria-live="polite"></h1>
+      <div class="levels" role="group" aria-label="Уровень, level">
+        <button type="button" data-level="all"><span class="ru" lang="ru">Все</span><span class="en" lang="en">All</span></button>
+        <button type="button" data-level="base"><span class="ru" lang="ru">База</span><span class="en" lang="en">Basics</span></button>
+        <button type="button" data-level="advanced"><span class="ru" lang="ru">Продвинутое</span><span class="en" lang="en">Advanced</span></button>
+      </div>
+    </div>
+    <p class="nothing" hidden></p>
+    <div class="cards"></div>
+  </main>
 </div>
-</div></div>
-  <div class="knobs" role="group" aria-labelledby="slider-knobs"><p id="slider-knobs"><span class="ru" lang="ru">Настройте пример</span><span class="en" lang="en">Adjust the example</span></p><label><span><span class="ru" lang="ru">min</span><span class="en" lang="en">min</span></span><input type="number" name="min" value="0" min="0" max="50"></label><label><span><span class="ru" lang="ru">max</span><span class="en" lang="en">max</span></span><input type="number" name="max" value="100" min="60" max="1000"></label><label><span><span class="ru" lang="ru">step</span><span class="en" lang="en">step</span></span><input type="number" name="step" value="5" min="1" max="50"></label><label><span><span class="ru" lang="ru">Толщина track</span><span class="en" lang="en">Track height</span>, px</span><input type="number" name="track" value="8" min="2" max="24"></label><label><span><span class="ru" lang="ru">Размер thumb</span><span class="en" lang="en">Thumb size</span>, px</span><input type="number" name="thumb" value="32" min="12" max="48"></label></div>
-  <div class="columns">
-    <section><h3><span class="ru" lang="ru">Части</span><span class="en" lang="en">Parts</span></h3><ul class="list parts"><li><button type="button" data-part="value label">value label</button><div><span class="ru" lang="ru">Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator.</span><span class="en" lang="en">A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator.</span></div></li><li><button type="button" data-part="fill">fill</button><div><span class="ru" lang="ru">Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track.</span><span class="en" lang="en">The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track.</span></div></li><li><button type="button" data-part="thumb">thumb</button><div><span class="ru" lang="ru">Точка, которую двигают. В Material Design — handle.</span><span class="en" lang="en">The dot you drag. Material Design calls it handle.</span></div></li><li><button type="button" data-part="track">track</button><div><span class="ru" lang="ru">Дорожка, по которой движется thumb. Её длина — весь диапазон.</span><span class="en" lang="en">The line the thumb moves along. Its length is the whole range.</span></div></li></ul></section>
-    <section><h3><span class="ru" lang="ru">Варианты и значения</span><span class="en" lang="en">Options and values</span></h3><dl class="list"><div><dt>min, max</dt><dd><span class="ru" lang="ru">Границы диапазона. По умолчанию 0 и 100.</span><span class="en" lang="en">The ends of the range. 0 and 100 by default.</span></dd></div><div><dt>step</dt><dd><span class="ru" lang="ru">На сколько меняется значение за один сдвиг. По умолчанию 1, бывает дробным: <code>0.5</code>.</span><span class="en" lang="en">How much the value changes in one move. 1 by default, fractions such as <code>0.5</code> work too.</span></dd></div><div><dt>value</dt><dd><span class="ru" lang="ru">Значение при открытии. Если не указать, thumb встанет посередине.</span><span class="en" lang="en">The value at the start. If you leave it out, the thumb sits in the middle.</span></dd></div><div><dt>track height</dt><dd><span class="ru" lang="ru">Толщина дорожки в px, например от 4 до 8.</span><span class="en" lang="en">Thickness of the track in px, for example 4 to 8.</span></dd></div><div><dt>thumb size</dt><dd><span class="ru" lang="ru">Диаметр точки в px. В мелкую трудно попасть: WCAG 2.2 просит область нажатия не меньше 24 × 24.</span><span class="en" lang="en">Diameter of the dot in px. Small ones are hard to hit: WCAG 2.2 asks for a target of at least 24 × 24.</span></dd></div><div><dt>two-thumb slider</dt><dd><span class="ru" lang="ru">Вариант с двумя точками: выбирают отрезок, например цену от и до. Часто его называют range slider.</span><span class="en" lang="en">A variant with two dots for picking a span, such as a price from and to. It is often called a range slider.</span></dd></div><div><dt>tick marks</dt><dd><span class="ru" lang="ru">Деления на дорожке. Помогают, когда шагов немного.</span><span class="en" lang="en">Marks along the track. Helpful when there are only a few steps.</span></dd></div></dl></section>
+<template id="store">
+<article class="card" id="corner-radius" data-group="surface" data-level="base" style="--plate: var(--visual); --on-plate: #fff">
+  <div class="intro">
+    <div class="head"><h2>Corner radius</h2><p class="facts"><span class="ru" lang="ru">База, стандарт</span><span class="en" lang="en">Basics, standard</span></p><a class="more" href="#corner-radius"><span class="ru" lang="ru">Подробнее</span><span class="en" lang="en">Details</span><span class="hidden">: Corner radius</span></a></div>
+    <p class="aliases">border radius, border-radius, rounded corners</p>
+    <p class="what"><span class="ru" lang="ru">Насколько скруглены углы. Чем больше число, тем круглее.</span><span class="en" lang="en">How round the corners are. The larger the number, the rounder they get.</span></p>
   </div>
-  <section class="say">
-    <h3><span class="ru" lang="ru">Скажите агенту</span><span class="en" lang="en">Tell your agent</span></h3>
-    <p><span class="ru" lang="ru">Добавь слайдер от <b data-knob="min"></b> до <b data-knob="max"></b> с шагом <b data-knob="step"></b>. Track толщиной <b data-knob="track"></b> px, thumb <b data-knob="thumb"></b> px, fill цветом акцента, текущее значение в value label над thumb.</span><span class="en" lang="en">Add a slider from <b data-knob="min"></b> to <b data-knob="max"></b> in steps of <b data-knob="step"></b>. Track <b data-knob="track"></b> px thick, thumb <b data-knob="thumb"></b> px, fill in the accent color, current value in a value label above the thumb.</span></p>
-    <button type="button" class="copy"><span class="ru" lang="ru">Скопировать</span><span class="en" lang="en">Copy</span></button><span role="status"></span>
-  </section>
-  <section><h3><span class="ru" lang="ru">С чем путают</span><span class="en" lang="en">Often confused with</span></h3><dl class="list"><div><dt>carousel</dt><dd><span class="ru" lang="ru">Листает картинки или карточки. По-русски его тоже часто называют слайдером.</span><span class="en" lang="en">Flips through images or cards. People often call it a slider too.</span></dd></div><div><dt>progress bar</dt><dd><span class="ru" lang="ru">Показывает, сколько уже сделано. Подвинуть его нельзя.</span><span class="en" lang="en">Shows how much is done. You cannot move it.</span></dd></div><div><dt>switch</dt><dd><span class="ru" lang="ru">Тоже точка на дорожке, но положений только два: включено и выключено.</span><span class="en" lang="en">Also a dot on a track, but with only two positions: on and off.</span></dd></div></dl></section>
-  <p class="sources"><span class="ru" lang="ru">Источники:</span><span class="en" lang="en">Sources:</span> <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range" target="_blank" rel="noopener">developer.mozilla.org</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" target="_blank" rel="noopener">www.w3.org</a></p>
-</article></div></main>
+  <div class="plate"><div class="stage"><div class="demo"><div class="box">
+  <span class="corner" data-is="corner"></span>
+  <span class="circle" data-is="radius"></span>
 </div>
-<script>const DEMOS = {"slider": (stage) => {const input = stage.querySelector("input");
-const bubble = stage.querySelector(".bubble");
+</div><span class="tag" data-part="corner"><button type="button" aria-describedby="corner-radius-tip-0">corner</button><span class="tip" role="tooltip" id="corner-radius-tip-0"><span class="ru" lang="ru">Угол. Каждый из четырёх можно скруглить отдельно.</span><span class="en" lang="en">A corner. Each of the four can have its own radius.</span></span></span><span class="tag" data-part="radius"><button type="button" aria-describedby="corner-radius-tip-1">radius</button><span class="tip" role="tooltip" id="corner-radius-tip-1"><span class="ru" lang="ru">Радиус круга, который вписан в угол.</span><span class="en" lang="en">The radius of the circle that fits into the corner.</span></span></span></div></div>
+  <div class="knobs" role="group" aria-labelledby="corner-radius-knobs"><p id="corner-radius-knobs"><span class="ru" lang="ru">Настройте пример</span><span class="en" lang="en">Adjust the example</span></p><label><span class="ru" lang="ru">Радиус</span><span class="en" lang="en">Radius</span>: <b data-knob="radius"></b> px<input type="range" name="radius" min="0" max="60" value="24"></label></div>
+  <div class="rest">
+    <div class="columns">
+      <section><h3><span class="ru" lang="ru">Части</span><span class="en" lang="en">Parts</span></h3><ul class="list parts"><li><button type="button" data-part="corner">corner</button><div><span class="ru" lang="ru">Угол. Каждый из четырёх можно скруглить отдельно.</span><span class="en" lang="en">A corner. Each of the four can have its own radius.</span></div></li><li><button type="button" data-part="radius">radius</button><div><span class="ru" lang="ru">Радиус круга, который вписан в угол.</span><span class="en" lang="en">The radius of the circle that fits into the corner.</span></div></li></ul></section>
+      <section><h3><span class="ru" lang="ru">Варианты и значения</span><span class="en" lang="en">Options and values</span></h3><dl class="list"><div><dt>px</dt><dd><span class="ru" lang="ru">Одинаковое скругление при любом размере: <code>8px</code>.</span><span class="en" lang="en">The same rounding at any size: <code>8px</code>.</span></dd></div><div><dt>%</dt><dd><span class="ru" lang="ru">Доля от размера. <code>50%</code> превращает квадрат в круг.</span><span class="en" lang="en">A share of the size. <code>50%</code> turns a square into a circle.</span></dd></div><div><dt>pill</dt><dd><span class="ru" lang="ru">Полностью круглые края. Пишут заведомо большое число: <code>999px</code>.</span><span class="en" lang="en">Fully round ends. Written as a very large number: <code>999px</code>.</span></dd></div><div><dt>0</dt><dd><span class="ru" lang="ru">Острые углы.</span><span class="en" lang="en">Sharp corners.</span></dd></div></dl></section>
+    </div>
+    <section class="say">
+      <h3><span class="ru" lang="ru">Скажите агенту</span><span class="en" lang="en">Tell your agent</span></h3>
+      <p><span class="ru" lang="ru">Скругли углы карточки: border-radius <b data-knob="radius"></b> px. У вложенных элементов сделай радиус меньше, чтобы углы шли параллельно.</span><span class="en" lang="en">Round the card corners: border-radius <b data-knob="radius"></b> px. Give nested elements a smaller radius so the corners run in parallel.</span></p>
+      <button type="button" class="copy"><span class="ru" lang="ru">Скопировать</span><span class="en" lang="en">Copy</span></button><span role="status"></span>
+    </section>
+    <section><h3><span class="ru" lang="ru">С чем путают</span><span class="en" lang="en">Often confused with</span></h3><dl class="list"><div><dt>border</dt><dd><span class="ru" lang="ru">Рамка вокруг элемента. Углы можно скруглить и без неё.</span><span class="en" lang="en">The line around an element. Corners can be round without it.</span></dd></div><div><dt>squircle</dt><dd><span class="ru" lang="ru">Более плавная форма, чем обычное скругление. Как у иконок в iOS.</span><span class="en" lang="en">A smoother shape than plain rounding. Like iOS app icons.</span></dd></div></dl></section>
+    <p class="sources"><span class="ru" lang="ru">Источники:</span><span class="en" lang="en">Sources:</span> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius" target="_blank" rel="noopener">developer.mozilla.org</a></p>
+  </div>
+</article>
+<article class="card" id="slider" data-group="controls" data-level="base" style="--plate: var(--visual); --on-plate: #fff">
+  <div class="intro">
+    <div class="head"><h2>Slider</h2><p class="facts"><span class="ru" lang="ru">База, стандарт</span><span class="en" lang="en">Basics, standard</span></p><a class="more" href="#slider"><span class="ru" lang="ru">Подробнее</span><span class="en" lang="en">Details</span><span class="hidden">: Slider</span></a></div>
+    <p class="aliases">range input, input type=&quot;range&quot;</p>
+    <p class="what"><span class="ru" lang="ru">Элемент, которым выбирают значение из диапазона: точку двигают по дорожке. Например, громкость или цену.</span><span class="en" lang="en">A control for picking a value from a range by moving a dot along a line. Volume and price are typical uses.</span></p>
+  </div>
+  <div class="plate"><div class="stage"><div class="demo"><div class="rail">
+  <label class="hidden" for="slider-input"><span class="ru" lang="ru">Пример слайдера</span><span class="en" lang="en">Slider example</span></label>
+  <span class="bubble" data-is="value label" aria-hidden="true"></span>
+  <input type="range" id="slider-input" value="60">
+  <span class="spot" data-is="fill"></span>
+  <span class="spot" data-is="thumb"></span>
+  <span class="spot" data-is="track"></span>
+</div>
+</div><span class="tag" data-part="value label"><button type="button" aria-describedby="slider-tip-0">value label</button><span class="tip" role="tooltip" id="slider-tip-0"><span class="ru" lang="ru">Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator.</span><span class="en" lang="en">A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator.</span></span></span><span class="tag" data-part="fill"><button type="button" aria-describedby="slider-tip-1">fill</button><span class="tip" role="tooltip" id="slider-tip-1"><span class="ru" lang="ru">Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track.</span><span class="en" lang="en">The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track.</span></span></span><span class="tag" data-part="thumb"><button type="button" aria-describedby="slider-tip-2">thumb</button><span class="tip" role="tooltip" id="slider-tip-2"><span class="ru" lang="ru">Точка, которую двигают. В Material Design — handle.</span><span class="en" lang="en">The dot you drag. Material Design calls it handle.</span></span></span><span class="tag" data-part="track"><button type="button" aria-describedby="slider-tip-3">track</button><span class="tip" role="tooltip" id="slider-tip-3"><span class="ru" lang="ru">Дорожка, по которой движется thumb. Её длина — весь диапазон.</span><span class="en" lang="en">The line the thumb moves along. Its length is the whole range.</span></span></span></div></div>
+  <div class="knobs" role="group" aria-labelledby="slider-knobs"><p id="slider-knobs"><span class="ru" lang="ru">Настройте пример</span><span class="en" lang="en">Adjust the example</span></p><label><span class="ru" lang="ru">Размер thumb</span><span class="en" lang="en">Thumb size</span>: <b data-knob="thumb"></b> px<input type="range" name="thumb" min="12" max="48" value="32"></label><label><span class="ru" lang="ru">Шаг</span><span class="en" lang="en">Step</span>: <b data-knob="step"></b><input type="range" name="step" min="1" max="50" value="5"></label><label><span class="ru" lang="ru">Толщина track</span><span class="en" lang="en">Track height</span>: <b data-knob="track"></b> px<input type="range" name="track" min="2" max="24" value="8"></label><label><span class="ru" lang="ru">Минимум</span><span class="en" lang="en">Minimum</span>: <b data-knob="min"></b><input type="range" name="min" min="0" max="50" value="0"></label><label><span class="ru" lang="ru">Максимум</span><span class="en" lang="en">Maximum</span>: <b data-knob="max"></b><input type="range" name="max" min="60" max="1000" step="10" value="100"></label></div>
+  <div class="rest">
+    <div class="columns">
+      <section><h3><span class="ru" lang="ru">Части</span><span class="en" lang="en">Parts</span></h3><ul class="list parts"><li><button type="button" data-part="value label">value label</button><div><span class="ru" lang="ru">Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator.</span><span class="en" lang="en">A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator.</span></div></li><li><button type="button" data-part="fill">fill</button><div><span class="ru" lang="ru">Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track.</span><span class="en" lang="en">The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track.</span></div></li><li><button type="button" data-part="thumb">thumb</button><div><span class="ru" lang="ru">Точка, которую двигают. В Material Design — handle.</span><span class="en" lang="en">The dot you drag. Material Design calls it handle.</span></div></li><li><button type="button" data-part="track">track</button><div><span class="ru" lang="ru">Дорожка, по которой движется thumb. Её длина — весь диапазон.</span><span class="en" lang="en">The line the thumb moves along. Its length is the whole range.</span></div></li></ul></section>
+      <section><h3><span class="ru" lang="ru">Варианты и значения</span><span class="en" lang="en">Options and values</span></h3><dl class="list"><div><dt>min, max</dt><dd><span class="ru" lang="ru">Границы диапазона. По умолчанию 0 и 100.</span><span class="en" lang="en">The ends of the range. 0 and 100 by default.</span></dd></div><div><dt>step</dt><dd><span class="ru" lang="ru">На сколько меняется значение за один сдвиг. По умолчанию 1, бывает дробным: <code>0.5</code>.</span><span class="en" lang="en">How much the value changes in one move. 1 by default, fractions such as <code>0.5</code> work too.</span></dd></div><div><dt>value</dt><dd><span class="ru" lang="ru">Значение при открытии. Если не указать, thumb встанет посередине.</span><span class="en" lang="en">The value at the start. If you leave it out, the thumb sits in the middle.</span></dd></div><div><dt>track height</dt><dd><span class="ru" lang="ru">Толщина дорожки в px, например от 4 до 8.</span><span class="en" lang="en">Thickness of the track in px, for example 4 to 8.</span></dd></div><div><dt>thumb size</dt><dd><span class="ru" lang="ru">Диаметр точки в px. В мелкую трудно попасть: WCAG 2.2 просит область нажатия не меньше 24 × 24.</span><span class="en" lang="en">Diameter of the dot in px. Small ones are hard to hit: WCAG 2.2 asks for a target of at least 24 × 24.</span></dd></div><div><dt>two-thumb slider</dt><dd><span class="ru" lang="ru">Вариант с двумя точками: выбирают отрезок, например цену от и до. Часто его называют range slider.</span><span class="en" lang="en">A variant with two dots for picking a span, such as a price from and to. It is often called a range slider.</span></dd></div><div><dt>tick marks</dt><dd><span class="ru" lang="ru">Деления на дорожке. Помогают, когда шагов немного.</span><span class="en" lang="en">Marks along the track. Helpful when there are only a few steps.</span></dd></div></dl></section>
+    </div>
+    <section class="say">
+      <h3><span class="ru" lang="ru">Скажите агенту</span><span class="en" lang="en">Tell your agent</span></h3>
+      <p><span class="ru" lang="ru">Добавь слайдер от <b data-knob="min"></b> до <b data-knob="max"></b> с шагом <b data-knob="step"></b>. Track толщиной <b data-knob="track"></b> px, thumb <b data-knob="thumb"></b> px, fill цветом акцента, текущее значение в value label над thumb.</span><span class="en" lang="en">Add a slider from <b data-knob="min"></b> to <b data-knob="max"></b> in steps of <b data-knob="step"></b>. Track <b data-knob="track"></b> px thick, thumb <b data-knob="thumb"></b> px, fill in the accent color, current value in a value label above the thumb.</span></p>
+      <button type="button" class="copy"><span class="ru" lang="ru">Скопировать</span><span class="en" lang="en">Copy</span></button><span role="status"></span>
+    </section>
+    <section><h3><span class="ru" lang="ru">С чем путают</span><span class="en" lang="en">Often confused with</span></h3><dl class="list"><div><dt>carousel</dt><dd><span class="ru" lang="ru">Листает картинки или карточки. По-русски его тоже часто называют слайдером.</span><span class="en" lang="en">Flips through images or cards. People often call it a slider too.</span></dd></div><div><dt>progress bar</dt><dd><span class="ru" lang="ru">Показывает, сколько уже сделано. Подвинуть его нельзя.</span><span class="en" lang="en">Shows how much is done. You cannot move it.</span></dd></div><div><dt>switch</dt><dd><span class="ru" lang="ru">Тоже точка на дорожке, но положений только два: включено и выключено.</span><span class="en" lang="en">Also a dot on a track, but with only two positions: on and off.</span></dd></div></dl></section>
+    <p class="sources"><span class="ru" lang="ru">Источники:</span><span class="en" lang="en">Sources:</span> <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range" target="_blank" rel="noopener">developer.mozilla.org</a>, <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" target="_blank" rel="noopener">www.w3.org</a></p>
+  </div>
+</article>
+<article class="card" id="debounce" data-group="network" data-level="base" style="--plate: var(--logic); --on-plate: #fff">
+  <div class="intro">
+    <div class="head"><h2>Debounce</h2><p class="facts"><span class="ru" lang="ru">База, стандарт</span><span class="en" lang="en">Basics, standard</span></p><a class="more" href="#debounce"><span class="ru" lang="ru">Подробнее</span><span class="en" lang="en">Details</span><span class="hidden">: Debounce</span></a></div>
+    <p class="aliases">debouncing</p>
+    <p class="what"><span class="ru" lang="ru">Приём, при котором действие ждёт паузы. Пока человек печатает, запросы не уходят; замолчал — ушёл один.</span><span class="en" lang="en">A way to make an action wait for a pause. While you type, nothing is sent; once you stop, one request goes out.</span></p>
+  </div>
+  <div class="plate"><div class="stage"><div class="demo"><div class="col">
+  <label for="debounce-input"><span class="ru" lang="ru">Печатайте здесь</span><span class="en" lang="en">Type here</span></label>
+  <input class="field" id="debounce-input" autocomplete="off">
+  <span class="wait" data-is="delay"><span class="fill"></span></span>
+  <div class="counts">
+    <p data-is="events"><b class="keys">0</b> <span class="ru" lang="ru">нажатий</span><span class="en" lang="en">keys</span></p>
+    <p data-is="calls"><b class="sent">0</b> <span class="ru" lang="ru">запросов</span><span class="en" lang="en">requests</span></p>
+  </div>
+</div>
+</div><span class="tag" data-part="events" data-side="below"><button type="button" aria-describedby="debounce-tip-0">events</button><span class="tip" role="tooltip" id="debounce-tip-0"><span class="ru" lang="ru">Все нажатия клавиш. Каждое заново запускает ожидание.</span><span class="en" lang="en">Every key press. Each one restarts the wait.</span></span></span><span class="tag" data-part="delay"><button type="button" aria-describedby="debounce-tip-1">delay</button><span class="tip" role="tooltip" id="debounce-tip-1"><span class="ru" lang="ru">Сколько ждать тишины. Полоса заполняется после каждого нажатия с нуля.</span><span class="en" lang="en">How long to wait for silence. The bar starts from zero after every key.</span></span></span><span class="tag" data-part="calls" data-side="below"><button type="button" aria-describedby="debounce-tip-2">calls</button><span class="tip" role="tooltip" id="debounce-tip-2"><span class="ru" lang="ru">Запросы, которые действительно ушли на сервер.</span><span class="en" lang="en">Requests that actually went to the server.</span></span></span></div></div>
+  <div class="knobs" role="group" aria-labelledby="debounce-knobs"><p id="debounce-knobs"><span class="ru" lang="ru">Настройте пример</span><span class="en" lang="en">Adjust the example</span></p><label><span class="ru" lang="ru">Пауза</span><span class="en" lang="en">Delay</span>: <b data-knob="delay"></b> ms<input type="range" name="delay" min="100" max="2000" step="100" value="600"></label></div>
+  <div class="rest">
+    <div class="columns">
+      <section><h3><span class="ru" lang="ru">Части</span><span class="en" lang="en">Parts</span></h3><ul class="list parts"><li><button type="button" data-part="events">events</button><div><span class="ru" lang="ru">Все нажатия клавиш. Каждое заново запускает ожидание.</span><span class="en" lang="en">Every key press. Each one restarts the wait.</span></div></li><li><button type="button" data-part="delay">delay</button><div><span class="ru" lang="ru">Сколько ждать тишины. Полоса заполняется после каждого нажатия с нуля.</span><span class="en" lang="en">How long to wait for silence. The bar starts from zero after every key.</span></div></li><li><button type="button" data-part="calls">calls</button><div><span class="ru" lang="ru">Запросы, которые действительно ушли на сервер.</span><span class="en" lang="en">Requests that actually went to the server.</span></div></li></ul></section>
+      <section><h3><span class="ru" lang="ru">Варианты и значения</span><span class="en" lang="en">Options and values</span></h3><dl class="list"><div><dt>delay</dt><dd><span class="ru" lang="ru">Пауза в миллисекундах (ms). Для поиска при вводе часто берут от 200 до 500.</span><span class="en" lang="en">The pause in milliseconds (ms). Search as you type often uses 200 to 500.</span></dd></div><div><dt>trailing</dt><dd><span class="ru" lang="ru">Действие срабатывает после паузы. Обычный вариант.</span><span class="en" lang="en">The action runs after the pause. The usual choice.</span></dd></div><div><dt>leading</dt><dd><span class="ru" lang="ru">Действие срабатывает сразу, а повторы до паузы пропускаются. Подходит для кнопки, которую нажимают дважды.</span><span class="en" lang="en">The action runs at once and repeats are skipped until a pause. Good for buttons people click twice.</span></dd></div></dl></section>
+    </div>
+    <section class="say">
+      <h3><span class="ru" lang="ru">Скажите агенту</span><span class="en" lang="en">Tell your agent</span></h3>
+      <p><span class="ru" lang="ru">Добавь debounce <b data-knob="delay"></b> ms на поле поиска: запрос уходит, только когда человек перестал печатать. Предыдущий незавершённый запрос отменяй.</span><span class="en" lang="en">Debounce the search field by <b data-knob="delay"></b> ms: send the request only after the user stops typing. Cancel the previous unfinished request.</span></p>
+      <button type="button" class="copy"><span class="ru" lang="ru">Скопировать</span><span class="en" lang="en">Copy</span></button><span role="status"></span>
+    </section>
+    <section><h3><span class="ru" lang="ru">С чем путают</span><span class="en" lang="en">Often confused with</span></h3><dl class="list"><div><dt>throttle</dt><dd><span class="ru" lang="ru">Не ждёт паузы, а пропускает действие не чаще одного раза за промежуток. Нужен для прокрутки.</span><span class="en" lang="en">Does not wait for a pause: it lets the action through at most once per interval. Used for scrolling.</span></dd></div><div><dt>delay</dt><dd><span class="ru" lang="ru">Простая задержка сдвигает каждое действие, но не уменьшает их число.</span><span class="en" lang="en">A plain delay shifts every action but does not reduce their number.</span></dd></div></dl></section>
+    <p class="sources"><span class="ru" lang="ru">Источники:</span><span class="en" lang="en">Sources:</span> <a href="https://developer.mozilla.org/en-US/docs/Glossary/Debounce" target="_blank" rel="noopener">developer.mozilla.org</a></p>
+  </div>
+</article>
+<article class="card" id="webhook" data-group="api-basics" data-level="base" style="--plate: var(--backend); --on-plate: #fff">
+  <div class="intro">
+    <div class="head"><h2>Webhook</h2><p class="facts"><span class="ru" lang="ru">База, стандарт</span><span class="en" lang="en">Basics, standard</span></p><a class="more" href="#webhook"><span class="ru" lang="ru">Подробнее</span><span class="en" lang="en">Details</span><span class="hidden">: Webhook</span></a></div>
+    <p class="aliases">callback URL, HTTP callback</p>
+    <p class="what"><span class="ru" lang="ru">Способ одной программы самой сообщить другой о событии. Не нужно спрашивать «уже оплатили?» каждую минуту.</span><span class="en" lang="en">A way for one program to tell another about an event on its own. No need to ask “is it paid yet?” every minute.</span></p>
+  </div>
+  <div class="plate"><div class="stage"><div class="demo"><div class="col">
+  <div class="net">
+    <div class="node" data-is="sender"><span class="ru" lang="ru">Оплата</span><span class="en" lang="en">Payments</span></div>
+    <div class="node" data-is="receiver"><span class="ru" lang="ru">Ваш сервер</span><span class="en" lang="en">Your server</span></div>
+  </div>
+  <code class="data" data-is="payload">{ "event": "paid", "order": <span class="order">17</span> }</code>
+  <div class="row">
+    <button type="button" class="btn ghost"><span class="ru" lang="ru">Оплатить заказ</span><span class="en" lang="en">Pay for the order</span></button>
+    <p class="note" role="status"><span class="ru" lang="ru">Сервер ждёт</span><span class="en" lang="en">The server is waiting</span></p>
+  </div>
+</div>
+</div><span class="tag" data-part="sender"><button type="button" aria-describedby="webhook-tip-0">sender</button><span class="tip" role="tooltip" id="webhook-tip-0"><span class="ru" lang="ru">Сервис, где случилось событие. Например, платёжная система.</span><span class="en" lang="en">The service where the event happened. A payment provider, for example.</span></span></span><span class="tag" data-part="receiver"><button type="button" aria-describedby="webhook-tip-1">receiver</button><span class="tip" role="tooltip" id="webhook-tip-1"><span class="ru" lang="ru">Ваш сервер. Ждёт сообщений по заранее указанному адресу.</span><span class="en" lang="en">Your server. It waits for messages at an address you gave in advance.</span></span></span><span class="tag" data-part="payload" data-side="above"><button type="button" aria-describedby="webhook-tip-2">payload</button><span class="tip" role="tooltip" id="webhook-tip-2"><span class="ru" lang="ru">Данные о событии, обычно в формате JSON.</span><span class="en" lang="en">Data about the event, usually in JSON.</span></span></span></div></div>
+  
+  <div class="rest">
+    <div class="columns">
+      <section><h3><span class="ru" lang="ru">Части</span><span class="en" lang="en">Parts</span></h3><ul class="list parts"><li><button type="button" data-part="sender">sender</button><div><span class="ru" lang="ru">Сервис, где случилось событие. Например, платёжная система.</span><span class="en" lang="en">The service where the event happened. A payment provider, for example.</span></div></li><li><button type="button" data-part="receiver">receiver</button><div><span class="ru" lang="ru">Ваш сервер. Ждёт сообщений по заранее указанному адресу.</span><span class="en" lang="en">Your server. It waits for messages at an address you gave in advance.</span></div></li><li><button type="button" data-part="payload">payload</button><div><span class="ru" lang="ru">Данные о событии, обычно в формате JSON.</span><span class="en" lang="en">Data about the event, usually in JSON.</span></div></li></ul></section>
+      <section><h3><span class="ru" lang="ru">Варианты и значения</span><span class="en" lang="en">Options and values</span></h3><dl class="list"><div><dt>endpoint URL</dt><dd><span class="ru" lang="ru">Адрес на вашем сервере, куда придёт сообщение: <code>/webhooks/payments</code>.</span><span class="en" lang="en">The address on your server where the message arrives: <code>/webhooks/payments</code>.</span></dd></div><div><dt>signature</dt><dd><span class="ru" lang="ru">Подпись сообщения. По ней проверяют, что его прислал настоящий сервис, а не чужой.</span><span class="en" lang="en">A signature on the message. It proves the real service sent it and not a stranger.</span></dd></div><div><dt>retry</dt><dd><span class="ru" lang="ru">Повторная отправка, если ваш сервер не ответил. Поэтому одно событие может прийти дважды.</span><span class="en" lang="en">Sending again if your server did not answer. This is why one event can arrive twice.</span></dd></div></dl></section>
+    </div>
+    <section class="say">
+      <h3><span class="ru" lang="ru">Скажите агенту</span><span class="en" lang="en">Tell your agent</span></h3>
+      <p><span class="ru" lang="ru">Сделай endpoint для webhook от платёжной системы. Проверь signature, сразу ответь кодом 200, а заказ обработай в фоне. Одно событие, пришедшее дважды, обрабатывай один раз.</span><span class="en" lang="en">Create an endpoint for the payment provider’s webhook. Verify the signature, answer 200 right away and process the order in the background. Handle an event that arrives twice only once.</span></p>
+      <button type="button" class="copy"><span class="ru" lang="ru">Скопировать</span><span class="en" lang="en">Copy</span></button><span role="status"></span>
+    </section>
+    <section><h3><span class="ru" lang="ru">С чем путают</span><span class="en" lang="en">Often confused with</span></h3><dl class="list"><div><dt>polling</dt><dd><span class="ru" lang="ru">Наоборот: ваша программа сама спрашивает сервис снова и снова.</span><span class="en" lang="en">The other way round: your program keeps asking the service.</span></dd></div><div><dt>WebSocket</dt><dd><span class="ru" lang="ru">Постоянное соединение в обе стороны, обычно между браузером и сервером.</span><span class="en" lang="en">A connection that stays open both ways, usually between a browser and a server.</span></dd></div></dl></section>
+    <p class="sources"><span class="ru" lang="ru">Источники:</span><span class="en" lang="en">Sources:</span> <a href="https://docs.github.com/en/webhooks/about-webhooks" target="_blank" rel="noopener">docs.github.com</a>, <a href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener">docs.stripe.com</a></p>
+  </div>
+</article></template>
+<script>const INDEX = {"corner-radius": {"names": ["Corner radius", "border radius", "border-radius", "rounded corners"], "phrases": ["скруглённые углы", "закруглить кнопку", "сделать края мягче", "round the edges", "make corners softer"], "parts": ["corner", "radius", "px", "%", "pill", "0"], "what": ["Насколько скруглены углы. Чем больше число, тем круглее.", "How round the corners are. The larger the number, the rounder they get."]}, "slider": {"names": ["Slider", "range input", "input type=\"range\""], "phrases": ["точка, которая двигает слайдер", "ползунок", "бегунок", "регулятор громкости", "dot you drag on a line", "volume control", "knob on a bar"], "parts": ["value label", "fill", "thumb", "track", "min, max", "step", "value", "track height", "thumb size", "two-thumb slider", "tick marks"], "what": ["Элемент, которым выбирают значение из диапазона: точку двигают по дорожке. Например, громкость или цену.", "A control for picking a value from a range by moving a dot along a line. Volume and price are typical uses."]}, "debounce": {"names": ["Debounce", "debouncing"], "phrases": ["не отправлять запрос на каждую букву", "подождать, пока человек допечатает", "слишком много запросов при вводе", "do not send a request on every key", "wait until the user stops typing"], "parts": ["events", "delay", "calls", "delay", "trailing", "leading"], "what": ["Приём, при котором действие ждёт паузы. Пока человек печатает, запросы не уходят; замолчал — ушёл один.", "A way to make an action wait for a pause. While you type, nothing is sent; once you stop, one request goes out."]}, "webhook": {"names": ["Webhook", "callback URL", "HTTP callback"], "phrases": ["сервис сам сообщает о событии", "уведомление об оплате на мой сервер", "узнать, что что-то произошло в другом сервисе", "service notifies my server", "get told when a payment happens"], "parts": ["sender", "receiver", "payload", "endpoint URL", "signature", "retry"], "what": ["Способ одной программы самой сообщить другой о событии. Не нужно спрашивать «уже оплатили?» каждую минуту.", "A way for one program to tell another about an event on its own. No need to ask “is it paid yet?” every minute."]}};
+const DEMOS = {"corner-radius": (demo, kit) => {return (knobs) => demo.style.setProperty("--r", knobs.radius + "px");
+},
+"slider": (demo, kit) => {const input = demo.querySelector("input");
+const bubble = demo.querySelector(".bubble");
 const draw = () => {
   bubble.textContent = input.value;
-  stage.style.setProperty("--p", (input.value - input.min) / (input.max - input.min));
+  demo.style.setProperty("--p", (input.value - input.min) / (input.max - input.min));
 };
 input.addEventListener("input", draw);
 return (knobs) => {
   input.min = knobs.min;
   input.max = knobs.max;
   input.step = knobs.step;
-  stage.style.setProperty("--track", knobs.track + "px");
-  stage.style.setProperty("--thumb", knobs.thumb + "px");
+  demo.style.setProperty("--track", knobs.track + "px");
+  demo.style.setProperty("--thumb", knobs.thumb + "px");
   draw();
 };
+},
+"debounce": (demo, kit) => {const input = demo.querySelector("input");
+const fill = demo.querySelector(".fill");
+let delay = 0, keys = 0, sent = 0, timer = 0;
+input.addEventListener("input", () => {
+  demo.querySelector(".keys").textContent = ++keys;
+  clearTimeout(timer);
+  fill.getAnimations().forEach((animation) => animation.cancel());
+  fill.animate([{ width: "0" }, { width: "100%" }], delay);
+  timer = setTimeout(() => { demo.querySelector(".sent").textContent = ++sent; }, delay);
+});
+return (knobs) => { delay = knobs.delay; };
+},
+"webhook": (demo, kit) => {const [sender, receiver] = demo.querySelectorAll(".node");
+const note = demo.querySelector(".note");
+let order = 17;
+kit.run(demo.querySelector("button"), async () => {
+  kit.say(note, "Событие отправлено", "Event sent");
+  await kit.send(sender, receiver, "paid");
+  kit.say(note, "Сервер узнал сам", "The server knows");
+  await kit.send(receiver, sender, "200 OK");
+  demo.querySelector(".order").textContent = ++order;
+});
 }};
+const $ = (selector, from = document) => from.querySelector(selector);
+const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 const root = document.documentElement;
-const COPIED = {
-  ru: { done: "Скопировано", manual: "Фраза выделена, скопируйте её: ⌘C или Ctrl+C" },
-  en: { done: "Copied", manual: "The phrase is selected, copy it with ⌘C or Ctrl+C" },
-};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-const langButtons = document.querySelectorAll("[data-lang]");
-function showLang() {
-  for (const button of langButtons) button.setAttribute("aria-pressed", button.dataset.lang === root.lang);
+// Текст сразу на двух языках: лишний скрывает CSS
+function say(element, ru, en = ru) {
+  element.replaceChildren(...[["ru", ru], ["en", en]].map(([lang, text]) => {
+    const span = document.createElement("span");
+    span.className = span.lang = lang;
+    span.textContent = text;
+    return span;
+  }));
 }
-for (const button of langButtons) {
+
+/* Язык */
+
+const search = $(".search input");
+function showLang() {
+  for (const button of $$("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === root.lang);
+  search.placeholder = search.dataset[root.lang];
+}
+for (const button of $$("[data-lang]")) {
   button.addEventListener("click", () => {
     root.lang = button.dataset.lang;
     try { localStorage.setItem("vocabulary-lang", root.lang); } catch {}
     showLang();
   });
 }
-showLang();
 
-for (const card of document.querySelectorAll(".card")) setUpCard(card);
+/* Поиск */
 
+const words = (text) => text.toLowerCase().replaceAll("ё", "е").match(/[\p{L}\p{N}]{2,}/gu) ?? [];
+
+// Слова равны, если совпадает начало: «двигает» и «двигать», «точка» и «точку»
+function same(typed, word) {
+  if (word.startsWith(typed)) return typed.length > 2 || word === typed;
+  const short = Math.min(typed.length, word.length);
+  if (short < 4) return typed.startsWith(word) && typed.length - word.length < 3;
+  let match = 0;
+  while (match < short && typed[match] === word[match]) match++;
+  return match >= (short === 4 ? 3 : Math.max(4, Math.floor(short * 0.7)));
+}
+
+const WEIGHTS = { names: 3, phrases: 2, parts: 1.5, what: 1 };
+const library = Object.entries(INDEX).map(([id, fields]) => ({
+  id,
+  names: fields.names.map((name) => words(name).join(" ")),
+  words: Object.entries(WEIGHTS).flatMap(([field, weight]) => fields[field].flatMap(words).map((word) => [word, weight])),
+}));
+
+function find(query) {
+  const typed = words(query);
+  const phrase = typed.join(" ");
+  const scores = new Map(library.map(({ id, names }) => [id, names.includes(phrase) ? 100 : names.some((name) => name.startsWith(phrase)) ? 10 : 0]));
+  for (const token of typed) {
+    const hits = library.map(({ id, words }) => [id, Math.max(0, ...words.filter(([word]) => same(token, word)).map(([, weight]) => weight))]);
+    const matched = hits.filter(([, weight]) => weight);
+    // Чем реже слово встречается в словаре, тем больше оно значит
+    for (const [id, weight] of matched) scores.set(id, scores.get(id) + weight * Math.log(1 + library.length / matched.length));
+  }
+  const ranked = [...scores].filter(([, score]) => typed.length && score).sort((a, b) => b[1] - a[1]);
+  return ranked.filter(([, score]) => score >= ranked[0][1] * 0.4).slice(0, 12).map(([id]) => id);
+}
+
+/* Страница: список подраздела, результаты поиска или одна карточка. Адрес — #id */
+
+const cards = new Map($$(".card", $("#store").content).map((card) => [card.id, card]));
+const links = new Map($$("nav a").map((link) => [link.hash.slice(1), link]));
+const heading = $("h1");
+const nothing = $(".nothing");
+let level = "all";
+let shownId = "";
+
+function render() {
+  const id = location.hash.slice(1);
+  const opened = cards.get(id);
+  const group = opened?.dataset.group ?? (links.has(id) ? id : links.keys().next().value);
+  const query = search.value.trim();
+
+  let list = [opened];
+  if (!opened) {
+    list = query ? find(query).map((found) => cards.get(found)) : [...cards.values()].filter((card) => card.dataset.group === group);
+    list = list.filter((card) => level === "all" || card.dataset.level === level);
+  }
+
+  for (const [name, link] of links) link.toggleAttribute("aria-current", name === group && (opened || !query));
+  links.get(group).closest("details").open = true;
+  if (opened) {
+    const back = document.createElement("a");
+    back.href = "#" + group;
+    if (query) say(back, "Назад к результатам", "Back to results");
+    else say(back, ...["ru", "en"].map((lang) => ({ ru: "Назад: ", en: "Back: " })[lang] + $("." + lang, links.get(group)).textContent));
+    heading.replaceChildren(back);
+  } else if (query) say(heading, "Нашлось: " + list.length, "Found: " + list.length);
+  else heading.replaceChildren(...links.get(group).cloneNode(true).childNodes);
+
+  $(".levels").hidden = Boolean(opened);
+  nothing.hidden = list.length > 0;
+  if (query) say(nothing, "Опишите иначе: как это выглядит или что делает. Или выберите раздел в меню.", "Try other words: what it looks like or what it does. Or pick a section in the menu.");
+  else say(nothing, "Здесь нет карточек этого уровня. Выберите другой уровень.", "No cards of this level here. Pick another level.");
+
+  const grid = $(".cards");
+  grid.classList.toggle("single", Boolean(opened));
+  grid.replaceChildren(...list);
+  for (const card of list) setUpCard(card);
+}
+
+addEventListener("hashchange", () => {
+  const before = cards.get(shownId);
+  shownId = location.hash.slice(1);
+  if ($("nav").matches(":popover-open")) $("nav").hidePopover();
+  render();
+  // Из карточки возвращаемся туда, откуда её открыли
+  if (before?.isConnected && !cards.has(shownId)) $(".more", before).focus();
+  else {
+    scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }
+});
+search.addEventListener("input", () => {
+  if (cards.has(location.hash.slice(1))) {
+    history.pushState(null, "", "#" + cards.get(location.hash.slice(1)).dataset.group);
+    shownId = "";
+  }
+  render();
+});
+for (const button of $$("[data-level]", $(".levels"))) {
+  button.setAttribute("aria-pressed", button.dataset.level === level);
+  button.addEventListener("click", () => {
+    level = button.dataset.level;
+    for (const other of $$("[data-level]", $(".levels"))) other.setAttribute("aria-pressed", other === button);
+    render();
+  });
+}
+
+/* Метки частей: расставляются вокруг примера сами, без пересечений */
+
+const ROW = 44;
+function placeTags(card) {
+  const stage = $(".stage", card);
+  const demo = $(".demo", card);
+  const box = demo.getBoundingClientRect();
+  if (!box.width) return;
+  if (stage.placedFor !== box.width) Object.assign(stage, { placedFor: box.width, above: 0, below: 0 });
+  const placed = { above: [], below: [] };
+
+  const jobs = [];
+  for (const tag of $$(".tag", stage)) {
+    const rect = $$("[data-is]", demo)
+      .filter((part) => part.dataset.is === tag.dataset.part)
+      .map((part) => part.getBoundingClientRect())
+      .find((rect) => rect.width && rect.height);
+    tag.classList.toggle("off", !rect);
+    if (!rect) continue;
+    const left = Math.max(0, rect.left - box.left);
+    const right = Math.min(box.width, rect.right - box.left);
+    jobs.push({ tag, left, right, top: rect.top - box.top, bottom: rect.bottom - box.top, width: $("button", tag).offsetWidth });
+  }
+  jobs.sort((a, b) => a.left + a.right - b.left - b.right);
+
+  for (const job of jobs) {
+    const toTop = job.top;
+    const toBottom = box.height - job.bottom;
+    const near = Math.abs(toTop - toBottom) < 4 ? (placed.above.length > placed.below.length ? "below" : "above") : toTop < toBottom ? "above" : "below";
+    job.side = job.tag.dataset.side ?? near;
+    const others = placed[job.side];
+    const fits = (spot) => others.every((other) => {
+      if (Math.abs(spot.at - other.at) < 10) return false;
+      if (spot.row === other.row) return spot.end + 6 <= other.start || other.end + 6 <= spot.start;
+      const [inner, outer] = spot.row < other.row ? [spot, other] : [other, spot];
+      return outer.at + 4 <= inner.start || inner.end + 4 <= outer.at;
+    });
+    const spots = [];
+    for (let row = 0; row < 6; row++) {
+      for (const along of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+        for (const shift of [0.5, 0.2, 0.8, 0.08, 0.92]) {
+          const at = job.left + (job.right - job.left) * along;
+          const start = Math.max(0, Math.min(box.width - job.width, at - job.width * shift));
+          spots.push({ row, at, start, end: start + job.width });
+        }
+      }
+    }
+    job.spot = spots.find(fits) ?? { ...spots[0], row: others.length };
+    others.push(job.spot);
+  }
+
+  // Строк не становится меньше, чтобы пример не прыгал, пока его двигают
+  for (const side of ["above", "below"]) stage[side] = Math.max(stage[side], ...placed[side].map((spot) => spot.row + 1));
+  const top = stage.above * ROW;
+  stage.style.paddingTop = top + "px";
+  stage.style.paddingBottom = stage.below * ROW + "px";
+  for (const { tag, side, spot, ...job } of jobs) {
+    const y = side === "above" ? top - (spot.row + 1) * ROW : top + box.height + 12 + spot.row * ROW;
+    const lead = side === "above" ? top + job.top - y - 32 : y - top - job.bottom;
+    tag.classList.toggle("above", side === "above");
+    const styles = { "--x": spot.start, "--y": y, "--at": spot.at - spot.start, "--lead": Math.max(0, lead), "--middle": spot.start + job.width / 2 };
+    for (const [name, value] of Object.entries(styles)) tag.style.setProperty(name, value + "px");
+  }
+}
+
+/* Карточка */
+
+let release = () => {};
+document.addEventListener("keydown", (event) => event.key === "Escape" && release());
+document.addEventListener("pointerdown", (event) => event.target.closest("[data-part], [data-is]") || release());
+
+// Помощники для примеров, описаны в src/README.md
+function makeKit(demo) {
+  const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
+  async function send(from, to, ru, en = ru, look = "") {
+    const packet = document.createElement("span");
+    packet.className = "packet " + look;
+    packet.ariaHidden = "true";
+    say(packet, ru, en);
+    demo.append(packet);
+    const box = demo.getBoundingClientRect();
+    const [start, end] = [from, to].map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { translate: `${rect.left + rect.width / 2 - box.left}px ${rect.top + rect.height / 2 - box.top}px` };
+    });
+    const duration = calm.matches ? 0 : 700;
+    packet.animate([start, end], { duration, easing: "ease-in-out", fill: "forwards" });
+    await wait(duration + 150);
+    packet.remove();
+  }
+  function run(button, action) {
+    let busy = false;
+    button.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      try { await action(); } finally { busy = false; }
+    });
+  }
+  return { say, wait, send, run, calm };
+}
+
+const ready = new WeakSet();
 function setUpCard(card) {
-  const stage = card.querySelector(".stage");
+  if (ready.has(card)) return;
+  ready.add(card);
+  const stage = $(".stage", card);
+  const demo = $(".demo", card);
+  const tags = $$(".tag", card);
+  const names = $$(".parts button", card);
 
-  // Метки на примере и названия в списке частей подсвечивают одну и ту же часть
-  const tags = card.querySelectorAll(".tag");
-  const names = card.querySelectorAll(".parts button");
   const point = (part, withTip) => {
     stage.dataset.hot = part ?? "";
-    for (const name of names) name.classList.toggle("hot", name.dataset.part === part);
-    for (const tag of tags) {
-      tag.classList.toggle("hot", tag.dataset.part === part);
-      tag.classList.toggle("open", Boolean(withTip) && tag.dataset.part === part);
-    }
+    for (const element of [...names, ...tags]) element.classList.toggle("hot", element.dataset.part === part);
+    for (const element of $$("[data-is]", demo)) element.classList.toggle("hot", element.dataset.is === part);
+    for (const tag of tags) tag.classList.toggle("open", Boolean(withTip) && tag.dataset.part === part);
+    release = part ? () => point() : () => {};
   };
   const listen = (element, withTip) => {
     const show = () => point(element.dataset.part, withTip);
-    const isMouse = (event) => event.pointerType === "mouse";
-    element.addEventListener("pointerenter", (event) => isMouse(event) && show());
-    element.addEventListener("pointerleave", (event) => isMouse(event) && point());
+    element.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && show());
+    element.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && point());
     element.addEventListener("focusin", show);
     element.addEventListener("focusout", () => point());
     element.addEventListener("click", show);
   };
   for (const tag of tags) listen(tag, true);
   for (const name of names) listen(name, false);
-  document.addEventListener("keydown", (event) => event.key === "Escape" && point());
-  document.addEventListener("pointerdown", (event) => event.target.closest("[data-part]") || point());
+  // Показали на часть примера — подсветилось её название
+  demo.addEventListener("pointerover", (event) => event.pointerType === "mouse" && point(event.target.closest("[data-is]")?.dataset.is));
+  demo.addEventListener("pointerleave", () => point());
 
-  // Настройки меняют пример и фразу для агента
-  const knobs = [...card.querySelectorAll(".knobs input")];
-  const update = DEMOS[card.id]?.(stage);
+  const knobs = $$(".knobs input, .knobs select", card);
+  const update = DEMOS[card.id](demo, makeKit(demo));
   const apply = () => {
-    for (const knob of knobs) if (knob.validity.valid && knob.value !== "") knob.dataset.ok = knob.value;
-    const values = Object.fromEntries(knobs.map((knob) => [knob.name, Number(knob.dataset.ok)]));
-    for (const slot of card.querySelectorAll("[data-knob]")) slot.textContent = values[slot.dataset.knob];
+    const values = Object.fromEntries(knobs.map((knob) => [knob.name, knob.type === "range" ? Number(knob.value) : knob.value]));
+    for (const slot of $$("[data-knob]", card)) slot.textContent = values[slot.dataset.knob];
     update?.(values);
   };
-  for (const knob of knobs) {
-    knob.addEventListener("input", apply);
-    knob.addEventListener("change", () => {
-      if (knob.value === "") knob.value = knob.dataset.ok;
-      knob.value = Math.round(Math.min(knob.max, Math.max(knob.min, knob.value)));
-      apply();
-    });
-  }
+  for (const knob of knobs) knob.addEventListener("input", apply);
   apply();
 
-  const status = card.querySelector(".say [role=status]");
-  card.querySelector(".copy").addEventListener("click", async () => {
-    const phrase = card.querySelector(`.say p .${root.lang}`);
-    let result = "done";
+  let waiting = false;
+  const place = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      waiting = false;
+      placeTags(card);
+    });
+  };
+  new ResizeObserver(place).observe(demo);
+  new MutationObserver(place).observe(demo, { subtree: true, childList: true, characterData: true, attributes: true });
+  for (const event of ["transitionend", "toggle", "scroll"]) demo.addEventListener(event, place, true);
+
+  const status = $(".say [role=status]", card);
+  $(".copy", card).addEventListener("click", async () => {
+    const phrase = $(".say p ." + root.lang, card);
     try {
       await navigator.clipboard.writeText(phrase.textContent);
+      say(status, "Скопировано", "Copied");
     } catch {
       getSelection().selectAllChildren(phrase);
-      result = "manual";
+      say(status, "Фраза выделена, скопируйте её: ⌘C или Ctrl+C", "The phrase is selected, copy it with ⌘C or Ctrl+C");
     }
-    status.textContent = COPIED[root.lang][result];
-    setTimeout(() => { status.textContent = ""; }, 4000);
+    setTimeout(() => status.replaceChildren(), 4000);
   });
 }
+
+showLang();
+shownId = location.hash.slice(1);
+render();
 </script>
 </body>
 </html>
