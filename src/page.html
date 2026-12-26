@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary</title>
+<style>/*STYLE*/</style>
+<script>
+  let saved = null;
+  try { saved = localStorage.getItem("vocabulary-lang"); } catch {}
+  document.documentElement.lang = saved ?? (navigator.language.startsWith("ru") ? "ru" : "en");
+</script>
+</head>
+<body>
+<header class="top">
+  <span class="name">Vocabulary</span>
+  <div class="langs" role="group" aria-label="Язык, language">
+    <button type="button" data-lang="ru" aria-label="RU, русский">RU</button>
+    <button type="button" data-lang="en" aria-label="EN, English">EN</button>
+  </div>
+</header>
+<div class="page">
+  <nav aria-label="Разделы, sections"><!--NAV--></nav>
+  <main><!--CARDS--></main>
+</div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

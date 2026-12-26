@@ -1,0 +1,192 @@
+:root {
+  --ink: #16203a;
+  --muted: #4c5672;
+  --border: #6b7690;
+  --surface: #eef1f6;
+  --point: #ffd23f;
+  --visual: #1d3fbb;
+  --logic: #6a2a78;
+  --backend: #0a5a46;
+  --design: #a8271c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1rem/1.5 "Golos Text", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+code { padding: 0 2px; border-radius: 4px; background: var(--surface); font: inherit; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--visual); outline-offset: 2px; }
+
+:root[lang="ru"] .en, :root[lang="en"] .ru { display: none; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Каркас страницы */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+.top :focus-visible { outline-color: var(--point); }
+.name { font-size: 1.25rem; font-weight: 700; }
+.langs { display: flex; gap: 4px; }
+.langs button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-weight: 600;
+}
+.langs button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+
+nav { display: none; }
+main { padding: 24px 16px 64px; }
+
+/* Карточка */
+
+.group { margin-bottom: 24px; color: var(--muted); font-size: 1.25rem; font-weight: 600; }
+.card { max-width: 960px; }
+.card h2 { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.card h3 { margin-bottom: 16px; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.aliases, .facts { color: var(--muted); }
+.what { max-width: 60ch; margin: 16px 0 24px; font-size: 1.25rem; line-height: 1.45; }
+
+/* Цветное поле с примером. Метка части: --x и --y — место, --t — доля ширины, --leader — длина выноски */
+
+.plate { margin: 0 -16px; padding: 40px 32px; background: var(--plate); color: #fff; }
+.stage { max-width: 720px; margin: 0 auto; }
+.tag { display: contents; --t: 0.5; }
+.tag button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: calc(var(--t) * -100%);
+  height: 32px;
+  padding: 0 8px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: var(--plate);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tag button::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--t) * 100% - 1px);
+  bottom: calc(100% + 2px);
+  width: 2px;
+  height: var(--leader);
+  background: #fff;
+}
+.tag.above button::before { bottom: auto; top: calc(100% + 2px); }
+.tag button:focus-visible { outline-color: var(--point); }
+.tag.hot button { border-color: var(--point); background: var(--point); color: var(--ink); }
+.tag.hot button::before { background: var(--point); }
+
+.tip {
+  --w: min(280px, 100%);
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: clamp(0px, var(--x) - 140px, 100% - var(--w));
+  top: calc(var(--y) + 40px);
+  width: var(--w);
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+/* Мостик, чтобы курсор мог перейти с метки на подсказку */
+.tip::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.tag.above .tip { top: auto; bottom: calc(100% - var(--y) + 8px); }
+.tag.above .tip::before { top: auto; bottom: -10px; }
+.tag.open .tip { display: block; }
+
+.knobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 0 -16px;
+  padding: 16px 16px 24px;
+  background: var(--surface);
+}
+.knobs p { width: 100%; font-weight: 700; }
+.knobs label { display: grid; gap: 4px; color: var(--muted); }
+.knobs input {
+  width: 88px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.columns { display: grid; gap: 40px; margin: 40px 0; }
+.list { display: grid; gap: 16px; }
+.list dt, .parts button { font-weight: 700; }
+.parts button {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline 2px var(--plate);
+  text-underline-offset: 4px;
+}
+.parts button.hot { background: var(--point); box-shadow: 0 0 0 4px var(--point); text-decoration: none; }
+
+.say { margin: 0 -16px 40px; padding: 24px 16px; background: var(--surface); }
+.say p { max-width: 60ch; font-size: 1.25rem; line-height: 1.5; }
+.say b { font-weight: 700; }
+.copy {
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.copy:hover { background: var(--plate); }
+.say [role="status"] { display: inline-block; margin: 8px 0 0 8px; }
+.sources { margin-top: 40px; color: var(--muted); }
+.sources a { overflow-wrap: anywhere; }
+
+@media (min-width: 720px) {
+  main { padding: 40px 40px 64px; }
+  .card h2 { font-size: 3rem; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .plate { margin: 0; padding: 40px 64px; border-radius: 12px 12px 0 0; }
+  .knobs { margin: 0; padding: 16px 24px 24px; border-radius: 0 0 12px 12px; }
+  .columns { grid-template-columns: 1fr 1fr; }
+  .say { margin: 0 0 40px; padding: 24px; border-radius: 12px; }
+}
+
+@media (min-width: 1024px) {
+  .page { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+  nav { display: block; padding: 40px 16px; background: var(--surface); }
+  nav h2 { padding: 0 8px; font-size: 1rem; font-weight: 700; }
+  nav h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--plate); }
+  nav a { display: block; margin-top: 4px; padding: 8px 8px 8px 28px; border-radius: 8px; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a[aria-current] { background: #fff; font-weight: 600; }
+  main { padding: 40px 64px 64px; }
+}

@@ -1,0 +1,11 @@
+# Порядок здесь — порядок в меню. Папка в src/terms называется так же, как id подраздела.
+
+[[sections]]
+id = "visual"
+ru = "Фронтенд: видимое"
+en = "Frontend: visible"
+
+[[sections.groups]]
+id = "controls"
+ru = "Элементы управления"
+en = "Controls"
