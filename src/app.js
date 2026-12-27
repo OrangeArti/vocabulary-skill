@@ -61,7 +61,7 @@ function find(query) {
     for (const [id, weight] of matched) scores.set(id, scores.get(id) + weight * Math.log(1 + library.length / matched.length));
   }
   const ranked = [...scores].filter(([, score]) => typed.length && score).sort((a, b) => b[1] - a[1]);
-  return ranked.filter(([, score]) => score >= ranked[0][1] * 0.4).slice(0, 12).map(([id]) => id);
+  return ranked.filter(([, score]) => score >= ranked[0][1] * 0.5).slice(0, 12).map(([id]) => id);
 }
 
 /* Страница: список подраздела, результаты поиска или одна карточка. Адрес — #id */
@@ -312,7 +312,13 @@ function setUpCard(card) {
     for (const slot of $$("[data-knob]", card)) slot.textContent = values[slot.dataset.knob];
     update?.(values);
   };
-  for (const knob of knobs) knob.addEventListener("input", apply);
+  for (const knob of knobs) {
+    knob.addEventListener("input", () => {
+      // Выбор из списка может перестроить пример целиком: метки расставляем заново
+      if (knob.type !== "range") stage.placedFor = 0;
+      apply();
+    });
+  }
   apply();
 
   let waiting = false;

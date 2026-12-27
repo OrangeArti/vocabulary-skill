@@ -100,7 +100,7 @@ html = '''
   <div class="words">
     <p class="headline" data-is="headline">[[Ужин за 15 минут|Dinner in 15 minutes]]</p>
     <p data-is="subheadline">[[Привезём продукты и рецепт|We bring food and a recipe]]</p>
-    <button type="button" class="btn" data-is="CTA">[[К меню|See menu]]</button>
+    <button type="button" class="btn" data-is="CTA">[[К меню|Menu]]</button>
   </div>
 </div>
 '''
@@ -126,7 +126,7 @@ const button = demo.querySelector("button");
 kit.run(button, async () => {
   kit.say(button, "Открыто", "Opened");
   await kit.wait(1000);
-  kit.say(button, "К меню", "See menu");
+  kit.say(button, "К меню", "Menu");
 });
 return (knobs) => {
   hero.dataset.layout = knobs.layout;

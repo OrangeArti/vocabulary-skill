@@ -28,7 +28,7 @@ en = "The place where the element finally stops."
 
 [[parts]]
 name = "overshoot"
-side = "below"
+side = "above"
 ru = "На сколько элемент проскочил цель. Чем больше damping, тем меньше."
 en = "How far the element goes past the target. More damping makes it smaller."
 

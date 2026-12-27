@@ -120,7 +120,9 @@ const draw = () => {
   links.forEach((link, index) => {
     if (index === now) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
-    link.dataset.is = index === now ? "active link" : index === other ? "toc link" : "";
+    if (index === now) link.dataset.is = "active link";
+    else if (index === other) link.dataset.is = "toc link";
+    else delete link.dataset.is;
   });
 };
 links.forEach((link, index) => link.addEventListener("click", (event) => {

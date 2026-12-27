@@ -175,4 +175,5 @@ def main():
     print("Всё в порядке")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -22,7 +22,6 @@ en = "The button that opens and closes the window."
 
 [[parts]]
 name = "arrow"
-side = "below"
 ru = "Стрелка. Показывает, к чему относится окошко."
 en = "The arrow. It shows what the window belongs to."
 

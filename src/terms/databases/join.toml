@@ -9,7 +9,7 @@ sources = [
 ]
 
 [what]
-ru = "Собирает строки из двух таблиц в одну по общему значению: к каждому заказу — имя клиента."
+ru = "Соединяет строки двух таблиц по общему значению: к каждому заказу — имя клиента."
 en = "Puts rows of two tables together by a shared value: next to each order, the name of its customer."
 
 [search]

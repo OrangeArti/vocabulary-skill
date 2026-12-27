@@ -90,10 +90,6 @@ en = "A menu in a strip at the top. Fewer sections fit there."
 html = '''
 <div class="app">
   <div class="side" role="navigation" aria-label="Sidebar">
-    <button type="button" class="item toggle" data-is="toggle" aria-expanded="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
-      <span class="hidden">[[Меню|Menu]]</span>
-    </button>
     <button type="button" class="item go" data-is="nav item">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>
       <span class="word">[[Чаты|Chats]]</span>
@@ -108,6 +104,10 @@ html = '''
     </button>
   </div>
   <div class="body" data-is="content">
+    <button type="button" class="item toggle" data-is="toggle" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      <span class="hidden">[[Меню|Menu]]</span>
+    </button>
     <b class="now" role="status">[[Задачи|Tasks]]</b>
     <span class="line"></span><span class="line"></span><span class="pic"></span>
   </div>
@@ -118,11 +118,12 @@ css = '''
 .side { flex: none; display: grid; align-content: start; gap: 4px; width: var(--w); padding: 8px; background: var(--surface); border-right: 1px solid var(--border); transition: width 0.2s; }
 .side.small { width: 52px; }
 .item { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: none; overflow: hidden; }
-.toggle { width: 36px; }
+.toggle { width: 36px; margin: -4px 0 -8px -8px; }
 .item[aria-current] { background: var(--visual); color: #fff; font-weight: 600; }
 .small .word { opacity: 0; }
 svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .body { flex: 1; min-width: 0; display: grid; align-content: start; gap: 12px; padding: 16px; }
+.pic { height: 52px; }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
 '''
 js = '''

@@ -95,7 +95,7 @@ html = '''
     </li>
     <li>
       <span class="sign"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></span>
-      <p>[[Везде|Anywhere]]</p>
+      <p>[[Везде|Synced]]</p>
     </li>
   </ul>
 </div>

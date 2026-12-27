@@ -104,7 +104,7 @@ h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
 
 /* Список: у соседних карточек выровнены название, пример и настройки */
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 24px; }
 .cards.single { display: block; max-width: 960px; }
 .card { min-width: 0; }
 .card h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; }

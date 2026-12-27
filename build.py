@@ -10,7 +10,7 @@ import re
 import sys
 import tomllib
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -89,7 +89,7 @@ def render_tag(card_id, number, part):
 
 
 def render_knob(knob):
-    title = f'{both(knob)}: <b data-knob="{knob["id"]}"></b>{" " + knob["unit"] if "unit" in knob else ""}'
+    title = f'{both(knob)}: <b data-knob="{knob["id"]}"></b>{"&nbsp;" + knob["unit"] if "unit" in knob else ""}'
     if "choices" in knob:
         options = "".join(f"<option>{html.escape(choice)}</option>" for choice in knob["choices"])
         return f'<label>{both(knob)}<select name="{knob["id"]}">{options}</select></label>'
@@ -100,7 +100,7 @@ def render_knob(knob):
 def source_name(url):
     """https://web.dev/articles/lcp → «web.dev: lcp»"""
     parsed = urlparse(url)
-    page = Path(parsed.path).name.removesuffix(".html")
+    page = unquote(Path(parsed.path).name.removesuffix(".html"))
     return parsed.hostname.removeprefix("www.") + (f": {page}" if page else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
 
 

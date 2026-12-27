@@ -10,7 +10,7 @@ en = "A column that points to a row in another table. The database makes sure th
 
 [search]
 ru = ["связать две таблицы", "заказ принадлежит клиенту", "что будет с заказами, если удалить клиента"]
-en = ["link two tables", "order belongs to a customer", "what happens to orders when a customer is deleted"]
+en = ["link two tables", "references another table", "order belongs to a customer", "what happens to orders when a customer is deleted"]
 
 [[parts]]
 name = "primary key"

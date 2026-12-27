@@ -105,11 +105,12 @@ css = '''
 .flower.two { left: 8px; bottom: 12px; width: 60px; }
 .frame { inset: 0; border: 8px dashed var(--c); outline: 4px solid var(--b); outline-offset: -12px; }
 .words { position: absolute; left: 50%; top: 42%; translate: -50% -50%; rotate: -5deg; padding: 4px 14px; background: #fff; color: #3b0764; line-height: 1; white-space: nowrap; box-shadow: 6px 6px 0 var(--a), -6px -6px 0 #1ec8a5; }
-.w1 { font: 900 2.75rem/1 Impact, "Arial Black", sans-serif; }
+.w1 { font: 900 min(2.75rem, 15cqi)/1 Impact, "Arial Black", sans-serif; }
 .w2 { font: italic 400 1.5rem/1 Georgia, serif; }
-.w3 { font: 400 2.25rem/1 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; }
+.w3 { font: 400 min(2.25rem, 12.5cqi)/1 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; }
 .calm { position: absolute; right: 18px; bottom: 16px; padding: 6px 14px; background: #3b0764; color: #fff; font-weight: 700; }
 .paint { display: block; margin: 12px 0 0 auto; }
+container-type: inline-size;
 '''
 js = '''
 const palettes = [["#ff2e88", "#ffd60a", "#5b21b6"], ["#ff5a1f", "#7ee0ff", "#0b3d91"], ["#19b36b", "#ffc2e2", "#8a1538"]];

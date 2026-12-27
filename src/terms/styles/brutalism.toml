@@ -103,7 +103,11 @@ const seen = (row, index) => row.cells[index].innerText;
 for (const head of heads) {
   head.addEventListener("click", () => {
     for (const other of heads) other.ariaPressed = other === head;
-    body.append(...[...body.rows].sort((a, b) => seen(a, head.dataset.sort).localeCompare(seen(b, head.dataset.sort))));
+    const rows = [...body.rows].sort((a, b) => seen(a, head.dataset.sort).localeCompare(seen(b, head.dataset.sort)));
+    body.append(...rows);
+    // Подпись держим у нижней ссылки, чтобы выноска не шла по остальным
+    for (const row of rows) delete row.querySelector(".link").dataset.is;
+    rows.at(-1).querySelector(".link").dataset.is = "default link";
   });
 }
 for (const link of demo.querySelectorAll(".link")) link.addEventListener("click", () => link.classList.add("seen"));

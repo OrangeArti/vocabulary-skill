@@ -28,7 +28,7 @@ en = "Links to the main sections, nav for short. On phones they often hide behin
 [[parts]]
 name = "action"
 ru = "Главная кнопка: войти, купить, записаться. Обычно одна."
-en = "The main button: sign in, buy, book. Usually there is just one."
+en = "The main button: log in, buy, book. Usually there is just one."
 
 [[options]]
 name = "static"
@@ -95,7 +95,7 @@ html = '''
       <button type="button" aria-current="true">[[Лампы|Lamps]]</button>
       <button type="button">[[Цены|Prices]]</button>
     </div>
-    <button type="button" class="btn" data-is="action">[[Войти|Sign in]]</button>
+    <button type="button" class="btn" data-is="action">[[Войти|Log in]]</button>
   </div>
   <div class="body">
     <p class="big">[[Прокрутите страницу|Scroll this page]]</p>
@@ -115,7 +115,7 @@ css = '''
   top: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   height: var(--height);
   padding: 0 10px;
   border-bottom: 1px solid #c6cedd;
@@ -124,7 +124,7 @@ css = '''
 .menu { display: flex; margin-right: auto; }
 .menu button { min-height: 28px; padding: 0 5px; border: 0; background: none; }
 .menu [aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 5px; }
-.btn { min-height: 28px; padding: 0 8px; }
+.btn { min-height: 28px; padding: 0 8px; white-space: nowrap; }
 .body { display: grid; gap: 10px; padding: 12px 10px; }
 .big { font-size: 1.125rem; font-weight: 800; }
 .pic { height: 64px; }
@@ -141,7 +141,7 @@ const enter = demo.querySelector(".btn");
 let inside = false;
 enter.addEventListener("click", () => {
   inside = !inside;
-  kit.say(enter, inside ? "Выйти" : "Войти", inside ? "Sign out" : "Sign in");
+  kit.say(enter, inside ? "Выйти" : "Войти", inside ? "Log out" : "Log in");
 });
 return (knobs) => {
   demo.style.setProperty("--height", knobs.height + "px");

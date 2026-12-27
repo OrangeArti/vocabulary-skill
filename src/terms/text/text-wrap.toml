@@ -59,7 +59,7 @@ ru = "Ширина"
 en = "Width"
 unit = "px"
 value = 200
-min = 140
+min = 172
 max = 208
 step = 4
 
@@ -81,9 +81,9 @@ en = "Splits words across lines with a hyphen."
 html = '''
 <div class="panel">
   <p class="rule mode"></p>
-  <p class="text live"><mark data-is="text-wrap">[[Как выбрать обувь для первых забегов зимой|How to pick shoes for long runs in cold rain]]</mark></p>
+  <p class="text live"><mark data-is="text-wrap">[[Как выбрать обувь для бега по снегу зимой|How to choose the right shoes for long walks]]</mark></p>
   <p class="rule">wrap</p>
-  <p class="text"><mark>[[Как выбрать обувь для первых забегов|How to pick shoes for long runs in cold]] <span data-is="orphan">[[зимой|rain]]</span></mark></p>
+  <p class="text"><mark>[[Как выбрать обувь для бега по снегу|How to choose the right shoes for long]] <span data-is="orphan">[[зимой|walks]]</span></mark></p>
 </div>
 '''
 css = '''

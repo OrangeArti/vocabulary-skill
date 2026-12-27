@@ -106,7 +106,7 @@ html = '''
 css = '''
 .panel { padding: 0 0 12px; overflow: hidden; font-size: 1.125rem; line-height: 2; }
 .panel p { padding: 0 16px; }
-.panel .address { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; background: var(--surface); font-size: 1rem; line-height: 40px; }
+.panel .address { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; background: var(--surface); font-size: 0.875rem; line-height: 40px; }
 a { position: relative; white-space: nowrap; border-radius: 3px; color: var(--visual); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: var(--thick); text-underline-offset: var(--gap); }
 a:hover { background: #dfe5f9; }
 a.visited { color: var(--logic); }

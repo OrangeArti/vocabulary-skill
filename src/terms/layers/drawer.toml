@@ -154,8 +154,6 @@ const close = () => {
   base.inert = false;
   box.close();
   opener.focus();
-  // Когда панель пропадает, transitionend не приходит, поэтому метки просим обновить сами
-  setTimeout(() => demo.dispatchEvent(new Event("toggle")), 300);
 };
 opener.addEventListener("click", () => {
   // До первого нажатия панель стоит открытой и не выезжает

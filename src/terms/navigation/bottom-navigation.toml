@@ -96,8 +96,8 @@ html = '''
   <div class="body"><b class="now" role="status"></b><span class="line"></span><span class="line short"></span></div>
   <div class="bar" role="navigation" aria-label="Bottom navigation">
     <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>[[Дом|Home]]</span></button>
-    <button type="button" data-is="active item" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>[[Поиск|Search]]</span></button>
-    <button type="button"><svg data-is="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><b class="count" data-is="badge">2</b><span data-is="label">[[Заказ|Cart]]</span></button>
+    <button type="button" data-is="active item" aria-current="page"><svg data-is="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>[[Поиск|Search]]</span></button>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><b class="count" data-is="badge">2</b><span data-is="label">[[Заказ|Cart]]</span></button>
     <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></svg><span>[[Моё|Saved]]</span></button>
     <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>[[Я|Me]]</span></button>
   </div>
@@ -106,7 +106,7 @@ html = '''
 css = '''
 .phone { display: flex; flex-direction: column; width: min(100%, 296px); height: 192px; margin: 0 auto; border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); }
 .body { flex: 1; display: grid; align-content: start; gap: 12px; padding: 16px; }
-.now { font-size: 1.25rem; }
+.now { font-size: 1rem; }
 .short { width: 60%; }
 .bar { display: flex; height: var(--h); border-top: 1px solid var(--border); }
 button { position: relative; flex: 1; min-width: 0; display: grid; align-content: center; justify-items: center; gap: 2px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 0.8125rem; line-height: 1.2; }
@@ -121,9 +121,12 @@ const pick = (picked) => {
   for (const item of items) {
     item.removeAttribute("aria-current");
     delete item.dataset.is;
+    delete item.querySelector("span").dataset.is;
   }
   picked.setAttribute("aria-current", "page");
   picked.dataset.is = "active item";
+  // Подпись показываем у другого раздела, чтобы метки не встали друг на друга
+  items[picked === items[2] ? 0 : 2].querySelector("span").dataset.is = "label";
   demo.querySelector(".now").replaceChildren(...picked.querySelector("span").cloneNode(true).childNodes);
 };
 for (const item of items) item.addEventListener("click", () => item.hidden || pick(item));

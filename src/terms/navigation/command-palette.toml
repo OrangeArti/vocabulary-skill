@@ -103,6 +103,7 @@ css = '''
 .box { align-self: start; padding: 8px; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
 .row { justify-content: center; }
 .note { font-size: 0.875rem; }
+.btn { padding: 0 10px; }
 ul { margin-top: 8px; }
 li { display: flex; justify-content: space-between; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; }
 li[aria-selected="true"] { background: var(--visual); color: #fff; font-weight: 600; }

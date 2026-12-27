@@ -66,7 +66,7 @@ en = "Read reports and lists from the replica and write to the primary. Right af
 
 [[confused]]
 name = "backup"
-ru = "Копия на момент в прошлом. Replica повторяет всё сразу, и случайное удаление тоже, поэтому backup она не заменяет."
+ru = "Копия, сделанная когда-то раньше. Replica повторяет всё сразу, и случайное удаление тоже, поэтому backup она не заменяет."
 en = "A copy from a moment in the past. A replica repeats everything at once, accidental deletes too, so it does not replace a backup."
 
 [[confused]]

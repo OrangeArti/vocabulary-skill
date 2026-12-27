@@ -32,7 +32,7 @@ en = "The parent with `display: flex`."
 
 [[parts]]
 name = "flex item"
-side = "above"
+side = "below"
 ru = "Прямой потомок контейнера. Может растягиваться и сжиматься."
 en = "A direct child of the container. It can grow and shrink."
 
@@ -99,7 +99,7 @@ html = '''
   <span class="axis across" data-is="main axis"></span>
   <span class="axis down" data-is="cross axis"></span>
   <div class="flex" data-is="flex container">
-    <span class="item a" data-is="flex item">1</span><span class="item b">2</span><span class="item c">3</span>
+    <span class="item a">1</span><span class="item b">2</span><span class="item c" data-is="flex item">3</span>
   </div>
 </div>
 '''

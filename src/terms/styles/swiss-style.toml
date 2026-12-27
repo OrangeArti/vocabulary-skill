@@ -104,7 +104,7 @@ css = '''
 .cols span { border-left: 1px solid rgb(255 255 255 / 0.6); }
 .cols span:nth-child(odd) { background: rgb(255 255 255 / 0.12); }
 .bare .cols { visibility: hidden; }
-.poster p { position: relative; padding-left: 5px; }
+.poster p { position: relative; padding: 0 5px; }
 .huge { grid-column: 1 / -1; align-self: start; font-size: clamp(3.25rem, 22cqi, 8rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; }
 .date { grid-column: 1 / var(--at); font-size: 1.25rem; font-weight: 700; line-height: 1; }
 .small { grid-column: var(--at) / -1; font-size: 0.8125rem; line-height: 1.3; }

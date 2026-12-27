@@ -13,7 +13,7 @@ en = "Several changes to a database treated as one: either all of them are saved
 
 [search]
 ru = ["деньги списались, но не пришли", "всё или ничего", "отменить, если что-то пошло не так", "данные сохранились наполовину"]
-en = ["money was taken but never arrived", "all or nothing", "undo if something fails", "data saved only halfway"]
+en = ["atomic operation", "money was taken but never arrived", "all or nothing", "undo if something fails", "data saved only halfway"]
 
 [[parts]]
 name = "begin"

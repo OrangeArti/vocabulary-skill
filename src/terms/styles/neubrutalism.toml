@@ -103,7 +103,7 @@ css = '''
 .ground { padding: 20px 28px 32px 20px; border: 1px solid #000; background: #fff4d6; color: #000; }
 .slab { position: relative; padding: 16px; border: var(--border) solid #000; background: var(--paint, #ffd60a); box-shadow: var(--shift) var(--shift) 0 #000; }
 .big { margin-bottom: 14px; font-size: 1.5rem; font-weight: 900; line-height: 1.05; }
-.row { gap: 12px; }
+.row { gap: max(12px, var(--shift) + 6px); }
 .hard { min-height: 44px; padding: 0 10px; border: var(--border) solid #000; background: #ff6fb5; font-weight: 800; box-shadow: var(--shift) var(--shift) 0 #000; }
 .hard.paint { background: #fff; }
 .hard:active, .hard.down { translate: var(--shift) var(--shift); box-shadow: 0 0 0 #000; }

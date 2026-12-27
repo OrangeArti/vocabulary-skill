@@ -32,7 +32,7 @@ en = "The lower limit. The size never goes below it."
 
 [[parts]]
 name = "result"
-side = "above"
+side = "below"
 ru = "Размер на текущей ширине экрана."
 en = "The size at the current screen width."
 
@@ -115,10 +115,10 @@ html = '''
   <span class="pin low" data-is="min"></span><span class="limit low" data-is="min"></span>
   <span class="pin mid" data-is="preferred"></span>
   <svg viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path class="whole"/><path class="slope" data-is="preferred"/></svg>
-  <span class="dot" data-is="result"></span>
+  <span class="dot"></span>
 </div>
-<div class="sample">[[Текст|Title]]</div>
 <p class="note" role="status"></p>
+<div class="sample"><span data-is="result">[[Текст|Title]]</span></div>
 '''
 css = '''
 .chart { position: relative; height: 96px; margin: 0 8px; }
@@ -133,7 +133,8 @@ path { fill: none; stroke: #fff; stroke-width: 3px; vector-effect: non-scaling-s
 .pin.mid { left: var(--mid); bottom: calc(var(--wanted) / 60 * 100%); }
 .dot { position: absolute; left: var(--left); bottom: calc(var(--size) / 60 * 100%); width: 16px; height: 16px; border: 3px solid var(--plate); border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #fff; translate: -50% 50%; }
 .sample { height: 64px; font-size: calc(var(--size) * 1px); font-weight: 800; line-height: 64px; text-align: center; }
-.note { text-align: center; }
+.sample span { display: inline-block; line-height: 1; }
+.note { margin-top: 12px; text-align: center; }
 '''
 js = '''
 const note = demo.querySelector(".note");
@@ -146,9 +147,10 @@ return ({ screen, speed, low, high }) => {
   slope.setAttribute("d", "M" + point(from, fit(from)) + "L" + point(to, fit(to)));
   whole.setAttribute("d", "M" + point(320, fit(320)) + "L" + point(from, fit(from)) + "L" + point(to, fit(to)) + "L" + point(1600, fit(1600)));
   const size = Math.round(fit(screen) * 10) / 10;
-  // Выноски держатся подальше от текущей точки
-  const mid = from + (to - from) * (screen > (from + to) / 2 ? 0.2 : 0.8);
-  const near = screen < 520 ? "30%" : "5%", far = screen > 1300 ? "70%" : "95%";
+  // Выноска к наклонному участку стоит ближе к середине, выноски к границам её обходят
+  const edge = (to - from) / 10;
+  const mid = Math.min(to - edge, Math.max(from + edge, 960));
+  const near = mid < 740 ? "60%" : "5%", far = mid > 1180 ? "40%" : "95%";
   const values = { near, far, size, low, high, left: (screen - 320) / 12.8 + "%", mid: (mid - 320) / 12.8 + "%", wanted: fit(mid) };
   for (const [name, value] of Object.entries(values)) demo.style.setProperty("--" + name, value);
   const vw = Math.round(screen * speed) / 100;

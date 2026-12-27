@@ -111,7 +111,6 @@ html = '''
 css = '''
 .grid {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   grid-template-rows: 44px;
@@ -120,11 +119,11 @@ css = '''
   margin: 6px;
 }
 .item { padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
-.item[aria-pressed="true"] { grid-column: span 2; background: #c9d4fb; }
+.item[aria-pressed="true"] { position: relative; z-index: 1; grid-column: span 2; background: #c9d4fb; }
 .mark { position: absolute; border-radius: 8px; pointer-events: none; }
 .column { grid-column: 1 / 2; inset: -6px; border: 2px dashed #fff; }
 .line-row { grid-row: 1 / 2; inset: -6px; border: 2px dashed #fff; }
-.space { z-index: -1; grid-column: 1 / 2; inset: 0 auto 0 100%; width: var(--gap); border-radius: 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
+.space { grid-column: 1 / 2; inset: 0 auto 0 100%; width: var(--gap); border-radius: 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
 .pin { position: absolute; width: 2px; height: 2px; top: -6px; right: 4px; pointer-events: none; }
 .pin.hot { outline: none; }
 .note { margin-top: 16px; text-align: center; }

@@ -53,7 +53,7 @@ ru = "Ширина"
 en = "Width"
 unit = "ch"
 value = 20
-min = 8
+min = 10
 max = 24
 
 [prompt]

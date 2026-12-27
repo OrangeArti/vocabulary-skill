@@ -28,7 +28,7 @@ en = "The line between steps. The finished part is filled in."
 
 [[parts]]
 name = "current"
-side = "above"
+side = "below"
 ru = "Шаг, на котором вы сейчас."
 en = "The step you are on now."
 
@@ -96,8 +96,8 @@ html = '''
   <ol><li><span data-is="completed"></span><span data-is="connector"></span></li><li data-is="current"></li><li data-is="upcoming"></li></ol>
   <p class="hidden now" role="status"></p>
   <div class="buttons">
-    <button type="button" class="btn ghost">[[Назад|Back]]</button>
-    <button type="button" class="btn">[[Дальше|Next]]</button>
+    <button type="button" class="btn ghost"><span class="hidden">[[Назад|Back]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg></button>
+    <button type="button" class="btn"><span class="hidden">[[Дальше|Next]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg></button>
   </div>
 </div>
 '''
@@ -111,16 +111,21 @@ li:last-child { flex: none; }
 .current .dot { border-color: var(--visual); color: var(--visual); box-shadow: 0 0 0 4px #c9d3f7; }
 .step { flex: none; display: grid; justify-content: center; align-content: start; gap: 4px; width: 32px; }
 .dot { justify-self: center; }
+li:first-child .step { justify-content: start; }
+li:first-child .dot { justify-self: start; }
+li:last-child .step { justify-content: end; }
+li:last-child .dot { justify-self: end; }
 .word { font-weight: 600; white-space: nowrap; }
 .rail { flex: 1; min-width: 6px; height: 4px; margin-top: 14px; background: #c6cedd; }
 .rail.done { background: var(--visual); }
 svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; }
 .buttons { display: flex; justify-content: space-between; }
-.btn.ghost { padding: 0 10px; }
+.btn { display: grid; place-items: center; padding: 0 8px; }
 '''
 js = '''
 const NAMES = [["корзина", "cart"], ["адрес", "address"], ["доставка", "delivery"], ["оплата", "payment"], ["проверка", "review"]];
 const list = demo.querySelector("ol");
+const [back, next] = demo.querySelectorAll("button");
 let step = 2, steps = 4;
 const draw = () => {
   const [ru, en] = step === steps ? ["готово", "done"] : NAMES[step - 1];
@@ -157,8 +162,13 @@ const draw = () => {
 const go = (to) => {
   step = Math.max(1, Math.min(steps, to));
   draw();
+  // На краях одной из кнопок нет: фокус уходит на соседнюю
+  if (step === 1 && document.activeElement === back) next.focus();
+  if (step === steps && document.activeElement === next) back.focus();
+  back.style.visibility = step === 1 ? "hidden" : "";
+  next.style.visibility = step === steps ? "hidden" : "";
 };
-demo.querySelector(".ghost").addEventListener("click", () => go(step - 1));
-demo.querySelector(".btn:not(.ghost)").addEventListener("click", () => go(step + 1));
+back.addEventListener("click", () => go(step - 1));
+next.addEventListener("click", () => go(step + 1));
 return (knobs) => { steps = knobs.steps; go(step); };
 '''

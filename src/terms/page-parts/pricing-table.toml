@@ -110,11 +110,11 @@ container-type: inline-size;
 .period button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 99px; background: none; font-size: 0.875rem; font-weight: 600; }
 .period [aria-pressed="true"] { background: var(--ink); color: #fff; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.plan { position: relative; padding: 14px 10px 10px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.4; }
+.plan { position: relative; padding: 14px 8px 10px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.4; }
 .best { background: #fff3c4; box-shadow: 0 0 0 3px var(--point); }
 .badge { position: absolute; right: 8px; top: -10px; padding: 0 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 600; line-height: 20px; }
-.price { margin: 2px 0; }
-.sum { font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.price { margin: 2px 0; white-space: nowrap; }
+.sum { font-size: 1.375rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .btn { width: 100%; min-height: 32px; margin: 4px 0 8px; padding: 0 4px; }
 .btn[aria-pressed="true"] { border-color: #0a5a46; background: #0a5a46; }
 .third { display: none; }
