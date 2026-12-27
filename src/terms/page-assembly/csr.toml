@@ -1,0 +1,119 @@
+term = "CSR"
+level = "base"
+kind = "standard"
+aliases = ["client-side rendering"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/CSR",
+  "https://web.dev/articles/rendering-on-the-web",
+]
+
+[what]
+ru = "Страницу собирает сам браузер. Сервер отдаёт почти пустой HTML и JavaScript, а содержимое появляется, когда скрипт отработал."
+en = "The browser builds the page itself. The server sends almost empty HTML plus JavaScript, and the content shows up once the script has run."
+
+[search]
+ru = ["белый экран при загрузке", "страница собирается в браузере", "поисковик видит пустую страницу", "приложение на react без сервера"]
+en = ["white screen while loading", "page is built in the browser", "search engine sees an empty page"]
+
+[[parts]]
+name = "server"
+ru = "Только раздаёт готовые файлы. Содержимого страницы не знает."
+en = "It only hands out ready files. It knows nothing about the content."
+
+[[parts]]
+name = "browser"
+ru = "Скачивает JavaScript, запускает его и сам рисует страницу. До этого человек видит пустоту."
+en = "It downloads the JavaScript, runs it and draws the page itself. Until then, people see nothing."
+
+[[parts]]
+name = "empty HTML"
+ru = "Всё, что пришло с сервера: пустой контейнер. Его заполнит скрипт."
+en = "All that came from the server: an empty container for the script to fill."
+
+[[options]]
+name = "bundle"
+ru = "Файл со всем кодом приложения. Чем он больше, тем дольше пустой экран. Размер считают в KB."
+en = "The file with all the app code. The larger it is, the longer the screen stays empty. Measured in KB."
+
+[[options]]
+name = "code splitting"
+ru = "Bundle делят на части и грузят только то, что нужно этой странице."
+en = "The bundle is split into parts, and only what this page needs is loaded."
+
+[[options]]
+name = "skeleton"
+ru = "Серые заглушки на месте будущего содержимого, пока оно грузится."
+en = "Gray placeholders where the content will be while it loads."
+
+[[knobs]]
+id = "js"
+ru = "Размер JS"
+en = "JS size"
+unit = "KB"
+value = 500
+min = 50
+max = 2000
+step = 50
+
+[prompt]
+ru = "Личный кабинет сделай с CSR: поисковикам он не нужен. Первую загрузку JS держи в пределах {js} KB, остальное грузи через code splitting. Пока грузится, показывай skeleton, а не белый экран."
+en = "Build the account area with CSR: search engines do not need it. Keep the first JS load within {js} KB and bring in the rest with code splitting. Show a skeleton while it loads, not a white screen."
+
+[[confused]]
+name = "SSR"
+ru = "Наоборот: HTML с содержимым собирает сервер, и текст виден до загрузки JavaScript."
+en = "The other way round: the server builds HTML with the content, so the text is visible before the JavaScript loads."
+
+[[confused]]
+name = "SPA"
+ru = "Про переходы без перезагрузки, а CSR — про то, где собирается HTML. SPA бывает и с SSR."
+en = "SPA is about moving around without a reload, CSR is about where the HTML is built. An SPA can use SSR too."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="server">[[Сервер|Server]]</div>
+    <div class="win" data-is="browser">
+      <span class="bar"><span></span></span>
+      <div class="built"><b>[[Кабинет|Account]]</b><span class="line"></span><span class="line"></span></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Открыть|Open]]</button>
+    <p class="note" role="status">[[Пока пусто|Empty so far]]</p>
+  </div>
+  <code class="source" data-is="empty HTML">&lt;div id="root"&gt;&lt;/div&gt;</code>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.win { flex: 1; max-width: 240px; height: 96px; }
+.bar { display: block; height: 4px; }
+.bar span { display: block; width: 0; height: 100%; background: var(--plate); }
+.built { display: grid; gap: 8px; padding: 4px 12px; visibility: hidden; }
+.done .built { visibility: visible; }
+.row { flex-wrap: nowrap; }
+.note { min-height: 48px; align-content: center; line-height: 1.25; }
+.source { justify-self: start; padding: 4px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+'''
+js = '''
+const server = demo.querySelector(".node");
+const win = demo.querySelector(".win");
+const note = demo.querySelector(".note");
+let size = 0;
+kit.run(demo.querySelector("button"), async () => {
+  win.classList.remove("done");
+  kit.say(note, "Белый экран", "White screen");
+  await kit.send(server, win, "HTML");
+  kit.say(note, "HTML пришёл, но он пустой", "HTML is here, but it is empty");
+  await kit.send(server, win, "JS");
+  kit.say(note, "Грузится " + size + " KB кода", "Loading " + size + " KB of code");
+  demo.querySelector(".bar span").animate([{ width: "0" }, { width: "100%" }], size * 1.5);
+  await kit.wait(size * 1.5);
+  win.classList.add("done");
+  kit.say(note, "JS собрал страницу", "JS has built the page");
+});
+return (knobs) => { size = knobs.js; };
+'''

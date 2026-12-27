@@ -1,0 +1,134 @@
+term = "Error state"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.nngroup.com/articles/error-message-guidelines/",
+]
+
+[what]
+ru = "Что показать, когда не получилось: что случилось простыми словами и как это исправить."
+en = "What to show when something failed: what happened in plain words and how to fix it."
+
+[search]
+ru = ["что-то пошло не так", "экран ошибки с кнопкой повторить", "не удалось загрузить"]
+en = ["something went wrong screen", "failed to load with a retry button"]
+
+[[parts]]
+name = "icon"
+ru = "Знак, что это ошибка. Одного цвета мало: его видят не все."
+en = "A sign that this is an error. Color alone is not enough: not everyone sees it."
+
+[[parts]]
+name = "message"
+ru = "Что случилось. По-человечески, без кода ошибки."
+en = "What happened. In human words, with no error code."
+
+[[parts]]
+name = "next step"
+side = "below"
+ru = "Что человеку сделать."
+en = "What the person can do."
+
+[[parts]]
+name = "retry"
+side = "below"
+ru = "Кнопка, которая пробует ещё раз."
+en = "The button that tries again."
+
+[[options]]
+name = "inline"
+ru = "Ошибка у одного поля. Текст стоит прямо под ним."
+en = "An error in one field. The text sits right below it."
+
+[[options]]
+name = "section"
+ru = "Не загрузился один блок. Остальная страница работает."
+en = "One block did not load. The rest of the page works."
+
+[[options]]
+name = "full page"
+ru = "Не открылась вся страница: 404 или 500."
+en = "The whole page did not open: 404 or 500."
+
+[[options]]
+name = "error code"
+ru = "Нужен поддержке. Показывайте мелко или по кнопке."
+en = "Support needs it. Show it small or behind a button."
+
+[[options]]
+name = "keep input"
+ru = "Всё, что человек ввёл, остаётся на месте."
+en = "Everything the person typed stays in place."
+
+[prompt]
+ru = "Сделай error state для блока заказов: icon, message «Заказы не загрузились», next step «Проверьте интернет» и retry. Остальная страница работает. Код ошибки пиши в журнал, а человеку не показывай."
+en = "Build an error state for the orders block: icon, message “Orders did not load”, next step “Check your connection” and a retry button. The rest of the page keeps working. Log the error code and do not show it to the person."
+
+[[confused]]
+name = "empty state"
+ru = "Ошибки нет, просто ещё нет данных."
+en = "There is no error, just no data yet."
+
+[[confused]]
+name = "toast"
+ru = "Короткое сообщение, которое само исчезает. Для важной ошибки не годится: его легко пропустить."
+en = "A short message that goes away by itself. Bad for an important error: it is easy to miss."
+
+[[confused]]
+name = "validation"
+ru = "Проверка введённого: «в адресе нет @». Ошибается человек, а не система."
+en = "A check of what was typed: “the email has no @”. The person slipped, not the system."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="bad">
+    <span class="sign" data-is="icon"><svg viewBox="0 0 16 16" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l6.500 11.500h-13zM8 6.500v3M8 11.500v.010"/></svg></span>
+    <b data-is="message">[[Заказы не загрузились|Orders did not load]]</b>
+    <p class="step" role="status" data-is="next step">[[Проверьте интернет|Check your connection]]</p>
+    <div class="ends">
+      <button type="button" class="btn" data-is="retry">[[Ещё раз|Retry]]</button>
+      <label><input type="checkbox" id="error-state-online"> [[Есть сеть|Online]]</label>
+    </div>
+  </div>
+  <div class="good" hidden>
+    <b>[[Заказы загрузились|Orders loaded]]</b>
+    <span class="line"></span><span class="line"></span><span class="line"></span>
+    <button type="button" class="btn ghost">[[Сломать снова|Break it again]]</button>
+  </div>
+</div>
+'''
+css = '''
+.panel { display: grid; max-width: 340px; min-height: 184px; margin: 0 auto; }
+.bad { display: grid; justify-items: center; align-content: center; gap: 4px; text-align: center; }
+.sign { color: var(--design); }
+.sign svg { display: block; }
+.step { width: 100%; color: var(--muted); }
+.ends { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; }
+.btn { padding: 0 12px; }
+label { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--plate); }
+.good { display: grid; justify-items: start; align-content: center; gap: 14px; }
+'''
+js = '''
+const [bad, good] = demo.querySelector(".panel").children;
+const [retry, again] = demo.querySelectorAll("button");
+const online = demo.querySelector("input");
+const step = demo.querySelector(".step");
+const show = (works) => {
+  bad.hidden = works;
+  good.hidden = !works;
+  (works ? again : retry).focus();
+};
+kit.run(retry, async () => {
+  kit.say(step, "Пробуем ещё раз…", "Trying again…");
+  await kit.wait(700);
+  if (online.checked) show(true);
+  else kit.say(step, "Интернета всё ещё нет", "Still no connection");
+});
+again.addEventListener("click", () => {
+  online.checked = false;
+  kit.say(step, "Проверьте интернет", "Check your connection");
+  show(false);
+});
+'''

@@ -1,0 +1,142 @@
+term = "Pricing table"
+level = "base"
+kind = "standard"
+aliases = ["pricing section", "pricing plans"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/examples/pricing/",
+  "https://docs.stripe.com/payments/checkout/pricing-table",
+]
+
+[what]
+ru = "Блок, где тарифы стоят рядом. У каждого цена, что входит и кнопка. Помогает сравнить и выбрать."
+en = "A section with plans side by side: price, what is included and a button for each. It helps people compare and choose."
+
+[search]
+ru = ["таблица с тарифами", "блок с ценами", "переключатель месяц и год", "выделить выгодный тариф"]
+en = ["plans and prices side by side", "monthly or yearly switch", "highlight the best plan"]
+
+[[parts]]
+name = "billing toggle"
+ru = "Переключатель периода: платить за месяц или за год."
+en = "The period switch: pay monthly or yearly."
+
+[[parts]]
+name = "price"
+side = "above"
+ru = "Цена и период. Если показана цена за месяц, а платят сразу за год, об этом пишут рядом."
+en = "The price and the period. If the price is monthly but the year is paid up front, say so next to it."
+
+[[parts]]
+name = "features"
+side = "below"
+ru = "Что входит в тариф. Порядок строк одинаковый у всех, чтобы легко сравнивать."
+en = "What the plan includes. Lines go in the same order in every plan, so they are easy to compare."
+
+[[parts]]
+name = "highlighted plan"
+side = "below"
+ru = "Тариф, который советуют. Его выделяют цветом, рамкой или пометкой."
+en = "The plan you recommend. It gets a color, a border or a badge."
+
+[[options]]
+name = "tiers"
+ru = "Число тарифов. Часто три: больше трудно сравнить на одном экране."
+en = "The number of plans. Often three: more are hard to compare on one screen."
+
+[[options]]
+name = "discount"
+ru = "Скидка за год, например `−20%`. Пишут прямо на переключателе."
+en = "The yearly discount, such as `−20%`. Written right on the switch."
+
+[[options]]
+name = "badge"
+ru = "Пометка на тарифе: «Популярный», «Выгодный»."
+en = "A label on a plan: “Popular”, “Best value”."
+
+[[options]]
+name = "comparison table"
+ru = "Полная таблица отличий под карточками, строка за строкой."
+en = "A full table of differences under the cards, line by line."
+
+[[options]]
+name = "custom plan"
+ru = "Тариф для крупных клиентов без цены, с кнопкой «Связаться с нами»."
+en = "A plan for large clients with no price and a “Contact us” button."
+
+[prompt]
+ru = "Сделай pricing table на три тарифа. Сверху billing toggle «Месяц / Год, −20%», цены меняются сразу. Средний тариф выдели и подпиши «Выгодно». В карточке: название, цена, список features, кнопка. На телефоне карточки идут друг под другом."
+en = "Build a pricing table with three plans. Put a “Monthly / Yearly, −20%” billing toggle on top and update prices at once. Highlight the middle plan and label it “Best value”. Each card has a name, price, features and a button. Stack the cards on phones."
+
+[[confused]]
+name = "table"
+ru = "Таблица данных со строками и столбцами. Pricing table чаще собран из карточек."
+en = "A data table with rows and columns. A pricing table is usually made of cards."
+
+[[confused]]
+name = "paywall"
+ru = "Преграда: дальше нельзя без оплаты. Pricing table только показывает цены."
+en = "A barrier: you cannot go on without paying. A pricing table only shows prices."
+
+[demo]
+html = '''
+<div class="period" data-is="billing toggle">
+  <button type="button" aria-pressed="true">[[Месяц|Month]]</button>
+  <button type="button" aria-pressed="false">[[Год −20%|Year −20%]]</button>
+</div>
+<div class="plans">
+  <div class="plan">
+    <b>Start</b>
+    <p class="price" data-is="price"><span class="sum" data-month="10">$10</span> <span class="span">[[/ мес|/ mo]]</span></p>
+    <button type="button" class="btn" aria-pressed="false">[[Выбрать|Choose]]</button>
+    <p data-is="features">[[3 проекта|3 projects]]<br>[[1 человек|1 person]]</p>
+  </div>
+  <div class="plan best" data-is="highlighted plan">
+    <b>Team</b> <span class="badge">[[Выгодно|Best value]]</span>
+    <p class="price"><span class="sum" data-month="25">$25</span> <span class="span">[[/ мес|/ mo]]</span></p>
+    <button type="button" class="btn" aria-pressed="false">[[Выбрать|Choose]]</button>
+    <p>[[30 проектов|30 projects]]<br>[[5 человек|5 people]]</p>
+  </div>
+  <div class="plan third">
+    <b>Pro</b>
+    <p class="price"><span class="sum" data-month="60">$60</span> <span class="span">[[/ мес|/ mo]]</span></p>
+    <button type="button" class="btn" aria-pressed="false">[[Выбрать|Choose]]</button>
+    <p>[[Без лимита|No limits]]<br>[[20 человек|20 people]]</p>
+  </div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.period { display: flex; width: fit-content; margin: 0 0 16px auto; padding: 3px; border-radius: 99px; background: #fff; color: var(--ink); }
+.period button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 99px; background: none; font-size: 0.875rem; font-weight: 600; }
+.period [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.plan { position: relative; padding: 14px 10px 10px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.4; }
+.best { background: #fff3c4; box-shadow: 0 0 0 3px var(--point); }
+.badge { position: absolute; right: 8px; top: -10px; padding: 0 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 600; line-height: 20px; }
+.price { margin: 2px 0; }
+.sum { font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.btn { width: 100%; min-height: 32px; margin: 4px 0 8px; padding: 0 4px; }
+.btn[aria-pressed="true"] { border-color: #0a5a46; background: #0a5a46; }
+.third { display: none; }
+@container (min-width: 440px) {
+  .plans { grid-template-columns: repeat(3, 1fr); }
+  .third { display: block; }
+}
+'''
+js = '''
+const periods = [...demo.querySelectorAll(".period button")];
+periods.forEach((button, year) => button.addEventListener("click", () => {
+  for (const other of periods) other.setAttribute("aria-pressed", other === button);
+  for (const sum of demo.querySelectorAll(".sum")) sum.textContent = "$" + (year ? sum.dataset.month * 48 / 5 : sum.dataset.month);
+  for (const span of demo.querySelectorAll(".span")) kit.say(span, ...(year ? ["/ год", "/ yr"] : ["/ мес", "/ mo"]));
+}));
+const picks = [...demo.querySelectorAll(".btn")];
+for (const pick of picks) {
+  pick.addEventListener("click", () => {
+    for (const other of picks) {
+      other.setAttribute("aria-pressed", other === pick);
+      kit.say(other, other === pick ? "Выбран" : "Выбрать", other === pick ? "Chosen" : "Choose");
+    }
+  });
+}
+'''

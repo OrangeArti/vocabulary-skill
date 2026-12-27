@@ -1,0 +1,124 @@
+term = "API versioning"
+level = "advanced"
+kind = "standard"
+aliases = ["API version", "versioned API"]
+sources = [
+  "https://docs.stripe.com/api/versioning",
+  "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
+]
+
+[what]
+ru = "Старый и новый вариант API работают рядом. Приложения, которые ещё не обновились, не ломаются."
+en = "The old and the new variant of an API run side by side, so apps that have not been updated keep working."
+
+[search]
+ru = ["изменить API и ничего не сломать", "v1 и v2 в адресе", "старое приложение перестало работать"]
+en = ["change an API without breaking apps", "v1 and v2 in the address", "old app stopped working"]
+
+[[parts]]
+name = "version"
+ru = "Номер варианта. Приложение само говорит, с каким умеет работать."
+en = "The number of the variant. The app says which one it can work with."
+
+[[parts]]
+name = "old client"
+ru = "Приложение, которое не обновляли. Ждёт прежний ответ."
+en = "An app nobody has updated. It expects the old answer."
+
+[[parts]]
+name = "new client"
+ru = "Приложение, которое уже знает новый ответ."
+en = "An app that already knows the new answer."
+
+[[options]]
+name = "URL path"
+ru = "Версия в адресе: `/v1/users`. Её сразу видно."
+en = "The version is in the address: `/v1/users`. Easy to see."
+
+[[options]]
+name = "header"
+ru = "Версия в служебной строке запроса. GitHub использует `X-GitHub-Api-Version`, Stripe — `Stripe-Version`."
+en = "The version is in a request header. GitHub uses `X-GitHub-Api-Version`, Stripe uses `Stripe-Version`."
+
+[[options]]
+name = "date version"
+ru = "Вместо номера — дата выпуска, например `2026-03-10` у GitHub."
+en = "A release date instead of a number, such as `2026-03-10` at GitHub."
+
+[[options]]
+name = "breaking change"
+ru = "Правка, которая ломает старые приложения: убрали или переименовали поле, сменили его тип. Для неё нужна новая версия."
+en = "A change that breaks old apps: a field is removed, renamed or gets another type. It needs a new version."
+
+[[options]]
+name = "deprecation"
+ru = "Объявление, что версию скоро отключат. GitHub, например, поддерживает прежнюю ещё не меньше 24 месяцев."
+en = "A notice that a version will be switched off. GitHub, for example, supports the previous one for at least 24 more months."
+
+[prompt]
+ru = "Выпусти новый формат ответа как `/v2/users`, а `/v1/users` оставь без изменений. Новые необязательные поля добавляй без новой версии. Считай запросы к v1, чтобы понять, когда её можно отключить."
+en = "Ship the new response format as `/v2/users` and leave `/v1/users` as it is. Add new optional fields without a new version. Count requests to v1 so we know when it can be switched off."
+
+[[confused]]
+name = "semantic versioning"
+ru = "Правило нумерации выпусков программы: `2.4.1`. Версия API говорит только о формате запросов и ответов."
+en = "A rule for numbering software releases: `2.4.1`. An API version is only about the format of requests and answers."
+
+[[confused]]
+name = "migration"
+ru = "Изменение структуры базы данных. Его можно сделать, не меняя API."
+en = "A change to the structure of a database. You can make it without changing the API."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <div class="panel old" data-is="old client">
+      <p><b data-is="version">/v1</b>/users/7</p>
+      <p class="data"></p>
+      <div class="screen">[[Старое приложение|Old app]]<b class="hello"></b></div>
+    </div>
+    <div class="panel" data-is="new client">
+      <p><b data-is="version">/v2</b>/users/7</p>
+      <p class="data">{ "first": "Anna" }</p>
+      <div class="screen">[[Новое приложение|New app]]<b class="hello">[[Привет, Anna|Hi, Anna]]</b></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" aria-pressed="true">[[Держать обе|Keep both]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Изменить v1|Change v1]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Отключить v1|Remove v1]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.panel { display: grid; gap: 4px; align-content: space-between; padding: 8px; font-size: 0.875rem; line-height: 1.35; }
+.data { color: var(--muted); }
+.screen { padding: 6px 4px; border-radius: 6px; background: var(--surface); }
+.hello { display: block; margin-top: 4px; font-size: 1rem; overflow-wrap: anywhere; }
+.broken .old .screen { background: #ffd9d2; }
+.btn { padding: 0 10px; }
+[aria-pressed="true"] { background: var(--point); }
+.note { min-height: 48px; }
+'''
+js = '''
+const [data, screen] = demo.querySelectorAll(".old .data, .old .hello");
+const buttons = [...demo.querySelectorAll("button")];
+const cases = [
+  ['{ "name": "Anna" }', "Привет, Anna", "Hi, Anna", "Обе версии работают, никто не сломался", "Both versions work and nobody is broken"],
+  ['{ "first": "Anna" }', "Привет, undefined", "Hi, undefined", "Старое приложение ищет name, а поля больше нет", "The old app looks for name, but the field is gone"],
+  ["404 Not Found", "Ошибка", "Error", "Старому приложению больше некуда обращаться", "The old app has nowhere to turn"],
+];
+const draw = (index) => {
+  const [answer, ru, en, noteRu, noteEn] = cases[index];
+  data.textContent = answer;
+  kit.say(screen, ru, en);
+  kit.say(demo.querySelector(".note"), noteRu, noteEn);
+  demo.firstElementChild.classList.toggle("broken", index > 0);
+  buttons.forEach((button, at) => button.setAttribute("aria-pressed", at === index));
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => draw(index)));
+draw(0);
+'''

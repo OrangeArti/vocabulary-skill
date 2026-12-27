@@ -1,0 +1,128 @@
+term = "Breadcrumbs"
+level = "base"
+kind = "standard"
+aliases = ["breadcrumb", "breadcrumb trail"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+  "https://www.nngroup.com/articles/breadcrumbs/",
+]
+
+[what]
+ru = "Строка с путём от главной до текущей страницы. Показывает, где вы, и позволяет вернуться на любой уровень выше."
+en = "A line with the path from the home page to the current one. It shows where you are and lets you go up to any level."
+
+[search]
+ru = ["хлебные крошки", "путь к странице сверху", "главная слеш каталог слеш товар", "вернуться на раздел выше"]
+en = ["path at the top of the page", "home slash category slash item", "go up one level"]
+
+[[parts]]
+name = "link"
+ru = "Ссылка на один из уровней выше."
+en = "A link to one of the levels above."
+
+[[parts]]
+name = "separator"
+side = "above"
+ru = "Знак между уровнями. От программ чтения с экрана его прячут."
+en = "The sign between levels. It is hidden from screen readers."
+
+[[parts]]
+name = "current page"
+ru = "Страница, которая открыта сейчас. Стоит последней, обычно без ссылки."
+en = "The page that is open now. It comes last, usually without a link."
+
+[[options]]
+name = "separator"
+ru = "Обычно `/` или `›`."
+en = "Usually `/` or `›`."
+
+[[options]]
+name = "ellipsis"
+ru = "Длинный путь сокращают: часть уровней прячут за `…`."
+en = "A long path is shortened: some levels hide behind `…`."
+
+[[options]]
+name = "mobile"
+ru = "На телефоне часто оставляют только ссылку на уровень выше."
+en = "On phones it is common to keep only the link one level up."
+
+[[options]]
+name = "aria-current"
+ru = "`aria-current=\"page\"` отмечает текущую страницу для программ чтения с экрана."
+en = "`aria-current=\"page\"` marks the current page for screen readers."
+
+[[knobs]]
+id = "separator"
+ru = "Разделитель"
+en = "Separator"
+choices = ["/", "›", "→"]
+
+[prompt]
+ru = "Добавь breadcrumbs над заголовком: главная, раздел, текущая страница. Разделитель {separator}, текущая страница без ссылки и с aria-current. Путь бери из структуры сайта, а не из истории переходов."
+en = "Add breadcrumbs above the title: home, section, current page. Use {separator} as the separator; the current page has no link and carries aria-current. Take the path from the site structure, not from the visit history."
+
+[[confused]]
+name = "progress steps"
+ru = "Показывают, сколько шагов осталось до конца. Breadcrumbs показывают место на сайте."
+en = "They show how many steps are left. Breadcrumbs show a place on the site."
+
+[[confused]]
+name = "back button"
+ru = "Возвращает туда, откуда пришли. Breadcrumbs ведут вверх по разделам."
+en = "Takes you where you came from. Breadcrumbs lead up through the sections."
+
+[demo]
+html = '''
+<div class="panel">
+  <div role="navigation" aria-label="Breadcrumbs">
+    <ol>
+      <li><a href="#breadcrumbs" data-is="link">[[Главная|Home]]</a></li>
+      <li><span class="mark" data-is="separator" aria-hidden="true"></span><a href="#breadcrumbs" data-is="link">[[Обувь|Shoes]]</a></li>
+      <li><span class="mark" data-is="separator" aria-hidden="true"></span><a href="#breadcrumbs" data-is="current page">[[Кеды|Sneakers]]</a></li>
+    </ol>
+  </div>
+  <b class="now" role="status"></b>
+  <div class="goods"><span class="pic"></span><span class="pic"></span><span class="pic"></span></div>
+  <button type="button" class="btn ghost"></button>
+</div>
+'''
+css = '''
+.panel { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; height: 184px; }
+ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+li { display: flex; }
+.mark { min-width: 20px; color: var(--muted); text-align: center; }
+a { border-radius: 4px; }
+a[href] { color: var(--visual); }
+a:not([href]) { font-weight: 600; }
+.now { font-size: 1.5rem; line-height: 1.2; }
+.goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pic { height: 100%; }
+.btn { justify-self: start; }
+'''
+js = '''
+const links = [...demo.querySelectorAll("a")];
+const deeper = demo.querySelector("button");
+const go = (depth) => {
+  links.forEach((link, index) => {
+    const current = index === depth;
+    link.parentElement.hidden = index > depth;
+    link.dataset.is = current ? "current page" : "link";
+    if (current) link.removeAttribute("href");
+    else link.href = "#breadcrumbs";
+    if (current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  demo.querySelector(".now").replaceChildren(...links[depth].cloneNode(true).childNodes);
+  deeper.hidden = depth === links.length - 1;
+  deeper.replaceChildren(...(links[depth + 1] ?? links[depth]).cloneNode(true).childNodes, " →");
+  deeper.onclick = () => go(Math.min(depth + 1, links.length - 1));
+};
+links.forEach((link, index) => link.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (!link.hasAttribute("href")) return;
+  go(index);
+  deeper.focus();
+}));
+go(2);
+return (knobs) => { for (const mark of demo.querySelectorAll(".mark")) mark.textContent = knobs.separator; };
+'''

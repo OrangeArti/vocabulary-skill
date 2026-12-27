@@ -1,0 +1,127 @@
+term = "Feature flag"
+level = "advanced"
+kind = "standard"
+aliases = ["feature toggle", "feature switch"]
+sources = [
+  "https://martinfowler.com/articles/feature-toggles.html",
+  "https://openfeature.dev/docs/reference/intro/",
+]
+
+[what]
+ru = "Выключатель для функции, которая уже есть на сайте. Её включают и прячут без нового выпуска, хоть для всех, хоть для команды."
+en = "A switch for a feature that is already on the site. Turn it on or off without a release, for everyone or only for the team."
+
+[search]
+ru = ["включить функцию не всем", "спрятать недоделанную функцию", "быстро выключить новую функцию", "показать только сотрудникам"]
+en = ["turn a feature on for some people", "hide an unfinished feature", "switch a feature off fast"]
+
+[[parts]]
+name = "flag"
+ru = "Имя выключателя. В коде по нему решают, показать новое или старое."
+en = "The name of the switch. The code uses it to choose between new and old."
+
+[[parts]]
+name = "rule"
+ru = "Кому включено: никому, команде, части людей или всем."
+en = "Who has it on: nobody, the team, some people or everyone."
+
+[[parts]]
+name = "feature"
+side = "below"
+ru = "Сама функция. Её код уже на сервере, даже когда её никто не видит."
+en = "The feature itself. Its code is on the server even when nobody sees it."
+
+[[options]]
+name = "release flag"
+ru = "Прячет недоделанное. Живёт недолго: после запуска его удаляют."
+en = "Hides unfinished work. Short-lived: it is removed after launch."
+
+[[options]]
+name = "kill switch"
+ru = "Быстро выключает тяжёлую или сломанную часть сайта."
+en = "Quickly turns off a heavy or broken part of the site."
+
+[[options]]
+name = "experiment flag"
+ru = "Делит людей на группы для A/B-теста."
+en = "Splits people into groups for an A/B test."
+
+[[options]]
+name = "permission flag"
+ru = "Открывает функцию по тарифу или роли. Может жить годами."
+en = "Opens a feature by plan or role. It can live for years."
+
+[[options]]
+name = "default value"
+ru = "Что показать, если сервис с флагами не ответил. Обычно старое поведение."
+en = "What to show if the flag service does not answer. Usually the old behaviour."
+
+[prompt]
+ru = "Спрячь новую оплату за feature flag `new_checkout`. По умолчанию он выключен, сначала включим команде, потом всем. Переключение должно работать без нового выпуска. Запиши задачу удалить флаг и старый код через месяц после запуска."
+en = "Put the new checkout behind a feature flag named `new_checkout`. It is off by default; we turn it on for the team first, then for everyone. Switching must work without a new release. Add a task to remove the flag and the old code a month after launch."
+
+[[confused]]
+name = "environment variable"
+ru = "Тоже настройка снаружи, но одна на всех и обычно требует перезапуска."
+en = "Also an outside setting, but the same for everyone and usually needs a restart."
+
+[[confused]]
+name = "canary release"
+ru = "Часть людей получает целую новую версию, а не одну функцию."
+en = "Some people get a whole new version, not a single feature."
+
+[[confused]]
+name = "A/B test"
+ru = "Сравнение двух вариантов. Флаг — инструмент, которым его проводят."
+en = "A comparison of two variants. A flag is the tool that runs it."
+
+[demo]
+html = '''
+<div class="col">
+  <span class="name" data-is="flag">new_checkout</span>
+  <div class="rules" data-is="rule">
+    <button type="button" aria-pressed="false">[[Никому|Nobody]]</button>
+    <button type="button" aria-pressed="true">[[Команде|Team]]</button>
+    <button type="button" aria-pressed="false">[[Всем|Everyone]]</button>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="shops">
+    <div class="shop"><small>[[Видит команда|The team sees]]</small><span class="pic"></span><span class="buy" data-is="feature"></span></div>
+    <div class="shop"><small>[[Видит клиент|A customer sees]]</small><span class="pic"></span><span class="buy"></span></div>
+  </div>
+</div>
+'''
+css = '''
+.name { justify-self: start; padding: 4px 8px; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 10px; background: #fff; color: var(--ink); }
+.rules button { min-height: 32px; padding: 0; border: 0; border-radius: 7px; background: none; font-size: 0.875rem; font-weight: 600; }
+.rules button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shop { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); text-align: center; }
+.shop small { font-size: 0.75rem; }
+.shop .pic { height: 32px; }
+.buy { padding: 6px 0; border: 2px solid var(--ink); border-radius: 6px; font-size: 0.8125rem; font-weight: 600; }
+.buy.new { background: var(--ink); color: #fff; }
+'''
+js = '''
+const rules = [...demo.querySelectorAll("button")];
+const buys = [...demo.querySelectorAll(".buy")];
+const note = demo.querySelector(".note");
+const NOTES = [
+  ["Код на сайте, но его никто не видит", "The code is live but nobody sees it"],
+  ["Новую кнопку видит только команда", "Only the team sees the new button"],
+  ["Новую кнопку видят все", "Everyone sees the new button"],
+];
+const draw = (rule) => {
+  rules.forEach((button, index) => button.setAttribute("aria-pressed", index === rule));
+  buys.forEach((buy, person) => {
+    const fresh = rule > person;
+    buy.classList.toggle("new", fresh);
+    if (fresh) kit.say(buy, "В 1 клик", "1-click buy");
+    else kit.say(buy, "В корзину", "Add to cart");
+  });
+  kit.say(note, ...NOTES[rule]);
+};
+rules.forEach((button, index) => button.addEventListener("click", () => draw(index)));
+draw(1);
+'''

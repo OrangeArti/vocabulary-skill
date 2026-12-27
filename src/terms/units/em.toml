@@ -1,0 +1,133 @@
+term = "Em"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
+]
+
+[what]
+ru = "Размер относительно шрифта самого элемента. Увеличили текст кнопки — отступы и значок выросли вместе с ним."
+en = "A size relative to the element’s own font. Enlarge the button text, and its padding and icon grow with it."
+
+[search]
+ru = ["отступ растёт вместе с текстом", "значок размером с букву", "размер относительно своего шрифта"]
+en = ["padding that grows with the text", "icon the size of the text"]
+
+[[parts]]
+name = "text"
+side = "above"
+ru = "Размер шрифта кнопки. От него считается всё остальное."
+en = "The button’s font size. Everything else is counted from it."
+
+[[parts]]
+name = "icon"
+side = "above"
+ru = "Значок размером `1em`: всегда вровень с текстом."
+en = "A `1em` icon: always the same size as the text."
+
+[[parts]]
+name = "padding"
+side = "above"
+ru = "Отступ в em. Растёт вместе с текстом."
+en = "Padding in em. It grows with the text."
+
+[[options]]
+name = "1em"
+ru = "Размер шрифта элемента. Если шрифт 20 px, то это 20 px."
+en = "The element’s font size. With a 20 px font it equals 20 px."
+
+[[options]]
+name = "0.5em"
+ru = "Половина размера шрифта. Удобно для промежутка между значком и текстом."
+en = "Half the font size. Handy for the space between an icon and text."
+
+[[options]]
+name = "font-size: 1.2em"
+ru = "У самого font-size отсчёт идёт от шрифта родителя."
+en = "For font-size itself, the count starts from the parent’s font."
+
+[[options]]
+name = "compounding"
+ru = "Вложенные em перемножаются: `1.2em` внутри `1.2em` — это уже 1.44."
+en = "Nested em values multiply: `1.2em` inside `1.2em` is already 1.44."
+
+[[options]]
+name = "letter-spacing"
+ru = "Расстояние между буквами часто пишут в em: `0.02em`."
+en = "Space between letters is often written in em: `0.02em`."
+
+[[knobs]]
+id = "font"
+ru = "Шрифт кнопки"
+en = "Button font"
+unit = "px"
+value = 20
+min = 12
+max = 24
+
+[[knobs]]
+id = "padding"
+ru = "Отступ"
+en = "Padding"
+unit = "em"
+value = 1
+min = 0.25
+max = 1.25
+step = 0.25
+
+[prompt]
+ru = "Задай кнопке font-size {font} px, padding по бокам {padding}em и значок 1em. Тогда для другого размера кнопки хватит поменять один font-size."
+en = "Give the button font-size {font} px, side padding {padding}em and a 1em icon. Then a different button size needs only a new font-size."
+
+[[confused]]
+name = "rem"
+ru = "Считается от шрифта всей страницы, а не элемента. Не перемножается при вложении."
+en = "Counted from the page font, not the element’s. Does not multiply when nested."
+
+[[confused]]
+name = "<em>"
+ru = "Тег HTML для смыслового ударения. Обычно выглядит как курсив."
+en = "An HTML tag for emphasis. Usually shown in italics."
+
+[demo]
+html = '''
+<div class="scene">
+  <button type="button" class="big">
+    <span class="space"></span>
+    <svg data-is="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 1v9M4 6.5 8 10.500l4-4M1 14h14"/></svg>
+    <span data-is="text">[[Скачать|Download]]</span>
+    <span class="space right" data-is="padding"></span>
+  </button>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.scene { display: grid; place-items: center; height: 104px; }
+.big {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em var(--padding);
+  border: 0;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--font);
+  font-weight: 700;
+  overflow: hidden;
+}
+svg { width: 1em; height: 1em; }
+.space { position: absolute; inset: 0 auto 0 0; width: var(--padding); background: repeating-linear-gradient(45deg, #9db1f5 0 2px, #dfe5fd 2px 8px); }
+.right { inset: 0 0 0 auto; }
+.note { text-align: center; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ font, padding }) => {
+  demo.style.setProperty("--font", font + "px");
+  demo.style.setProperty("--padding", padding + "em");
+  kit.say(note, padding + "em = " + padding + " × " + font + " = " + padding * font + " px");
+};
+'''

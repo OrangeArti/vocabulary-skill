@@ -1,0 +1,131 @@
+term = "Infrastructure as code"
+level = "advanced"
+kind = "standard"
+aliases = ["IaC"]
+sources = [
+  "https://developer.hashicorp.com/terraform/intro",
+  "https://developer.hashicorp.com/terraform/cli/commands/plan",
+  "https://aws.amazon.com/what-is/iac/",
+]
+
+[what]
+ru = "Серверы и базы описаны в файле, а создаёт их программа. Ничего не нужно щёлкать руками в панели управления."
+en = "Servers and databases are described in a file, and a tool creates them. No clicking through a control panel by hand."
+
+[search]
+ru = ["создавать серверы из файла", "описать серверы кодом", "терраформ", "повторить такую же настройку серверов"]
+en = ["create servers from a file", "describe servers in code", "terraform", "repeat the same server setup"]
+
+[[parts]]
+name = "code"
+ru = "Файл с желаемым результатом: сколько чего должно быть. Хранится в Git."
+en = "A file with the desired result: how much of what there should be. It is kept in Git."
+
+[[parts]]
+name = "plan"
+ru = "Что изменится, если применить файл. Его читают до запуска."
+en = "What will change if you apply the file. You read it before you run it."
+
+[[parts]]
+name = "infrastructure"
+side = "below"
+ru = "То, что существует на самом деле: серверы, базы, сети."
+en = "What actually exists: servers, databases, networks."
+
+[[options]]
+name = "terraform plan"
+ru = "Показывает будущие изменения и ничего не трогает."
+en = "Shows the upcoming changes and touches nothing."
+
+[[options]]
+name = "terraform apply"
+ru = "Применяет изменения. Сначала просит подтверждения."
+en = "Makes the changes. It asks for confirmation first."
+
+[[options]]
+name = "declarative"
+ru = "Вы пишете, что должно получиться, а не шаги. Порядок действий программа находит сама."
+en = "You write what you want to end up with, not the steps. The tool works out the order itself."
+
+[[options]]
+name = "state"
+ru = "Запись о том, что уже создано. С ней сравнивают файл."
+en = "A record of what already exists. The file is compared with it."
+
+[[options]]
+name = "drift"
+ru = "Кто-то поменял сервер руками, и он разошёлся с файлом."
+en = "Someone changed a server by hand, and it no longer matches the file."
+
+[[options]]
+name = "tools"
+ru = "Например, Terraform, OpenTofu, Pulumi, AWS CloudFormation."
+en = "For example, Terraform, OpenTofu, Pulumi, AWS CloudFormation."
+
+[prompt]
+ru = "Опиши инфраструктуру кодом на Terraform: 2 сервера, база PostgreSQL и её резервные копии. Сначала покажи вывод `terraform plan`, а `apply` запускай только после моего подтверждения. State храни в удалённом хранилище, не в Git."
+en = "Describe the infrastructure as code with Terraform: 2 servers, a PostgreSQL database and its backups. Show me the `terraform plan` output first and run `apply` only after I confirm. Keep the state in remote storage, not in Git."
+
+[[confused]]
+name = "Dockerfile"
+ru = "Описывает, как упаковать одну программу, а не сколько серверов под неё завести."
+en = "Describes how to pack one program, not how many servers to create for it."
+
+[[confused]]
+name = "configuration management"
+ru = "Настраивает программы на уже созданных серверах. Например, Ansible."
+en = "Sets up software on servers that already exist. Ansible, for example."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="desk">
+    <div class="code" data-is="code">
+      <label for="infrastructure-as-code-servers">servers</label>
+      <input type="number" id="infrastructure-as-code-servers" min="0" max="4" value="3">
+      <label for="infrastructure-as-code-database">database</label>
+      <select id="infrastructure-as-code-database"><option>false</option><option>true</option></select>
+    </div>
+    <div class="plan" data-is="plan" role="status"><span class="add"></span><span class="gone"></span></div>
+  </div>
+  <button type="button" class="btn ghost">apply</button>
+  <div class="cloud" data-is="infrastructure">
+    <svg class="thing" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM7 7h3M7 17h3"/></svg>
+    <svg class="thing" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></svg>
+  </div>
+</div>
+'''
+css = '''
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.code { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 4px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
+.code input, .code select { width: 100%; height: 32px; padding: 0 4px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-weight: 700; }
+.plan { display: grid; align-content: center; min-width: 88px; padding: 8px; white-space: nowrap; border: 2px dashed #fff; border-radius: 10px; font-size: 0.875rem; font-weight: 600; }
+.cloud { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px; border: 2px solid #fff; border-radius: 10px; }
+.thing { width: 100%; height: 44px; padding: 6px; border: 2px solid #fff; border-radius: 6px; background: #fff; fill: none; stroke: var(--ink); stroke-width: 2; }
+.thing.add { border-style: dashed; background: none; stroke: #fff; }
+.thing.gone { border-color: #ff8f7d; background: #ff8f7d; opacity: 0.8; }
+.thing.none { visibility: hidden; }
+'''
+js = '''
+const servers = demo.querySelector("input");
+const database = demo.querySelector("select");
+const [server] = demo.querySelectorAll(".thing");
+server.after(...[1, 2, 3].map(() => server.cloneNode(true)));
+const things = [...demo.querySelectorAll(".thing")];
+let real = [true, true, false, false, false];
+const wanted = () => real.map((_, index) => index < 4 ? index < servers.value : database.value === "true");
+const draw = () => {
+  const want = wanted();
+  things.forEach((thing, index) => {
+    thing.setAttribute("class", "thing " + (want[index] ? (real[index] ? "" : "add") : real[index] ? "gone" : "none"));
+  });
+  const add = want.filter((yes, index) => yes && !real[index]).length;
+  const destroy = want.filter((yes, index) => !yes && real[index]).length;
+  kit.say(demo.querySelector(".plan .add"), "создать: " + add, "add: " + add);
+  kit.say(demo.querySelector(".plan .gone"), "удалить: " + destroy, "destroy: " + destroy);
+};
+servers.addEventListener("input", draw);
+database.addEventListener("input", draw);
+demo.querySelector("button").addEventListener("click", () => { real = wanted(); draw(); });
+draw();
+'''

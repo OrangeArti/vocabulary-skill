@@ -1,0 +1,165 @@
+term = "Color picker"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color",
+  "https://react-aria.adobe.com/ColorPicker",
+  "https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API",
+]
+
+[what]
+ru = "Инструмент для выбора цвета: ведёшь точку по полю или вводишь код вроде #3366FF."
+en = "A tool for choosing a color: drag a dot over an area or type a code such as #3366FF."
+
+[search]
+ru = ["палитра для выбора цвета", "выбрать цвет мышкой", "радужная полоска", "пипетка"]
+en = ["choose a color", "rainbow strip", "color palette tool", "eyedropper"]
+
+[[parts]]
+name = "color area"
+ru = "Поле оттенков одного цвета: вправо насыщеннее, вверх светлее."
+en = "Shades of one color: more vivid to the right, lighter towards the top."
+
+[[parts]]
+name = "hue slider"
+ru = "Радужная полоса. Выбирает сам цвет: красный, зелёный, синий."
+en = "The rainbow strip. It picks the color itself: red, green, blue."
+
+[[parts]]
+name = "swatch"
+side = "below"
+ru = "Образец выбранного цвета."
+en = "A sample of the chosen color."
+
+[[parts]]
+name = "hex field"
+side = "below"
+ru = "Код цвета. Можно вставить готовый из макета."
+en = "The color code. You can paste one from a design."
+
+[[options]]
+name = "HEX"
+ru = "Запись `#3366FF`: по два знака на красный, зелёный и синий, от `00` до `FF`."
+en = "Written as `#3366FF`: two characters each for red, green and blue, from `00` to `FF`."
+
+[[options]]
+name = "HSB"
+ru = "Оттенок, насыщенность, яркость. На них обычно и построена палитра. Второе название — HSV."
+en = "Hue, saturation, brightness. Pickers are usually built on these. Also called HSV."
+
+[[options]]
+name = "alpha slider"
+ru = "Ещё одна полоса: прозрачность."
+en = "One more strip: transparency."
+
+[[options]]
+name = "eyedropper"
+ru = "Пипетка берёт цвет прямо с экрана. В вебе это `EyeDropper API`, работает не во всех браузерах."
+en = "Takes a color straight from the screen. On the web it is the `EyeDropper API`, not supported everywhere."
+
+[[options]]
+name = "presets"
+ru = "Ряд готовых цветов, например цвета бренда."
+en = "A row of ready colors, such as brand colors."
+
+[[options]]
+name = 'type="color"'
+ru = "Готовый выбор цвета от браузера. Выглядит в каждом по-своему."
+en = "The browser’s built-in picker. It looks different in each browser."
+
+[prompt]
+ru = "Добавь color picker: color area для насыщенности и яркости, hue slider, swatch и поле HEX. Всё связано: меняется одно, обновляются остальные. Работает с клавиатуры, неверный HEX не ломает выбранный цвет."
+en = "Add a color picker: a color area for saturation and brightness, a hue slider, a swatch and a HEX field. Keep them in sync: change one and the rest update. Support the keyboard, and do not lose the current color when the HEX is invalid."
+
+[[confused]]
+name = "palette"
+ru = "Готовый набор цветов проекта. Color picker позволяет взять любой."
+en = "A fixed set of project colors. A color picker lets you take any."
+
+[[confused]]
+name = "swatch"
+ru = "Один квадратик с цветом, часть этого инструмента."
+en = "A single colored square, one part of this tool."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="panel">
+  <div class="top-row">
+    <div class="area" role="slider" tabindex="0" aria-labelledby="color-picker-area" aria-valuemin="0" aria-valuemax="100" data-is="color area"><span class="dot"></span></div>
+    <input type="range" class="hue" id="color-picker-hue" min="0" max="359" step="any" value="225" data-is="hue slider">
+  </div>
+  <div class="row">
+    <span class="swatch" data-is="swatch"></span>
+    <input class="field hex" id="color-picker-hex" spellcheck="false" autocomplete="off" maxlength="7" data-is="hex field">
+  </div>
+  <span class="hidden" id="color-picker-area">[[Насыщенность и яркость|Saturation and brightness]]</span>
+  <label class="hidden" for="color-picker-hue">[[Оттенок|Hue]]</label>
+  <label class="hidden" for="color-picker-hex">[[Код HEX|HEX code]]</label>
+</div>
+'''
+css = '''
+.top-row { display: flex; gap: 16px; margin-bottom: 12px; }
+.area {
+  position: relative;
+  flex: 1;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(transparent, #000), linear-gradient(90deg, #fff, transparent), hsl(var(--hue) 100% 50%);
+  cursor: crosshair;
+  touch-action: none;
+}
+.dot, .hue::-webkit-slider-thumb { width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1px var(--ink); }
+.dot { position: absolute; left: var(--s); bottom: var(--v); translate: -50% 50%; background: var(--now); }
+.hue { appearance: none; writing-mode: vertical-lr; width: 24px; height: 120px; margin: 0; border-radius: 99px; background: linear-gradient(red, yellow, lime, cyan, blue, magenta, red); cursor: grab; }
+.hue::-webkit-slider-thumb { appearance: none; background: hsl(var(--hue) 100% 50%); }
+.swatch { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 8px; background: var(--now); }
+.hex { flex: 1; width: 0; min-height: 40px; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const area = demo.querySelector(".area");
+const hue = demo.querySelector(".hue");
+const hex = demo.querySelector(".hex");
+let s = 0.8, v = 1;
+const code = () => "#" + [5, 3, 1].map((n) => {
+  const k = (n + hue.value / 60) % 6;
+  return Math.round(255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, "0");
+}).join("").toUpperCase();
+const draw = (typing) => {
+  if (!typing) hex.value = code();
+  const look = { "--hue": hue.value, "--s": s * 100 + "%", "--v": v * 100 + "%", "--now": code() };
+  for (const [name, value] of Object.entries(look)) demo.style.setProperty(name, value);
+  area.setAttribute("aria-valuenow", Math.round(s * 100));
+  area.setAttribute("aria-valuetext", Math.round(s * 100) + "%, " + Math.round(v * 100) + "%");
+};
+const move = (x, y) => {
+  s = Math.max(0, Math.min(1, x));
+  v = Math.max(0, Math.min(1, y));
+  draw();
+};
+const drag = (event) => {
+  if (!event.buttons) return;
+  const box = area.getBoundingClientRect();
+  move((event.clientX - box.left) / box.width, 1 - (event.clientY - box.top) / box.height);
+};
+area.addEventListener("pointerdown", (event) => { area.setPointerCapture(event.pointerId); drag(event); });
+area.addEventListener("pointermove", drag);
+area.addEventListener("keydown", (event) => {
+  const step = { ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, 0.05], ArrowDown: [0, -0.05] }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  move(s + step[0], v + step[1]);
+});
+hue.addEventListener("input", () => draw());
+hex.addEventListener("input", () => {
+  if (!/^#?[0-9a-f]{6}$/i.test(hex.value)) return;
+  const [r, g, b] = hex.value.match(/[0-9a-f]{2}/gi).map((part) => parseInt(part, 16) / 255);
+  const spread = Math.max(r, g, b) - Math.min(r, g, b);
+  v = Math.max(r, g, b);
+  s = v && spread / v;
+  if (spread) hue.value = 60 * (v === r ? ((g - b) / spread + 6) % 6 : v === g ? (b - r) / spread + 2 : (r - g) / spread + 4);
+  draw(true);
+});
+hex.addEventListener("change", () => draw());
+draw();
+'''

@@ -1,0 +1,98 @@
+term = "Tabular numbers"
+level = "advanced"
+kind = "standard"
+aliases = ["tabular figures", "tabular-nums", "tnum"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric"]
+
+[what]
+ru = "Цифры одинаковой ширины. Разряды в таблице встают ровно друг под другом, а счётчик не дрожит, когда числа меняются."
+en = "Digits that all have the same width. Columns of figures line up, and a counter does not jitter as it changes."
+
+[search]
+ru = ["цифры прыгают при изменении", "числа в таблице не ровные", "таймер дёргается", "цены ровно друг под другом"]
+en = ["numbers jump when they change", "digits do not line up", "timer text shakes"]
+
+[[parts]]
+name = "proportional"
+ru = "Цифры разной ширины: единица уже нуля. Хороши внутри текста."
+en = "Digits of different widths: a one is narrower than a zero. Good inside running text."
+
+[[parts]]
+name = "tabular"
+ru = "Цифры одной ширины. Единицы стоят под единицами, копейки под копейками."
+en = "Digits of equal width. Ones sit under ones, cents under cents."
+
+[[options]]
+name = "tabular-nums"
+ru = "Включает цифры равной ширины: `font-variant-numeric: tabular-nums`."
+en = "Turns on equal-width digits: `font-variant-numeric: tabular-nums`."
+
+[[options]]
+name = "proportional-nums"
+ru = "Возвращает цифры разной ширины."
+en = "Brings back digits of different widths."
+
+[[options]]
+name = "oldstyle-nums"
+ru = "Цифры разной высоты, как строчные буквы. Для книжного текста."
+en = "Digits of different heights, like lowercase letters. For book text."
+
+[[options]]
+name = "slashed-zero"
+ru = "Перечёркнутый ноль, чтобы не путать с буквой O."
+en = "A zero with a slash, so it is not mistaken for the letter O."
+
+[[options]]
+name = "font support"
+ru = "Работает, если такие цифры есть в самом шрифте. У многих, например у Arial, цифры и так равной ширины."
+en = "Works only if the font has such digits. In many fonts, Arial for one, digits have equal width anyway."
+
+[prompt]
+ru = "Во всех таблицах, ценах, таймерах и счётчиках включи font-variant-numeric: tabular-nums, числа выровняй по правому краю. Проверь, что в нашем шрифте есть tabular-цифры."
+en = "Turn on font-variant-numeric: tabular-nums in all tables, prices, timers and counters, and align numbers to the right. Check that our font has tabular digits."
+
+[[confused]]
+name = "monospace"
+ru = "Шрифт, где одной ширины все знаки, а не только цифры."
+en = "A font where every character has equal width, not only the digits."
+
+[[confused]]
+name = "text-align: right"
+ru = "Прижимает числа к правому краю, но разряды всё равно разойдутся, если цифры разной ширины."
+en = "Pushes numbers to the right edge, but digits still drift if their widths differ."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="sums prop" data-is="proportional"><p></p><p></p><p></p></div>
+  <div class="sums tab" data-is="tabular"><p></p><p></p><p></p></div>
+</div>
+<button type="button" class="btn ghost">[[Запустить счёт|Start counting]]</button>
+'''
+css = '''
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 360px; margin: 0 auto; padding: 16px 12px; }
+.sums { font-size: 1.375rem; font-weight: 600; line-height: 1.4; text-align: right; white-space: nowrap; }
+.sums p { margin-top: 2px; }
+.sums span { background: #d5ddf2; box-shadow: inset 1px 0 #fff, inset -1px 0 #fff; }
+.prop { font-variant-numeric: proportional-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.btn { display: block; margin: 12px auto 0; }
+'''
+js = '''
+const show = (numbers) => {
+  for (const column of demo.querySelectorAll(".sums")) {
+    column.querySelectorAll("p").forEach((line, index) => {
+      line.innerHTML = numbers[index].toFixed(2).replace(/[0-9]/g, "<span>$&</span>");
+    });
+  }
+};
+let numbers = [1711.11, 8640.08, 2117.41];
+show(numbers);
+kit.run(demo.querySelector("button"), async () => {
+  for (let tick = 0; tick < (kit.calm.matches ? 1 : 30); tick++) {
+    numbers = numbers.map((number) => number > 9000 ? 1111.11 : number + 37.13);
+    show(numbers);
+    await kit.wait(80);
+  }
+});
+'''

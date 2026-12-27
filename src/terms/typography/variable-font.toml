@@ -1,0 +1,98 @@
+term = "Variable font"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts",
+  "https://web.dev/articles/variable-fonts",
+]
+
+[what]
+ru = "Шрифт, где в одном файле есть все промежуточные варианты. Толщину букв можно менять плавно, а не выбирать из нескольких готовых."
+en = "A font that keeps every in-between version in one file. You can change letter thickness smoothly, not just pick from a few ready ones."
+
+[search]
+ru = ["плавно менять толщину шрифта", "один файл на все начертания", "шрифт, который можно настроить", "анимировать жирность"]
+en = ["smoothly change font weight", "one font file for all weights", "animate boldness"]
+
+[[parts]]
+name = "wght axis"
+side = "below"
+ru = "Ось — свойство, которое можно плавно менять. Эта отвечает за толщину, у каждого шрифта свои границы."
+en = "An axis is a property you can change smoothly. This one is weight; every font sets its own limits."
+
+[[parts]]
+name = "instance"
+side = "below"
+ru = "Именованная точка на оси, например Regular — 400. В обычном шрифте есть только такие точки, каждая в своём файле."
+en = "A named point on the axis, such as Regular at 400. A regular font has only such points, each in its own file."
+
+[[options]]
+name = "wght"
+ru = "Толщина. Управляется обычным `font-weight`, можно писать любое число: `650`."
+en = "Weight. Set with plain `font-weight`, any number works: `650`."
+
+[[options]]
+name = "wdth"
+ru = "Ширина букв. Управляется `font-stretch` в процентах."
+en = "Letter width. Set with `font-stretch` in percent."
+
+[[options]]
+name = "slnt, ital"
+ru = "Наклон и курсив."
+en = "Slant and italics."
+
+[[options]]
+name = "opsz"
+ru = "Рисунок букв под размер текста: в мелком крупнее детали. Браузер включает сам."
+en = "Letter shapes tuned to the text size: sturdier details when small. The browser applies it by itself."
+
+[[options]]
+name = "custom axes"
+ru = "Свои оси автора шрифта. Их имена пишут заглавными: `GRAD`. Задают через `font-variation-settings`."
+en = "Axes invented by the font author. Their names are in capitals: `GRAD`. Set with `font-variation-settings`."
+
+[[knobs]]
+id = "weight"
+ru = "Толщина"
+en = "Weight"
+value = 640
+min = 400
+max = 900
+step = 10
+
+[prompt]
+ru = "Подключи вариативный шрифт одним файлом woff2 вместо отдельных начертаний. В @font-face укажи диапазон font-weight, заголовкам поставь {weight}."
+en = "Load a variable font as one woff2 file instead of separate weights. Give @font-face a font-weight range and set headings to {weight}."
+
+[[confused]]
+name = "font family"
+ru = "Семейство начертаний. Может состоять из многих обычных файлов."
+en = "A set of styles. It can be made of many regular files."
+
+[[confused]]
+name = "font synthesis"
+ru = "Браузер сам утолщает буквы, если жирного файла нет. Получается грубо."
+en = "The browser fakes bold when there is no bold file. The result is crude."
+
+[demo]
+html = '''
+<p class="word">[[Толщина|Weight]]</p>
+<div class="axis" data-is="wght axis"><i></i></div>
+<div class="marks" aria-hidden="true"><span data-is="instance">400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span></div>
+'''
+css = '''
+.word { font-size: 3.25rem; font-weight: var(--w); line-height: 1.2; text-align: center; white-space: nowrap; }
+.axis { position: relative; height: 20px; margin: 8px 16px 0; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.axis i { position: absolute; left: calc((var(--w) - 400) / 5 * 1%); top: 0; width: 20px; height: 20px; translate: -50%; border-radius: 50%; background: var(--point); }
+.marks { display: flex; justify-content: space-between; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.marks span { width: 32px; padding-top: 6px; background: linear-gradient(currentColor, currentColor) top / 2px 6px no-repeat; text-align: center; }
+.marks span:nth-child(1) { font-weight: 400; }
+.marks span:nth-child(2) { font-weight: 500; }
+.marks span:nth-child(3) { font-weight: 600; }
+.marks span:nth-child(4) { font-weight: 700; }
+.marks span:nth-child(5) { font-weight: 800; }
+.marks span:nth-child(6) { font-weight: 900; }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--w", knobs.weight);
+'''

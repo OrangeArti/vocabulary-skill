@@ -1,0 +1,144 @@
+term = "Spinner"
+level = "base"
+kind = "standard"
+aliases = ["loader", "loading indicator"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/components/spinners/",
+  "https://www.nngroup.com/articles/progress-indicators/",
+]
+
+[what]
+ru = "Крутящийся значок: идёт загрузка, подождите. Сколько осталось, он не говорит."
+en = "A turning icon: something is loading, please wait. It does not say how much is left."
+
+[search]
+ru = ["крутится кружок загрузки", "колёсико ожидания", "крутилка"]
+en = ["spinning circle", "loading wheel"]
+
+[[parts]]
+name = "indicator"
+side = "above"
+ru = "Дуга, которая бежит по кругу."
+en = "The arc that runs around the circle."
+
+[[parts]]
+name = "label"
+side = "above"
+ru = "Чего ждём. Нужна, если ожидание заметное."
+en = "What we are waiting for. Needed when the wait is noticeable."
+
+[[parts]]
+name = "track"
+side = "below"
+ru = "Бледный круг под дугой. Бывает не всегда."
+en = "The pale circle under the arc. Not always there."
+
+[[options]]
+name = "size"
+ru = "Диаметр в px. В кнопке часто 16–20, на странице 32–48."
+en = "Diameter in px. Often 16 to 20 in a button and 32 to 48 on a page."
+
+[[options]]
+name = "duration"
+ru = "Время одного оборота в ms. Часто от 600 до 1000."
+en = "Time of one turn in ms. Often 600 to 1000."
+
+[[options]]
+name = "1 second"
+ru = "Nielsen Norman Group советует не показывать spinner, если загрузка короче секунды."
+en = "Nielsen Norman Group advises against a spinner when loading takes less than a second."
+
+[[options]]
+name = "2–10 seconds"
+ru = "Время, для которого spinner подходит. Дольше лучше progress bar."
+en = "The wait a spinner is good for. For longer ones use a progress bar."
+
+[[options]]
+name = "role=\"status\""
+ru = "Сообщает о загрузке тем, кто слушает страницу."
+en = "Tells people who listen to the page that it is loading."
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 56
+min = 16
+max = 72
+
+[[knobs]]
+id = "time"
+ru = "Оборот"
+en = "One turn"
+unit = "ms"
+value = 900
+min = 300
+max = 3000
+step = 100
+
+[[knobs]]
+id = "width"
+ru = "Толщина"
+en = "Thickness"
+unit = "px"
+value = 6
+min = 2
+max = 12
+
+[prompt]
+ru = "Пока грузятся заказы, показывай spinner {size} px, толщина {width} px, оборот {time} ms, под ним label «Загружаем заказы». Появляется, только если ждать дольше секунды. При prefers-reduced-motion не вращается."
+en = "While orders load, show a spinner: {size} px, {width} px thick, one turn in {time} ms, with the label “Loading orders”. It appears only if the wait is longer than a second. With prefers-reduced-motion it does not rotate."
+
+[[confused]]
+name = "progress bar"
+ru = "Показывает, сколько сделано. Подходит для долгого ожидания."
+en = "Shows how much is done. Better for a long wait."
+
+[[confused]]
+name = "skeleton"
+ru = "Серые заготовки на месте будущего содержимого."
+en = "Gray shapes in place of the content to come."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="wheel">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rail"/><circle class="arc" pathLength="100"/></svg>
+    <span class="spot" data-is="indicator"></span><span class="spot rest-of" data-is="track"></span>
+  </div>
+  <p data-is="label" role="status">[[Загружаем заказы|Loading orders]]</p>
+  <button type="button" class="btn">[[Запустить|Start]]</button>
+</div>
+'''
+css = '''
+.panel { display: grid; grid-template-columns: 72px auto; align-items: center; justify-content: start; gap: 8px 16px; max-width: 340px; margin: 0 auto; }
+.wheel { display: grid; position: relative; grid-row: span 2; place-items: center; width: 72px; height: 72px; }
+svg { display: block; width: var(--size); height: var(--size); overflow: visible; }
+circle { cx: 50px; cy: 50px; r: calc(50px - var(--stroke) / 2); fill: none; stroke: #c6cedd; stroke-width: var(--stroke); }
+.arc { stroke: var(--plate); stroke-dasharray: 28 72; stroke-linecap: round; }
+.wheel:has(.hot[data-is="track"]) .rail, .wheel:has(.hot[data-is="indicator"]) .arc { stroke: var(--point); }
+.spot { position: absolute; left: 50%; top: calc(50% - var(--size) / 2); width: calc(var(--size) / 2); height: calc(var(--size) / 2); }
+.rest-of { left: calc(50% - var(--size) / 2); top: 50%; }
+.wheel .spot.hot { outline: none; }
+.btn { justify-self: start; }
+p { font-weight: 600; }
+'''
+js = '''
+const svg = demo.querySelector("svg");
+const button = demo.querySelector("button");
+const turn = svg.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 900, iterations: Infinity });
+turn.pause();
+button.addEventListener("click", () => {
+  const start = turn.playState === "paused";
+  if (start && !kit.calm.matches) turn.play();
+  else turn.pause();
+  if (turn.playState === "paused") kit.say(button, "Запустить", "Start");
+  else kit.say(button, "Остановить", "Stop");
+});
+return (knobs) => {
+  turn.effect.updateTiming({ duration: knobs.time });
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--stroke", (knobs.width / knobs.size) * 100 + "px");
+};
+'''

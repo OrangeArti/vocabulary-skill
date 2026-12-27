@@ -1,0 +1,105 @@
+term = "Placeholder"
+level = "base"
+kind = "standard"
+aliases = ["placeholder text"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder",
+  "https://www.w3.org/WAI/tutorials/forms/instructions/",
+]
+
+[what]
+ru = "Бледный пример внутри пустого поля. Исчезает, как только человек начал печатать."
+en = "A pale example inside an empty field. It vanishes as soon as someone starts typing."
+
+[search]
+ru = ["серый текст внутри поля", "подсказка в поле ввода", "пример в пустом поле", "плейсхолдер"]
+en = ["gray text inside a field", "hint in an input", "example in an empty box"]
+
+[[parts]]
+name = "label"
+ru = "Название поля. Видно всегда, и до ввода, и после."
+en = "The name of the field. Always visible, before and after typing."
+
+[[parts]]
+name = "placeholder"
+side = "above"
+ru = "Пример того, что ввести. Напечатайте букву, и он пропадёт."
+en = "An example of what to enter. Type a letter and it is gone."
+
+[[parts]]
+name = "no label"
+side = "below"
+ru = "Поле без названия. Пример уже исчез, и непонятно, что здесь за число."
+en = "A field with no name. The example is gone, and the number makes no sense."
+
+[[options]]
+name = "example"
+ru = "Образец формата: `name@example.com`. Лучшее применение."
+en = "A sample of the format: `name@example.com`. The best use."
+
+[[options]]
+name = "not a label"
+ru = "Не заменяет label: исчезает при вводе, а программы чтения с экрана его могут не прочитать."
+en = "Not a replacement for a label: it disappears on input, and screen readers may skip it."
+
+[[options]]
+name = "hint below"
+ru = "Важные требования, например к паролю, пишут под полем. Там они не исчезнут."
+en = "Key rules, such as those for a password, go below the field. There they stay visible."
+
+[[options]]
+name = "contrast"
+ru = "Слишком бледный текст не все прочитают. WCAG просит контраст 4.5:1."
+en = "Not everyone can read very pale text. WCAG asks for a contrast of 4.5:1."
+
+[prompt]
+ru = "Каждому полю сделай видимый label сверху. В placeholder оставь только пример формата, вроде name@example.com, с контрастом не ниже 4.5:1. Требования к вводу напиши под полем."
+en = "Give every field a visible label above it. Keep only a format example such as name@example.com in the placeholder, with contrast of at least 4.5:1. Put input rules below the field."
+
+[[confused]]
+name = "label"
+ru = "Постоянное название поля. Его видно и после ввода."
+en = "The permanent name of a field. It stays after typing."
+
+[[confused]]
+name = "default value"
+ru = "Настоящее значение, которое уже введено и отправится с формой."
+en = "A real value that is already filled in and will be sent with the form."
+
+[[confused]]
+name = "skeleton"
+ru = "Серые полосы на месте данных, пока они загружаются. Их тоже иногда зовут placeholder."
+en = "Gray bars in place of data while it loads. Sometimes also called a placeholder."
+
+[demo]
+html = '''
+<div class="panel col">
+  <label for="placeholder-mail"><span data-is="label">[[Почта|Email]]</span></label>
+  <div class="wrap">
+    <input class="field" type="email" id="placeholder-mail" placeholder="name@example.com" autocomplete="off">
+    <span class="mark" data-is="placeholder"></span>
+  </div>
+  <label class="hidden" for="placeholder-size">[[Размер обуви|Shoe size]]</label>
+  <div class="pair">
+    <input class="field" id="placeholder-size" value="42" placeholder="EU 38" autocomplete="off" data-is="no label">
+    <p role="status">[[42 чего? Сотрите и узнаете|42 of what? Clear it to see]]</p>
+  </div>
+</div>
+'''
+css = '''
+.panel { max-width: 360px; margin: 0 auto; }
+label { font-weight: 600; }
+.pair { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 12px; min-height: 48px; line-height: 1.3; }
+.wrap { position: relative; margin-bottom: 8px; }
+.field::placeholder { color: var(--muted); opacity: 1; }
+.mark { position: absolute; left: 10px; top: 6px; width: 148px; height: 24px; pointer-events: none; }
+'''
+js = '''
+const [mail, size] = demo.querySelectorAll("input");
+mail.addEventListener("input", () => { demo.querySelector(".mark").hidden = mail.value; });
+size.addEventListener("input", () => {
+  const note = demo.querySelector("[role=status]");
+  if (size.value) kit.say(note, size.value + " чего? Уже не видно", size.value + " of what? No longer clear");
+  else kit.say(note, "А, это размер обуви", "Ah, it is a shoe size");
+});
+'''

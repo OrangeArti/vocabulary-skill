@@ -1,0 +1,160 @@
+term = "Version control"
+level = "base"
+kind = "standard"
+aliases = ["source control", "VCS"]
+sources = [
+  "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+  "https://git-scm.com/docs/gitglossary",
+  "https://docs.github.com/en/pull-requests/reference/pull-requests",
+]
+
+[what]
+ru = "История изменений проекта. Можно вернуться к любой версии и работать над новым отдельно, не ломая готовое. Обычно это Git."
+en = "The history of a project. You can go back to any version and try new things without breaking what works. Usually it is Git."
+
+[search]
+ru = ["история изменений кода и ветки", "вернуть как было вчера", "сохранить версию кода", "работать вдвоём над одним кодом"]
+en = ["history of code changes", "go back to yesterday’s code", "work on the same code together"]
+
+[[parts]]
+name = "main"
+side = "above"
+ru = "Главная ветка с рабочей версией. Встречается и старое имя `master`."
+en = "The main branch with the working version. You will also meet the older name `master`."
+
+[[parts]]
+name = "commit"
+side = "above"
+ru = "Сохранённый снимок проекта с коротким описанием, что изменилось."
+en = "A saved snapshot of the project with a short note on what changed."
+[[parts]]
+name = "branch"
+side = "above"
+ru = "Отдельная линия работы. Пока её не влили, main не меняется."
+en = "A separate line of work. Until it is merged, main does not change."
+
+[[parts]]
+name = "pull request"
+side = "above"
+ru = "Просьба проверить ветку и влить её в main. В GitLab — merge request."
+en = "A request to review a branch and merge it into main. GitLab calls it a merge request."
+
+[[options]]
+name = "merge"
+ru = "Слияние: изменения из одной ветки попадают в другую, чаще всего в main."
+en = "Changes from one branch go into another, most often into main."
+
+[[options]]
+name = "merge conflict"
+ru = "Две ветки изменили одно и то же место. Git просит выбрать, что оставить."
+en = "Two branches changed the same place. Git asks you to choose what stays."
+
+[[options]]
+name = "push, pull"
+ru = "Отправить свои commit на сервер и забрать чужие."
+en = "Send your commits to the server and get other people’s."
+
+[[options]]
+name = "revert"
+ru = "Новый commit, который отменяет старый. История при этом сохраняется."
+en = "A new commit that undoes an old one. The history stays."
+
+[[options]]
+name = "repository"
+ru = "Проект вместе со всей историей. Коротко — репозиторий или repo."
+en = "The project with its whole history. Repo for short."
+
+[prompt]
+ru = "Создай ветку от main, делай небольшие commit с понятным описанием и открой pull request. Напиши в нём, что изменилось и как это проверить. Прямо в main не отправляй."
+en = "Create a branch from main, make small commits with clear messages and open a pull request. Say in it what changed and how to check it. Do not push straight to main."
+
+[[confused]]
+name = "GitHub"
+ru = "Сайт, где хранят проекты с историей Git и обсуждают pull request. Сам Git работает и без него."
+en = "A site that hosts projects with Git history and pull requests. Git itself works without it."
+
+[[confused]]
+name = "backup"
+ru = "Просто копия файлов. По ней не видно, кто, что и зачем изменил."
+en = "Just a copy of the files. It does not show who changed what and why."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="graph">
+    <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="solid" d="M5 94H95M24 94C36 94 32 26 44 26"/><path class="solid grow"/><path class="request"/></svg>
+    <span class="lane" data-is="main"></span>
+    <span class="lane up" data-is="branch"></span>
+    <button type="button" class="dot" style="left: 5%; top: 94px"><span class="hidden">1</span></button>
+    <button type="button" class="dot" style="left: 24%; top: 94px"><span class="hidden">2</span></button>
+    <button type="button" class="dot" style="left: 44%; top: 26px" data-is="commit"><span class="hidden">3</span></button>
+    <button type="button" class="dot" style="left: 74%; top: 26px"><span class="hidden">4</span></button>
+    <button type="button" class="dot" style="left: 88%; top: 26px" hidden><span class="hidden">5</span></button>
+    <button type="button" class="dot pr" style="left: 95%; top: 94px" data-is="pull request">PR</button>
+  </div>
+  <p class="note" role="status">[[Нажмите на любую точку|Press any dot]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost add">Commit</button>
+    <button type="button" class="btn ghost merge">Merge</button>
+    <button type="button" class="btn ghost reset">[[Заново|Reset]]</button>
+  </div>
+</div>
+'''
+css = '''
+.graph { position: relative; height: 120px; margin: 0 8px; }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+path { fill: none; stroke: #fff; stroke-width: 4px; vector-effect: non-scaling-stroke; }
+.request { stroke-dasharray: 6 6; }
+.merged .request { stroke-dasharray: none; }
+.lane { position: absolute; left: 5%; top: 88px; width: 19%; height: 12px; border-radius: 6px; }
+.lane.up { left: 44%; top: 20px; width: var(--long); }
+.dot { position: absolute; width: 28px; height: 28px; margin: -14px; padding: 0; border: 4px solid var(--plate); border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #fff; color: var(--ink); }
+.dot.on { background: var(--point); }
+.pr { width: 36px; height: 36px; margin: -18px; border: 2px dashed #fff; background: var(--plate); box-shadow: none; color: #fff; font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.merged .pr { border-style: solid; background: #fff; color: var(--ink); }
+.pr.on { background: var(--point); color: var(--ink); }
+.row .btn { padding: 0 12px; }
+'''
+js = '''
+const graph = demo.querySelector(".graph");
+const note = demo.querySelector(".note");
+const dots = [...demo.querySelectorAll(".dot")];
+const extra = dots[4];
+const messages = [
+  ["main: первая версия сайта", "main: first version of the site"],
+  ["main: исправлена шапка", "main: header fixed"],
+  ["Ветка: добавлена корзина", "Branch: cart added"],
+  ["Ветка: кнопка «Купить»", "Branch: Buy button"],
+  ["Ветка: оплата картой", "Branch: card payment"],
+];
+let merged = false;
+const draw = () => {
+  const last = extra.hidden ? 74 : 88;
+  graph.classList.toggle("merged", merged);
+  demo.style.setProperty("--long", last - 44 + "%");
+  demo.querySelector(".grow").setAttribute("d", "M44 26H" + last);
+  demo.querySelector(".request").setAttribute("d", "M" + last + " 26C95 26 95 50 95 94");
+};
+const pick = (index) => {
+  dots.forEach((dot, place) => dot.classList.toggle("on", place === index));
+  if (index < 5) kit.say(note, ...messages[index]);
+  else if (merged) kit.say(note, "Ветка влита: корзина теперь в main", "Merged: the cart is now in main");
+  else kit.say(note, "Просьба проверить и влить ветку", "Please review and merge the branch");
+};
+dots.forEach((dot, index) => dot.addEventListener("click", () => pick(index)));
+demo.querySelector(".add").addEventListener("click", () => {
+  if (merged) return kit.say(note, "Ветка уже влита, начните новую", "Already merged, start a new branch");
+  if (!extra.hidden) return kit.say(note, "Ветка готова, пора её влить", "The branch is ready, time to merge");
+  extra.hidden = false;
+  draw();
+  pick(4);
+});
+demo.querySelector(".merge").addEventListener("click", () => { merged = true; draw(); pick(5); });
+demo.querySelector(".reset").addEventListener("click", () => {
+  merged = false;
+  extra.hidden = true;
+  draw();
+  kit.say(note, "Новая ветка: в main её ещё нет", "A new branch: main does not have it yet");
+});
+draw();
+'''

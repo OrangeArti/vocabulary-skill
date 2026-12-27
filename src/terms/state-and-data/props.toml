@@ -1,0 +1,99 @@
+term = "Props"
+level = "base"
+kind = "standard"
+aliases = ["properties", "component props"]
+sources = ["https://react.dev/learn/passing-props-to-a-component"]
+
+[what]
+ru = "Настройки, с которыми компонент ставят на страницу: текст, размер, выключен ли он. Их передаёт родитель, а компонент только читает."
+en = "Settings you give a component when you place it: text, size, whether it is off. The parent passes them, the component only reads them."
+
+[search]
+ru = ["передать настройки в компонент", "одна кнопка, но с разным текстом", "параметры компонента"]
+en = ["pass settings to a component", "same button with different text", "component parameters"]
+
+[[parts]]
+name = "props"
+ru = "Имя и значение каждой настройки. Поменяли значение — компонент нарисовался иначе."
+en = "The name and value of each setting. Change a value and the component is drawn differently."
+
+[[parts]]
+name = "component"
+ru = "Получает props и по ним решает, как выглядеть."
+en = "Receives the props and uses them to decide how to look."
+
+[[options]]
+name = "string"
+ru = "Текст в кавычках: `label=\"OK\"`."
+en = "Text in quotes: `label=\"OK\"`."
+
+[[options]]
+name = "number, boolean"
+ru = "Числа и да/нет в фигурных скобках: `count={3}`, `disabled={true}`."
+en = "Numbers and true/false in curly braces: `count={3}`, `disabled={true}`."
+
+[[options]]
+name = "default value"
+ru = "Значение, если prop не передали: `size = \"medium\"`."
+en = "The value used when the prop is not passed: `size = \"medium\"`."
+
+[[options]]
+name = "callback"
+ru = "Функция, которую компонент вызовет при событии: `onClick`. Так он сообщает родителю, что его нажали."
+en = "A function the component calls on an event: `onClick`. This is how it tells the parent it was clicked."
+
+[[options]]
+name = "variant"
+ru = "Частый prop для готовых видов: `primary`, `secondary`."
+en = "A common prop for ready-made looks: `primary`, `secondary`."
+
+[prompt]
+ru = "Сделай компонент Button с props: label, size (small, medium, large, по умолчанию medium), disabled и onClick. Опиши типы props в TypeScript."
+en = "Create a Button component with these props: label, size (small, medium, large, medium by default), disabled and onClick. Describe the prop types in TypeScript."
+
+[[confused]]
+name = "state"
+ru = "Внутренняя память компонента. Её он меняет сам, а props приходят снаружи."
+en = "The component’s own memory. It changes state itself, while props come from outside."
+
+[[confused]]
+name = "attribute"
+ru = "Настройка HTML-тега: `href`, `alt`. Пишется похоже, но её понимает сам браузер."
+en = "A setting of an HTML tag: `href`, `alt`. It looks alike, but the browser itself understands it."
+
+[demo]
+html = '''
+<div class="panel form" data-is="props">
+  <label for="props-label">label</label>
+  <input class="field" id="props-label" value="OK" maxlength="14" autocomplete="off">
+  <label for="props-size">size</label>
+  <select class="field" id="props-size"><option>small</option><option selected>medium</option><option>large</option></select>
+  <label for="props-disabled">disabled</label>
+  <input type="checkbox" id="props-disabled">
+</div>
+<p class="arrow" aria-hidden="true">↓</p>
+<div class="place"><button type="button" class="btn ghost" data-is="component">OK</button></div>
+'''
+css = '''
+.form { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 12px; padding: 12px 16px; }
+.form label { font-weight: 600; }
+.form .field { min-height: 32px; }
+[type="checkbox"] { width: 24px; height: 24px; margin: 0; accent-color: var(--plate); }
+.arrow { font-size: 1.25rem; line-height: 1.4; text-align: center; }
+.place { display: grid; place-items: center; height: 56px; }
+.place .btn { min-width: 48px; border: 0; }
+.place .small { min-height: 28px; padding: 0 10px; font-size: 0.875rem; }
+.place .large { min-height: 52px; padding: 0 28px; font-size: 1.25rem; }
+.place .btn:disabled { background: none; color: #fff; outline: 2px dashed #fff; cursor: not-allowed; }
+'''
+js = '''
+const [label, size, disabled] = demo.querySelectorAll("input:not([type]), select, [type=checkbox]");
+const button = demo.querySelector(".place button");
+const draw = () => {
+  button.textContent = label.value || "…";
+  button.classList.toggle("small", size.value === "small");
+  button.classList.toggle("large", size.value === "large");
+  button.disabled = disabled.checked;
+};
+for (const control of [label, size, disabled]) control.addEventListener("input", draw);
+'''

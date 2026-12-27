@@ -1,8 +1,12 @@
 term = "Webhook"
 level = "base"
 kind = "standard"
-aliases = ["callback URL", "HTTP callback"]
-sources = ["https://docs.github.com/en/webhooks/about-webhooks", "https://docs.stripe.com/webhooks"]
+aliases = ["HTTP callback"]
+sources = [
+  "https://docs.github.com/en/webhooks/about-webhooks",
+  "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+  "https://docs.stripe.com/webhooks",
+]
 
 [what]
 ru = "Способ одной программы самой сообщить другой о событии. Не нужно спрашивать «уже оплатили?» каждую минуту."
@@ -40,8 +44,8 @@ en = "A signature on the message. It proves the real service sent it and not a s
 
 [[options]]
 name = "retry"
-ru = "Повторная отправка, если ваш сервер не ответил. Поэтому одно событие может прийти дважды."
-en = "Sending again if your server did not answer. This is why one event can arrive twice."
+ru = "Повторная отправка, если ваш сервер не ответил. Поэтому одно событие может прийти дважды. Повторяют не все: Stripe да, GitHub сам нет."
+en = "Sending again if your server did not answer. This is why one event can arrive twice. Not everyone does it: Stripe does, GitHub does not on its own."
 
 [prompt]
 ru = "Сделай endpoint для webhook от платёжной системы. Проверь signature, сразу ответь кодом 200, а заказ обработай в фоне. Одно событие, пришедшее дважды, обрабатывай один раз."
@@ -73,17 +77,17 @@ html = '''
 '''
 css = '''
 .net { margin-bottom: 16px; }
-.data { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+.data { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; }
 '''
 js = '''
 const [sender, receiver] = demo.querySelectorAll(".node");
 const note = demo.querySelector(".note");
 let order = 17;
 kit.run(demo.querySelector("button"), async () => {
+  demo.querySelector(".order").textContent = order++;
   kit.say(note, "Событие отправлено", "Event sent");
   await kit.send(sender, receiver, "paid");
   kit.say(note, "Сервер узнал сам", "The server knows");
   await kit.send(receiver, sender, "200 OK");
-  demo.querySelector(".order").textContent = ++order;
 });
 '''

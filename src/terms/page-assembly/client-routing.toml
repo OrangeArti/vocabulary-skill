@@ -1,0 +1,131 @@
+term = "Client-side routing"
+level = "advanced"
+kind = "standard"
+aliases = ["client routing"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+  "https://developer.mozilla.org/en-US/docs/Web/API/History/pushState",
+  "https://reactrouter.com/start/data/routing",
+]
+
+[what]
+ru = "Скрипт сам меняет адрес в строке и решает, что показать. Страница не перезагружается, а «Назад» и ссылки работают."
+en = "A script changes the address and decides what to show. The page does not reload, while Back and links keep working."
+
+[search]
+ru = ["адрес меняется без перезагрузки", "кнопка назад не работает в приложении", "у каждого экрана своя ссылка", "при обновлении страницы ошибка 404"]
+en = ["router", "address changes without a reload", "back button does not work in the app", "404 when I refresh the page"]
+
+[[parts]]
+name = "history"
+ru = "Список посещённых адресов. По нему ходят кнопки браузера «Назад» и «Вперёд»."
+en = "The list of visited addresses. The browser’s Back and Forward buttons move along it."
+
+[[parts]]
+name = "URL"
+ru = "Адрес текущего экрана. Его можно сохранить или отправить другому."
+en = "The address of the current screen. It can be saved or sent to someone."
+
+[[parts]]
+name = "routes"
+ru = "Таблица «какой адрес — какой экран». Router ищет в ней подходящую строку."
+en = "A table of addresses and screens. The router looks for the matching line."
+
+[[options]]
+name = "/item/:id"
+ru = "Адрес с переменной частью. `:id` подходит к любому товару: 7, 42."
+en = "An address with a variable part. `:id` matches any item: 7, 42."
+
+[[options]]
+name = "history.pushState()"
+ru = "Меняет адрес и добавляет запись в историю, но ничего не загружает."
+en = "Changes the address and adds a history entry, but loads nothing."
+
+[[options]]
+name = "popstate"
+ru = "Событие: человек нажал «Назад» или «Вперёд», пора сменить экран."
+en = "An event: the person pressed Back or Forward, so the screen must change."
+
+[[options]]
+name = "fallback to index.html"
+ru = "Настройка сервера: на незнакомый адрес отдавать главный файл. Иначе обновление страницы даст 404."
+en = "A server setting: answer unknown addresses with the main file. Otherwise a refresh gives a 404."
+
+[prompt]
+ru = "Добавь client-side routing: `/`, `/cart` и `/item/:id`. Должны работать «Назад», «Вперёд» и прямая ссылка на товар. На сервере включи fallback на index.html, а для незнакомых адресов сделай страницу 404."
+en = "Add client-side routing: `/`, `/cart` and `/item/:id`. Back, Forward and a direct link to an item must work. Set the server to fall back to index.html and add a 404 page for unknown addresses."
+
+[[confused]]
+name = "server routing"
+ru = "Адрес разбирает сервер и отвечает новой страницей. Каждый переход — загрузка."
+en = "The server reads the address and replies with a new page. Every move is a load."
+
+[[confused]]
+name = "anchor link"
+ru = "Ссылка с `#` внутри страницы: прокручивает к месту, экран не меняет."
+en = "A link with `#` inside a page: it scrolls to a spot and does not change the screen."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="win">
+    <div class="bar">
+      <span class="arrows" data-is="history">
+        <button type="button"><span aria-hidden="true">←</span><span class="hidden">[[Назад|Back]]</span></button>
+        <button type="button"><span aria-hidden="true">→</span><span class="hidden">[[Вперёд|Forward]]</span></button>
+      </span>
+      <span class="url" data-is="URL" role="status"></span>
+    </div>
+    <div class="links">
+      <button type="button" data-to="/">[[Главная|Home]]</button>
+      <button type="button" data-to="/cart">[[Корзина|Cart]]</button>
+      <button type="button" data-to="/item/7">[[Чай|Tea]]</button>
+    </div>
+  </div>
+  <ul class="routes" data-is="routes">
+    <li><code>/</code><span>Home</span></li>
+    <li><code>/cart</code><span>Cart</span></li>
+    <li><code>/item/:id</code><span>Item<span class="id"></span></span></li>
+  </ul>
+</div>
+'''
+css = '''
+.win { border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { display: flex; gap: 8px; padding: 8px; border-radius: 10px 10px 0 0; background: #dfe4ee; }
+.arrows { display: flex; gap: 4px; border-radius: 6px; }
+.arrows button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: #fff; font-weight: 700; }
+.arrows button:disabled { background: none; opacity: 0.6; cursor: default; }
+.url { flex: 1; padding: 0 12px; border-radius: 6px; background: #fff; font-weight: 600; line-height: 32px; }
+.links { display: flex; justify-content: space-between; padding: 8px; }
+.links button { min-height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.routes { padding: 4px; border: 2px dashed #fff; border-radius: 10px; }
+.routes li { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px; border-radius: 6px; font-weight: 600; line-height: 28px; }
+.routes code { background: none; }
+.routes .match { background: var(--point); color: var(--ink); }
+'''
+js = '''
+const [back, forward] = demo.querySelectorAll(".arrows button");
+const rows = [...demo.querySelectorAll(".routes li")];
+const routes = [/^\/$/, /^\/cart$/, /^\/item\/(\w+)$/];
+let history = ["/", "/item/7"];
+let at = 1;
+const show = () => {
+  const url = history[at];
+  demo.querySelector(".url").textContent = url;
+  rows.forEach((row, index) => row.classList.toggle("match", routes[index].test(url)));
+  const id = url.match(routes[2])?.[1];
+  demo.querySelector(".id").textContent = id ? ", id = " + id : "";
+  back.disabled = at === 0;
+  forward.disabled = at === history.length - 1;
+};
+for (const link of demo.querySelectorAll(".links button")) {
+  link.addEventListener("click", () => {
+    if (link.dataset.to === history[at]) return;
+    history = [...history.slice(0, ++at), link.dataset.to];
+    show();
+  });
+}
+back.addEventListener("click", () => { at--; show(); });
+forward.addEventListener("click", () => { at++; show(); });
+show();
+'''

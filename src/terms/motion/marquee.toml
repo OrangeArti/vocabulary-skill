@@ -1,0 +1,144 @@
+term = "Marquee"
+level = "base"
+kind = "trend"
+aliases = ["ticker", "scrolling text"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/marquee",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+]
+
+[what]
+ru = "Бегущая строка: надписи или логотипы едут по кругу без остановки."
+en = "A running line of words or logos that loops without stopping."
+
+[search]
+ru = ["бегущая строка", "логотипы едут по кругу", "текст едет справа налево"]
+en = ["running text line", "logos moving in a loop"]
+
+[[parts]]
+name = "item"
+ru = "Одна надпись или логотип в строке."
+en = "One phrase or logo in the line."
+
+[[parts]]
+name = "gap"
+ru = "Промежуток между соседями. На стыке круга он должен быть таким же, иначе заметен рывок."
+en = "The space between neighbors. It must stay the same where the loop joins, or you see a jump."
+
+[[parts]]
+name = "pause"
+side = "below"
+ru = "Кнопка остановки. WCAG требует её для движения, которое началось само и идёт дольше 5 секунд."
+en = "The stop button. WCAG requires one for movement that starts by itself and lasts longer than 5 seconds."
+
+[[options]]
+name = "speed"
+ru = "Скорость в px за секунду. Надпись должна успевать прочитаться."
+en = "Speed in px per second. People need time to read each phrase."
+
+[[options]]
+name = "duplicate"
+ru = "Копия списка, которая едет следом. Благодаря ей круг выглядит бесконечным."
+en = "A copy of the list that follows behind. It makes the loop look endless."
+
+[[options]]
+name = "direction"
+ru = "Влево или вправо. Влево привычнее: так легче читать."
+en = "Left or right. Left is more common because it reads naturally."
+
+[[options]]
+name = "pause on hover"
+ru = "Остановка, пока на строке курсор. Кнопку паузы не заменяет."
+en = "Stops while the cursor is on it. It does not replace a pause button."
+
+[[options]]
+name = "<marquee>"
+ru = "Старый тег HTML для этого же. Устарел, вместо него берут анимацию CSS."
+en = "The old HTML tag for the same effect. It is deprecated, use a CSS animation."
+
+[[knobs]]
+id = "speed"
+ru = "Скорость"
+en = "Speed"
+unit = "px/s"
+value = 60
+min = 20
+max = 200
+step = 10
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 32
+min = 12
+max = 64
+step = 4
+
+[prompt]
+ru = "Сделай marquee с логотипами: скорость {speed} px/s, gap {gap} px, круг без заметного стыка. Не через тег marquee, а анимацией transform. Добавь кнопку паузы и не запускай движение при prefers-reduced-motion."
+en = "Make a marquee of logos: speed {speed} px/s, gap {gap} px, no visible seam in the loop. Use a transform animation, not the marquee tag. Add a pause button and do not start it under prefers-reduced-motion."
+
+[[confused]]
+name = "carousel"
+ru = "Показывает слайды по одному и ждёт. Marquee едет непрерывно."
+en = "Shows slides one at a time and waits. A marquee moves all the time."
+
+[[confused]]
+name = "logo cloud"
+ru = "Те же логотипы рядом или сеткой, но они стоят на месте."
+en = "The same logos in a row or a grid, but they do not move."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="strip"><div class="track"><div class="set">
+    <span class="chip" data-is="item">[[Доставка|Delivery]]</span><span class="gap" data-is="gap"></span>
+    <span class="chip">[[Скидки|Sale]]</span><span class="gap"></span>
+    <span class="chip">[[Новинки|New in]]</span><span class="gap"></span>
+  </div></div></div>
+  <div class="row">
+    <button type="button" class="btn ghost" data-is="pause">[[Запустить|Start]]</button>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.strip { margin-bottom: 12px; padding: 12px 0; border-radius: 10px; background: #fff; color: var(--ink); overflow: hidden; }
+.track, .set { display: flex; width: max-content; }
+.chip { padding: 0 8px; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.gap { width: var(--gap); background: linear-gradient(#8fa5f0, #8fa5f0) center / 100% 2px no-repeat; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const strip = demo.querySelector(".strip");
+const track = demo.querySelector(".track");
+const first = demo.querySelector(".set");
+for (let copy = 0; copy < 4; copy++) {
+  const next = first.cloneNode(true);
+  next.ariaHidden = "true";
+  for (const part of next.querySelectorAll("[data-is]")) delete part.dataset.is;
+  track.append(next);
+}
+let speed = 60, moving = null;
+const run = () => {
+  moving?.cancel();
+  moving = track.animate({ translate: ["0", "-20%"] }, { duration: (first.offsetWidth / speed) * 1000, iterations: Infinity });
+};
+const stop = () => { moving?.cancel(); moving = null; };
+button.addEventListener("click", () => {
+  if (kit.calm.matches) return kit.say(demo.querySelector(".note"), "Движение отключено в системе", "Motion is off in your system");
+  if (moving) stop();
+  else run();
+  if (moving) kit.say(button, "Остановить", "Stop");
+  else kit.say(button, "Запустить", "Start");
+});
+strip.addEventListener("pointerenter", () => moving?.pause());
+strip.addEventListener("pointerleave", () => moving?.play());
+return (knobs) => {
+  speed = knobs.speed;
+  demo.style.setProperty("--gap", knobs.gap + "px");
+  if (moving) run();
+};
+'''

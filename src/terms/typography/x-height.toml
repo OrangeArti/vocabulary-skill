@@ -1,0 +1,114 @@
+term = "x-height"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size-adjust",
+  "https://fonts.google.com/knowledge/glossary/x_height",
+]
+
+[what]
+ru = "Высота строчной буквы x. Из-за неё два шрифта одного размера выглядят разными: где x-height больше, текст кажется крупнее."
+en = "The height of a lowercase x. It is why two fonts of the same size look different: a larger x-height makes text look bigger."
+
+[search]
+ru = ["один шрифт кажется крупнее другого", "высота маленьких букв", "одинаковый размер, а выглядит по-разному", "текст меньше после смены шрифта"]
+en = ["same size but looks smaller", "height of small letters", "font looks bigger than another"]
+
+[[parts]]
+name = "cap height"
+side = "above"
+ru = "Высота заглавной буквы."
+en = "The height of a capital letter."
+
+[[parts]]
+name = "x-height"
+side = "above"
+ru = "Высота строчных букв без хвостиков. От неё зависит, легко ли читать мелкий текст."
+en = "The height of lowercase letters without tails. It decides how readable small text is."
+
+[[parts]]
+name = "baseline"
+side = "below"
+ru = "Линия, на которой стоят буквы."
+en = "The line the letters stand on."
+
+[[options]]
+name = "aspect value"
+ru = "Отношение x-height к размеру шрифта. У Golos Text 0.53: при 100 px строчные буквы высотой 53 px."
+en = "The x-height divided by the font size. Golos Text has 0.53: at 100 px its lowercase letters are 53 px tall."
+
+[[options]]
+name = "ex"
+ru = "Единица CSS, равная x-height: `1ex`."
+en = "A CSS unit equal to the x-height: `1ex`."
+
+[[options]]
+name = "font-size-adjust"
+ru = "Подгоняет размер запасного шрифта, чтобы x-height совпала: `font-size-adjust: 0.53`."
+en = "Scales a fallback font so the x-heights match: `font-size-adjust: 0.53`."
+
+[[knobs]]
+id = "font"
+ru = "Второй шрифт"
+en = "Second font"
+choices = ["Times New Roman", "Georgia", "Verdana", "Courier New"]
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Font size"
+unit = "px"
+value = 48
+min = 32
+max = 56
+
+[prompt]
+ru = "Запасной шрифт у нас {font}. Выровняй его с основным по x-height через font-size-adjust, чтобы при размере {size} px текст не казался мельче. Проверь на строчных буквах."
+en = "Our fallback font is {font}. Match its x-height to the main font with font-size-adjust, so text at {size} px does not look smaller. Check it on lowercase letters."
+
+[[confused]]
+name = "font size"
+ru = "Размер всей площадки буквы вместе с запасом сверху и снизу, а не видимой буквы."
+en = "The size of the whole box around a letter, with room above and below, not of the visible letter."
+
+[[confused]]
+name = "line height"
+ru = "Расстояние между строками. На высоту букв не влияет."
+en = "The distance between lines. It does not affect letter height."
+
+[demo]
+html = '''
+<div class="words">
+  <i class="cap" data-is="cap height"></i><i class="ex"></i><span>Hxp</span>
+  <i class="cap other"></i><i class="ex other" data-is="x-height"></i><span class="other">Hxp</span>
+  <i class="base" data-is="baseline"></i>
+</div>
+<div class="names">
+  <p><span>Golos Text</span><br><b></b></p>
+  <p><span class="second"></span><br><b></b></p>
+</div>
+'''
+css = '''
+.words, .names { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; text-align: center; }
+.words { align-items: baseline; font-size: var(--size); line-height: 1.3; }
+.words > * { grid-area: 1 / 1; }
+.words .other { grid-column: 2; font-family: var(--family); }
+.cap { height: 1cap; border-top: 2px dashed; }
+.ex { height: 1ex; background: rgb(255 255 255 / 0.32); }
+.words .base { grid-column: 1 / 3; height: 2px; margin-bottom: -2px; background: #fff; }
+.names { font-size: 0.875rem; line-height: 1.4; }
+'''
+js = '''
+const zones = [...demo.querySelectorAll(".ex")];
+const labels = demo.querySelectorAll(".names b");
+// Высоту меряем после каждой перерисовки: шрифт может загрузиться позже
+const watch = new ResizeObserver(() => zones.forEach((zone, index) => {
+  labels[index].textContent = "x = " + zone.getBoundingClientRect().height.toFixed(1) + " px";
+}));
+zones.forEach((zone) => watch.observe(zone));
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--family", '"' + knobs.font + '", serif');
+  demo.querySelector(".second").textContent = knobs.font;
+};
+'''

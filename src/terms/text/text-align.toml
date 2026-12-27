@@ -1,0 +1,96 @@
+term = "Text align"
+level = "base"
+kind = "standard"
+aliases = ["text-align", "text alignment"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align"]
+
+[what]
+ru = "К какому краю прижаты строки текста: к левому, правому, по центру или к обоим сразу."
+en = "Which edge the lines of text stick to: left, right, center or both at once."
+
+[search]
+ru = ["выровнять текст по центру", "прижать текст вправо", "текст по ширине", "выравнивание текста"]
+en = ["center the text", "push text to the right", "align text"]
+
+[[parts]]
+name = "flush edge"
+ru = "Ровный край: все строки начинаются на одной линии, и глаз легко находит следующую."
+en = "The even edge: every line starts at the same place, so the eye finds the next one easily."
+
+[[parts]]
+name = "ragged edge"
+ru = "Рваный край: строки кончаются в разных местах. Для обычного текста это нормально."
+en = "The uneven edge: lines stop at different places. That is fine for normal text."
+
+[[options]]
+name = "start"
+ru = "К началу строки: слева в русском и английском, справа в арабском. Обычный выбор."
+en = "To the start of the line: left in English, right in Arabic. The usual choice."
+
+[[options]]
+name = "center"
+ru = "По центру. Хорошо для пары строк, плохо для абзаца: начало каждой строки приходится искать."
+en = "Centered. Good for a couple of lines, bad for a paragraph: each line start has to be found."
+
+[[options]]
+name = "end"
+ru = "К концу строки. Удобно для чисел в таблице."
+en = "To the end of the line. Handy for numbers in a table."
+
+[[options]]
+name = "justify"
+ru = "По ширине: ровные оба края. В узкой колонке между словами появляются дыры."
+en = "Both edges even. In a narrow column gaps open up between words."
+
+[[knobs]]
+id = "align"
+ru = "Выравнивание"
+en = "Alignment"
+choices = ["start","center","end","justify"]
+
+[prompt]
+ru = "Поставь тексту text-align: {align}. Числа в таблицах прижми к end и добавь font-variant-numeric: tabular-nums, чтобы разряды стояли друг под другом."
+en = "Set the text to text-align: {align}. Align numbers in tables to end and add font-variant-numeric: tabular-nums so the digits line up."
+
+[[confused]]
+name = "justify-content"
+ru = "Двигает блоки внутри flex или grid. Строки текста не трогает."
+en = "Moves boxes inside flex or grid. It does not touch lines of text."
+
+[[confused]]
+name = "margin auto"
+ru = "Ставит по центру сам блок, а текст в нём остаётся как был."
+en = "Centers the box itself while the text inside stays as it was."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="block">
+    <span class="rag"></span><span class="rag right" data-is="ragged edge"></span>
+    <span class="flush" data-is="flush edge"></span><span class="flush right"></span>
+    <p>[[Мы печём хлеб с шести утра. К восьми он уже на полках, ещё тёплый. Приходите пораньше: ржаной разбирают первым.|We bake bread from six in the morning. By eight it is on the shelves, still warm. Come early: the rye goes first.]]</p>
+  </div>
+</div>
+'''
+css = '''
+.panel { max-width: 320px; margin: 0 auto; padding: 16px 24px; }
+.block { position: relative; }
+p { position: relative; text-align: var(--align); pointer-events: none; }
+.flush { position: absolute; left: -8px; top: 0; width: 4px; height: 100%; background: var(--visual); }
+.rag { position: absolute; left: 0; top: 0; width: 20%; height: 100%; background: repeating-linear-gradient(135deg, #d5defa 0 4px, #fff 4px 8px); }
+.right { left: auto; right: 0; }
+.flush.right { right: -8px; }
+'''
+js = '''
+const [ragLeft, ragRight, flushLeft, flushRight] = demo.querySelectorAll(".block span:not(.ru, .en)");
+return ({ align }) => {
+  demo.style.setProperty("--align", align);
+  flushLeft.hidden = !["start", "justify"].includes(align);
+  flushRight.hidden = !["end", "justify"].includes(align);
+  ragLeft.hidden = !["end", "center"].includes(align);
+  ragRight.hidden = !["start", "center"].includes(align);
+  // Метка идёт за тем краем, который сейчас виден
+  flushRight.dataset.is = flushLeft.dataset.is;
+  ragLeft.dataset.is = ragRight.dataset.is;
+};
+'''

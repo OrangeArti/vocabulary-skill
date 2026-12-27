@@ -1,0 +1,102 @@
+term = "Transpiler"
+level = "advanced"
+kind = "standard"
+aliases = ["source-to-source compiler", "transpilation"]
+sources = [
+  "https://babeljs.io/docs/",
+  "https://www.typescriptlang.org/tsconfig/",
+]
+
+[what]
+ru = "Переписывает код так, чтобы его понял браузер: TypeScript — в JavaScript, новый синтаксис — в старый. Смысл не меняется."
+en = "Rewrites code so that a browser can read it: TypeScript into JavaScript, new syntax into old. The meaning stays the same."
+
+[search]
+ru = ["перевести typescript в javascript", "новый код не работает в старом браузере", "преобразовать синтаксис"]
+en = ["turn typescript into javascript", "new syntax breaks in an old browser", "convert code to older javascript"]
+
+[[parts]]
+name = "source code"
+ru = "То, что пишете вы: типы, короткий современный синтаксис."
+en = "What you write: types and short modern syntax."
+
+[[parts]]
+name = "output"
+ru = "То, что получит браузер. Руками этот файл не правят."
+en = "What the browser gets. Nobody edits this file by hand."
+
+[[options]]
+name = "target"
+ru = "Под какую версию JavaScript переписывать: `ES2015`, `ES2022`, `ESNext`. Чем старше, тем длиннее обычно результат."
+en = "Which version of JavaScript to aim for: `ES2015`, `ES2022`, `ESNext`. The older it is, the longer the output tends to be."
+
+[[options]]
+name = "tsc"
+ru = "Компилятор TypeScript. Он и проверяет типы, и переписывает код."
+en = "The TypeScript compiler. It both checks types and rewrites code."
+
+[[options]]
+name = "Babel"
+ru = "Переписывает новый JavaScript и JSX в более старый JavaScript."
+en = "Rewrites new JavaScript and JSX into older JavaScript."
+
+[[options]]
+name = "JSX"
+ru = "Разметка внутри JavaScript, как в React. Браузер её не знает, поэтому без транспиляции не обойтись."
+en = "Markup inside JavaScript, as in React. Browsers do not know it, so it has to be transpiled."
+
+[[knobs]]
+id = "target"
+ru = "Версия JavaScript (target)"
+en = "JavaScript version (target)"
+choices = ["ES2015", "ES2019", "ESNext"]
+
+[prompt]
+ru = "Настрой транспиляцию TypeScript с target {target}. Проверь, что собранный код работает в браузерах, которые мы поддерживаем, и скажи, для каких методов ещё нужен polyfill."
+en = "Set up TypeScript transpilation with target {target}. Check that the built code runs in the browsers we support and tell me which methods still need a polyfill."
+
+[[confused]]
+name = "polyfill"
+ru = "Добавляет недостающие методы. Transpiler меняет только запись кода."
+en = "Adds missing methods. A transpiler only changes how the code is written."
+
+[[confused]]
+name = "minifier"
+ru = "Сжимает код ради размера, а не ради старых браузеров."
+en = "Shrinks code to save size, not to suit old browsers."
+
+[[confused]]
+name = "type checking"
+ru = "Ищет ошибки в типах. Многие инструменты просто стирают типы, ничего не проверяя."
+en = "Looks for type errors. Many tools just erase the types without checking them."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="panel code" data-is="source code">const area = (r<mark>?: number</mark>) =&gt; (r <mark>??</mark> 1) <mark>**</mark> 2;</p>
+  <p class="way"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> target: <b></b></p>
+  <p class="panel code" data-is="output" role="status"></p>
+</div>
+'''
+css = '''
+.code { padding: 12px 16px; font-weight: 600; overflow-wrap: anywhere; }
+mark { padding: 0 2px; border-radius: 4px; background: #e3c8ea; color: var(--ink); }
+.way { display: flex; align-items: center; justify-content: center; gap: 4px; }
+[data-is="output"] { min-height: 96px; }
+'''
+js = '''
+// Настоящий вывод tsc; нечётные куски переписаны
+const outputs = {
+  ESNext: ["const area = (r) => (r ?? 1) ** 2;"],
+  ES2019: ["const area = (r) => (r ", "!== null && r !== void 0 ? r :", " 1) ** 2;"],
+  ES2015: ["const area = (r) => ", "Math.pow(", "(r ", "!== null && r !== void 0 ? r :", " 1)", ", 2)", ";"],
+};
+return (knobs) => {
+  demo.querySelector("b").textContent = knobs.target;
+  demo.querySelector("[role=status]").replaceChildren(...outputs[knobs.target].map((text, index) => {
+    const piece = document.createElement(index % 2 ? "mark" : "span");
+    piece.textContent = text;
+    return piece;
+  }));
+};
+'''

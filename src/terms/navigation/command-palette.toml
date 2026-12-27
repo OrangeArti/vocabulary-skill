@@ -1,0 +1,173 @@
+term = "Command palette"
+level = "advanced"
+kind = "standard"
+aliases = ["command menu", "⌘K menu", "command bar"]
+sources = [
+  "https://code.visualstudio.com/docs/getstarted/userinterface",
+  "https://ui.shadcn.com/docs/components/command",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+]
+
+[what]
+ru = "Окно со строкой поиска по всем командам. Открывается сочетанием клавиш: набрал пару букв, нажал Enter — готово."
+en = "A window with a search line for every command. Open it with a shortcut, type a few letters, press Enter."
+
+[search]
+ru = ["поиск по командам", "окно по cmd k", "быстрый запуск действий с клавиатуры", "как в vs code ctrl shift p"]
+en = ["search all commands", "cmd k window", "run anything from the keyboard"]
+
+[[parts]]
+name = "search input"
+ru = "Поле, куда сразу можно печатать. Список под ним сужается с каждой буквой."
+en = "A field ready for typing. The list below narrows with every letter."
+
+[[parts]]
+name = "shortcut"
+side = "below"
+ru = "Клавиши той же команды. Так люди постепенно их запоминают."
+en = "Keys for the same command. This is how people learn them over time."
+
+[[parts]]
+name = "active item"
+side = "above"
+ru = "Команда, которая выполнится по Enter. Выбор двигают стрелками."
+en = "The command Enter will run. Arrows move the choice."
+
+[[parts]]
+name = "command"
+side = "below"
+ru = "Одно действие или страница."
+en = "One action or page."
+
+[[options]]
+name = "⌘K, Ctrl+K"
+ru = "Частое сочетание для открытия на сайтах. В VS Code это `⇧⌘P` или `Ctrl+Shift+P`."
+en = "A common shortcut on websites. VS Code uses `⇧⌘P` or `Ctrl+Shift+P`."
+
+[[options]]
+name = "fuzzy search"
+ru = "Находит и с пропусками букв: `нфл` найдёт «Новый файл»."
+en = "Finds matches with letters missing: `nfl` finds “New file”."
+
+[[options]]
+name = "groups"
+ru = "Команды по группам с заголовками: «Файлы», «Настройки»."
+en = "Commands in groups with headings: “Files”, “Settings”."
+
+[[options]]
+name = "recent"
+ru = "Пока поле пустое, сверху стоят недавние команды."
+en = "While the field is empty, recent commands come first."
+
+[[options]]
+name = "empty state"
+ru = "Текст на случай, когда ничего не нашлось."
+en = "The text shown when nothing is found."
+
+[prompt]
+ru = "Добавь command palette по ⌘K и Ctrl+K: поле поиска, список команд группами, справа shortcut. Fuzzy search, стрелки двигают выбор, Enter выполняет, Escape закрывает. Для React возьми cmdk."
+en = "Add a command palette on ⌘K and Ctrl+K: a search input, commands in groups, shortcuts on the right. Fuzzy search, arrows move the choice, Enter runs it, Escape closes. For React use cmdk."
+
+[[confused]]
+name = "search"
+ru = "Ищет по содержимому сайта. Command palette ещё и выполняет действия."
+en = "Looks through the content of a site. A command palette also runs actions."
+
+[[confused]]
+name = "combobox"
+ru = "Поле формы с подсказками. Выбранное значение остаётся в поле."
+en = "A form field with suggestions. The chosen value stays in the field."
+
+[demo]
+html = '''
+<div class="stack">
+  <div class="box">
+    <label class="hidden" for="command-palette-input">[[Команда|Command]]</label>
+    <input class="field" id="command-palette-input" data-is="search input" role="combobox" autocomplete="off" aria-expanded="true" aria-controls="command-palette-list">
+    <ul role="listbox" id="command-palette-list" aria-label="Commands">
+      <li role="option" id="command-palette-1" data-is="active item"><span>[[Новый файл|New file]]</span><kbd>⌘N</kbd></li>
+      <li role="option" id="command-palette-2"><span>[[Найти файл|Find file]]</span><kbd>⌘P</kbd></li>
+      <li role="option" id="command-palette-3"><span>[[Тёмная тема|Dark theme]]</span><kbd>⌘T</kbd></li>
+      <li role="option" id="command-palette-4"><span data-is="command">[[Выйти|Log out]]</span><kbd data-is="shortcut">⌘Q</kbd></li>
+    </ul>
+    <p class="none" hidden>[[Ничего не нашлось|Nothing found]]</p>
+  </div>
+  <div class="row">
+    <p class="note" role="status">[[Введите: файл|Type: file]]</p>
+    <button type="button" class="btn ghost">⌘K</button>
+  </div>
+</div>
+'''
+css = '''
+.stack { display: grid; grid-template-rows: 1fr auto; gap: 12px; height: 256px; }
+.box { align-self: start; padding: 8px; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.row { justify-content: center; }
+.note { font-size: 0.875rem; }
+ul { margin-top: 8px; }
+li { display: flex; justify-content: space-between; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; }
+li[aria-selected="true"] { background: var(--visual); color: #fff; font-weight: 600; }
+kbd { border-radius: 4px; font: inherit; }
+.none { padding: 8px 12px; color: var(--muted); }
+'''
+js = '''
+const box = demo.querySelector(".box");
+const input = demo.querySelector("input");
+const items = [...demo.querySelectorAll("li")];
+const note = demo.querySelector(".note");
+let active = 0;
+const shown = () => items.filter((item) => !item.hidden);
+const draw = (index) => {
+  const list = shown();
+  active = list.length ? (index + list.length) % list.length : 0;
+  for (const item of items) {
+    const chosen = item === list[active];
+    item.setAttribute("aria-selected", chosen);
+    if (chosen) item.dataset.is = "active item";
+    else delete item.dataset.is;
+  }
+  input.setAttribute("aria-activedescendant", list[active]?.id ?? "");
+  demo.querySelector(".none").hidden = list.length > 0;
+};
+const show = (open) => {
+  box.hidden = !open;
+  input.setAttribute("aria-expanded", open);
+  input.value = "";
+  filter();
+};
+// Буквы ищем по порядку, между ними могут быть пропуски
+const filter = () => {
+  for (const item of items) {
+    let from = 0;
+    const name = item.querySelector("span").textContent.toLowerCase();
+    item.hidden = ![...input.value.toLowerCase().replaceAll(" ", "")].every((letter) => (from = name.indexOf(letter, from) + 1));
+  }
+  draw(0);
+};
+const run = (item) => {
+  note.replaceChildren(...item.querySelector("span").cloneNode(true).childNodes);
+  show(false);
+  demo.querySelector(".btn").focus();
+};
+input.addEventListener("input", filter);
+for (const item of items) item.addEventListener("click", () => run(item));
+input.addEventListener("keydown", (event) => {
+  const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (move) {
+    event.preventDefault();
+    draw(active + move);
+  }
+  if (event.key === "Enter" && shown().length) {
+    event.preventDefault();
+    run(shown()[active]);
+  }
+  if (event.key === "Escape") {
+    show(false);
+    demo.querySelector(".btn").focus();
+  }
+});
+demo.querySelector(".btn").addEventListener("click", () => {
+  show(true);
+  input.focus();
+});
+draw(0);
+'''

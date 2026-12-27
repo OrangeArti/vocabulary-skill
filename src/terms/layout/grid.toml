@@ -1,0 +1,140 @@
+term = "Grid"
+level = "base"
+kind = "standard"
+aliases = ["CSS grid", "grid layout"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts"]
+
+[what]
+ru = "Сетка из колонок и рядов. Элементы встают в ячейки и выравниваются сразу по двум направлениям."
+en = "A layout of columns and rows. Items sit in cells and line up in both directions at once."
+
+[search]
+ru = ["разложить карточки сеткой", "колонки и ряды", "плитка из карточек", "элемент на две колонки"]
+en = ["arrange cards in columns and rows", "tile layout"]
+
+[[parts]]
+name = "column"
+side = "above"
+ru = "Колонка. Её ширину задают в `grid-template-columns`."
+en = "A column. Its width is set in `grid-template-columns`."
+
+[[parts]]
+name = "row"
+side = "above"
+ru = "Ряд. Новые ряды появляются сами, когда элементам не хватает ячеек."
+en = "A row. New rows appear on their own when items run out of cells."
+
+[[parts]]
+name = "gap"
+side = "above"
+ru = "Промежуток между колонками и рядами."
+en = "The space between columns and rows."
+
+[[parts]]
+name = "grid item"
+side = "above"
+ru = "Элемент сетки. Может занять несколько колонок или рядов."
+en = "An item in the grid. It can take up several columns or rows."
+
+[[options]]
+name = "repeat(3, 1fr)"
+ru = "Три равные колонки."
+en = "Three equal columns."
+
+[[options]]
+name = "span 2"
+ru = "Элемент занимает две колонки или два ряда: `grid-column: span 2`."
+en = "The item takes two columns or two rows: `grid-column: span 2`."
+
+[[options]]
+name = "auto-fit, minmax()"
+ru = "Колонок столько, сколько поместится: `repeat(auto-fit, minmax(240px, 1fr))`."
+en = "As many columns as fit: `repeat(auto-fit, minmax(240px, 1fr))`."
+
+[[options]]
+name = "grid-template-areas"
+ru = "Раскладка по именам областей: header, sidebar, main."
+en = "A layout by named areas: header, sidebar, main."
+
+[[options]]
+name = "subgrid"
+ru = "Вложенная сетка берёт колонки или ряды у внешней."
+en = "A nested grid reuses the columns or rows of the outer one."
+
+[[knobs]]
+id = "columns"
+ru = "Колонки"
+en = "Columns"
+value = 3
+min = 2
+max = 5
+
+[[knobs]]
+id = "gap"
+ru = "Gap"
+en = "Gap"
+unit = "px"
+value = 14
+min = 4
+max = 24
+
+[prompt]
+ru = "Разложи карточки через CSS Grid: число колонок {columns}, все равной ширины (1fr), gap {gap} px. На телефоне оставь одну колонку."
+en = "Lay out the cards with CSS Grid: {columns} equal columns (1fr), gap {gap} px. Use a single column on phones."
+
+[[confused]]
+name = "flexbox"
+ru = "Выстраивает элементы вдоль одной линии. Grid держит и колонки, и ряды."
+en = "Lines items up along one direction. Grid controls both columns and rows."
+
+[[confused]]
+name = "table"
+ru = "Таблица для данных с заголовками. Grid отвечает только за расположение."
+en = "A table is for data with headers. Grid only handles placement."
+
+[demo]
+html = '''
+<div class="grid">
+  <button type="button" class="item" aria-pressed="false">1</button>
+  <button type="button" class="item" aria-pressed="false" data-is="grid item">2</button>
+  <button type="button" class="item" aria-pressed="false">3</button>
+  <button type="button" class="item" aria-pressed="false">4</button>
+  <button type="button" class="item" aria-pressed="false">5</button>
+  <button type="button" class="item" aria-pressed="false">6</button>
+  <span class="mark column" data-is="column"></span>
+  <span class="pin" data-is="row"></span>
+  <span class="mark line-row" data-is="row"></span>
+  <span class="mark space" data-is="gap"></span>
+</div>
+<p class="note">[[Нажмите на число: займёт две колонки|Press a number to span two columns]]</p>
+'''
+css = '''
+.grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: 44px;
+  grid-auto-rows: 44px;
+  gap: var(--gap);
+  margin: 6px;
+}
+.item { padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
+.item[aria-pressed="true"] { grid-column: span 2; background: #c9d4fb; }
+.mark { position: absolute; border-radius: 8px; pointer-events: none; }
+.column { grid-column: 1 / 2; inset: -6px; border: 2px dashed #fff; }
+.line-row { grid-row: 1 / 2; inset: -6px; border: 2px dashed #fff; }
+.space { z-index: -1; grid-column: 1 / 2; inset: 0 auto 0 100%; width: var(--gap); border-radius: 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
+.pin { position: absolute; width: 2px; height: 2px; top: -6px; right: 4px; pointer-events: none; }
+.pin.hot { outline: none; }
+.note { margin-top: 16px; text-align: center; }
+'''
+js = '''
+for (const item of demo.querySelectorAll(".item")) {
+  item.addEventListener("click", () => item.setAttribute("aria-pressed", item.ariaPressed !== "true"));
+}
+return ({ columns, gap }) => {
+  demo.style.setProperty("--columns", columns);
+  demo.style.setProperty("--gap", gap + "px");
+};
+'''

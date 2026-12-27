@@ -1,0 +1,135 @@
+term = "Worker"
+level = "base"
+kind = "standard"
+aliases = ["background worker", "job runner"]
+sources = [
+  "https://docs.celeryq.dev/en/stable/userguide/workers.html",
+  "https://www.rabbitmq.com/tutorials/tutorial-two-python",
+]
+
+[what]
+ru = "Отдельная программа, которая делает долгую работу в фоне. Сайт в это время отвечает быстро."
+en = "A separate program that does slow work in the background while the site keeps answering fast."
+
+[search]
+ru = ["программа, которая работает в фоне", "долгая задача тормозит сайт", "обработка видео после загрузки", "отправлять письма в фоне"]
+en = ["program running in the background", "slow task blocks the site", "process video after upload"]
+
+[[parts]]
+name = "job"
+ru = "Одно задание: письмо, отчёт, обработка картинки."
+en = "One piece of work: an email, a report, an image to process."
+
+[[parts]]
+name = "worker"
+side = "below"
+ru = "Берёт следующее задание, как только освободился."
+en = "Takes the next job as soon as it is free."
+
+[[options]]
+name = "concurrency"
+ru = "Сколько заданий выполняется одновременно. Больше — быстрее, пока хватает памяти и процессора."
+en = "How many jobs run at the same time. More is faster while memory and CPU last."
+
+[[options]]
+name = "timeout"
+ru = "Сколько секунд дают на задание. Зависшее прерывают."
+en = "How many seconds a job gets. A stuck one is stopped."
+
+[[options]]
+name = "graceful shutdown"
+ru = "Перед перезапуском worker доделывает начатое и не берёт новое."
+en = "Before a restart the worker finishes what it started and takes nothing new."
+
+[[options]]
+name = "Celery, BullMQ, Sidekiq"
+ru = "Готовые библиотеки с worker для Python, Node.js и Ruby."
+en = "Ready-made libraries with workers for Python, Node.js and Ruby."
+
+[[knobs]]
+id = "workers"
+ru = "Сколько worker"
+en = "Number of workers"
+value = 2
+min = 1
+max = 4
+
+[prompt]
+ru = "Вынеси создание PDF в background worker: запрос только ставит job в очередь и сразу отвечает. Запусти {workers} worker, каждому заданию дай timeout 60 секунд и до 3 попыток. Статус показывай на странице."
+en = "Move PDF creation to a background worker: the request only queues a job and answers at once. Run this many workers: {workers}. Give each job a 60-second timeout and up to 3 tries. Show the status on the page."
+
+[[confused]]
+name = "Web Worker"
+ru = "Фоновый поток внутри браузера, а не на сервере."
+en = "A background thread inside the browser, not on the server."
+
+[[confused]]
+name = "service worker"
+ru = "Скрипт в браузере между страницей и сетью. Нужен для работы без интернета."
+en = "A script in the browser between the page and the network. Used for working offline."
+
+[[confused]]
+name = "cron"
+ru = "Решает, когда начать. Саму работу выполняет worker."
+en = "Decides when to start. The worker does the actual work."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="jobs"><i data-is="job">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Отправить 6 писем|Send 6 emails]]</button>
+    <p class="note" role="status">[[Письма ждут|Emails are waiting]]</p>
+  </div>
+  <div class="crew"><div class="node" data-is="worker"></div></div>
+</div>
+'''
+css = '''
+.jobs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.jobs i { padding: 4px 0; border-radius: 8px; background: #fff; color: var(--ink); font-style: normal; font-weight: 700; text-align: center; }
+.jobs .now { background: var(--point); }
+.jobs .done { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.row { min-height: 68px; }
+.crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.crew .node { min-width: 0; min-height: 60px; padding: 8px 2px; }
+.crew small { display: block; margin-top: 4px; font-size: 0.875rem; }
+.crew .busy { background: var(--point); }
+'''
+js = '''
+const jobs = [...demo.querySelectorAll(".jobs i")];
+const crew = demo.querySelector(".crew");
+const note = demo.querySelector(".note");
+const button = demo.querySelector("button");
+const wait = (node, number) => {
+  node.classList.toggle("busy", number > 0);
+  kit.say(node.querySelector("small"), number ? "№ " + number : "ждёт", number ? "#" + number : "idle");
+};
+kit.run(button, async () => {
+  for (const job of jobs) job.className = "";
+  const queue = [...jobs];
+  const nodes = [...crew.children];
+  kit.say(note, "Сайт уже ответил", "The site has answered");
+  await Promise.all(nodes.map(async (node) => {
+    while (queue.length) {
+      const job = queue.shift();
+      job.className = "now";
+      wait(node, Number(job.textContent));
+      await kit.wait(1000);
+      job.className = "done";
+    }
+    wait(node, 0);
+  }));
+  const time = Math.ceil(jobs.length / nodes.length);
+  kit.say(note, "Готово за " + time + " с", "Done in " + time + " s");
+});
+return (knobs) => {
+  crew.replaceChildren(...Array.from({ length: knobs.workers }, (_, index) => {
+    const node = document.createElement("div");
+    node.className = "node";
+    node.dataset.is = "worker";
+    node.append("W" + (index + 1), document.createElement("small"));
+    wait(node, 0);
+    return node;
+  }));
+};
+'''

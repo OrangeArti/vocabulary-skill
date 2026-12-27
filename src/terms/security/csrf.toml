@@ -1,0 +1,100 @@
+term = "CSRF"
+level = "advanced"
+kind = "standard"
+aliases = ["cross-site request forgery", "XSRF"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Чужой сайт отправляет запрос на ваш за человека, который у вас уже вошёл. Cookie со входом браузер прикладывает сам."
+en = "Another site sends a request to yours for a person who is logged in there. The browser attaches the login cookie by itself."
+
+[search]
+ru = ["запрос с чужого сайта от моего имени", "подделка запроса", "чужая страница нажала кнопку за меня", "зачем токен в форме"]
+en = ["request from another site in my name", "forged request", "hidden token in a form"]
+
+[[parts]]
+name = "CSRF token"
+ru = "Случайная строка, которую сервер кладёт в свою страницу. Чужой сайт её не знает."
+en = "A random string the server puts in its own page. Another site does not know it."
+
+[[parts]]
+name = "server check"
+ru = "Сервер принимает запрос, только если token верный."
+en = "The server accepts a request only if the token is right."
+
+[[parts]]
+name = "other site"
+ru = "Страница, которая отправляет запрос за человека. Он об этом не знает."
+en = "A page that sends the request for the person, who has no idea."
+
+[[options]]
+name = "CSRF token"
+ru = "Самая распространённая защита для форм. Во многих фреймворках уже есть, её нужно не выключать."
+en = "The most common defense for forms. Many frameworks include it, so just do not turn it off."
+
+[[options]]
+name = "SameSite=Lax, Strict"
+ru = "Настройка cookie: не прикладывать к запросам с чужих сайтов. Lax пропускает обычный переход по ссылке. Это дополнение, а не полная защита."
+en = "A cookie setting: do not attach it to requests from other sites. Lax still allows following an ordinary link. An addition, not a full defense."
+
+[[options]]
+name = "Sec-Fetch-Site"
+ru = "Заголовок, в котором браузер сообщает, свой сайт или чужой прислал запрос."
+en = "A header where the browser says if the request came from your site or another one."
+
+[[options]]
+name = "GET, POST"
+ru = "GET ничего не должен менять. Удаление и оплата — только через POST и похожие методы."
+en = "GET must not change anything. Deleting and paying go through POST and similar methods."
+
+[prompt]
+ru = "Включи защиту от CSRF: token во всех формах, которые что-то меняют, и проверка на сервере. Для cookie со входом поставь SameSite=Lax. Проверь, что GET-запросы ничего не меняют."
+en = "Turn on CSRF protection: a token in every form that changes something and a check on the server. Set SameSite=Lax on the login cookie. Make sure GET requests change nothing."
+
+[[confused]]
+name = "XSS"
+ru = "Чужой код работает на вашей странице и может прочитать даже token. При CSRF он остаётся на другом сайте."
+en = "The foreign code runs on your page and can even read the token. With CSRF it stays on another site."
+
+[[confused]]
+name = "CORS"
+ru = "Правило, кому можно читать ответы вашего сервера. Само по себе от CSRF не спасает."
+en = "A rule about who may read your server’s answers. On its own it does not stop CSRF."
+
+[demo]
+html = '''
+<div class="map">
+  <div class="box own"><code data-is="CSRF token">token 7f3a</code> [[Ваш банк|Your bank]]<button type="button" class="btn">[[Перевести|Transfer]]</button></div>
+  <div class="box server"><label data-is="server check"><input type="checkbox"> [[Сверять token|Check token]]</label> <b>[[Сервер банка|Bank server]]</b></div>
+  <div class="box other" data-is="other site">[[Чужой сайт|Other site]]<button type="button" class="btn">[[Забрать приз|Get a prize]]</button></div>
+  <p class="note" role="status">[[Нажмите обе кнопки|Press both buttons]]</p>
+</div>
+'''
+css = '''
+.map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.box { display: grid; align-content: space-between; gap: 6px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); line-height: 1.3; }
+.box code { width: fit-content; padding: 2px 6px; background: #ffe9a3; }
+.btn { padding: 4px; line-height: 1.1; }
+.other .btn { border-color: #a8271c; background: #a8271c; }
+label { display: flex; align-items: center; gap: 6px; min-height: 32px; }
+input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+.note { align-self: center; line-height: 1.3; }
+'''
+js = '''
+const check = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const server = demo.querySelector(".server");
+const [own, other] = demo.querySelectorAll("button");
+kit.run(own, async () => {
+  await kit.send(own, server, "+ token");
+  kit.say(note, "200: перевод ваш", "200: your transfer");
+});
+kit.run(other, async () => {
+  await kit.send(other, server, "cookie", "cookie", "bad");
+  if (check.checked) kit.say(note, "403: нет token, перевода нет", "403: no token, no transfer");
+  else kit.say(note, "200: деньги ушли без вас!", "200: money sent without you!");
+});
+'''

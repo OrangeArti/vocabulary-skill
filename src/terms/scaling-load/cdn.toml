@@ -1,0 +1,128 @@
+term = "CDN"
+level = "base"
+kind = "standard"
+aliases = ["content delivery network"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/CDN",
+  "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+]
+
+[what]
+ru = "Серверы по всему миру, которые хранят копии ваших файлов. Человек получает файл с ближайшего, а не издалека."
+en = "Servers around the world that keep copies of your files. People get a file from the nearest one, not from far away."
+
+[search]
+ru = ["сайт медленно открывается в другой стране", "раздавать картинки быстрее", "копии файлов по всему миру", "сеть доставки контента"]
+en = ["site is slow in another country", "serve images faster", "copies of files around the world"]
+
+[[parts]]
+name = "visitor"
+ru = "Человек, который открыл сайт. Его запрос попадает на ближайший к нему сервер."
+en = "A person who opened the site. Their request goes to the server nearest to them."
+
+[[parts]]
+name = "edge server"
+ru = "Сервер CDN рядом с человеком. Хранит копии файлов."
+en = "A CDN server close to the person. It keeps copies of files."
+
+[[parts]]
+name = "origin"
+ru = "Ваш основной сервер с оригиналами. CDN обращается к нему, только если копии нет."
+en = "Your main server with the originals. The CDN goes to it only when there is no copy."
+
+[[options]]
+name = "s-maxage"
+ru = "Сколько секунд CDN хранит копию. Пишется в заголовке `Cache-Control`: `s-maxage=86400` — сутки. Браузер это число пропускает."
+en = "How many seconds the CDN keeps a copy. Goes in the `Cache-Control` header: `s-maxage=86400` is one day. Browsers ignore it."
+
+[[options]]
+name = "purge"
+ru = "Удалить копии сейчас. Нужно, когда файл изменился, а имя осталось прежним."
+en = "Delete the copies now. Needed when a file changed but kept its name."
+
+[[options]]
+name = "hash in the file name"
+ru = "`app.3f9a.js`: изменился файл — изменилось имя. Старая копия не мешает, purge не нужен."
+en = "`app.3f9a.js`: a changed file gets a new name. The old copy is no trouble and no purge is needed."
+
+[[options]]
+name = "static files"
+ru = "Картинки, шрифты, CSS и JS кэшируют почти всегда. HTML и JSON — осторожно: Cloudflare по умолчанию их не кэширует."
+en = "Images, fonts, CSS and JS are almost always cached. Be careful with HTML and JSON: Cloudflare does not cache them by default."
+
+[prompt]
+ru = "Раздавай картинки, шрифты, CSS и JS через CDN. Добавь hash в имена файлов и заголовок `Cache-Control: public, max-age=31536000, immutable`. HTML и ответы с личными данными в CDN не кэшируй."
+en = "Serve images, fonts, CSS and JS through a CDN. Put a hash in the file names and send `Cache-Control: public, max-age=31536000, immutable`. Do not cache HTML or responses with personal data in the CDN."
+
+[[confused]]
+name = "hosting"
+ru = "Место, где живёт сам сайт. CDN не заменяет его, а стоит перед ним."
+en = "The place where the site itself lives. A CDN does not replace it, it stands in front."
+
+[[confused]]
+name = "load balancer"
+ru = "Делит запросы между вашими серверами. CDN отвечает сам, из копий."
+en = "Splits requests between your own servers. A CDN answers by itself, from its copies."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="map">
+    <button type="button" class="btn ghost city" data-is="visitor">[[Берлин|Berlin]]</button><span class="node edge" data-is="edge server">[[пусто|empty]]</span>
+    <button type="button" class="btn ghost city">[[Токио|Tokyo]]</button><span class="node edge">[[пусто|empty]]</span>
+    <button type="button" class="btn ghost city">[[Лима|Lima]]</button><span class="node edge">[[пусто|empty]]</span>
+    <span class="node origin" data-is="origin">[[Ваш сервер в Нью-Йорке|Your server in New York]]</span>
+  </div>
+  <p class="note" role="status">[[Откройте сайт из города, потом ещё раз|Open the site from a city, then once more]]</p>
+  <div class="row">
+    <label class="use"><input type="checkbox" checked> [[С CDN|Use the CDN]]</label>
+    <button type="button" class="btn ghost purge">[[Очистить копии|Purge]]</button>
+  </div>
+</div>
+'''
+css = '''
+.map { display: grid; grid-template-columns: auto auto minmax(76px, 104px); justify-content: space-between; align-items: center; gap: 8px; }
+.map .btn { padding: 0 8px; }
+.edge { min-width: 60px; padding: 8px 6px; border: 2px dashed #fff; background: none; color: #fff; }
+.edge.copy { border-style: solid; background: #fff; color: var(--ink); }
+.off .edge { border-color: transparent; background: none; color: #fff; text-decoration: line-through; }
+.origin { grid-area: 1 / 3 / span 3; align-self: stretch; display: grid; place-content: center; min-width: 0; padding: 8px 4px; }
+.map ~ .row .btn { padding: 0 8px; }
+.note { min-height: 48px; }
+.use { flex: 1; font-weight: 600; white-space: nowrap; }
+.use input { width: 20px; height: 20px; margin: 0 4px 0 0; vertical-align: -4px; accent-color: var(--ink); }
+'''
+js = '''
+const edges = [...demo.querySelectorAll(".edge")];
+const origin = demo.querySelector(".origin");
+const note = demo.querySelector(".note");
+const use = demo.querySelector("input");
+const mark = (edge, copy) => {
+  edge.classList.toggle("copy", copy);
+  kit.say(edge, ...(copy ? ["копия", "copy"] : ["пусто", "empty"]));
+};
+demo.querySelectorAll(".city").forEach((city, index) => kit.run(city, async () => {
+  const edge = edges[index];
+  if (!use.checked) {
+    await kit.send(city, origin, "logo.png");
+    await kit.send(origin, city, "200 ms");
+    return kit.say(note, "200 ms: каждый раз до Нью-Йорка и обратно", "200 ms: to New York and back every time");
+  }
+  await kit.send(city, edge, "logo.png");
+  const hit = edge.classList.contains("copy");
+  if (!hit) {
+    await kit.send(edge, origin, "logo.png");
+    await kit.send(origin, edge, "копия", "copy");
+    mark(edge, true);
+  }
+  await kit.send(edge, city, hit ? "20 ms" : "220 ms");
+  if (hit) kit.say(note, "20 ms: ответил сервер по соседству", "20 ms: the server next door answered");
+  else kit.say(note, "220 ms: копии ещё не было, теперь она есть", "220 ms: there was no copy yet, now there is one");
+}));
+use.addEventListener("change", () => demo.querySelector(".map").classList.toggle("off", !use.checked));
+demo.querySelector(".purge").addEventListener("click", () => {
+  for (const edge of edges) mark(edge, false);
+  kit.say(note, "Копии удалены, следующий запрос пойдёт к вам", "Copies are gone, the next request goes to you");
+});
+'''

@@ -1,0 +1,141 @@
+term = "Neumorphism"
+level = "base"
+kind = "trend"
+aliases = ["soft UI", "neomorphism"]
+sources = [
+  "https://css-tricks.com/neumorphism-and-css/",
+  "https://en.wikipedia.org/wiki/Neumorphism",
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+]
+
+[what]
+ru = "Стиль, где кнопки будто выдавлены из фона: цвет у них один, а форму рисуют две мягкие тени."
+en = "A style where buttons look pushed out of the background: same color, with the shape drawn by two soft shadows."
+
+[search]
+ru = ["кнопки выдавлены из фона", "мягкие тени с двух сторон", "выпуклые кнопки одного цвета с фоном"]
+en = ["buttons pushed out of the background", "soft shadows on both sides"]
+
+[[parts]]
+name = "light shadow"
+ru = "Светлая тень со стороны света, обычно сверху слева."
+en = "A light shadow on the side facing the light, usually top left."
+
+[[parts]]
+name = "dark shadow"
+ru = "Тёмная тень с противоположной стороны."
+en = "A dark shadow on the opposite side."
+
+[[parts]]
+name = "inset"
+ru = "Те же две тени, но внутри. Так показывают нажатую кнопку или поле."
+en = "The same two shadows, but inside. This is how a pressed button or a field looks."
+
+[[options]]
+name = "distance"
+ru = "Сдвиг теней в px. Чем он больше, тем выше кажется кнопка."
+en = "How far the shadows move, in px. The larger it is, the higher the button seems."
+
+[[options]]
+name = "blur"
+ru = "Размытие тени. Часто берут вдвое больше сдвига: `6px 6px 12px`."
+en = "How soft the shadow is. Often twice the distance: `6px 6px 12px`."
+
+[[options]]
+name = "background"
+ru = "Один цвет у фона и кнопки, не белый и не чёрный: иначе одной из теней не видно."
+en = "One color for the background and the button, neither white nor black: otherwise one shadow disappears."
+
+[[options]]
+name = "best for"
+ru = "Один-два крупных элемента: плеер, калькулятор, пульт умного дома."
+en = "One or two large controls: a player, a calculator, a smart home remote."
+
+[[options]]
+name = "risk"
+ru = "Границы кнопок почти не видны. Если кнопку узнают только по ним, WCAG требует контраст 3:1, а мягкие тени его обычно не дают."
+en = "Button edges are barely visible. If the edge is the only sign of a button, WCAG requires 3:1 contrast, and soft shadows rarely reach it."
+
+[[knobs]]
+id = "distance"
+ru = "Сдвиг тени"
+en = "Shadow distance"
+unit = "px"
+value = 7
+min = 1
+max = 14
+
+[[knobs]]
+id = "blur"
+ru = "Размытие"
+en = "Blur"
+unit = "px"
+value = 14
+min = 0
+max = 30
+
+[prompt]
+ru = "Сделай кнопки плеера в стиле neumorphism: фон и кнопки одного цвета, две тени со сдвигом {distance} px и blur {blur} px, светлая сверху слева, тёмная снизу справа. Нажатая кнопка — inset. Иконки сделай тёмными и добавь видимый фокус."
+en = "Make the player buttons neumorphic: background and buttons in one color, two shadows offset by {distance} px with {blur} px blur, light at the top left and dark at the bottom right. A pressed button is inset. Keep the icons dark and add a visible focus."
+
+[[confused]]
+name = "skeuomorphism"
+ru = "Копирует настоящие материалы. Здесь материал один — сам фон."
+en = "Copies real materials. Here the only material is the background itself."
+
+[[confused]]
+name = "claymorphism"
+ru = "Пухлые цветные фигуры, которые парят над фоном, а не растут из него."
+en = "Puffy colored shapes that float above the background instead of growing out of it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="soft">
+  <div class="keys">
+    <button type="button" aria-pressed="false" data-ru="Назад" data-en="Previous"><span class="hidden">[[Назад|Previous]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.500v14H6zM20 5v14L9.500 12z"/></svg><span class="glow" data-is="light shadow"></span><span class="glow dark" data-is="dark shadow"></span></button>
+    <button type="button" aria-pressed="true" data-is="inset" data-ru="Играет" data-en="Playing"><span class="hidden">[[Играть|Play]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+    <button type="button" aria-pressed="false" data-ru="Вперёд" data-en="Next"><span class="hidden">[[Вперёд|Next]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 5H18v14h-2.500zM4 5v14l10.500-7z"/></svg></button>
+  </div>
+  <p class="text" role="status">[[Играет|Playing]]</p>
+</div>
+'''
+css = '''
+.soft { padding: 32px 16px 16px; border-radius: 20px; background: #e3e8f0; color: #2b3650; text-align: center; }
+.keys { display: flex; justify-content: center; gap: clamp(20px, 9%, 48px); margin-bottom: 24px; }
+button {
+  position: relative;
+  flex: 0 1 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  box-shadow: calc(-1 * var(--d)) calc(-1 * var(--d)) var(--b) #fff, var(--d) var(--d) var(--b) #a9b4c8;
+}
+button[aria-pressed="true"] { box-shadow: inset calc(-1 * var(--d)) calc(-1 * var(--d)) var(--b) #fff, inset var(--d) var(--d) var(--b) #a9b4c8; }
+button[aria-pressed="true"] svg { scale: 0.94; }
+svg { display: block; width: 28px; margin: auto; fill: #2b3650; }
+.glow { position: absolute; left: -8px; top: -8px; width: 44px; height: 8px; pointer-events: none; }
+.glow.dark { left: auto; top: auto; right: -8px; bottom: -8px; }
+.text { font-weight: 600; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const glows = demo.querySelectorAll(".glow");
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    for (const other of buttons) {
+      other.ariaPressed = other === button;
+      delete other.dataset.is;
+    }
+    // Подписи переходят вслед за тенями: inset — на нажатую кнопку, остальные — на выпуклую
+    button.dataset.is = "inset";
+    buttons.find((other) => other !== button).append(...glows);
+    kit.say(demo.querySelector(".text"), button.dataset.ru, button.dataset.en);
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--d", knobs.distance + "px");
+  demo.style.setProperty("--b", knobs.blur + "px");
+};
+'''

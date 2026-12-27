@@ -1,0 +1,136 @@
+term = "Aurora gradient"
+level = "base"
+kind = "trend"
+aliases = ["aurora UI", "aurora background"]
+sources = [
+  "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient",
+  "https://css-tricks.com/grainy-gradients/",
+]
+
+[what]
+ru = "Фон из размытых цветных пятен, которые плавно перетекают друг в друга, как северное сияние."
+en = "A background of blurred color spots that melt into each other, like the northern lights."
+
+[search]
+ru = ["размытые цветные пятна на фоне", "фон как северное сияние", "плавно перетекающие цвета", "градиент как у Stripe"]
+en = ["blurry colorful background", "northern lights background", "soft glowing blobs"]
+
+[[parts]]
+name = "color blob"
+ru = "Цветное пятно. Обычный круг или овал, который сильно размыли."
+en = "A color spot. A plain circle or oval, heavily blurred."
+
+[[parts]]
+name = "base color"
+ru = "Основной цвет под пятнами. На нём держится текст."
+en = "The main color under the spots. Text relies on it."
+
+[[options]]
+name = "blur"
+ru = "Размытие пятен, часто от `60px` до `120px` на большом экране: `filter: blur(80px)`."
+en = "Blur of the spots, often `60px` to `120px` on a large screen: `filter: blur(80px)`."
+
+[[options]]
+name = "colors"
+ru = "Обычно два-четыре цвета. Соседние по кругу смешиваются чисто, противоположные дают грязно-серый."
+en = "Usually two to four colors. Neighbors on the color wheel mix cleanly, opposites turn muddy gray."
+
+[[options]]
+name = "grain"
+ru = "Мелкий шум поверх. Прячет полосы, которые бывают на плавных переходах."
+en = "Fine noise on top. It hides the bands that can appear in smooth transitions."
+
+[[options]]
+name = "motion"
+ru = "Пятна медленно плывут, от 10 секунд на круг. Выключайте при `prefers-reduced-motion`."
+en = "Spots drift slowly, 10 seconds or more per loop. Turn it off for `prefers-reduced-motion`."
+
+[[options]]
+name = "best for"
+ru = "Первый экран лендинга, обложка, фон под стеклянной панелью."
+en = "The first screen of a landing page, a cover, a backdrop for a glass panel."
+
+[[options]]
+name = "risk"
+ru = "Большое размытие тормозит слабые телефоны. Можно заменить готовой картинкой или `radial-gradient`."
+en = "A large blur slows down weak phones. A ready-made image or `radial-gradient` can replace it."
+
+[[knobs]]
+id = "blur"
+ru = "Размытие"
+en = "Blur"
+unit = "px"
+value = 80
+min = 0
+max = 150
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 160
+min = 0
+max = 360
+
+[prompt]
+ru = "Сделай фон первого экрана как aurora gradient: тёмный base color, три размытых пятна с blur {blur} px, оттенки от {hue}° и дальше по кругу, поверх лёгкий grain. Текст ставь туда, где фон темнее, контраст не ниже 4.5:1."
+en = "Make the first screen background an aurora gradient: a dark base color, three spots with {blur} px blur, hues from {hue}° onward around the wheel, light grain on top. Put text where the background is darker, contrast 4.5:1 or higher."
+
+[[confused]]
+name = "linear gradient"
+ru = "Ровный переход по прямой от одного цвета к другому."
+en = "An even transition along a straight line from one color to another."
+
+[[confused]]
+name = "mesh gradient"
+ru = "Похож на вид, но цвета заданы в узлах сетки. Его рисуют в Illustrator или плагинами для Figma, готового свойства в CSS нет."
+en = "Looks similar, but colors sit at the points of a mesh. It is drawn in Illustrator or with Figma plugins: CSS has no property for it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sky" data-is="base color">
+  <span class="blob" data-is="color blob"></span><span class="blob"></span><span class="blob"></span>
+  <div class="over">
+    <p class="big">[[Доброй ночи|Good night]]</p>
+    <button type="button" class="btn ghost">[[Сдвинуть свет|Shift the light]]</button>
+  </div>
+</div>
+'''
+css = '''
+.sky { position: relative; height: 200px; border-radius: 14px; background: #0a1024; overflow: hidden; }
+.blob {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 44%;
+  height: 96px;
+  border-radius: 50%;
+  background: oklch(0.72 0.19 calc(var(--hue) + var(--more)));
+  filter: blur(var(--blur));
+  translate: -50% -50%;
+  mix-blend-mode: screen;
+}
+.blob:nth-child(1) { --x: 24%; --y: 30%; --more: 0; }
+.blob:nth-child(2) { --x: 54%; --y: 18%; --more: 60; }
+.blob:nth-child(3) { --x: 82%; --y: 36%; --more: 130; }
+.over { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: #fff; }
+.big { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+@media (prefers-reduced-motion: no-preference) { .blob { transition: left 1.4s ease-in-out, top 1.4s ease-in-out; } }
+'''
+js = '''
+const blobs = [...demo.querySelectorAll(".blob")];
+demo.querySelector("button").addEventListener("click", () => {
+  blobs.forEach((blob, index) => {
+    blob.style.setProperty("--x", 18 + index * 32 + Math.random() * 20 - 10 + "%");
+    blob.style.setProperty("--y", 8 + Math.random() * 36 + "%");
+  });
+});
+return (knobs) => {
+  // Пример в 2,5 раза меньше настоящего экрана, поэтому и размытие меньше
+  demo.style.setProperty("--blur", knobs.blur / 2.5 + "px");
+  demo.style.setProperty("--hue", knobs.hue);
+};
+'''

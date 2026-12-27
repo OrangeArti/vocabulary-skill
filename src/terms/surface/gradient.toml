@@ -1,0 +1,153 @@
+term = "Gradient"
+level = "base"
+kind = "standard"
+aliases = ["color gradient", "linear-gradient"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient",
+]
+
+[what]
+ru = "Плавный переход из одного цвета в другой. В CSS это не цвет, а картинка, которую рисует браузер."
+en = "A smooth change from one color to another. In CSS it is not a color but an image the browser draws."
+
+[search]
+ru = ["плавный переход цвета", "фон из двух цветов", "цвет перетекает в другой", "растяжка цвета"]
+en = ["one color fades into another", "two color background", "smooth color change"]
+
+[[parts]]
+name = "color stop"
+ru = "Точка, в которой цвет чистый. Между двумя точками цвета смешиваются. Точек может быть больше двух."
+en = "A point where the color is pure. Colors mix between two stops. There can be more than two."
+
+[[parts]]
+name = "angle"
+side = "above"
+ru = "Направление перехода. `0deg` — вверх, `90deg` — вправо, `180deg` — вниз."
+en = "The direction of the change. `0deg` is up, `90deg` is right, `180deg` is down."
+
+[[options]]
+name = "linear"
+ru = "По прямой, под углом. Если угол не указать, цвет идёт сверху вниз."
+en = "Along a straight line at an angle. With no angle it goes from top to bottom."
+
+[[options]]
+name = "radial"
+ru = "От центра к краям, кругами. Угла у него нет."
+en = "From the center to the edges, in circles. It has no angle."
+
+[[options]]
+name = "conic"
+ru = "По кругу, как стрелка часов. Так рисуют цветовой круг."
+en = "Around a point, like a clock hand. Color wheels are drawn this way."
+
+[[options]]
+name = "hard stop"
+ru = "Две точки в одном месте дают резкую границу без перехода."
+en = "Two stops in the same place give a sharp edge with no blend."
+
+[[options]]
+name = "in oklch"
+ru = "Как смешивать. В обычном sRGB середина между далёкими цветами бывает серой, в oklch остаётся яркой."
+en = "How colors mix. In plain sRGB the middle between distant colors can turn gray; in oklch it stays vivid."
+
+[[knobs]]
+id = "angle"
+ru = "Угол"
+en = "Angle"
+unit = "deg"
+value = 90
+min = 0
+max = 360
+step = 5
+
+[[knobs]]
+id = "space"
+ru = "Смешивание"
+en = "Mixing"
+choices = ["srgb", "oklch"]
+
+[[knobs]]
+id = "stop"
+ru = "Первый цвет до"
+en = "First color until"
+unit = "%"
+value = 0
+min = 0
+max = 90
+
+[prompt]
+ru = "Залей фон hero: linear-gradient, угол {angle}deg, смешивание in {space}, первый color stop на {stop}%, второй на 100%. Возьми два цвета из палитры проекта. Текст поверх должен читаться на обоих концах."
+en = "Fill the hero background with a linear-gradient at {angle}deg, mixed in {space}, first color stop at {stop}%, second at 100%. Use two colors from the project palette. Text on top must be readable at both ends."
+
+[[confused]]
+name = "opacity"
+ru = "Делает весь элемент одинаково прозрачным. Градиент может плавно идти от цвета к прозрачному."
+en = "Makes the whole element equally see-through. A gradient can fade smoothly from a color to transparent."
+
+[[confused]]
+name = "mesh gradient"
+ru = "Несколько цветных пятен, которые мягко сливаются. Готовой функции в CSS нет, складывают из нескольких radial."
+en = "Several soft color spots that melt together. CSS has no function for it; people stack several radial gradients."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="strip">
+  <label class="from" data-is="color stop"><span class="hidden">[[Первый цвет|First color]]</span><input type="color" value="#ffd23f"></label>
+  <label class="to" data-is="color stop"><span class="hidden">[[Второй цвет|Second color]]</span><input type="color" value="#1d3fbb"></label>
+</div>
+<div class="canvas">
+  <span class="arrow" data-is="angle"><svg viewBox="0 0 64 24" width="64" height="24" aria-hidden="true"><path d="M4 12h54M48 4l10 8-10 8"/></svg></span>
+</div>
+<div class="types">
+  <button type="button" class="btn" aria-pressed="true">linear</button>
+  <button type="button" class="btn" aria-pressed="false">radial</button>
+  <button type="button" class="btn" aria-pressed="false">conic</button>
+</div>
+'''
+css = '''
+padding-top: 8px;
+.strip { position: relative; height: 16px; margin: 0 16px 20px; border-radius: 99px; }
+.strip::before { content: ""; position: absolute; inset: 0 -16px; z-index: -1; border-radius: 99px; background: inherit; }
+label { position: absolute; top: 50%; width: 32px; height: 32px; translate: -50% -50%; border-radius: 50%; }
+.from { left: var(--stop); }
+.to { left: 100%; }
+input { width: 32px; height: 32px; padding: 0; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); background: none; cursor: pointer; overflow: hidden; }
+input::-webkit-color-swatch-wrapper { padding: 0; }
+input::-webkit-color-swatch { border: 0; }
+.canvas { display: grid; place-items: center; height: 104px; border-radius: 10px; }
+.arrow { display: block; height: 24px; rotate: calc(var(--angle) - 90deg); }
+.arrow path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(0 0 1px var(--ink)); }
+.radial .arrow { opacity: 0.25; }
+.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.btn { padding: 0; }
+.btn[aria-pressed="false"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const canvas = demo.querySelector(".canvas");
+const colors = [...demo.querySelectorAll("input")];
+const types = [...demo.querySelectorAll("button")];
+let type = "linear", now;
+const draw = () => {
+  const stops = colors[0].value + " " + now.stop + "%, " + colors[1].value;
+  const start = { linear: now.angle + "deg", radial: "circle", conic: "from " + now.angle + "deg" }[type];
+  canvas.style.background = type + "-gradient(" + start + " in " + now.space + ", " + stops + ")";
+  canvas.classList.toggle("radial", type === "radial");
+  demo.querySelector(".strip").style.background = "linear-gradient(90deg in " + now.space + ", " + stops + ")";
+  demo.style.setProperty("--stop", now.stop + "%");
+  demo.style.setProperty("--angle", now.angle + "deg");
+};
+for (const color of colors) color.addEventListener("input", draw);
+for (const button of types) {
+  button.addEventListener("click", () => {
+    type = button.textContent;
+    for (const other of types) other.setAttribute("aria-pressed", other === button);
+    draw();
+  });
+}
+return (knobs) => {
+  now = knobs;
+  draw();
+};
+'''

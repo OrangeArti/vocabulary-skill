@@ -1,0 +1,166 @@
+term = "Combobox"
+level = "base"
+kind = "standard"
+aliases = ["autocomplete", "typeahead"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist",
+]
+
+[what]
+ru = "Поле, где печатают, а под ним список подходящих вариантов. Удобно, когда вариантов сотни."
+en = "A field you type in, with a list of matching options below. Handy when there are hundreds of them."
+
+[search]
+ru = ["список с поиском", "поле с подсказками при вводе", "начал печатать, и варианты появились сами", "выбор города с поиском"]
+en = ["searchable dropdown", "suggestions while typing", "type to filter a list"]
+
+[[parts]]
+name = "input"
+ru = "Поле. То, что в нём напечатано, сужает список."
+en = "The field. What you type narrows the list."
+
+[[parts]]
+name = "active option"
+side = "below"
+ru = "Вариант, на котором стоит выделение. Enter выберет его, стрелки двигают."
+en = "The highlighted option. Enter picks it, arrow keys move it."
+
+[[parts]]
+name = "listbox"
+side = "below"
+ru = "Список подходящих вариантов."
+en = "The list of matching options."
+
+[[options]]
+name = "free text"
+ru = "Можно оставить своё значение, которого нет в списке."
+en = "You may keep your own value that is not in the list."
+
+[[options]]
+name = "strict"
+ru = "Принимается только вариант из списка."
+en = "Only a value from the list is accepted."
+
+[[options]]
+name = "match highlight"
+ru = "Совпавшие буквы выделены в каждом варианте."
+en = "The matching letters are marked in every option."
+
+[[options]]
+name = "empty state"
+ru = "Что показать, если ничего не нашлось."
+en = "What to show when nothing matches."
+
+[[options]]
+name = "async"
+ru = "Варианты приходят с сервера. Тогда нужны debounce и вид загрузки."
+en = "Options come from a server. Then you need a debounce and a loading state."
+
+[[options]]
+name = "datalist"
+ru = "Простейший вариант в HTML: `<input list>` и `<datalist>`. Почти не оформляется."
+en = "The simplest version in HTML: `<input list>` with `<datalist>`. Hard to style."
+
+[[knobs]]
+id = "limit"
+ru = "Сколько вариантов показать"
+en = "Options shown"
+value = 4
+min = 2
+max = 6
+
+[prompt]
+ru = "Сделай combobox для выбора языка: при вводе показывай до {limit} подходящих вариантов и выделяй совпавшие буквы. Стрелки двигают active option, Enter выбирает, Escape закрывает список. Если ничего не нашлось, напиши об этом."
+en = "Create a combobox for picking a language: show up to {limit} matches while typing and highlight the matching letters. Arrow keys move the active option, Enter picks it, Escape closes the list. Say so when nothing matches."
+
+[[confused]]
+name = "select"
+ru = "Печатать нельзя, только выбрать из списка."
+en = "You cannot type, only pick from the list."
+
+[[confused]]
+name = "search field"
+ru = "Ищет по сайту и показывает результаты. Combobox заполняет значение в форме."
+en = "Searches the site and shows results. A combobox fills in a value in a form."
+
+[[confused]]
+name = "command palette"
+ru = "Окно поверх страницы, где так же ищут, но не значение, а команду."
+en = "A window over the page with the same search, but for commands."
+
+[demo]
+html = '''
+<label for="combobox-field">[[Язык|Language]]</label>
+<input class="field" id="combobox-field" role="combobox" aria-expanded="true" aria-controls="combobox-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" value="s" data-is="input">
+<span class="hidden" id="combobox-name">[[Варианты|Options]]</span>
+<ul class="found" id="combobox-list" role="listbox" aria-labelledby="combobox-name" data-is="listbox"><li role="option" data-is="active option"></li></ul>
+<p class="hidden" role="status"></p>
+'''
+css = '''
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+.found { min-height: 40px; margin-top: 4px; padding: 4px; border-radius: 8px; outline: 1px dashed #fff; }
+.open { background: #fff; color: var(--ink); outline: 0; }
+.found:not(.open) li { visibility: hidden; }
+li { height: 32px; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.active { background: var(--visual); color: #fff; }
+mark { background: none; color: inherit; font-weight: 800; text-decoration: underline 2px; text-underline-offset: 3px; }
+.none { cursor: default; }
+'''
+js = '''
+const names = ["JavaScript", "TypeScript", "Rust", "Swift", "Python", "Go", "Java", "PHP", "Ruby", "Kotlin", "C#", "Scala", "SQL"];
+const input = demo.querySelector("input");
+const list = demo.querySelector("ul");
+const status = demo.querySelector("[role=status]");
+let limit = 4, at = 0, found = [];
+const open = (on) => {
+  input.setAttribute("aria-expanded", on);
+  list.classList.toggle("open", on);
+};
+const pick = () => {
+  if (found[at]) input.value = found[at];
+  open(false);
+};
+const draw = () => {
+  const typed = input.value.trim().toLowerCase();
+  found = names.filter((name) => name.toLowerCase().includes(typed)).slice(0, limit);
+  list.replaceChildren(...found.map((name, index) => {
+    const item = document.createElement("li");
+    const start = name.toLowerCase().indexOf(typed);
+    const mark = document.createElement("mark");
+    mark.textContent = name.slice(start, start + typed.length);
+    item.append(name.slice(0, start), mark, name.slice(start + typed.length));
+    item.role = "option";
+    item.id = "combobox-" + index;
+    item.ariaSelected = index === at;
+    if (index === at) { item.className = "active"; item.dataset.is = "active option"; }
+    item.addEventListener("click", () => { at = index; pick(); });
+    return item;
+  }));
+  if (found.length) input.setAttribute("aria-activedescendant", "combobox-" + at);
+  else {
+    input.removeAttribute("aria-activedescendant");
+    const none = document.createElement("li");
+    none.className = "none";
+    none.role = "option";
+    none.ariaDisabled = "true";
+    kit.say(none, "Ничего не нашлось", "Nothing found");
+    list.append(none);
+  }
+  kit.say(status, "Найдено: " + found.length, "Found: " + found.length);
+};
+input.addEventListener("input", () => { at = 0; draw(); open(true); });
+input.addEventListener("click", () => open(true));
+input.addEventListener("keydown", (event) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (event.key === "Enter") pick();
+  if (event.key === "Escape") open(false);
+  if (!step || !found.length) return;
+  event.preventDefault();
+  at = (at + step + found.length) % found.length;
+  draw();
+  open(true);
+});
+open(true);
+return (knobs) => { limit = knobs.limit; at = 0; draw(); };
+'''

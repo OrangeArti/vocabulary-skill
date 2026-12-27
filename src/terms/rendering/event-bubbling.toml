@@ -1,0 +1,117 @@
+term = "Event bubbling"
+level = "advanced"
+kind = "standard"
+aliases = ["bubbling"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation",
+]
+
+[what]
+ru = "Событие всплывает: нажали на кнопку, и о нажатии по очереди узнают все элементы, внутри которых она лежит."
+en = "An event rises: click a button, and every element around it hears about the click, one after another."
+
+[search]
+ru = ["нажал на кнопку, а сработала и карточка", "клик срабатывает на родителе", "остановить клик внутри карточки", "один обработчик на весь список"]
+en = ["event propagation", "clicking a button also triggers the card", "click fires on the parent", "one handler for the whole list"]
+
+[[parts]]
+name = "target"
+ru = "Элемент, на который нажали. Отсюда событие идёт наружу. В коде — `event.target`."
+en = "The element that was clicked. The event travels outward from here. In code: `event.target`."
+
+[[parts]]
+name = "parent"
+ru = "Ближайший внешний элемент. Узнаёт о нажатии вторым."
+en = "The nearest outer element. It hears about the click second."
+
+[[parts]]
+name = "ancestor"
+ru = "Элемент ещё дальше снаружи. Так событие доходит до всей страницы."
+en = "An element further out. This way the event reaches the whole page."
+
+[[options]]
+name = "stopPropagation()"
+ru = "Останавливает событие здесь: внешние элементы о нём не узнают."
+en = "Stops the event here: outer elements never hear about it."
+
+[[options]]
+name = "preventDefault()"
+ru = "Отменяет действие браузера, например переход по ссылке. Всплытие при этом продолжается."
+en = "Cancels the browser’s own action, such as following a link. The event keeps bubbling."
+
+[[options]]
+name = "event delegation"
+ru = "Один обработчик на родителе вместо сотни на каждом пункте. Работает благодаря всплытию."
+en = "One handler on the parent instead of a hundred on the items. Bubbling makes it work."
+
+[[options]]
+name = "capture"
+ru = "Обратный путь, снаружи внутрь. Включают так: `addEventListener(\"click\", fn, { capture: true })`."
+en = "The opposite way, from outside in. Turned on with `addEventListener(\"click\", fn, { capture: true })`."
+
+[prompt]
+ru = "Нажатие на кнопку «Удалить» открывает и саму карточку: событие всплывает. Сделай, чтобы кнопка только удаляла, а нажатие на остальную карточку по-прежнему её открывало."
+en = "Clicking the Delete button also opens the card because the event bubbles. Make the button only delete, while a click elsewhere on the card still opens it."
+
+[[confused]]
+name = "event capturing"
+ru = "Первая половина пути: от страницы внутрь, к target. Всплытие идёт после неё, наружу."
+en = "The first half of the trip: from the page in to the target. Bubbling comes after it, going out."
+
+[[confused]]
+name = "preventDefault()"
+ru = "Не останавливает всплытие, а только отменяет то, что сделал бы сам браузер."
+en = "It does not stop bubbling, it only cancels what the browser would do itself."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="box outer" data-is="ancestor"><span>section</span>
+    <div class="box middle" data-is="parent"><span>div</span>
+      <button type="button" class="box" data-is="target"><span>button</span></button>
+    </div>
+  </div>
+  <label class="row"><input type="checkbox"> [[div говорит stopPropagation()|div calls stopPropagation()]]</label>
+  <p class="note" role="status">[[Нажмите на button|Click the button]]</p>
+</div>
+'''
+css = '''
+.box { position: relative; padding: 32px 16px 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.box > span { position: absolute; left: 10px; top: 4px; font-size: 14px; font-weight: 600; }
+button.box { width: 100%; height: 40px; padding: 0; }
+.outer { background: var(--surface); }
+.reached { background: var(--point); }
+.reached::after { content: attr(data-order); position: absolute; right: 8px; top: 4px; min-width: 24px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; line-height: 24px; text-align: center; }
+input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+label { flex-wrap: nowrap !important; line-height: 1.2; }
+.note { min-height: 48px; }
+'''
+js = '''
+const boxes = [...demo.querySelectorAll(".box")];
+const [outer, middle] = boxes;
+const stop = demo.querySelector("input");
+const note = demo.querySelector(".note");
+let path = [];
+let turn = 0;
+// Capture срабатывает раньше всплытия: здесь начинаем новый путь
+outer.addEventListener("click", () => { path = []; setTimeout(play); }, true);
+for (const box of boxes) {
+  box.addEventListener("click", (event) => {
+    path.push(box);
+    if (box === middle && stop.checked) event.stopPropagation();
+  });
+}
+async function play() {
+  const mine = ++turn;
+  for (const box of boxes) box.classList.remove("reached");
+  const names = path.map((box) => box.firstElementChild.textContent);
+  for (const [index, box] of path.entries()) {
+    box.dataset.order = index + 1;
+    box.classList.add("reached");
+    kit.say(note, "Узнали: " + names.slice(0, index + 1).join(", "), "Heard it: " + names.slice(0, index + 1).join(", "));
+    if (!kit.calm.matches) await kit.wait(400);
+    if (mine !== turn) return;
+  }
+}
+'''

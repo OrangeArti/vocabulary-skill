@@ -1,0 +1,129 @@
+term = "Style guide"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.nngroup.com/articles/design-systems-vs-style-guides/",
+  "https://atomicdesign.bradfrost.com/chapter-1/",
+]
+
+[what]
+ru = "Документ с правилами вида и речи: цвета, шрифты, логотип, тон. Показывает, как надо и как нельзя."
+en = "A document with rules for look and language: colors, fonts, logo, tone. It shows what to do and what not to do."
+
+[search]
+ru = ["правила оформления бренда", "гайдлайн", "как нельзя использовать логотип", "единый стиль для команды"]
+en = ["brand guidelines", "brand rules document", "how not to use the logo", "keep one style across the team"]
+
+[[parts]]
+name = "rule"
+side = "above"
+ru = "Правило одной фразой."
+en = "The rule in one sentence."
+
+[[parts]]
+name = "do"
+side = "below"
+ru = "Правильный пример. С него удобно копировать."
+en = "The right example. Easy to copy from."
+
+[[parts]]
+name = "don't"
+side = "below"
+ru = "Частая ошибка. Объясняет правило лучше, чем длинный текст."
+en = "A common mistake. It explains the rule better than a long text."
+
+[[options]]
+name = "visual"
+ru = "Цвета, шрифты, сетка, значки, фотографии."
+en = "Colors, fonts, grid, icons, photos."
+
+[[options]]
+name = "brand"
+ru = "Логотип: свободное поле вокруг, наименьший размер, запрещённые варианты."
+en = "The logo: clear space around it, the smallest size, forbidden versions."
+
+[[options]]
+name = "voice and tone"
+ru = "Как мы пишем: на «вы» или на «ты», как сообщаем об ошибке."
+en = "How we write: formal or friendly, how we report an error."
+
+[[options]]
+name = "code style guide"
+ru = "То же для кода: отступы, имена, порядок в файле."
+en = "The same for code: indentation, names, order in a file."
+
+[prompt]
+ru = "Составь короткий style guide по этому сайту: цвета и где их применять, шрифты и размеры, логотип, тон текстов. К каждому правилу дай пример «так» и «не так». Опирайся на то, что уже есть, спорные места отметь."
+en = "Write a short style guide for this site: colors and where to use them, fonts and sizes, the logo, the tone of the texts. Give a do and a don’t for every rule. Base it on what already exists and flag anything inconsistent."
+
+[[confused]]
+name = "design system"
+ru = "Шире: включает style guide, готовые компоненты и порядок работы с ними."
+en = "Broader: it includes the style guide, ready components and the way to work with them."
+
+[[confused]]
+name = "component library"
+ru = "Готовый код деталей. Style guide — правила, по которым их применяют."
+en = "Ready code for the pieces. A style guide is the rules for using them."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="tabs">
+    <button type="button">[[Цвет|Color]]</button>
+    <button type="button">[[Текст|Text]]</button>
+    <button type="button">[[Лого|Logo]]</button>
+  </div>
+  <div class="panel">
+    <p class="law" data-is="rule" role="status"></p>
+    <div class="pair">
+      <div class="yes" data-is="do">
+        <span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 5 8-10"/></svg> [[Так|Do]]</span>
+        <div class="show"><span class="act">[[Купить|Buy]]</span><span class="act calm">[[Позже|Later]]</span></div>
+        <div class="show">[[Карта не прошла. Попробуйте другую|Card declined. Try another one]]</div>
+        <div class="show"><svg class="cup" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h22v12a10 10 0 0 1-22 0zM28 13h3a5 5 0 0 1 0 10h-3M4 36h26"/></svg></div>
+      </div>
+      <div class="no" data-is="don't">
+        <span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg> [[Не так|Don’t]]</span>
+        <div class="show"><span class="act">[[Купить|Buy]]</span><span class="act">[[Позже|Later]]</span></div>
+        <div class="show">[[ОШИБКА 402!!! Неверные данные|ERROR 402!!! Invalid data]]</div>
+        <div class="show"><svg class="cup wide" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 10h22v12a10 10 0 0 1-22 0zM28 13h3a5 5 0 0 1 0 10h-3M4 36h26"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tabs button { min-height: 32px; padding: 0; border: 0; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.panel { padding: 12px; }
+/* Такая ширина ведёт выноску между первой и второй вкладкой */
+.law { width: calc((200% + 16px) / 3 - 13px); min-height: 54px; padding-top: 5px; font-weight: 700; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yes, .no { padding: 8px; border-top: 4px solid #0a5a46; border-radius: 6px; background: #e4f4ec; }
+.no { border-color: #a8271c; background: #fde8e5; }
+.mark { font-weight: 700; }
+.mark svg { display: inline-block; width: 14px; fill: none; stroke: #0a5a46; stroke-width: 3; }
+.no .mark svg { stroke: #a8271c; }
+.show { display: grid; align-content: center; justify-items: start; gap: 6px; min-height: 76px; font-size: 0.875rem; line-height: 1.3; }
+.act { width: 100%; padding: 2px 0; border: 2px solid var(--plate); border-radius: 6px; background: var(--plate); color: #fff; font-weight: 600; text-align: center; }
+.act.calm { background: #fff; color: var(--ink); }
+.cup { width: 56px; height: 56px; fill: none; stroke: var(--ink); stroke-width: 3; }
+.cup.wide { width: 100%; height: 32px; }
+'''
+js = '''
+const laws = [
+  ["Одна яркая кнопка на экран", "One bright button per screen"],
+  ["Пишем, что делать дальше", "Say what to do next"],
+  ["Логотип не растягиваем", "Never stretch the logo"],
+];
+const tabs = [...demo.querySelectorAll(".tabs button")];
+const columns = [...demo.querySelectorAll(".pair > *")].map((column) => [...column.querySelectorAll(".show")]);
+tabs.forEach((tab, index) => tab.addEventListener("click", () => {
+  for (const other of tabs) other.setAttribute("aria-pressed", other === tab);
+  for (const shows of columns) shows.forEach((show, at) => { show.hidden = at !== index; });
+  kit.say(demo.querySelector(".law"), ...laws[index]);
+}));
+tabs[0].click();
+'''

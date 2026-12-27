@@ -1,0 +1,109 @@
+term = "Repaint"
+level = "advanced"
+kind = "standard"
+aliases = ["paint"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Repaint",
+  "https://web.dev/articles/rendering-performance",
+  "https://developer.chrome.com/docs/devtools/rendering/performance",
+]
+
+[what]
+ru = "Перерисовка пикселей, когда поменялся вид: цвет, фон, тень. Места элементов браузер заново не считает."
+en = "Redrawing pixels when the look changes: color, background, shadow. The browser does not work out positions again."
+
+[search]
+ru = ["перерисовать элемент", "страница тормозит из-за теней", "зелёные вспышки в инструментах разработчика", "сменить цвет без сдвига"]
+en = ["redraw an element", "shadows make the page slow", "green flashes in DevTools"]
+
+[[parts]]
+name = "paint area"
+ru = "Участок, который рисуют заново. Тень и размытие делают его больше самого элемента."
+en = "The area that is drawn again. Shadows and blur make it larger than the element."
+
+[[parts]]
+name = "pipeline"
+ru = "Шаги браузера по порядку: layout считает места, paint рисует пиксели, composite складывает слои."
+en = "The browser’s steps in order: layout works out positions, paint draws pixels, composite puts the layers together."
+
+[[options]]
+name = "color, background, box-shadow"
+ru = "Меняют только вид: layout пропускается, paint нужен."
+en = "They change only the look: layout is skipped, paint is needed."
+
+[[options]]
+name = "width, height"
+ru = "Меняют размеры: нужен и layout, и paint."
+en = "They change sizes: both layout and paint are needed."
+
+[[options]]
+name = "transform, opacity"
+ru = "На отдельном слое обходятся без paint. Поэтому их берут для анимаций."
+en = "On a layer of their own they need no paint. This is why they are used for animation."
+
+[[options]]
+name = "Paint flashing"
+ru = "Настройка на вкладке Rendering в Chrome DevTools: перерисованные места вспыхивают зелёным."
+en = "A setting in the Rendering tab of Chrome DevTools: repainted areas flash green."
+
+[prompt]
+ru = "При прокрутке страница подтормаживает. Включи Paint flashing в Chrome DevTools, найди, что перерисовывается на каждом кадре, и убери лишний repaint: тяжёлые тени, размытие, анимацию цвета."
+en = "The page stutters on scroll. Turn on Paint flashing in Chrome DevTools, find what is repainted on every frame and remove the extra repaint: heavy shadows, blur, color animation."
+
+[[confused]]
+name = "reflow"
+ru = "Пересчёт размеров и мест. После него обычно идёт и repaint, а repaint бывает без reflow."
+en = "Recalculating sizes and positions. A repaint usually follows it, but a repaint can happen without a reflow."
+
+[[confused]]
+name = "re-render"
+ru = "Повторный запуск компонента, например в React. Если результат тот же, браузеру нечего перерисовывать."
+en = "Running a component again, in React for example. If the result is the same, the browser has nothing to redraw."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+  <div class="panel">
+    <span class="line"></span>
+    <div class="area" data-is="paint area"><div class="tea">[[Чай|Tea]]</div></div>
+    <span class="line"></span>
+  </div>
+  <ol class="steps" data-is="pipeline"><li>layout</li><li>paint</li><li>composite</li></ol>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">background</button>
+    <button type="button" class="btn ghost">box-shadow</button>
+    <button type="button" class="btn ghost">width</button>
+  </div>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 8px; }
+.panel { display: grid; justify-items: center; align-content: space-between; height: 124px; padding: 8px; }
+.area { position: relative; padding: 4px; border: 2px dashed #0b7a3b; border-radius: 4px; }
+.area.wide { padding: 10px; }
+.tea { width: 64px; border-radius: 8px; background: #dfe5f3; font-weight: 700; line-height: 36px; text-align: center; }
+.steps { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.steps li { border: 2px solid #fff; border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-align: center; align-content: center; }
+.steps .off { border-style: dashed; background: none; color: #fff; text-decoration: line-through; }
+.btn { flex: 1 1 auto; padding: 0 6px; font-size: 14px; }
+'''
+js = '''
+const area = demo.querySelector(".area");
+const card = demo.querySelector(".tea");
+const layout = demo.querySelector(".steps li");
+const looks = { background: ["#ffd23f", "#dfe5f3"], "box-shadow": ["0 2px 8px rgb(22 32 58 / 0.7)", "none"], width: ["96px", "64px"] };
+const on = {};
+layout.className = "off";
+for (const button of demo.querySelectorAll("button")) {
+  const property = button.textContent;
+  button.addEventListener("click", () => {
+    on[property] = !on[property];
+    card.style.setProperty(property, looks[property][on[property] ? 0 : 1]);
+    area.classList.toggle("wide", Boolean(on["box-shadow"]));
+    layout.className = property === "width" ? "" : "off";
+    if (!kit.calm.matches) area.animate([{ background: "#2fbf6b" }, { background: "#2fbf6b00" }], 700);
+  });
+}
+'''

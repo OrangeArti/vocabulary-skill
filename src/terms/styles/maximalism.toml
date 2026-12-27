@@ -1,0 +1,124 @@
+term = "Maximalism"
+level = "advanced"
+kind = "trend"
+aliases = ["maximalist design"]
+sources = ["https://en.wikipedia.org/wiki/Maximalism"]
+
+[what]
+ru = "Стиль «чем больше, тем лучше»: много цветов, узоров, шрифтов и слоёв сразу. Противоположность минимализма."
+en = "The “more is more” style: many colors, patterns, typefaces and layers at once. The opposite of minimalism."
+
+[search]
+ru = ["всего много и ярко", "пёстрый дизайн с узорами", "куча шрифтов и цветов сразу", "противоположность минимализма"]
+en = ["more is more", "lots of patterns and colors", "loud busy design"]
+
+[[parts]]
+name = "mixed fonts"
+ru = "Несколько контрастных шрифтов рядом: тонкий, жирный, с засечками, рукописный."
+en = "Several contrasting typefaces side by side: thin, heavy, serif, script."
+
+[[parts]]
+name = "pattern mix"
+ru = "Разные узоры вплотную друг к другу."
+en = "Different patterns right next to each other."
+
+[[parts]]
+name = "calm spot"
+ru = "Одно спокойное место, где текст легко прочитать. Без него всё сливается."
+en = "One quiet area where text is easy to read. Without it everything blurs together."
+
+[[options]]
+name = "layers"
+ru = "Слои внахлёст: фон, узор, фигуры, текст, наклейки."
+en = "Overlapping layers: background, pattern, shapes, text, stickers."
+
+[[options]]
+name = "repeated color"
+ru = "Приём от хаоса: два-три цвета повторяются во всех слоях."
+en = "A trick against chaos: two or three colors repeat across all layers."
+
+[[options]]
+name = "hierarchy"
+ru = "Главное всё равно должно быть крупнее остального в разы."
+en = "The main thing still has to be several times larger than the rest."
+
+[[options]]
+name = "best for"
+ru = "Мода, музыка, фестивали, упаковка, обложки."
+en = "Fashion, music, festivals, packaging, covers."
+
+[[options]]
+name = "risk"
+ru = "Плохо подходит формам, оплате и справке: там человек ищет ответ, а не впечатление."
+en = "A poor fit for forms, checkout and help pages: people there want an answer, not an impression."
+
+[[knobs]]
+id = "layers"
+ru = "Слоёв"
+en = "Layers"
+value = 8
+min = 3
+max = 8
+
+[prompt]
+ru = "Сделай обложку фестиваля в стиле maximalism: {layers} слоёв внахлёст, pattern mix из полос, клетки и точек, три контрастных шрифта. Два цвета повтори во всех слоях, чтобы картинка держалась вместе. Дату и кнопку поставь на ровную плашку."
+en = "Make a festival cover in a maximalist style: {layers} overlapping layers, a pattern mix of stripes, checks and dots, three contrasting typefaces. Repeat two colors in every layer to hold it together. Put the date and the button on a plain block."
+
+[[confused]]
+name = "clutter"
+ru = "Беспорядок без замысла. В максимализме есть главное и повторяющиеся цвета."
+en = "Mess without intent. Maximalism has a focus and repeating colors."
+
+[[confused]]
+name = "Memphis"
+ru = "Узнаваемый набор фигур 1980-х. Максимализм может быть любым: цветочным, барочным, цифровым."
+en = "A recognizable set of 1980s shapes. Maximalism can be anything: floral, baroque, digital."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="wild">
+  <i class="stripes" data-is="pattern mix"></i>
+  <i class="sun" data-layer="4"></i>
+  <i class="check" data-layer="5"></i>
+  <i class="dots" data-layer="6"></i>
+  <svg class="flower one" data-layer="7" viewBox="0 0 60 60" aria-hidden="true"><use href="#maximalism-flower"/></svg>
+  <svg class="flower two" data-layer="7" viewBox="0 0 60 60" aria-hidden="true"><g id="maximalism-flower"><g fill="#ff2e88" stroke="#3b0764" stroke-width="2"><circle cx="30" cy="13" r="11"/><circle cx="46" cy="25" r="11"/><circle cx="40" cy="44" r="11"/><circle cx="20" cy="44" r="11"/><circle cx="14" cy="25" r="11"/></g><circle cx="30" cy="30" r="9" fill="#ffd60a" stroke="#3b0764" stroke-width="2"/></g></svg>
+  <i class="frame" data-layer="8"></i>
+  <p class="words" data-is="mixed fonts"><span class="w1">[[ЕЩЁ|MORE]]</span> <span class="w2">[[и|and]]</span> <span class="w3">[[ещё|more]]</span></p>
+  <p class="calm" data-is="calm spot">[[12 июня, 19:00|June 12, 7 pm]]</p>
+</div>
+<button type="button" class="btn ghost paint">[[Другие цвета|New colors]]</button>
+'''
+css = '''
+--a: #ff2e88;
+--b: #ffd60a;
+--c: #5b21b6;
+.wild { position: relative; height: 210px; background: var(--b); overflow: hidden; }
+.wild > :is(i, svg) { position: absolute; }
+.stripes { inset: 0; background: repeating-linear-gradient(60deg, var(--b) 0 12px, var(--a) 12px 24px); }
+.sun { left: 46%; top: -30%; width: 78%; height: 160%; border-radius: 50%; background: repeating-conic-gradient(var(--c) 0 10deg, #1ec8a5 10deg 20deg); }
+.check { left: 0; right: 0; bottom: 0; height: 52px; background: repeating-conic-gradient(var(--c) 0 25%, #fff 0 50%) 0 0 / 26px 26px; }
+.dots { left: -30px; top: -34px; width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(var(--c) 32%, #fff 36%) 0 0 / 14px 14px; }
+.flower { width: 72px; }
+.flower.one { right: 8px; top: 8px; }
+.flower.two { left: 8px; bottom: 12px; width: 60px; }
+.frame { inset: 0; border: 8px dashed var(--c); outline: 4px solid var(--b); outline-offset: -12px; }
+.words { position: absolute; left: 50%; top: 42%; translate: -50% -50%; rotate: -5deg; padding: 4px 14px; background: #fff; color: #3b0764; line-height: 1; white-space: nowrap; box-shadow: 6px 6px 0 var(--a), -6px -6px 0 #1ec8a5; }
+.w1 { font: 900 2.75rem/1 Impact, "Arial Black", sans-serif; }
+.w2 { font: italic 400 1.5rem/1 Georgia, serif; }
+.w3 { font: 400 2.25rem/1 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; }
+.calm { position: absolute; right: 18px; bottom: 16px; padding: 6px 14px; background: #3b0764; color: #fff; font-weight: 700; }
+.paint { display: block; margin: 12px 0 0 auto; }
+'''
+js = '''
+const palettes = [["#ff2e88", "#ffd60a", "#5b21b6"], ["#ff5a1f", "#7ee0ff", "#0b3d91"], ["#19b36b", "#ffc2e2", "#8a1538"]];
+let palette = 0;
+demo.querySelector(".paint").addEventListener("click", () => {
+  palette = (palette + 1) % palettes.length;
+  ["--a", "--b", "--c"].forEach((name, index) => demo.style.setProperty(name, palettes[palette][index]));
+});
+return (knobs) => {
+  for (const layer of demo.querySelectorAll("[data-layer]")) layer.style.display = layer.dataset.layer <= knobs.layers ? "" : "none";
+};
+'''

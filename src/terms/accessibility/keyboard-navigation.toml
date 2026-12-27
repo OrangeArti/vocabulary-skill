@@ -1,0 +1,128 @@
+term = "Keyboard navigation"
+level = "base"
+kind = "standard"
+aliases = ["keyboard accessibility", "keyboard support"]
+sources = [
+  "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+  "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+]
+
+[what]
+ru = "Возможность пользоваться страницей без мыши: клавиша Tab ведёт по элементам, Enter и Space их нажимают."
+en = "Using a page without a mouse: the Tab key moves between elements, Enter and Space press them."
+
+[search]
+ru = ["управление с клавиатуры", "пользоваться сайтом без мыши", "переключаться клавишей tab", "рамка вокруг кнопки при tab"]
+en = ["use the site without a mouse", "move with the tab key", "outline around a button on tab"]
+
+[[parts]]
+name = "focus ring"
+ru = "Рамка, которая показывает, где вы сейчас. Без неё с клавиатуры не разобраться."
+en = "The outline that shows where you are. Without it the keyboard is useless."
+
+[[parts]]
+name = "tab order"
+ru = "Порядок, в котором Tab обходит элементы. Идёт за порядком тегов в HTML."
+en = "The order in which Tab visits elements. It follows the order of tags in HTML."
+
+[[parts]]
+name = "keys"
+ru = "Tab — вперёд, Shift + Tab — назад, Enter и Space — нажать."
+en = "Tab goes forward, Shift + Tab goes back, Enter and Space press."
+
+[[options]]
+name = "tabindex=\"0\""
+ru = "Добавляет элемент в обход клавишей Tab. Кнопкам, ссылкам и полям не нужен."
+en = "Adds an element to the Tab order. Buttons, links and fields do not need it."
+
+[[options]]
+name = "tabindex=\"-1\""
+ru = "Tab проходит мимо, но фокус можно поставить из скрипта."
+en = "Tab passes by, but a script can still move focus there."
+
+[[options]]
+name = "arrow keys"
+ru = "Стрелками ходят внутри одного элемента: по вкладкам, меню, радиокнопкам."
+en = "Arrows move inside one element: tabs, menus, radio buttons."
+
+[[options]]
+name = "Escape"
+ru = "Закрывает окно, меню или подсказку."
+en = "Closes a window, menu or tooltip."
+
+[[options]]
+name = ":focus-visible"
+ru = "Селектор CSS для рамки. Обычно срабатывает от клавиатуры, а при клике мышью по кнопке — нет."
+en = "The CSS selector for the ring. It usually matches keyboard focus and not a mouse click on a button."
+
+[prompt]
+ru = "Сделай так, чтобы всем на странице можно было пользоваться с клавиатуры: Tab идёт в порядке чтения, Enter и Space нажимают кнопки, Escape закрывает окна. Видимую рамку фокуса задай через :focus-visible, outline не убирай."
+en = "Make everything on the page work from the keyboard: Tab follows the reading order, Enter and Space press buttons, Escape closes windows. Style a visible focus ring with :focus-visible and do not remove the outline."
+[[confused]]
+name = "keyboard shortcuts"
+ru = "Быстрые сочетания вроде Ctrl + K. Это дополнение, а не замена обходу клавишей Tab."
+en = "Quick combinations such as Ctrl + K. They are an extra, not a replacement for Tab."
+
+[[confused]]
+name = "hover"
+ru = "Наведение мышью. С клавиатуры его нет, поэтому важное не прячут только под hover."
+en = "Pointing with a mouse. The keyboard has no hover, so nothing important should depend on it alone."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel site">
+    <span class="stop" data-is="focus ring"><b>1</b> <a href="#keyboard-navigation">[[Меню|Menu]]</a></span>
+    <span class="stop"><b data-is="tab order">2</b> <label><input type="checkbox"> SMS</label></span>
+    <span class="stop"><b data-is="tab order">3</b> <button type="button" class="btn">[[Купить|Buy]]</button></span>
+  </div>
+  <p class="note" role="status">[[Нажимайте клавиши ниже|Press the keys below]]</p>
+  <div class="keys" data-is="keys">
+    <button type="button" data-key="Tab">Tab</button>
+    <button type="button" data-key="Back">Shift + Tab</button>
+    <button type="button" data-key="Enter">Enter</button>
+    <button type="button" data-key="Space">Space</button>
+  </div>
+</div>
+'''
+css = '''
+.site { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 8px; }
+.stop { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px; border-radius: 6px; }
+.stop[data-is] { box-shadow: 0 0 0 3px var(--visual); }
+.stop :focus-visible { outline: none; }
+.stop b { width: 16px; color: var(--logic); text-align: center; }
+.stop .btn { padding: 0 8px; }
+.stop input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; border-radius: 8px; }
+.keys button { flex: 1 1 auto; min-height: 40px; padding: 0 8px; border: 0; border-bottom: 4px solid #aeb8cc; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+.keys button:active { border-bottom-width: 1px; }
+'''
+js = '''
+const stops = [...demo.querySelectorAll(".stop")];
+const [link, check, buy] = demo.querySelectorAll(".site a, .site input, .site button");
+const controls = [link, check, buy];
+const note = demo.querySelector(".note");
+let at = 0;
+controls.forEach((control, index) => control.addEventListener("focus", () => {
+  at = index;
+  stops.forEach((stop, place) => {
+    if (place === at) stop.dataset.is = "focus ring";
+    else stop.removeAttribute("data-is");
+  });
+}));
+link.addEventListener("click", (event) => { event.preventDefault(); kit.say(note, "Меню открыто", "The menu is open"); });
+check.addEventListener("input", () => kit.say(note, ...(check.checked ? ["Подписка включена", "Subscribed"] : ["Подписка выключена", "Unsubscribed"])));
+buy.addEventListener("click", () => kit.say(note, "Куплено", "Bought"));
+const step = (by) => {
+  controls[(at + by + controls.length) % controls.length].focus({ preventScroll: true });
+  const hints = [["Ссылку открывает Enter", "Enter opens a link"], ["Чекбокс переключает Space", "Space toggles a checkbox"], ["Кнопку нажимают Enter и Space", "Enter and Space press a button"]];
+  kit.say(note, ...hints[at]);
+};
+const actions = {
+  Tab: () => step(1),
+  Back: () => step(-1),
+  Enter: () => (at === 1 ? kit.say(note, "Чекбоксу нужен Space", "A checkbox needs Space") : controls[at].click()),
+  Space: () => (at === 0 ? kit.say(note, "Ссылке нужен Enter, Space прокрутит страницу", "A link needs Enter, Space scrolls the page") : controls[at].click()),
+};
+for (const key of demo.querySelectorAll("[data-key]")) key.addEventListener("click", () => actions[key.dataset.key]());
+'''

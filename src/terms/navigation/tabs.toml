@@ -1,0 +1,152 @@
+term = "Tabs"
+level = "base"
+kind = "standard"
+aliases = ["tab group", "tabbed interface"]
+sources = ["https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"]
+
+[what]
+ru = "Вкладки: несколько разделов делят одно место, виден только выбранный. Страница при этом не меняется."
+en = "Several sections share one place and only the chosen one is visible. The page itself does not change."
+
+[search]
+ru = ["вкладки", "переключать разделы на одной странице", "закладки над текстом", "табы"]
+en = ["switch sections on one page", "folder-like buttons above content"]
+
+[[parts]]
+name = "tab list"
+ru = "Ряд всех вкладок."
+en = "The row with all the tabs."
+
+[[parts]]
+name = "active tab"
+side = "above"
+ru = "Выбранная вкладка. Выбрана всегда одна."
+en = "The chosen tab. Exactly one is chosen at a time."
+
+[[parts]]
+name = "indicator"
+side = "below"
+ru = "Черта или фон, который показывает, что выбрано. Переезжает вместе с выбором."
+en = "The line or background that shows what is chosen. It moves with the choice."
+
+[[parts]]
+name = "tab panel"
+ru = "Содержимое выбранной вкладки."
+en = "The content of the chosen tab."
+
+[[options]]
+name = "underline"
+ru = "Черта под выбранной вкладкой. Самый спокойный вид."
+en = "A line under the chosen tab. The quietest look."
+
+[[options]]
+name = "pill"
+ru = "Выбранная вкладка залита цветом и скруглена."
+en = "The chosen tab is filled with color and rounded."
+
+[[options]]
+name = "box"
+ru = "Вкладка соединяется с панелью, как в бумажной картотеке."
+en = "The tab joins the panel, like in a paper file box."
+
+[[options]]
+name = "vertical"
+ru = "Вкладки столбцом слева от панели."
+en = "Tabs in a column to the left of the panel."
+
+[[options]]
+name = "scrollable"
+ru = "Ряд прокручивается вбок, если вкладки не помещаются."
+en = "The row scrolls sideways when the tabs do not fit."
+
+[[options]]
+name = "activation"
+ru = "С клавиатуры: automatic — панель меняется сразу по стрелкам, manual — после Enter или пробела."
+en = "For the keyboard: automatic changes the panel as you press arrows, manual waits for Enter or Space."
+
+[[knobs]]
+id = "look"
+ru = "Вид"
+en = "Look"
+choices = ["underline", "pill", "box"]
+
+[prompt]
+ru = "Сделай tabs в стиле {look}: «Обзор», «Размеры», «Отзывы». Indicator плавно переезжает к выбранной вкладке. Переключение стрелками, роли tablist, tab и tabpanel. Выбранную вкладку храни в адресе страницы."
+en = "Build tabs in the {look} style: “About”, “Sizes”, “Reviews”. The indicator slides to the chosen tab. Arrow keys switch tabs; use the tablist, tab and tabpanel roles. Keep the chosen tab in the page URL."
+
+[[confused]]
+name = "segmented control"
+ru = "Похожий переключатель, но выбирает значение или вид, например «Список» и «Карта»."
+en = "A similar switch, but it picks a value or a view, such as “List” and “Map”."
+
+[[confused]]
+name = "accordion"
+ru = "Разделы стоят друг под другом и раскрываются вниз. Можно открыть несколько сразу."
+en = "Sections are stacked and unfold downwards. Several can be open at once."
+
+[[confused]]
+name = "navbar"
+ru = "Ссылки ведут на другие страницы, а tabs меняют только одну панель."
+en = "Its links lead to other pages, while tabs change just one panel."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="strip">
+    <span class="mark" data-is="indicator"></span>
+    <div class="row-of-tabs" role="tablist" aria-label="Tabs" data-is="tab list">
+      <button type="button" role="tab" id="tabs-1" aria-controls="tabs-panel-1" aria-selected="true">[[Обзор|About]]</button>
+      <button type="button" role="tab" id="tabs-2" aria-controls="tabs-panel-2">[[Размеры|Sizes]]</button>
+      <button type="button" role="tab" id="tabs-3" aria-controls="tabs-panel-3" data-is="active tab">[[Отзывы|Reviews]]</button>
+    </div>
+  </div>
+  <div class="sheet" role="tabpanel" id="tabs-panel-1" aria-labelledby="tabs-1" tabindex="0" data-is="tab panel"><span class="line"></span><span class="line"></span><span class="line short"></span></div>
+  <div class="sheet sizes" role="tabpanel" id="tabs-panel-2" aria-labelledby="tabs-2" tabindex="0" data-is="tab panel"><span>38</span><span>39</span></div>
+  <div class="sheet" role="tabpanel" id="tabs-panel-3" aria-labelledby="tabs-3" tabindex="0" data-is="tab panel"><b>[[4,8 из 5|4.8 out of 5]]</b><span class="line"></span><span class="line short"></span></div>
+</div>
+'''
+css = '''
+--n: 2;
+.panel { padding: 12px; }
+.strip { position: relative; border-bottom: 1px solid var(--border); }
+.row-of-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+button { min-height: 40px; padding: 0; border: 0; background: none; font-size: 0.9375rem; }
+button[aria-selected="true"] { color: var(--visual); font-weight: 700; }
+.mark { position: absolute; left: 0; bottom: -1px; width: calc(100% / 3); height: 4px; background: var(--visual); translate: calc(var(--n) * 100%); transition: translate 0.2s; }
+.sheet { display: grid; align-content: center; gap: 8px; height: 96px; padding: 0 4px; }
+.sizes { grid-auto-flow: column; justify-content: start; }
+.sizes span { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.short { width: 60%; }
+&[data-look="pill"] .strip { border: 0; border-radius: 99px; background: var(--surface); }
+&[data-look="pill"] .mark { bottom: 0; height: 100%; border-radius: 99px; }
+&[data-look="pill"] button[aria-selected="true"] { color: #fff; }
+&[data-look="box"] .mark { height: calc(100% + 1px); border: 1px solid var(--border); border-bottom-color: #fff; border-radius: 8px 8px 0 0; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+'''
+js = '''
+const tabs = [...demo.querySelectorAll("[role=tab]")];
+const pick = (index) => {
+  tabs.forEach((tab, number) => {
+    const active = number === index;
+    tab.setAttribute("aria-selected", active);
+    tab.tabIndex = active ? 0 : -1;
+    if (active) tab.dataset.is = "active tab";
+    else delete tab.dataset.is;
+    demo.querySelector("#" + tab.getAttribute("aria-controls")).hidden = !active;
+  });
+  demo.style.setProperty("--n", index);
+};
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => pick(index));
+  tab.addEventListener("keydown", (event) => {
+    const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    const next = (index + move + tabs.length) % tabs.length;
+    pick(next);
+    tabs[next].focus();
+  });
+});
+pick(2);
+return (knobs) => { demo.dataset.look = knobs.look; };
+'''

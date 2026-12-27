@@ -1,0 +1,137 @@
+term = "Elevation"
+level = "advanced"
+kind = "standard"
+aliases = ["elevation level", "z-depth"]
+sources = [
+  "https://fluent2.microsoft.design/elevation",
+  "https://material-web.dev/components/elevation/",
+  "https://m3.material.io/styles/elevation/applying-elevation",
+]
+
+[what]
+ru = "Высота элемента над страницей. Чем он выше, тем больше и мягче тень, а сам он кажется ближе и важнее."
+en = "How high an element sits above the page. The higher it is, the larger and softer its shadow, and the closer and more important it feels."
+
+[search]
+ru = ["карточка поднимается при наведении", "уровни теней", "какая тень у окна, а какая у кнопки"]
+en = ["card lifts on hover", "shadow levels", "how high above the page"]
+
+[[parts]]
+name = "raised card"
+side = "above"
+ru = "Элемент, который подняли. Меню и окна поднимают выше карточек."
+en = "The element that is lifted. Menus and dialogs go higher than cards."
+
+[[parts]]
+name = "distance"
+side = "above"
+ru = "Высота над страницей. На экране её не видно, о ней говорит только тень."
+en = "The height above the page. You cannot see it on a screen; only the shadow tells."
+
+[[parts]]
+name = "shadow"
+side = "below"
+ru = "Чем больше высота, тем тень шире и размытее."
+en = "The greater the height, the wider and blurrier the shadow."
+
+[[parts]]
+name = "surface"
+side = "below"
+ru = "Поверхность, над которой элемент висит. Обычно фон страницы, уровень 0."
+en = "What the element floats above. Usually the page background, level 0."
+
+[[options]]
+name = "levels"
+ru = "Высоту задают не как попало, а готовыми уровнями. В Material Design 3 их шесть: от 0 до 5."
+en = "Heights come in fixed levels, not random values. Material Design 3 has six, from 0 to 5."
+
+[[options]]
+name = "shadow tokens"
+ru = "Готовые тени с именами. В Fluent 2 их тоже шесть: от `shadow2` до `shadow64`."
+en = "Named ready-made shadows. Fluent 2 also has six, from `shadow2` to `shadow64`."
+
+[[options]]
+name = "resting, hover"
+ru = "Уровень в покое и при наведении. Material Design 3 при наведении поднимает элемент на один уровень."
+en = "The level at rest and on hover. Material Design 3 lifts an element by one level on hover."
+
+[[options]]
+name = "dark theme"
+ru = "На тёмном фоне тень почти не видна. Высоту часто показывают более светлой заливкой элемента."
+en = "Shadows are barely visible on a dark background. A lighter fill often shows the height instead."
+
+[[knobs]]
+id = "rest"
+ru = "Уровень в покое"
+en = "Resting level"
+value = 1
+min = 0
+max = 5
+
+[[knobs]]
+id = "hover"
+ru = "При наведении"
+en = "On hover"
+value = 2
+min = 0
+max = 5
+
+[prompt]
+ru = "Заведи шкалу elevation из шести уровней, от 0 до 5, и для каждого свою тень-токен. Карточка в покое на уровне {rest}, при наведении на уровне {hover}. Меню и окна ставь выше карточек."
+en = "Set up an elevation scale with six levels, 0 to 5, each with its own shadow token. A card rests at level {rest} and goes to level {hover} on hover. Keep menus and dialogs above cards."
+
+[[confused]]
+name = "shadow"
+ru = "Одна конкретная тень. Elevation — система уровней, где у каждого своя тень."
+en = "One particular shadow. Elevation is a system of levels, each with its own shadow."
+
+[[confused]]
+name = "z-index"
+ru = "Число в CSS, которое решает, что лежит поверх чего. Тени оно не рисует."
+en = "A CSS number that decides what lies on top. It draws no shadow."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="views">
+  <div>
+    <button type="button" class="front">[[Наведите|Hover me]]</button>
+    <p>[[Уровень|Level]]: <b class="level"></b></p>
+  </div>
+  <div class="side">
+    <p>[[Сбоку|Side]]</p>
+    <span class="slab" data-is="raised card"></span>
+    <span class="height" data-is="distance"></span>
+    <span class="shade" data-is="shadow"></span>
+    <span class="ground" data-is="surface"></span>
+  </div>
+</div>
+'''
+css = '''
+.views { display: grid; grid-template-columns: 2fr 3fr; align-items: end; gap: 24px; text-align: center; }
+.front { width: 100%; height: 88px; margin: 16px 0; padding: 0; border: 0; border-radius: 10px; background: #fff; font-size: 0.875rem; font-weight: 600; box-shadow: 0 calc(var(--z) * 2px) calc(var(--z) * 6px) rgb(22 32 58 / 0.35); }
+.side { position: relative; height: 140px; text-align: right; }
+.side > span { position: absolute; }
+.slab { left: 14%; right: 14%; bottom: calc(18px + var(--z) * 15px); height: 14px; border-radius: 4px; background: var(--visual); }
+.height { left: 4%; bottom: 12px; width: 8px; height: calc(6px + var(--z) * 15px); border: solid var(--ink); border-width: 2px 0; background: linear-gradient(90deg, transparent 3px, var(--ink) 3px 5px, transparent 5px); }
+.shade { left: calc(14% - var(--z) * 2px); right: calc(14% - var(--z) * 2px); bottom: 9px; height: 8px; border-radius: 50%; background: rgb(22 32 58 / 0.55); filter: blur(calc(var(--z) * 0.8px)); }
+.ground { left: 0; right: 0; bottom: 0; height: 12px; border-radius: 3px; background: #aeb9d0; }
+@media (prefers-reduced-motion: no-preference) {
+  .front, .side > span { transition: box-shadow 0.2s, bottom 0.2s, height 0.2s, left 0.2s, right 0.2s; }
+}
+'''
+js = '''
+const front = demo.querySelector(".front");
+let levels;
+const draw = (over) => {
+  const z = over ? levels.hover : levels.rest;
+  demo.style.setProperty("--z", z);
+  demo.querySelector(".level").textContent = z;
+};
+for (const name of ["pointerenter", "focus"]) front.addEventListener(name, () => draw(true));
+for (const name of ["pointerleave", "blur"]) front.addEventListener(name, () => draw(false));
+return (knobs) => {
+  levels = knobs;
+  draw(false);
+};
+'''

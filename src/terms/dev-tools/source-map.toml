@@ -1,0 +1,111 @@
+term = "Source map"
+level = "advanced"
+kind = "standard"
+aliases = ["sourcemap"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Source_map",
+  "https://tc39.es/ecma426/",
+  "https://vite.dev/config/build-options.html",
+]
+
+[what]
+ru = "Файл, который связывает сжатый код с исходным. Ошибка в нечитаемой строке показывается на нужном месте вашего файла."
+en = "A file that links minified code back to the original. An error in an unreadable line points to the right place in your file."
+
+[search]
+ru = ["ошибка в непонятном файле main.js", "увидеть исходный код в devtools", "код сжат, не найти строку с ошибкой"]
+en = ["error in an unreadable main.js", "see the original code in devtools", "find the real line of the error"]
+
+[[parts]]
+name = "original"
+ru = "Код, который писали люди."
+en = "The code people wrote."
+
+[[parts]]
+name = "minified code"
+side = "below"
+ru = "Код, который скачал браузер: всё в одну строку, имена укорочены."
+en = "The code the browser downloaded: one line, short names."
+
+[[parts]]
+name = "mapping"
+side = "below"
+ru = "Запись в source map: место в сжатом файле и место в исходном. Числа — строка и столбец."
+en = "A record in the source map: a place in the minified file and a place in the original. The numbers are line and column."
+
+[[options]]
+name = "*.js.map"
+ru = "Сам файл source map в формате JSON. Лежит рядом со сжатым."
+en = "The source map file itself, in JSON. It sits next to the minified one."
+
+[[options]]
+name = "sourceMappingURL"
+ru = "Комментарий в конце сжатого файла. По нему браузер находит source map."
+en = "A comment at the end of the minified file. The browser uses it to find the source map."
+
+[[options]]
+name = "hidden"
+ru = "Source map создаётся, но ссылки на него в коде нет. Файл отдают только сервису, который собирает ошибки."
+en = "The source map is made, but the code has no link to it. It goes only to the error tracking service."
+
+[[options]]
+name = "inline"
+ru = "Source map записан прямо в файл с кодом. Удобно в разработке, но файл сильно растёт."
+en = "The source map is written into the code file itself. Handy in development, but the file grows a lot."
+
+[prompt]
+ru = "Включи source map для боевой сборки в режиме hidden и загружай их в сервис сбора ошибок. На сайт файлы .map не выкладывай: по ним виден исходный код."
+en = "Turn on source maps for the production build in hidden mode and upload them to the error tracking service. Do not publish the .map files on the site: they reveal the original code."
+
+[[confused]]
+name = "minification"
+ru = "Само сжатие кода. Source map помогает разобраться в его результате."
+en = "Shrinking the code itself. A source map helps you read the result."
+
+[[confused]]
+name = "sitemap"
+ru = "Список страниц сайта для поисковиков. Похоже только название."
+en = "A list of site pages for search engines. Only the name is similar."
+
+[demo]
+html = '''
+<div class="col">
+  <b>tax.ts</b>
+  <p class="panel code" data-is="original">function <button type="button">addTax</button>(<button type="button">price</button>) {<br>  return <button type="button">price</button> * <button type="button">1.2</button>;<br>}</p>
+  <b>main.js</b>
+  <p class="panel code" data-is="minified code">function <button type="button">t</button>(<button type="button">n</button>){return <button type="button">n</button>*<button type="button">1.2</button>}</p>
+  <p class="link" role="status" data-is="mapping"><b class="from"></b><b class="to"></b></p>
+</div>
+'''
+css = '''
+.col { gap: 4px; }
+.code { padding: 8px 12px; font-weight: 600; white-space: pre-wrap; }
+.code button { min-width: 24px; min-height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: #e9d5ee; font-weight: 700; }
+.code .on { background: var(--logic); color: #fff; }
+.link { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 4px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.to { text-align: right; }
+'''
+js = '''
+const [original, minified] = [...demo.querySelectorAll(".code")].map((block) => [...block.querySelectorAll("button")]);
+// Строка и столбец считаются с единицы, как в браузере
+const place = (button) => {
+  let line = 1, column = 1;
+  for (let node = button.previousSibling; node; node = node.previousSibling) {
+    if (node.nodeName === "BR") line++;
+    else if (line === 1) column += node.textContent.length;
+  }
+  return line + ":" + column;
+};
+const pick = (index) => {
+  for (const side of [original, minified]) side.forEach((button, at) => button.classList.toggle("on", at === index));
+  demo.querySelector(".from").textContent = "main.js:" + place(minified[index]);
+  demo.querySelector(".to").textContent = "tax.ts:" + place(original[index]);
+};
+for (const side of [original, minified]) {
+  side.forEach((button, index) => {
+    button.addEventListener("click", () => pick(index));
+    button.addEventListener("pointerenter", () => pick(index));
+  });
+}
+pick(3);
+'''

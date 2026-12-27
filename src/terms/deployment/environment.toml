@@ -1,0 +1,107 @@
+term = "Environment"
+level = "base"
+kind = "standard"
+aliases = ["deployment environment", "dev, staging, production"]
+sources = [
+  "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments",
+  "https://12factor.net/dev-prod-parity",
+]
+
+[what]
+ru = "Отдельная копия приложения со своими данными и настройками. В одной пробуют, в другой проверяют, третьей пользуются клиенты."
+en = "A separate copy of the app with its own data and settings. One is for trying things, one for checking, one for customers."
+
+[search]
+ru = ["тестовая версия сайта", "проверить до того, как увидят клиенты", "прод и стейджинг", "боевой сервер"]
+en = ["test version of the site", "check before customers see it", "prod and staging"]
+
+[[parts]]
+name = "development"
+ru = "Где пишут код. Ломать можно, данные ненастоящие."
+en = "Where code is written. Breaking things is fine, the data is fake."
+
+[[parts]]
+name = "staging"
+ru = "Репетиция: почти то же, что у клиентов, но видит только команда."
+en = "A rehearsal: nearly the same as what customers have, but only the team sees it."
+
+[[parts]]
+name = "production"
+ru = "То, чем пользуются клиенты. Здесь настоящие данные и деньги. Коротко: prod."
+en = "What customers use. Real data and real money live here. Short form: prod."
+
+[[options]]
+name = "preview"
+ru = "Временная копия для одного pull request. Удобно показать изменение по ссылке."
+en = "A temporary copy for one pull request. Handy for sharing a change by link."
+
+[[options]]
+name = "separate data"
+ru = "У каждой среды своя база. Ошибка в тестовой не тронет клиентов."
+en = "Each environment has its own database. A mistake in the test one does not touch customers."
+
+[[options]]
+name = "separate settings"
+ru = "Код один, а ключи и адреса разные. Их задают переменными окружения."
+en = "The code is the same, the keys and addresses differ. They are set with environment variables."
+
+[[options]]
+name = "parity"
+ru = "Среды держат похожими: та же база той же версии. Тогда на production меньше сюрпризов."
+en = "Environments are kept alike: same database, same version. That means fewer surprises in production."
+
+[[options]]
+name = "approval"
+ru = "Выпуск в production ждёт подтверждения человека."
+en = "A release to production waits for a person to approve it."
+
+[prompt]
+ru = "Заведи три environments: development, staging и production. У каждой своя база и свои переменные окружения. В production выпускай только то, что проверено на staging и подтверждено мной. Данные клиентов в другие среды не копируй."
+en = "Set up three environments: development, staging and production. Give each its own database and environment variables. Release to production only what was checked on staging and approved by me. Do not copy customer data to other environments."
+
+[[confused]]
+name = "environment variable"
+ru = "Одна настройка внутри среды, а не вся среда."
+en = "One setting inside an environment, not the whole environment."
+
+[[confused]]
+name = "branch"
+ru = "Ветка кода в Git. Её можно выпустить в любую среду."
+en = "A line of code history in Git. It can be released to any environment."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="envs">
+    <div class="env" data-is="development"><b class="version">v5</b><span class="people one"></span><small>[[видите вы|you see it]]</small><button type="button" class="btn">[[Правка|Edit]]</button></div>
+    <div class="env" data-is="staging"><b class="version">v4</b><span class="people few"></span><small>[[команда|the team]]</small><button type="button" class="btn">[[Тест|Test]]</button></div>
+    <div class="env prod" data-is="production"><b class="version">v3</b><span class="people"></span><small>[[клиенты|customers]]</small><button type="button" class="btn">[[Релиз|Release]]</button></div>
+  </div>
+  <p class="note" role="status">[[Клиенты пока видят v3|Customers still see v3]]</p>
+</div>
+'''
+css = '''
+.envs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.env { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: #fff; color: var(--ink); }
+.version { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.people { width: 72px; height: 10px; background: radial-gradient(circle, var(--ink) 4px, #0000 4.5px) 0 0 / 12px 10px; }
+.one { width: 12px; }
+.few { width: 36px; }
+.env small { white-space: nowrap; }
+.env .btn { width: 100%; padding: 0; font-size: 0.875rem; }
+'''
+js = '''
+const versions = [...demo.querySelectorAll(".version")];
+const note = demo.querySelector(".note");
+const numbers = [5, 4, 3];
+const notes = [
+  (v) => ["Версию v" + v + " видите только вы", "Only you see v" + v],
+  (v) => ["Команда проверяет v" + v, "The team is checking v" + v],
+  (v) => ["Теперь v" + v + " видят все клиенты", "Now every customer sees v" + v],
+];
+demo.querySelectorAll("button").forEach((button, index) => button.addEventListener("click", () => {
+  numbers[index] = index ? numbers[index - 1] : numbers[0] + 1;
+  versions[index].textContent = "v" + numbers[index];
+  kit.say(note, ...notes[index](numbers[index]));
+}));
+'''

@@ -1,0 +1,119 @@
+term = "Switch"
+level = "base"
+kind = "standard"
+aliases = ["toggle", "toggle switch"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+  "https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-switch.scss",
+]
+
+[what]
+ru = "Переключатель на два положения: включено и выключено. Срабатывает сразу, без кнопки «Сохранить»."
+en = "A control with two positions, on and off. It works right away, with no “Save” button."
+
+[search]
+ru = ["тумблер", "переключатель вкл выкл", "включить тёмную тему", "овальная кнопка с кружком"]
+en = ["on off control", "turn dark mode on", "oval with a sliding circle"]
+
+[[parts]]
+name = "label"
+ru = "Название настройки. Не меняется при переключении: «Тёмная тема», а не «Включить»."
+en = "The name of the setting. It stays the same in both positions: “Dark theme”, not “Turn on”."
+
+[[parts]]
+name = "thumb"
+ru = "Кружок, который переезжает с края на край."
+en = "The circle that slides from side to side."
+
+[[parts]]
+name = "track"
+side = "below"
+ru = "Дорожка под кружком. Цвет показывает, включено или нет."
+en = "The strip under the circle. Its color shows on or off."
+
+[[options]]
+name = "on, off"
+ru = "Положений только два. Третьего, как у checkbox, нет."
+en = "Only two positions. There is no third one as in a checkbox."
+
+[[options]]
+name = "size"
+ru = "В Material Design 3 track 52 × 32. Ширина обычно в полтора–два раза больше высоты."
+en = "In Material Design 3 the track is 52 × 32. The width is usually one and a half to two times the height."
+
+[[options]]
+name = 'role="switch"'
+ru = "Экранный диктор говорит «включено» и «выключено», а не «отмечено»."
+en = "Screen readers say “on” and “off” instead of “checked”."
+
+[[options]]
+name = "pending"
+ru = "Если настройка сохраняется на сервере, на время показывают загрузку. При ошибке возвращают назад."
+en = "If the setting is saved on a server, show loading for a moment and move back on failure."
+
+[[knobs]]
+id = "height"
+ru = "Высота track"
+en = "Track height"
+unit = "px"
+value = 32
+min = 20
+max = 48
+
+[[knobs]]
+id = "gap"
+ru = "Отступ thumb"
+en = "Thumb inset"
+unit = "px"
+value = 4
+min = 0
+max = 8
+
+[prompt]
+ru = 'Добавь switch «Тёмная тема»: track высотой {height} px и вдвое шире, thumb с отступом {gap} px, role="switch". Настройка применяется сразу и запоминается. Label не меняется при переключении.'
+en = 'Add a “Dark theme” switch: track {height} px high and twice as wide, thumb inset {gap} px, role="switch". Apply the setting right away and remember it. Keep the label the same in both positions.'
+
+[[confused]]
+name = "checkbox"
+ru = "Отмечают в форме, а применяется после отправки."
+en = "Ticked in a form and applied after sending."
+
+[[confused]]
+name = "slider"
+ru = "Тоже кружок на дорожке, но положений много."
+en = "Also a circle on a track, but with many positions."
+
+[[confused]]
+name = "toggle button"
+ru = "Обычная кнопка, которая остаётся нажатой. Например, B в редакторе."
+en = "A regular button that stays pressed. B in a text editor, for example."
+
+[demo]
+html = '''
+<div class="panel">
+  <label><span data-is="label">[[Тёмная тема|Dark theme]]</span>
+    <span class="track" data-is="track"><input type="checkbox" role="switch"><span class="thumb" data-is="thumb"></span></span>
+  </label>
+  <div class="col" aria-hidden="true"><span class="line"></span><span class="line short"></span></div>
+</div>
+'''
+css = '''
+.panel { transition: background 0.2s, color 0.2s; }
+.panel:has(:checked) { background: #111a30; color: #fff; }
+.panel:has(:checked) .line { background: #56658c; }
+label { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; font-weight: 600; cursor: pointer; }
+.track { position: relative; flex: none; width: calc(var(--h) * 2); height: var(--h); border-radius: 99px; background: var(--border); transition: background 0.2s; }
+.track:has(:checked) { background: #3f6bff; }
+input { appearance: none; position: absolute; inset: 0; margin: 0; border-radius: 99px; cursor: pointer; }
+.thumb { position: absolute; top: var(--gap); left: var(--gap); width: calc(var(--h) - 2 * var(--gap)); height: calc(var(--h) - 2 * var(--gap)); border-radius: 50%; background: #fff; transition: left 0.2s; pointer-events: none; }
+:checked + .thumb { left: calc(var(--h) + var(--gap)); }
+.line { width: 60%; }
+.short { width: 45%; }
+@media (prefers-reduced-motion: reduce) { .panel, .track, .thumb { transition: none; } }
+'''
+js = '''
+return (knobs) => {
+  demo.style.setProperty("--h", knobs.height + "px");
+  demo.style.setProperty("--gap", knobs.gap + "px");
+};
+'''

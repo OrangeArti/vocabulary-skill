@@ -1,0 +1,139 @@
+term = "Rich text editor"
+level = "base"
+kind = "standard"
+aliases = ["WYSIWYG editor", "RTE"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand",
+  "https://prosemirror.net/docs/guide/",
+]
+
+[what]
+ru = "Поле, где текст можно оформить: жирный, курсив, список. Как в почте или в документе."
+en = "A field where text can be styled: bold, italic, a list. Like in an email or a document."
+
+[search]
+ru = ["поле с кнопками B и I", "редактор как в ворде", "сделать текст жирным", "панель над текстом"]
+en = ["make text bold", "editor like Word", "box with B and I buttons"]
+
+[[parts]]
+name = "toolbar"
+ru = "Панель с кнопками оформления."
+en = "The bar with formatting buttons."
+
+[[parts]]
+name = "toggle"
+side = "above"
+ru = "Кнопка с двумя состояниями. Остаётся нажатой, пока курсор стоит в жирном тексте."
+en = "A button with two states. Stays pressed while the cursor is in bold text."
+
+[[parts]]
+name = "editing area"
+side = "above"
+ru = "Область, где печатают. Оформление видно сразу."
+en = "The area you type in. The styling shows right away."
+
+[[parts]]
+name = "output"
+side = "below"
+ru = "Что сохранится. Здесь это HTML, бывает Markdown или JSON."
+en = "What gets saved. Here it is HTML, it can also be Markdown or JSON."
+
+[[options]]
+name = "WYSIWYG"
+ru = "«Что вижу, то и получу»: в поле текст выглядит как в итоге."
+en = "“What you see is what you get”: the text looks the same as the result."
+
+[[options]]
+name = "contenteditable"
+ru = "Атрибут HTML, который разрешает печатать прямо в элементе. На нём построено большинство таких редакторов."
+en = "An HTML attribute that lets you type right inside an element. Most of these editors are built on it."
+
+[[options]]
+name = "library"
+ru = "Обычно берут готовый: Tiptap, Lexical, ProseMirror, Quill. Свой писать долго."
+en = "People usually take a ready one: Tiptap, Lexical, ProseMirror, Quill. Writing your own takes long."
+
+[[options]]
+name = "sanitize"
+ru = "Очистка HTML перед показом другим людям. Без неё можно пропустить чужой скрипт."
+en = "Cleaning the HTML before others see it. Without it a stranger’s script can slip in."
+
+[[options]]
+name = "paste cleanup"
+ru = "Убирает лишнее оформление у текста, вставленного из Word или с сайта."
+en = "Strips extra styling from text pasted from Word or a website."
+
+[[options]]
+name = "slash menu"
+ru = "Меню блоков, которое открывается по `/`."
+en = "A menu of blocks opened with `/`."
+
+[prompt]
+ru = "Добавь rich text editor на готовой библиотеке: жирный, курсив, список, ссылка. Кнопки toolbar показывают состояние текста под курсором, работают Ctrl/⌘+B и Ctrl/⌘+I. Сохраняй HTML и очищай его на сервере, при вставке убирай чужое оформление."
+en = "Add a rich text editor based on a ready library: bold, italic, list, link. Toolbar buttons reflect the text under the cursor, Ctrl/⌘+B and Ctrl/⌘+I work. Save HTML and sanitize it on the server, and strip outside styling on paste."
+
+[[confused]]
+name = "textarea"
+ru = "Только простой текст, без оформления."
+en = "Plain text only, no styling."
+
+[[confused]]
+name = "Markdown editor"
+ru = "Оформление пишут знаками: `**жирный**`."
+en = "Styling is typed with symbols: `**bold**`."
+
+[[confused]]
+name = "code editor"
+ru = "Для кода: подсветка и номера строк."
+en = "For code: highlighting and line numbers."
+
+[demo]
+html = '''
+<div class="editor">
+  <span class="hidden" id="rich-text-editor-name">[[Оформление|Formatting]]</span>
+  <div class="bar" role="toolbar" aria-labelledby="rich-text-editor-name" data-is="toolbar">
+    <button type="button" data-do="bold" aria-pressed="false" data-is="toggle"><b aria-hidden="true">B</b><span class="hidden">[[Жирный|Bold]]</span></button>
+    <button type="button" data-do="italic" aria-pressed="false"><i aria-hidden="true">I</i><span class="hidden">[[Курсив|Italic]]</span></button>
+    <button type="button" data-do="underline" aria-pressed="false"><u aria-hidden="true">U</u><span class="hidden">[[Подчёркнутый|Underline]]</span></button>
+  </div>
+  <div class="ru text" lang="ru" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Текст" data-is="editing area">Выделите <b>слово</b> и нажмите B</div>
+  <div class="en text" lang="en" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text" data-is="editing area">Select a <b>word</b> and press B</div>
+</div>
+<div class="saved" data-is="output"><code class="ru"></code><code class="en"></code></div>
+'''
+css = '''
+.editor { border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { display: flex; gap: 4px; padding: 4px; border-bottom: 1px solid var(--border); }
+button { width: 36px; height: 36px; border: 0; border-radius: 6px; background: none; font-size: 1.125rem; }
+button:hover { background: var(--surface); }
+button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.text { min-height: 72px; padding: 12px; border-radius: 0 0 10px 10px; }
+.text:focus-visible { outline: 3px solid var(--point); }
+.saved { margin-top: 12px; padding: 8px 12px; border: 1px dashed #fff; border-radius: 8px; }
+code { padding: 0; background: none; overflow-wrap: anywhere; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("[data-do]")];
+const areas = [...demo.querySelectorAll(".text")];
+const codes = demo.querySelectorAll("code");
+const draw = () => {
+  areas.forEach((area, index) => { codes[index].textContent = area.innerHTML; });
+  const inside = areas.some((area) => area.contains(getSelection().anchorNode));
+  for (const button of buttons) button.setAttribute("aria-pressed", inside && document.queryCommandState(button.dataset.do));
+};
+for (const button of buttons) {
+  // Иначе нажатие на кнопку снимет выделение с текста
+  button.addEventListener("pointerdown", (event) => event.preventDefault());
+  button.addEventListener("mousedown", (event) => event.preventDefault());
+  button.addEventListener("click", () => {
+    const area = areas.find((element) => element.offsetWidth);
+    if (!area.contains(getSelection().anchorNode)) area.focus();
+    // shortcut: execCommand устарел, но замены в браузерах нет; для примера хватает
+    document.execCommand(button.dataset.do);
+    draw();
+  });
+}
+for (const event of ["input", "keyup", "pointerup", "focusin"]) demo.addEventListener(event, () => setTimeout(draw));
+draw();
+'''

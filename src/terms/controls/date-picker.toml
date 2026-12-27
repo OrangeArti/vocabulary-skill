@@ -1,0 +1,175 @@
+term = "Date picker"
+level = "base"
+kind = "standard"
+aliases = ["calendar picker", "datepicker"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+  "https://design-system.service.gov.uk/components/date-input/",
+]
+
+[what]
+ru = "Поле с календарём: чтобы выбрать дату, нажимают на день."
+en = "A field with a calendar: press a day to choose the date."
+
+[search]
+ru = ["календарик для выбора даты", "выбрать день", "дата заезда и выезда"]
+en = ["calendar to choose a day", "check-in and check-out dates", "pick a day"]
+
+[[parts]]
+name = "date field"
+ru = "Поле с датой. Хорошо, когда в нём можно и печатать."
+en = "The field with the date. It is good when you can also type in it."
+
+[[parts]]
+name = "month nav"
+ru = "Стрелки: предыдущий и следующий месяц."
+en = "Arrows for the previous and next month."
+
+[[parts]]
+name = "selected day"
+side = "below"
+ru = "Выбранный день. Сегодняшний обычно обводят."
+en = "The chosen day. Today usually gets an outline."
+
+[[parts]]
+name = "calendar"
+side = "below"
+ru = "Сетка дней. Открывается под полем поверх страницы."
+en = "The grid of days. It opens under the field, over the page."
+
+[[options]]
+name = 'type="date"'
+ru = "Готовый календарь браузера. Выглядит везде по-разному, зато на телефоне родной."
+en = "The browser’s own calendar. It looks different everywhere but feels native on phones."
+
+[[options]]
+name = "yyyy-mm-dd"
+ru = "Так дата хранится: `2026-03-08`. Человеку показывают по-местному: 08.03.2026."
+en = "How the date is stored: `2026-03-08`. People see their local format: 3/8/2026."
+
+[[options]]
+name = "min, max"
+ru = "Дни вне границ нельзя выбрать. Например, прошедшие."
+en = "Days outside the limits cannot be picked. Past days, for example."
+
+[[options]]
+name = "date range"
+ru = "Две даты сразу: начало и конец, дни между ними закрашены."
+en = "Two dates at once: start and end, with the days between filled in."
+
+[[options]]
+name = "first day"
+ru = "С какого дня начинается неделя: в России и почти всей Европе с понедельника, в США с воскресенья."
+en = "Which day starts the week: Monday in Russia and most of Europe, Sunday in the US."
+
+[[options]]
+name = "three fields"
+ru = "День, месяц и год отдельными полями. Удобнее для даты рождения."
+en = "Separate day, month and year fields. Better for a date of birth."
+
+[[knobs]]
+id = "first"
+ru = "Первый день недели"
+en = "First day of the week"
+choices = ["Monday", "Sunday"]
+
+[prompt]
+ru = "Добавь date picker: поле, в которое можно печатать, и календарь под ним. Первый день недели: {first}. Прошедшие дни недоступны, сегодня обведено. Дату храни в формате yyyy-mm-dd, показывай по-местному. Работает с клавиатуры."
+en = "Add a date picker: a field you can type in and a calendar below it. First day of the week: {first}. Disable past days and outline today. Store the date as yyyy-mm-dd and show it in the local format. Support the keyboard."
+
+[[confused]]
+name = "time picker"
+ru = "Выбирает время, а не день."
+en = "Picks a time, not a day."
+
+[[confused]]
+name = "calendar view"
+ru = "Целый экран с событиями. Date picker только выбирает дату."
+en = "A whole screen with events. A date picker only chooses a date."
+
+[demo]
+html = '''
+<button type="button" class="field" aria-expanded="true" aria-controls="date-picker-days" data-is="date field"><span class="date"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg></button>
+<div class="calendar open" id="date-picker-days" data-is="calendar">
+  <div class="bar">
+    <b class="month" role="status"></b>
+    <span data-is="month nav"><button type="button" class="turn" data-by="-1"><span aria-hidden="true">‹</span><span class="hidden">[[Предыдущий месяц|Previous month]]</span></button><button type="button" class="turn" data-by="1"><span aria-hidden="true">›</span><span class="hidden">[[Следующий месяц|Next month]]</span></button></span>
+  </div>
+  <div class="grid names" aria-hidden="true"></div>
+  <div class="grid days"><button type="button" data-is="selected day">1</button></div>
+</div>
+'''
+css = '''
+.field { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 96px); max-width: 240px; font-variant-numeric: tabular-nums; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.calendar { margin-top: 4px; padding: 8px; border-radius: 8px; outline: 1px dashed #fff; }
+.calendar.open { background: #fff; color: var(--ink); outline: 0; }
+.calendar:not(.open) > * { visibility: hidden; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-left: 8px; }
+.turn { width: 32px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; font-size: 1.5rem; line-height: 1; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.875rem; }
+.names { color: var(--muted); }
+.days { grid-template-rows: repeat(6, 24px); }
+.days button { padding: 0; border: 0; border-radius: 6px; background: none; }
+button:not(.field):hover { background: var(--surface); }
+.days .now { box-shadow: inset 0 0 0 1px var(--visual); }
+.days [aria-pressed="true"] { background: var(--visual); color: #fff; font-weight: 700; }
+'''
+js = '''
+const field = demo.querySelector(".field");
+const calendar = demo.querySelector(".calendar");
+const days = demo.querySelector(".days");
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+let chosen = today, first = 1;
+let shown = new Date(today.getFullYear(), today.getMonth(), 1);
+const both = (element, date, format) => kit.say(element, ...["ru", "en-US"].map((lang) => {
+  const text = date.toLocaleDateString(lang, format);
+  return text[0].toUpperCase() + text.slice(1);
+}));
+const open = (on) => {
+  field.setAttribute("aria-expanded", on);
+  calendar.classList.toggle("open", on);
+};
+const draw = () => {
+  both(demo.querySelector(".date"), chosen, { day: "2-digit", month: "2-digit", year: "numeric" });
+  both(demo.querySelector(".month"), shown, { month: "long", year: "numeric" });
+  demo.querySelector(".names").replaceChildren(...Array.from({ length: 7 }, (_, index) => {
+    const name = document.createElement("span");
+    both(name, new Date(2024, 8, 1 + first + index), { weekday: "short" });
+    return name;
+  }));
+  const count = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
+  days.replaceChildren(...Array.from({ length: count }, (_, index) => {
+    const date = new Date(shown.getFullYear(), shown.getMonth(), index + 1);
+    const day = document.createElement("button");
+    day.type = "button";
+    day.textContent = index + 1;
+    if (!index) day.style.gridColumnStart = 1 + (date.getDay() - first + 7) % 7;
+    if (+date === +today) day.className = "now";
+    day.setAttribute("aria-pressed", +date === +chosen);
+    if (+date === +chosen) day.dataset.is = "selected day";
+    day.addEventListener("click", () => {
+      chosen = date;
+      shown = new Date(date.getFullYear(), date.getMonth(), 1);
+      draw();
+      days.querySelector("[aria-pressed=true]").focus();
+    });
+    return day;
+  }));
+};
+field.addEventListener("click", () => open(!calendar.classList.contains("open")));
+calendar.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  open(false);
+  field.focus();
+});
+demo.querySelector(".bar").addEventListener("click", (event) => {
+  const by = event.target.closest("button")?.dataset.by;
+  if (!by) return;
+  shown = new Date(shown.getFullYear(), shown.getMonth() + Number(by), 1);
+  draw();
+});
+return (knobs) => { first = knobs.first === "Monday" ? 1 : 0; draw(); };
+'''

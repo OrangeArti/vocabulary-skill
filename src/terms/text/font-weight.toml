@@ -1,0 +1,98 @@
+term = "Font weight"
+level = "base"
+kind = "standard"
+aliases = ["font-weight", "boldness"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight"]
+
+[what]
+ru = "Толщина букв: от тонких до очень жирных. Записывают числом, обычно от 100 до 900."
+en = "How thick the letters are, from thin to very heavy. Written as a number, usually 100 to 900."
+
+[search]
+ru = ["жирный текст", "сделать буквы толще", "полужирный", "тонкий шрифт"]
+en = ["bold text", "thicker letters", "thin font"]
+
+[[parts]]
+name = "font-weight"
+ru = "Толщина этого слова. Меняется только она, размер шрифта прежний."
+en = "The weight of this word. Only the thickness changes, the font size stays."
+
+[[parts]]
+name = "regular"
+ru = "Обычный текст, 400. Для абзацев."
+en = "Normal text, 400. Used for paragraphs."
+
+[[parts]]
+name = "bold"
+ru = "Жирный, 700. Для заголовков и важных слов."
+en = "Bold, 700. Used for headings and key words."
+
+[[options]]
+name = "400"
+ru = "Обычный. То же, что `normal`."
+en = "Regular. Same as `normal`."
+
+[[options]]
+name = "500, 600"
+ru = "Чуть плотнее обычного. Часто берут для кнопок и подписей."
+en = "A little heavier than regular. Common for buttons and labels."
+
+[[options]]
+name = "700"
+ru = "Жирный. То же, что `bold`."
+en = "Bold. Same as `bold`."
+
+[[options]]
+name = "variable font"
+ru = "Шрифт, у которого любая толщина в одном файле, например 550."
+en = "A font that holds every weight in one file, 550 for example."
+
+[[options]]
+name = "fallback"
+ru = "Если в шрифте нет нужной толщины, браузер возьмёт ближайшую подходящую."
+en = "If the font lacks the weight you asked for, the browser picks a close one."
+
+[[knobs]]
+id = "weight"
+ru = "Толщина"
+en = "Weight"
+value = 800
+min = 400
+max = 900
+step = 50
+
+[prompt]
+ru = "Сделай заголовки font-weight {weight}, основной текст 400. Проверь, что эти начертания подключены вместе со шрифтом, иначе браузер подставит другие."
+en = "Set headings to font-weight {weight} and body text to 400. Make sure these weights are loaded with the font, or the browser will substitute others."
+
+[[confused]]
+name = "font-size"
+ru = "Высота букв. Жирный текст кажется крупнее, но размер у него тот же."
+en = "How tall the letters are. Bold text looks larger, but its size is the same."
+
+[[confused]]
+name = "strong"
+ru = "Тег HTML: отмечает, что слово важное. Жирность — только его обычный вид."
+en = "An HTML tag that marks a word as important. Bold is just how it usually looks."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="word"><span data-is="font-weight">[[Толщина|Weight]]</span></p>
+  <div class="scale">
+    <p data-is="regular" style="font-weight: 400"><b>[[Аа|Aa]]</b>400</p>
+    <p style="font-weight: 500"><b>[[Аа|Aa]]</b>500</p>
+    <p data-is="bold" style="font-weight: 700"><b>[[Аа|Aa]]</b>700</p>
+    <p style="font-weight: 900"><b>[[Аа|Aa]]</b>900</p>
+  </div>
+</div>
+'''
+css = '''
+.word { font-size: 2.5rem; font-weight: var(--weight); line-height: 1.2; text-align: center; }
+.scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; text-align: center; }
+.scale p { padding: 4px 0; border-radius: 8px; background: var(--surface); font-size: 0.875rem; }
+.scale b { display: block; font-size: 1.5rem; font-weight: inherit; line-height: 1.3; }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--weight", knobs.weight);
+'''

@@ -1,0 +1,116 @@
+term = "Px"
+level = "base"
+kind = "standard"
+aliases = ["pixel", "CSS pixel"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+  "https://developer.mozilla.org/en-US/docs/Glossary/CSS_pixel",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+]
+
+[what]
+ru = "Основная единица размера на экране. На телефонах один px обычно занимает несколько настоящих точек экрана."
+en = "The basic unit of size on a screen. On phones, one px usually covers several real dots of the display."
+
+[search]
+ru = ["в чём измеряют размеры на сайте", "пиксели", "размер кнопки в точках"]
+en = ["how sizes are measured on a website", "size of a button in pixels"]
+
+[[parts]]
+name = "1px"
+side = "above"
+ru = "Самая тонкая обычная линия: рамка, разделитель."
+en = "The thinnest common line: a border, a divider."
+
+[[parts]]
+name = "16px"
+side = "above"
+ru = "Размер обычного текста в браузере, если его не меняли."
+en = "The size of regular text in a browser unless someone changed it."
+
+[[parts]]
+name = "44px"
+side = "above"
+ru = "Высота удобной кнопки. Такой размер просит строгий уровень WCAG, AAA."
+en = "The height of a comfortable button. The strict WCAG level, AAA, asks for this size."
+
+[[parts]]
+name = "length"
+side = "below"
+ru = "Отрезок, длину которого вы задали."
+en = "A bar of the length you set."
+
+[[options]]
+name = "px"
+ru = "Для рамок, теней, скруглений и мелких отступов."
+en = "For borders, shadows, rounded corners and small gaps."
+
+[[options]]
+name = "0.5px"
+ru = "Дробные значения разрешены, но видны не на каждом экране."
+en = "Fractions are allowed but do not show on every screen."
+
+[[options]]
+name = "1in = 96px"
+ru = "Дюйм в CSS — всегда 96 px, хотя линейка у экрана покажет другое."
+en = "An inch in CSS is always 96 px, even if a ruler against the screen says otherwise."
+
+[[options]]
+name = "pt"
+ru = "Пункт: `1pt` = 1/72 дюйма. Встречается в печати, а у iOS своя единица point."
+en = "A point: `1pt` is 1/72 of an inch. Used in print; iOS has its own unit called point."
+
+[[knobs]]
+id = "size"
+ru = "Длина"
+en = "Length"
+unit = "px"
+value = 140
+min = 4
+max = 240
+
+[prompt]
+ru = "Сделай блок шириной {size} px. Px оставь для рамок и мелких отступов, а размер текста задай в rem, чтобы он рос вместе с настройками пользователя."
+en = "Make the block {size} px wide. Keep px for borders and small gaps, and set text size in rem so it follows the user’s settings."
+
+[[confused]]
+name = "rem"
+ru = "Зависит от размера текста в настройках браузера. Px от него не зависит."
+en = "Depends on the text size in browser settings. Px does not."
+
+[[confused]]
+name = "device pixel"
+ru = "Настоящая точка экрана. На чётких экранах на один px приходится 2 или 3 точки в ширину."
+en = "A real dot of the display. On sharp screens one px is 2 or 3 dots wide."
+
+[demo]
+html = '''
+<div class="things">
+  <span class="hair" data-is="1px"></span>
+  <span class="word" data-is="16px">[[Текст|Text]]</span>
+  <span class="press" data-is="44px">OK</span>
+</div>
+<p class="note" role="status"></p>
+<div class="ruler"><span>0</span><span>100</span><span>200</span></div>
+<div class="bar" data-is="length"></div>
+'''
+css = '''
+.things { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; justify-items: center; }
+.hair { width: 80%; height: 1px; background: #fff; }
+.word { font-size: 16px; line-height: 1; }
+.press { min-width: 64px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; line-height: 44px; text-align: center; }
+.ruler { position: relative; width: 241px; height: 36px; margin: 4px 0 4px; background: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 10px) bottom / 100% 8px no-repeat; }
+.ruler span { position: absolute; top: 0; }
+.ruler span:nth-child(2) { left: 100px; translate: -50%; }
+.ruler span:nth-child(3) { left: 200px; translate: -50%; }
+.bar { width: var(--size); height: 20px; border-radius: 0 4px 4px 0; background: #fff; }
+.note { margin-top: 16px; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ size }) => {
+  demo.style.setProperty("--size", size + "px");
+  const dots = Math.round(size * devicePixelRatio);
+  kit.say(note, size + " px — на вашем экране точек: " + dots, size + " px is " + dots + " dots on your screen");
+};
+'''

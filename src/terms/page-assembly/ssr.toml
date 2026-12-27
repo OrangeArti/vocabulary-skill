@@ -1,0 +1,114 @@
+term = "SSR"
+level = "base"
+kind = "standard"
+aliases = ["server-side rendering"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/SSR",
+  "https://web.dev/articles/rendering-on-the-web",
+]
+
+[what]
+ru = "Страницу собирает сервер, заново для каждого запроса. В браузер приходит HTML, в котором уже есть весь текст."
+en = "The server builds the page, anew for every request. The browser gets HTML with all the text already in it."
+
+[search]
+ru = ["страница собирается на сервере", "чтобы текст был виден сразу", "чтобы страницу находил поисковик", "свежие данные при каждом открытии"]
+en = ["page is built on the server", "text visible right away", "make the page visible to search engines"]
+
+[[parts]]
+name = "server"
+ru = "Берёт свежие данные и собирает из них HTML для того, кто открыл страницу."
+en = "Takes fresh data and turns it into HTML for the person who opened the page."
+
+[[parts]]
+name = "browser"
+ru = "Сразу показывает то, что пришло. JavaScript для этого не нужен."
+en = "Shows what arrived at once. No JavaScript is needed for that."
+
+[[parts]]
+name = "full HTML"
+ru = "Ответ сервера. Текст уже внутри, поэтому его видят и люди, и поисковики."
+en = "The server’s reply. The text is already inside, so both people and search engines see it."
+
+[[options]]
+name = "TTFB"
+ru = "Время до первого байта ответа, в ms. С SSR оно растёт: сервер сначала собирает страницу."
+en = "Time to first byte, in ms. SSR makes it longer because the server builds the page first."
+
+[[options]]
+name = "hydration"
+ru = "Следующий шаг: JavaScript подключается к готовому HTML, и кнопки начинают работать."
+en = "The next step: JavaScript connects to the finished HTML and the buttons start to work."
+
+[[options]]
+name = "streaming"
+ru = "Сервер отдаёт HTML частями и не ждёт самых медленных данных."
+en = "The server sends the HTML in parts and does not wait for the slowest data."
+
+[prompt]
+ru = "Страницу товара сделай с SSR: цена и наличие должны быть свежими при каждом открытии, а текст — уже в HTML. Код, которому нужны `window` или `localStorage`, запускай только в браузере."
+en = "Build the product page with SSR: price and stock must be fresh on every visit, and the text must be in the HTML. Run code that needs `window` or `localStorage` in the browser only."
+
+[[confused]]
+name = "SSG"
+ru = "HTML тоже приходит с текстом, но собран один раз, при сборке сайта, а не при каждом открытии."
+en = "The HTML also arrives with the text, but it is built once, together with the site, not on every visit."
+
+[[confused]]
+name = "CSR"
+ru = "Сервер отдаёт пустой HTML, содержимое рисует браузер."
+en = "The server sends empty HTML and the browser draws the content."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="server">[[Сервер|Server]]</div>
+    <div class="win" data-is="browser"><div class="built"><b class="hello"></b><span class="line"></span><small>[[собрано|built at]] <span class="time"></span></small></div></div>
+  </div>
+  <div class="row">
+    <span>[[Открывает|Opened by]]</span>
+    <button type="button" class="btn ghost">[[Аня|Ann]]</button>
+    <button type="button" class="btn ghost">[[Олег|Oleg]]</button>
+  </div>
+  <code class="source" data-is="full HTML" role="status">&lt;h1&gt;<span class="hello"></span>&lt;/h1&gt;</code>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.win { flex: 1; max-width: 240px; height: 108px; }
+.built { display: grid; gap: 6px; padding: 4px 12px; }
+.wait .built { visibility: hidden; }
+.node { border: 3px solid #fff; }
+.busy { border-color: var(--point); background: var(--point); }
+small { font-size: 14px; line-height: 1.2; }
+.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.btn { padding: 0 12px; }
+.source { justify-self: start; padding: 4px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+'''
+js = '''
+const server = demo.querySelector(".node");
+const win = demo.querySelector(".win");
+const buttons = demo.querySelectorAll("button");
+const names = [["Аня", "Ann"], ["Олег", "Oleg"]];
+const fill = ([ru, en]) => {
+  for (const hello of demo.querySelectorAll(".hello")) kit.say(hello, "Привет, " + ru, "Hello, " + en);
+  demo.querySelector(".time").textContent = new Date().toTimeString().slice(0, 8);
+};
+let busy = false;
+buttons.forEach((button, index) => button.addEventListener("click", async () => {
+  if (busy) return;
+  busy = true;
+  win.classList.add("wait");
+  await kit.send(win, server, "запрос", "request");
+  server.classList.add("busy");
+  await kit.wait(500);
+  server.classList.remove("busy");
+  await kit.send(server, win, "HTML");
+  fill(names[index]);
+  win.classList.remove("wait");
+  busy = false;
+}));
+fill(names[0]);
+'''

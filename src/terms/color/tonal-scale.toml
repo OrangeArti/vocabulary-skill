@@ -1,0 +1,131 @@
+term = "Tonal scale"
+level = "advanced"
+kind = "standard"
+aliases = ["tonal palette", "color ramp", "color scale"]
+sources = [
+  "https://tailwindcss.com/docs/colors",
+  "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale",
+  "https://m3.material.io/styles/color/system/how-the-system-works",
+]
+
+[what]
+ru = "Один цвет в ряде оттенков от очень светлого до очень тёмного. У ступеней есть номера, и у каждой своя работа."
+en = "One color as a row of shades from very light to very dark. The steps have numbers, and each has its own job."
+
+[search]
+ru = ["оттенки одного цвета", "цвет от светлого к тёмному", "что значит blue 500", "светлая версия главного цвета"]
+en = ["shades of one color", "what does blue 500 mean", "lighter version of the main color"]
+
+[[parts]]
+name = "light"
+ru = "Светлые ступени: фоны, плашки, тонкие рамки."
+en = "Light steps: backgrounds, notices, thin borders."
+
+[[parts]]
+name = "middle"
+ru = "Средние ступени: кнопки, значки, ссылки."
+en = "Middle steps: buttons, icons, links."
+
+[[parts]]
+name = "dark"
+ru = "Тёмные ступени: текст и заголовки на светлом фоне."
+en = "Dark steps: text and headings on a light background."
+
+[[options]]
+name = "50–950"
+ru = "Tailwind: 11 ступеней, 50 самая светлая, 950 самая тёмная."
+en = "Tailwind: 11 steps, 50 is the lightest and 950 the darkest."
+
+[[options]]
+name = "1–12"
+ru = "Radix Colors: 12 ступеней, для каждой описано, куда она подходит."
+en = "Radix Colors: 12 steps, each with a described use."
+
+[[options]]
+name = "0–100"
+ru = "Material Design 3: номер тона это яркость, 0 чёрный, 100 белый. Порядок обратный."
+en = "Material Design 3: the tone number is lightness, 0 is black and 100 is white. The order is reversed."
+
+[[options]]
+name = "500 or 600"
+ru = "Часто это основной цвет кнопки. Какая именно ступень, решает контраст с белым текстом."
+en = "Often the main button color. Contrast with white text decides which one."
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 265
+min = 0
+max = 359
+
+[prompt]
+ru = "Сделай tonal scale из 11 ступеней (50–950) в OKLCH с оттенком {hue}: яркость падает ровно, chroma выше в середине. Фон возьми 50, рамку 200, кнопку 600, текст 800."
+en = "Create a tonal scale of 11 steps (50–950) in OKLCH with hue {hue}: lightness drops evenly, chroma peaks in the middle. Use 50 for the background, 200 for borders, 600 for the button, 800 for text."
+
+[[confused]]
+name = "gradient"
+ru = "Плавный переход цвета внутри одного элемента. Шкала это отдельные готовые оттенки."
+en = "A smooth color change inside one element. A scale is a set of separate shades."
+
+[[confused]]
+name = "opacity"
+ru = "Полупрозрачный цвет тоже выглядит светлее, но меняется от того, что под ним."
+en = "A see-through color also looks lighter, but it changes with whatever is behind it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="scale">
+    <div data-is="light"></div>
+    <div data-is="middle"></div>
+    <div data-is="dark"></div>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="notice">
+    <p><b>[[Письмо отправлено|Email sent]]</b><br>[[Проверьте почту|Check your inbox]]</p>
+    <span class="ok">[[Понятно|Got it]]</span>
+  </div>
+</div>
+'''
+css = '''
+.scale { display: grid; grid-template-columns: 4fr 4fr 3fr; }
+.scale div { display: flex; }
+.scale button { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; }
+.scale button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px #fff; }
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px solid var(--s200); border-radius: 10px; background: var(--s50); color: var(--s800); }
+.ok { white-space: nowrap; padding: 6px 14px; border-radius: 8px; background: var(--s600); color: #fff; font-weight: 600; }
+'''
+js = '''
+const steps = [[50, 97, 0.015], [100, 94, 0.03], [200, 88, 0.06], [300, 80, 0.1], [400, 71, 0.14], [500, 62, 0.17], [600, 51, 0.17], [700, 44, 0.15], [800, 37, 0.12], [900, 31, 0.09], [950, 23, 0.06]];
+const roles = [
+  [100, "фон страницы и плашек", "page and notice backgrounds"],
+  [300, "рамки и линии", "borders and lines"],
+  [500, "значки и крупные детали", "icons and large details"],
+  [700, "кнопки и ссылки", "buttons and links"],
+  [950, "текст", "text"],
+];
+const groups = demo.querySelectorAll(".scale div");
+const note = demo.querySelector(".note");
+const buttons = steps.map(([step], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.ariaLabel = step;
+  button.style.background = "var(--s" + step + ")";
+  button.addEventListener("click", () => pick(index));
+  groups[Math.min(2, Math.floor(index / 4))].append(button);
+  return button;
+});
+const pick = (chosen) => {
+  const step = steps[chosen][0];
+  const [, ru, en] = roles.find(([last]) => step <= last);
+  buttons.forEach((button, index) => button.setAttribute("aria-pressed", index === chosen));
+  kit.say(note, step + ": " + ru, step + ": " + en);
+};
+pick(6);
+return ({ hue }) => {
+  for (const [step, light, chroma] of steps) demo.style.setProperty("--s" + step, "oklch(" + light + "% " + chroma + " " + hue + ")");
+};
+'''

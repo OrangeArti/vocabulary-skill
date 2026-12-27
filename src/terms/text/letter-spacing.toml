@@ -1,0 +1,95 @@
+term = "Letter spacing"
+level = "advanced"
+kind = "standard"
+aliases = ["letter-spacing", "tracking"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing",
+  "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+]
+
+[what]
+ru = "Дополнительное расстояние между всеми буквами. Плюс раздвигает их, минус сближает."
+en = "Extra space between all letters. A plus pushes them apart, a minus pulls them together."
+
+[search]
+ru = ["расстояние между буквами", "раздвинуть буквы", "буквы слишком близко", "трекинг"]
+en = ["space between letters", "spread letters apart"]
+
+[[parts]]
+name = "letter-spacing"
+ru = "Прибавка после каждой буквы. Одинаковая по всему слову."
+en = "The addition after each letter. It is the same across the word."
+
+[[parts]]
+name = "heading"
+side = "above"
+ru = "Крупный текст. Буквы в нём и так кажутся далёкими, поэтому их часто чуть сближают."
+en = "Large text. Its letters already look far apart, so they are often pulled in a little."
+
+[[parts]]
+name = "caps"
+side = "below"
+ru = "Мелкая подпись заглавными. Её часто раздвигают, чтобы легче читалась."
+en = "A small label in capitals. It is often spaced out to read more easily."
+
+[[options]]
+name = "em"
+ru = "Доля от размера шрифта: `0.05em`. Растёт вместе с текстом, поэтому удобнее px."
+en = "A share of the font size: `0.05em`. It scales with the text, so it is handier than px."
+
+[[options]]
+name = "normal"
+ru = "Без добавок, как задумал автор шрифта."
+en = "No addition, as the type designer intended."
+
+[[options]]
+name = "-0.02em"
+ru = "Чуть теснее. Часто берут для крупных заголовков."
+en = "Slightly tighter. Common for large headings."
+
+[[options]]
+name = "0.05em – 0.1em"
+ru = "Просторнее. Часто берут для мелких подписей заглавными буквами."
+en = "Looser. Common for small labels in capitals."
+
+[[knobs]]
+id = "spacing"
+ru = "Расстояние"
+en = "Spacing"
+unit = "em"
+value = 0.1
+min = -0.06
+max = 0.2
+step = 0.01
+
+[prompt]
+ru = "Мелким подписям заглавными буквами поставь letter-spacing {spacing} em. Крупным заголовкам — -0.02em. Основной текст не трогай."
+en = "Give small labels in capitals letter-spacing {spacing} em. Large headings get -0.02em. Leave body text alone."
+
+[[confused]]
+name = "kerning"
+ru = "Поправка для отдельных пар букв, например «ГА». Она уже есть в шрифте."
+en = "A fix for single pairs of letters, such as “AV”. It is built into the font."
+
+[[confused]]
+name = "word-spacing"
+ru = "Расстояние между словами. Буквы внутри слова не двигает."
+en = "The space between words. Letters inside a word stay put."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="big"><span data-is="heading">[[В|S]]<i data-is="letter-spacing"></i>[[о|p]]<i></i>[[з|a]]<i></i>[[д|c]]<i></i>[[ух|es]]</span></p>
+  <p class="caps"><span data-is="caps">[[НОВАЯ КОЛЛЕКЦИЯ|NEW COLLECTION]]</span></p>
+</div>
+'''
+css = '''
+.panel { display: grid; gap: 12px; justify-items: center; }
+.big, .caps { letter-spacing: var(--spacing); }
+.big { font-size: 2.5rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+i { display: inline-block; width: max(2px, var(--spacing)); height: 1em; margin-left: calc(-1 * max(2px, var(--spacing))); background: #8fa5f0; vertical-align: -0.12em; letter-spacing: 0; }
+.caps { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--spacing", knobs.spacing + "em");
+'''

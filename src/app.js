@@ -19,6 +19,7 @@ const search = $(".search input");
 function showLang() {
   for (const button of $$("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === root.lang);
   search.placeholder = search.dataset[root.lang];
+  $$(".cards .card").forEach((card) => placeTags(card));
 }
 for (const button of $$("[data-lang]")) {
   button.addEventListener("click", () => {
@@ -65,7 +66,7 @@ function find(query) {
 
 /* Страница: список подраздела, результаты поиска или одна карточка. Адрес — #id */
 
-const cards = new Map($$(".card", $("#store").content).map((card) => [card.id, card]));
+const cards = new Map($$(".card", $("#all-cards").content).map((card) => [card.id, card]));
 const links = new Map($$("nav a").map((link) => [link.hash.slice(1), link]));
 const heading = $("h1");
 const nothing = $(".nothing");
@@ -112,7 +113,7 @@ addEventListener("hashchange", () => {
   if ($("nav").matches(":popover-open")) $("nav").hidePopover();
   render();
   // Из карточки возвращаемся туда, откуда её открыли
-  if (before?.isConnected && !cards.has(shownId)) $(".more", before).focus();
+  if (before?.isConnected && !cards.has(shownId)) $(".intro .more", before).focus();
   else {
     scrollTo(0, 0);
     heading.focus({ preventScroll: true });
@@ -134,16 +135,29 @@ for (const button of $$("[data-level]", $(".levels"))) {
   });
 }
 
-/* Метки частей: расставляются вокруг примера сами, без пересечений */
+/* Метки частей: расставляются вокруг примера сами. Метки не пересекаются, выноски обходят текст и кнопки */
 
 const ROW = 44;
+
+// Всё, поверх чего не хочется вести выноску
+function obstacles(demo, box) {
+  const range = document.createRange();
+  return $$("*", demo).flatMap((element) => {
+    if (!element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
+    const isText = [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
+    if (!isText && !element.matches("button, input, select, textarea, svg")) return [];
+    if (isText) range.selectNodeContents(element);
+    const rect = (isText ? range : element).getBoundingClientRect();
+    return rect.width ? [{ left: rect.left - box.left, right: rect.right - box.left, top: rect.top - box.top, bottom: rect.bottom - box.top }] : [];
+  });
+}
+
 function placeTags(card) {
   const stage = $(".stage", card);
   const demo = $(".demo", card);
   const box = demo.getBoundingClientRect();
   if (!box.width) return;
-  if (stage.placedFor !== box.width) Object.assign(stage, { placedFor: box.width, above: 0, below: 0 });
-  const placed = { above: [], below: [] };
+  if (stage.placedFor !== box.width) Object.assign(stage, { placedFor: box.width, above: 0, below: 0, sides: {} });
 
   const jobs = [];
   for (const tag of $$(".tag", stage)) {
@@ -157,43 +171,65 @@ function placeTags(card) {
     const right = Math.min(box.width, rect.right - box.left);
     jobs.push({ tag, left, right, top: rect.top - box.top, bottom: rect.bottom - box.top, width: $("button", tag).offsetWidth });
   }
-  jobs.sort((a, b) => a.left + a.right - b.left - b.right);
-
+  const blocks = obstacles(demo, box);
   for (const job of jobs) {
-    const toTop = job.top;
-    const toBottom = box.height - job.bottom;
-    const near = Math.abs(toTop - toBottom) < 4 ? (placed.above.length > placed.below.length ? "below" : "above") : toTop < toBottom ? "above" : "below";
-    job.side = job.tag.dataset.side ?? near;
-    const others = placed[job.side];
-    const fits = (spot) => others.every((other) => {
-      if (Math.abs(spot.at - other.at) < 10) return false;
-      if (spot.row === other.row) return spot.end + 6 <= other.start || other.end + 6 <= spot.start;
-      const [inner, outer] = spot.row < other.row ? [spot, other] : [other, spot];
-      return outer.at + 4 <= inner.start || inner.end + 4 <= outer.at;
-    });
-    const spots = [];
-    for (let row = 0; row < 6; row++) {
+    // Сторону меняем только в крайнем случае, чтобы метка не прыгала, пока пример двигают
+    const { part, side: only } = job.tag.dataset;
+    const wanted = stage.sides[part];
+    job.spots = [];
+    for (const side of only ? [only] : ["above", "below"]) {
+      const path = side === "above" ? job.top : box.height - job.bottom;
       for (const along of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+        const at = job.left + (job.right - job.left) * along;
+        const crossed = blocks.filter((block) => at > block.left - 3 && at < block.right + 3 && (side === "above" ? block.top < job.top - 1 : block.bottom > job.bottom + 1)).length;
         for (const shift of [0.5, 0.2, 0.8, 0.08, 0.92]) {
-          const at = job.left + (job.right - job.left) * along;
           const start = Math.max(0, Math.min(box.width - job.width, at - job.width * shift));
-          spots.push({ row, at, start, end: start + job.width });
+          for (let row = 0; row < 5; row++) {
+            const cost = crossed * 4 + row * 2 + path / 40 + Math.abs(along - 0.5) + Math.abs(shift - 0.5) + (wanted && side !== wanted ? 8 : 0);
+            job.spots.push({ side, row, at, start, end: start + job.width, cost });
+          }
         }
       }
     }
-    job.spot = spots.find(fits) ?? { ...spots[0], row: others.length };
-    others.push(job.spot);
+    job.spots.sort((a, b) => a.cost - b.cost);
+  }
+
+  const fits = (spot, taken) => taken.every((other) => {
+    if (spot.side !== other.side) return true;
+    if (Math.abs(spot.at - other.at) < 10) return false;
+    if (spot.row === other.row) return spot.end + 6 <= other.start || other.end + 6 <= spot.start;
+    const [inner, outer] = spot.row < other.row ? [spot, other] : [other, spot];
+    return outer.at + 4 <= inner.start || inner.end + 4 <= outer.at;
+  });
+  // Места рядом нет: ставим метку за всеми остальными
+  const lastRow = (spot, taken) => ({ ...spot, row: 1 + Math.max(-1, ...taken.filter(({ side }) => side === spot.side).map(({ row }) => row)), cost: 100 });
+  // Кто встал первым, тот выбрал лучшее место, поэтому пробуем разные очереди и берём самую удачную
+  let best = { cost: Infinity, spots: [] };
+  const arrange = (queue, taken, cost) => {
+    if (cost >= best.cost) return;
+    if (!queue.length) best = { cost, spots: taken };
+    queue.forEach((job, index) => {
+      const spot = job.spots.find((spot) => fits(spot, taken)) ?? lastRow(job.spots[0], taken);
+      arrange(queue.toSpliced(index, 1), [...taken, { ...spot, job }], cost + spot.cost);
+    });
+  };
+  arrange(jobs, [], 0);
+  for (const { job, ...spot } of best.spots) {
+    job.spot = spot;
+    stage.sides[job.tag.dataset.part] = spot.side;
   }
 
   // Строк не становится меньше, чтобы пример не прыгал, пока его двигают
-  for (const side of ["above", "below"]) stage[side] = Math.max(stage[side], ...placed[side].map((spot) => spot.row + 1));
+  for (const side of ["above", "below"]) stage[side] = Math.max(stage[side], ...jobs.filter(({ spot }) => spot.side === side).map(({ spot }) => spot.row + 1));
   const top = stage.above * ROW;
   stage.style.paddingTop = top + "px";
   stage.style.paddingBottom = stage.below * ROW + "px";
-  for (const { tag, side, spot, ...job } of jobs) {
-    const y = side === "above" ? top - (spot.row + 1) * ROW : top + box.height + 12 + spot.row * ROW;
-    const lead = side === "above" ? top + job.top - y - 32 : y - top - job.bottom;
-    tag.classList.toggle("above", side === "above");
+  for (const { tag, spot, ...job } of jobs) {
+    const isAbove = spot.side === "above";
+    const y = isAbove ? top - (spot.row + 1) * ROW : top + box.height + 12 + spot.row * ROW;
+    // Точка на конце выноски встаёт у края части и не закрывает текст
+    const lead = (isAbove ? top + job.top - y - 32 : y - top - job.bottom) - 4;
+    tag.classList.toggle("above", isAbove);
     const styles = { "--x": spot.start, "--y": y, "--at": spot.at - spot.start, "--lead": Math.max(0, lead), "--middle": spot.start + job.width / 2 };
     for (const [name, value] of Object.entries(styles)) tag.style.setProperty(name, value + "px");
   }
@@ -237,7 +273,11 @@ function makeKit(demo) {
 
 const ready = new WeakSet();
 function setUpCard(card) {
-  if (ready.has(card)) return;
+  if (ready.has(card)) {
+    // Карточку вынули и вернули на страницу: прокрутка внутри примера сбросилась молча
+    for (const element of $$(".demo *", card)) element.dispatchEvent(new Event("scroll"));
+    return;
+  }
   ready.add(card);
   const stage = $(".stage", card);
   const demo = $(".demo", card);
@@ -289,7 +329,7 @@ function setUpCard(card) {
   for (const event of ["transitionend", "toggle", "scroll"]) demo.addEventListener(event, place, true);
 
   const status = $(".say [role=status]", card);
-  $(".copy", card).addEventListener("click", async () => {
+  $(".say .copy", card).addEventListener("click", async () => {
     const phrase = $(".say p ." + root.lang, card);
     try {
       await navigator.clipboard.writeText(phrase.textContent);

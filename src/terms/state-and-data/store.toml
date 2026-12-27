@@ -1,0 +1,107 @@
+term = "Store"
+level = "base"
+kind = "standard"
+aliases = ["global store", "state store"]
+sources = ["https://redux.js.org/tutorials/fundamentals/part-4-store"]
+
+[what]
+ru = "Общее хранилище state для всей страницы. Любая её часть берёт данные отсюда, поэтому шапка и корзина показывают одно и то же."
+en = "One shared place for the page’s state. Every part reads from it, so the header and the cart always show the same thing."
+
+[search]
+ru = ["общие данные для всей страницы", "счётчик корзины в шапке не обновляется", "передать данные между далёкими частями страницы"]
+en = ["shared data for the whole page", "cart count in the header is out of date", "pass data between distant parts"]
+
+[[parts]]
+name = "subscriber"
+ru = "Компонент, который подписан на store. Обновляется сам, когда меняются нужные ему данные."
+en = "A component subscribed to the store. It updates by itself when the data it needs changes."
+
+[[parts]]
+name = "store"
+ru = "Единственное место, где лежит значение."
+en = "The only place where the value is kept."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Просьба изменить данные: «добавь один товар». Отправляется в store, а не соседнему компоненту."
+en = "A request to change the data: “add one item”. It goes to the store, not to a neighboring component."
+
+[[options]]
+name = "selector"
+ru = "Берёт из store только нужный кусок: `state.cart.length`."
+en = "Takes just the piece you need from the store: `state.cart.length`."
+
+[[options]]
+name = "dispatch"
+ru = "Отправить action в store. Так это называется в Redux."
+en = "Send an action to the store. This is the Redux word for it."
+
+[[options]]
+name = "slice"
+ru = "Часть store про одну тему: корзина, пользователь, фильтры."
+en = "A part of the store about one topic: cart, user, filters."
+
+[[options]]
+name = "library"
+ru = "Например, Redux Toolkit или Zustand для React, Pinia для Vue."
+en = "For example, Redux Toolkit or Zustand for React, Pinia for Vue."
+
+[prompt]
+ru = "Вынеси корзину в общий store. Шапка и страница корзины должны читать количество оттуда, а кнопка товара — отправлять action addItem. Своих копий количества в компонентах не держи."
+en = "Move the cart to a shared store. The header and the cart page read the count from it, and the product button dispatches an addItem action. Keep no separate copies of the count in components."
+
+[[confused]]
+name = "local state"
+ru = "Память одного компонента. Если данные нужны только ему, store не нужен."
+en = "The memory of one component. If only that component needs the data, you do not need a store."
+
+[[confused]]
+name = "database"
+ru = "Хранит данные на сервере надолго. Store живёт в памяти страницы и пропадает при перезагрузке."
+en = "Keeps data on a server for good. A store lives in the page’s memory and is lost on reload."
+
+[[confused]]
+name = "React Context"
+ru = "Передаёт значение глубоко вложенным компонентам. Сам он ничего не хранит."
+en = "Hands a value down to deeply nested components. It does not hold state on its own."
+
+[demo]
+html = '''
+<div class="map">
+  <div class="node" data-is="subscriber">[[Шапка|Header]] <b class="count">2</b></div>
+  <div class="node">[[Корзина|Cart]] <b class="count">2</b></div>
+  <div class="vault" data-is="store" role="status">cart: <b class="count">2</b></div>
+  <div class="node product">
+    <button type="button" class="btn ghost">−1</button>
+    [[Чай|Tea]]
+    <button type="button" class="btn" data-is="action">+1</button>
+  </div>
+</div>
+'''
+css = '''
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.vault, .product { grid-column: 1 / -1; }
+.vault { padding: 8px; border: 3px solid #fff; border-radius: 10px; font-size: 1.25rem; font-weight: 600; text-align: center; }
+.product { display: flex; align-items: center; justify-content: space-between; padding: 8px; }
+b { font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const store = demo.querySelector(".vault");
+const readers = demo.querySelectorAll(".node:not(.product)");
+const [less, more] = demo.querySelectorAll("button");
+let cart = 2;
+const change = (button, by) => kit.run(button, async () => {
+  if (cart + by < 0) return;
+  await kit.send(button, store, by > 0 ? "+1" : "−1");
+  store.querySelector(".count").textContent = cart += by;
+  const value = String(cart);
+  await Promise.all([...readers].map(async (reader) => {
+    await kit.send(store, reader, value);
+    reader.querySelector(".count").textContent = value;
+  }));
+});
+change(less, -1);
+change(more, 1);
+'''

@@ -1,0 +1,143 @@
+term = "Table"
+level = "base"
+kind = "standard"
+aliases = ["data table"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+]
+
+[what]
+ru = "Данные в строках и столбцах. Нужна, когда предметы сравнивают по одинаковым свойствам: цене, дате, количеству."
+en = "Data in rows and columns. Use it when people compare things by the same properties: price, date, amount."
+
+[search]
+ru = ["данные в строках и столбцах", "как в экселе", "сортировать по цене в шапке"]
+en = ["rows and columns", "spreadsheet on a page", "sort by clicking the column"]
+
+[[parts]]
+name = "header row"
+ru = "Шапка: названия столбцов. По щелчку на них часто сортируют."
+en = "The top row with column names. Clicking them often sorts the data."
+
+[[parts]]
+name = "sort icon"
+ru = "Стрелка у столбца, по которому сейчас отсортировано. Показывает направление."
+en = "An arrow on the column the data is sorted by. It shows the direction."
+
+[[parts]]
+name = "cell"
+ru = "Ячейка: одно значение на пересечении строки и столбца."
+en = "One value where a row meets a column."
+
+[[parts]]
+name = "row"
+side = "below"
+ru = "Строка: всё об одном предмете."
+en = "Everything about one thing."
+
+[[options]]
+name = "row height"
+ru = "Высота строки в px, часто от 32 до 56. От неё зависит density — насколько плотно стоят строки."
+en = "Row height in px, often 32 to 56. It sets the density: how tightly the rows sit."
+
+[[options]]
+name = "alignment"
+ru = "Текст прижимают влево, числа вправо: так разряды стоят друг под другом."
+en = "Text goes left and numbers go right, so the digits line up."
+
+[[options]]
+name = "sticky header"
+ru = "Шапка остаётся на месте при прокрутке."
+en = "The header stays in place while you scroll."
+
+[[options]]
+name = "zebra striping"
+ru = "Строки через одну подкрашены, чтобы глаз не сбивался."
+en = "Every other row is tinted so the eye does not slip."
+
+[[options]]
+name = "pagination"
+ru = "Длинную таблицу делят на страницы."
+en = "A long table is split into pages."
+
+[[options]]
+name = "horizontal scroll"
+ru = "На узком экране таблицу прокручивают вбок, а первый столбец закрепляют."
+en = "On a narrow screen the table scrolls sideways and the first column stays fixed."
+
+[[knobs]]
+id = "height"
+ru = "Высота строки"
+en = "Row height"
+unit = "px"
+value = 40
+min = 28
+max = 56
+
+[prompt]
+ru = "Сделай table с сортировкой по щелчку на header row, у активного столбца стрелка и aria-sort. Строки {height} px, числа выровнены вправо, шапка sticky. На телефоне таблица прокручивается вбок."
+en = "Build a table that sorts when a header is clicked, with an arrow and aria-sort on the active column. Rows are {height} px, numbers aligned right, sticky header. On phones the table scrolls sideways."
+
+[[confused]]
+name = "grid"
+ru = "Сетка для раскладки блоков на странице. Данные в ней сравнивать не обязательно."
+en = "A layout for placing blocks on a page. It does not have to hold comparable data."
+
+[[confused]]
+name = "data grid"
+ru = "Таблица, где ячейки правят и выбирают с клавиатуры, как в Excel."
+en = "A table whose cells you edit and move through with the keyboard, like Excel."
+
+[[confused]]
+name = "list"
+ru = "Один столбец. Хватает, когда сравнивать нечего."
+en = "A single column. Enough when there is nothing to compare."
+
+[demo]
+html = '''
+<table>
+  <caption class="hidden">[[Склад|Stock]]</caption>
+  <thead>
+    <tr data-is="header row">
+      <th scope="col"><button type="button">[[Товар|Item]]</button></th>
+      <th scope="col"><button type="button">[[Цена|Price]]</button></th>
+      <th scope="col" aria-sort="ascending"><button type="button">[[Шт.|Qty]]<span class="arrow" data-is="sort icon"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></button></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>[[Кофе|Coffee]]</td><td>450</td><td>5</td></tr>
+    <tr><td>[[Какао|Cocoa]]</td><td>320</td><td>12</td></tr>
+    <tr data-is="row"><td>[[Чай|Tea]]</td><td data-is="cell">280</td><td>30</td></tr>
+  </tbody>
+</table>
+'''
+css = '''
+table { position: relative; width: 100%; border-spacing: 0; border-radius: 10px; background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; }
+:is(th, td) { height: var(--height); padding: 0 12px; text-align: right; }
+:is(th, td):first-child { text-align: left; }
+td { border-top: 1px solid #c6cedd; }
+th { padding: 0 4px; background: var(--surface); }
+th:first-child { border-radius: 10px 0 0; }
+th:last-child { border-radius: 0 10px 0 0; }
+button { min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; font-weight: 700; }
+button:hover { background: #fff; }
+.arrow { display: inline-block; margin: -6px 0 -6px 4px; padding: 6px 0; }
+[aria-sort="descending"] .arrow { rotate: 180deg; }
+'''
+js = '''
+const rows = [...demo.querySelector("tbody").rows];
+const data = rows.map((row) => [...row.cells].map((cell) => cell.innerHTML));
+const arrow = demo.querySelector(".arrow");
+const heads = [...demo.querySelectorAll("th")];
+heads.forEach((head, column) => head.firstElementChild.addEventListener("click", () => {
+  const order = head.ariaSort === "ascending" ? "descending" : "ascending";
+  for (const other of heads) other.ariaSort = null;
+  head.ariaSort = order;
+  head.firstElementChild.append(arrow);
+  data.sort((a, b) => a[column].localeCompare(b[column], "ru", { numeric: true }));
+  if (order === "descending") data.reverse();
+  rows.forEach((row, index) => [...row.cells].forEach((cell, place) => { cell.innerHTML = data[index][place]; }));
+}));
+return (knobs) => demo.style.setProperty("--height", knobs.height + "px");
+'''

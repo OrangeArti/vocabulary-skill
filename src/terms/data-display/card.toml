@@ -1,0 +1,140 @@
+term = "Card"
+level = "base"
+kind = "standard"
+aliases = ["tile"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
+  "https://ui.shadcn.com/docs/components/card",
+]
+
+[what]
+ru = "Прямоугольник, в котором собрано всё об одном предмете: картинка, название, пара слов и действия. Обычно их много в ряд."
+en = "A box that holds everything about one thing: a picture, a name, a few words and actions. Usually shown many in a row."
+
+[search]
+ru = ["плитка с картинкой и текстом", "блок товара", "прямоугольник с фото и кнопкой"]
+en = ["product box with a picture", "tile with image and text"]
+
+[[parts]]
+name = "media"
+ru = "Картинка, видео или график. Обычно сверху и во всю ширину."
+en = "A picture, video or chart. Usually on top and full width."
+
+[[parts]]
+name = "title"
+ru = "Название. Часто работает и как ссылка на подробную страницу."
+en = "The name. It often doubles as a link to the full page."
+
+[[parts]]
+name = "description"
+ru = "Короткое пояснение: одна-три строки."
+en = "A short explanation, one to three lines."
+
+[[parts]]
+name = "actions"
+ru = "Кнопки. Главная одна, остальные заметны меньше. Нижнюю часть карточки называют footer."
+en = "Buttons. One main action, the others quieter. The bottom part of a card is called the footer."
+
+[[options]]
+name = "padding"
+ru = "Отступ от края до содержимого в px. Часто от 12 до 24."
+en = "Space from the edge to the content in px. Often 12 to 24."
+
+[[options]]
+name = "radius"
+ru = "Скругление углов в px."
+en = "How round the corners are, in px."
+
+[[options]]
+name = "elevated"
+ru = "Карточка с тенью, будто приподнята."
+en = "A card with a shadow, as if lifted."
+
+[[options]]
+name = "outlined"
+ru = "Карточка с тонкой рамкой без тени."
+en = "A card with a thin border and no shadow."
+
+[[options]]
+name = "horizontal"
+ru = "Картинка сбоку, текст рядом. Удобно в узких списках."
+en = "Picture on the side, text next to it. Handy in narrow lists."
+
+[[options]]
+name = "equal height"
+ru = "Карточки в ряду одной высоты, кнопки на одной линии."
+en = "Cards in a row share one height and their buttons line up."
+
+[[knobs]]
+id = "padding"
+ru = "Отступ внутри"
+en = "Padding"
+unit = "px"
+value = 16
+min = 4
+max = 32
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Radius"
+unit = "px"
+value = 12
+min = 0
+max = 32
+
+[prompt]
+ru = "Сделай card: сверху media, под ней title, description в две строки и ряд actions. Padding {padding} px, radius {radius} px. В ряду карточки одной высоты, actions прижаты к низу."
+en = "Build a card: media on top, then title, a two-line description and a row of actions. Padding {padding} px, radius {radius} px. Cards in a row share one height, with actions pinned to the bottom."
+
+[[confused]]
+name = "panel"
+ru = "Часть экрана с инструментами или настройками. Карточка описывает один предмет, и таких обычно много."
+en = "A part of the screen with tools or settings. A card describes one thing and usually comes in many copies."
+
+[[confused]]
+name = "modal"
+ru = "Окно поверх страницы. Карточка лежит на самой странице и ничего не закрывает."
+en = "A window over the page. A card sits in the page and covers nothing."
+
+[[confused]]
+name = "list item"
+ru = "Строка списка: плотнее, без рамки и крупной картинки."
+en = "A row in a list: denser, with no box and no large picture."
+
+[demo]
+html = '''
+<div class="tile">
+  <svg class="photo" data-is="media" viewBox="0 0 300 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="#b9c5e6" d="M0 0h300v80H0z"/><circle cx="220" cy="26" r="12" fill="#fff"/>
+    <path fill="#7e92cf" d="M0 80l70-52 50 34 44-40 80 58z"/><path fill="#4d64ad" d="M90 80l70-30 60 14 80-24v40z"/>
+  </svg>
+  <div class="inner">
+    <b data-is="title">[[Домик у озера|Lake cabin]]</b>
+    <span data-is="description">[[Два гостя, своя лодка|Two guests, a boat included]]</span>
+    <div class="ends" data-is="actions">
+      <button type="button" class="btn">[[Открыть|Open]]</button>
+      <button type="button" class="save" aria-pressed="false"><span class="hidden">[[Сохранить|Save]]</span><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14S2 10.5 2 6.2C2 4 3.5 2.5 5.2 2.5 6.5 2.5 7.500 3.300 8 4.300 8.500 3.300 9.500 2.500 10.800 2.500 12.500 2.500 14 4 14 6.200 14 10.500 8 14 8 14z"/></svg></button>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.tile { max-width: 340px; margin: 0 auto; border-radius: var(--radius); background: #fff; color: var(--ink); overflow: hidden; }
+.photo { display: block; width: 100%; height: 72px; }
+.inner { display: grid; justify-items: start; gap: 4px; padding: var(--pad); }
+.ends { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 8px; }
+.save { position: relative; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); }
+.save svg { display: block; margin: auto; }
+.save[aria-pressed="true"] { color: var(--design); }
+.save[aria-pressed="true"] path { fill: currentColor; }
+[data-is="description"] { width: 100%; }
+'''
+js = '''
+const save = demo.querySelector(".save");
+save.addEventListener("click", () => { save.ariaPressed = save.ariaPressed !== "true"; });
+return (knobs) => {
+  demo.style.setProperty("--pad", knobs.padding + "px");
+  demo.style.setProperty("--radius", knobs.radius + "px");
+};
+'''

@@ -1,0 +1,148 @@
+term = "Stack"
+level = "base"
+kind = "standard"
+aliases = ["VStack", "HStack"]
+sources = [
+  "https://every-layout.dev/layouts/stack/",
+  "https://mui.com/material-ui/react-stack/",
+  "https://developer.apple.com/documentation/swiftui/vstack",
+  "https://api.flutter.dev/flutter/widgets/Stack-class.html",
+]
+
+[what]
+ru = "Стопка элементов с одинаковыми промежутками, в столбик или в ряд. Добавили элемент — отступ появился сам."
+en = "A pile of items with equal gaps, stacked in a column or a row. Add an item and its gap appears by itself."
+
+[search]
+ru = ["одинаковые отступы между блоками", "сложить элементы столбиком", "элементы друг под другом"]
+en = ["equal space between blocks", "items one under another"]
+
+[[parts]]
+name = "stack"
+side = "above"
+ru = "Контейнер. Он один отвечает за расстояния, сами элементы про них не знают."
+en = "The container. It alone controls spacing; the items know nothing about it."
+
+[[parts]]
+name = "gap"
+side = "above"
+ru = "Промежуток. Одинаковый между всеми соседями, по краям его нет."
+en = "The gap. The same between all neighbors, with none at the edges."
+
+[[parts]]
+name = "item"
+side = "above"
+ru = "Любой элемент стопки: поле, кнопка, карточка."
+en = "Anything in the stack: a field, a button, a card."
+
+[[options]]
+name = "spacing"
+ru = "Промежуток в px или шагах дизайн-системы. В коде чаще называется `gap`."
+en = "The gap in px or design system steps. In code it is usually `gap`."
+
+[[options]]
+name = "vertical"
+ru = "Столбик. В SwiftUI — `VStack`."
+en = "A column. `VStack` in SwiftUI."
+
+[[options]]
+name = "horizontal"
+ru = "Ряд. В SwiftUI — `HStack`."
+en = "A row. `HStack` in SwiftUI."
+
+[[options]]
+name = "nested stacks"
+ru = "Стопка в стопке: внутри группы промежуток меньше, между группами больше."
+en = "A stack inside a stack: smaller gaps within a group, larger gaps between groups."
+
+[[options]]
+name = "divider"
+ru = "Тонкая линия между элементами вместо пустого места или вместе с ним."
+en = "A thin line between items, instead of empty space or along with it."
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 12
+min = 4
+max = 28
+
+[[knobs]]
+id = "direction"
+ru = "Направление"
+en = "Direction"
+choices = ["vertical", "horizontal"]
+
+[prompt]
+ru = "Собери элементы в Stack: направление {direction}, gap {gap} px. Отступы задавай только на контейнере, у самих элементов margin убери."
+en = "Put the items in a Stack: {direction} direction, gap {gap} px. Set spacing only on the container and remove margins from the items."
+
+[[confused]]
+name = "tech stack"
+ru = "Набор технологий проекта: язык, фреймворк, база данных."
+en = "The set of technologies in a project: language, framework, database."
+
+[[confused]]
+name = "ZStack"
+ru = "В SwiftUI кладёт элементы друг на друга, а не рядом. Во Flutter то же самое делает виджет `Stack`."
+en = "In SwiftUI it puts items on top of each other, not side by side. In Flutter the `Stack` widget does the same."
+
+[[confused]]
+name = "call stack"
+ru = "Список функций, которые сейчас выполняются. Его видно в тексте ошибки."
+en = "The list of functions running right now. You see it in error messages."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="stack" data-is="stack">
+    <div class="item" data-is="item">1<span class="pin" data-is="gap"></span><span class="space" data-is="gap"></span></div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost add">[[Добавить|Add]]</button>
+    <button type="button" class="btn ghost cut">[[Убрать|Remove]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.stack { display: flex; flex-direction: column; gap: var(--gap); border-radius: 6px; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
+.item { position: relative; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; line-height: 32px; text-align: center; }
+.space { position: absolute; left: 0; top: 100%; width: 100%; height: var(--gap); }
+.pin { position: absolute; left: 85%; top: 100%; width: 2px; height: 2px; pointer-events: none; }
+.pin.hot { outline: none; }
+.across { flex-direction: row; }
+.across .item { flex: 1; line-height: 72px; }
+.across .pin { left: calc(100% + var(--gap) / 2); top: 0; }
+.across .space { left: 100%; top: 0; width: var(--gap); height: 100%; }
+.row { margin-top: 8px; }
+'''
+js = '''
+const stack = demo.querySelector(".stack");
+const note = demo.querySelector(".note");
+const count = () => {
+  const items = stack.children.length;
+  kit.say(note, "Элементов: " + items + ", промежутков: " + (items - 1), "Items: " + items + ", gaps: " + (items - 1));
+};
+demo.querySelector(".add").addEventListener("click", () => {
+  if (stack.children.length === 5) return;
+  const item = document.createElement("div");
+  item.className = "item";
+  item.textContent = stack.children.length + 1;
+  stack.append(item);
+  count();
+});
+demo.querySelector(".cut").addEventListener("click", () => {
+  if (stack.children.length > 2) stack.lastElementChild.remove();
+  count();
+});
+count();
+return ({ gap, direction }) => {
+  demo.style.setProperty("--gap", gap + "px");
+  stack.classList.toggle("across", direction === "horizontal");
+};
+'''

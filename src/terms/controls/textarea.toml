@@ -1,0 +1,143 @@
+term = "Textarea"
+level = "base"
+kind = "standard"
+aliases = ["multiline text field", "text area"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/resize",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing",
+]
+
+[what]
+ru = "Поле для текста в несколько строк: отзыв, комментарий, описание."
+en = "A box for several lines of text: a review, a comment, a description."
+
+[search]
+ru = ["большое поле для текста", "поле для комментария", "уголок, за который растягивают поле", "счётчик символов"]
+en = ["big text box", "comment box", "corner that resizes the box", "character count"]
+
+[[parts]]
+name = "label"
+ru = "Название поля."
+en = "The name of the field."
+
+[[parts]]
+name = "counter"
+ru = "Сколько знаков введено и сколько можно."
+en = "How many characters are typed and how many are allowed."
+
+[[parts]]
+name = "text area"
+side = "below"
+ru = "Само поле. Высоту задают в строках."
+en = "The box itself. Its height is set in lines."
+
+[[parts]]
+name = "resize handle"
+side = "below"
+ru = "Уголок, за который поле растягивают."
+en = "The corner you drag to make the box bigger."
+
+[[options]]
+name = "rows"
+ru = "Сколько строк видно сразу. По умолчанию 2."
+en = "How many lines are visible at first. 2 by default."
+
+[[options]]
+name = "cols"
+ru = "Ширина в знаках, по умолчанию 20. На деле её чаще задают в CSS."
+en = "Width in characters, 20 by default. In practice it is usually set in CSS."
+
+[[options]]
+name = "maxlength"
+ru = "Предел длины. Лишние знаки не вводятся."
+en = "The length limit. Extra characters are not accepted."
+
+[[options]]
+name = "resize"
+ru = "Куда можно тянуть: `vertical`, `horizontal`, `both` или `none`."
+en = "Which way it can be dragged: `vertical`, `horizontal`, `both` or `none`."
+
+[[options]]
+name = "auto-grow"
+ru = "Поле растёт вместе с текстом. В CSS это `field-sizing: content`: с 2026 года работает в свежих версиях всех основных браузеров, в старых нет."
+en = "The box grows with the text. In CSS this is `field-sizing: content`: since 2026 it works in the latest versions of all major browsers, but not in older ones."
+
+[[knobs]]
+id = "rows"
+ru = "Строк видно"
+en = "Visible rows"
+value = 4
+min = 2
+max = 6
+
+[[knobs]]
+id = "max"
+ru = "Максимум знаков"
+en = "Character limit"
+value = 120
+min = 20
+max = 500
+step = 10
+
+[prompt]
+ru = "Добавь textarea для отзыва: rows {rows}, maxlength {max}, resize только vertical. Под полем покажи счётчик вида «0 / {max}», label над полем."
+en = "Add a textarea for a review: rows {rows}, maxlength {max}, vertical resize only. Show a “0 / {max}” counter and put the label above the field."
+
+[[confused]]
+name = "text input"
+ru = "Только одна строка. Enter в нём не переносит текст."
+en = "One line only. Enter does not start a new line there."
+
+[[confused]]
+name = "rich text editor"
+ru = "Умеет жирный текст, списки и ссылки. В textarea текст всегда простой."
+en = "Supports bold, lists and links. Text in a textarea is always plain."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="head">
+    <label for="textarea-field"><span data-is="label">[[Ваш отзыв|Your review]]</span></label>
+    <span class="count" data-is="counter">0 / 120</span>
+  </div>
+  <div class="box">
+    <textarea id="textarea-field" data-is="text area"></textarea>
+    <span class="grip" data-is="resize handle"></span>
+  </div>
+</div>
+'''
+css = '''
+.head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+.count { font-variant-numeric: tabular-nums; }
+.full { color: #b3261e; }
+.box { position: relative; display: grid; }
+textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 0 8px;
+  background: repeating-linear-gradient(#fff 0 23px, #dfe5f3 23px 24px) local;
+  line-height: 24px;
+  resize: vertical;
+}
+textarea::-webkit-resizer { background: none; }
+.grip { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ink) 3px 4.5px); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+'''
+js = '''
+const area = demo.querySelector("textarea");
+const count = demo.querySelector(".count");
+const draw = () => {
+  count.textContent = area.value.length + " / " + area.maxLength;
+  count.classList.toggle("full", area.value.length >= area.maxLength);
+};
+area.addEventListener("input", draw);
+return (knobs) => {
+  area.rows = knobs.rows;
+  area.style.height = "";
+  area.maxLength = knobs.max;
+  area.value = area.value.slice(0, knobs.max);
+  draw();
+};
+'''

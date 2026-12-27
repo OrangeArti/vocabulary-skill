@@ -1,0 +1,105 @@
+term = "GraphQL"
+level = "advanced"
+kind = "standard"
+aliases = ["Graph Query Language"]
+sources = [
+  "https://graphql.org/learn/queries/",
+  "https://graphql.org/learn/serving-over-http/",
+]
+
+[what]
+ru = "Язык запросов к API. Программа перечисляет нужные поля и получает ровно их, без лишнего."
+en = "A query language for APIs. A program lists the fields it needs and gets exactly those, nothing extra."
+
+[search]
+ru = ["запросить только нужные поля", "сервер присылает слишком много данных", "один запрос вместо нескольких"]
+en = ["ask only for the fields I need", "server sends too much data", "one request instead of several"]
+
+[[parts]]
+name = "query"
+ru = "Запрос на чтение. По форме повторяет ответ, который хотят получить."
+en = "A request to read data. It has the same shape as the answer you want."
+
+[[parts]]
+name = "field"
+side = "below"
+ru = "Одно поле. Не попросили — в ответе его не будет."
+en = "One field. If you do not ask for it, the answer will not have it."
+
+[[parts]]
+name = "response"
+ru = "Ответ в JSON. Данные лежат в `data`, ошибки — в `errors`."
+en = "The answer in JSON. Data is in `data`, errors are in `errors`."
+
+[[options]]
+name = "mutation"
+ru = "Запрос, который меняет данные: создаёт, правит, удаляет."
+en = "A request that changes data: creates, edits, deletes."
+
+[[options]]
+name = "subscription"
+ru = "Подписка: сервер присылает новые данные сам."
+en = "The server keeps sending new data on its own."
+
+[[options]]
+name = "schema"
+ru = "Описание всех типов и полей, которые можно запросить."
+en = "A description of all the types and fields you can ask for."
+
+[[options]]
+name = "variables"
+ru = "Значения отдельно от текста запроса: `$id` вместо вклеенного числа."
+en = "Values kept apart from the query text: `$id` instead of a pasted number."
+
+[[options]]
+name = "/graphql"
+ru = "Обычный адрес. Он один на все запросы."
+en = "The usual address. There is one for all requests."
+
+[prompt]
+ru = "Замени на странице товара несколько запросов одним GraphQL query: `name`, `price` и первые 5 `reviews`. Значение id передай через variables. Ограничь глубину запросов на сервере."
+en = "Replace the separate requests on the product page with one GraphQL query: `name`, `price` and the first 5 `reviews`. Pass the id through variables. Limit query depth on the server."
+
+[[confused]]
+name = "REST"
+ru = "Много адресов, и набор полей в ответе решает сервер."
+en = "Many addresses, and the server decides which fields come back."
+
+[[confused]]
+name = "SQL"
+ru = "Язык запросов к базе данных. GraphQL спрашивает API, а не базу."
+en = "A query language for databases. GraphQL asks an API, not a database."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="panel" data-is="query">
+    <p>{ product {</p>
+    <label><input type="checkbox" value="name" checked> name</label>
+    <label><input type="checkbox" value="color"> color</label>
+    <label><input type="checkbox" value="rating"> rating</label>
+    <label data-is="field"><input type="checkbox" value="price" checked> price</label>
+    <p>} }</p>
+  </div>
+  <pre class="panel" data-is="response" role="status"></pre>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+.panel { padding: 8px; margin: 0; font: inherit; font-size: 0.875rem; line-height: 1.7; }
+label { display: flex; align-items: center; gap: 6px; width: fit-content; margin-left: 4px; padding-right: 4px; cursor: pointer; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+'''
+js = '''
+const product = { name: "Lamp", price: 40, color: "red", rating: 4.8 };
+const boxes = [...demo.querySelectorAll("input")];
+const draw = () => {
+  const fields = boxes.filter((box) => box.checked).map((box) => box.value);
+  const lines = fields.map((name) => "   " + JSON.stringify(name) + ": " + JSON.stringify(product[name]));
+  demo.querySelector("pre").textContent = fields.length
+    ? '{ "data": {\n "product": {\n' + lines.join(",\n") + "\n} } }"
+    : '{ "errors": [\n   …\n] }';
+};
+for (const box of boxes) box.addEventListener("input", draw);
+draw();
+'''

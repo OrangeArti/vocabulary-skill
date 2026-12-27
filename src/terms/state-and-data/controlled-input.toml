@@ -1,0 +1,113 @@
+term = "Controlled input"
+level = "advanced"
+kind = "standard"
+aliases = ["controlled component"]
+sources = ["https://react.dev/reference/react-dom/components/input"]
+
+[what]
+ru = "Поле, текст в котором задаёт код. Каждая буква сначала попадает в state, и только потом поле показывает то, что там лежит."
+en = "A field whose text is set by code. Every letter goes to state first, and the field then shows what state holds."
+
+[search]
+ru = ["поле само исправляет текст", "запретить пробелы при вводе", "очистить поле из кода", "в поле не печатается"]
+en = ["field fixes text as you type", "clear a field from code", "cannot type in the input"]
+
+[[parts]]
+name = "input"
+ru = "Поле. Само ничего не решает, показывает `value`."
+en = "The field. It decides nothing and shows `value`."
+
+[[parts]]
+name = "onChange"
+ru = "Функция, которая получает введённый текст. Здесь она убирает пробелы, делает буквы большими и отрезает лишнее."
+en = "The function that receives the typed text. Here it removes spaces, makes letters uppercase and cuts the extra."
+
+[[parts]]
+name = "value"
+ru = "Готовый текст. Лежит в state и возвращается в поле."
+en = "The finished text. It is kept in state and goes back into the field."
+
+[[options]]
+name = "value + onChange"
+ru = "Пара, без которой поле не работает. Если есть только `value`, в поле нельзя печатать."
+en = "The pair the field needs. With `value` alone you cannot type in it."
+
+[[options]]
+name = "checked"
+ru = "То же самое для checkbox и radio вместо `value`."
+en = "The same thing for a checkbox or radio instead of `value`."
+
+[[options]]
+name = "uncontrolled"
+ru = "Поле помнит текст само, код читает его при отправке. Начальный текст задают через `defaultValue`."
+en = "The field remembers its own text and code reads it on submit. The starting text is set with `defaultValue`."
+
+[[options]]
+name = "live check"
+ru = "Код видит каждую букву, поэтому может сразу показать ошибку или включить кнопку."
+en = "Code sees every letter, so it can show an error or enable a button right away."
+
+[[knobs]]
+id = "max"
+ru = "Не длиннее"
+en = "At most"
+value = 8
+min = 4
+max = 12
+
+[prompt]
+ru = "Сделай поле промокода controlled: value из state, в onChange убирай пробелы, переводи буквы в верхний регистр и обрезай до {max} символов. После отправки очищай поле через state."
+en = "Make the promo code field controlled: value comes from state, onChange removes spaces, makes letters uppercase and cuts the text to {max} characters. After submit, clear the field through state."
+
+[[confused]]
+name = "input mask"
+ru = "Готовый шаблон ввода, например для телефона. Часто его делают на основе controlled input."
+en = "A ready-made typing pattern, for a phone number for example. It is often built on a controlled input."
+
+[[confused]]
+name = "validation"
+ru = "Проверка: подходит текст или нет. Сам текст она не меняет."
+en = "Checking whether the text is right. It does not change the text."
+
+[demo]
+html = '''
+<div class="top-row" data-is="input">
+  <label for="controlled-input-field">[[Промокод, печатайте строчными|Promo code, type in lowercase]]</label>
+  <input class="field" id="controlled-input-field" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button type="button" class="btn ghost">[[Очистить|Clear]]</button>
+</div>
+<div class="loop">
+  <p data-is="onChange">[[пришло|came in]] ↓<b class="raw">"tea 25"</b></p>
+  <p data-is="value">state ↑<b class="clean"></b></p>
+</div>
+'''
+css = '''
+.top-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding-top: 6px; border-radius: 8px; }
+label { grid-column: 1 / -1; }
+.field { font-weight: 600; }
+.btn { padding: 0 10px; }
+.loop { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; text-align: center; }
+.loop p { min-width: 0; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); }
+.loop b { display: block; min-height: 24px; overflow: hidden; font-size: 1.125rem; text-overflow: ellipsis; white-space: nowrap; }
+'''
+js = '''
+const input = demo.querySelector("input");
+let max = 0;
+const clean = (text) => text.replaceAll(" ", "").toUpperCase().slice(0, max);
+const set = (value) => {
+  demo.querySelector(".clean").textContent = `"${value}"`;
+  if (input.value !== value) input.value = value;
+};
+input.addEventListener("input", () => {
+  const caret = clean(input.value.slice(0, input.selectionStart)).length;
+  demo.querySelector(".raw").textContent = `"${input.value}"`;
+  set(clean(input.value));
+  input.setSelectionRange(caret, caret);
+});
+demo.querySelector("button").addEventListener("click", () => set(""));
+input.value = "TEA25";
+return (knobs) => {
+  max = knobs.max;
+  set(clean(input.value));
+};
+'''

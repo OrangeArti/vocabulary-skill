@@ -1,0 +1,116 @@
+term = "Blockquote"
+level = "base"
+kind = "standard"
+aliases = ["block quotation"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote",
+  "https://www.vitsoe.com/us/about/good-design",
+]
+
+[what]
+ru = "Чужие слова, вынесенные в отдельный блок. Обычно с отступом или чертой сбоку."
+en = "Someone else’s words set apart as a block. Usually with an indent or a line on the side."
+
+[search]
+ru = ["цитата в тексте", "цитата с чертой слева", "выделить чужие слова", "блок с отзывом"]
+en = ["quote in an article", "quote with a line on the left", "someone’s words"]
+
+[[parts]]
+name = "bar"
+ru = "Черта сбоку. Сразу видно, где цитата начинается и кончается."
+en = "The line on the side. It shows where the quote starts and ends."
+
+[[parts]]
+name = "indent"
+side = "above"
+ru = "Отступ от края текста до цитаты."
+en = "The space between the edge of the text and the quote."
+
+[[parts]]
+name = "attribution"
+ru = "Кто это сказал. Пишут под цитатой, снаружи тега `<blockquote>`."
+en = "Who said it. It goes below the quote, outside the `<blockquote>` tag."
+
+[[options]]
+name = "blockquote"
+ru = "Тег для длинной цитаты отдельным блоком."
+en = "The tag for a longer quote in its own block."
+
+[[options]]
+name = "q"
+ru = "Тег для короткой цитаты внутри предложения. Кавычки браузер поставит сам."
+en = "The tag for a short quote inside a sentence. The browser adds the quote marks."
+
+[[options]]
+name = "cite=\"…\""
+ru = "Адрес источника в коде. На странице его не видно."
+en = "The source address in the code. It is not shown on the page."
+
+[[options]]
+name = "figcaption"
+ru = "Подпись с автором, если цитата лежит внутри `<figure>`."
+en = "A caption with the author when the quote sits inside a `<figure>`."
+
+[[knobs]]
+id = "bar"
+ru = "Черта"
+en = "Bar"
+unit = "px"
+value = 6
+min = 1
+max = 12
+
+[[knobs]]
+id = "indent"
+ru = "Отступ"
+en = "Indent"
+unit = "px"
+value = 20
+min = 8
+max = 40
+
+[prompt]
+ru = "Оформи цитату через blockquote внутри figure: слева черта {bar} px цветом акцента, отступ {indent} px. Автора вынеси в figcaption под цитатой."
+en = "Mark up the quote as a blockquote inside a figure: a {bar} px bar in the accent color on the left, {indent} px indent. Put the author in a figcaption below."
+
+[[confused]]
+name = "pull quote"
+ru = "Фраза из этой же статьи, повторённая крупно, чтобы привлечь внимание."
+en = "A line from the same article repeated in large type to catch the eye."
+
+[[confused]]
+name = "callout"
+ru = "Блок с советом или предупреждением от автора страницы, а не чужие слова."
+en = "A box with a tip or warning from the page author, not someone else’s words."
+
+[[confused]]
+name = "testimonial"
+ru = "Отзыв клиента, часто с фото и должностью. Внутри может быть blockquote."
+en = "A customer review, often with a photo and job title. It may contain a blockquote."
+
+[demo]
+html = '''
+<div class="panel">
+  <span class="line"></span><span class="line short"></span>
+  <figure>
+    <blockquote><span class="bar" data-is="bar"></span><span class="space" data-is="indent"></span>[[Хороший дизайн — это как можно меньше дизайна|Good design is as little design as possible]]</blockquote>
+    <figcaption><span data-is="attribution">[[Дитер Рамс, дизайнер|Dieter Rams, designer]]</span></figcaption>
+  </figure>
+</div>
+'''
+css = '''
+.panel { max-width: 400px; margin: 0 auto; }
+.short { width: 60%; margin-top: 8px; }
+figure { margin: 16px 0 0; }
+blockquote { position: relative; margin: 0; padding: 4px 0 4px calc(var(--bar) + var(--indent)); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.bar { position: absolute; left: 0; top: 0; width: var(--bar); height: 100%; background: var(--visual); }
+.space { position: absolute; left: var(--bar); top: 0; width: var(--indent); height: 100%; background: repeating-linear-gradient(135deg, #d5defa 0 4px, #fff 4px 8px); }
+figcaption span { display: inline-block; padding-bottom: 4px; }
+figcaption { margin-top: 8px; padding-left: calc(var(--bar) + var(--indent)); color: var(--muted); }
+'''
+js = '''
+return (knobs) => {
+  demo.style.setProperty("--bar", knobs.bar + "px");
+  demo.style.setProperty("--indent", knobs.indent + "px");
+};
+'''

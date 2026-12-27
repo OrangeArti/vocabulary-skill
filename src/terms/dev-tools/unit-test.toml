@@ -1,0 +1,131 @@
+term = "Unit test"
+level = "base"
+kind = "standard"
+aliases = ["unit testing"]
+sources = [
+  "https://vitest.dev/guide/",
+  "https://jestjs.io/docs/getting-started",
+  "https://martinfowler.com/bliki/UnitTest.html",
+]
+
+[what]
+ru = "Маленькая проверка одной функции: дали известные данные, сверили ответ. Запускается за доли секунды."
+en = "A small check of one function: give it known input and compare the answer. It runs in a fraction of a second."
+
+[search]
+ru = ["проверить, что функция считает правильно", "автоматическая проверка кода", "чтобы правки ничего не ломали", "покрыть код тестами"]
+en = ["check that a function works", "automatic code checks", "make sure edits do not break things"]
+
+[[parts]]
+name = "unit"
+ru = "То, что проверяем: одна функция или небольшой кусок кода."
+en = "The thing under test: one function or a small piece of code."
+
+[[parts]]
+name = "expected"
+ru = "Правильный ответ, известный заранее."
+en = "The right answer, known in advance."
+
+[[parts]]
+name = "result"
+ru = "PASS — ответ совпал, FAIL — нет."
+en = "PASS means the answer matched, FAIL means it did not."
+
+[[options]]
+name = "Vitest, Jest"
+ru = "Инструменты, которые запускают тесты в JavaScript."
+en = "Tools that run tests in JavaScript."
+
+[[options]]
+name = "edge case"
+ru = "Крайний случай: ноль, пустая строка, очень большое число. Ошибки часто прячутся там."
+en = "An extreme input: zero, an empty string, a huge number. Bugs often hide there."
+
+[[options]]
+name = "mock"
+ru = "Подмена настоящего сервера или базы, чтобы тест был быстрым и предсказуемым."
+en = "A stand-in for a real server or database, so the test stays fast and predictable."
+
+[[options]]
+name = "coverage"
+ru = "Сколько процентов кода выполнили тесты. Высокое число ещё не значит, что проверено главное."
+en = "The share of code that the tests ran. A high number does not mean the important part is checked."
+
+[[options]]
+name = "watch"
+ru = "Режим, в котором тесты запускаются сами при каждом сохранении."
+en = "A mode where tests run by themselves on every save."
+
+[prompt]
+ru = "Напиши unit-тесты для расчёта скидки на Vitest: обычный случай, скидка 0 и 100 процентов, отрицательная цена. Сначала покажи, что тест падает на ошибке, потом исправь функцию."
+en = "Write unit tests for the discount function in Vitest: a normal case, 0 and 100 percent off, a negative price. First show that a test fails on the bug, then fix the function."
+
+[[confused]]
+name = "E2E test"
+ru = "Проходит весь путь пользователя в браузере. Медленнее, зато проверяет всё вместе."
+en = "Walks the whole user path in a browser. Slower, but checks everything together."
+
+[[confused]]
+name = "integration test"
+ru = "Проверяет, как несколько частей работают вместе, например функция и база."
+en = "Checks how several parts work together, such as a function and a database."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="panel code" data-is="unit">sale(price, percent) =<br><b class="formula"></b></p>
+  <div class="seg">
+    <button type="button" aria-pressed="true">[[Верный код|Correct code]]</button>
+    <button type="button" aria-pressed="false">[[С ошибкой|With a bug]]</button>
+  </div>
+  <p class="note" role="status"></p>
+  <table class="panel checks">
+    <tbody>
+      <tr><td><b class="mark"></b></td><td>sale(50, 0)</td><td>50</td></tr>
+      <tr><td><b class="mark"></b></td><td>sale(100, 10)</td><td>90</td></tr>
+      <tr><td data-is="result"><b class="mark"></b></td><td>sale(200, 10)</td><td data-is="expected">180</td></tr>
+    </tbody>
+  </table>
+</div>
+'''
+css = '''
+.seg { display: flex; }
+.seg button { flex: 1; min-height: 36px; padding: 0 8px; border: 2px solid #fff; background: none; color: #fff; font-weight: 600; line-height: 1.2; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { border-left: 0; }
+.seg [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.code { padding: 8px 12px; }
+.checks { width: 100%; padding: 8px 12px; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.checks td { padding: 2px 0; }
+.checks td:last-child { font-weight: 700; text-align: right; }
+.checks tr:last-child td { padding-bottom: 8px; border-radius: 4px; }
+.mark { display: inline-block; width: 48px; border-radius: 4px; background: #0a5a46; color: #fff; font-size: 0.875rem; text-align: center; }
+.mark.bad { background: #a8271c; }
+'''
+js = '''
+const versions = [
+  ["price - price * percent / 100", (price, percent) => price - price * percent / 100],
+  ["price - percent", (price, percent) => price - percent],
+];
+const tests = [[50, 0, 50], [100, 10, 90], [200, 10, 180]];
+const marks = demo.querySelectorAll(".mark");
+const buttons = [...demo.querySelectorAll(".seg button")];
+const note = demo.querySelector(".note");
+const use = (index) => {
+  const [formula, sale] = versions[index];
+  buttons.forEach((button, place) => button.setAttribute("aria-pressed", place === index));
+  demo.querySelector(".formula").textContent = formula;
+  const answers = tests.map(([price, percent]) => sale(price, percent));
+  const failed = tests.filter(([, , expected], place) => answers[place] !== expected).length;
+  tests.forEach(([, , expected], place) => {
+    const ok = answers[place] === expected;
+    marks[place].textContent = ok ? "PASS" : "FAIL";
+    marks[place].classList.toggle("bad", !ok);
+  });
+  if (failed) kit.say(note, "Вышло " + answers[2] + " вместо 180", "Got " + answers[2] + " instead of 180");
+  else kit.say(note, "Все ответы совпали", "Every answer matched");
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => use(index)));
+use(0);
+'''

@@ -1,0 +1,118 @@
+term = "Golden ratio"
+level = "advanced"
+kind = "heuristic"
+aliases = ["golden section", "phi", "1.618"]
+sources = [
+  "https://mathworld.wolfram.com/GoldenRatio.html",
+  "https://westminsterresearch.westminster.ac.uk/item/8yvwz/time-to-let-go-no-automatic-aesthetic-preference-for-the-golden-ratio",
+  "https://www.yorku.ca/christo/papers/Green.golden.Perception-1995.pdf",
+]
+
+[what]
+ru = "Деление примерно 62 к 38: целое относится к большей части так же, как большая к меньшей. Число 1.618."
+en = "A split of about 62 to 38: the whole relates to the larger part as the larger part does to the smaller. The number is 1.618."
+
+[search]
+ru = ["золотое сечение", "пропорция 1.618", "как красиво разделить страницу на две части", "соотношение колонок"]
+en = ["1.618 proportion", "how to split a page in two", "column proportions"]
+
+[[parts]]
+name = "whole"
+ru = "Вся ширина, 100%."
+en = "The full width, 100%."
+
+[[parts]]
+name = "larger"
+ru = "Большая часть, около 61.8%. Сюда ставят главное: статью, список."
+en = "The larger part, about 61.8%. It holds the main thing: an article, a list."
+
+[[parts]]
+name = "smaller"
+ru = "Меньшая часть, около 38.2%. Для меню, справки, картинки."
+en = "The smaller part, about 38.2%. For a menu, help or an image."
+
+[[options]]
+name = "1.618"
+ru = "Делим большую ширину на меньшую. Ряд размеров получают умножением: 16, 26, 42."
+en = "Divide the larger width by the smaller. Multiply to get a row of sizes: 16, 26, 42."
+
+[[options]]
+name = "1.618fr 1fr"
+ru = "Готовая запись для колонок в CSS Grid."
+en = "Ready-made columns for CSS Grid."
+
+[[options]]
+name = "weak evidence"
+ru = "Это приём, а не закон красоты. Опыты противоречат друг другу: одни находят предпочтение, другие нет."
+en = "It is a trick, not a law of beauty. Studies disagree: some find a preference for it, others do not."
+
+[[options]]
+name = "5:3, 2:1"
+ru = "Простые пропорции: их легче считать, а 2:1 точно ложится на 12 колонок: 8 и 4."
+en = "Simple proportions: easier to work out, and 2:1 fits 12 columns exactly, as 8 and 4."
+
+[[knobs]]
+id = "main"
+ru = "Большая часть"
+en = "Larger part"
+unit = "%"
+value = 61.8
+min = 50
+max = 80
+step = 0.1
+
+[prompt]
+ru = "Раздели страницу на две колонки: основная {main}%, остальное боковая панель. На экране уже 768 px поставь их одну под другой. Если текст не помещается, важнее удобная ширина строки, а не пропорция."
+en = "Split the page into two columns: main {main}%, the rest is a sidebar. Below 768 px stack them. If the text does not fit well, a comfortable line length matters more than the proportion."
+
+[[confused]]
+name = "rule of thirds"
+ru = "Делит кадр на три равные части, линии на 33% и 67%. Считать проще."
+en = "Splits a frame into three equal parts, with lines at 33% and 67%. Easier to work out."
+
+[[confused]]
+name = "golden angle"
+ru = "Та же идея для круга: 137.5°. Помогает раздавать цвета."
+en = "The same idea for a circle: 137.5°. Handy for handing out colors."
+
+[demo]
+html = '''
+<div class="col">
+  <span class="whole" data-is="whole"></span>
+  <div class="split">
+    <div class="large" data-is="larger"></div>
+    <div class="small" data-is="smaller"></div>
+  </div>
+  <dl class="compare">
+    <dt>[[Целое к большей|Whole to larger]]</dt><dd class="one"></dd>
+    <dt>[[Большая к меньшей|Larger to smaller]]</dt><dd class="two"></dd>
+  </dl>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.whole { height: 10px; border: 2px solid #fff; border-bottom: 0; }
+.split { display: grid; grid-template-columns: var(--main) 1fr; height: 88px; border-radius: 8px; overflow: hidden; color: var(--ink); font-size: 1.25rem; font-weight: 700; line-height: 88px; text-align: center; font-variant-numeric: tabular-nums; }
+.large { background: #fff; }
+.small { background: #f3b9b1; }
+.compare { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 4px 0 0; }
+dd { width: calc(var(--r) / 4 * 100%); min-width: 56px; padding-right: 8px; border-radius: 4px; background: #fff; color: var(--ink); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.same dd { background: var(--point); }
+'''
+js = '''
+const [large, small, one, two, note] = [".large", ".small", ".one", ".two", ".note"].map((name) => demo.querySelector(name));
+return ({ main }) => {
+  const ratios = [100 / main, main / (100 - main)];
+  const same = Math.abs(ratios[0] - ratios[1]) < 0.02;
+  demo.style.setProperty("--main", main + "%");
+  large.textContent = main + "%";
+  small.textContent = (100 - main).toFixed(1) * 1 + "%";
+  [one, two].forEach((bar, index) => {
+    bar.style.setProperty("--r", ratios[index]);
+    bar.textContent = ratios[index].toFixed(2);
+  });
+  demo.firstElementChild.classList.toggle("same", same);
+  if (same) kit.say(note, "Равны: это золотое сечение", "Equal: this is the golden ratio");
+  else kit.say(note, "Не равны, двигайте дальше", "Not equal, keep dragging");
+};
+'''

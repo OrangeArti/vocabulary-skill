@@ -1,0 +1,121 @@
+term = "Microservices"
+level = "base"
+kind = "standard"
+aliases = ["microservice architecture"]
+sources = [
+  "https://martinfowler.com/articles/microservices.html",
+  "https://microservices.io/patterns/microservices.html",
+]
+
+[what]
+ru = "Приложение из нескольких маленьких программ. У каждой своя задача и своя база, обновляют их по отдельности."
+en = "An app made of several small programs. Each has its own job and its own database, and is updated separately."
+
+[search]
+ru = ["разделить приложение на отдельные программы", "чтобы одна поломка не роняла всё", "обновлять части по отдельности", "много маленьких сервисов", "микросервис"]
+en = ["split the app into separate programs", "one failure should not take everything down", "update parts separately"]
+
+[[parts]]
+name = "service"
+ru = "Отдельная программа с одной задачей. Работает, падает и обновляется сама по себе."
+en = "A separate program with one job. It runs, fails and updates on its own."
+
+[[parts]]
+name = "database"
+ru = "У каждого сервиса своя. Чужие данные просят через API, а не читают напрямую."
+en = "Every service has its own. Other services’ data is requested through an API, not read directly."
+
+[[options]]
+name = "API"
+ru = "Сервисы общаются по сети, обычно по HTTP. Это медленнее вызова функции и может не сработать."
+en = "Services talk over the network, usually HTTP. That is slower than a function call and it can fail."
+
+[[options]]
+name = "timeout, retry"
+ru = "Сколько ждать соседа и сколько раз повторить. Без этого один зависший сервис тормозит остальных."
+en = "How long to wait for a neighbor and how many times to try again. Without this one stuck service slows the rest."
+
+[[options]]
+name = "independent deploy"
+ru = "Сервис обновляют, не трогая остальные. Это одна из главных причин делить приложение."
+en = "A service is updated without touching the others. This is one of the main reasons to split an app."
+
+[[options]]
+name = "eventual consistency"
+ru = "Данные в разных базах сходятся не сразу, а через какое-то время."
+en = "Data in different databases does not match at once, only after a while."
+
+[prompt]
+ru = "Вынеси оплату из монолита в отдельный микросервис: свой код, своя база, свой деплой. Заказы обращаются к нему по HTTP API с timeout и retry. Если оплата недоступна, каталог и корзина должны работать."
+en = "Move payments out of the monolith into a separate microservice: its own code, database and deploy. Orders call it over an HTTP API with a timeout and retries. If payments are down, the catalog and cart must keep working."
+
+[[confused]]
+name = "monolith"
+ru = "Те же части внутри одной программы с одной базой. Проще в начале."
+en = "The same parts inside one program with one database. Simpler to start with."
+
+[[confused]]
+name = "serverless"
+ru = "Про то, кто запускает код: облако, по запросу. Микросервис может работать и на обычном сервере."
+en = "About who runs the code: the cloud, on demand. A microservice can run on an ordinary server too."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pairs">
+    <button type="button" class="node service" aria-pressed="false" data-is="service"><span class="job">[[Каталог|Catalog]]</span> <span class="version">1</span></button>
+    <div class="node base" data-is="database">[[база|data]]</div>
+    <button type="button" class="node service orders" aria-pressed="false"><span class="job">[[Заказы|Orders]]</span> <span class="version">1</span></button>
+    <div class="node base">[[база|data]]</div>
+    <button type="button" class="node service pay" aria-pressed="false"><span class="job">[[Оплата|Payments]]</span> <span class="version">1</span></button>
+    <div class="node base">[[база|data]]</div>
+  </div>
+  <p class="note" role="status">[[Нажмите на сервис, и упадёт только он|Click a service and only that one goes down]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost order">[[Купить|Buy]]</button>
+    <button type="button" class="btn ghost deploy">[[Обновить оплату|Update payments]]</button>
+  </div>
+</div>
+'''
+css = '''
+.pairs { display: grid; grid-template-columns: 1fr 88px; gap: 14px 16px; }
+.node { padding: 10px 8px; }
+.service { display: flex; justify-content: space-between; gap: 4px; border: 3px solid #fff; border-radius: 14px; }
+.version { min-width: 24px; border-radius: 99px; background: var(--surface); text-align: center; }
+.base { border-radius: 44px / 10px; }
+.down { border: 3px dashed var(--ink); background: #ffb4a8; }
+.down .job { text-decoration: line-through; }
+.note { min-height: 48px; }
+.btn { padding: 0 12px; }
+'''
+js = '''
+const [orders, pay] = [demo.querySelector(".orders"), demo.querySelector(".pay")];
+const note = demo.querySelector(".note");
+const turn = (service, down) => {
+  service.classList.toggle("down", down);
+  service.setAttribute("aria-pressed", down);
+};
+for (const service of demo.querySelectorAll(".service")) service.addEventListener("click", () => {
+  const down = !service.classList.contains("down");
+  turn(service, down);
+  if (down) kit.say(note, "Упал один сервис, остальные работают", "One service is down, the others keep working");
+  else kit.say(note, "Сервис снова работает", "The service is running again");
+});
+kit.run(demo.querySelector(".order"), async () => {
+  if (orders.classList.contains("down")) return kit.say(note, "Заказы лежат, купить нельзя", "Orders are down, buying is not possible");
+  await kit.send(orders, pay, "HTTP");
+  if (pay.classList.contains("down")) {
+    await kit.send(pay, orders, "timeout", "timeout", "bad");
+    return kit.say(note, "Оплата не ответила, заказ ждёт повтора", "Payments did not answer, the order waits for a retry");
+  }
+  await kit.send(pay, orders, "OK");
+  kit.say(note, "Два сервиса договорились по сети", "Two services agreed over the network");
+});
+kit.run(demo.querySelector(".deploy"), async () => {
+  turn(pay, true);
+  await kit.wait(1200);
+  turn(pay, false);
+  pay.querySelector(".version").textContent++;
+  kit.say(note, "Обновилась только оплата", "Only payments were updated");
+});
+'''

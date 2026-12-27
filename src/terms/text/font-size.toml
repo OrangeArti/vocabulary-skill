@@ -1,0 +1,94 @@
+term = "Font size"
+level = "base"
+kind = "standard"
+aliases = ["font-size", "text size"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size"]
+
+[what]
+ru = "Размер шрифта. Это высота площадки, в которую вписаны все буквы, а не высота одной буквы."
+en = "The size of the type. It measures the box that all letters are drawn in, not the height of one letter."
+
+[search]
+ru = ["размер букв", "сделать текст крупнее", "мелкий шрифт", "увеличить текст"]
+en = ["make text bigger", "size of letters", "text is too small"]
+
+[[parts]]
+name = "font-size"
+ru = "Высота этой площадки. Обычно в неё входят и высокие буквы, и хвостики, как у «р»."
+en = "The height of that box. It usually fits both tall letters and tails, as in “g”."
+
+[[parts]]
+name = "x-height"
+side = "above"
+ru = "Высота строчных букв без хвостиков. У разных шрифтов она разная, поэтому одинаковые 16 px могут выглядеть крупнее или мельче."
+en = "The height of small letters without tails. It differs between fonts, so the same 16 px can look larger or smaller."
+
+[[options]]
+name = "px"
+ru = "Точный размер: `16px`. Не растёт, если человек увеличил шрифт в настройках браузера."
+en = "An exact size: `16px`. It does not grow when a person sets a larger font in the browser."
+
+[[options]]
+name = "rem"
+ru = "Доля от размера шрифта всей страницы. Обычно `1rem` = 16 px. Растёт вместе с настройкой браузера."
+en = "A share of the page font size. Usually `1rem` = 16 px. It grows with the browser setting."
+
+[[options]]
+name = "em"
+ru = "Доля от размера шрифта родителя: `1.5em` — в полтора раза крупнее."
+en = "A share of the parent font size: `1.5em` is one and a half times larger."
+
+[[options]]
+name = "clamp()"
+ru = "Размер, который плавно меняется с шириной экрана, но не выходит за границы: `clamp(2rem, 5vw, 4rem)`."
+en = "A size that follows the screen width but stays within limits: `clamp(2rem, 5vw, 4rem)`."
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 48
+min = 12
+max = 72
+
+[prompt]
+ru = "Сделай заголовок размером {size} px, но запиши его в rem, чтобы он рос вместе с настройкой шрифта в браузере. Основной текст оставь 1rem."
+en = "Make the heading {size} px, but write it in rem so it follows the browser font setting. Keep body text at 1rem."
+
+[[confused]]
+name = "line-height"
+ru = "Высота строки: расстояние между строками. Сами буквы не меняет."
+en = "The height of a line: the distance between lines. It does not change the letters."
+
+[[confused]]
+name = "font-weight"
+ru = "Толщина букв, а не их высота."
+en = "How thick the letters are, not how tall."
+
+[[confused]]
+name = "zoom"
+ru = "Увеличивает всё сразу: и текст, и картинки, и отступы."
+en = "Enlarges everything at once: text, images and spacing."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="shelf"><p class="word"><span class="em"><span class="full" data-is="font-size"></span>[[Арка|Agax]]</span><span class="ex" data-is="x-height"></span></p></div>
+  <p class="sum" role="status"></p>
+</div>
+'''
+css = '''
+.shelf { display: flex; align-items: end; justify-content: center; height: 80px; overflow: hidden; }
+.word { font-size: var(--size); line-height: 1; white-space: nowrap; }
+.em { position: relative; display: inline-block; background: #d5defa; }
+.full { position: absolute; right: calc(100% + 6px); top: 0; width: 14px; height: 100%; background: var(--visual); }
+.ex { display: inline-block; width: 14px; height: 1ex; margin-left: 6px; background: var(--visual); }
+.sum { margin-top: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.querySelector(".sum").textContent = knobs.size + " px = " + knobs.size / 16 + " rem";
+};
+'''

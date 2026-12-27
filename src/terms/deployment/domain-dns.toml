@@ -1,0 +1,123 @@
+term = "Domain and DNS"
+level = "base"
+kind = "standard"
+aliases = ["domain name", "Domain Name System"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
+  "https://datatracker.ietf.org/doc/html/rfc1035",
+]
+
+[what]
+ru = "Домен — имя сайта для людей. DNS — справочник, который по имени находит адрес сервера."
+en = "A domain is the site’s name for people. DNS is the directory that turns the name into a server address."
+
+[search]
+ru = ["купить адрес для сайта", "привязать имя к сайту", "сайт переехал, а открывается старый", "свой адрес вместо цифр"]
+en = ["connect my own web address", "point the name to my server", "site moved but the old one opens"]
+
+[[parts]]
+name = "domain"
+ru = "Имя, которое вводят в браузере. Его арендуют на срок и продлевают."
+en = "The name people type in the browser. You rent it for a period and renew it."
+
+[[parts]]
+name = "DNS record"
+ru = "Строка справочника: имя, тип записи и куда она ведёт."
+en = "A line in the directory: the name, the record type and where it leads."
+
+[[parts]]
+name = "IP address"
+side = "below"
+ru = "Числовой адрес сервера в сети. По нему и идёт запрос."
+en = "The server’s numeric address on the network. This is where the request goes."
+
+[[options]]
+name = "A, AAAA"
+ru = "Имя ведёт на IP-адрес сервера: A на IPv4, AAAA на IPv6."
+en = "The name leads to a server IP address: A for IPv4, AAAA for IPv6."
+
+[[options]]
+name = "CNAME"
+ru = "Имя ведёт на другое имя. Часто так подключают `www`."
+en = "The name leads to another name. `www` is often set up this way."
+
+[[options]]
+name = "MX"
+ru = "Куда доставлять почту для этого домена."
+en = "Where to deliver mail for this domain."
+
+[[options]]
+name = "TXT"
+ru = "Произвольный текст. Им часто подтверждают, что домен ваш."
+en = "Free text. Often used to prove that the domain is yours."
+
+[[options]]
+name = "TTL"
+ru = "Сколько секунд можно помнить старый ответ: `3600` — это час. Поэтому переезд виден не сразу."
+en = "How many seconds an old answer may be remembered: `3600` is an hour. This is why a move is not visible at once."
+
+[[options]]
+name = "subdomain"
+ru = "Имя внутри вашего домена: `blog.shop.example`. Отдельно покупать не нужно."
+en = "A name inside your domain: `blog.shop.example`. No need to buy it separately."
+
+[prompt]
+ru = "Подключи домен shop.example к моему серверу. Напиши, какие DNS-записи добавить у регистратора для самого домена и для www. За сутки до переезда уменьши TTL до 300, а после проверь, что сайт открывается по HTTPS."
+en = "Connect the domain shop.example to my server. Tell me which DNS records to add at the registrar for the domain itself and for www. Lower the TTL to 300 a day before the move, then check that the site opens over HTTPS."
+
+[[confused]]
+name = "hosting"
+ru = "Место, где лежит сайт. Домен только указывает на него, их можно купить в разных компаниях."
+en = "The place where the site lives. A domain only points to it, and you can buy them from different companies."
+
+[[confused]]
+name = "URL"
+ru = "Полный адрес страницы. Домен — только часть: в `shop.example/cart` это `shop.example`."
+en = "The full address of a page. The domain is only a part: in `shop.example/cart` it is `shop.example`."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="bar"><span class="address" data-is="domain">shop.example</span></div>
+  <div class="record" data-is="DNS record">
+    <span>shop.example</span><b>A</b>
+    <label class="hidden" for="domain-dns-ip">[[Куда ведёт запись|Where the record leads]]</label>
+    <select id="domain-dns-ip"><option>203.0.113.10</option><option>203.0.113.20</option></select>
+  </div>
+  <button type="button" class="btn ghost">[[Открыть сайт|Open the site]]</button>
+  <p class="note" role="status">[[Поменяйте адрес в записи|Change the address in the record]]</p>
+  <div class="servers">
+    <div class="node">[[Старый сайт|Old site]]<small data-is="IP address">203.0.113.10</small></div>
+    <div class="node">[[Новый сайт|New site]]<small>203.0.113.20</small></div>
+  </div>
+</div>
+'''
+css = '''
+.bar { padding: 6px 4px; border-radius: 10px; background: #fff; color: var(--ink); }
+.address { padding: 0 6px; font-weight: 600; }
+.record { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px; border: 2px dashed #fff; border-radius: 10px; font-size: 0.8125rem; }
+.record select { min-width: 0; height: 32px; padding: 0 2px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 600; }
+.servers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.node { padding: 10px 4px 0; border: 3px solid #fff; }
+.node small { display: block; padding-bottom: 10px; font-weight: 400; }
+.node.open { border-color: var(--point); }
+'''
+js = '''
+const address = demo.querySelector(".address");
+const record = demo.querySelector(".record");
+const select = demo.querySelector("select");
+const nodes = [...demo.querySelectorAll(".node")];
+const note = demo.querySelector(".note");
+kit.run(demo.querySelector("button"), async () => {
+  const index = select.selectedIndex;
+  const ip = select.value;
+  for (const node of nodes) node.classList.remove("open");
+  kit.say(note, "Браузер спрашивает адрес у DNS", "The browser asks DNS for the address");
+  await kit.send(address, record, "где это?", "where is it?");
+  await kit.send(record, address, ip);
+  kit.say(note, "Теперь запрос идёт на " + ip, "Now the request goes to " + ip);
+  await kit.send(address, nodes[index], "GET /");
+  nodes[index].classList.add("open");
+  kit.say(note, ...[["Открылся старый сайт", "The old site opened"], ["Открылся новый сайт", "The new site opened"]][index]);
+});
+'''

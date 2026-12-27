@@ -1,0 +1,135 @@
+term = "Table of contents"
+level = "base"
+kind = "standard"
+aliases = ["TOC", "in-page navigation", "on this page"]
+sources = [
+  "https://designsystem.digital.gov/components/in-page-navigation/",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+]
+
+[what]
+ru = "Оглавление длинной страницы: список ссылок на её заголовки. При прокрутке выделяется тот, который читают сейчас."
+en = "A list of links to the headings of a long page. While you scroll, the one you are reading is highlighted."
+
+[search]
+ru = ["оглавление статьи", "содержание сбоку", "список заголовков на странице", "подсветка раздела при прокрутке"]
+en = ["article contents on the side", "list of headings", "highlight section while scrolling"]
+
+[[parts]]
+name = "section heading"
+side = "above"
+ru = "Заголовок в тексте. Его `id` — это адрес, на который ведёт ссылка."
+en = "A heading in the text. Its `id` is the address the link points to."
+
+[[parts]]
+name = "active link"
+side = "above"
+ru = "Раздел, который виден сейчас. Меняется сам при прокрутке, это называют scrollspy."
+en = "The section in view. It changes by itself while scrolling, which is called scrollspy."
+
+[[parts]]
+name = "toc link"
+side = "below"
+ru = "Ссылка на раздел. Нажатие прокручивает страницу к нему."
+en = "A link to a section. A click scrolls the page to it."
+
+[[options]]
+name = "depth"
+ru = "Какие заголовки брать: только `h2` или ещё и `h3` с отступом."
+en = "Which headings to include: only `h2`, or `h3` too with an indent."
+
+[[options]]
+name = "sticky"
+ru = "Список остаётся на месте, пока страница прокручивается: `position: sticky`."
+en = "The list stays in place while the page scrolls: `position: sticky`."
+
+[[options]]
+name = "scroll offset"
+ru = "Запас сверху, чтобы заголовок не спрятался под navbar: `scroll-margin-top`."
+en = "Room at the top so the heading does not hide under the navbar: `scroll-margin-top`."
+
+[[options]]
+name = "scrollspy"
+ru = "Подсветка текущего раздела. Часто делают через Intersection Observer."
+en = "Highlighting the current section. Often built with Intersection Observer."
+
+[[knobs]]
+id = "depth"
+ru = "Глубина"
+en = "Depth"
+choices = ["h2 + h3", "h2"]
+
+[prompt]
+ru = "Добавь справа от статьи sticky table of contents из заголовков {depth}. Подсвечивай текущий раздел при прокрутке. Нажатие плавно прокручивает к заголовку, scroll-margin-top с запасом на высоту navbar. На телефоне сверни в раскрывающийся блок."
+en = "Add a sticky table of contents to the right of the article, built from {depth} headings. Highlight the current section while scrolling. A click scrolls smoothly to the heading, with scroll-margin-top that clears the navbar. On phones collapse it into an expandable block."
+
+[[confused]]
+name = "sidebar"
+ru = "Меню всего сайта. Table of contents ведёт только по одной странице."
+en = "A menu for the whole site. A table of contents covers one page."
+
+[[confused]]
+name = "breadcrumbs"
+ru = "Путь к странице сверху вниз по разделам, а не её содержание."
+en = "The path down to a page through the sections, not what is inside it."
+
+[demo]
+html = '''
+<div class="doc">
+  <div class="text" role="group" aria-label="Article" tabindex="0">
+    <p class="big" data-is="section heading">[[Чай|Tea]]</p><span class="line"></span><span class="line"></span><span class="line short"></span>
+    <p class="big sub">[[Зелёный|Green]]</p><span class="line"></span><span class="line short"></span>
+    <p class="big sub">[[Чёрный|Black]]</p><span class="line"></span><span class="line short"></span>
+    <p class="big">[[Кофе|Coffee]]</p><span class="line"></span><span class="line"></span><span class="line short"></span>
+    <p class="big">[[Какао|Cocoa]]</p><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line short"></span>
+  </div>
+  <div class="toc" role="navigation" aria-label="Table of contents">
+    <a href="#table-of-contents" data-is="active link">[[Чай|Tea]]</a>
+    <a class="sub" href="#table-of-contents">[[Зелёный|Green]]</a>
+    <a class="sub" href="#table-of-contents">[[Чёрный|Black]]</a>
+    <a href="#table-of-contents">[[Кофе|Coffee]]</a>
+    <a href="#table-of-contents" data-is="toc link">[[Какао|Cocoa]]</a>
+  </div>
+</div>
+'''
+css = '''
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) 108px; height: 184px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.text { position: relative; overflow-y: auto; padding: 12px; }
+.text .line { margin-top: 10px; }
+.text .short { width: 60%; }
+.big { width: fit-content; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.big:not(:first-child) { margin-top: 20px; }
+.big.sub { font-size: 1rem; }
+.toc { display: grid; align-content: start; padding: 12px 8px 12px 0; }
+a { min-height: 30px; padding: 3px 8px; border-left: 3px solid #c6cedd; text-decoration: none; }
+a.sub { padding-left: 16px; }
+a[aria-current] { border-color: var(--visual); color: var(--visual); font-weight: 700; }
+a:focus-visible { outline-color: var(--visual); outline-offset: -3px; }
+&[data-depth="h2"] a.sub { display: none; }
+'''
+js = '''
+const text = demo.querySelector(".text");
+const heads = [...demo.querySelectorAll(".big")];
+const links = [...demo.querySelectorAll("a")];
+const draw = () => {
+  const atEnd = text.scrollTop > 0 && text.scrollTop + text.clientHeight > text.scrollHeight - 4;
+  const shown = links.map((link, index) => index).filter((index) => links[index].offsetWidth);
+  const passed = shown.filter((index) => heads[index].offsetTop <= text.scrollTop + 40);
+  const now = atEnd ? shown.at(-1) : passed.at(-1) ?? 0;
+  const other = shown.findLast((index) => index !== now);
+  links.forEach((link, index) => {
+    if (index === now) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+    link.dataset.is = index === now ? "active link" : index === other ? "toc link" : "";
+  });
+};
+links.forEach((link, index) => link.addEventListener("click", (event) => {
+  event.preventDefault();
+  text.scrollTo({ top: heads[index].offsetTop - 12, behavior: kit.calm.matches ? "auto" : "smooth" });
+}));
+text.addEventListener("scroll", draw);
+return (knobs) => {
+  demo.dataset.depth = knobs.depth;
+  draw();
+};
+'''

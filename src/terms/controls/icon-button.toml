@@ -1,0 +1,131 @@
+term = "Icon button"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+]
+
+[what]
+ru = "Кнопка только со значком, без текста. Например, крестик, корзина или сердечко."
+en = "A button with only an icon and no text. A cross, a trash can or a heart, for example."
+
+[search]
+ru = ["кнопка с иконкой без текста", "кнопка-крестик", "сердечко добавить в избранное", "по кнопке трудно попасть пальцем"]
+en = ["button with just a picture", "heart button to like", "button is hard to tap"]
+
+[[parts]]
+name = "icon"
+ru = "Сам значок. Обычно меньше кнопки: например, 24 px внутри 44 px."
+en = "The picture itself. Usually smaller than the button: say, 24 px inside 44 px."
+
+[[parts]]
+name = "hit area"
+side = "below"
+ru = "Область, которая ловит нажатие. Может быть больше того, что видно. Её же называют touch target."
+en = "The area that catches the press. It can be larger than what you see. Also called a touch target."
+
+[[parts]]
+name = "tooltip"
+ru = "Подсказка с названием действия. Значок понимают не все."
+en = "A hint with the name of the action. Not everyone reads the icon the same way."
+
+[[options]]
+name = "24 × 24 px"
+ru = "Минимум для области нажатия по WCAG 2.2, уровень AA. Меньше можно, если вокруг достаточно места."
+en = "The minimum target in WCAG 2.2, level AA. Smaller is fine if there is enough space around."
+
+[[options]]
+name = "44 × 44 px"
+ru = "Более строгое требование, уровень AAA. Удобно для пальца."
+en = "The stricter requirement, level AAA. Comfortable for a finger."
+
+[[options]]
+name = "aria-label"
+ru = "Невидимое имя кнопки. Без него экранный диктор скажет просто «кнопка»."
+en = "An invisible name. Without it a screen reader just says “button”."
+
+[[options]]
+name = "toggle"
+ru = "Кнопка с двумя состояниями: нажата или нет. В коде `aria-pressed`."
+en = "A button with two states, pressed or not. In code it is `aria-pressed`."
+
+[[options]]
+name = "shape"
+ru = "Круглая, квадратная или без видимого фона."
+en = "Round, square or with no visible background."
+
+[[knobs]]
+id = "size"
+ru = "Hit area"
+en = "Hit area"
+unit = "px"
+value = 44
+min = 24
+max = 72
+
+[[knobs]]
+id = "icon"
+ru = "Значок"
+en = "Icon"
+unit = "px"
+value = 24
+min = 12
+max = 40
+
+[prompt]
+ru = "Сделай icon button «В избранное»: иконка {icon} px, область нажатия {size} × {size} px. Добавь aria-label, tooltip при наведении и фокусе, переключай aria-pressed."
+en = "Create an “Add to favorites” icon button: {icon} px icon, {size} × {size} px hit area. Add an aria-label, a tooltip on hover and focus, and toggle aria-pressed."
+
+[[confused]]
+name = "icon"
+ru = "Просто картинка. На неё не нажимают."
+en = "Just a picture. You do not press it."
+
+[[confused]]
+name = "floating action button"
+ru = "Крупная кнопка, которая висит поверх страницы: круглая или квадратная со скруглёнными углами. Главное действие экрана."
+en = "A large button floating over the page, round or square with rounded corners. The main action of the screen."
+
+[demo]
+html = '''
+<div class="spread">
+  <div class="yard">
+    <button type="button" aria-pressed="false" aria-labelledby="icon-button-name" data-is="hit area">
+      <svg data-is="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4.5 12.5a4.7 4.7 0 0 1 7.5-5.6 4.7 4.7 0 0 1 7.5 5.6z"/></svg>
+    </button>
+  </div>
+  <div>
+    <span class="hint" id="icon-button-name" data-is="tooltip">[[В избранное|Favorite]]</span>
+    <p class="note" role="status">[[Попробуйте попасть|Try to hit it]]</p>
+  </div>
+</div>
+'''
+css = '''
+.spread { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.yard { display: grid; place-items: center; flex: none; width: 104px; height: 104px; border-radius: 12px; background: rgb(255 255 255 / 0.18); cursor: crosshair; }
+button { display: grid; place-items: center; width: var(--size); height: var(--size); padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--ink); }
+svg { width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+[aria-pressed="true"] svg { fill: #c8102e; stroke: #c8102e; }
+.hint { position: relative; display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.9375rem; }
+.hint::before { content: ""; position: absolute; right: 100%; top: 50%; translate: 0 -50%; border: 6px solid transparent; border-right-color: var(--ink); }
+.note { width: 116px; min-height: 48px; margin-top: 8px; line-height: 1.3; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+button.addEventListener("click", () => {
+  const on = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", on);
+  if (on) kit.say(note, "Попали: добавлено", "Hit: added");
+  else kit.say(note, "Попали: убрано", "Hit: removed");
+});
+demo.querySelector(".yard").addEventListener("click", (event) => {
+  if (!button.contains(event.target)) kit.say(note, "Мимо кнопки", "Missed the button");
+});
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--icon", Math.min(knobs.icon, knobs.size) + "px");
+};
+'''

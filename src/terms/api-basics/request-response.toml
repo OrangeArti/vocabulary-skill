@@ -1,0 +1,119 @@
+term = "Request and response"
+level = "base"
+kind = "standard"
+aliases = ["HTTP request", "HTTP response", "request-response cycle"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+]
+
+[what]
+ru = "Основа общения в вебе: программа задаёт серверу вопрос, сервер присылает на него один ответ."
+en = "The basis of communication on the web: a program asks the server a question and the server sends one answer back."
+
+[search]
+ru = ["запрос и ответ", "как сайт получает данные с сервера", "что отправляется на сервер", "клиент и сервер"]
+en = ["ask the server and get an answer", "how a site gets data", "client and server"]
+
+[[parts]]
+name = "client"
+ru = "Тот, кто спрашивает: браузер, приложение или другой сервер. Начинает всегда он."
+en = "The one who asks: a browser, an app or another server. It always starts."
+
+[[parts]]
+name = "server"
+ru = "Тот, кто отвечает. Без вопроса он молчит."
+en = "The one who answers. It stays silent until asked."
+
+[[parts]]
+name = "request"
+ru = "Вопрос: метод, адрес и, если нужно, данные."
+en = "The question: a method, an address and data if needed."
+
+[[parts]]
+name = "response"
+ru = "Ответ: код результата и данные."
+en = "The answer: a result code and data."
+
+[[options]]
+name = "headers"
+ru = "Служебные строки в запросе и ответе: формат данных, язык, кто спрашивает."
+en = "Service lines in both messages: data format, language, who is asking."
+
+[[options]]
+name = "body"
+ru = "Сами данные. Есть не всегда: у запроса на чтение их обычно нет."
+en = "The data itself. Not always there: a request to read usually has none."
+
+[[options]]
+name = "timeout"
+ru = "Сколько ждать ответа, прежде чем сдаться. Например, 10 секунд."
+en = "How long to wait for an answer before giving up. For example, 10 seconds."
+
+[[options]]
+name = "latency"
+ru = "Время от вопроса до ответа. Его считают в миллисекундах (ms)."
+en = "The time from question to answer, counted in milliseconds (ms)."
+
+[prompt]
+ru = "Запроси погоду с сервера при выборе города. Пока ждём response, покажи загрузку. Если за 10 секунд ответа нет или пришла ошибка, покажи сообщение и кнопку «Повторить»."
+en = "Request the weather from the server when a city is picked. Show a loading state while waiting for the response. If there is no answer in 10 seconds or an error comes back, show a message and a Retry button."
+
+[[confused]]
+name = "webhook"
+ru = "Направление обратное: чужой сервис сам присылает запрос вам, когда что-то случилось."
+en = "The other direction: another service sends a request to you when something happens."
+
+[[confused]]
+name = "WebSocket"
+ru = "Соединение остаётся открытым, и сервер может писать без вопроса."
+en = "The connection stays open and the server can write without being asked."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="client">[[Приложение|App]]</div>
+    <div class="node" data-is="server">[[Сервер|Server]]</div>
+  </div>
+  <div class="row">
+    <label class="hidden" for="request-response-city">[[Город|City]]</label>
+    <select class="field" id="request-response-city">
+      <option value="rome">Rome</option>
+      <option value="oslo">Oslo</option>
+      <option value="atlantis">Atlantis</option>
+    </select>
+    <button type="button" class="btn ghost">[[Спросить погоду|Ask for the weather]]</button>
+  </div>
+  <div class="pair">
+    <div class="panel" data-is="request">GET /weather<br>?city=<span class="city">rome</span></div>
+    <div class="panel" data-is="response" role="status">[[Пока пусто|Nothing yet]]</div>
+  </div>
+</div>
+'''
+css = '''
+.net { margin-bottom: 8px; }
+.field { width: auto; flex: 1; }
+.btn { padding: 0 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel { min-height: 64px; padding: 8px; font-size: 0.9375rem; }
+'''
+js = '''
+const [client, server] = demo.querySelectorAll(".node");
+const select = demo.querySelector("select");
+const response = demo.querySelector('[data-is="response"]');
+const weather = { rome: 24, oslo: 9 };
+select.addEventListener("input", () => {
+  demo.querySelector(".city").textContent = select.value;
+  kit.say(response, "Пока пусто", "Nothing yet");
+});
+kit.run(demo.querySelector("button"), async () => {
+  const city = select.value;
+  kit.say(response, "Ждём…", "Waiting…");
+  await kit.send(client, server, "GET");
+  await kit.wait(500);
+  const known = city in weather;
+  await kit.send(server, client, known ? "200" : "404", undefined, known ? "" : "bad");
+  if (city === select.value) response.textContent = known ? '200 OK { "temp": ' + weather[city] + " }" : "404 Not Found";
+});
+'''

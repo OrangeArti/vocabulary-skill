@@ -1,0 +1,159 @@
+term = "Carousel"
+level = "base"
+kind = "standard"
+aliases = ["slideshow", "image slider"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels",
+  "https://www.nngroup.com/articles/designing-effective-carousels/",
+]
+
+[what]
+ru = "Листалка: картинки или карточки стоят в ряд, а видна одна или несколько. Листают стрелками, точками или пальцем."
+en = "Images or cards stand in a row and only one or a few are visible. You flip through them with arrows, dots or a swipe."
+
+[search]
+ru = ["листать картинки", "слайдер с фотографиями", "точки под картинками", "карусель", "галерея со стрелками"]
+en = ["swipe through images", "dots under the pictures", "banner that slides"]
+
+[[parts]]
+name = "slide"
+ru = "Один элемент ряда: картинка, карточка, отзыв."
+en = "One item of the row: an image, a card, a review."
+
+[[parts]]
+name = "arrow"
+side = "above"
+ru = "Кнопка «назад» или «вперёд». Называют ещё previous и next."
+en = "The button to go back or forward. Also called previous and next."
+
+[[parts]]
+name = "active dot"
+side = "below"
+ru = "Точка того слайда, который виден сейчас."
+en = "The dot of the slide you see now."
+
+[[parts]]
+name = "pagination dots"
+side = "below"
+ru = "Точки: сколько всего слайдов и где вы. Нажатие открывает нужный. Ещё их называют indicators."
+en = "Dots that show how many slides there are and where you are. Click one to jump. Also called indicators."
+
+[[options]]
+name = "slides per view"
+ru = "Сколько слайдов видно сразу: 1 на телефоне, например 3 на широком экране."
+en = "How many slides are visible at once: 1 on a phone, for example 3 on a wide screen."
+
+[[options]]
+name = "peek"
+ru = "Виден край следующего слайда. Подсказывает, что можно листать дальше."
+en = "The edge of the next slide is visible. It hints that there is more."
+
+[[options]]
+name = "autoplay"
+ru = "Листается само. Нужна кнопка паузы: WCAG требует её для движения дольше 5 секунд."
+en = "It moves by itself. Add a pause button: WCAG requires one for motion longer than 5 seconds."
+
+[[options]]
+name = "loop"
+ru = "После последнего слайда снова идёт первый."
+en = "The first slide comes again after the last one."
+
+[[options]]
+name = "scroll-snap"
+ru = "Свойства CSS `scroll-snap-type` и `scroll-snap-align`: после прокрутки слайд сам встаёт ровно."
+en = "The CSS properties `scroll-snap-type` and `scroll-snap-align`: after scrolling, the slide settles exactly in place."
+
+[[knobs]]
+id = "peek"
+ru = "Peek"
+en = "Peek"
+unit = "px"
+value = 32
+min = 0
+max = 64
+
+[prompt]
+ru = "Сделай carousel на scroll-snap: стрелки по бокам, pagination dots снизу, на телефоне листается пальцем. Край следующего слайда виден на {peek} px. Без autoplay. Стрелки и точки доступны с клавиатуры и подписаны."
+en = "Build a carousel with scroll-snap: arrows on the sides, pagination dots below, swipe on phones. Show {peek} px of the next slide. No autoplay. Arrows and dots work from the keyboard and have labels."
+
+[[confused]]
+name = "slider"
+ru = "Точка на дорожке, которой выбирают число. По-русски слайдером называют и то и другое."
+en = "A dot on a track for picking a number. People use the word slider for both."
+
+[[confused]]
+name = "lightbox"
+ru = "Открывает одну картинку крупно поверх страницы."
+en = "Opens one image large on top of the page."
+
+[[confused]]
+name = "tabs"
+ru = "Разделы с названиями. В carousel слайды равноправны и обычно без названий."
+en = "Sections with names. Slides in a carousel are equal and usually have no names."
+
+[demo]
+html = '''
+<div class="frame">
+  <button type="button" class="go back" data-is="arrow"><span class="hidden">[[Назад|Previous]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="view" data-is="slide" role="group" aria-label="Slides" tabindex="0">
+    <div class="shot">1</div><div class="shot">2</div><div class="shot">3</div><div class="shot">4</div>
+  </div>
+  <button type="button" class="go next" data-is="arrow"><span class="hidden">[[Вперёд|Next]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="dots" data-is="pagination dots">
+  <button type="button" data-is="active dot"><span class="hidden">[[Слайд 1|Slide 1]]</span></button>
+  <button type="button"><span class="hidden">[[Слайд 2|Slide 2]]</span></button>
+  <button type="button"><span class="hidden">[[Слайд 3|Slide 3]]</span></button>
+  <button type="button"><span class="hidden">[[Слайд 4|Slide 4]]</span></button>
+</div>
+'''
+css = '''
+isolation: isolate;
+.frame { position: relative; }
+.view { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; }
+.view:focus-visible { outline: 3px solid var(--point); }
+.shot { flex: 0 0 calc(100% - var(--cut)); display: grid; place-items: center; height: 136px; border-radius: 10px; background: linear-gradient(135deg, #b9c5e6, #f3f5fb); color: var(--ink); font-size: 3rem; font-weight: 800; scroll-snap-align: start; }
+.go { position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); translate: 0 -50%; }
+.go[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.back { left: 8px; }
+.next { right: 8px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; }
+.dots { display: flex; justify-content: center; width: fit-content; margin: 8px auto 0; border-radius: 99px; }
+.dots button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.dots button::before { content: ""; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; }
+.dots button[aria-current]::before { background: #fff; }
+'''
+js = '''
+const view = demo.querySelector(".view");
+const shots = [...demo.querySelectorAll(".shot")];
+const back = demo.querySelector(".back");
+const next = demo.querySelector(".next");
+const behavior = kit.calm.matches ? "auto" : "smooth";
+let now = 0;
+const go = (index) => {
+  const left = Math.max(0, Math.min(shots.length - 1, index)) * (shots[0].offsetWidth + 8);
+  view.scrollTo({ left, behavior });
+};
+const dots = [...demo.querySelectorAll(".dots button")];
+dots.forEach((dot, index) => dot.addEventListener("click", () => go(index)));
+const draw = () => {
+  const end = view.scrollLeft > 0 && view.scrollLeft + view.clientWidth > view.scrollWidth - 2;
+  now = end ? shots.length - 1 : Math.round(view.scrollLeft / (shots[0].offsetWidth + 8));
+  dots.forEach((dot, index) => {
+    if (index === now) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+    if (index === now) dot.dataset.is = "active dot";
+    else delete dot.dataset.is;
+  });
+  back.setAttribute("aria-disabled", now === 0);
+  next.setAttribute("aria-disabled", now === shots.length - 1);
+};
+view.addEventListener("scroll", draw);
+back.addEventListener("click", () => go(now - 1));
+next.addEventListener("click", () => go(now + 1));
+return (knobs) => {
+  demo.style.setProperty("--cut", (knobs.peek ? knobs.peek + 8 : 0) + "px");
+  draw();
+};
+'''

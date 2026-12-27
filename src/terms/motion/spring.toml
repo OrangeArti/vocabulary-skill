@@ -1,0 +1,140 @@
+term = "Spring"
+level = "advanced"
+kind = "standard"
+aliases = ["spring animation"]
+sources = [
+  "https://motion.dev/docs/spring",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/linear",
+]
+
+[what]
+ru = "Движение, как у пружины: элемент может проскочить цель и вернуться. Выглядит живым."
+en = "Movement like a real spring: the element may pass its target and come back. It feels alive."
+
+[search]
+ru = ["пружинистая анимация", "элемент отскакивает", "движение с отскоком", "живая анимация"]
+en = ["bouncy animation", "element overshoots and comes back"]
+
+[[parts]]
+name = "curve"
+ru = "Путь во времени. Волны — это качания вокруг цели."
+en = "The path over time. The waves are swings around the target."
+
+[[parts]]
+name = "target"
+side = "below"
+ru = "Место, где элемент в конце остановится."
+en = "The place where the element finally stops."
+
+[[parts]]
+name = "overshoot"
+side = "below"
+ru = "На сколько элемент проскочил цель. Чем больше damping, тем меньше."
+en = "How far the element goes past the target. More damping makes it smaller."
+
+[[options]]
+name = "stiffness"
+ru = "Жёсткость пружины. Больше — движение резче."
+en = "How stiff the spring is. More makes the movement snappier."
+
+[[options]]
+name = "damping"
+ru = "Сопротивление. Больше — качаний меньше. При 0 качается вечно."
+en = "Resistance. More means fewer swings. At 0 it swings forever."
+
+[[options]]
+name = "mass"
+ru = "Вес элемента. Тяжёлый двигается медленнее."
+en = "The weight of the element. A heavy one moves more slowly."
+
+[[options]]
+name = "bounce"
+ru = "Простая замена stiffness и damping в Motion: `0` не проскакивает, `1` очень прыгучий."
+en = "A simple stand-in for stiffness and damping in Motion: `0` has no overshoot, `1` is very bouncy."
+
+[[options]]
+name = "linear()"
+ru = "В чистом CSS пружину записывают готовым списком точек внутри `linear()`."
+en = "In plain CSS a spring is written as a ready list of points inside `linear()`."
+
+[[knobs]]
+id = "stiffness"
+ru = "Жёсткость"
+en = "Stiffness"
+value = 180
+min = 50
+max = 500
+step = 10
+
+[[knobs]]
+id = "damping"
+ru = "Сопротивление"
+en = "Damping"
+value = 10
+min = 2
+max = 40
+
+[prompt]
+ru = "Открывай карточку со spring-анимацией: stiffness {stiffness}, damping {damping}, mass 1. Прозрачность меняй без пружины, при prefers-reduced-motion убери отскок."
+en = "Open the card with a spring animation: stiffness {stiffness}, damping {damping}, mass 1. Fade opacity without the spring, and drop the bounce under prefers-reduced-motion."
+
+[[confused]]
+name = "easing"
+ru = "Кривая с точной длительностью. У пружины длительность обычно получается из жёсткости, сопротивления и веса."
+en = "A curve with an exact duration. A spring usually gets its duration from stiffness, damping and mass."
+
+[[confused]]
+name = "bounce"
+ru = "Отскок от стены, как у мяча: цель не проскакивает. Spring качается вокруг цели."
+en = "A ball bouncing off a wall: it never passes the target. A spring swings around it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="graph"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50H100" stroke="#9db1f5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+    <polyline fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  </svg><span class="peak" data-is="curve"></span></div>
+  <button type="button" class="btn ghost">[[Запустить|Play]]</button>
+  <div class="track">
+    <span class="over" data-is="overshoot"></span><span class="goal" data-is="target"></span><span class="ball"></span>
+  </div>
+</div>
+'''
+css = '''
+.btn { justify-self: start; }
+svg { display: block; width: 100%; height: 88px; }
+.graph { position: relative; }
+.peak { position: absolute; left: calc(var(--x) * 1% - 7px); top: calc(var(--y) * 1% - 7px); width: 14px; height: 14px; border-radius: 50%; }
+.track { position: relative; height: 44px; margin-top: 8px; border-radius: 99px; background: #16308f; }
+.goal, .ball { position: absolute; left: var(--at); top: 4px; width: 36px; height: 36px; border-radius: 50%; translate: -50%; }
+.goal { --at: calc(22px + (100% - 44px) * 0.5); border: 2px dashed #fff; }
+.ball { --at: 22px; background: #ffb4a8; }
+.over { position: absolute; left: calc(22px + (100% - 44px) * 0.5); top: 16px; width: calc((100% - 44px) * 0.5 * var(--over)); height: 12px; background: repeating-linear-gradient(135deg, #9db1f5 0 3px, transparent 3px 7px); }
+'''
+js = '''
+const ball = demo.querySelector(".ball");
+let path = [];
+// Цель посередине: дальше двойного пути пружина не улетает
+const place = (value) => "calc(22px + (100% - 44px) * " + value / 2 + ")";
+demo.querySelector("button").addEventListener("click", () => {
+  const calm = kit.calm.matches;
+  ball.animate({ left: calm ? [place(1), place(1)] : path.map(place) }, { duration: calm ? 0 : (path.length / 60) * 1000, fill: "both" });
+});
+return ({ stiffness, damping }) => {
+  // Считаем пружину с массой 1 мелкими шагами, запоминаем 60 точек в секунду, всего 4 секунды
+  let at = 0, speed = 0;
+  path = [0];
+  for (let step = 1; step <= 960; step++) {
+    speed += (stiffness * (1 - at) - damping * speed) / 240;
+    at += speed / 240;
+    if (step % 4 === 0) path.push(at);
+  }
+  const shown = path.slice(0, 121);
+  demo.querySelector("polyline").setAttribute("points", shown.map((value, index) => index / 1.2 + "," + (97 - value * 47)).join(" "));
+  const top = Math.min(shown.indexOf(Math.max(...shown)), 108);
+  demo.style.setProperty("--x", top / 1.2);
+  demo.style.setProperty("--y", 97 - shown[top] * 47);
+  demo.style.setProperty("--over", Math.max(0, Math.max(...path) - 1));
+};
+'''

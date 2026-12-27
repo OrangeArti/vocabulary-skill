@@ -1,0 +1,126 @@
+term = "Input validation"
+level = "base"
+kind = "standard"
+aliases = ["data validation"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+]
+
+[what]
+ru = "Проверка, что пришли подходящие данные: число, а не текст, и в нужных пределах. Главная проверка — на сервере."
+en = "Checking that the data makes sense: a number, not text, and within limits. The check that counts is on the server."
+
+[search]
+ru = ["проверить, что ввёл пользователь", "отрицательное количество в заказе", "проверка полей формы", "неправильный email"]
+en = ["check what the user typed", "negative quantity in an order", "form field checks"]
+
+[[parts]]
+name = "rule"
+ru = "Что считается правильным: тип, пределы, длина, формат."
+en = "What counts as correct: type, limits, length, format."
+
+[[parts]]
+name = "client check"
+ru = "Проверка в браузере. Быстро подсказывает человеку, но её легко обойти."
+en = "The check in the browser. It helps the person quickly but is easy to skip."
+
+[[parts]]
+name = "server check"
+ru = "Проверка на сервере. Обязательна: мимо неё данные не пройдут."
+en = "The check on the server. It is a must: no data gets past it."
+
+[[options]]
+name = "type"
+ru = "Число, дата, строка, один из вариантов."
+en = "A number, a date, a string, one of the choices."
+
+[[options]]
+name = "range, length"
+ru = "Пределы: от 1 до 10, не длиннее 100 знаков."
+en = "Limits: from 1 to 10, no longer than 100 characters."
+
+[[options]]
+name = "allowlist"
+ru = "Перечислить, что можно. Надёжнее, чем перечислять, что нельзя."
+en = "List what is allowed. Safer than listing what is not."
+
+[[options]]
+name = "schema"
+ru = "Описание правильных данных в одном месте. Его делают, например, библиотеками Zod и Pydantic."
+en = "A description of correct data in one place. Libraries such as Zod and Pydantic do this."
+
+[[options]]
+name = "400, 422"
+ru = "Коды ответа на неподходящие данные. Вместе с ними пишут, какое поле исправить."
+en = "Status codes for data that does not fit. They come with a note about which field to fix."
+
+[prompt]
+ru = "Добавь input validation на сервере через schema: количество — целое число от 1 до 10. На ошибку отвечай 400 и укажи поле и причину. Те же правила повтори в форме для быстрой подсказки."
+en = "Add input validation on the server with a schema: the quantity is a whole number from 1 to 10. On error answer 400 with the field and the reason. Repeat the same rules in the form as a quick hint."
+
+[[confused]]
+name = "sanitization"
+ru = "Меняет данные: убирает лишнее. Validation ничего не меняет, а принимает или отклоняет."
+en = "Changes the data by removing parts. Validation changes nothing, it accepts or rejects."
+
+[[confused]]
+name = "output encoding"
+ru = "Обезвреживает текст при показе. Нужно, даже если ввод прошёл проверку."
+en = "Makes text harmless when it is shown. Needed even when the input passed the check."
+
+[demo]
+html = '''
+<div class="col">
+  <label class="ask" for="input-validation-count"><span data-is="rule">[[Билетов, от 1 до 10|Tickets, 1 to 10]]</span></label>
+  <input class="field" id="input-validation-count" inputmode="numeric" value="-3" maxlength="5" autocomplete="off">
+  <div class="ways">
+    <button type="button" class="btn ghost">[[Через форму|Use the form]]</button>
+    <button type="button" class="btn ghost">[[В обход|Go around]]</button>
+  </div>
+  <p class="note" role="status">[[Отправьте −3 двумя способами|Send −3 both ways]]</p>
+  <div class="net">
+    <div class="node" data-is="client check">[[Форма|Form]]</div>
+    <div class="node" data-is="server check"><label><input type="checkbox" checked> [[Сервер|Server]]</label></div>
+    <div class="node base">[[База:|Saved:]] <b class="saved">0</b></div>
+  </div>
+</div>
+'''
+css = '''
+.ask span { border-radius: 4px; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { padding: 0; line-height: 1.1; }
+.note { min-height: 48px; line-height: 1.5; }
+.net { gap: 8px; }
+.node { flex: 1 1 auto; min-width: 0; padding: 10px 4px; }
+.node label { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 24px; }
+.node input { width: 16px; height: 16px; margin: 0; accent-color: var(--plate); }
+.stop { background: #ffd9d3; }
+'''
+js = '''
+const field = demo.querySelector(".field");
+const note = demo.querySelector(".note");
+const [form, server, base] = demo.querySelectorAll(".node");
+const [through, around] = demo.querySelectorAll("button");
+const fits = () => /^\d+$/.test(field.value.trim()) && field.value >= 1 && field.value <= 10;
+const start = () => { for (const node of [form, server]) node.classList.remove("stop"); };
+const reach = async (from) => {
+  const text = field.value.trim() || "—";
+  await kit.send(from, server, text);
+  if (demo.querySelector(".node input").checked && !fits()) {
+    server.classList.add("stop");
+    return kit.say(note, "400: сервер не принял", "400: the server refused");
+  }
+  await kit.send(server, base, text);
+  demo.querySelector(".saved").textContent = text;
+  if (fits()) kit.say(note, "Сохранено верное значение", "A correct value was saved");
+  else kit.say(note, "Ерунда попала в базу", "Nonsense got into the database");
+};
+kit.run(through, async () => {
+  start();
+  if (fits()) return reach(form);
+  form.classList.add("stop");
+  kit.say(note, "Форма подсказала: от 1 до 10", "The form says: from 1 to 10");
+});
+kit.run(around, async () => { start(); await reach(around); });
+'''

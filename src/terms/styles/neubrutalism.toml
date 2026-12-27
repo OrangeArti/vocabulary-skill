@@ -1,0 +1,129 @@
+term = "Neubrutalism"
+level = "base"
+kind = "trend"
+aliases = ["neobrutalism"]
+sources = ["https://www.nngroup.com/articles/neobrutalism/"]
+
+[what]
+ru = "Стиль с толстыми чёрными рамками, кричащими цветами и чёткой чёрной тенью без размытия."
+en = "A style with thick black borders, loud colors and a crisp black shadow with no blur."
+
+[search]
+ru = ["толстая чёрная обводка и тень", "яркий сайт как комикс", "чёткая тень без размытия", "кнопка с чёрной тенью"]
+en = ["thick black outline", "hard shadow without blur", "comic style buttons"]
+
+[[parts]]
+name = "thick border"
+ru = "Чёрная рамка, часто от `2px` до `4px`, у всех элементов одинаковая."
+en = "A black border, often `2px` to `4px`, the same on every element."
+
+[[parts]]
+name = "loud color"
+side = "below"
+ru = "Чистый яркий цвет без градиента: жёлтый, розовый, салатовый."
+en = "A pure bright color with no gradient: yellow, pink, lime."
+
+[[parts]]
+name = "hard shadow"
+ru = "Сплошная тень без размытия: `4px 4px 0 #000`. При нажатии кнопка сдвигается и закрывает её."
+en = "A solid shadow with no blur: `4px 4px 0 #000`. When pressed, the button moves and covers it."
+
+[[options]]
+name = "border"
+ru = "Толщина рамки в px. Тоньше `2px` стиль теряется."
+en = "Border thickness in px. Below `2px` the style gets lost."
+
+[[options]]
+name = "shadow offset"
+ru = "Сдвиг тени вправо и вниз, одинаковый по обеим осям."
+en = "How far the shadow moves right and down, the same on both axes."
+
+[[options]]
+name = "radius"
+ru = "Углы острые или слегка скруглённые, но по всему сайту одинаково."
+en = "Corners are sharp or slightly rounded, but the same across the site."
+
+[[options]]
+name = "best for"
+ru = "Проекты с характером: студии, курсы, инструменты для творчества, промостраницы."
+en = "Projects with attitude: studios, courses, creative tools, promo pages."
+
+[[options]]
+name = "risk"
+ru = "Когда кричит всё, не видно главного. NN/g советует крупные отступы, например `24px`–`32px`."
+en = "When everything shouts, nothing stands out. NN/g advises generous spacing, for example `24px`–`32px`."
+
+[[knobs]]
+id = "border"
+ru = "Рамка"
+en = "Border"
+unit = "px"
+value = 3
+min = 1
+max = 8
+
+[[knobs]]
+id = "shadow"
+ru = "Сдвиг тени"
+en = "Shadow offset"
+unit = "px"
+value = 6
+min = 0
+max = 14
+
+[prompt]
+ru = "Оформи карточку подписки в стиле neubrutalism: чёрная рамка {border} px, hard shadow {shadow} px вправо и вниз без размытия, яркие заливки без градиентов. При нажатии кнопка сдвигается на {shadow} px и закрывает тень."
+en = "Style the signup card as neubrutalism: a {border} px black border, a hard shadow {shadow} px right and down with no blur, bright fills without gradients. On press the button moves by {shadow} px and covers its shadow."
+
+[[confused]]
+name = "brutalism"
+ru = "Нарочно голый и грубый сайт почти без оформления. Необрутализм — аккуратный и яркий."
+en = "A deliberately bare, rough site with almost no styling. Neubrutalism is tidy and bright."
+
+[[confused]]
+name = "Memphis"
+ru = "Тоже яркий, но держится на узорах и рассыпанных фигурах, а не на рамках и тенях."
+en = "Also bright, but built on patterns and scattered shapes rather than borders and shadows."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="ground">
+  <div class="slab" data-is="thick border">
+    <p class="big">[[Письма без скуки|Mail, not boring]]</p>
+    <div class="row">
+      <button type="button" class="hard" data-is="loud color">[[Подписаться|Sign up]]</button>
+      <button type="button" class="hard paint">[[Цвет|Color]]</button>
+    </div>
+    <span class="under" data-is="hard shadow"></span>
+  </div>
+</div>
+'''
+css = '''
+.ground { padding: 20px 28px 32px 20px; border: 1px solid #000; background: #fff4d6; color: #000; }
+.slab { position: relative; padding: 16px; border: var(--border) solid #000; background: var(--paint, #ffd60a); box-shadow: var(--shift) var(--shift) 0 #000; }
+.big { margin-bottom: 14px; font-size: 1.5rem; font-weight: 900; line-height: 1.05; }
+.row { gap: 12px; }
+.hard { min-height: 44px; padding: 0 10px; border: var(--border) solid #000; background: #ff6fb5; font-weight: 800; box-shadow: var(--shift) var(--shift) 0 #000; }
+.hard.paint { background: #fff; }
+.hard:active, .hard.down { translate: var(--shift) var(--shift); box-shadow: 0 0 0 #000; }
+.under { position: absolute; right: calc(-1 * var(--border) - var(--shift)); bottom: calc(-1 * var(--border) - max(6px, var(--shift))); width: 45%; height: max(6px, var(--shift)); pointer-events: none; }
+'''
+js = '''
+const colors = ["#ffd60a", "#7ee081", "#7cc7ff", "#ff9e5e"];
+let color = 0;
+const [signUp, paint] = demo.querySelectorAll(".hard");
+signUp.addEventListener("click", () => {
+  const down = signUp.classList.toggle("down");
+  if (down) kit.say(signUp, "Вы подписаны", "Signed up");
+  else kit.say(signUp, "Подписаться", "Sign up");
+});
+paint.addEventListener("click", () => {
+  color = (color + 1) % colors.length;
+  demo.style.setProperty("--paint", colors[color]);
+});
+return (knobs) => {
+  demo.style.setProperty("--border", knobs.border + "px");
+  demo.style.setProperty("--shift", knobs.shadow + "px");
+};
+'''

@@ -1,0 +1,127 @@
+term = "Bundler"
+level = "base"
+kind = "standard"
+aliases = ["module bundler"]
+sources = ["https://webpack.js.org/concepts/", "https://vite.dev/guide/why.html"]
+
+[what]
+ru = "Инструмент, который собирает десятки файлов проекта в один или несколько готовых для браузера."
+en = "A tool that packs dozens of project files into one or a few files ready for the browser."
+
+[search]
+ru = ["собрать все файлы в один", "сборщик проекта", "много js файлов грузятся отдельно", "что делает vite"]
+en = ["combine all files into one", "build tool for the frontend", "what does vite do"]
+
+[[parts]]
+name = "modules"
+ru = "Исходные файлы. Один подключает другой через `import`."
+en = "Source files. One file pulls in another with `import`."
+
+[[parts]]
+name = "bundler"
+ru = "Идёт по цепочке `import` и склеивает всё, что нашёл."
+en = "Follows the chain of `import` lines and joins everything it finds."
+
+[[parts]]
+name = "bundle"
+ru = "Готовый файл. Его и скачивает браузер."
+en = "The finished file. This is what the browser downloads."
+
+[[options]]
+name = "Vite"
+ru = "Сервер для разработки и сборка в одном наборе. Собирает с помощью Rolldown."
+en = "A dev server and a build in one kit. It bundles with Rolldown."
+
+[[options]]
+name = "webpack"
+ru = "Старший и очень настраиваемый. Часто встречается в давних проектах."
+en = "Older and highly configurable. Common in long-lived projects."
+
+[[options]]
+name = "minify"
+ru = "Сжатие: убирает пробелы и укорачивает имена в готовом файле."
+en = "Makes the finished file smaller: removes spaces and shortens names."
+
+[[options]]
+name = "tree shaking"
+ru = "Выбрасывает код, который никто не использует."
+en = "Drops code that nobody uses."
+
+[[options]]
+name = "code splitting"
+ru = "Делит результат на части, чтобы страница грузила только нужное."
+en = "Splits the result so a page loads only what it needs."
+
+[prompt]
+ru = "Настрой сборку на Vite: минификация, tree shaking, отдельный файл для каждой страницы через динамический import. После сборки покажи размеры файлов и самые тяжёлые зависимости."
+en = "Set up the build with Vite: minification, tree shaking, a separate file per page through dynamic import. After the build, show the file sizes and the heaviest dependencies."
+
+[[confused]]
+name = "transpiler"
+ru = "Переписывает код на другой синтаксис, но файлы не склеивает. Часто работает внутри bundler."
+en = "Rewrites code in another syntax but does not join files. It often runs inside a bundler."
+
+[[confused]]
+name = "package manager"
+ru = "Скачивает чужие библиотеки в проект. Bundler потом берёт из них нужное."
+en = "Downloads libraries into the project. The bundler then takes what is needed from them."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="mods" data-is="modules">
+      <button type="button" aria-pressed="true">cart.js</button>
+      <button type="button" aria-pressed="true">menu.js</button>
+      <button type="button" aria-pressed="true">chart.js</button>
+    </div>
+    <div class="node tool" data-is="bundler">[[Сборка|Build]]</div>
+    <div class="node out" data-is="bundle">app.js<span class="bars"></span></div>
+  </div>
+  <button type="button" class="btn ghost go">[[Собрать|Build]]</button>
+  <p class="note" role="status">[[Выключите лишний файл и соберите|Turn a file off and build]]</p>
+</div>
+'''
+css = '''
+.net { gap: 8px; }
+.mods { display: grid; gap: 6px; border-radius: 8px; }
+.mods button { min-height: 32px; padding: 0 6px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-weight: 600; }
+.mods [aria-pressed="true"] { background: var(--c); color: var(--ink); }
+.mods button:nth-child(1) { --c: #ffd9a8; }
+.mods button:nth-child(2) { --c: #b8e6d4; }
+.mods button:nth-child(3) { --c: #bcd0ff; }
+.mods [aria-pressed="false"] { text-decoration: line-through; }
+.tool { min-width: 0; padding: 12px 4px; border: 2px dashed #fff; background: none; color: #fff; }
+.out { align-self: stretch; min-width: 64px; }
+.bars { display: grid; gap: 2px; margin-top: 8px; }
+.bars span { height: 16px; border-radius: 4px; background: var(--c); }
+'''
+js = '''
+const mods = [...demo.querySelectorAll(".mods button")];
+const tool = demo.querySelector(".tool");
+const out = demo.querySelector(".out");
+const bars = demo.querySelector(".bars");
+const note = demo.querySelector(".note");
+const used = () => mods.filter((mod) => mod.getAttribute("aria-pressed") === "true");
+const fill = () => bars.replaceChildren(...used().map((mod) => {
+  const bar = document.createElement("span");
+  bar.style.setProperty("--c", getComputedStyle(mod).getPropertyValue("--c"));
+  return bar;
+}));
+for (const mod of mods) {
+  mod.addEventListener("click", () => {
+    mod.setAttribute("aria-pressed", mod.getAttribute("aria-pressed") !== "true");
+    kit.say(note, "Состав изменился, соберите заново", "The files changed, build again");
+  });
+}
+kit.run(demo.querySelector(".go"), async () => {
+  const chosen = used();
+  if (!chosen.length) return kit.say(note, "Собирать нечего, включите файл", "Nothing to build, turn a file on");
+  bars.replaceChildren();
+  await Promise.all(chosen.map((mod) => kit.send(mod, tool, "import")));
+  await kit.send(tool, out, "app.js");
+  fill();
+  kit.say(note, "Файлов было " + chosen.length + ", стал 1", "Files before: " + chosen.length + ", after: 1");
+});
+fill();
+'''

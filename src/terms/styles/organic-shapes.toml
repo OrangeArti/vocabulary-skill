@@ -1,0 +1,122 @@
+term = "Organic shapes"
+level = "base"
+kind = "trend"
+aliases = ["blob shapes", "fluid shapes"]
+sources = [
+  "https://9elements.github.io/fancy-border-radius/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
+]
+
+[what]
+ru = "Плавные неровные формы, как капля, камень или лист, вместо строгих прямоугольников."
+en = "Smooth uneven forms, like a drop, a pebble or a leaf, in place of strict rectangles."
+
+[search]
+ru = ["кляксы на фоне", "форма как капля", "неровный круг", "волна между разделами сайта"]
+en = ["blobs in the background", "uneven circle", "wavy line between sections"]
+
+[[parts]]
+name = "blob"
+ru = "Клякса: замкнутая фигура с плавным неровным контуром. Подложка для фото или значка."
+en = "A closed shape with a smooth uneven outline. It sits behind or crops a photo or an icon."
+
+[[parts]]
+name = "wave divider"
+ru = "Волнистая граница между разделами. Обычно это SVG во всю ширину."
+en = "A wavy border between sections. Usually an SVG across the full width."
+
+[[options]]
+name = "border-radius"
+ru = "Клякса без картинок: восемь чисел, по два на угол. До слэша по горизонтали, после — по вертикали."
+en = "A blob without images: eight numbers, two per corner. Horizontal before the slash, vertical after it."
+
+[[options]]
+name = "SVG path"
+ru = "Любой контур, в том числе с впадинами. `border-radius` так не умеет."
+en = "Any outline, including dents. `border-radius` cannot do that."
+
+[[options]]
+name = "clip-path"
+ru = "Обрезает фото по форме: `clip-path: path(\"…\")`."
+en = "Crops a photo to a shape: `clip-path: path(\"…\")`."
+
+[[options]]
+name = "best for"
+ru = "Косметика, еда, здоровье, детские проекты: всё, что должно казаться живым и мягким."
+en = "Cosmetics, food, health, projects for children: anything that should feel alive and soft."
+
+[[options]]
+name = "risk"
+ru = "Плохо подходят для таблиц и плотных экранов. На страницу хватает одной-двух."
+en = "A poor fit for tables and dense screens. One or two per page is enough."
+
+[[knobs]]
+id = "rough"
+ru = "Неровность"
+en = "Unevenness"
+unit = "%"
+value = 22
+min = 0
+max = 40
+
+[prompt]
+ru = "Обрежь фото в первом экране формой organic blob через border-radius из восьми значений, отклонение от круга до {rough}%. Между первым экраном и следующим разделом поставь wave divider в SVG во всю ширину. Больше таких форм на странице не добавляй."
+en = "Crop the hero photo to an organic blob with an eight-value border-radius, up to {rough}% away from a circle. Put a full-width SVG wave divider between the hero and the next section. Do not add more such shapes to the page."
+
+[[confused]]
+name = "corner radius"
+ru = "Одинаково скругляет углы прямоугольника. Форма остаётся ровной."
+en = "Rounds the corners of a rectangle evenly. The shape stays regular."
+
+[[confused]]
+name = "squircle"
+ru = "Правильная симметричная форма между квадратом и кругом, как значки iOS."
+en = "A regular symmetric shape between a square and a circle, like iOS icons."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="garden">
+  <div class="show">
+    <div class="blob" data-is="blob"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 54V24M30 40q-18 0-18-18 18 0 18 18zM30 32q0-20 18-22 2 22-18 22z" fill="#f4f1de" stroke="#f4f1de" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <div class="col">
+      <p class="big">[[Живые формы|Living forms]]</p>
+      <button type="button" class="btn">[[Новая форма|New shape]]</button>
+    </div>
+  </div>
+  <svg class="wave" data-is="wave divider" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22q50-26 110-10t130 6 160-8v30H0z" fill="#2f5d50"/></svg>
+  <code class="css"></code>
+</div>
+'''
+css = '''
+.garden { border-radius: 14px; background: #f6ead7; color: #23332c; overflow: hidden; }
+.show { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 16px 14px 6px; }
+.blob { display: grid; flex: 0 1 128px; min-width: 92px; aspect-ratio: 1; background: #c8553d; }
+.blob svg { width: 58%; margin: auto; }
+.big { font-size: 1.25rem; font-weight: 700; line-height: 1.15; }
+.btn { padding: 0 12px; }
+.wave { display: block; width: 100%; height: 36px; }
+/* Место справа — для выноски от волны */
+.css { display: block; min-height: 58px; padding: 2px 14% 12px 14px; border-radius: 0; background: #2f5d50; color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
+@media (prefers-reduced-motion: no-preference) { .blob { transition: border-radius 0.7s ease-in-out; } }
+'''
+js = '''
+const blob = demo.querySelector(".blob");
+const code = demo.querySelector(".css");
+let seeds = [0.8, -0.7, 0.5, -0.9];
+let rough = 0;
+const draw = () => {
+  // Пары чисел на одной стороне дают в сумме 100%, поэтому контур без прямых участков
+  const [a, b, c, d] = seeds.map((seed) => Math.round(50 + seed * rough));
+  const pair = (values) => values.map((value) => value + "%").join(" ");
+  const value = pair([a, 100 - a, 100 - b, b]) + " / " + pair([c, d, 100 - d, 100 - c]);
+  blob.style.borderRadius = value;
+  code.textContent = "border-radius: " + value + ";";
+};
+demo.querySelector("button").addEventListener("click", () => {
+  seeds = seeds.map(() => (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6));
+  draw();
+});
+return (knobs) => { rough = knobs.rough; draw(); };
+'''

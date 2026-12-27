@@ -1,0 +1,156 @@
+term = "File upload"
+level = "base"
+kind = "standard"
+aliases = ["file picker", "dropzone"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file",
+  "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop",
+]
+
+[what]
+ru = "Место, куда перетаскивают файл или выбирают его кнопкой. Потом видно, как он загружается."
+en = "A place to drop a file or pick one with a button. Then you see it upload."
+
+[search]
+ru = ["загрузить фото", "перетащить файл в окошко", "прикрепить документ", "прямоугольник с пунктиром для файлов"]
+en = ["attach a document", "drag a file here", "dashed box for files", "add a photo"]
+
+[[parts]]
+name = "drop zone"
+ru = "Область, куда бросают файл. Подсвечивается, когда файл над ней."
+en = "The area you drop a file on. It lights up when a file is over it."
+
+[[parts]]
+name = "browse button"
+ru = "Открывает обычное окно выбора файла. Нужна всем, кто не перетаскивает: с телефона или клавиатуры."
+en = "Opens the usual file window. Needed by everyone who does not drag: on a phone or with a keyboard."
+
+[[parts]]
+name = "progress bar"
+side = "below"
+ru = "Сколько уже загружено."
+en = "How much is uploaded so far."
+
+[[parts]]
+name = "file item"
+side = "below"
+ru = "Строка с файлом: имя, размер, состояние, кнопка «ещё раз» или «убрать»."
+en = "A row with the file: name, size, status and a retry or remove button."
+
+[[options]]
+name = "accept"
+ru = "Какие файлы предлагать: `image/*`, `.pdf`. Это подсказка окну выбора, а не защита."
+en = "Which files to offer: `image/*`, `.pdf`. It guides the file window and is not a safeguard."
+
+[[options]]
+name = "multiple"
+ru = "Можно выбрать сразу несколько файлов."
+en = "Several files at once."
+
+[[options]]
+name = "max size"
+ru = "Предел размера. Проверяют и в браузере, и на сервере."
+en = "The size limit. Check it both in the browser and on the server."
+
+[[options]]
+name = "capture"
+ru = "На телефоне сразу открывает камеру: `user` — переднюю, `environment` — заднюю."
+en = "On a phone it opens the camera straight away: `user` is the front one, `environment` the back one."
+
+[[options]]
+name = "preview"
+ru = "Маленькая картинка загруженного фото."
+en = "A small picture of the uploaded photo."
+
+[[knobs]]
+id = "max"
+ru = "Предел размера"
+en = "Size limit"
+unit = "MB"
+value = 10
+min = 1
+max = 50
+
+[prompt]
+ru = 'Добавь загрузку файла: drop zone с пунктирной рамкой и кнопкой выбора, accept="image/*", не больше {max} MB. Для файла покажи имя, размер и progress bar. Если файл слишком большой или загрузка сорвалась, напиши причину и дай кнопку «Ещё раз».'
+en = 'Add a file upload: a dashed drop zone with a browse button, accept="image/*", up to {max} MB. Show the name, size and a progress bar for the file. If it is too big or the upload fails, say why and offer a “Retry” button.'
+
+[[confused]]
+name = "drag and drop"
+ru = "Само перетаскивание. Так двигают и карточки, не только файлы."
+en = "The dragging itself. It also moves cards, not only files."
+
+[[confused]]
+name = "progress bar"
+ru = "Только полоса загрузки, часть этого элемента."
+en = "Only the loading bar, one part of this control."
+
+[demo]
+html = '''
+<label class="zone" data-is="drop zone">
+  <input type="file" class="hidden">
+  <span class="btn pick" data-is="browse button">[[Выбрать|Browse]]</span>
+  <span>[[или перетащите файл сюда|or drop a file here]]</span>
+</label>
+<div class="item" data-is="file item">
+  <div class="top-row"><b class="file-name">photo.jpg</b><span class="size"></span></div>
+  <span class="rail" data-is="progress bar"><span class="done"></span></span>
+  <div class="top-row"><span class="state" role="status">[[Загружено|Uploaded]]</span><button type="button" class="again">[[Ещё раз|Retry]]</button></div>
+</div>
+'''
+css = '''
+.zone { position: relative; display: grid; justify-items: start; gap: 8px; padding: 16px; border: 2px dashed #fff; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.over { background: #fff; color: var(--ink); }
+.zone:has(:focus-visible) { outline: 3px solid var(--point); outline-offset: 2px; }
+.pick { display: grid; place-items: center; border-color: #fff; background: #fff; color: var(--ink); }
+.over .pick { background: var(--ink); color: #fff; }
+.item { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: #fff; color: var(--ink); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.size { flex: none; }
+.rail { display: block; height: 8px; margin: 4px 0; border-radius: 99px; background: #c6cedd; overflow: hidden; }
+.done { display: block; width: 100%; height: 100%; background: var(--visual); }
+.again { min-height: 28px; padding: 0 4px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bad .state { color: #b3261e; font-weight: 600; }
+'''
+js = '''
+const zone = demo.querySelector(".zone");
+const input = demo.querySelector("input");
+const item = demo.querySelector(".item");
+const done = demo.querySelector(".done");
+const state = demo.querySelector(".state");
+let file = { name: "photo.jpg", size: 3e6 }, limit = 10, turn = 0;
+const megabytes = () => (file.size / 1e6).toFixed(1) + " MB";
+const fits = () => {
+  const ok = file.size <= limit * 1e6;
+  item.classList.toggle("bad", !ok);
+  if (!ok) { done.style.width = "0"; kit.say(state, "Больше " + limit + " MB", "Over " + limit + " MB"); }
+  return ok;
+};
+// Файл никуда не уходит: загрузка здесь только показана
+const upload = async () => {
+  const mine = ++turn;
+  demo.querySelector(".file-name").textContent = file.name;
+  demo.querySelector(".size").textContent = megabytes();
+  if (!fits()) return;
+  for (let part = 0; part <= 100; part += 10) {
+    if (mine !== turn) return;
+    done.style.width = part + "%";
+    kit.say(state, "Загружаю", "Uploading");
+    await kit.wait(100);
+  }
+  if (mine === turn) kit.say(state, "Загружено", "Uploaded");
+};
+const take = (files) => { if (files[0]) { file = files[0]; upload(); } };
+input.addEventListener("change", () => take(input.files));
+zone.addEventListener("dragover", (event) => { event.preventDefault(); zone.classList.add("over"); });
+zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+zone.addEventListener("drop", (event) => { event.preventDefault(); zone.classList.remove("over"); take(event.dataTransfer.files); });
+demo.querySelector(".again").addEventListener("click", upload);
+demo.querySelector(".size").textContent = megabytes();
+return (knobs) => {
+  limit = knobs.max;
+  turn++;
+  if (fits()) { done.style.width = "100%"; kit.say(state, "Загружено", "Uploaded"); }
+};
+'''

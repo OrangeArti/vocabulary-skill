@@ -1,0 +1,135 @@
+term = "Hero"
+level = "base"
+kind = "standard"
+aliases = ["hero section", "hero banner"]
+sources = ["https://getbootstrap.com/docs/5.3/examples/heroes/", "https://web.dev/articles/lcp", "https://web.dev/articles/optimize-lcp"]
+
+[what]
+ru = "Большой первый блок страницы. За пару секунд объясняет, что здесь предлагают и что нажать."
+en = "The large first section of a page. In a couple of seconds it says what is on offer and what to press."
+
+[search]
+ru = ["главный экран с большим заголовком", "первый блок на лендинге", "большая картинка с текстом вверху сайта"]
+en = ["big first screen with a title", "large picture with text at the top", "first block of a landing page"]
+
+[[parts]]
+name = "headline"
+ru = "Крупный заголовок: что человек получит. На странице это обычно `h1`."
+en = "The large title: what the person gets. It is usually the `h1` of the page."
+
+[[parts]]
+name = "subheadline"
+ru = "Одна-две строки пояснения под заголовком."
+en = "One or two lines that explain the headline."
+
+[[parts]]
+name = "CTA"
+ru = "Кнопка с главным действием. Иногда рядом стоит вторая, менее заметная."
+en = "The button for the main action. Sometimes a quieter second one sits next to it."
+
+[[parts]]
+name = "media"
+ru = "Картинка, видео или снимок продукта."
+en = "A picture, a video or a product screenshot."
+
+[[options]]
+name = "split"
+ru = "Текст с одной стороны, картинка с другой. На телефоне они встают друг под друга."
+en = "Text on one side, picture on the other. On a phone they stack."
+
+[[options]]
+name = "centered"
+ru = "Всё по центру, картинка снизу или её нет вовсе."
+en = "Everything in the center, with the picture below or no picture at all."
+
+[[options]]
+name = "background"
+ru = "Картинка на весь блок, текст поверх. Нужен затемняющий слой, иначе текст плохо читается."
+en = "The picture fills the block and the text sits on top. It needs a dark layer or the text gets hard to read."
+
+[[options]]
+name = "loading"
+ru = "Картинка hero часто самая большая на экране, по ней меряют скорость (LCP). Ленивую загрузку ей не ставят."
+en = "The hero picture is often the largest thing on the screen, and speed is measured by it (LCP). Do not lazy-load it."
+
+[[knobs]]
+id = "layout"
+ru = "Раскладка"
+en = "Layout"
+choices = ["split", "centered", "background"]
+
+[[knobs]]
+id = "size"
+ru = "Headline"
+en = "Headline"
+unit = "px"
+value = 22
+min = 16
+max = 32
+
+[prompt]
+ru = "Сделай hero, раскладка {layout}: headline {size} px на телефоне и крупнее на компьютере, под ним одна строка subheadline, одна кнопка CTA и картинка. Картинку загружай сразу, без lazy loading."
+en = "Build a hero with a {layout} layout: headline {size} px on phones and larger on desktop, one line of subheadline, one CTA button and a picture. Load the picture right away, no lazy loading."
+
+[[confused]]
+name = "page header"
+ru = "Узкая полоса с логотипом и меню. Hero стоит сразу под ней."
+en = "The thin strip with the logo and menu. The hero comes right under it."
+
+[[confused]]
+name = "banner"
+ru = "Узкая полоса с объявлением: появилась и исчезла. Hero — постоянная часть страницы."
+en = "A thin strip with an announcement that comes and goes. A hero is a permanent part of the page."
+
+[[confused]]
+name = "above the fold"
+ru = "Всё, что видно без прокрутки. Hero может занять меньше или больше этой области."
+en = "Everything visible without scrolling. A hero can be shorter or taller than that."
+
+[demo]
+html = '''
+<div class="hero">
+  <span class="media" data-is="media">
+    <svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#f3b15c" d="M0 0h120v100H0z"/>
+      <circle cx="60" cy="50" r="38" fill="#fff"/><circle cx="60" cy="50" r="28" fill="#e9eef7"/>
+      <path fill="#2f8f5b" d="M40 52c2-18 18-22 26-14-4 12-14 18-26 14z"/>
+      <circle cx="71" cy="57" r="12" fill="#d9482b"/><circle cx="54" cy="64" r="7" fill="#ffd23f"/>
+    </svg>
+  </span>
+  <div class="words">
+    <p class="headline" data-is="headline">[[Ужин за 15 минут|Dinner in 15 minutes]]</p>
+    <p data-is="subheadline">[[Привезём продукты и рецепт|We bring food and a recipe]]</p>
+    <button type="button" class="btn" data-is="CTA">[[К меню|See menu]]</button>
+  </div>
+</div>
+'''
+css = '''
+.hero { position: relative; display: grid; align-items: center; min-height: 184px; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.35; }
+.words { position: relative; display: grid; justify-items: start; gap: 8px; padding: 14px; }
+.headline { font-size: var(--size); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.media { display: block; min-height: 100%; }
+.media svg { display: block; width: 100%; height: 100%; }
+[data-layout="split"] { grid-template-columns: 3fr 2fr; }
+[data-layout="split"] .media { order: 1; position: relative; }
+[data-layout="split"] svg, [data-layout="background"] svg { position: absolute; inset: 0; }
+[data-layout="centered"] .media { order: 1; height: 72px; min-height: 0; }
+[data-layout="centered"] .words { justify-items: center; text-align: center; }
+[data-layout="background"] .media { position: absolute; inset: 0; }
+[data-layout="background"] .media::after { content: ""; position: absolute; inset: 0; background: rgb(22 32 58 / 0.72); }
+[data-layout="background"] .words { max-width: 420px; color: #fff; }
+[data-layout="background"] .btn { border-color: #fff; background: #fff; color: var(--ink); }
+'''
+js = '''
+const hero = demo.querySelector(".hero");
+const button = demo.querySelector("button");
+kit.run(button, async () => {
+  kit.say(button, "Открыто", "Opened");
+  await kit.wait(1000);
+  kit.say(button, "К меню", "See menu");
+});
+return (knobs) => {
+  hero.dataset.layout = knobs.layout;
+  demo.style.setProperty("--size", knobs.size + "px");
+};
+'''

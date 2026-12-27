@@ -1,0 +1,125 @@
+term = "Testimonial"
+level = "base"
+kind = "standard"
+aliases = ["customer quote", "client review"]
+sources = [
+  "https://www.nngroup.com/articles/social-proof-ux/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote",
+]
+
+[what]
+ru = "Отзыв клиента, который компания сама выбрала и показала на сайте: слова, имя, роль и фото."
+en = "A customer’s words that a company picked and put on its site: the quote, the name, the role and a photo."
+
+[search]
+ru = ["отзывы клиентов на сайте", "цитата довольного покупателя", "блок «нам доверяют»"]
+en = ["customer reviews on a landing page", "quote from a happy client", "what our clients say"]
+
+[[parts]]
+name = "quote"
+ru = "Слова клиента. Лучше всего работает конкретный результат."
+en = "The customer’s words. A concrete result works best."
+
+[[parts]]
+name = "avatar"
+side = "below"
+ru = "Фото человека или логотип компании."
+en = "A photo of the person or a company logo."
+
+[[parts]]
+name = "author"
+side = "below"
+ru = "Имя, роль и компания. По ним видно, что человек настоящий, и читатель узнаёт себя."
+en = "Name, role and company. They show the person is real and help readers see themselves."
+
+[[options]]
+name = "single"
+ru = "Один крупный отзыв на весь блок."
+en = "One large quote for the whole section."
+
+[[options]]
+name = "grid"
+ru = "Несколько карточек рядом. Все видно сразу."
+en = "Several cards side by side. All of them are visible at once."
+
+[[options]]
+name = "carousel"
+ru = "Отзывы листают по одному. Экономит место, но дальше первого доходят не все."
+en = "Quotes are flipped one by one. It saves space, but not everyone gets past the first."
+
+[[options]]
+name = "blockquote"
+ru = "Тег для цитаты. Имя автора ставят снаружи, например в `<figcaption>`."
+en = "The tag for a quote. The author’s name goes outside it, for example in a `<figcaption>`."
+
+[prompt]
+ru = "Добавь блок testimonial: цитата с конкретным результатом, под ней avatar, имя и роль. Разметка: figure, внутри blockquote и figcaption. Отзывы не выдумывай, оставь места, куда я вставлю настоящие."
+en = "Add a testimonial section: a quote with a concrete result, then the avatar, name and role below. Markup: a figure with a blockquote and a figcaption. Do not invent quotes, leave placeholders for real ones."
+
+[[confused]]
+name = "review"
+ru = "Отзыв, который покупатель оставил сам, часто с оценкой. Компания его не выбирает."
+en = "Feedback a buyer leaves on their own, often with a rating. The company does not pick it."
+
+[[confused]]
+name = "social proof"
+ru = "Общее название приёма: показать, что другие уже выбрали. Testimonial — один из способов."
+en = "The general idea of showing that others already chose you. A testimonial is one way to do it."
+
+[[confused]]
+name = "case study"
+ru = "Подробный рассказ о клиенте на целую страницу: задача, решение, цифры."
+en = "A full-page story about one client: the problem, the solution, the numbers."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="btn" aria-pressed="true">[[Конкретный|Specific]]</button>
+    <button type="button" class="btn" aria-pressed="false">[[Общий|Vague]]</button>
+  </div>
+  <figure class="panel">
+    <blockquote><p data-is="quote"></p></blockquote>
+    <figcaption>
+      <span class="face" data-is="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h48v48H0z"/><circle class="skin" cx="24" cy="19" r="9"/><path class="skin" d="M6 48c1-14 9-18 18-18s17 4 18 18z"/></svg></span>
+      <span class="who" data-is="author"><b></b><span></span></span>
+    </figcaption>
+  </figure>
+</div>
+'''
+css = '''
+figure, blockquote { margin: 0; }
+figure { min-height: 164px; display: grid; align-content: space-between; gap: 12px; }
+blockquote { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+figcaption { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 12px; }
+.face, .face svg { display: block; width: 48px; height: 48px; border-radius: 50%; }
+.skin { fill: var(--plate); }
+.vague .skin { fill: #dfe5f3; }
+.who { display: grid; justify-self: start; line-height: 1.35; }
+.who > span { color: var(--muted); }
+.row { justify-content: space-between; }
+.btn { padding: 0 10px; font-size: 0.875rem; }
+.btn[aria-pressed="false"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const texts = [
+  {
+    "blockquote p": ["«Счета отнимали целый вечер. Теперь — десять минут».", "“Invoices took a whole evening. Now it is ten minutes.”"],
+    "figcaption b": ["Анна Орлова", "Anna Orlova"],
+    "figcaption b + span": ["Владелица пекарни «Корка»", "Owner, Crust Bakery"],
+  },
+  {
+    "blockquote p": ["«Отличный сервис, всем советую!»", "“Great service, highly recommend!”"],
+    "figcaption b": ["Анна", "Anna"],
+    "figcaption b + span": ["Клиент", "Customer"],
+  },
+];
+const show = (index) => {
+  for (const [place, words] of Object.entries(texts[index])) kit.say(demo.querySelector(place), ...words);
+  demo.querySelector("figure").classList.toggle("vague", index === 1);
+  buttons.forEach((button, number) => button.setAttribute("aria-pressed", number === index));
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
+show(0);
+'''

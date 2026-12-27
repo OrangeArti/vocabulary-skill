@@ -1,0 +1,148 @@
+term = "Navbar"
+level = "base"
+kind = "standard"
+aliases = ["navigation bar", "top navigation", "nav bar"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+  "https://getbootstrap.com/docs/5.3/components/navbar/",
+]
+
+[what]
+ru = "Полоса вверху сайта: логотип, ссылки на главные разделы и заметная кнопка. Обычно она одинакова на всех страницах."
+en = "The strip at the top of a site: logo, links to the main sections and one prominent button. Usually the same on every page."
+
+[search]
+ru = ["верхнее меню сайта", "шапка со ссылками", "полоса сверху с логотипом", "меню прилипает при прокрутке"]
+en = ["menu at the top of the site", "header with links", "bar that sticks when scrolling"]
+
+[[parts]]
+name = "logo"
+ru = "Логотип. Обычно ведёт на главную страницу. В Bootstrap — brand."
+en = "The logo. It usually leads to the home page. Bootstrap calls it brand."
+
+[[parts]]
+name = "nav links"
+ru = "Ссылки на главные разделы. Лучше немного и короткими словами."
+en = "Links to the main sections. Keep them few and short."
+
+[[parts]]
+name = "active link"
+side = "above"
+ru = "Раздел, в котором человек сейчас. Его выделяют цветом или чертой."
+en = "The section the person is in now. Marked with a color or a line."
+
+[[parts]]
+name = "action"
+ru = "Главное действие: войти, купить, начать. Обычно это кнопка."
+en = "The main action: log in, buy, get started. Usually a button."
+
+[[options]]
+name = "sticky"
+ru = "Полоса прилипает к верху и видна при прокрутке: `position: sticky; top: 0`."
+en = "The bar sticks to the top and stays visible while scrolling: `position: sticky; top: 0`."
+
+[[options]]
+name = "static"
+ru = "Обычное поведение: полоса уезжает вверх вместе со страницей."
+en = "The default: the bar scrolls away with the page."
+
+[[options]]
+name = "height"
+ru = "Высота, например от 48 до 80 px. Sticky-полоса всё время занимает это место на экране."
+en = "Height, for example 48 to 80 px. A sticky bar takes this space all the time."
+
+[[options]]
+name = "breakpoint"
+ru = "Ширина экрана, ниже которой ссылки прячут в hamburger menu. Например, 768 px."
+en = "The screen width below which the links move into a hamburger menu. For example, 768 px."
+
+[[options]]
+name = "<nav>"
+ru = "Тег для блока со ссылками. По нему программа чтения с экрана находит навигацию."
+en = "The tag for a block of links. Screen readers use it to find the navigation."
+
+[[knobs]]
+id = "position"
+ru = "При прокрутке"
+en = "While scrolling"
+choices = ["sticky", "static"]
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 56
+min = 48
+max = 80
+
+[prompt]
+ru = "Сделай navbar высотой {height} px, position: {position}. Слева логотип, рядом ссылки на разделы, справа кнопка «Войти». Текущий раздел выдели и отметь aria-current. На узком экране убери ссылки в hamburger menu."
+en = "Build a navbar {height} px tall, position: {position}. Logo on the left, section links next to it, a “Log in” button on the right. Highlight the current section and mark it with aria-current. On narrow screens move the links into a hamburger menu."
+
+[[confused]]
+name = "header"
+ru = "Вся верхняя часть страницы. Navbar — её часть со ссылками."
+en = "The whole top part of a page. The navbar is the part with links."
+
+[[confused]]
+name = "sidebar"
+ru = "Такое же меню, но столбцом сбоку. Удобнее, когда разделов много."
+en = "The same kind of menu, but as a column on the side. Better when there are many sections."
+
+[[confused]]
+name = "bottom navigation"
+ru = "Полоса разделов внизу экрана телефона. Material Design 3 называет navigation bar именно её."
+en = "A bar of sections at the bottom of a phone screen. This is what Material Design 3 calls a navigation bar."
+
+[demo]
+html = '''
+<div class="site" tabindex="0" role="group" aria-label="Navbar demo">
+  <div class="bar" role="navigation" aria-label="Navbar">
+    <svg class="logo" data-is="logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 16l5-9 5 9z" fill="#fff"/></svg>
+    <span class="links" data-is="nav links">
+      <a href="#navbar" data-is="active link" aria-current="page">[[Цены|Prices]]</a>
+      <a href="#navbar">[[Блог|Blog]]</a>
+    </span>
+    <button type="button" class="btn" data-is="action">[[Войти|Log in]]</button>
+  </div>
+  <div class="body">
+    <p><b class="now">[[Цены|Prices]]</b>. [[Прокрутите вниз|Scroll down]]</p>
+    <span class="pic"></span><span class="line"></span><span class="pic"></span><span class="line"></span><span class="pic"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.site { height: 176px; overflow-y: auto; border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; height: var(--h); padding: 0 8px; border-bottom: 1px solid var(--border); background: #fff; }
+.logo { flex: none; width: 28px; height: 28px; border-radius: 50%; fill: var(--visual); }
+.links { display: flex; gap: 4px; margin-right: auto; border-radius: 6px; }
+a { padding: 4px; border-radius: 4px; text-decoration: none; }
+a[aria-current] { color: var(--visual); font-weight: 700; box-shadow: 0 2px 0 var(--visual); }
+.btn { padding: 0 10px; }
+.body { display: grid; gap: 12px; padding: 12px 8px; }
+'''
+js = '''
+const links = [...demo.querySelectorAll("a")];
+const button = demo.querySelector("button");
+let inside = false;
+for (const link of links) link.addEventListener("click", (event) => {
+  event.preventDefault();
+  for (const other of links) {
+    other.removeAttribute("aria-current");
+    delete other.dataset.is;
+  }
+  link.setAttribute("aria-current", "page");
+  link.dataset.is = "active link";
+  demo.querySelector(".now").replaceChildren(...link.cloneNode(true).childNodes);
+});
+button.addEventListener("click", () => {
+  inside = !inside;
+  kit.say(button, inside ? "Выйти" : "Войти", inside ? "Log out" : "Log in");
+});
+return (knobs) => {
+  demo.style.setProperty("--h", knobs.height + "px");
+  demo.querySelector(".bar").style.position = knobs.position;
+};
+'''

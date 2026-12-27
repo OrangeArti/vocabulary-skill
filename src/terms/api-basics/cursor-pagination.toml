@@ -1,0 +1,138 @@
+term = "Cursor pagination"
+level = "advanced"
+kind = "standard"
+aliases = ["keyset pagination", "cursor-based pagination"]
+sources = [
+  "https://docs.stripe.com/api/pagination",
+  "https://relay.dev/graphql/connections.htm",
+]
+
+[what]
+ru = "Длинный список отдают частями. Метка говорит, после какой записи продолжить, поэтому ничего не повторяется."
+en = "A long list is sent in portions. A marker says which record to continue after, so nothing repeats."
+
+[search]
+ru = ["загружать список по частям", "записи повторяются при прокрутке", "кнопка показать ещё", "бесконечная лента"]
+en = ["load a list in parts", "items repeat while scrolling", "load more button", "endless feed"]
+
+[[parts]]
+name = "limit"
+ru = "Сколько записей прислать за один раз."
+en = "How many records to send at once."
+
+[[parts]]
+name = "cursor"
+ru = "Метка последней полученной записи. Следующая часть начнётся сразу после неё."
+en = "A marker of the last record received. The next portion starts right after it."
+
+[[parts]]
+name = "page"
+ru = "Часть списка, которая пришла последней."
+en = "The portion of the list that came last."
+
+[[options]]
+name = "limit"
+ru = "Обычно у него есть потолок. В Stripe, например, от 1 до 100, без указания — 10."
+en = "It usually has a ceiling. At Stripe, for example, it is 1 to 100, and 10 by default."
+
+[[options]]
+name = "next_cursor"
+ru = "Метка для следующего запроса, которую сервер кладёт в ответ. В Relay она называется `endCursor`."
+en = "The marker for the next request that the server puts in the answer. Relay calls it `endCursor`."
+
+[[options]]
+name = "has_more"
+ru = "Есть ли что-то дальше: `true` или `false`. По нему прячут кнопку «Показать ещё»."
+en = "Whether there is anything left: `true` or `false`. Use it to hide the Load more button."
+
+[[options]]
+name = "opaque cursor"
+ru = "Метка в виде непонятной строки. Программа не разбирает её, а просто возвращает серверу."
+en = "A marker that looks like a random string. The program does not read it, it just hands it back."
+
+[[knobs]]
+id = "limit"
+ru = "Limit"
+en = "Limit"
+value = 3
+min = 2
+max = 5
+
+[prompt]
+ru = "Сделай cursor pagination для `GET /posts`: limit по умолчанию {limit}, максимум 100. В ответе верни `items`, `next_cursor` и `has_more`. Сортируй по дате и id, чтобы порядок был однозначным."
+en = "Add cursor pagination to `GET /posts`: default limit {limit}, maximum 100. Return `items`, `next_cursor` and `has_more`. Sort by date and id so the order is never ambiguous."
+
+[[confused]]
+name = "offset pagination"
+ru = "Пропускает заданное число записей: `offset=20`. Можно открыть сразу страницу 5, но новые записи сдвигают список, и часть приходит дважды."
+en = "Skips a given number of records: `offset=20`. You can jump to page 5, but new records shift the list and some arrive twice."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Способ показа: следующая часть грузится при прокрутке. Данные для него можно брать через cursor."
+en = "A way of showing a list: the next portion loads as you scroll. It can get its data by cursor."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="tiles"><span data-is="page">12</span></div>
+  <div class="row">
+    <button type="button" class="btn ghost more-posts">[[Показать ещё|Load more]]</button>
+    <button type="button" class="btn ghost new-post">[[Новая запись|New post]]</button>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="panel">GET /posts?<span data-is="limit"></span>&amp;<span data-is="cursor"></span></div>
+</div>
+'''
+css = '''
+.panel { padding: 8px 12px; }
+.panel span { display: inline-block; font-weight: 700; }
+.tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tiles span { width: 32px; border: 2px dashed #fff; border-radius: 6px; font-weight: 700; line-height: 28px; text-align: center; }
+.tiles .got { border: 2px solid #fff; background: #fff; color: var(--ink); }
+.tiles [data-is] { border-color: var(--point); background: var(--point); color: var(--ink); }
+.btn { padding: 0 12px; }
+.note { min-height: 48px; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+const tiles = demo.querySelector(".tiles");
+let limit = 3, posts, got, page;
+const draw = () => {
+  demo.querySelector('[data-is="limit"]').textContent = "limit=" + limit;
+  demo.querySelector('[data-is="cursor"]').textContent = "after=" + page.at(-1);
+  tiles.replaceChildren(...posts.map((id) => {
+    const tile = document.createElement("span");
+    tile.textContent = id;
+    if (page.includes(id)) tile.dataset.is = "page";
+    else if (got.includes(id)) tile.className = "got";
+    return tile;
+  }));
+};
+const start = () => {
+  posts = Array.from({ length: 12 }, (_, index) => 12 - index);
+  got = page = posts.slice(0, limit);
+  kit.say(note, "Часть загружена. Внизу следующий запрос", "One portion is loaded. The next request is below");
+  draw();
+};
+demo.querySelector(".more-posts").addEventListener("click", () => {
+  if (got.includes(1)) return start();
+  const again = posts.slice(got.length, got.length + limit).filter((id) => got.includes(id));
+  const from = posts.indexOf(page.at(-1)) + 1;
+  page = posts.slice(from, from + limit);
+  got = [...got, ...page];
+  draw();
+  if (again.length) kit.say(note, "Повторов нет. С offset снова пришли бы: " + again.join(", "), "No repeats. Offset would send again: " + again.join(", "));
+  else if (got.includes(1)) kit.say(note, "Это конец: has_more = false", "This is the end: has_more = false");
+  else kit.say(note, "Пришли записи после метки", "Records after the marker have arrived");
+});
+demo.querySelector(".new-post").addEventListener("click", () => {
+  posts.unshift(posts[0] + 1);
+  draw();
+  kit.say(note, "Список сдвинулся, а метка осталась на месте", "The list has shifted, the marker has not");
+});
+return (knobs) => {
+  limit = knobs.limit;
+  start();
+};
+'''

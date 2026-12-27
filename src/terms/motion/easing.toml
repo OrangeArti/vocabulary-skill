@@ -1,0 +1,145 @@
+term = "Easing"
+level = "base"
+kind = "standard"
+aliases = ["timing function", "easing function"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function"]
+
+[what]
+ru = "Как меняется скорость по ходу движения: разгон, торможение или ровный ход."
+en = "How speed changes during a movement: speeding up, slowing down or staying even."
+
+[search]
+ru = ["плавный разгон и торможение", "движение выглядит механически", "кривая анимации", "быстро начинается и медленно заканчивается", "движение замедляется в конце"]
+en = ["speed up and slow down", "movement looks robotic", "animation curve"]
+
+[[parts]]
+name = "curve"
+side = "above"
+ru = "Кривая движения. Где она круче, там быстрее."
+en = "The curve of the movement. Steeper means faster."
+
+[[parts]]
+name = "progress"
+ru = "Какая часть пути пройдена, снизу вверх."
+en = "How much of the way is done, from bottom to top."
+
+[[parts]]
+name = "time"
+side = "below"
+ru = "Сколько времени прошло, слева направо."
+en = "How much time has passed, from left to right."
+
+[[options]]
+name = "ease-out"
+ru = "Быстро начинает, мягко тормозит. Часто берут для того, что появляется."
+en = "Starts fast and slows down softly. Common for things that appear."
+
+[[options]]
+name = "ease-in"
+ru = "Медленно начинает, обрывается на скорости. Часто берут для того, что уходит с экрана."
+en = "Starts slowly and stops at full speed. Common for things that leave the screen."
+
+[[options]]
+name = "ease-in-out"
+ru = "Разгон и торможение. Для движения из одного места в другое."
+en = "Speeds up, then slows down. For moving from one place to another."
+
+[[options]]
+name = "linear"
+ru = "Ровная скорость. Для бесконечного вращения и полос загрузки."
+en = "Constant speed. For endless spinning and progress bars."
+
+[[options]]
+name = "ease"
+ru = "Значение по умолчанию: быстрый старт и долгое торможение."
+en = "The default: a quick start and a long slowdown."
+
+[[options]]
+name = "cubic-bezier()"
+ru = "Своя кривая из четырёх чисел: `cubic-bezier(0.42, 0, 0.58, 1)`."
+en = "Your own curve from four numbers: `cubic-bezier(0.42, 0, 0.58, 1)`."
+
+[[options]]
+name = "steps()"
+ru = "Движение рывками: `steps(4)`, как стрелка часов."
+en = "Movement in jumps: `steps(4)`, like a clock hand."
+
+[[knobs]]
+id = "easing"
+ru = "Кривая"
+en = "Curve"
+choices = ["ease-out","ease-in","ease-in-out","ease","linear"]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 1200
+min = 200
+max = 3000
+step = 100
+
+[prompt]
+ru = "Поставь анимации easing {easing} и длительность {duration} ms. Linear оставь только для бесконечных движений, например для spinner."
+en = "Give the animation {easing} easing and a duration of {duration} ms. Keep linear only for endless motion such as a spinner."
+
+[[confused]]
+name = "duration"
+ru = "Сколько времени идёт движение. Easing делит это время на быстрые и медленные участки."
+en = "How long the movement takes. Easing splits that time into fast and slow stretches."
+
+[[confused]]
+name = "spring"
+ru = "Движение по законам пружины: может проскочить цель и вернуться."
+en = "Movement that follows a spring: it may pass the target and come back."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="stand">
+  <div class="graph">
+    <span class="up" data-is="progress"></span><span class="across"></span><span class="late" data-is="time"></span>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <span class="spot" data-is="curve"></span>
+    <span class="run"><span class="dot"></span></span>
+  </div>
+  <div class="track"><span class="ball"></span></div>
+  </div>
+  <button type="button" class="btn ghost">[[Запустить|Play]]</button>
+</div>
+'''
+css = '''
+.stand { display: grid; grid-template-columns: 1fr 32px; gap: 24px; margin: 8px 0 12px 8px; }
+.graph { position: relative; height: 120px; }
+svg { display: block; width: 100%; height: 100%; }
+.up, .across { position: absolute; left: 0; bottom: 0; background: #9db1f5; }
+.up { width: 2px; height: 100%; }
+.across { width: 100%; height: 2px; }
+.late { position: absolute; left: 70%; bottom: 0; width: 30%; height: 2px; }
+.spot { position: absolute; left: calc(var(--x) * 1% - 7px); bottom: calc(var(--y) * 1% - 7px); width: 14px; height: 14px; border-radius: 50%; }
+.run { position: absolute; left: 0; bottom: 0; height: 100%; }
+.dot { position: absolute; left: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ffb4a8; }
+.track { position: relative; margin: -8px 0; border-radius: 99px; background: #16308f; }
+.ball { position: absolute; left: 0; bottom: 0; width: 32px; height: 32px; border-radius: 50%; background: #ffb4a8; }
+.btn { justify-self: start; }
+'''
+js = '''
+const CURVES = { "ease-out": [0, 0, 0.58, 1], "ease-in": [0.42, 0, 1, 1], "ease-in-out": [0.42, 0, 0.58, 1], ease: [0.25, 0.1, 0.25, 1], linear: [0, 0, 1, 1] };
+let set;
+const play = () => {
+  const options = { duration: kit.calm.matches ? 0 : set.duration, fill: "both" };
+  demo.querySelector(".run").animate({ left: ["0%", "100%"] }, options);
+  demo.querySelector(".dot").animate({ bottom: ["-7px", "calc(100% - 7px)"] }, { ...options, easing: set.easing });
+  demo.querySelector(".ball").animate({ bottom: ["0%", "calc(100% - 32px)"] }, { ...options, easing: set.easing });
+};
+demo.querySelector("button").addEventListener("click", play);
+return (knobs) => {
+  set = knobs;
+  const [x1, y1, x2, y2] = CURVES[knobs.easing].map((value) => value * 100);
+  demo.querySelector("path").setAttribute("d", "M0 100 C" + [x1, 100 - y1, x2, 100 - y2, 100, 0].join(" "));
+  // Середина кривой Безье: туда показывает метка
+  demo.style.setProperty("--x", (3 * x1 + 3 * x2 + 100) / 8);
+  demo.style.setProperty("--y", (3 * y1 + 3 * y2 + 100) / 8);
+};
+'''

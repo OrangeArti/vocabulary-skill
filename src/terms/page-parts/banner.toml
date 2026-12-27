@@ -1,0 +1,137 @@
+term = "Banner"
+level = "base"
+kind = "standard"
+aliases = ["announcement bar", "notification banner"]
+sources = [
+  "https://atlassian.design/components/banner/usage",
+  "https://design-system.service.gov.uk/components/notification-banner/",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role",
+]
+
+[what]
+ru = "Полоса с важным сообщением для всех, обычно на самом верху. Сдвигает страницу вниз, а не закрывает её."
+en = "A strip with an important message for everyone, usually at the very top. It pushes the page down instead of covering it."
+
+[search]
+ru = ["полоска с объявлением сверху", "предупредить всех о работах на сайте", "плашка про скидку над шапкой"]
+en = ["announcement strip at the top", "warn everyone about maintenance", "sale notice above the header"]
+
+[[parts]]
+name = "icon"
+ru = "Значок подсказывает тон: новость, предупреждение, ошибка. Одного цвета для этого мало."
+en = "The icon hints at the tone: news, warning, error. Color alone is not enough."
+
+[[parts]]
+name = "message"
+ru = "Одна короткая фраза: что случилось и что это значит для человека."
+en = "One short phrase: what happened and what it means for the reader."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Ссылка или кнопка: узнать подробности или исправить."
+en = "A link or button to learn more or fix the problem."
+
+[[parts]]
+name = "close button"
+ru = "Крестик. Если баннер закрыли, снова его показывать не надо. У важных предупреждений крестика может не быть."
+en = "The cross. Once closed, the banner should not come back. Critical warnings may have no cross at all."
+
+[[options]]
+name = "info"
+ru = "Новость или объявление. Спокойный цвет."
+en = "News or an announcement. A calm color."
+
+[[options]]
+name = "warning"
+ru = "Скоро будет проблема: работы на сервере, заканчивается оплата."
+en = "Trouble is coming: server maintenance, a plan about to end."
+
+[[options]]
+name = "error"
+ru = "Уже не работает. Такой баннер часто нельзя закрыть, пока проблему не решат."
+en = "Something is broken now. Often it cannot be closed until the problem is solved."
+
+[[options]]
+name = "cookie banner"
+ru = "Отдельный вид: спрашивает согласие на cookie. Часто стоит внизу экрана."
+en = "A separate kind that asks for consent to cookies. It often sits at the bottom of the screen."
+
+[[knobs]]
+id = "tone"
+ru = "Тон"
+en = "Tone"
+choices = ["warning", "info", "error"]
+
+[prompt]
+ru = "Добавь над шапкой banner, тон {tone}: иконка, одна фраза, кнопка «Подробнее» и крестик. Баннер сдвигает страницу вниз. Если его закрыли, запомни это и больше не показывай."
+en = "Add a banner above the header, tone {tone}: an icon, one phrase, a Details button and a close button. It pushes the page down. Once closed, remember that and do not show it again."
+
+[[confused]]
+name = "toast"
+ru = "Маленькое сообщение поверх страницы в ответ на действие. Само исчезает через несколько секунд."
+en = "A small message over the page in reply to an action. It goes away by itself after a few seconds."
+
+[[confused]]
+name = "hero"
+ru = "Большой первый блок страницы. Его тоже иногда зовут баннером."
+en = "The large first section of a page. Some people call it a banner too."
+
+[[confused]]
+name = "role=\"banner\""
+ru = "В коде доступности это слово значит другое: шапку сайта, то есть `<header>`."
+en = "In accessibility code the word means something else: the site header, `<header>`."
+
+[demo]
+html = '''
+<div class="site">
+  <div class="strip" data-tone="warning">
+    <span class="mark" data-is="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.01"/></svg></span>
+    <div class="text">
+      <p data-is="message">[[Ночью сайт закрыт|The site is down tonight]]</p>
+      <p class="extra" hidden>[[С 2:00 до 4:00. Заказы сохранятся.|From 2 to 4 am. Your orders are safe.]]</p>
+      <button type="button" class="act" data-is="action" aria-expanded="false">[[Подробнее|Details]]</button>
+    </div>
+    <button type="button" class="close" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="body">
+    <b>Luma</b>
+    <span class="pic"></span>
+    <span class="line"></span>
+    <button type="button" class="btn ghost" hidden>[[Показать снова|Show again]]</button>
+  </div>
+</div>
+'''
+css = '''
+.site { height: 184px; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); }
+.strip { display: flex; align-items: start; gap: 8px; padding: 10px; background: var(--back); line-height: 24px; }
+.strip[data-tone="warning"] { --back: #ffe08a; }
+.strip[data-tone="info"] { --back: #cfe0ff; }
+.strip[data-tone="error"] { --back: #ffc9bf; }
+.mark { display: grid; flex: none; }
+.text { flex: 1; min-width: 0; font-weight: 600; }
+.extra { font-weight: 400; }
+.act { min-height: 24px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.close { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; }
+.body { display: grid; justify-items: start; gap: 10px; padding: 10px; }
+.pic { height: 48px; }
+'''
+js = '''
+const strip = demo.querySelector(".strip");
+const act = demo.querySelector(".act");
+const close = demo.querySelector(".close");
+const again = demo.querySelector(".btn");
+act.addEventListener("click", () => {
+  const extra = demo.querySelector(".extra");
+  extra.hidden = !extra.hidden;
+  act.setAttribute("aria-expanded", !extra.hidden);
+});
+const show = (open) => {
+  strip.hidden = !open;
+  again.hidden = open;
+  (open ? close : again).focus();
+};
+close.addEventListener("click", () => show(false));
+again.addEventListener("click", () => show(true));
+return (knobs) => { strip.dataset.tone = knobs.tone; };
+'''

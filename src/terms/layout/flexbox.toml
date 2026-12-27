@@ -1,0 +1,129 @@
+term = "Flexbox"
+level = "base"
+kind = "standard"
+aliases = ["flex", "flexible box layout"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"]
+
+[what]
+ru = "Способ выстроить элементы вдоль одной линии, в ряд или в столбик, и распределить между ними свободное место."
+en = "A way to line items up in one direction, in a row or a column, and share out the free space."
+
+[search]
+ru = ["поставить элементы в ряд", "прижать кнопку вправо", "распределить место между элементами"]
+en = ["put items in a row", "push a button to the right"]
+
+[[parts]]
+name = "main axis"
+side = "above"
+ru = "Главная ось: вдоль неё стоят элементы. За неё отвечает `justify-content`."
+en = "The main axis: items line up along it. Controlled by `justify-content`."
+
+[[parts]]
+name = "cross axis"
+side = "above"
+ru = "Поперечная ось. Выравнивание по ней задаёт `align-items`."
+en = "The cross axis. `align-items` sets alignment along it."
+
+[[parts]]
+name = "flex container"
+side = "below"
+ru = "Родитель с `display: flex`."
+en = "The parent with `display: flex`."
+
+[[parts]]
+name = "flex item"
+side = "above"
+ru = "Прямой потомок контейнера. Может растягиваться и сжиматься."
+en = "A direct child of the container. It can grow and shrink."
+
+[[options]]
+name = "justify-content"
+ru = "Место вдоль главной оси: `flex-start`, `center`, `space-between`."
+en = "Spacing along the main axis: `flex-start`, `center`, `space-between`."
+
+[[options]]
+name = "align-items"
+ru = "Выравнивание поперёк: `stretch` (по умолчанию), `center`, `flex-start`."
+en = "Alignment across: `stretch` (the default), `center`, `flex-start`."
+
+[[options]]
+name = "flex-direction"
+ru = "Куда идёт главная ось: `row` или `column`."
+en = "Where the main axis goes: `row` or `column`."
+
+[[options]]
+name = "flex-wrap"
+ru = "Перенос на новую строку, если не хватает места: `wrap`."
+en = "Moves items to a new line when space runs out: `wrap`."
+
+[[options]]
+name = "flex: 1"
+ru = "Элемент забирает свободное место."
+en = "The item takes up the free space."
+
+[[knobs]]
+id = "justify"
+ru = "Justify-content"
+en = "Justify-content"
+choices = ["space-between", "flex-start", "center", "flex-end"]
+
+[[knobs]]
+id = "align"
+ru = "Align-items"
+en = "Align-items"
+choices = ["center", "stretch", "flex-start", "flex-end"]
+
+[[knobs]]
+id = "direction"
+ru = "Flex-direction"
+en = "Flex-direction"
+choices = ["row", "column"]
+
+[prompt]
+ru = "Выстрой элементы через flexbox: flex-direction: {direction}, justify-content: {justify}, align-items: {align}, gap 8 px. Если места мало, переноси на новую строку."
+en = "Line the items up with flexbox: flex-direction: {direction}, justify-content: {justify}, align-items: {align}, gap 8 px. Wrap to a new line when space is tight."
+
+[[confused]]
+name = "grid"
+ru = "Держит колонки и ряды одновременно. Flexbox выстраивает элементы по одной линии."
+en = "Controls columns and rows together. Flexbox arranges items one line at a time."
+
+[[confused]]
+name = "float"
+ru = "Старый приём: текст обтекает картинку. Для раскладки его больше не берут."
+en = "An older tool for wrapping text around an image. No longer used for layout."
+
+[demo]
+html = '''
+<div class="scene">
+  <span class="axis across" data-is="main axis"></span>
+  <span class="axis down" data-is="cross axis"></span>
+  <div class="flex" data-is="flex container">
+    <span class="item a" data-is="flex item">1</span><span class="item b">2</span><span class="item c">3</span>
+  </div>
+</div>
+'''
+css = '''
+.scene { display: grid; grid-template: 12px 144px / 12px 1fr; gap: 6px; }
+.across { grid-column: 2; align-self: center; height: 2px; }
+.down { grid-row: 2; justify-self: center; width: 2px; }
+.axis { position: relative; background: #fff; }
+.axis::after { content: ""; position: absolute; width: 10px; height: 10px; border: solid #fff; border-width: 2px 2px 0 0; }
+.across::after { right: 4px; top: -4px; rotate: 45deg; }
+.down::after { bottom: 4px; left: -4px; rotate: 135deg; }
+.flex { grid-area: 2 / 2; display: flex; gap: 8px; padding: 4px; border: 2px dashed #fff; border-radius: 8px; }
+.item { border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; text-align: center; }
+.a { padding: 4px 14px; }
+.b { padding: 12px 24px; }
+.c { padding: 0 8px; }
+'''
+js = '''
+const flex = demo.querySelector(".flex");
+const [across, down] = demo.querySelectorAll(".axis");
+return ({ justify, align, direction }) => {
+  Object.assign(flex.style, { justifyContent: justify, alignItems: align, flexDirection: direction });
+  const row = direction === "row";
+  across.dataset.is = row ? "main axis" : "cross axis";
+  down.dataset.is = row ? "cross axis" : "main axis";
+};
+'''

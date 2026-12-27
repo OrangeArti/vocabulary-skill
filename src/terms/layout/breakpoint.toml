@@ -1,0 +1,138 @@
+term = "Breakpoint"
+level = "base"
+kind = "standard"
+aliases = ["media query breakpoint"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+  "https://getbootstrap.com/docs/5.3/layout/breakpoints/",
+  "https://tailwindcss.com/docs/responsive-design",
+]
+
+[what]
+ru = "Ширина экрана, на которой меняется раскладка. Например, одна колонка на телефоне превращается в три на компьютере."
+en = "The screen width where the layout changes. For example, one column on a phone becomes three on a computer."
+
+[search]
+ru = ["другая раскладка на телефоне", "когда колонки перестраиваются", "адаптивная вёрстка", "версия для мобильных"]
+en = ["different layout on mobile", "responsive columns"]
+
+[[parts]]
+name = "viewport width"
+side = "above"
+ru = "Текущая ширина окна браузера."
+en = "The current width of the browser window."
+
+[[parts]]
+name = "breakpoint"
+side = "above"
+ru = "Граница. По одну сторону одна раскладка, по другую — другая."
+en = "The border. One layout on one side, another layout on the other."
+
+[[parts]]
+name = "layout"
+side = "below"
+ru = "То, что перестраивается: число колонок, меню, размер отступов."
+en = "What gets rearranged: the number of columns, the menu, the spacing."
+
+[[options]]
+name = "Tailwind CSS"
+ru = "`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px."
+en = "`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536 px."
+
+[[options]]
+name = "Bootstrap"
+ru = "`sm` 576, `md` 768, `lg` 992, `xl` 1200, `xxl` 1400 px."
+en = "`sm` 576, `md` 768, `lg` 992, `xl` 1200, `xxl` 1400 px."
+
+[[options]]
+name = "@media"
+ru = "Правило CSS для границы: `@media (width >= 768px)`."
+en = "The CSS rule for the border: `@media (width >= 768px)`."
+
+[[options]]
+name = "mobile first"
+ru = "Сначала пишут стили для узкого экрана, потом добавляют правила для широких."
+en = "Styles for the narrow screen come first, then rules for wider ones are added."
+
+[[knobs]]
+id = "border"
+ru = "Breakpoint"
+en = "Breakpoint"
+unit = "px"
+value = 768
+min = 480
+max = 1280
+step = 16
+
+[[knobs]]
+id = "columns"
+ru = "Колонки после"
+en = "Columns after"
+value = 3
+min = 2
+max = 4
+
+[prompt]
+ru = "Сделай раскладку адаптивной, mobile first: до {border} px одна колонка, от {border} px число колонок {columns}. Проверь ширину чуть меньше и чуть больше границы."
+en = "Make the layout responsive, mobile first: one column below {border} px, {columns} columns from {border} px up. Check widths just below and just above the border."
+
+[[confused]]
+name = "container query"
+ru = "Смотрит на ширину блока, в котором стоит элемент, а не окна. Подходит для карточек, которые стоят в разных местах."
+en = "Looks at the width of the box around the element, not the window. Good for cards used in different places."
+
+[[confused]]
+name = "breakpoint (debug)"
+ru = "В отладчике — строка кода, на которой программа остановится."
+en = "In a debugger, a line of code where the program pauses."
+
+[demo]
+html = '''
+<div class="track">
+  <label class="hidden" for="breakpoint-width">[[Ширина окна|Window width]]</label>
+  <input type="range" id="breakpoint-width" min="320" max="1440" step="8" value="1040">
+  <span class="flag" data-is="breakpoint"></span>
+  <span class="spot" data-is="viewport width"></span>
+</div>
+<p class="note" role="status"></p>
+<div class="screen" data-is="layout">
+  <span class="line"></span>
+  <div class="tiles"></div>
+</div>
+'''
+css = '''
+.track { position: relative; height: 32px; margin-bottom: 4px; }
+input { appearance: none; position: absolute; inset: 0; width: 100%; height: 32px; margin: 0; background: linear-gradient(#9db1f5, #9db1f5) center / 100% 4px no-repeat; cursor: grab; }
+input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; }
+.flag, .spot { position: absolute; translate: -50%; pointer-events: none; }
+.flag { left: calc(12px + var(--mark) * (100% - 24px)); top: 0; width: 4px; height: 32px; border-radius: 2px; background: #fff; }
+.spot { left: calc(12px + var(--at) * (100% - 24px)); top: 4px; width: 24px; height: 24px; border-radius: 50%; }
+.screen { display: grid; grid-template-rows: auto 1fr; gap: 8px; width: var(--width); height: 124px; margin: 8px auto 0; padding: 8px; border-radius: 8px; background: #fff; }
+.tiles { display: grid; grid-auto-flow: row; grid-auto-rows: 1fr; gap: 6px; }
+.tiles.wide { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.tiles span { border-radius: 4px; background: #b9c5e6; }
+.note { text-align: center; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const tiles = demo.querySelector(".tiles");
+const note = demo.querySelector(".note");
+const share = (width) => (width - 320) / 1120;
+let border = 768, columns = 3;
+const draw = () => {
+  const width = Number(input.value);
+  const wide = width >= border;
+  demo.style.setProperty("--at", share(width));
+  demo.style.setProperty("--mark", share(border));
+  demo.style.setProperty("--width", width / 14.4 + "%");
+  tiles.classList.toggle("wide", wide);
+  tiles.replaceChildren(...Array.from({ length: columns }, () => document.createElement("span")));
+  kit.say(note, "Окно " + width + " px, колонок: " + (wide ? columns : 1), "Window " + width + " px, columns: " + (wide ? columns : 1));
+};
+input.addEventListener("input", draw);
+return (knobs) => {
+  ({ border, columns } = knobs);
+  draw();
+};
+'''

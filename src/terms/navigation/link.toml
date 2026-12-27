@@ -1,0 +1,137 @@
+term = "Link"
+level = "base"
+kind = "standard"
+aliases = ["hyperlink", "anchor"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+  "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+]
+
+[what]
+ru = "Текст или картинка, по нажатию на которые открывается другой адрес: страница, место на этой же странице, письмо."
+en = "Text or an image that opens another address when clicked: a page, a place on the same page, an email."
+
+[search]
+ru = ["ссылка", "подчёркнутый текст, который куда-то ведёт", "переход на другую страницу", "якорь на странице"]
+en = ["underlined text you can click", "go to another page", "jump to a place on the page"]
+
+[[parts]]
+name = "link text"
+ru = "Слова, на которые нажимают. По ним должно быть понятно, куда ведёт ссылка."
+en = "The words you click. They should tell where the link leads."
+
+[[parts]]
+name = "underline"
+side = "below"
+ru = "Подчёркивание. Помогает отличить ссылку от текста не только по цвету."
+en = "The underline. It sets the link apart from text by more than color."
+
+[[parts]]
+name = "href"
+side = "above"
+ru = "Адрес, на который ведёт ссылка. Атрибут тега `<a>`."
+en = "The address the link leads to. An attribute of the `<a>` tag."
+
+[[options]]
+name = "/prices"
+ru = "Страница этого же сайта."
+en = "A page of the same site."
+
+[[options]]
+name = "#faq"
+ru = "Якорь: место на странице, элемент с `id=\"faq\"`."
+en = "An anchor: a place on the page, the element with `id=\"faq\"`."
+
+[[options]]
+name = "mailto:, tel:"
+ru = "Открывает новое письмо или звонок."
+en = "Opens a new email or a phone call."
+
+[[options]]
+name = "target=\"_blank\""
+ru = "Открывает в новой вкладке. Об этом стоит предупредить, например иконкой."
+en = "Opens in a new tab. Tell people about it, for example with an icon."
+
+[[options]]
+name = "download"
+ru = "Скачивает файл вместо перехода. Работает для файлов с того же сайта."
+en = "Downloads a file instead of opening it. Works for files from the same site."
+
+[[options]]
+name = "states"
+ru = "Состояния: `:hover` под курсором, `:focus-visible` с клавиатуры, `:visited` уже открывали."
+en = "States: `:hover` under the pointer, `:focus-visible` from the keyboard, `:visited` opened before."
+
+[[knobs]]
+id = "offset"
+ru = "Отступ underline"
+en = "Underline offset"
+unit = "px"
+value = 4
+min = 0
+max = 8
+
+[[knobs]]
+id = "thickness"
+ru = "Толщина underline"
+en = "Underline thickness"
+unit = "px"
+value = 2
+min = 1
+max = 4
+
+[prompt]
+ru = "Оформи ссылки в тексте: цвет акцента, text-underline-offset {offset} px, text-decoration-thickness {thickness} px, заметные hover и focus-visible. Вместо «подробнее» пиши, куда ведёт ссылка. Если она открывается в новой вкладке, добавь иконку."
+en = "Style links in text: accent color, text-underline-offset {offset} px, text-decoration-thickness {thickness} px, clear hover and focus-visible states. Instead of “read more” say where the link leads. If it opens in a new tab, add an icon."
+
+[[confused]]
+name = "button"
+ru = "Кнопка что-то делает: сохраняет, удаляет. Ссылка куда-то ведёт."
+en = "A button does something: saves, deletes. A link takes you somewhere."
+
+[[confused]]
+name = "<link>"
+ru = "Тег в `<head>`, который подключает стили и иконки. На странице его не видно."
+en = "A tag in `<head>` that loads styles and icons. It is not visible on the page."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="address"><code class="where" data-is="href">/prices</code> <span class="note" role="status"></span></p>
+  <p>[[Вот|Here are]] <a href="#link" data-to="/prices" data-is="link text">[[наши цены|our prices]]</a></p>
+  <p>[[Вопросы?|Questions?]] <a href="#link" data-to="#faq">[[Есть ответы|Read the answers]]</a></p>
+  <p>[[Или просто|Or simply]] <a href="#link" data-to="mailto:hi@bread">[[напишите нам|write to us]]<span class="under" data-is="underline"></span></a></p>
+</div>
+'''
+css = '''
+.panel { padding: 0 0 12px; overflow: hidden; font-size: 1.125rem; line-height: 2; }
+.panel p { padding: 0 16px; }
+.panel .address { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; background: var(--surface); font-size: 1rem; line-height: 40px; }
+a { position: relative; white-space: nowrap; border-radius: 3px; color: var(--visual); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: var(--thick); text-underline-offset: var(--gap); }
+a:hover { background: #dfe5f9; }
+a.visited { color: var(--logic); }
+.under { position: absolute; inset: calc(100% - 6px) 0 auto; height: 10px; pointer-events: none; }
+'''
+js = '''
+const where = demo.querySelector(".where");
+const RESULT = [
+  ["другая страница", "another page"],
+  ["место ниже", "a place below"],
+  ["письмо", "an email"],
+];
+demo.querySelectorAll("a").forEach((link, index) => {
+  const show = () => { where.textContent = link.dataset.to; };
+  link.addEventListener("pointerenter", show);
+  link.addEventListener("focus", show);
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    show();
+    link.classList.add("visited");
+    kit.say(demo.querySelector(".note"), ...RESULT[index]);
+  });
+});
+return (knobs) => {
+  demo.style.setProperty("--gap", knobs.offset + "px");
+  demo.style.setProperty("--thick", knobs.thickness + "px");
+};
+'''

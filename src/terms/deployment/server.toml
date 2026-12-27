@@ -1,0 +1,125 @@
+term = "Server"
+level = "base"
+kind = "standard"
+sources = ["https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"]
+
+[what]
+ru = "Компьютер, который всегда включён и отвечает на запросы. На нём работает программа вашего сайта."
+en = "A computer that is always on and answers requests. The program behind your site runs on it."
+
+[search]
+ru = ["где лежит сайт", "компьютер, на котором работает сайт", "чтобы сайт работал, когда ноутбук выключен", "сайт не отвечает"]
+en = ["computer that runs my site", "where the site lives", "keep the site up when my laptop is off"]
+
+[[parts]]
+name = "client"
+ru = "Тот, кто спрашивает: браузер, приложение или другая программа."
+en = "The one who asks: a browser, an app or another program."
+
+[[parts]]
+name = "server"
+ru = "Сам компьютер. Свой, арендованный целиком или его часть."
+en = "The computer itself. Your own, a rented one or a share of one."
+
+[[parts]]
+name = "process"
+ru = "Запущенная программа, которая ждёт запросов. Она может упасть, даже если компьютер работает."
+en = "The running program that waits for requests. It can crash while the computer keeps running."
+
+[[options]]
+name = "VPS"
+ru = "Виртуальный сервер: часть мощного компьютера в аренду. Систему и программы настраиваете сами."
+en = "A virtual server: a rented share of a powerful computer. You set up the system and programs yourself."
+
+[[options]]
+name = "managed platform"
+ru = "Вы отдаёте код, а площадка сама запускает его и следит за системой. Другое название: PaaS."
+en = "You hand over the code, the platform runs it and looks after the system. Also called PaaS."
+
+[[options]]
+name = "serverless"
+ru = "Код запускается только на время запроса. Серверы есть, но ими занимается площадка."
+en = "Code runs only while a request is handled. Servers exist, but the platform takes care of them."
+
+[[options]]
+name = "CPU, RAM"
+ru = "Мощность: число ядер и память. Например, 2 vCPU и 4 GB."
+en = "Power: number of cores and memory. For example, 2 vCPU and 4 GB."
+
+[[options]]
+name = "region"
+ru = "Где стоит сервер. Чем ближе к людям, тем быстрее приходит ответ."
+en = "Where the server is located. The closer to your users, the faster the answer."
+
+[prompt]
+ru = "Разверни приложение на VPS с Ubuntu. Программа должна сама запускаться после сбоя и после перезагрузки сервера. Для сайта открой порты 80 и 443, вход по SSH оставь только по ключу."
+en = "Deploy the app to a VPS with Ubuntu. The program must restart by itself after a crash and after a server reboot. Open ports 80 and 443 for the site and allow SSH by key only."
+
+[[confused]]
+name = "hosting"
+ru = "Услуга: вам сдают место на сервере и помогают его обслуживать."
+en = "A service: someone rents you space on a server and helps to run it."
+
+[[confused]]
+name = "backend"
+ru = "Код, который работает на сервере, а не сам компьютер."
+en = "The code that runs on a server, not the computer itself."
+
+[[confused]]
+name = "localhost"
+ru = "Ваш собственный компьютер в роли сервера. Другие люди его не видят."
+en = "Your own computer acting as a server. Other people cannot see it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="client">[[Браузер|Browser]]</div>
+    <div class="node machine" data-is="server">
+      <span class="lamp"></span> [[Сервер|Server]]
+      <span class="program" data-is="process">[[Программа|Program]]</span>
+    </div>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" class="power" checked> [[Питание|Power]]</label>
+    <label><input type="checkbox" class="started" checked> [[Программа|Program]]</label>
+  </div>
+  <button type="button" class="btn ghost">[[Открыть сайт|Open the site]]</button>
+  <p class="note" role="status">[[Сервер ждёт запросов|The server waits for requests]]</p>
+</div>
+'''
+css = '''
+.net { margin-bottom: 8px; }
+.machine { min-width: 128px; border-bottom: 6px solid #9fb0ab; }
+.lamp { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #12a150; }
+.program { display: block; margin-top: 8px; padding: 8px 4px; border: 2px solid var(--ink); border-radius: 6px; }
+.machine.off { background: #b9c4c0; }
+.off .lamp { background: var(--ink); }
+.program.off, .machine.off .program { border-style: dashed; background: none; text-decoration: line-through; }
+.row { gap: 8px 24px; }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const [client, server] = demo.querySelectorAll(".node");
+const power = demo.querySelector(".power");
+const started = demo.querySelector(".started");
+const note = demo.querySelector(".note");
+const draw = () => {
+  server.classList.toggle("off", !power.checked);
+  demo.querySelector(".program").classList.toggle("off", !started.checked);
+};
+power.addEventListener("input", draw);
+started.addEventListener("input", draw);
+kit.run(demo.querySelector("button"), async () => {
+  kit.say(note, "Запрос отправлен", "Request sent");
+  await kit.send(client, server, "GET /");
+  if (!power.checked) return kit.say(note, "Тишина: компьютер выключен", "Silence: the computer is off");
+  if (!started.checked) {
+    await kit.send(server, client, "отказ", "refused", "bad");
+    return kit.say(note, "Компьютер включён, но отвечать некому", "The computer is on, but nothing answers");
+  }
+  await kit.send(server, client, "200 OK");
+  kit.say(note, "Страница открылась", "The page opened");
+});
+'''

@@ -1,0 +1,113 @@
+term = "Proximity"
+level = "base"
+kind = "heuristic"
+aliases = ["law of proximity", "proximity principle"]
+sources = ["https://www.nngroup.com/articles/gestalt-proximity/", "https://lawsofux.com/law-of-proximity/"]
+
+[what]
+ru = "То, что стоит рядом, кажется связанным. Поэтому подпись ставят ближе к своему полю, чем к соседнему."
+en = "Things placed close together look related. That is why a label sits closer to its own field than to the next one."
+
+[search]
+ru = ["непонятно, к какому полю подпись", "всё слиплось в кучу", "сгруппировать отступами", "закон близости"]
+en = ["group things with spacing", "everything blends together", "which label belongs to which field"]
+
+[[parts]]
+name = "group"
+ru = "Группа: подпись и её поле. Рамка не нужна, хватает расстояния."
+en = "A group: a label and its field. No border needed, spacing is enough."
+
+[[parts]]
+name = "inner gap"
+side = "above"
+ru = "Отступ внутри группы. Самый маленький."
+en = "The gap inside a group. The smallest one."
+
+[[parts]]
+name = "outer gap"
+side = "below"
+ru = "Отступ между группами. Заметно больше внутреннего."
+en = "The gap between groups. Clearly larger than the inner one."
+
+[[options]]
+name = "inner gap"
+ru = "Например, 4 или 8 px между подписью и полем."
+en = "For example, 4 or 8 px between a label and its field."
+
+[[options]]
+name = "outer gap"
+ru = "Часто берут хотя бы вдвое больше внутреннего: 16 или 24 px."
+en = "Often at least twice the inner gap: 16 or 24 px."
+
+[[options]]
+name = "heading"
+ru = "Заголовок ставят ближе к своему тексту, чем к предыдущему."
+en = "A heading sits closer to its own text than to the text before it."
+
+[[options]]
+name = "separation"
+ru = "Обратный приём: отодвиньте элемент, и он станет отдельным. Например, поиск рядом с меню."
+en = "The reverse trick: move an item away and it reads as separate. Search next to a menu, for example."
+
+[[knobs]]
+id = "inner"
+ru = "Внутри группы"
+en = "Inside a group"
+unit = "px"
+value = 4
+min = 2
+max = 28
+
+[[knobs]]
+id = "outer"
+ru = "Между группами"
+en = "Between groups"
+unit = "px"
+value = 28
+min = 2
+max = 28
+
+[prompt]
+ru = "Сгруппируй поля формы отступами: {inner} px между подписью и её полем, {outer} px между соседними полями. Рамки и линии не добавляй."
+en = "Group the form fields with spacing: {inner} px between a label and its field, {outer} px between fields. Do not add borders or lines."
+
+[[confused]]
+name = "similarity"
+ru = "Тоже объединяет элементы, но одинаковым видом, а не расстоянием. Если они спорят, близость обычно сильнее."
+en = "Also ties items together, but by look and not by distance. When the two compete, proximity usually wins."
+
+[[confused]]
+name = "common region"
+ru = "Группа получается из-за общей рамки или фона, как у карточки."
+en = "A group formed by a shared border or background, as in a card."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel form">
+    <div class="group" data-is="group"><b>[[Имя|Name]]</b><i data-is="inner gap"></i><span class="input"></span></div>
+    <i></i>
+    <div class="group"><b>[[Почта|Email]]</b><i></i><span class="input"></span></div>
+    <i data-is="outer gap"></i>
+    <div class="group"><b>[[Город|City]]</b><i></i><span class="input"></span></div>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+b { display: block; line-height: 18px; font-size: 0.9375rem; }
+i { display: block; width: 30%; height: var(--outer); margin-left: auto; }
+.group { border-radius: 4px; }
+.group i { height: var(--inner); }
+/* Поле короче формы: справа остаётся место для выносок */
+.input { display: block; width: 80%; height: 22px; border: 1px solid var(--border); border-radius: 5px; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ inner, outer }) => {
+  demo.style.setProperty("--inner", inner + "px");
+  demo.style.setProperty("--outer", outer + "px");
+  if (outer >= inner * 1.5) kit.say(note, "Видно, где чья подпись", "Each label has its field");
+  else kit.say(note, "Чья подпись «Почта»?", "Whose label is “Email”?");
+};
+'''

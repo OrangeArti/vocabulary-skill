@@ -1,0 +1,135 @@
+term = "Minimalism"
+level = "base"
+kind = "standard"
+aliases = ["minimalist design"]
+sources = ["https://www.nngroup.com/articles/characteristics-minimalism/"]
+
+[what]
+ru = "Стиль, где на экране оставляют только необходимое: много пустого места, мало цветов, одно главное действие."
+en = "A style that keeps only what is needed on the screen: lots of empty space, few colors, one main action."
+
+[search]
+ru = ["чистый дизайн без лишнего", "много воздуха", "убрать всё лишнее", "простой белый сайт"]
+en = ["clean design", "lots of white space", "remove the clutter"]
+
+[[parts]]
+name = "whitespace"
+ru = "Пустое место вокруг содержимого. Оно не «пропадает», а отделяет главное. Другое название: negative space."
+en = "Empty space around the content. It is not wasted: it sets the main thing apart. Also called negative space."
+
+[[parts]]
+name = "focal point"
+ru = "Одно место, куда взгляд попадает первым."
+en = "The one place the eye goes first."
+
+[[parts]]
+name = "accent color"
+side = "below"
+ru = "Единственный яркий цвет. Им отмечают только главное действие."
+en = "The only bright color. It marks the main action and nothing else."
+
+[[options]]
+name = "limited palette"
+ru = "Оттенки одного цвета, часто серого, и не больше двух акцентов. NN/g изучила 112 минималистичных сайтов в 2015 году: так устроены 95%."
+en = "Shades of one color, often gray, plus two accents at most. NN/g studied 112 minimalist sites in 2015, and 95% of them did this."
+
+[[options]]
+name = "negative space"
+ru = "Крупные отступы. Внутри блока часто берут от `24px`, между разделами от `96px`."
+en = "Large gaps. Often `24px` or more inside a block and `96px` or more between sections."
+
+[[options]]
+name = "bold typography"
+ru = "Крупный или жирный заголовок вместо картинок и украшений."
+en = "A large or heavy headline in place of pictures and decoration."
+
+[[options]]
+name = "best for"
+ru = "Витрина одного товара, портфолио, приложение с одной задачей."
+en = "A page for one product, a portfolio, an app with one job."
+
+[[options]]
+name = "risk"
+ru = "Вместе с лишним легко убрать нужное: подписи, меню, подсказки."
+en = "It is easy to remove useful things too: labels, menus, hints."
+
+[[knobs]]
+id = "space"
+ru = "Пустое место"
+en = "Whitespace"
+unit = "px"
+value = 32
+min = 8
+max = 56
+
+[prompt]
+ru = "Сделай страницу товара в стиле minimalism: whitespace вокруг содержимого {space} px, белый фон, один accent color только на главной кнопке. Убери рамки, тени и второстепенные кнопки, но оставь подписи и меню видимыми."
+en = "Design the product page in a minimalist style: {space} px of whitespace around the content, white background, one accent color on the main button only. Remove borders, shadows and secondary buttons, but keep labels and the menu visible."
+
+[[confused]]
+name = "flat design"
+ru = "Про то, как нарисованы детали: без теней и объёма. Минимализм — про то, сколько их."
+en = "About how elements are drawn: no shadows or depth. Minimalism is about how many there are."
+
+[[confused]]
+name = "Swiss style"
+ru = "Тоже сдержанный, но строится на видимом порядке: сетка, крупный гротеск, выравнивание влево."
+en = "Also restrained, but built on visible order: a grid, large sans serif type, left alignment."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shop">
+  <span class="air" data-is="whitespace"></span>
+  <div class="info">
+    <p class="extra sale">[[Скидка 20% только сегодня!|20% off today only!]]</p>
+    <p class="big">[[Лампа Ода|Oda lamp]]</p>
+    <p class="extra stars">[[Рейтинг 4,8 из 5, 312 отзывов|Rated 4.8 of 5, 312 reviews]]</p>
+    <div class="row">
+      <button type="button" class="buy" data-is="accent color">[[Купить|Buy]]</button>
+      <span class="extra chip">[[Сравнить|Compare]]</span>
+      <span class="extra chip">[[В кредит|Pay later]]</span>
+    </div>
+  </div>
+  <svg class="lamp" data-is="focal point" viewBox="0 0 80 100" aria-hidden="true"><path d="M24 8h32l20 44H4z" fill="#16203a"/><path d="M38 52h4v38h-4z" fill="#16203a"/><path d="M20 90h40v6H20z" fill="#16203a"/></svg>
+</div>
+<button type="button" class="btn ghost toggle" aria-pressed="false">[[Захламить|Clutter]]</button>
+'''
+css = '''
+.shop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space);
+  background: #fff;
+}
+.air { position: absolute; inset: 0 0 auto; height: var(--space); }
+.big { margin-bottom: 12px; font-size: 1.375rem; font-weight: 700; line-height: 1.1; }
+.buy { min-height: 36px; padding: 0 16px; border: 0; border-radius: 4px; background: #c2410c; color: #fff; font-weight: 600; }
+.lamp { width: 72px; height: 90px; }
+.extra { display: none; }
+.toggle { display: block; margin: 12px 0 0 auto; }
+.messy {
+  outline: 4px double #7c3aed;
+  outline-offset: -6px;
+  background: repeating-linear-gradient(45deg, #fff3b0 0 10px, #ffe9ec 10px 20px);
+  .extra { display: block; }
+  .big { color: #7c3aed; text-decoration: underline; }
+  .buy { order: 1; background: #15803d; }
+}
+.sale { margin-bottom: 4px; padding: 2px 6px; background: #b91c1c; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.stars { margin-bottom: 8px; font-size: 0.875rem; line-height: 1.3; }
+.chip { padding: 4px 8px; border: 2px solid #1d4ed8; border-radius: 99px; background: #fff; color: #1d4ed8; font-size: 0.875rem; }
+'''
+js = '''
+const toggle = demo.querySelector(".toggle");
+toggle.addEventListener("click", () => {
+  const messy = demo.querySelector(".shop").classList.toggle("messy");
+  toggle.ariaPressed = messy;
+  if (messy) kit.say(toggle, "Расчистить", "Clean up");
+  else kit.say(toggle, "Захламить", "Clutter");
+});
+return (knobs) => demo.style.setProperty("--space", knobs.space + "px");
+'''

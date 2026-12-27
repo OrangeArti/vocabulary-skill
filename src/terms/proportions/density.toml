@@ -1,0 +1,108 @@
+term = "Density"
+level = "base"
+kind = "standard"
+aliases = ["information density", "UI density"]
+sources = [
+  "https://m2.material.io/design/layout/applying-density.html",
+  "https://m3.material.io/foundations/layout/grids-spacing/density",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+]
+
+[what]
+ru = "Насколько плотно стоят элементы. Плотнее: больше строк на экране. Свободнее: легче читать и попадать пальцем."
+en = "How tightly elements are packed. Denser: more rows on screen. Looser: easier to read and to tap."
+
+[search]
+ru = ["компактный вид таблицы", "слишком много воздуха в списке", "уместить больше строк", "плотный интерфейс"]
+en = ["compact table view", "fit more rows on the screen", "tight or loose layout"]
+
+[[parts]]
+name = "row height"
+ru = "Высота строки. Её и меняют: шрифт остаётся тем же."
+en = "The height of a row. This is what changes; the font stays the same."
+
+[[parts]]
+name = "visible rows"
+ru = "Сколько строк видно без прокрутки."
+en = "How many rows are visible without scrolling."
+
+[[options]]
+name = "compact"
+ru = "Плотно, например строка 28–32 px. Для таблиц, где работают мышью весь день."
+en = "Tight, for example 28–32 px rows. For tables people use with a mouse all day."
+
+[[options]]
+name = "default"
+ru = "Обычный вид, например 40–48 px."
+en = "The normal view, for example 40–48 px."
+
+[[options]]
+name = "comfortable"
+ru = "Просторно, например 56 px и больше. Для телефона и редких действий."
+en = "Roomy, for example 56 px and up. For phones and occasional actions."
+
+[[options]]
+name = "0, −1, −2, −3"
+ru = "Шкала Material Design: каждый шаг вниз убирает 4 px высоты."
+en = "The Material Design scale: each step down removes 4 px of height."
+
+[[options]]
+name = "24 × 24 px"
+ru = "Наименьшая область нажатия по WCAG 2.2, уровень AA, даже в плотном виде. Меньше можно, если вокруг достаточно места."
+en = "The smallest click target in WCAG 2.2, level AA, even when dense. Smaller is allowed if there is enough room around."
+
+[[knobs]]
+id = "row"
+ru = "Высота строки"
+en = "Row height"
+unit = "px"
+value = 40
+min = 28
+max = 64
+step = 4
+
+[prompt]
+ru = "Сделай переключатель density для таблицы: compact, default, comfortable. Default: строка {row} px. Меняй только высоту строк и отступы, шрифт не трогай. Область нажатия не меньше 24 × 24 px, выбор человека запоминай."
+en = "Add a density switch to the table: compact, default, comfortable. Default: {row} px rows. Change only row height and padding, not the font. Keep click targets at least 24 × 24 px and remember the user’s choice."
+
+[[confused]]
+name = "white space"
+ru = "Любая пустота на странице. Density это общая настройка: сколько её оставить везде сразу."
+en = "Any empty space on a page. Density is one setting for how much of it to leave everywhere."
+
+[[confused]]
+name = "pixel density"
+ru = "Сколько точек экрана приходится на дюйм. Это про чёткость, а не про раскладку."
+en = "How many screen dots fit in an inch. It is about sharpness, not layout."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="list-box" data-is="visible rows">
+    <label class="entry" data-is="row height"><input type="checkbox" checked>[[Хлеб|Bread]]<b>2</b></label>
+    <label class="entry"><input type="checkbox">[[Молоко|Milk]]<b>1</b></label>
+    <label class="entry"><input type="checkbox">[[Яблоки|Apples]]<b>6</b></label>
+    <label class="entry"><input type="checkbox">[[Сыр|Cheese]]<b>1</b></label>
+    <label class="entry"><input type="checkbox">[[Рис|Rice]]<b>3</b></label>
+    <label class="entry"><input type="checkbox">[[Чай|Tea]]<b>1</b></label>
+    <label class="entry"><input type="checkbox">[[Мёд|Honey]]<b>1</b></label>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.list-box { height: 196px; border-radius: 8px; overflow-y: auto; background: #fff; color: var(--ink); }
+.entry { display: flex; align-items: center; gap: 12px; height: var(--row); padding: 0 16px; border-bottom: 1px solid #c6cedd; line-height: 1; transition: height 0.2s; }
+.entry b { margin-left: auto; font-variant-numeric: tabular-nums; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .entry { transition: none; } }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ row }) => {
+  demo.style.setProperty("--row", row + "px");
+  const count = Math.floor(196 / row);
+  const [ru, en] = row < 36 ? ["Плотно", "Compact"] : row < 52 ? ["Обычно", "Default"] : ["Просторно", "Comfortable"];
+  kit.say(note, ru + ". Строк на экране: " + count, en + ". Rows visible: " + count);
+};
+'''

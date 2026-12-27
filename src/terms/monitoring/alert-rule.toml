@@ -1,0 +1,150 @@
+term = "Alert"
+level = "base"
+kind = "standard"
+aliases = ["alert rule", "alerting"]
+sources = [
+  "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+  "https://prometheus.io/docs/practices/alerting/",
+  "https://sre.google/sre-book/monitoring-distributed-systems/",
+]
+
+[what]
+ru = "Сообщение человеку, когда показатель вышел за предел. Правило решает, при каком значении и как долго ждать."
+en = "A message to a person when a number crosses a limit. A rule says which value and how long to wait."
+
+[search]
+ru = ["прислать сообщение, если сайт сломался", "уведомление об ошибках в телеграм", "узнать о сбое раньше клиентов", "слишком много уведомлений"]
+en = ["message me when the site breaks", "notify about errors", "know about a failure before customers do", "too many notifications"]
+
+[[parts]]
+name = "metric"
+ru = "Показатель, за которым следят. Например, доля ошибок за минуту."
+en = "The number being watched. For example, the error rate per minute."
+
+[[parts]]
+name = "threshold"
+ru = "Предел. Слишком низкий будит зря, слишком высокий пропускает сбой."
+en = "The limit. Too low wakes you for nothing, too high misses a failure."
+
+[[parts]]
+name = "notification"
+side = "below"
+ru = "То, что получит человек. Лучше одно на весь сбой, а не на каждую минуту."
+en = "What the person receives. Better one for the whole failure than one per minute."
+
+[[options]]
+name = "for"
+ru = "Сколько показатель должен продержаться за пределом. Отсекает короткие всплески."
+en = "How long the number must stay over the limit. It filters out short spikes."
+
+[[options]]
+name = "severity"
+ru = "Срочность. Часто хватает двух уровней: разбудить сейчас или посмотреть в рабочее время."
+en = "Urgency. Two levels are often enough: wake someone now, or look during working hours."
+
+[[options]]
+name = "channel"
+ru = "Куда приходит: рабочий чат, почта, звонок дежурному."
+en = "Where it goes: a team chat, email, a call to the person on duty."
+
+[[options]]
+name = "runbook"
+ru = "Короткая инструкция по ссылке: что проверить первым."
+en = "A short guide behind a link: what to check first."
+
+[[options]]
+name = "alert fatigue"
+ru = "Сигналов так много, что на них перестают смотреть."
+en = "So many alerts that people stop looking at them."
+
+[[options]]
+name = "silence"
+ru = "Временно выключить сигнал, например на время работ."
+en = "Mute an alert for a while, for example during maintenance."
+
+[[knobs]]
+id = "threshold"
+ru = "Предел"
+en = "Threshold"
+unit = "%"
+value = 5
+min = 1
+max = 10
+
+[[knobs]]
+id = "duration"
+ru = "Держится"
+en = "Lasts"
+unit = "min"
+value = 1
+min = 1
+max = 7
+
+[prompt]
+ru = "Настрой alert: если доля ошибок держится выше {threshold}% не меньше {duration} min, пришли сообщение в рабочий чат. Напиши в нём, что сломалось, дай ссылку на график и первый шаг. Пока сбой не закончился, не повторяй."
+en = "Set up an alert: if the error rate stays above {threshold}% for at least {duration} min, send a message to the team chat. Say what broke, link to the chart and give the first step. Do not repeat it until the failure is over."
+
+[[confused]]
+name = "notification"
+ru = "Любое уведомление, в том числе для клиентов: «заказ в пути». Alert — только о неполадках и для команды."
+en = "Any notice, including ones for customers: “your order is on its way”. An alert is about trouble and goes to the team."
+
+[[confused]]
+name = "health check"
+ru = "Проверяет программу, чтобы её перезапустили автоматически. Человека не зовёт."
+en = "Checks the program so that it can be restarted automatically. It does not call a person."
+
+[[confused]]
+name = "log"
+ru = "Запись об ошибке лежит и ждёт, пока её прочтут. Alert приходит сам."
+en = "An error line sits and waits to be read. An alert comes to you."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="chart">
+    <div class="bars" data-is="metric" aria-hidden="true"></div>
+    <span class="limit" data-is="threshold"></span>
+  </div>
+  <button type="button" class="btn ghost">[[Другой день|Another day]]</button>
+  <p class="message" data-is="notification" role="status"></p>
+</div>
+'''
+css = '''
+.chart { position: relative; height: 128px; }
+.bars { position: absolute; inset: 0 20% 0 0; display: grid; grid-template-columns: repeat(20, 1fr); align-items: end; gap: 2px; border-bottom: 2px solid #fff; }
+.bars span { position: relative; height: var(--h); border-radius: 2px 2px 0 0; background: #8fb8ab; }
+.bars .over { background: #ffb4a8; }
+.bars .fired::before { content: "!"; position: absolute; left: 50%; bottom: 4px; translate: -50%; width: 16px; border-radius: 4px; background: var(--point); color: var(--ink); font-size: 0.8125rem; font-weight: 800; line-height: 18px; text-align: center; z-index: 1; }
+.limit { position: absolute; left: 0; right: 0; bottom: var(--at); height: 3px; background: #fff; }
+.message { min-height: 64px; padding: 8px 12px; border-radius: 10px 10px 10px 0; background: #fff; color: var(--ink); font-weight: 600; }
+'''
+js = '''
+const DAYS = [
+  [1, 2, 1, 8, 2, 1, 3, 2, 6, 2, 1, 4, 7, 9, 11, 9, 8, 6, 3, 1],
+  [1, 1, 6, 1, 2, 7, 1, 1, 6, 2, 1, 8, 1, 2, 6, 1, 1, 7, 2, 1],
+  [2, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 11, 11, 12, 12, 12],
+];
+const bars = demo.querySelector(".bars");
+const message = demo.querySelector(".message");
+bars.append(...DAYS[0].map(() => document.createElement("span")));
+let day = 0;
+let rule = {};
+const draw = () => {
+  let streak = 0, fired = 0;
+  [...bars.children].forEach((bar, index) => {
+    const value = DAYS[day][index];
+    streak = value > rule.threshold ? streak + 1 : 0;
+    const fires = streak === rule.duration;
+    fired += fires;
+    bar.style.setProperty("--h", (value / 12) * 100 + "%");
+    bar.className = (streak ? "over" : "") + (fires ? " fired" : "");
+  });
+  demo.style.setProperty("--at", (rule.threshold / 12) * 100 + "%");
+  if (!fired) kit.say(message, "Сообщений нет", "No messages");
+  else if (fired === 1) kit.say(message, "Сообщений: 1. Ошибок больше " + rule.threshold + "%", "Messages: 1. Errors above " + rule.threshold + "%");
+  else kit.say(message, "Сообщений: " + fired + ". Есть лишние?", "Messages: " + fired + ". Any useless ones?");
+};
+demo.querySelector("button").addEventListener("click", () => { day = (day + 1) % DAYS.length; draw(); });
+return (knobs) => { rule = knobs; draw(); };
+'''

@@ -1,0 +1,126 @@
+term = "CI/CD"
+level = "base"
+kind = "standard"
+aliases = ["continuous integration", "continuous delivery", "continuous deployment", "CI/CD pipeline"]
+sources = [
+  "https://docs.github.com/en/actions/get-started/continuous-integration",
+  "https://martinfowler.com/articles/continuousIntegration.html",
+  "https://martinfowler.com/bliki/ContinuousDelivery.html",
+]
+
+[what]
+ru = "Автоматическая цепочка от кода до сайта: собрать, проверить, выпустить. Если проверка не прошла, новая версия не выходит."
+en = "An automatic chain from code to live site: build, test, release. If a check fails, the new version does not go out."
+
+[search]
+ru = ["сайт сам обновляется после пуша", "автоматические проверки перед релизом", "автоматический деплой", "сборка упала"]
+en = ["site updates itself after a push", "automatic checks before release", "auto deploy", "build failed"]
+
+[[parts]]
+name = "trigger"
+ru = "Что запускает цепочку. Чаще всего новый код в репозитории."
+en = "What starts the chain. Most often it is new code in the repository."
+
+[[parts]]
+name = "CI"
+ru = "Continuous integration: каждое изменение сразу собирают и проверяют тестами."
+en = "Continuous integration: every change is built and tested right away."
+
+[[parts]]
+name = "CD"
+ru = "Continuous delivery или deployment: проверенную версию доводят до сайта."
+en = "Continuous delivery or deployment: the tested version is taken all the way to the site."
+
+[[options]]
+name = "push, pull request"
+ru = "Частые триггеры. Ещё бывают запуск по расписанию и вручную."
+en = "Common triggers. Others are a schedule and a manual start."
+
+[[options]]
+name = "continuous delivery"
+ru = "Версия всегда готова к выпуску, но кнопку нажимает человек."
+en = "A version is always ready to go out, but a person presses the button."
+
+[[options]]
+name = "continuous deployment"
+ru = "Версия, прошедшая проверки, выходит сама."
+en = "A version that passes the checks goes out by itself."
+
+[[options]]
+name = "job, step"
+ru = "Из чего состоит цепочка: шаги собраны в задания, задания могут идти одновременно."
+en = "What the chain is made of: steps are grouped into jobs, and jobs can run at the same time."
+
+[[options]]
+name = "runner"
+ru = "Компьютер, на котором выполняются задания."
+en = "The computer that runs the jobs."
+
+[[options]]
+name = "secrets"
+ru = "Ключи для выпуска. Хранятся в настройках сервиса, а не в коде."
+en = "Keys needed for a release. They are kept in the service settings, not in the code."
+
+[prompt]
+ru = "Настрой CI/CD в GitHub Actions. На каждый pull request запускай линтер, тесты и сборку. После слияния в main выпускай версию сама, но только если все проверки зелёные. Ключи храни в secrets."
+en = "Set up CI/CD in GitHub Actions. Run the linter, tests and build on every pull request. After a merge to main, deploy automatically, but only if all checks are green. Keep keys in secrets."
+
+[[confused]]
+name = "deployment"
+ru = "Только последний шаг: версию ставят на сервер. Его можно сделать и вручную."
+en = "Only the last step: putting a version on the server. It can also be done by hand."
+
+[[confused]]
+name = "Git"
+ru = "Хранит историю кода. CI/CD запускается, когда в этой истории что-то меняется."
+en = "Keeps the history of the code. CI/CD starts when that history changes."
+
+[demo]
+html = '''
+<div class="col">
+  <button type="button" class="btn ghost" data-is="trigger">git push</button>
+  <div class="chain">
+    <div class="stagebox two" data-is="CI"><span class="step">[[Сборка|Build]]</span><span class="step tests">[[Тесты|Tests]]</span></div>
+    <div class="stagebox" data-is="CD"><span class="step">[[Выпуск|Deploy]]</span></div>
+  </div>
+  <div class="site">[[Сейчас на сайте|Live now]]: <b>v<span class="live">7</span></b></div>
+  <label><input type="checkbox"> [[Ошибка в коде|Bug in the code]]</label>
+  <p class="note" role="status">[[Отправьте код|Push some code]]</p>
+</div>
+'''
+css = '''
+.btn { justify-self: start; padding: 0 6px; font-size: 0.875rem; }
+.chain { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.stagebox { display: grid; gap: 6px; padding: 6px; border: 2px solid #fff; border-radius: 10px; }
+.two { grid-template-columns: 1fr 1fr; }
+.step { display: grid; justify-items: center; padding: 6px 0; border-radius: 6px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.step::after { content: "○"; font-size: 1.25rem; line-height: 1.2; }
+.step.run { background: var(--point); }
+.step.run::after { content: "…"; }
+.step.done::after { content: "✓"; }
+.step.bad { background: #ffb4a8; }
+.step.bad::after { content: "✕"; }
+.site { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const steps = [...demo.querySelectorAll(".step")];
+const bug = demo.querySelector("input");
+const note = demo.querySelector(".note");
+let live = 7;
+kit.run(demo.querySelector("button"), async () => {
+  for (const step of steps) step.classList.remove("done", "bad");
+  kit.say(note, "Цепочка запустилась сама", "The chain started by itself");
+  for (const step of steps) {
+    step.classList.add("run");
+    await kit.wait(450);
+    step.classList.remove("run");
+    const failed = bug.checked && step.classList.contains("tests");
+    step.classList.add(failed ? "bad" : "done");
+    if (failed) return kit.say(note, "Тесты нашли ошибку. Сайт не тронут", "Tests found the bug. The site is untouched");
+  }
+  demo.querySelector(".live").textContent = ++live;
+  kit.say(note, "Новая версия на сайте", "The new version is live");
+});
+'''

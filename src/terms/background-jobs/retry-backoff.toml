@@ -1,0 +1,153 @@
+term = "Retry with backoff"
+level = "advanced"
+kind = "standard"
+aliases = ["exponential backoff"]
+sources = [
+  "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+]
+
+[what]
+ru = "Не получилось — пробуем ещё, но каждый раз ждём дольше. Так упавший сервис успевает подняться."
+en = "If it fails, try again, but wait longer each time. That gives a broken service time to recover."
+
+[search]
+ru = ["повторить при ошибке", "пробовать снова через время", "сервис временно недоступен", "увеличивать паузу между попытками"]
+en = ["try again after an error", "wait longer between tries", "service temporarily down"]
+
+[[parts]]
+name = "attempt"
+ru = "Повторная попытка. Их число ограничивают."
+en = "One more try. Their number is limited."
+
+[[parts]]
+name = "delay"
+ru = "Пауза перед попыткой. Обычно каждый раз вдвое длиннее."
+en = "The pause before a try. It usually doubles each time."
+
+[[parts]]
+name = "jitter"
+ru = "Случайность в паузах. Без неё все клиенты повторят запрос в одну и ту же секунду."
+en = "Randomness in the pauses. Without it all clients would try again in the same second."
+
+[[options]]
+name = "base delay"
+ru = "Первая пауза, например 1 секунда."
+en = "The first pause, for example 1 second."
+
+[[options]]
+name = "factor"
+ru = "Во сколько раз растёт пауза. Обычно 2: 1, 2, 4, 8 секунд."
+en = "How many times the pause grows. Usually 2: 1, 2, 4, 8 seconds."
+
+[[options]]
+name = "max delay"
+ru = "Потолок паузы, чтобы не ждать часами."
+en = "A ceiling, so nobody waits for hours."
+
+[[options]]
+name = "full jitter"
+ru = "Пауза — случайное число от нуля до расчётной."
+en = "The pause is a random number from zero to the calculated one."
+
+[[options]]
+name = "retryable errors"
+ru = "Повторяют то, что может пройти само: таймаут, 429, 503. Ошибку в данных (400) повторять незачем."
+en = "Retry what may pass by itself: a timeout, 429, 503. A mistake in the data (400) is not worth repeating."
+
+[[knobs]]
+id = "base"
+ru = "Первая пауза, с"
+en = "Base delay, s"
+value = 1
+min = 1
+max = 5
+
+[[knobs]]
+id = "tries"
+ru = "Повторов"
+en = "Retries"
+value = 4
+min = 1
+max = 5
+
+[prompt]
+ru = "Добавь к запросам retry с exponential backoff: число повторов — {tries}, первая пауза {base} с, дальше вдвое длиннее, с full jitter. Повторяй только таймауты, 429 и 5xx, учитывай Retry-After. POST повторяй, только если у него есть Idempotency-Key."
+en = "Add retries with exponential backoff. Number of retries: {tries}. The first delay is {base} s, then it doubles, with full jitter. Retry only timeouts, 429 and 5xx, and respect Retry-After. Repeat a POST only if it carries an Idempotency-Key."
+
+[[confused]]
+name = "polling"
+ru = "Спрашивает снова и снова, даже если всё в порядке. Retry повторяет только после ошибки."
+en = "Asks again and again even when all is well. Retry repeats only after a failure."
+
+[[confused]]
+name = "circuit breaker"
+ru = "После серии ошибок на время совсем прекращает запросы."
+en = "After a series of failures it stops the requests altogether for a while."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="btn ghost">[[Запустить|Run]]</button>
+    <label data-is="jitter"><input type="checkbox"> jitter</label>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="tries"><div class="try"><b data-is="attempt">1</b><span class="track" data-is="delay"><i></i><em></em></span></div></div>
+</div>
+'''
+css = '''
+.tries { display: grid; gap: 4px; }
+.try { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; }
+.try b { border-radius: 6px; background: #fff; color: var(--ink); text-align: center; }
+.try.fail b { background: #ffd9d3; }
+.try.good b { background: var(--point); }
+.track { position: relative; display: block; min-width: 40px; height: 24px; border-radius: 6px; background: rgb(255 255 255 / 0.25); }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: #fff; }
+.track em { position: absolute; left: 4px; padding: 0 4px; border-radius: 4px; background: #fff; color: var(--ink); font-size: 0.875rem; font-style: normal; font-weight: 600; line-height: 24px; white-space: nowrap; }
+.note { font-variant-numeric: tabular-nums; }
+label { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 28px; padding-right: 8px; border-radius: 6px; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const list = demo.querySelector(".tries");
+const sample = list.firstElementChild.cloneNode(true);
+const jitter = demo.querySelector("input");
+const note = demo.querySelector(".note");
+let base = 1, tries = 4, pauses = [], round = 0;
+const draw = () => {
+  round++;
+  const longest = base * 2 ** (tries - 1);
+  pauses = Array.from({ length: tries }, (_, index) => base * 2 ** index * (jitter.checked ? Math.random() : 1));
+  list.replaceChildren(...pauses.map((pause, index) => {
+    const row = sample.cloneNode(true);
+    row.className = "try";
+    if (index < tries - 1) for (const part of row.querySelectorAll("[data-is]")) part.removeAttribute("data-is");
+    row.querySelector("b").textContent = index + 1;
+    row.querySelector(".track").style.width = (base * 2 ** index / longest) * 100 + "%";
+    row.querySelector("i").style.width = (pause / (base * 2 ** index)) * 100 + "%";
+    const text = String(Math.round(pause * 10) / 10);
+    kit.say(row.querySelector("em"), text.replace(".", ",") + " с", text + " s");
+    return row;
+  }));
+  const total = Math.round(pauses.reduce((sum, pause) => sum + pause, 0));
+  kit.say(note, "Всего " + total + " с", total + " s in total");
+};
+demo.querySelector("button").addEventListener("click", async () => {
+  draw();
+  const mine = round;
+  const rows = [...list.children];
+  const total = pauses.reduce((sum, pause) => sum + pause, 0);
+  kit.say(note, "Ошибка, ждём", "Failed, waiting");
+  for (const [index, pause] of pauses.entries()) {
+    const time = (pause / total) * 4000;
+    if (!kit.calm.matches) rows[index].querySelector("i").animate([{ width: "0" }, { width: rows[index].querySelector("i").style.width }], time);
+    await kit.wait(time);
+    if (mine !== round) return;
+    const good = index === pauses.length - 1;
+    rows[index].classList.add(good ? "good" : "fail");
+    if (good) kit.say(note, "Получилось!", "It worked!");
+  }
+});
+jitter.addEventListener("change", draw);
+return (knobs) => { ({ base, tries } = knobs); draw(); };
+'''

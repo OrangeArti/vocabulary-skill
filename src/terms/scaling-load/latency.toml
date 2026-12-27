@@ -1,0 +1,136 @@
+term = "Latency"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency",
+  "https://sre.google/sre-book/service-level-objectives/",
+  "https://web.dev/articles/ttfb",
+]
+
+[what]
+ru = "Сколько ждать ответа на один запрос: от нажатия до результата. Измеряют в миллисекундах."
+en = "How long one request waits for its answer, from the click to the result. Measured in milliseconds."
+
+[search]
+ru = ["долго ждать ответа", "сервер медленно отвечает", "время ответа", "задержка"]
+en = ["slow response", "response time", "how long the server takes to answer"]
+
+[[parts]]
+name = "latency"
+ru = "Всё ожидание целиком."
+en = "The whole wait."
+
+[[parts]]
+name = "network"
+ru = "Дорога до сервера и обратно. Чем дальше сервер, тем длиннее."
+en = "The trip to the server and back. The farther the server, the longer it takes."
+
+[[parts]]
+name = "server time"
+ru = "Сколько сервер готовил ответ. Часто больше всего времени уходит на базу данных."
+en = "How long the server prepared the answer. The database often takes most of it."
+
+[[options]]
+name = "ms"
+ru = "Миллисекунда, одна тысячная секунды. 1000 ms — одна секунда."
+en = "A millisecond, one thousandth of a second. 1000 ms is one second."
+
+[[options]]
+name = "p50"
+ru = "Медиана: половина запросов быстрее этого числа. Так видит сайт обычный человек."
+en = "The median: half of the requests are faster than this number. What a typical person sees."
+
+[[options]]
+name = "p95, p99"
+ru = "95% или 99% запросов быстрее этого числа. Показывает, как плохо самым невезучим. Среднее это скрывает."
+en = "95% or 99% of the requests are faster than this number. It shows how bad it gets for the unlucky ones. An average hides that."
+
+[[options]]
+name = "round trip"
+ru = "Время, за которое сигнал доходит до сервера и возвращается. Сокращённо RTT."
+en = "The time a signal takes to reach the server and come back. RTT for short."
+
+[[options]]
+name = "TTFB"
+ru = "Время до первого байта ответа. Для страниц хорошо укладываться в 800 ms."
+en = "Time to the first byte of the answer. For pages, 800 ms or less is good."
+
+[[knobs]]
+id = "network"
+ru = "Дорога"
+en = "Network"
+unit = "ms"
+value = 200
+min = 10
+max = 600
+step = 10
+
+[[knobs]]
+id = "server"
+ru = "Работа сервера"
+en = "Server time"
+unit = "ms"
+value = 600
+min = 10
+max = 2000
+step = 10
+
+[prompt]
+ru = "Список заказов открывается медленно: {network} ms уходит на сеть, {server} ms работает сервер. Сократи latency: проверь индексы, убери лишние запросы к базе, добавь кэш. Цель: p95 не больше 300 ms. Покажи замеры до и после."
+en = "The order list opens slowly: {network} ms goes to the network, {server} ms to the server. Cut the latency: check the indexes, remove extra database queries, add a cache. Goal: p95 of 300 ms or less. Show measurements before and after."
+
+[[confused]]
+name = "throughput"
+ru = "Сколько запросов система успевает за секунду. Можно обслуживать тысячи людей, но каждого заставлять ждать."
+en = "How many requests the system finishes per second. It can serve thousands of people and still make each one wait."
+
+[[confused]]
+name = "bandwidth"
+ru = "Ширина канала: сколько данных проходит за секунду. Широкий канал не делает дорогу короче."
+en = "The width of the line: how much data passes per second. A wide line does not make the trip shorter."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row head">
+    <b class="total" data-is="latency"></b>
+    <button type="button" class="btn ghost">[[Открыть список|Open the list]]</button>
+  </div>
+  <div class="panel" role="status">
+    <p class="ready">[[Заказ 101: кружка|Order 101: a mug]]</p>
+    <p class="ready">[[Заказ 102: чайник|Order 102: a kettle]]</p>
+    <p class="empty" hidden><span class="line"></span><span class="line short"></span></p>
+  </div>
+  <div class="bar"><span class="network" data-is="network"></span><span class="server" data-is="server time"></span><span class="now"></span></div>
+</div>
+'''
+css = '''
+.head { justify-content: space-between; }
+.total { padding: 0 4px; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.panel { height: 80px; }
+.empty { display: grid; gap: 16px; padding-top: 8px; }
+.short { width: 60%; }
+.bar { position: relative; display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
+.network { background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 14px); border-block: 2px solid #fff; }
+.server { flex: 1; background: #fff; }
+.now { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(var(--point), var(--point)) right / 4px no-repeat; }
+'''
+js = '''
+const now = demo.querySelector(".now");
+let total = 0;
+const show = (ready) => {
+  for (const line of demo.querySelectorAll(".ready")) line.hidden = !ready;
+  demo.querySelector(".empty").hidden = ready;
+};
+kit.run(demo.querySelector("button"), async () => {
+  show(false);
+  now.animate([{ width: "0" }, { width: "100%" }], total);
+  await kit.wait(total);
+  show(true);
+});
+return (knobs) => {
+  total = knobs.network + knobs.server;
+  demo.querySelector(".total").textContent = total + " ms";
+  demo.querySelector(".network").style.width = knobs.network / total * 100 + "%";
+};
+'''

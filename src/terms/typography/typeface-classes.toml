@@ -1,0 +1,96 @@
+term = "Typeface classes"
+level = "base"
+kind = "standard"
+aliases = ["font categories", "generic font families"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/generic-family"]
+
+[what]
+ru = "Основные группы шрифтов: с засечками, без засечек, с буквами одной ширины и рукописные. По группе проще всего объяснить, какой шрифт нужен."
+en = "The main groups of typefaces: with serifs, without them, fixed-width and handwritten. Naming the group is the easiest way to ask for a font."
+
+[search]
+ru = ["шрифт с засечками", "шрифт как в коде", "шрифт как от руки", "виды шрифтов"]
+en = ["font with little feet", "font like in code", "handwritten font"]
+
+[[parts]]
+name = "serif"
+ru = "С засечками: на концах букв есть маленькие штрихи. Книги, газеты, спокойный тон."
+en = "With serifs: small strokes at the ends of letters. Books, newspapers, a calm tone."
+
+[[parts]]
+name = "sans-serif"
+ru = "Без засечек. Самый частый выбор для сайтов и приложений."
+en = "Without serifs. The most common choice for websites and apps."
+
+[[parts]]
+name = "monospace"
+ru = "Все знаки одной ширины. Для кода, таблиц и номеров."
+en = "Every character has the same width. For code, tables and ID numbers."
+
+[[parts]]
+name = "cursive"
+ru = "Похож на письмо от руки. Для коротких надписей: длинный текст читать трудно."
+en = "Looks like handwriting. For short lines: long text is hard to read."
+
+[[options]]
+name = "slab serif"
+ru = "Засечки толстые и прямоугольные. Выглядит плотно и уверенно."
+en = "The serifs are thick and square. Looks solid and confident."
+
+[[options]]
+name = "display"
+ru = "Выразительный шрифт для крупных надписей. В мелком тексте плохо читается."
+en = "An expressive face for large text. It reads poorly at small sizes."
+
+[[options]]
+name = "system-ui"
+ru = "Шрифт интерфейса самой системы. Ничего не нужно загружать."
+en = "The interface font of the system itself. Nothing to download."
+
+[[options]]
+name = "fallback"
+ru = "Группу пишут последней в списке: `font-family: Georgia, serif`. Браузер возьмёт любой подходящий шрифт."
+en = "The group goes last in the list: `font-family: Georgia, serif`. The browser picks any font that fits."
+
+[prompt]
+ru = "Используй для интерфейса шрифт sans-serif, для длинных статей serif, для кода и номеров заказов monospace. В конце каждого font-family укажи группу как запасной вариант."
+en = "Use a sans-serif for the interface, a serif for long articles and a monospace for code and order numbers. End every font-family with the generic group as a fallback."
+
+[[confused]]
+name = "typeface"
+ru = "Конкретный рисунок букв: Georgia, Arial. Класс объединяет много таких шрифтов."
+en = "One particular design: Georgia, Arial. A class covers many of them."
+
+[[confused]]
+name = "font style"
+ru = "Прямой или наклонный вариант одного шрифта."
+en = "The upright or slanted version of the same typeface."
+
+[demo]
+html = '''
+<div class="grid">
+  <p class="serif" data-is="serif"></p>
+  <p class="sans" data-is="sans-serif"></p>
+  <label class="hidden" for="typeface-classes-input">[[Напишите своё слово|Type your own word]]</label>
+  <input class="field" id="typeface-classes-input" value="Mill" maxlength="6" autocomplete="off">
+  <p class="mono" data-is="monospace"></p>
+  <p class="hand" data-is="cursive"></p>
+</div>
+'''
+css = '''
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid p { height: 60px; padding: 0 4px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 28px; line-height: 60px; text-align: center; white-space: nowrap; overflow: hidden; }
+.serif { font-family: Georgia, "Noto Serif", serif; }
+.sans { font-family: "Golos Text", sans-serif; }
+.mono { font-family: "Courier New", monospace; }
+.hand { font-family: "Snell Roundhand", "Segoe Script", "Comic Sans MS", cursive; }
+.field { grid-column: 1 / 3; text-align: center; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const draw = () => {
+  for (const sample of demo.querySelectorAll(".grid p")) sample.textContent = input.value;
+};
+input.addEventListener("input", draw);
+draw();
+'''

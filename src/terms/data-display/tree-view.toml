@@ -1,0 +1,138 @@
+term = "Tree view"
+level = "advanced"
+kind = "standard"
+aliases = ["tree"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/",
+  "https://primer.style/product/components/tree-view/",
+]
+
+[what]
+ru = "Список, где одни строки лежат внутри других: папки и файлы. Ветки раскрывают и сворачивают."
+en = "A list where some rows live inside others, like folders and files. Branches open and close."
+
+[search]
+ru = ["дерево папок", "список с вложенными строками", "папки как в проводнике"]
+en = ["folder tree", "nested files in a sidebar"]
+
+[[parts]]
+name = "parent node"
+ru = "Узел, внутри которого есть другие. Например, папка."
+en = "A node that contains others. A folder, for example."
+
+[[parts]]
+name = "toggle"
+ru = "Стрелка, которая раскрывает и сворачивает узел."
+en = "The arrow that opens and closes the node."
+
+[[parts]]
+name = "indent"
+side = "below"
+ru = "Отступ, который показывает уровень вложенности. Линию вдоль него называют indent guide."
+en = "The offset that shows how deep a row is. The line along it is called an indent guide."
+
+[[parts]]
+name = "leaf node"
+side = "below"
+ru = "Узел без вложенных: файл. В описании WAI-ARIA — end node."
+en = "A node with nothing inside: a file. WAI-ARIA calls it an end node."
+
+[[options]]
+name = "indent"
+ru = "Отступ на каждый уровень в px, часто от 12 до 24."
+en = "Offset per level in px, often 12 to 24."
+
+[[options]]
+name = "expanded, collapsed"
+ru = "Узел раскрыт или свёрнут."
+en = "The node is open or closed."
+
+[[options]]
+name = "selection"
+ru = "Можно выбрать один узел или несколько."
+en = "One node can be selected, or several."
+
+[[options]]
+name = "keyboard"
+ru = "Стрелка вправо раскрывает узел, влево сворачивает, вверх и вниз ходят по строкам."
+en = "Right arrow opens a node, left closes it, up and down move between rows."
+
+[[options]]
+name = "lazy loading"
+ru = "Содержимое папки загружается, когда её открыли."
+en = "A folder’s content loads when you open it."
+
+[[knobs]]
+id = "indent"
+ru = "Отступ"
+en = "Indent"
+unit = "px"
+value = 24
+min = 8
+max = 40
+
+[prompt]
+ru = "Сделай tree view для папок и файлов: indent {indent} px на уровень, indent guides, toggle слева от названия. Роли tree и treeitem, стрелки на клавиатуре раскрывают и сворачивают узлы. Запоминай, что раскрыто."
+en = "Build a tree view for folders and files: {indent} px indent per level, indent guides, toggle to the left of the name. Use tree and treeitem roles, with arrow keys opening and closing nodes. Remember what is open."
+
+[[confused]]
+name = "accordion"
+ru = "Раскрывает блоки текста в один уровень. В дереве уровней сколько угодно."
+en = "Opens blocks of text on a single level. A tree can have any number of levels."
+
+[[confused]]
+name = "breadcrumbs"
+ru = "Показывают только путь к текущей странице."
+en = "Show only the path to the current page."
+
+[[confused]]
+name = "nested list"
+ru = "Просто список в списке, без раскрытия и выбора."
+en = "Just a list inside a list, with no opening or selecting."
+
+[demo]
+html = '''
+<ul class="panel">
+  <li>
+    <button type="button" aria-expanded="false" data-is="parent node"><span class="turn" data-is="toggle"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h4l1.500 2H14v7H2z"/></svg>docs</button>
+    <ul hidden><li class="guide" data-is="indent" aria-hidden="true"></li><li><button type="button" class="leaf" data-is="leaf node"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/></svg>readme.md</button></li></ul>
+  </li>
+  <li>
+    <button type="button" aria-expanded="true" data-is="parent node"><span class="turn" data-is="toggle"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h4l1.500 2H14v7H2z"/></svg>src</button>
+    <ul>
+      <li class="guide" data-is="indent" aria-hidden="true"></li>
+      <li>
+        <button type="button" aria-expanded="false"><span class="turn"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h4l1.500 2H14v7H2z"/></svg>images</button>
+        <ul hidden><li><button type="button" class="leaf"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/></svg>logo.svg</button></li></ul>
+      </li>
+      <li><button type="button" class="leaf"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/></svg>app.js</button></li>
+      <li><button type="button" class="leaf" data-is="leaf node"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/></svg>style.css</button></li>
+    </ul>
+  </li>
+</ul>
+'''
+css = '''
+.panel { padding: 8px; }
+ul ul { position: relative; padding-left: var(--indent); }
+.guide { position: absolute; top: 0; bottom: 0; left: 0; width: var(--indent); border-left: 2px solid #9db1f5; margin-left: 13px; pointer-events: none; }
+button { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; }
+button:hover { background: var(--surface); }
+button[aria-current] { background: var(--plate); color: #fff; }
+.leaf { padding-left: 28px; }
+svg { display: block; flex: none; }
+.turn { flex: none; padding: 6px 0; }
+[aria-expanded="true"] > .turn svg { rotate: 90deg; }
+'''
+js = '''
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => {
+  if (button.classList.contains("leaf")) {
+    demo.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    button.setAttribute("aria-current", "true");
+    return;
+  }
+  const open = button.ariaExpanded !== "true";
+  button.ariaExpanded = open;
+  button.nextElementSibling.hidden = !open;
+});
+return (knobs) => demo.style.setProperty("--indent", knobs.indent + "px");
+'''

@@ -1,0 +1,142 @@
+term = "Material Design"
+level = "base"
+kind = "standard"
+aliases = ["Material 3", "Material You", "M3"]
+sources = [
+  "https://m3.material.io/",
+  "https://developer.android.com/develop/ui/compose/designsystems/material3",
+  "https://support.google.com/accessibility/android/answer/7101858",
+]
+
+[what]
+ru = "Дизайн-система Google: готовые правила и компоненты. Её используют Android и многие веб-приложения."
+en = "Google’s design system: ready rules and components. Android and many web apps use it."
+
+[search]
+ru = ["как в приложениях Google", "стиль андроида", "круглая кнопка с плюсом внизу", "волна при нажатии на кнопку"]
+en = ["look like Google apps", "Android style", "round plus button at the bottom", "ripple when you tap"]
+
+[[parts]]
+name = "top app bar"
+side = "above"
+ru = "Верхняя панель: название экрана и действия."
+en = "The bar at the top: screen name and actions."
+
+[[parts]]
+name = "FAB"
+side = "above"
+ru = "Floating action button. Кнопка главного действия, висит над содержимым. Обычная — 56 × 56 dp."
+en = "Floating action button. The main action, floating over the content. The regular one is 56 × 56 dp."
+
+[[parts]]
+name = "navigation bar"
+side = "below"
+ru = "Нижняя панель с разделами. Текущий отмечен овалом под значком."
+en = "The bar at the bottom with sections. The current one has a pill behind its icon."
+
+[[options]]
+name = "dp"
+ru = "Единица, которая не зависит от плотности экрана. Область нажатия — от 48 × 48 dp."
+en = "A unit that does not depend on screen density. Touch targets are at least 48 × 48 dp."
+
+[[options]]
+name = "color roles"
+ru = "Цвета по ролям: primary, on-primary, primary container, surface."
+en = "Colors by role: primary, on-primary, primary container, surface."
+
+[[options]]
+name = "dynamic color"
+ru = "Палитра строится из одного цвета, например из обоев. На Android с 12-й версии."
+en = "The palette grows out of one color, for example the wallpaper. On Android since version 12."
+
+[[options]]
+name = "corner scale"
+ru = "Скругления берут из шкалы: 0, 4, 8, 12, 16, 20, 28, 32, 48 dp и полный круг."
+en = "Corners come from a scale: 0, 4, 8, 12, 16, 20, 28, 32, 48 dp and fully round."
+
+[[options]]
+name = "ripple"
+ru = "Волна от места нажатия. Показывает, что касание принято."
+en = "A wave from the point you touch. It shows the tap was received."
+
+[[options]]
+name = "elevation"
+ru = "Высота над фоном. В Material 3 её чаще показывают оттенком, чем тенью."
+en = "Height above the background. Material 3 shows it more by tint than by shadow."
+
+[prompt]
+ru = "Сделай экран по Material Design 3: top app bar, список, FAB для нового письма и navigation bar на три раздела. Палитру построй из одного seed color, скругления бери из шкалы M3, области нажатия — не меньше 48 dp."
+en = "Build the screen with Material Design 3: a top app bar, a list, a FAB for a new email and a navigation bar with three sections. Generate the palette from one seed color, take corners from the M3 scale and keep touch targets at 48 dp or more."
+
+[[confused]]
+name = "Material UI (MUI)"
+ru = "Библиотека компонентов для React, которая следует второй версии Material Design. Её делает не Google."
+en = "A React component library that follows version 2 of Material Design. It is not made by Google."
+
+[[confused]]
+name = "Apple HIG"
+ru = "Рекомендации Apple. Там другие панели, переключатели и привычки."
+en = "Apple’s guidelines. Bars, switches and habits are different there."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="phone">
+    <div class="bar" data-is="top app bar">[[Почта|Inbox]]</div>
+    <div class="mails">
+      <p><b>[[Анна|Anna]]</b><br>[[Встреча в 15:00|Meeting at 3 pm]]</p>
+      <p><b>[[Банк|Bank]]</b><br>[[Выписка готова|Statement is ready]]</p>
+      <button type="button" class="fab" data-is="FAB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="hidden">[[Написать|Compose]]</span></button>
+    </div>
+    <div class="nav" data-is="navigation bar">
+      <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>[[Почта|Mail]]</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>[[Чат|Chat]]</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v10H4zM15 11l5-3v8l-5-3"/></svg>[[Видео|Meet]]</button>
+    </div>
+  </div>
+  <div class="row seeds">
+    <button type="button" style="--seed: #6750a4"><span class="hidden">[[Фиолетовая палитра|Purple palette]]</span></button>
+    <button type="button" style="--seed: #386a20"><span class="hidden">[[Зелёная палитра|Green palette]]</span></button>
+    <button type="button" style="--seed: #8f4c38"><span class="hidden">[[Терракотовая палитра|Terracotta palette]]</span></button>
+  </div>
+</div>
+'''
+css = '''
+.phone { overflow: hidden; border-radius: 16px; background: var(--back); color: #1d1b20; font-family: Roboto, system-ui, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
+.bar { padding: 8px 16px; font-size: 1.375rem; }
+.mails { position: relative; display: grid; gap: 8px; padding: 0 16px 12px; font-size: 0.875rem; line-height: 1.35; }
+button { position: relative; overflow: hidden; border: 0; }
+svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.fab { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 16px; background: var(--box); color: var(--on-box); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); }
+.nav { display: grid; grid-template-columns: repeat(3, 1fr); background: color-mix(in srgb, var(--box) 35%, var(--back)); }
+.nav button { display: grid; justify-items: center; gap: 2px; padding: 8px 0; background: none; font-size: 0.75rem; font-weight: 600; }
+.nav svg { box-sizing: content-box; padding: 3px 16px; border-radius: 99px; }
+.nav [aria-pressed="true"] svg { background: var(--box); color: var(--on-box); }
+.wave { position: absolute; width: 160px; height: 160px; margin: -80px; border-radius: 50%; background: currentColor; pointer-events: none; }
+.seeds button { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: var(--seed); }
+'''
+js = '''
+// Готовые палитры M3: фон, контейнер, текст на нём
+const palettes = [["#fef7ff", "#eaddff", "#21005d"], ["#fdfdf5", "#b7f397", "#042100"], ["#fff8f6", "#ffdbd1", "#3a0b01"]];
+demo.querySelectorAll(".seeds button").forEach((seed, index) => {
+  const paint = () => ["--back", "--box", "--on-box"].forEach((name, at) => demo.style.setProperty(name, palettes[index][at]));
+  seed.addEventListener("click", paint);
+  if (!index) paint();
+});
+const tabs = [...demo.querySelectorAll(".nav button")];
+for (const tab of tabs) tab.addEventListener("click", () => {
+  for (const other of tabs) other.setAttribute("aria-pressed", other === tab);
+});
+for (const button of [...tabs, demo.querySelector(".fab")]) button.addEventListener("click", async (event) => {
+  if (kit.calm.matches) return;
+  const box = button.getBoundingClientRect();
+  const wave = document.createElement("span");
+  wave.className = "wave";
+  wave.style.left = (event.detail ? event.clientX - box.left : box.width / 2) + "px";
+  wave.style.top = (event.detail ? event.clientY - box.top : box.height / 2) + "px";
+  button.append(wave);
+  await wave.animate([{ scale: 0, opacity: 0.2 }, { scale: 1, opacity: 0 }], 500).finished;
+  wave.remove();
+});
+'''

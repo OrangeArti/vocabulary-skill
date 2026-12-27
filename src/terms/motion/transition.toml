@@ -1,0 +1,109 @@
+term = "Transition"
+level = "base"
+kind = "standard"
+aliases = ["CSS transition"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition"]
+
+[what]
+ru = "Плавный переход от одного вида к другому. Без него элемент меняется рывком."
+en = "A smooth change from one look to another. Without it an element jumps."
+
+[search]
+ru = ["плавное изменение при наведении", "кнопка меняется рывком", "сделать плавно", "анимация при наведении"]
+en = ["smooth change on hover", "change without a jump"]
+
+[[parts]]
+name = "start state"
+ru = "Как элемент выглядит до изменения."
+en = "How the element looks before the change."
+
+[[parts]]
+name = "end state"
+ru = "Как он выглядит после. Промежуточные кадры браузер рисует сам."
+en = "How it looks after. The browser draws the frames in between."
+
+[[options]]
+name = "property"
+ru = "Что меняется плавно: `opacity`, `transform`, `background-color`. Значение `all` — всё сразу."
+en = "What changes smoothly: `opacity`, `transform`, `background-color`. The value `all` means everything."
+
+[[options]]
+name = "duration"
+ru = "Сколько длится, например `200ms`. По умолчанию 0: перехода не видно."
+en = "How long it takes, such as `200ms`. The default is 0, so nothing is seen."
+
+[[options]]
+name = "timing function"
+ru = "Как меняется скорость по пути. По умолчанию `ease`."
+en = "How the speed changes on the way. The default is `ease`."
+
+[[options]]
+name = "delay"
+ru = "Пауза перед началом. По умолчанию 0."
+en = "The pause before it starts. The default is 0."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 500
+min = 0
+max = 2000
+step = 50
+
+[[knobs]]
+id = "delay"
+ru = "Задержка"
+en = "Delay"
+unit = "ms"
+value = 0
+min = 0
+max = 1000
+step = 50
+
+[prompt]
+ru = "Добавь кнопке transition на background-color и transform: {duration} ms, ease-out, задержка {delay} ms. При prefers-reduced-motion меняй вид сразу, без движения."
+en = "Add a transition to the button for background-color and transform: {duration} ms, ease-out, delay {delay} ms. With prefers-reduced-motion change the look at once, without movement."
+
+[[confused]]
+name = "animation"
+ru = "Запускается сама, может повторяться и иметь много шагов. Transition идёт только от одного вида к другому."
+en = "Starts on its own, can repeat and have many steps. A transition only goes from one look to another."
+
+[[confused]]
+name = "transform"
+ru = "То, что меняется: сдвиг, поворот, размер. Transition делает это изменение плавным."
+en = "What changes: position, rotation, size. A transition makes that change smooth."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="lane">
+    <span class="place" data-is="start state"></span><span class="place end" data-is="end state"></span>
+    <b>transition</b><span class="thing soft"></span>
+  </div>
+  <div class="lane">
+    <span class="place"></span><span class="place end"></span>
+    <b>[[без него|without]]</b><span class="thing"></span>
+  </div>
+  <button type="button" class="btn ghost">[[Изменить|Change]]</button>
+</div>
+'''
+css = '''
+.lane { position: relative; height: 56px; text-align: center; line-height: 56px; }
+.place { position: absolute; left: 0; top: 4px; width: 48px; height: 48px; border: 2px dashed #fff; border-radius: 6px; }
+.place.end { left: auto; right: 0; border-radius: 50%; }
+.thing { position: absolute; left: 0; top: 4px; width: 48px; height: 48px; border-radius: 6px; background: #fff; }
+.on .thing { left: calc(100% - 48px); border-radius: 50%; background: #ffb4a8; }
+.soft { transition: all var(--duration) var(--delay); }
+.btn { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .soft { transition: none; } }
+'''
+js = '''
+demo.querySelector("button").addEventListener("click", () => demo.querySelector(".col").classList.toggle("on"));
+return (knobs) => {
+  demo.style.setProperty("--duration", knobs.duration + "ms");
+  demo.style.setProperty("--delay", knobs.delay + "ms");
+};
+'''

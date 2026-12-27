@@ -97,10 +97,18 @@ def render_knob(knob):
     return f'<label>{title}<input type="range" name="{knob["id"]}" {limits}></label>'
 
 
+def source_name(url):
+    """https://web.dev/articles/lcp → «web.dev: lcp»"""
+    parsed = urlparse(url)
+    page = Path(parsed.path).name.removesuffix(".html")
+    return parsed.hostname.removeprefix("www.") + (f": {page}" if page else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
+
+
 def render_card(card_id, group_id, section_id, term):
     demo = term["demo"]
     plain = demo.get("plate") == "plain"
     plate = "--plate: var(--surface); --on-plate: var(--ink)" if plain else f"--plate: var(--{section_id}); --on-plate: #fff"
+    plate += f"; --accent: var(--{section_id})"
     tags = "".join(render_tag(card_id, number, part) for number, part in enumerate(term["parts"]))
     knobs = "".join(render_knob(knob) for knob in term.get("knobs", []))
     if knobs:
@@ -110,10 +118,10 @@ def render_card(card_id, group_id, section_id, term):
         f'<li><button type="button" data-part="{html.escape(part["name"])}">{html.escape(part["name"])}</button><div>{both(part)}</div></li>'
         for part in term["parts"]
     )
-    pairs = lambda items: "".join(f'<div><dt>{html.escape(item["name"])}</dt><dd>{both(item)}</dd></div>' for item in items)
+    pairs = lambda items: "".join(f'<div><dt>{text(item["name"])}</dt><dd>{both(item)}</dd></div>' for item in items)
     phrase = lambda value: re.sub(r"{(\w+)}", r'<b data-knob="\1"></b>', text(value))
     sources = ", ".join(
-        f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{urlparse(url).hostname}</a>' for url in term["sources"]
+        f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(source_name(url))}</a>' for url in term["sources"]
     )
     facts = {lang: f'{LEVELS[term["level"]][lang]}, {KINDS[term["kind"]][lang]}' for lang in LANGS}
     name = html.escape(term["term"])

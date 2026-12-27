@@ -1,0 +1,122 @@
+term = "CORS"
+level = "base"
+kind = "standard"
+aliases = ["cross-origin resource sharing"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"]
+
+[what]
+ru = "Правило браузера: страница прочитает ответ чужого сервера, только если этот сервер разрешил её адрес."
+en = "A browser rule: a page may read an answer from another server only if that server allows the page’s address."
+
+[search]
+ru = ["запрос заблокирован браузером", "в Postman работает, а в браузере нет", "No Access-Control-Allow-Origin", "ошибка при обращении к чужому API"]
+en = ["blocked by the browser", "works in Postman but not in the browser", "No Access-Control-Allow-Origin"]
+
+[[parts]]
+name = "origin"
+ru = "Откуда открыта страница: протокол, домен и порт. Отличается хоть что-то одно — это уже другой origin."
+en = "Where the page comes from: protocol, domain and port. If any one of them differs, it is another origin."
+
+[[parts]]
+name = "browser"
+ru = "Проверяющий. Сверяет origin с разрешением и решает, отдать ли ответ странице."
+en = "The checker. It compares the origin with the permission and decides whether the page gets the answer."
+
+[[parts]]
+name = "allowed origin"
+side = "below"
+ru = "Разрешение в ответе сервера, заголовок `Access-Control-Allow-Origin`."
+en = "The permission in the server’s answer, the `Access-Control-Allow-Origin` header."
+
+[[options]]
+name = "exact origin"
+ru = "Один адрес вместе с протоколом: `https://shop.example`. Обычный выбор для своего сайта."
+en = "One address with its protocol: `https://shop.example`. The usual choice for your own site."
+
+[[options]]
+name = "*"
+ru = "Можно всем. Для открытых данных. С cookies не работает."
+en = "Anyone may read it. For public data. Does not work with cookies."
+
+[[options]]
+name = "preflight"
+ru = "Предварительный запрос `OPTIONS`: браузер спрашивает разрешения до `PUT`, `DELETE`, отправки JSON или запроса со своими заголовками."
+en = "A check request, `OPTIONS`: the browser asks for permission before `PUT`, `DELETE`, sending JSON or a request with custom headers."
+
+[[options]]
+name = "credentials"
+ru = "Разрешение слать cookies: `Access-Control-Allow-Credentials: true` и точный origin."
+en = "Permission to send cookies: `Access-Control-Allow-Credentials: true` plus an exact origin."
+
+[[options]]
+name = "proxy"
+ru = "Обход, если чужой сервер не ваш: страница спрашивает свой сервер, а он — чужой. Между серверами CORS нет."
+en = "A way around when the other server is not yours: the page asks your server and it asks the other one. CORS does not apply between servers."
+
+[prompt]
+ru = "Браузер блокирует запрос с https://shop.example к нашему API: нет Access-Control-Allow-Origin. Настрой CORS на сервере: разреши только этот origin, методы GET и POST, ответь на preflight. Не ставь *."
+en = "The browser blocks requests from https://shop.example to our API: no Access-Control-Allow-Origin. Set up CORS on the server: allow only this origin, methods GET and POST, and answer preflight. Do not use *."
+
+[[confused]]
+name = "authentication"
+ru = "Проверяет, кто вы. CORS не защищает сервер: программа без браузера получит ответ и так."
+en = "Checks who you are. CORS does not protect the server: a program without a browser gets the answer anyway."
+
+[[confused]]
+name = "CSRF"
+ru = "Атака: чужой сайт отправляет запрос от вашего имени. CORS сам по себе от неё не спасает."
+en = "An attack where another site sends a request on your behalf. CORS alone does not stop it."
+
+[demo]
+html = '''
+<div class="net">
+  <div class="node" data-is="origin">shop<br>.example</div>
+  <div class="node gate" data-is="browser">[[браузер|browser]]</div>
+  <div class="node">api<br>.example</div>
+</div>
+<div class="row ask">
+  <button type="button" class="btn ghost">[[Запросить|Request]]</button>
+  <p class="note" role="status">[[разрешения нет|no permission]]</p>
+</div>
+<fieldset data-is="allowed origin">
+  <legend>[[API разрешает читать|The API allows]]</legend>
+  <label><input type="radio" name="cors-allow" value="none" checked> [[никому|no one]]</label>
+  <label><input type="radio" name="cors-allow" value="any"> <span>[[всем|everyone]], *</span></label>
+  <label><input type="radio" name="cors-allow" value="shop"> shop.example</label>
+</fieldset>
+'''
+css = '''
+.net { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4%; }
+.node { min-width: 0; padding: 10px 4px; font-size: 0.875rem; }
+.gate { align-self: stretch; align-content: center; border: 3px solid #fff; background: none; color: #fff; }
+.gate.shut { border-color: #ffb4a8; background: #ffb4a8; color: var(--ink); }
+.gate.pass { background: #fff; color: var(--ink); }
+.ask { margin: 16px 0 12px; }
+fieldset { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; margin: 0; padding: 8px 12px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+legend { float: left; width: 100%; font-weight: 600; }
+label { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--plate); }
+'''
+js = '''
+const [page, gate, api] = demo.querySelectorAll(".node");
+const note = demo.querySelector(".note");
+const clear = () => gate.classList.remove("shut", "pass");
+kit.run(demo.querySelector("button"), async () => {
+  clear();
+  kit.say(note, "запрос ушёл", "request sent");
+  await kit.send(page, api, "GET");
+  const allowed = demo.querySelector("input:checked").value !== "none";
+  await kit.send(api, gate, "данные", "data");
+  gate.classList.add(allowed ? "pass" : "shut");
+  if (!allowed) return kit.say(note, "браузер не отдал", "browser blocked it");
+  await kit.send(gate, page, "данные", "data");
+  kit.say(note, "страница получила", "the page got it");
+});
+for (const input of demo.querySelectorAll("input")) {
+  input.addEventListener("change", () => {
+    clear();
+    if (input.value === "none") kit.say(note, "разрешения нет", "no permission");
+    else kit.say(note, "разрешение есть", "permission given");
+  });
+}
+'''

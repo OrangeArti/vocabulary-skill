@@ -1,0 +1,154 @@
+term = "Inline alert"
+level = "base"
+kind = "standard"
+aliases = ["inline notification", "inline message"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
+  "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines",
+  "https://react-spectrum.adobe.com/InlineAlert",
+]
+
+[what]
+ru = "Заметное сообщение прямо в странице, рядом с тем, о чём оно. Стоит на месте, пока причина не исчезнет или его не закроют."
+en = "A visible message right in the page, next to what it is about. It stays until the cause is gone or someone closes it."
+
+[search]
+ru = ["жёлтая плашка с предупреждением", "сообщение внутри страницы", "цветной блок с восклицательным знаком"]
+en = ["yellow warning box", "colored message inside the page"]
+
+[[parts]]
+name = "icon"
+side = "above"
+ru = "Значок вида. Помогает тем, кто не различает цвета."
+en = "An icon for the kind. It helps people who do not tell colors apart."
+
+[[parts]]
+name = "message"
+side = "above"
+ru = "Что случилось. Коротко, одна-две строки."
+en = "What happened. Short, one or two lines."
+
+[[parts]]
+name = "close button"
+side = "above"
+ru = "Крестик. Нужен, если сообщение можно убрать."
+en = "The cross. Needed when the message can be dismissed."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Что можно сделать прямо отсюда."
+en = "What can be done right from here."
+
+[[options]]
+name = "info"
+ru = "Справка. Обычно синий."
+en = "For your information. Usually blue."
+
+[[options]]
+name = "success"
+ru = "Получилось. Обычно зелёный."
+en = "It worked. Usually green."
+
+[[options]]
+name = "warning"
+ru = "Скоро будет проблема. Обычно жёлтый."
+en = "A problem is coming. Usually yellow."
+
+[[options]]
+name = "error"
+ru = "Уже проблема. Обычно красный."
+en = "There is a problem already. Usually red."
+
+[[options]]
+name = "role=\"alert\""
+ru = "Программа чтения с экрана сразу прочтёт сообщение, которое появилось после загрузки. Focus оно не забирает."
+en = "A screen reader reads out a message that appears after loading right away. It does not take the focus."
+
+[[knobs]]
+id = "type"
+ru = "Вид"
+en = "Type"
+choices = ["warning", "error", "info", "success"]
+
+[prompt]
+ru = "Покажи inline alert вида {type} над формой оплаты: icon, короткий текст, кнопка действия и крестик. Не закрывай им страницу и не прячь сам. Если появляется после загрузки, добавь role=\"alert\"."
+en = "Show an inline alert of type {type} above the payment form: icon, short text, an action button and a cross. It does not cover the page and does not hide by itself. If it appears after loading, add role=\"alert\"."
+
+[[confused]]
+name = "toast"
+ru = "Всплывает поверх страницы и исчезает само."
+en = "Pops up over the page and goes away by itself."
+
+[[confused]]
+name = "banner"
+ru = "Полоса на всю ширину вверху сайта, про весь сайт сразу."
+en = "A full-width strip at the top, about the whole site."
+
+[[confused]]
+name = "alert dialog"
+ru = "Окно, которое останавливает работу и ждёт ответа."
+en = "A window that stops you and waits for an answer."
+
+[demo]
+html = '''
+<div class="panel">
+  <span class="line short"></span>
+  <div class="slot">
+    <div class="alert">
+      <span class="sign" data-is="icon"><svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg></span>
+      <p class="text" role="status" data-is="message"></p>
+      <button type="button" class="close" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      <button type="button" class="do" data-is="action"></button>
+    </div>
+    <button type="button" class="btn ghost again" hidden>[[Показать снова|Show again]]</button>
+  </div>
+  <span class="line"></span>
+</div>
+'''
+css = '''
+.panel { display: grid; gap: 14px; max-width: 420px; margin: 0 auto; }
+.short { width: 45%; }
+.slot { display: grid; min-height: 92px; place-items: center; }
+.alert { display: grid; position: relative; grid-template-columns: 24px minmax(0, 1fr) 28px; gap: 4px 8px; width: 100%; padding: 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--back); }
+.sign { height: 24px; color: var(--line); }
+.sign svg { display: block; }
+.text { font-weight: 600; line-height: 1.35; }
+.close { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; }
+.do { grid-column: 2; justify-self: start; min-height: 28px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.close:hover { background: #fff; }
+'''
+js = '''
+const round = "M8 1.500a6.500 6.500 0 100 13 6.500 6.500 0 000-13z";
+const types = {
+  warning: { line: "#8a5a00", back: "#fff3cd", icon: "M8 2l6.500 11.500h-13zM8 6.500v3M8 11.500v.010", ru: "Карта скоро закончится", en: "Your card expires soon", act: ["Обновить", "Update card"] },
+  error: { line: "#a8271c", back: "#fde7e4", icon: round + "M8 4.500v4M8 11v.010", ru: "Оплата не прошла", en: "The payment failed", act: ["Повторить", "Try again"] },
+  info: { line: "#1d3fbb", back: "#e4eafd", icon: round + "M8 7.500v4M8 5v.010", ru: "Оплата 1 числа", en: "We charge you on the 1st", act: ["Оплатить", "Pay now"] },
+  success: { line: "#0a5a46", back: "#dff3ea", icon: round + "M5 8.300l2 2 4-4.500", ru: "Всё получилось", en: "It all worked", act: ["Понятно", "Got it"] },
+};
+const alert = demo.querySelector(".alert");
+const again = demo.querySelector(".again");
+let type = "warning", current = type;
+const draw = (name) => {
+  current = name;
+  const { line, back, icon, ru, en, act } = types[name];
+  alert.style.setProperty("--line", line);
+  alert.style.setProperty("--back", back);
+  demo.querySelector(".sign path").setAttribute("d", icon);
+  kit.say(demo.querySelector(".text"), ru, en);
+  kit.say(demo.querySelector(".do"), ...act);
+};
+const show = (visible) => {
+  alert.hidden = !visible;
+  again.hidden = visible;
+};
+const hide = () => { show(false); again.focus(); };
+demo.querySelector(".do").addEventListener("click", () => (current === "success" ? hide() : draw("success")));
+demo.querySelector(".close").addEventListener("click", hide);
+again.addEventListener("click", () => { draw(type); show(true); demo.querySelector(".close").focus(); });
+return (knobs) => {
+  type = knobs.type;
+  draw(type);
+  show(true);
+};
+'''

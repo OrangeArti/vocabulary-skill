@@ -1,0 +1,121 @@
+term = "Type scale"
+level = "base"
+kind = "heuristic"
+aliases = ["typographic scale", "modular scale"]
+sources = [
+  "https://webtypography.net/3.1.1",
+  "https://spencermortensen.com/articles/typographic-scale/",
+]
+
+[what]
+ru = "Набор размеров текста, где каждый следующий больше предыдущего в одно и то же число раз. Заголовки и текст выглядят единой системой."
+en = "A set of text sizes where each one is the same number of times larger than the last. Headings and text look like one system."
+
+[search]
+ru = ["размеры заголовков и текста", "какого размера делать заголовки", "шрифты разных размеров смотрятся случайно", "система размеров текста"]
+en = ["what size should headings be", "consistent font sizes", "heading sizes system"]
+
+[[parts]]
+name = "base size"
+side = "above"
+ru = "Размер основного текста, от него считают остальные. В браузере по умолчанию 16 px."
+en = "The size of body text; the rest is counted from it. Browsers use 16 px by default."
+
+[[parts]]
+name = "step"
+side = "above"
+ru = "Одна ступень шкалы. Обычно каждой дают роль: подпись, текст, заголовок."
+en = "One size in the scale. Each usually gets a role: caption, body, heading."
+
+[[parts]]
+name = "ratio"
+side = "below"
+ru = "Во сколько раз ступень больше предыдущей."
+en = "How many times larger a step is than the one before."
+
+[[options]]
+name = "1.125 – 1.2"
+ru = "Спокойная шкала. Подходит для приложений и таблиц, где много текста и мало места."
+en = "A calm scale. Good for apps and tables with a lot of text and little room."
+
+[[options]]
+name = "1.25 – 1.333"
+ru = "Заметная разница между уровнями. Часто берут для сайтов и статей."
+en = "A clear difference between levels. Often used for websites and articles."
+
+[[options]]
+name = "1.5 – 1.618"
+ru = "Очень крупные заголовки. 1.618 — золотое сечение. На телефоне могут не поместиться."
+en = "Very large headings. 1.618 is the golden ratio. They may not fit on a phone."
+
+[[options]]
+name = "rem"
+ru = "Единица, в которой удобно записывать шкалу: `1.25rem` это 1.25 от базового размера страницы, обычно 20 px."
+en = "A handy unit for the scale: `1.25rem` is 1.25 of the page base size, usually 20 px."
+
+[[options]]
+name = "fluid type"
+ru = "Размеры плавно меняются с шириной экрана: `clamp(2rem, 5vw, 4rem)`."
+en = "Sizes change smoothly with screen width: `clamp(2rem, 5vw, 4rem)`."
+
+[[knobs]]
+id = "ratio"
+ru = "Множитель"
+en = "Ratio"
+value = 1.25
+min = 1.1
+max = 1.5
+step = 0.05
+
+[[knobs]]
+id = "base"
+ru = "Основной текст"
+en = "Base size"
+unit = "px"
+value = 16
+min = 14
+max = 20
+
+[prompt]
+ru = "Сделай шкалу размеров текста: основной {base} px, множитель {ratio}, одна ступень вниз и три вверх. Запиши размеры в rem как переменные CSS и не используй других."
+en = "Build a type scale: base {base} px, ratio {ratio}, one step down and three up. Store the sizes in rem as CSS variables and use no others."
+
+[[confused]]
+name = "font weight"
+ru = "Толщина букв, а не их размер."
+en = "How thick the letters are, not how large."
+
+[[confused]]
+name = "line height"
+ru = "Расстояние между строками. Его подбирают для каждой ступени отдельно."
+en = "The distance between lines. It is chosen for each step separately."
+
+[demo]
+html = '''
+<div class="steps">
+  <p><span>Aa</span><b></b></p>
+  <p data-is="base size"><span>Aa</span><b></b></p>
+  <p><span>Aa</span><b></b></p>
+  <p><span>Aa</span><b></b></p>
+  <p data-is="step"><span>Aa</span><b></b></p>
+</div>
+<p class="ratio" data-is="ratio">[[каждый шаг|every step]] × <b></b></p>
+'''
+css = '''
+.steps { display: flex; align-items: flex-end; justify-content: space-between; }
+.steps p { display: grid; justify-items: center; border-radius: 4px; }
+.steps span { font-weight: 700; line-height: 1; }
+.steps b { font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ratio { margin-top: 8px; border-top: 2px solid; text-align: center; }
+'''
+js = '''
+const steps = demo.querySelectorAll(".steps p");
+return (knobs) => {
+  steps.forEach((step, index) => {
+    const size = Math.round(knobs.base * knobs.ratio ** (index - 1) * 10) / 10;
+    step.querySelector("span").style.fontSize = size + "px";
+    step.querySelector("b").textContent = size;
+  });
+  demo.querySelector(".ratio b").textContent = knobs.ratio;
+};
+'''

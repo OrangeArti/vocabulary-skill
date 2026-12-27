@@ -1,0 +1,130 @@
+term = "Linter"
+level = "base"
+kind = "standard"
+aliases = ["linting", "lint"]
+sources = [
+  "https://eslint.org/docs/latest/use/core-concepts/",
+  "https://eslint.org/docs/latest/use/configure/rules",
+]
+
+[what]
+ru = "Программа читает код, не запуская его, и показывает подозрительные места: опечатки, забытое, опасные привычки."
+en = "A program that reads code without running it and points at suspicious spots: typos, leftovers, risky habits."
+
+[search]
+ru = ["программа ищет ошибки в коде", "подчёркивает код красным", "проверить стиль кода", "eslint ругается"]
+en = ["tool that finds mistakes in code", "red underline in the editor", "check code style"]
+
+[[parts]]
+name = "code"
+ru = "Ваш код. Программа только читает его, запускать ничего не нужно."
+en = "Your code. The tool only reads it, nothing has to run."
+
+[[parts]]
+name = "problem"
+ru = "Найденное место: номер строки и что не так."
+en = "A spot it found: the line number and what is wrong."
+
+[[parts]]
+name = "rule"
+ru = "Название правила, которое сработало. По нему ищут объяснение или меняют настройку."
+en = "The name of the rule that fired. Use it to look up the reason or change the setting."
+
+[[options]]
+name = "error, warn, off"
+ru = "Строгость правила: ошибка, предупреждение или выключено."
+en = "How strict a rule is: an error, a warning or switched off."
+
+[[options]]
+name = "--fix"
+ru = "Исправляет сам то, что можно исправить без риска. Остальное правят руками."
+en = "Fixes by itself what is safe to fix. The rest is done by hand."
+
+[[options]]
+name = "ESLint"
+ru = "Самый известный linter для JavaScript и TypeScript. Настройки лежат в `eslint.config.js`."
+en = "The best known linter for JavaScript and TypeScript. Its settings live in `eslint.config.js`."
+
+[[options]]
+name = "shared config"
+ru = "Готовый набор правил, чтобы не собирать свой с нуля."
+en = "A ready set of rules, so you do not start from zero."
+
+[prompt]
+ru = "Подключи ESLint с рекомендованным набором правил. Запусти его с --fix, оставшиеся проблемы исправь в коде, а не отключай правила. Добавь команду lint в package.json и проверку в CI."
+en = "Add ESLint with the recommended rules. Run it with --fix and solve the remaining problems in the code instead of turning rules off. Add a lint command to package.json and a check in CI."
+
+[[confused]]
+name = "formatter"
+ru = "Расставляет пробелы и переносы, как Prettier. Ошибок не ищет."
+en = "Arranges spaces and line breaks, like Prettier. It does not look for mistakes."
+[[confused]]
+name = "type checking"
+ru = "Проверяет, что число не попало туда, где ждут строку. Linter ищет опечатки и опасные привычки."
+en = "Checks that a number does not land where a string is expected. A linter looks for typos and risky habits."
+
+[[confused]]
+name = "unit test"
+ru = "Запускает код и сверяет результат. Linter код не запускает."
+en = "Runs the code and compares the result. A linter does not run it."
+
+[demo]
+html = '''
+<div class="col">
+  <label class="hidden" for="linter-code">[[Код для проверки|Code to check]]</label>
+  <textarea class="field" id="linter-code" rows="4" spellcheck="false" autocapitalize="off" data-is="code"></textarea>
+  <div class="row">
+    <button type="button" class="btn ghost">--fix</button>
+    <button type="button" class="btn ghost">[[Вернуть код|Reset]]</button>
+    <p class="note" role="status"></p>
+  </div>
+  <ul class="panel found">
+    <li><b></b> [[Устаревший var|Outdated var]] <code>no-var</code></li>
+    <li><b></b> [[Нужно ===|Use ===]] <code>eqeqeq</code></li>
+    <li data-is="problem"><b></b> [[Лишнее|Leftover]] <code data-is="rule">no-debugger</code></li>
+    <li class="clean">[[Чисто|All clean]]</li>
+  </ul>
+</div>
+'''
+css = '''
+textarea { display: block; padding: 8px 12px; font-weight: 600; resize: none; }
+.found { display: grid; gap: 4px; padding: 8px 12px; }
+.found li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; border-radius: 4px; }
+.found b { color: #a8271c; }
+.found code { margin-left: auto; padding-block: 4px; }
+.clean { font-weight: 700; }
+'''
+js = '''
+const code = demo.querySelector("textarea");
+const note = demo.querySelector(".note");
+const [fix, reset] = demo.querySelectorAll("button");
+const items = [...demo.querySelectorAll(".found li:not(.clean)")];
+const rules = [/\bvar\b/, /[^=!<>]==[^=]/, /\bdebugger\b/];
+const start = 'var total = 5;\nif (total == "5") {\n  debugger;\n}';
+const check = () => {
+  const lines = code.value.split("\n");
+  let count = 0;
+  items.forEach((item, index) => {
+    const line = lines.findIndex((text) => rules[index].test(text));
+    item.hidden = line < 0;
+    if (line < 0) return;
+    count++;
+    item.querySelector("b").textContent = line + 1;
+  });
+  // Подписываем нижнюю строку, чтобы выноски не шли через остальные
+  const last = items.findLast((item) => !item.hidden);
+  for (const item of items) {
+    for (const [element, part] of [[item, "problem"], [item.querySelector("code"), "rule"]]) {
+      if (item === last) element.dataset.is = part;
+      else element.removeAttribute("data-is");
+    }
+  }
+  demo.querySelector(".clean").hidden = count > 0;
+  kit.say(note, "Проблем: " + count, "Problems: " + count);
+};
+code.addEventListener("input", check);
+fix.addEventListener("click", () => { code.value = code.value.replace(/\bvar\b/g, "let"); check(); });
+reset.addEventListener("click", () => { code.value = start; check(); });
+code.value = start;
+check();
+'''

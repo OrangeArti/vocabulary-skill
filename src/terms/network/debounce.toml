@@ -84,7 +84,7 @@ css = '''
 .wait { display: block; height: 12px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
 .fill { display: block; width: 0; height: 100%; background: #fff; }
 .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
-.counts p { border-radius: 8px; }
+.counts p { padding-bottom: 6px; border-radius: 8px; }
 b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 '''
 js = '''

@@ -1,0 +1,135 @@
+term = "API gateway"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://microservices.io/patterns/apigateway.html",
+  "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+]
+
+[what]
+ru = "Единый вход перед всеми сервисами. Проверяет запрос и по адресу решает, какому сервису его передать."
+en = "One entrance in front of all services. It checks a request and uses its address to decide which service gets it."
+
+[search]
+ru = ["один адрес для всех сервисов", "проверять доступ в одном месте", "направить запрос в нужный сервис", "ограничить число запросов к API"]
+en = ["one address for all services", "check access in one place", "route a request to the right service"]
+
+[[parts]]
+name = "route"
+ru = "Адрес запроса. По нему выбирают сервис."
+en = "The address of the request. It decides which service is chosen."
+
+[[parts]]
+name = "gateway"
+ru = "Вход. Проверяет токен и лимит, потом передаёт запрос дальше."
+en = "The entrance. It checks the token and the limit, then passes the request on."
+
+[[parts]]
+name = "service"
+ru = "Сервис за входом. Снаружи к нему напрямую не обратиться."
+en = "A service behind the entrance. It cannot be reached directly from outside."
+
+[[options]]
+name = "routing"
+ru = "Правила «адрес → сервис»: `/orders` идёт в заказы, `/pay` в оплату."
+en = "Rules of the form “address → service”: `/orders` goes to orders, `/pay` to payments."
+
+[[options]]
+name = "authentication"
+ru = "Токен проверяют один раз на входе. Без него ответ `401`."
+en = "The token is checked once at the entrance. Without it the answer is `401`."
+
+[[options]]
+name = "rate limiting"
+ru = "Сколько запросов можно за промежуток времени. Сверх лимита ответ `429`."
+en = "How many requests are allowed in a period of time. Above the limit the answer is `429`."
+
+[[options]]
+name = "API composition"
+ru = "Один запрос снаружи, несколько внутри: gateway сам собирает общий ответ."
+en = "One request outside, several inside: the gateway puts the answer together."
+
+[[options]]
+name = "BFF"
+ru = "Backend for frontend: отдельный вход для каждого клиента, например для сайта и для телефона."
+en = "Backend for frontend: a separate entrance for each client, such as the website and the phone app."
+
+[[knobs]]
+id = "limit"
+ru = "Запросов за 10 s"
+en = "Requests per 10 s"
+value = 3
+min = 1
+max = 10
+
+[prompt]
+ru = "Поставь API gateway перед сервисами catalog, orders и payments: один адрес, маршруты по пути. На входе проверяй токен (401) и ограничивай клиента: {limit} запросов за 10 секунд, дальше 429. Прямой доступ к сервисам снаружи закрой."
+en = "Put an API gateway in front of the catalog, orders and payments services: one address, routes by path. At the entrance check the token (401) and limit each client to {limit} requests per 10 seconds, then answer 429. Block direct access to the services from outside."
+
+[[confused]]
+name = "load balancer"
+ru = "Делит запросы между одинаковыми копиями. Gateway выбирает между разными сервисами."
+en = "Splits requests between identical copies. A gateway chooses between different services."
+
+[[confused]]
+name = "middleware"
+ru = "Такие же проверки, но внутри одного приложения."
+en = "The same kind of checks, but inside one app."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="map">
+    <button type="button" class="node path" data-is="route">/shop</button>
+    <button type="button" class="node path">/orders</button>
+    <button type="button" class="node path">/pay</button>
+    <div class="node gate" data-is="gateway">[[Вход|Gate]]<b class="used"></b></div>
+    <div class="node service" data-is="service">[[Каталог|Catalog]]</div>
+    <div class="node service">[[Заказы|Orders]]</div>
+    <div class="node service">[[Оплата|Billing]]</div>
+  </div>
+  <label><input type="checkbox" checked> [[Запрос с токеном|Request has a token]]</label>
+  <p class="note" role="status">[[Нажмите на адрес слева|Click an address on the left]]</p>
+</div>
+'''
+css = '''
+.map { display: grid; grid-template: repeat(3, auto) / auto minmax(52px, 96px) auto; grid-auto-flow: column; justify-content: space-between; align-items: center; gap: 10px 6px; }
+.node { min-width: 0; padding: 10px 6px; font-size: 0.875rem; }
+.node b { font-weight: 700; }
+.path { border: 2px solid var(--ink); }
+.gate { grid-row: span 3; align-self: stretch; display: grid; place-content: center; gap: 4px; }
+.used { font-variant-numeric: tabular-nums; }
+.service { background: none; box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0 4px 0 0; vertical-align: -4px; accent-color: var(--ink); }
+.note { min-height: 48px; }
+'''
+js = '''
+const gate = demo.querySelector(".gate");
+const token = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const services = demo.querySelectorAll(".service");
+let limit = 0, used = 0;
+const draw = () => { demo.querySelector(".used").textContent = used + "/" + limit; };
+demo.querySelectorAll(".path").forEach((path, index) => kit.run(path, async () => {
+  await kit.send(path, gate, "GET");
+  if (!token.checked) {
+    await kit.send(gate, path, "401", "401", "bad");
+    return kit.say(note, "Нет токена, дальше входа не пустили", "No token, it got no further than the gate");
+  }
+  if (used >= limit) {
+    await kit.send(gate, path, "429", "429", "bad");
+    return kit.say(note, "Лимит исчерпан, подождите 10 секунд", "The limit is used up, wait 10 seconds");
+  }
+  used++;
+  setTimeout(() => { used--; draw(); }, 10000);
+  draw();
+  await kit.send(gate, services[index], "GET");
+  await kit.send(services[index], path, "200 OK");
+  kit.say(note, "По адресу выбран нужный сервис", "The address picked the right service");
+}));
+return (knobs) => {
+  limit = knobs.limit;
+  draw();
+};
+'''

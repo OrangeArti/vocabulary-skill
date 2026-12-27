@@ -1,0 +1,123 @@
+term = "Dead-letter queue"
+level = "advanced"
+kind = "standard"
+aliases = ["DLQ"]
+sources = ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"]
+
+[what]
+ru = "Отдельная очередь для сообщений, которые не удалось обработать. Они не мешают остальным и не теряются."
+en = "A separate queue for messages that could not be processed. They stop blocking others and do not get lost."
+
+[search]
+ru = ["куда деваются сообщения с ошибкой", "одно сообщение застряло и падает снова и снова", "отложить сломанные задачи"]
+en = ["where failed messages go", "one message keeps failing", "set broken tasks aside"]
+
+[[parts]]
+name = "poison message"
+ru = "Сообщение, которое падает при каждой попытке. Например, в нём испорчены данные."
+en = "A message that fails on every attempt. Its data may be broken, for example."
+
+[[parts]]
+name = "main queue"
+side = "above"
+ru = "Обычная очередь, где идёт работа."
+en = "The normal queue where the work happens."
+
+[[parts]]
+name = "DLQ"
+side = "below"
+ru = "Сюда сообщение переносят, когда попытки кончились. Дальше с ним обычно разбирается человек."
+en = "A message moves here when it runs out of attempts. From there a person usually looks into it."
+
+[[options]]
+name = "maxReceiveCount"
+ru = "Сколько раз сообщение можно взять, прежде чем оно уйдёт в DLQ. Так настройка называется в Amazon SQS."
+en = "How many times a message can be taken before it goes to the DLQ. This is the Amazon SQS name."
+
+[[options]]
+name = "redrive"
+ru = "Вернуть сообщения из DLQ в основную очередь, когда причину исправили."
+en = "Moving messages from the DLQ back to the main queue once the cause is fixed."
+
+[[options]]
+name = "alert"
+ru = "Уведомление, что в DLQ что-то появилось. Без него о проблеме никто не узнает."
+en = "A notice that something landed in the DLQ. Without it nobody will know."
+
+[[options]]
+name = "retention"
+ru = "Сколько дней хранить сообщения. В DLQ обычно дольше, чем в основной очереди."
+en = "How many days messages are kept. Usually longer in the DLQ than in the main queue."
+
+[[knobs]]
+id = "tries"
+ru = "Попыток до DLQ"
+en = "Attempts before DLQ"
+value = 3
+min = 1
+max = 5
+
+[prompt]
+ru = "Добавь dead-letter queue: после {tries} неудачных попыток переноси туда сообщение вместе с текстом ошибки. Пришли уведомление, если DLQ не пустая, и сделай команду, которая возвращает сообщения обратно."
+en = "Add a dead-letter queue and move a message there with its error text once it runs out of attempts (limit: {tries}). Alert me when the DLQ is not empty and add a command that sends messages back."
+
+[[confused]]
+name = "retry"
+ru = "Повторные попытки. DLQ — то, что происходит, когда они кончились."
+en = "Trying again. The DLQ is what happens when the tries run out."
+
+[[confused]]
+name = "error log"
+ru = "Запись о том, что случилось. В DLQ лежит само сообщение, и его можно обработать снова."
+en = "A note about what happened. The DLQ holds the message itself, so it can be processed again."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="box" data-is="main queue"><span class="chips main"><i>1</i><i class="bad" data-is="poison message">2</i><i>3</i><i>4</i></span></div>
+  <div class="row">
+    <button type="button" class="btn ghost work">[[Обработать|Process]]</button>
+    <button type="button" class="btn ghost back">[[Вернуть|Send back]]</button>
+  </div>
+  <p class="note" role="status">[[В № 2 испорчены данные|#2 has broken data]]</p>
+  <div class="box dead" data-is="DLQ"><span class="chips spare"></span></div>
+</div>
+'''
+css = '''
+.box { min-height: 52px; padding: 8px; border: 2px solid #fff; border-radius: 10px; }
+.dead { border-style: dashed; }
+.chips { display: flex; gap: 6px; }
+.chips i { width: 36px; height: 32px; border-radius: 8px; background: #fff; color: var(--ink); font-style: normal; font-weight: 700; line-height: 32px; text-align: center; font-variant-numeric: tabular-nums; }
+.chips .bad { background: #ffb4a8; }
+.btn { padding: 0 12px; }
+.note { min-height: 48px; line-height: 1.5; }
+'''
+js = '''
+const main = demo.querySelector(".main");
+const spare = demo.querySelector(".spare");
+const bad = demo.querySelector(".bad");
+const note = demo.querySelector(".note");
+let tries = 3, failed = 0, last = 4;
+demo.querySelector(".work").addEventListener("click", () => {
+  const next = main.firstElementChild;
+  if (next !== bad) {
+    kit.say(note, "№ " + next.textContent + " готово", "#" + next.textContent + " done");
+    next.remove();
+    const fresh = document.createElement("i");
+    fresh.textContent = ++last;
+    main.append(fresh);
+    return;
+  }
+  failed++;
+  if (failed < tries) return kit.say(note, "№ 2: ошибка, попытка " + failed + " из " + tries, "#2 failed, attempt " + failed + " of " + tries);
+  spare.append(bad);
+  kit.say(note, "№ 2 отложено, очередь идёт дальше", "#2 set aside, the queue moves on");
+});
+demo.querySelector(".back").addEventListener("click", () => {
+  if (bad.parentElement === main) return kit.say(note, "В DLQ пусто", "The DLQ is empty");
+  failed = 0;
+  main.prepend(bad);
+  kit.say(note, "№ 2 снова в очереди", "#2 is back in the queue");
+});
+return (knobs) => { tries = knobs.tries; };
+'''

@@ -1,0 +1,119 @@
+term = "sessionStorage"
+level = "advanced"
+kind = "standard"
+aliases = ["session storage"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+]
+
+[what]
+ru = "Память одной вкладки. Переживает обновление страницы, но исчезает, когда вкладку закрыли. Соседняя вкладка её не видит."
+en = "The memory of a single tab. It survives a refresh but is gone once the tab is closed. Other tabs cannot see it."
+
+[search]
+ru = ["данные на время одной вкладки", "две вкладки мешают друг другу", "не потерять шаги формы при обновлении", "стереть после закрытия вкладки"]
+en = ["data for one tab only", "two tabs overwrite each other", "keep form steps after a refresh"]
+
+[[parts]]
+name = "tab"
+ru = "Вкладка браузера. Пока она открыта, её память цела."
+en = "A browser tab. Its memory is safe while the tab is open."
+
+[[parts]]
+name = "sessionStorage"
+ru = "Своя у каждой вкладки, даже если открыт один и тот же сайт."
+en = "Every tab has its own, even when the same site is open."
+
+[[options]]
+name = "setItem(), getItem()"
+ru = "Те же команды, что у localStorage: `sessionStorage.setItem(\"step\", \"2\")`."
+en = "The same commands as localStorage: `sessionStorage.setItem(\"step\", \"2\")`."
+
+[[options]]
+name = "size"
+ru = "До 5 MiB на один сайт. Хранятся только строки."
+en = "Up to 5 MiB per site. Only strings are stored."
+
+[[options]]
+name = "opener"
+ru = "Если страница сама открыла новую вкладку, та может начать с копии памяти. Дальше они меняются отдельно."
+en = "If a page opens a new tab itself, that tab may start with a copy of the memory. After that they change separately."
+
+[prompt]
+ru = "Сохраняй шаги оформления заказа в sessionStorage: после обновления страницы человек продолжает с того же шага, а в двух вкладках можно оформлять два разных заказа. После оплаты запись удаляй."
+en = "Keep the checkout steps in sessionStorage: after a refresh the person continues from the same step, and two tabs can hold two different orders. Remove the record after payment."
+
+[[confused]]
+name = "localStorage"
+ru = "Общая для всех вкладок сайта и остаётся после закрытия браузера."
+en = "Shared by all tabs of a site, and it stays after the browser is closed."
+
+[[confused]]
+name = "session cookie"
+ru = "Уходит на сервер и видна всем вкладкам. Живёт до конца сеанса браузера, а не вкладки."
+en = "It is sent to the server and shared by all tabs. It lives until the browser session ends, not the tab."
+
+[demo]
+html = '''
+<div class="tabs">
+  <div class="one">
+    <div class="win" data-is="tab">
+      <p class="bar"><b>[[Вкладка|Tab]] 1</b><button type="button" class="close"><span aria-hidden="true">×</span><span class="hidden">[[Закрыть|Close]]</span></button></p>
+      <label class="hidden" for="session-storage-1">[[Время заказа|Order time]]</label>
+      <input class="field" id="session-storage-1" value="10:30" autocomplete="off">
+      <button type="button" class="btn ghost"></button>
+    </div>
+    <code class="store" data-is="sessionStorage"></code>
+  </div>
+  <div class="one">
+    <div class="win">
+      <p class="bar"><b>[[Вкладка|Tab]] 2</b><button type="button" class="close"><span aria-hidden="true">×</span><span class="hidden">[[Закрыть|Close]]</span></button></p>
+      <label class="hidden" for="session-storage-2">[[Время заказа|Order time]]</label>
+      <input class="field" id="session-storage-2" value="18:00" autocomplete="off">
+      <button type="button" class="btn ghost"></button>
+    </div>
+    <code class="store"></code>
+  </div>
+</div>
+'''
+css = '''
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.one { display: grid; gap: 8px; min-width: 0; }
+.win { display: grid; gap: 8px; padding: 8px 6px; border: 2px solid #fff; border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; white-space: nowrap; }
+.close { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: var(--surface); font-weight: 700; }
+.win .btn { padding: 0; font-size: 14px; }
+.store { min-width: 0; padding: 0 6px; font-size: 14px; border: 2px dashed #fff; border-radius: 8px; background: none; color: #fff; line-height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.closed { border-style: dashed; background: none; color: #fff; }
+.closed .field, .closed .close { visibility: hidden; }
+.reload .field { color: #0000; }
+'''
+js = '''
+for (const one of demo.querySelectorAll(".one")) {
+  const win = one.querySelector(".win");
+  const field = one.querySelector(".field");
+  const [close, main] = one.querySelectorAll("button");
+  const store = one.querySelector(".store");
+  const save = () => {
+    if (field.value) store.textContent = 'time: "' + field.value + '"';
+    else kit.say(store, "пусто", "empty");
+  };
+  const open = (yes) => {
+    win.classList.toggle("closed", !yes);
+    if (yes) kit.say(main, "Обновить", "Refresh");
+    else kit.say(main, "Открыть", "Open");
+  };
+  field.addEventListener("input", save);
+  close.addEventListener("click", () => { field.value = ""; save(); open(false); });
+  kit.run(main, async () => {
+    if (win.classList.contains("closed")) return open(true);
+    // Обновление: страница пустеет и берёт значение из памяти вкладки
+    win.classList.add("reload");
+    await kit.wait(400);
+    win.classList.remove("reload");
+  });
+  save();
+  open(true);
+}
+'''

@@ -1,0 +1,120 @@
+term = "IndexedDB"
+level = "advanced"
+kind = "standard"
+aliases = ["IDB"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+  "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+]
+
+[what]
+ru = "База данных внутри браузера. Хранит много записей и файлов, умеет быстро искать по полю и работает без интернета."
+en = "A database inside the browser. It holds many records and files, searches a field quickly and works offline."
+
+[search]
+ru = ["база данных в браузере", "хранить много данных без интернета", "сохранить файлы и картинки в браузере", "не хватает места в localStorage"]
+en = ["database in the browser", "store a lot of data offline", "localStorage is too small"]
+
+[[parts]]
+name = "key"
+ru = "Уникальный ключ записи, например номер. По нему её достают сразу."
+en = "The unique key of a record, a number for example. It fetches the record directly."
+
+[[parts]]
+name = "object store"
+ru = "Хранилище записей одного вида, как таблица. В одной базе их может быть несколько."
+en = "A place for records of one kind, like a table. One database can have several."
+
+[[parts]]
+name = "index"
+ru = "Указатель по полю, здесь по цене. С ним нужные записи находят, не перебирая все."
+en = "A lookup by a field, here by price. It finds matching records without going through all of them."
+
+[[options]]
+name = "transaction"
+ru = "Группа действий: либо выполнятся все, либо ни одного. Режимы `readonly` и `readwrite`."
+en = "A group of steps: either all of them happen or none. Modes: `readonly` and `readwrite`."
+
+[[options]]
+name = "IDBKeyRange"
+ru = "Диапазон для поиска: `IDBKeyRange.upperBound(300)` — всё до 300 включительно."
+en = "A range for a search: `IDBKeyRange.upperBound(300)` means everything up to and including 300."
+
+[[options]]
+name = "version"
+ru = "Номер версии базы, целое число. Повысили — сработает `onupgradeneeded`, где меняют хранилища и индексы."
+en = "The database version, a whole number. Raise it and `onupgradeneeded` runs, where stores and indexes are changed."
+
+[[options]]
+name = "size"
+ru = "Зависит от браузера и диска. В Chrome — до 60% диска на один сайт."
+en = "Depends on the browser and the disk. In Chrome, up to 60% of the disk per site."
+
+[prompt]
+ru = "Храни каталог в IndexedDB, чтобы он открывался без интернета: object store `products`, ключ `id`, индекс по `price`. Используй небольшую обёртку вроде idb. Если место закончилось, скажи об этом человеку."
+en = "Keep the catalog in IndexedDB so it opens offline: object store `products`, key `id`, an index on `price`. Use a small wrapper such as idb. If space runs out, tell the person."
+
+[[confused]]
+name = "localStorage"
+ru = "Проще, но хранит только строки, до 5 MiB, и поиска в ней нет."
+en = "Simpler, but it holds only strings, up to 5 MiB, and has no search."
+
+[[confused]]
+name = "server database"
+ru = "Общая для всех пользователей. IndexedDB лежит на одном устройстве, и её можно потерять вместе с данными браузера."
+en = "Shared by all users. IndexedDB sits on one device and can be lost along with the browser data."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="store" data-is="object store">
+    <div class="head-row"><span data-is="key">id</span><span>name</span><span data-is="index">price</span></div>
+    <ul></ul>
+  </div>
+  <label>[[Цена до|Price up to]]: <b class="limit"></b><input type="range" min="100" max="500" step="50" value="300"></label>
+  <div class="row">
+    <button type="button" class="btn ghost">[[+ запись|+ record]]</button>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.store { padding: 4px; border-radius: 10px; background: #fff; color: var(--ink); }
+.store ul { min-height: 130px; }
+.head-row, li { display: grid; grid-template-columns: 48px 1fr 64px; align-items: center; line-height: 26px; }
+.head-row { gap: 0; font-weight: 700; }
+.head-row span { padding: 0 8px; border-radius: 4px; background: var(--surface); }
+li { border-top: 1px solid #c6cedd; font-variant-numeric: tabular-nums; }
+li > span { padding: 0 8px; }
+.found { background: var(--point); font-weight: 600; }
+input { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const list = demo.querySelector("ul");
+const limit = demo.querySelector("input");
+const add = demo.querySelector("button");
+const all = [["Улун", "Oolong", 350], ["Сенча", "Sencha", 200], ["Пуэр", "Puerh", 450], ["Ройбуш", "Rooibos", 150], ["Мате", "Mate", 300]];
+let records = all.slice(0, 4).map((item, index) => [index + 1, ...item]);
+const draw = () => {
+  demo.querySelector(".limit").textContent = limit.value;
+  const found = records.filter((record) => record[3] <= limit.value);
+  list.replaceChildren(...records.map((record) => {
+    const row = document.createElement("li");
+    const [id, name, price] = [0, 1, 2].map(() => row.appendChild(document.createElement("span")));
+    id.textContent = record[0];
+    kit.say(name, record[1], record[2]);
+    price.textContent = record[3];
+    row.classList.toggle("found", found.includes(record));
+    return row;
+  }));
+  kit.say(demo.querySelector(".note"), "Нашлось: " + found.length, "Found: " + found.length);
+};
+limit.addEventListener("input", draw);
+add.addEventListener("click", () => {
+  records.push([5, ...all[4]]);
+  add.disabled = true;
+  draw();
+});
+draw();
+'''

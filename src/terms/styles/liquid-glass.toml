@@ -1,0 +1,173 @@
+term = "Liquid Glass"
+level = "advanced"
+kind = "trend"
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/materials",
+  "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+  "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+]
+
+[what]
+ru = "Материал Apple с 2025 года: кнопки и меню как капля стекла, которая преломляет то, что под ней."
+en = "Apple’s material since 2025: buttons and menus look like a drop of glass that bends what is under it."
+
+[search]
+ru = ["стекло как в новом айфоне", "жидкое стекло", "стекло, которое искажает фон", "дизайн iOS 26"]
+en = ["new iPhone glass", "glass that bends the background", "iOS 26 look"]
+
+[[parts]]
+name = "refraction"
+ru = "Преломление: у края картинка под стеклом сдвигается, как в линзе."
+en = "The picture under the glass shifts near the edge, as in a lens."
+
+[[parts]]
+name = "control layer"
+ru = "Слой управления: панель с кнопками плавает над содержимым и не прокручивается вместе с ним."
+en = "A bar with buttons that floats above the content and does not scroll with it."
+
+[[parts]]
+name = "highlight"
+ru = "Блик по краю. У Apple он отвечает на движение устройства."
+en = "A bright line along the edge. On Apple devices it reacts to movement."
+
+[[options]]
+name = "regular"
+ru = "Обычный вариант: сильнее размывает фон, чтобы текст читался."
+en = "The usual variant: blurs the background more so text stays readable."
+
+[[options]]
+name = "clear"
+ru = "Прозрачный вариант. Apple советует его только поверх насыщенного фона: фото, видео."
+en = "The see-through variant. Apple advises it only over visually rich backgrounds such as photos and video."
+
+[[options]]
+name = "morph"
+ru = "Кнопки перетекают друг в друга, когда меню открывается."
+en = "Buttons flow into one another as a menu opens."
+
+[[options]]
+name = "best for"
+ru = "Панели и кнопки поверх содержимого. Для самого содержимого Apple просит его не использовать."
+en = "Bars and buttons above the content. Apple asks not to use it for the content itself."
+
+[[options]]
+name = "on the web"
+ru = "Готового свойства нет. Преломление делают SVG-фильтром внутри `backdrop-filter`, и работает оно не во всех браузерах."
+en = "There is no ready-made property. Refraction is done with an SVG filter inside `backdrop-filter`, and not every browser supports it."
+
+[[knobs]]
+id = "bend"
+ru = "Преломление"
+en = "Refraction"
+unit = "px"
+value = 60
+min = 0
+max = 100
+
+[[knobs]]
+id = "blur"
+ru = "Размытие"
+en = "Blur"
+unit = "px"
+value = 1
+min = 0
+max = 8
+
+[prompt]
+ru = "Сделай нижнюю панель вкладок в стиле Liquid Glass: плавает над содержимым, у края refraction до {bend} px через SVG-фильтр, blur {blur} px, светлый блик по контуру. Для браузеров без поддержки оставь обычное матовое стекло. Учти prefers-reduced-transparency."
+en = "Make a bottom tab bar in the Liquid Glass style: floating above the content, up to {bend} px of refraction at the edge via an SVG filter, {blur} px blur, a light highlight along the outline. Fall back to plain frosted glass where unsupported. Respect prefers-reduced-transparency."
+
+[[confused]]
+name = "glassmorphism"
+ru = "Только размывает фон. Преломления и перетекания там нет."
+en = "Only blurs the background, with no bending or morphing."
+
+[[confused]]
+name = "skeuomorphism"
+ru = "Изображает предметы. Здесь стекло — материал, а кнопки остаются кнопками."
+en = "Depicts objects. Here glass is a material, and buttons stay buttons."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="phone">
+  <div class="feed" tabindex="0" role="group" aria-labelledby="liquid-glass-feed">
+    <p class="lead" id="liquid-glass-feed">[[Прокрутите ленту|Scroll the feed]]</p>
+    <div class="photos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="bar" data-is="control layer">
+    <span class="rim"></span>
+    <span class="end" data-is="refraction"></span>
+    <span class="end right" data-is="highlight"></span>
+    <button type="button" aria-pressed="true">[[Лента|Feed]]</button>
+    <button type="button" aria-pressed="false">[[Поиск|Search]]</button>
+    <button type="button" aria-pressed="false">[[Я|Me]]</button>
+  </div>
+  <svg width="0" height="0" aria-hidden="true"><filter id="liquid-glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage x="0" y="0" result="map" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+</div>
+'''
+css = '''
+.phone { position: relative; height: 210px; border-radius: 22px; overflow: hidden; background: #fff; }
+.feed { height: 100%; padding: 12px 12px 80px; overflow-y: auto; }
+.lead { margin-bottom: 8px; color: var(--ink); font-weight: 700; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.photos i { height: 84px; border-radius: 10px; background: repeating-linear-gradient(90deg, var(--a) 0 10px, var(--b) 10px 20px); }
+.photos i:nth-child(4n + 1) { --a: #f97316; --b: #fde047; }
+.photos i:nth-child(4n + 2) { --a: #0ea5e9; --b: #e0f2fe; }
+.photos i:nth-child(4n + 3) { --a: #16a34a; --b: #bbf7d0; }
+.photos i:nth-child(4n) { --a: #db2777; --b: #fbcfe8; }
+.bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  width: min(272px, 100% - 16px);
+  height: 58px;
+  padding: 7px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.3);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  backdrop-filter: url(#liquid-glass-lens) blur(var(--blur));
+}
+.rim { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 1px rgb(255 255 255 / 0.9), inset 0 0 8px rgb(255 255 255 / 0.7); pointer-events: none; }
+.end { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; pointer-events: none; }
+.end.right { left: auto; right: 0; }
+button { position: relative; flex: 1; padding: 0 6px; border: 0; border-radius: 99px; background: none; color: #0b1020; font-weight: 700; text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
+button[aria-pressed="true"] { background: rgb(255 255 255 / 0.72); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+'''
+js = '''
+const bar = demo.querySelector(".bar");
+const image = demo.querySelector("feImage");
+const buttons = [...bar.querySelectorAll("button")];
+for (const button of buttons) {
+  button.addEventListener("click", () => { for (const other of buttons) other.ariaPressed = other === button; });
+}
+// Карта сдвигов: красный канал двигает по x, зелёный по y, 128 — без сдвига
+const drawLens = () => {
+  const width = bar.offsetWidth, height = bar.offsetHeight, radius = height / 2, edge = 20;
+  if (!width) return;
+  const canvas = Object.assign(document.createElement("canvas"), { width, height });
+  const context = canvas.getContext("2d");
+  const map = context.createImageData(width, height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dx = x + 0.5 - Math.max(radius, Math.min(width - radius, x + 0.5)), dy = y + 0.5 - radius;
+      const far = Math.hypot(dx, dy) || 1;
+      const push = Math.max(0, Math.min(1, 1 - (radius - far) / edge)) ** 2;
+      map.data.set([128 - (dx / far) * push * 127, 128 - (dy / far) * push * 127, 128, 255], (y * width + x) * 4);
+    }
+  }
+  context.putImageData(map, 0, 0);
+  image.setAttribute("width", width);
+  image.setAttribute("height", height);
+  image.setAttribute("href", canvas.toDataURL());
+};
+new ResizeObserver(drawLens).observe(bar);
+return (knobs) => {
+  demo.querySelector("feDisplacementMap").setAttribute("scale", knobs.bend);
+  demo.style.setProperty("--blur", knobs.blur + "px");
+};
+'''

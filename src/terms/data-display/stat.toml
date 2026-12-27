@@ -1,0 +1,129 @@
+term = "Stat"
+level = "advanced"
+kind = "standard"
+aliases = ["KPI card", "metric card", "statistic"]
+sources = [
+  "https://chakra-ui.com/docs/components/stat",
+  "https://ant.design/components/statistic/",
+]
+
+[what]
+ru = "Одно важное число крупно, с подписью и тем, как оно изменилось. Из таких блоков собирают верх dashboard."
+en = "One important number in large type, with a label and how it changed. Dashboards often open with a row of these."
+
+[search]
+ru = ["большая цифра с процентом роста", "показатель на панели", "выручка со стрелкой вверх"]
+en = ["big number with percent change", "number tile on a dashboard"]
+
+[[parts]]
+name = "value"
+ru = "Само число. Крупнее всего остального."
+en = "The number itself. Larger than everything else."
+
+[[parts]]
+name = "delta"
+ru = "Насколько изменилось и с чем сравниваем. Ещё говорят trend."
+en = "How much it changed and compared to what. Also called trend."
+
+[[parts]]
+name = "label"
+ru = "Что измеряем."
+en = "What is measured."
+
+[[parts]]
+name = "sparkline"
+ru = "Крошечный график без осей: видно только направление."
+en = "A tiny chart with no axes: it only shows the direction."
+
+[[options]]
+name = "period"
+ru = "За какое время число: день, неделя, месяц."
+en = "The time the number covers: a day, a week, a month."
+
+[[options]]
+name = "notation"
+ru = "Полная запись `12 480` или короткая `12 тыс.`"
+en = "The full form `12,480` or the short `12K`."
+
+[[options]]
+name = "unit"
+ru = "Единица рядом с числом: ₽, %, ms. Обычно мельче."
+en = "The unit next to the number: $, %, ms. Usually smaller."
+
+[[options]]
+name = "delta color"
+ru = "Зелёный — хорошо, красный — плохо. Рост не всегда хорош: для жалоб наоборот."
+en = "Green is good, red is bad. Growth is not always good: for complaints it is the reverse."
+
+[[options]]
+name = "tabular-nums"
+ru = "Цифры одной ширины, чтобы число не прыгало при обновлении."
+en = "Digits of equal width, so the number does not jump when it updates."
+
+[[knobs]]
+id = "period"
+ru = "Период"
+en = "Period"
+choices = ["week", "month", "year"]
+
+[[knobs]]
+id = "notation"
+ru = "Запись числа"
+en = "Notation"
+choices = ["standard", "compact"]
+
+[prompt]
+ru = "Сделай ряд stat-карточек за период {period}: label, крупный value в записи {notation}, delta со стрелкой и подписью, с чем сравниваем, рядом sparkline. Цвет delta зависит от того, хорошо это или плохо, а не от знака."
+en = "Build a row of stat cards for the period {period}: label, a large value in {notation} notation, delta with an arrow and a note on what it is compared to, a sparkline next to it. Delta color depends on whether the change is good or bad, not on its sign."
+
+[[confused]]
+name = "chart"
+ru = "Показывает много значений с осями. Stat — одно число."
+en = "Shows many values with axes. A stat is one number."
+
+[[confused]]
+name = "badge"
+ru = "Маленькая метка с числом на другом элементе."
+en = "A small mark with a number on another element."
+
+[[confused]]
+name = "progress bar"
+ru = "Доля от целого. У stat верхней границы может не быть."
+en = "A share of a whole. A stat may have no upper limit."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="about" data-is="label">[[Посетители|Visitors]]</p>
+  <p class="big" data-is="value"></p>
+  <svg data-is="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <p class="delta" data-is="delta"><b class="change"></b> <span class="than"></span></p>
+</div>
+'''
+css = '''
+.panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; max-width: 340px; margin: 0 auto; }
+.big { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.delta { grid-column: span 2; justify-self: start; }
+.change { color: var(--backend); }
+.bad .change { color: var(--design); }
+.than { color: var(--muted); font-size: 0.875rem; }
+.about { grid-column: span 2; justify-self: start; color: var(--muted); font-weight: 600; }
+svg { display: block; width: 100%; height: 48px; }
+path { fill: none; stroke: var(--plate); stroke-width: 3; vector-effect: non-scaling-stroke; }
+'''
+js = '''
+const periods = {
+  week: { value: 12480, delta: 12, ru: "к прошлой неделе", en: "vs last week", points: [4, 11, 9, 17, 14, 20, 27] },
+  month: { value: 48150, delta: -4, ru: "к прошлому месяцу", en: "vs last month", points: [27, 20, 22, 15, 17, 11, 6] },
+  year: { value: 603900, delta: 31, ru: "к прошлому году", en: "vs last year", points: [3, 5, 6, 9, 15, 19, 28] },
+};
+const delta = demo.querySelector(".delta");
+return ({ period, notation }) => {
+  const { value, delta: change, ru, en, points } = periods[period];
+  kit.say(demo.querySelector(".big"), value.toLocaleString("ru", { notation }), value.toLocaleString("en", { notation }));
+  demo.querySelector(".change").textContent = (change > 0 ? "▲ " : "▼ ") + Math.abs(change) + "%";
+  kit.say(demo.querySelector(".than"), ru, en);
+  delta.classList.toggle("bad", change < 0);
+  demo.querySelector("path").setAttribute("d", "M" + points.map((point, index) => (index * 100) / 6 + " " + (30 - point)).join("L"));
+};
+'''

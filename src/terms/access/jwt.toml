@@ -1,0 +1,106 @@
+term = "JWT"
+level = "advanced"
+kind = "standard"
+aliases = ["JSON Web Token"]
+sources = ["https://www.rfc-editor.org/rfc/rfc7519.html"]
+
+[what]
+ru = "Пропуск с подписью: внутри написано, кто вы и до какого времени он действует. Подделку выдаёт подпись."
+en = "A signed pass that says who you are and when it expires. The signature gives away any forgery."
+
+[search]
+ru = ["токен из трёх частей через точку", "длинная строка, которая начинается с eyJ", "пропуск с подписью"]
+en = ["token with three parts and dots", "long string starting with eyJ", "signed token"]
+
+[[parts]]
+name = "header"
+ru = "Служебная часть: каким способом сделана подпись, например `HS256`."
+en = "The technical part: how the signature was made, for example `HS256`."
+
+[[parts]]
+name = "payload"
+ru = "Сами данные: кто это, какая роль, срок действия. Их может прочитать любой."
+en = "The data itself: who, which role, when it expires. Anyone can read it."
+
+[[parts]]
+name = "signature"
+ru = "Подпись, которую сервер делает своим ключом. Изменили payload — она больше не подходит."
+en = "A signature the server makes with its key. Change the payload and it no longer fits."
+
+[[options]]
+name = "exp"
+ru = "Когда токен перестаёт действовать. Время в секундах с 1 января 1970 года."
+en = "When the token stops working. Time in seconds since January 1, 1970."
+
+[[options]]
+name = "sub"
+ru = "О ком токен. Обычно id пользователя, записанный строкой."
+en = "Who the token is about. Usually a user id, written as a string."
+
+[[options]]
+name = "HS256"
+ru = "Один секретный ключ и подписывает, и проверяет."
+en = "One secret key both signs and verifies."
+
+[[options]]
+name = "RS256"
+ru = "Подписывает закрытый ключ, проверяет открытый. Удобно, когда проверяют другие сервисы."
+en = "A private key signs, a public one verifies. Handy when other services do the checking."
+
+[prompt]
+ru = "Выдавай после входа JWT со сроком 15 минут: в payload только sub, role и exp. На каждом запросе проверяй signature и exp, алгоритм задай явно. Не клади в payload ничего секретного."
+en = "After login issue a JWT that lives 15 minutes, with only sub, role and exp in the payload. Verify the signature and exp on every request and fix the algorithm explicitly. Put nothing secret in the payload."
+
+[[confused]]
+name = "session"
+ru = "Сервер хранит запись о входе у себя и может удалить её сразу. JWT обычно действует, пока не истечёт срок."
+en = "The server keeps the login record and can delete it at once. A JWT usually works until it expires."
+
+[[confused]]
+name = "encryption"
+ru = "Обычный JWT подписан, но не зашифрован: содержимое видно всем, у кого он есть."
+en = "An ordinary JWT is signed, not encrypted: anyone who has it can see what is inside."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="token">
+    <code data-is="header">eyJhbGciOiJIUzI1NiJ9</code>
+    <code data-is="payload"></code>
+    <code data-is="signature"></code>
+  </div>
+  <label class="data" for="jwt-role">{ "sub": "7", "role": <select id="jwt-role"><option>user</option><option>admin</option></select> }</label>
+  <button type="button" class="btn">[[Подписать заново|Sign again]]</button>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.token { display: grid; grid-template-columns: 3fr 4fr 3fr; gap: 6px; }
+.token code { padding: 6px; border-radius: 6px; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.token code + code { position: relative; }
+.token code + code::before { content: "."; position: absolute; left: -6px; bottom: 0; font-size: 1.25rem; }
+[data-is="payload"] { background: #ffe9a3; }
+[data-is="signature"] { background: #c9ecdf; }
+.bad [data-is="signature"] { background: #ffd9d3; text-decoration: line-through; }
+.data { font-size: 0.875rem; font-weight: 600; }
+select { height: 32px; border: 1px solid var(--border); border-radius: 6px; background: #ffe9a3; }
+'''
+js = '''
+// Подписи придуманы: настоящую делает сервер своим ключом
+const signatures = { user: "kQ7vX2mRz0aLw9", admin: "Zt4bN8yHs1cPe6" };
+const role = demo.querySelector("select");
+const note = demo.querySelector(".note");
+let signed = "user";
+const draw = () => {
+  const payload = JSON.stringify({ sub: "7", role: role.value });
+  demo.querySelector("[data-is=payload]").textContent = btoa(payload).replaceAll("=", "");
+  demo.querySelector("[data-is=signature]").textContent = signatures[signed];
+  const good = signed === role.value;
+  demo.querySelector(".panel").classList.toggle("bad", !good);
+  if (good) kit.say(note, "Подпись подходит: верим", "The signature fits: trusted");
+  else kit.say(note, "Данные подменили: 401", "The data was changed: 401");
+};
+role.addEventListener("change", draw);
+demo.querySelector("button").addEventListener("click", () => { signed = role.value; draw(); });
+draw();
+'''

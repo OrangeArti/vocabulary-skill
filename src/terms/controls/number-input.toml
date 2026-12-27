@@ -1,0 +1,143 @@
+term = "Number input"
+level = "base"
+kind = "standard"
+aliases = ["stepper", "numeric stepper", "spinbutton"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/",
+]
+
+[what]
+ru = "Поле для числа с кнопками «минус» и «плюс». Например, сколько гостей или товаров."
+en = "A field for a number with minus and plus buttons. How many guests or items, for example."
+
+[search]
+ru = ["кнопки плюс и минус", "счётчик количества товара", "сколько штук", "стрелочки вверх и вниз у числа"]
+en = ["plus and minus buttons", "quantity picker", "small arrows next to a number"]
+
+[[parts]]
+name = "decrement"
+side = "below"
+ru = "Уменьшает на один шаг. На минимуме перестаёт нажиматься."
+en = "Goes down by one step. Stops working at the minimum."
+
+[[parts]]
+name = "value"
+side = "below"
+ru = "Само число. Его можно и напечатать."
+en = "The number itself. You can type it too."
+
+[[parts]]
+name = "increment"
+side = "below"
+ru = "Увеличивает на один шаг. На максимуме перестаёт нажиматься."
+en = "Goes up by one step. Stops working at the maximum."
+
+[[options]]
+name = "min, max"
+ru = "Границы. Без них можно уйти в минус или в миллион."
+en = "The limits. Without them the value can go negative or reach a million."
+
+[[options]]
+name = "step"
+ru = "Шаг. По умолчанию 1. Для дробных нужен, например, `0.1` или `any`."
+en = "The step. 1 by default. For fractions use `0.1` or `any`, for example."
+
+[[options]]
+name = "native spinner"
+ru = 'Мелкие стрелки, которые браузер сам рисует в `type="number"`. На телефоне их часто нет, поэтому делают свои кнопки.'
+en = 'The tiny arrows a browser draws in `type="number"`. Phones often have none, so people build their own buttons.'
+
+[[options]]
+name = "suffix"
+ru = "Единица рядом с числом: кг, шт., %."
+en = "A unit next to the number: kg, pcs, %."
+
+[[options]]
+name = 'inputmode="numeric"'
+ru = 'Для кодов, карт и индексов: цифровая клавиатура, но без `type="number"`. Это не количество, а просто цифры.'
+en = 'For codes, cards and postal codes: a digit keyboard without `type="number"`. These are digits, not amounts.'
+
+[[knobs]]
+id = "step"
+ru = "Шаг"
+en = "Step"
+value = 1
+min = 1
+max = 5
+
+[[knobs]]
+id = "max"
+ru = "Максимум"
+en = "Maximum"
+value = 10
+min = 5
+max = 50
+step = 5
+
+[[knobs]]
+id = "min"
+ru = "Минимум"
+en = "Minimum"
+value = 0
+min = 0
+max = 4
+
+[prompt]
+ru = "Добавь number input «Гости» с кнопками − и +: от {min} до {max}, шаг {step}. На границе кнопка disabled, число можно ввести с клавиатуры, а лишнее исправляется до ближайшего допустимого."
+en = "Add a “Guests” number input with − and + buttons: from {min} to {max} in steps of {step}. Disable the button at the limit, allow typing and correct out-of-range values to the nearest allowed one."
+
+[[confused]]
+name = "slider"
+ru = "Быстрый выбор на глаз. Number input нужен, когда важно точное число."
+en = "A quick rough choice. Use a number input when the exact number matters."
+
+[[confused]]
+name = "progress stepper"
+ru = "Шаги оформления: 1, 2, 3. Его тоже называют stepper."
+en = "The steps of a checkout: 1, 2, 3. It is called a stepper too."
+
+[demo]
+html = '''
+<div class="caption"><label for="number-input-field">[[Гости|Guests]]</label><p role="status"></p></div>
+<div class="set">
+  <button type="button" data-is="decrement"><span aria-hidden="true">−</span><span class="hidden">[[Меньше|Fewer]]</span></button>
+  <input type="number" id="number-input-field" value="2" data-is="value">
+  <button type="button" data-is="increment"><span aria-hidden="true">+</span><span class="hidden">[[Больше|More]]</span></button>
+</div>
+'''
+css = '''
+.caption { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 600; }
+.set { display: flex; border-radius: 10px; background: #fff; color: var(--ink); }
+button { flex: none; width: 64px; height: 56px; border: 0; border-radius: 10px; background: none; font-size: 1.75rem; font-weight: 600; line-height: 1; }
+button:hover:enabled { background: #dfe5f3; }
+button:disabled { color: #9aa3b8; cursor: not-allowed; }
+input { appearance: textfield; flex: 1; min-width: 0; border: solid var(--border); border-width: 0 1px; background: none; font-size: 1.5rem; font-weight: 700; text-align: center; }
+input::-webkit-inner-spin-button { appearance: none; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const [less, more] = demo.querySelectorAll("button");
+const note = demo.querySelector("[role=status]");
+const draw = () => {
+  const value = Number(input.value), step = Number(input.step), top = Number(input.max);
+  less.disabled = value <= Number(input.min);
+  more.disabled = value + step > top;
+  if (less.disabled) kit.say(note, "Меньше нельзя", "This is the minimum");
+  else if (more.disabled) kit.say(note, "Больше нельзя", "This is the maximum");
+  else kit.say(note, "Шаг " + step, "Step " + step);
+};
+const fix = () => {
+  const min = Number(input.min), step = Number(input.step);
+  const steps = Math.floor((Number(input.max) - min) / step);
+  input.value = min + step * Math.max(0, Math.min(steps, Math.round((Number(input.value) - min) / step)));
+  draw();
+};
+less.addEventListener("click", () => { input.stepDown(); draw(); });
+more.addEventListener("click", () => { input.stepUp(); draw(); });
+input.addEventListener("change", fix);
+return (knobs) => {
+  Object.assign(input, { min: knobs.min, max: knobs.max, step: knobs.step });
+  fix();
+};
+'''

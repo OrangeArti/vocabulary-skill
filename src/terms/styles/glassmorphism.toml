@@ -1,0 +1,145 @@
+term = "Glassmorphism"
+level = "base"
+kind = "trend"
+aliases = ["frosted glass effect", "glass UI"]
+sources = [
+  "https://www.nngroup.com/articles/glassmorphism/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+]
+
+[what]
+ru = "Стиль матового стекла: панель полупрозрачная, а всё, что за ней, видно размыто."
+en = "A frosted glass style: the panel is see-through, and whatever is behind it looks blurred."
+
+[search]
+ru = ["матовое стекло", "полупрозрачная карточка с размытым фоном", "размыть то, что сзади"]
+en = ["frosted glass card", "blur what is behind", "see-through panel"]
+
+[[parts]]
+name = "backdrop"
+ru = "Фон за стеклом. Без пёстрого фона эффекта не видно."
+en = "What lies behind the glass. Without a colorful backdrop there is no effect."
+
+[[parts]]
+name = "glass panel"
+ru = "Полупрозрачная панель, которая размывает фон под собой. В CSS это `backdrop-filter: blur()`."
+en = "A see-through panel that blurs what is under it. In CSS it is `backdrop-filter: blur()`."
+
+[[parts]]
+name = "light border"
+ru = "Тонкая светлая рамка, как блик на краю стекла. Отделяет панель от фона."
+en = "A thin light line, like shine on the edge of glass. It separates the panel from the backdrop."
+
+[[options]]
+name = "blur"
+ru = "Сила размытия, часто от `8px` до `24px`. Чем пестрее фон, тем больше нужно."
+en = "How strong the blur is, often `8px` to `24px`. The busier the backdrop, the more you need."
+
+[[options]]
+name = "opacity"
+ru = "Плотность заливки панели. Меньше — прозрачнее, но текст читается хуже."
+en = "How solid the panel fill is. Lower means clearer glass but harder reading."
+
+[[options]]
+name = "saturate()"
+ru = "Делает цвета под стеклом сочнее: `backdrop-filter: blur(12px) saturate(160%)`."
+en = "Makes colors under the glass richer: `backdrop-filter: blur(12px) saturate(160%)`."
+
+[[options]]
+name = "best for"
+ru = "Панели поверх фото, видео и карт: плеер, меню, окно."
+en = "Panels over photos, video and maps: a player, a menu, a dialog."
+
+[[options]]
+name = "risk"
+ru = "Текст теряется, когда фон под ним меняется. Проверяйте контраст на самом светлом и самом тёмном месте."
+en = "Text gets lost when the backdrop changes. Check contrast over both the lightest and the darkest spot."
+
+[[knobs]]
+id = "blur"
+ru = "Размытие"
+en = "Blur"
+unit = "px"
+value = 10
+min = 0
+max = 30
+
+[[knobs]]
+id = "opacity"
+ru = "Плотность"
+en = "Opacity"
+unit = "%"
+value = 20
+min = 0
+max = 90
+step = 5
+
+[prompt]
+ru = "Сделай карточку в стиле glassmorphism: белая заливка с opacity {opacity}%, backdrop-filter blur {blur} px, рамка 1 px из полупрозрачного белого. Контраст текста не ниже 4.5:1 на любом участке фона."
+en = "Make a glassmorphism card: white fill at {opacity}% opacity, backdrop-filter blur {blur} px, a 1 px border in translucent white. Keep text contrast at 4.5:1 or higher over any part of the backdrop."
+
+[[confused]]
+name = "opacity"
+ru = "Просто прозрачность. Фон виден чётко, без размытия, и мешает читать."
+en = "Plain transparency. The background stays sharp and gets in the way of reading."
+
+[[confused]]
+name = "Liquid Glass"
+ru = "Стекло Apple с 2025 года. Не только размывает, но и преломляет фон по краям."
+en = "Apple’s glass since 2025. It does not just blur: it bends the background at the edges."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="scene">
+  <span class="spot" data-is="backdrop"></span>
+  <div class="glass" data-is="glass panel">
+    <span class="rim" data-is="light border"></span>
+    <p class="big">[[Токио, +18°|Tokyo, 18 °C]]</p>
+    <label for="glassmorphism-move">[[Двигайте стекло|Move the glass]]</label>
+    <input type="range" id="glassmorphism-move" min="0" max="100" value="35">
+  </div>
+</div>
+'''
+css = '''
+.scene {
+  position: relative;
+  height: 200px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 24%, #be185d 0 42px, transparent 43px),
+    radial-gradient(circle at 82% 20%, #b45309 0 34px, transparent 35px),
+    radial-gradient(circle at 74% 84%, #0f766e 0 56px, transparent 57px),
+    repeating-linear-gradient(115deg, #312e81 0 14px, #4338ca 14px 28px);
+}
+.spot { position: absolute; left: 0; top: 0; width: 30%; height: 36px; }
+.glass {
+  position: absolute;
+  top: 44px;
+  left: calc(var(--at) * (100% - 196px));
+  width: 196px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / var(--fill));
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  color: var(--text);
+}
+.rim { position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / 0.65); border-radius: inherit; pointer-events: none; }
+.big { margin-bottom: 8px; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+label { font-size: 0.875rem; font-weight: 600; }
+input { display: block; width: 100%; height: 28px; margin: 0; accent-color: #fff; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const draw = () => demo.style.setProperty("--at", input.value / 100);
+input.addEventListener("input", draw);
+draw();
+return (knobs) => {
+  demo.style.setProperty("--blur", knobs.blur + "px");
+  demo.style.setProperty("--fill", knobs.opacity + "%");
+  // На плотном белом стекле белый текст не виден
+  demo.style.setProperty("--text", knobs.opacity > 40 ? "var(--ink)" : "#fff");
+};
+'''

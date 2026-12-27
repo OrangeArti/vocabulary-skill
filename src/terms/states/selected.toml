@@ -1,0 +1,163 @@
+term = "Selected"
+level = "base"
+kind = "standard"
+aliases = ["selection", "selected state"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed",
+]
+
+[what]
+ru = "Элемент выбран и остаётся выбранным, пока выбор не снимут. С выбранным потом что-то делают: удаляют, отправляют."
+en = "An item is chosen and stays chosen until you clear it. Then something is done with the choice: delete, send."
+
+[search]
+ru = ["отметить несколько фото", "галочка на выбранной карточке", "выделенный элемент"]
+en = ["pick several photos", "check mark on the chosen card"]
+
+[[parts]]
+name = "selected item"
+side = "above"
+ru = "Выбранный элемент: рамка или фон другого цвета."
+en = "The chosen item: a border or a background in another color."
+
+[[parts]]
+name = "check mark"
+ru = "Галочка. Нужна, чтобы выбор было видно не только по цвету."
+en = "The tick. It makes the choice visible by more than color."
+
+[[parts]]
+name = "counter"
+side = "below"
+ru = "Сколько выбрано. Рядом часто стоят действия со всеми сразу: bulk actions."
+en = "How many are chosen. Actions for all of them often sit next to it: bulk actions."
+
+[[options]]
+name = "single"
+ru = "Выбран один: новый выбор снимает прежний."
+en = "One is chosen: a new choice clears the old one."
+
+[[options]]
+name = "multiple"
+ru = "Выбрано сколько угодно."
+en = "Any number can be chosen."
+
+[[options]]
+name = "select all"
+ru = "Выбрать всё сразу."
+en = "Choose everything at once."
+
+[[options]]
+name = "Shift + click"
+ru = "Выбрать всё между двумя элементами, как в списке файлов."
+en = "Choose everything between two items, like in a file list."
+
+[[options]]
+name = "aria-selected"
+ru = "Для вкладок, вариантов в списке, строк и ячеек data grid. Для обычной кнопки — `aria-pressed`."
+en = "For tabs, list options, and rows and cells of a data grid. For a plain button use `aria-pressed`."
+
+[[knobs]]
+id = "mode"
+ru = "Сколько можно"
+en = "How many"
+choices = ["multiple", "single"]
+
+[[knobs]]
+id = "border"
+ru = "Рамка"
+en = "Border"
+unit = "px"
+value = 4
+min = 2
+max = 8
+
+[prompt]
+ru = "Сделай выбор фото в сетке, режим {mode}. У выбранного рамка {border} px цвета акцента и галочка в углу. Снизу счётчик и действия с выбранными. Выбор работает с клавиатуры и не сбивается при прокрутке."
+en = "Let people select photos in the grid, {mode} mode. A selected one gets a {border} px border in the accent color and a tick in the corner. Show a counter and actions at the bottom. Selection works from the keyboard and survives scrolling."
+
+[[confused]]
+name = "focus"
+ru = "Где сейчас клавиатура. Focus один и уходит дальше, выбор остаётся."
+en = "Where the keyboard is right now. There is one focus and it moves on, a selection stays."
+
+[[confused]]
+name = "checked"
+ru = "Включённая галочка в checkbox. Это ответ в форме."
+en = "A ticked checkbox. It is an answer in a form."
+
+[[confused]]
+name = "active"
+ru = "Раздел, который открыт сейчас: например, пункт меню."
+en = "The section that is open now, such as a menu item."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="photos">
+    <button type="button" aria-pressed="true" data-is="selected item"><span class="hidden">[[Фото 1|Photo 1]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="70" cy="16" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V36l28-10 72 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+    <button type="button" aria-pressed="false"><span class="hidden">[[Фото 2|Photo 2]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="24" cy="22" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V38l32-11 68 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+    <button type="button" aria-pressed="true"><span class="hidden">[[Фото 3|Photo 3]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="50" cy="14" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V40l36-12 64 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+    <button type="button" aria-pressed="false"><span class="hidden">[[Фото 4|Photo 4]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="80" cy="24" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V42l40-13 60 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+    <button type="button" aria-pressed="false"><span class="hidden">[[Фото 5|Photo 5]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="36" cy="18" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V44l44-14 56 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+    <button type="button" aria-pressed="false"><span class="hidden">[[Фото 6|Photo 6]]</span><svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b9c5e6" d="M0 0h100v60H0z"/><circle cx="60" cy="20" r="7" fill="#fff"/><path fill="#7e92cf" d="M0 60V46l48-15 52 24v10z"/></svg><span class="tick" data-is="check mark"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span></button>
+  </div>
+  <div class="ends">
+    <p class="count" role="status" data-is="counter"></p>
+    <button type="button" class="btn ghost all">[[Все|All]]</button>
+  </div>
+</div>
+'''
+css = '''
+.panel { display: grid; gap: 12px; padding: 12px; }
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.photos button { position: relative; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 8px; background: none; }
+.photos svg { display: block; width: 100%; height: 100%; border-radius: 8px; }
+.photos [aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border: var(--line) solid var(--plate); border-radius: 8px; }
+.tick { display: grid; position: absolute; right: 0; top: 0; z-index: 1; place-items: center; width: 24px; height: 24px; border-radius: 0 8px; background: var(--plate); color: #fff; }
+.tick svg { width: 14px; height: 14px; }
+[aria-pressed="false"] .tick { display: none; }
+.ends { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.count { font-weight: 700; }
+.btn { padding: 0 10px; }
+'''
+js = '''
+const photos = [...demo.querySelectorAll(".photos button")];
+const all = demo.querySelector(".all");
+let single = false;
+const isOn = (photo) => photo.ariaPressed === "true";
+const draw = () => {
+  const picked = photos.filter(isOn);
+  const count = picked.length;
+  // Метки стоят на разных фото. На одном узком фото обе не помещаются, поэтому остаётся одна
+  for (const photo of photos) {
+    const tick = photo.querySelector(".tick");
+    delete photo.dataset.is;
+    delete tick.dataset.is;
+    if (photo === picked[0]) photo.dataset.is = "selected item";
+    if (count > 1 && photo === picked.at(-1)) tick.dataset.is = "check mark";
+  }
+  kit.say(demo.querySelector(".count"), "Выбрано: " + count, "Selected: " + count);
+  if (count === photos.length) kit.say(all, "Снять", "Clear");
+  else kit.say(all, "Все", "All");
+};
+const pick = (photo) => {
+  const on = !isOn(photo);
+  if (single) for (const other of photos) other.ariaPressed = false;
+  photo.ariaPressed = on;
+  draw();
+};
+for (const photo of photos) photo.addEventListener("click", () => pick(photo));
+all.addEventListener("click", () => {
+  const on = !photos.every(isOn);
+  for (const photo of photos) photo.ariaPressed = on;
+  draw();
+});
+return (knobs) => {
+  single = knobs.mode === "single";
+  all.hidden = single;
+  if (single) for (const extra of photos.filter(isOn).slice(1)) extra.ariaPressed = false;
+  demo.style.setProperty("--line", knobs.border + "px");
+  draw();
+};
+'''

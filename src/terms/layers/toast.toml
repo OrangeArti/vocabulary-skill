@@ -1,0 +1,160 @@
+term = "Toast"
+level = "base"
+kind = "standard"
+aliases = ["snackbar", "toast notification"]
+sources = [
+  "https://www.radix-ui.com/primitives/docs/components/toast",
+  "https://developer.android.com/develop/ui/compose/components/snackbar",
+  "https://www.w3.org/WAI/WCAG22/Understanding/status-messages",
+]
+
+[what]
+ru = "Короткое сообщение у края экрана: «Сохранено», «Письмо удалено». Работать не мешает и само исчезает."
+en = "A short message near the edge of the screen: “Saved”, “Email deleted”. It does not interrupt and goes away by itself."
+
+[search]
+ru = ["уведомление внизу экрана", "сообщение, которое само исчезает", "плашка сохранено", "отменить удаление"]
+en = ["message that disappears by itself", "small notification in the corner", "saved message with undo"]
+
+[[parts]]
+name = "toast"
+side = "above"
+ru = "Сама плашка. В Material Design — snackbar."
+en = "The box itself. Material Design calls it a snackbar."
+
+[[parts]]
+name = "message"
+side = "below"
+ru = "Что произошло, в двух-трёх словах."
+en = "What happened, in two or three words."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Одно действие, чаще всего отмена."
+en = "One action, most often undo."
+
+[[parts]]
+name = "close button"
+side = "below"
+ru = "Убирает сообщение, не дожидаясь конца времени."
+en = "Removes the message before its time runs out."
+
+[[options]]
+name = "duration"
+ru = "Сколько видно. В Radix по умолчанию 5 секунд, а пока на плашке курсор или фокус, время стоит."
+en = "How long it stays. 5 seconds by default in Radix, and the timer pauses while the pointer or focus is on it."
+
+[[options]]
+name = "position"
+ru = "Где появляется: например, снизу справа или сверху по центру."
+en = "Where it appears: bottom right or top center, for example."
+
+[[options]]
+name = "variant"
+ru = "Вид по смыслу: успех, ошибка, предупреждение."
+en = "The look by meaning: success, error, warning."
+
+[[options]]
+name = "stack"
+ru = "Несколько сообщений складываются стопкой. Проще показывать по одному."
+en = "Several messages pile up. Showing one at a time is simpler."
+
+[[options]]
+name = "role=\"status\""
+ru = "Программа чтения с экрана прочитает сообщение вслух, не прерывая человека."
+en = "A screen reader reads the message aloud without interrupting."
+
+[[knobs]]
+id = "duration"
+ru = "Видно"
+en = "Duration"
+unit = "s"
+value = 5
+min = 2
+max = 10
+
+[[knobs]]
+id = "position"
+ru = "Место"
+en = "Position"
+choices = ["bottom", "top"]
+
+[prompt]
+ru = "После удаления показывай toast: «Письмо удалено» и действие «Вернуть». Position: {position}, duration {duration} s, при наведении и фокусе время останавливается. Добавь role=\"status\". Ошибки, на которые нужно ответить, в toast не показывай."
+en = "After a delete show a toast: “Email deleted” with an “Undo” action. Position: {position}, duration {duration} s, the timer pauses on hover and focus. Add role=\"status\". Do not use a toast for errors that need an answer."
+
+[[confused]]
+name = "alert"
+ru = "Сообщение, которое стоит на странице и не исчезает само."
+en = "A message that stays on the page and does not go away by itself."
+
+[[confused]]
+name = "push notification"
+ru = "Приходит от системы, даже когда сайт или приложение закрыты."
+en = "Comes from the system, even when the site or app is closed."
+
+[[confused]]
+name = "alert dialog"
+ru = "Останавливает работу и ждёт ответа."
+en = "Stops the work and waits for an answer."
+
+[demo]
+html = '''
+<div class="app">
+  <div role="status">
+    <div class="toast" data-is="toast">
+      <span data-is="message">[[Удалено|Deleted]]</span>
+      <button type="button" class="undo" data-is="action">[[Вернуть|Undo]]</button>
+      <button type="button" class="cross" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      <span class="timer"></span>
+    </div>
+  </div>
+  <div class="base">
+    <p>[[Писем|Emails]]: <b class="count">7</b></p>
+    <button type="button" class="btn">[[Удалить|Delete]]</button>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 192px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; align-content: center; justify-items: start; gap: 4px; height: 100%; padding: 0 16px; }
+.toast { position: absolute; right: 8px; bottom: 8px; left: 8px; display: flex; align-items: center; gap: 4px; max-width: 320px; margin: 0 auto; padding: 4px 4px 4px 16px; border-radius: 10px; overflow: hidden; background: var(--ink); color: #fff; }
+&[data-position="top"] .toast { top: 8px; bottom: auto; }
+.toast button { height: 36px; border: 0; border-radius: 6px; background: none; color: inherit; }
+.toast :focus-visible { outline-color: var(--point); outline-offset: -3px; }
+.undo { margin-left: auto; padding: 0 8px; color: var(--point) !important; font-weight: 700; }
+.cross { display: grid; place-items: center; width: 32px; padding: 0; }
+.cross svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; }
+.timer { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--point); }
+'''
+js = '''
+const toast = demo.querySelector(".toast");
+const timer = demo.querySelector(".timer");
+const count = demo.querySelector(".count");
+let duration = 0;
+const hide = () => {
+  if (toast.matches(":focus-within")) demo.querySelector(".btn").focus();
+  toast.hidden = true;
+};
+demo.querySelector(".cross").addEventListener("click", hide);
+demo.querySelector(".undo").addEventListener("click", () => {
+  if (!toast.hidden) count.textContent = Number(count.textContent) + 1;
+  hide();
+});
+demo.querySelector(".btn").addEventListener("click", () => {
+  count.textContent = Math.max(0, count.textContent - 1);
+  toast.hidden = false;
+  for (const old of timer.getAnimations()) old.cancel();
+  // Полоска и есть таймер: закончилась — сообщение ушло
+  const last = kit.calm.matches ? "100%" : "0%";
+  timer.animate([{ width: "100%" }, { width: last }], duration).onfinish = hide;
+});
+for (const type of ["pointerenter", "focusin"]) toast.addEventListener(type, () => timer.getAnimations().forEach((run) => run.pause()));
+for (const type of ["pointerleave", "focusout"]) toast.addEventListener(type, () => timer.getAnimations().forEach((run) => run.play()));
+return (knobs) => {
+  duration = knobs.duration * 1000;
+  demo.dataset.position = knobs.position;
+};
+'''

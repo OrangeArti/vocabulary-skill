@@ -1,0 +1,168 @@
+term = "Button"
+level = "base"
+kind = "standard"
+aliases = ["push button"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+]
+
+[what]
+ru = "Элемент, который по нажатию выполняет действие: сохранить, отправить, удалить."
+en = "A control that does something when you press it: save, send, delete."
+
+[search]
+ru = ["кнопка", "на что нажать, чтобы сохранить", "главная кнопка на странице", "второстепенная кнопка"]
+en = ["thing you click to save", "main action on the page", "less important button"]
+
+[[parts]]
+name = "icon"
+ru = "Значок слева от текста, поэтому его зовут leading icon. Стоит справа — trailing icon."
+en = "A small picture before the text, so it is called a leading icon. After the text it is a trailing icon."
+
+[[parts]]
+name = "label"
+ru = "Текст на кнопке. Лучше глагол: «Сохранить», а не «ОК»."
+en = "The text on the button. A verb works best: “Save” rather than “OK”."
+
+[[parts]]
+name = "container"
+side = "below"
+ru = "Фон и форма кнопки. Нажимается вся эта область."
+en = "The background and shape. The whole area can be pressed."
+
+[[options]]
+name = "primary"
+ru = "Главное действие, самая заметная кнопка. Обычно одна на экран."
+en = "The main action and the most visible button. Usually one per screen."
+
+[[options]]
+name = "secondary"
+ru = "Второстепенное действие. Светлый фон или рамка."
+en = "A less important action. Light background or an outline."
+
+[[options]]
+name = "ghost"
+ru = "Без фона, пока не наведёшь курсор. В Material Design это text button. Иногда ghost называют и кнопку с рамкой без заливки."
+en = "No background until you hover. Material Design calls it a text button. Some people also use ghost for an outlined button with no fill."
+
+[[options]]
+name = "danger"
+ru = "Опасное действие, например удаление. Часто красная. В коде встречается `destructive`."
+en = "A risky action such as delete. Often red. In code you may see `destructive`."
+
+[[options]]
+name = "loading"
+ru = "Действие идёт: вместо значка крутится spinner, повторное нажатие не срабатывает."
+en = "The action is running: a spinner replaces the icon and a second press does nothing."
+
+[[options]]
+name = "disabled"
+ru = "Нажать нельзя. Рядом стоит объяснить почему."
+en = "Cannot be pressed. It helps to explain why nearby."
+
+[[options]]
+name = "type"
+ru = 'Внутри формы кнопка по умолчанию её отправляет. Для других действий нужен `type="button"`.'
+en = 'Inside a form a button submits it by default. For anything else set `type="button"`.'
+
+[[knobs]]
+id = "variant"
+ru = "Вид"
+en = "Variant"
+choices = ["primary", "secondary", "ghost", "danger"]
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 48
+min = 28
+max = 64
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Corner radius"
+unit = "px"
+value = 8
+min = 0
+max = 32
+
+[prompt]
+ru = "Сделай кнопку «Сохранить»: вариант {variant}, высота {height} px, border-radius {radius} px, иконка слева от текста. Добавь состояния hover, focus-visible, disabled и loading; пока идёт сохранение, повторное нажатие не срабатывает."
+en = "Create a “Save” button: {variant} variant, {height} px high, border-radius {radius} px, leading icon. Add hover, focus-visible, disabled and loading states; ignore extra presses while saving."
+
+[[confused]]
+name = "link"
+ru = "Ссылка ведёт на другую страницу. Кнопка делает что-то на этой."
+en = "A link takes you to another page. A button does something on this one."
+
+[[confused]]
+name = "icon button"
+ru = "Кнопка только со значком, без текста."
+en = "A button with an icon and no text."
+
+[[confused]]
+name = "chip"
+ru = "Маленькая плашка: фильтр или метка. Выглядит похоже, но обычно выбирает, а не запускает."
+en = "A small pill for a filter or a tag. Looks similar but usually selects rather than runs something."
+
+[demo]
+html = '''
+<div class="panel">
+  <button type="button" class="it" data-is="container">
+    <svg data-is="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>
+    <span class="text" data-is="label">[[Сохранить|Save]]</span>
+  </button>
+</div>
+<p class="hidden" role="status"></p>
+'''
+css = '''
+.panel { display: grid; place-items: center; min-height: 112px; }
+.it {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: var(--r);
+  font-weight: 600;
+}
+.it:active { translate: 0 1px; }
+.primary { background: var(--visual); color: #fff; }
+.primary:hover { background: #16308f; }
+.secondary { border-color: var(--border); background: #fff; }
+.secondary:hover { background: var(--surface); }
+.ghost { background: none; }
+.ghost:hover { background: var(--surface); }
+.danger { background: #b3261e; color: #fff; }
+.danger:hover { background: #8c1d18; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.busy svg { border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+.busy path { display: none; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const text = demo.querySelector(".text");
+const status = demo.querySelector("[role=status]");
+const tell = (ru, en) => { kit.say(text, ru, en); kit.say(status, ru, en); };
+kit.run(button, async () => {
+  button.classList.add("busy");
+  tell("Сохраняю", "Saving");
+  if (!kit.calm.matches) button.querySelector("svg").animate([{ rotate: "0deg" }, { rotate: "720deg" }], 1200);
+  await kit.wait(1200);
+  button.classList.remove("busy");
+  tell("Готово", "Saved");
+  await kit.wait(1200);
+  kit.say(text, "Сохранить", "Save");
+});
+return (knobs) => {
+  button.classList.remove("primary", "secondary", "ghost", "danger");
+  button.classList.add(knobs.variant);
+  demo.style.setProperty("--h", knobs.height + "px");
+  demo.style.setProperty("--r", knobs.radius + "px");
+};
+'''

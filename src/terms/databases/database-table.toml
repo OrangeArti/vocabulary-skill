@@ -1,0 +1,120 @@
+term = "Database table"
+level = "base"
+kind = "standard"
+aliases = ["table", "SQL table"]
+sources = ["https://www.postgresql.org/docs/current/ddl-basics.html"]
+
+[what]
+ru = "Место в базе для данных одного вида: клиенты, заказы. Похоже на лист Excel, но у каждого столбца строгий тип."
+en = "A place in a database for one kind of data: customers, orders. Like a spreadsheet, but every column has a strict type."
+
+[search]
+ru = ["где хранить данные пользователей", "как лист Excel в базе", "строки и столбцы", "сохранить список клиентов"]
+en = ["where to store user data", "like a spreadsheet in a database", "rows and columns"]
+
+[[parts]]
+name = "column"
+ru = "Столбец: одно свойство, например `age`. У него есть название и тип."
+en = "One property, such as `age`. It has a name and a type."
+
+[[parts]]
+name = "row"
+side = "above"
+ru = "Строка: одна запись, здесь — один человек. Ещё её называют record."
+en = "One entry, here one person. Also called a record."
+
+[[parts]]
+name = "cell"
+side = "above"
+ru = "Значение одного свойства у одной записи. Часто его называют field."
+en = "The value of one property for one entry. Often called a field."
+
+[[options]]
+name = "data type"
+ru = "Что можно хранить в столбце: `integer` — целое число, `text` — текст, `timestamp` — дата и время."
+en = "What a column can hold: `integer` for whole numbers, `text` for text, `timestamp` for date and time."
+
+[[options]]
+name = "NULL"
+ru = "Значения нет. Это не ноль и не пустой текст."
+en = "There is no value. It is neither zero nor empty text."
+
+[[options]]
+name = "NOT NULL"
+ru = "Запрет на пропуск: без этого значения строку не сохранить."
+en = "The value is required: the row cannot be saved without it."
+
+[[options]]
+name = "default"
+ru = "Значение, которое база подставит сама, если его не прислали."
+en = "The value the database fills in when none is given."
+[[options]]
+name = "schema"
+ru = "Описание таблиц: какие есть столбцы, их типы и связи."
+en = "The description of the tables: their columns, types and links."
+
+[prompt]
+ru = "Создай таблицу `users`: `id` — primary key, `name` — text NOT NULL, `age` — integer, может быть NULL, `created_at` — timestamp with time zone, по умолчанию время создания."
+en = "Create a `users` table: `id` as the primary key, `name` as text NOT NULL, `age` as a nullable integer, `created_at` as a timestamp with time zone that defaults to the time of creation."
+
+[[confused]]
+name = "data table"
+ru = "Таблица на экране с сортировкой и фильтрами. Database table — место хранения, его не видно."
+en = "A table on the screen with sorting and filters. A database table is storage and cannot be seen."
+
+[[confused]]
+name = "database"
+ru = "Вся база целиком. В ней обычно много таблиц."
+en = "The whole store. It usually has many tables."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <table>
+      <thead><tr><th>id</th><th>name</th><th data-is="column">age</th></tr></thead>
+      <tbody>
+        <tr data-is="row"><td>1</td><td data-is="cell">[[Анна|Anna]]</td><td data-is="column">30</td></tr>
+        <tr><td>2</td><td>[[Олег|Oleg]]</td><td data-is="column">25</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <form>
+    <label>name <input class="field" name="name" value="Ira" autocomplete="off"></label>
+    <label>age <input class="field" name="age" value="28" autocomplete="off"></label>
+    <button class="btn ghost">[[Добавить|Add]]</button>
+  </form>
+  <p class="note" role="status">[[Попробуйте вписать в age слово|Try a word in age]]</p>
+</div>
+'''
+css = '''
+.panel { padding: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2px 8px; border: 1px solid #c6cedd; text-align: left; }
+th { background: var(--surface); }
+.hot:is(th, td) { background: var(--point); outline: 0; }
+th:first-child { width: 12%; }
+th:last-child { width: 40%; }
+.hot > td { background: var(--point); }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+label { flex: 1 0 64px; }
+.btn { flex: 1 0 auto; }
+.note { min-height: 48px; }
+'''
+js = '''
+const form = demo.querySelector("form");
+const body = demo.querySelector("tbody");
+const note = demo.querySelector(".note");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = form.elements.name.value.trim();
+  const age = form.elements.age.value.trim();
+  if (!name) return kit.say(note, "Отказ: name — NOT NULL, нужно значение", "Refused: name is NOT NULL, it needs a value");
+  if (!/^-?\d{1,9}$/.test(age)) return kit.say(note, "Отказ: age принимает только integer, целые числа", "Refused: age takes only an integer, a whole number");
+  const row = body.lastElementChild.cloneNode(true);
+  const id = body.children.length + 1;
+  [id, name, age].forEach((text, index) => { row.children[index].textContent = text; });
+  body.append(row);
+  kit.say(note, "Добавлена строка с id " + id, "Added a row with id " + id);
+});
+'''

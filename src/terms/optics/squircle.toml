@@ -1,0 +1,125 @@
+term = "Squircle"
+level = "advanced"
+kind = "trend"
+aliases = ["smooth corners"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/superellipse",
+  "https://drafts.csswg.org/css-borders-4/",
+  "https://en.wikipedia.org/wiki/Squircle",
+]
+
+[what]
+ru = "Форма между квадратом и кругом. Прямая сторона переходит в угол плавно, без заметного места, где начинается дуга."
+en = "A shape between a square and a circle. The straight side flows into the corner with no visible point where the curve begins."
+
+[search]
+ru = ["углы как у иконок айфона", "плавное скругление", "квадрат с мягкими углами", "форма между кругом и квадратом"]
+en = ["corners like iPhone icons", "smoother rounded corners", "between a square and a circle"]
+
+[[parts]]
+name = "round corner"
+side = "above"
+ru = "Обычное скругление: четверть круга. Пунктир."
+en = "Plain rounding: a quarter of a circle. The dashed line."
+
+[[parts]]
+name = "squircle"
+side = "above"
+ru = "Тот же радиус, но кривая ближе к углу и начинается мягче."
+en = "The same radius, but the curve stays closer to the corner and starts more gently."
+
+[[options]]
+name = "corner-shape: squircle"
+ru = "Свойство CSS. Работает вместе с `border-radius` и пока не во всех браузерах: в остальных угол останется круглым."
+en = "A CSS property. It works together with `border-radius` and not in every browser yet: elsewhere the corner stays round."
+
+[[options]]
+name = "superellipse(K)"
+ru = "То же с точной настройкой: 1 — обычный круг, 2 — squircle, 10 почти не отличить от прямого угла."
+en = "The same with fine control: 1 is a plain circle, 2 is a squircle, 10 is almost a square corner."
+
+[[options]]
+name = "corner smoothing"
+ru = "Так похожая настройка называется в Figma."
+en = "What a similar setting is called in Figma."
+
+[[options]]
+name = "SVG mask"
+ru = "Способ получить форму там, где `corner-shape` не работает."
+en = "A way to get the shape where `corner-shape` does not work."
+
+[[knobs]]
+id = "k"
+ru = "K"
+en = "K"
+value = 2
+min = 1
+max = 4
+step = 0.5
+
+[[knobs]]
+id = "radius"
+ru = "Радиус"
+en = "Radius"
+unit = "px"
+value = 80
+min = 20
+max = 80
+
+[prompt]
+ru = "Сделай углы аватаров плавными: border-radius {radius} px и corner-shape: superellipse({k}). Где свойство не поддерживается, пусть останется обычное скругление, отдельную маску не делай."
+en = "Give the avatars smooth corners: border-radius {radius} px and corner-shape: superellipse({k}). Where the property is not supported, keep plain rounding and do not add a mask."
+
+[[confused]]
+name = "corner radius"
+ru = "Величина скругления. Squircle меняет форму кривой, а не величину."
+en = "The amount of rounding. A squircle changes the shape of the curve, not the amount."
+
+[[confused]]
+name = "pill"
+ru = "Прямоугольник с полностью круглыми концами. Боковины у него — ровные полукруги."
+en = "A rectangle with fully round ends. Its ends are exact half circles."
+
+[demo]
+html = '''
+<svg viewBox="-2 -2 164 164" aria-hidden="true">
+  <path class="soft"/>
+  <path class="round"/>
+  <rect width="12" height="12" data-is="round corner"/>
+  <rect width="12" height="12" data-is="squircle"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: 164px; height: 164px; margin: 0 auto; }
+.soft { fill: #fff; }
+.round { fill: none; stroke: var(--plate); stroke-width: 3; stroke-dasharray: 6 5; }
+rect { fill: none; }
+svg:has(.hot[data-is="squircle"]) .soft { fill: var(--point); }
+svg:has(.hot[data-is="round corner"]) .round { stroke: var(--ink); stroke-dasharray: none; }
+'''
+js = '''
+const [round, soft] = demo.querySelectorAll("rect");
+// Четверть кривой |x|ⁿ + |y|ⁿ = 1; степень n равна двум в степени K, как в superellipse(K)
+const corner = (radius, k, angle) => [Math.cos(angle), Math.sin(angle)].map((side) => radius * (1 - Math.max(0, side) ** (2 / 2 ** k)));
+const outline = (radius, k) => {
+  let points = [];
+  for (let step = 0; step <= 24; step++) points.push(corner(radius, k, step * Math.PI / 48));
+  let all = [];
+  for (let side = 0; side < 4; side++) {
+    all.push(...points);
+    points = points.map(([x, y]) => [160 - y, x]);
+  }
+  return "M" + all.map((point) => point.map((value) => value.toFixed(2)).join(" ")).join("L") + "Z";
+};
+return ({ k, radius }) => {
+  demo.querySelector(".soft").setAttribute("d", outline(radius, k));
+  demo.querySelector(".round").setAttribute("d", outline(radius, 1));
+  const [atRound] = corner(radius, 1, Math.PI / 4);
+  const [atSoft] = corner(radius, k, Math.PI / 4);
+  round.setAttribute("x", atRound - 6);
+  round.setAttribute("y", atRound - 6);
+  soft.setAttribute("x", 160 - atSoft - 6);
+  soft.setAttribute("y", atSoft - 6);
+};
+'''

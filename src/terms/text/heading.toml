@@ -1,0 +1,104 @@
+term = "Heading"
+level = "base"
+kind = "standard"
+aliases = ["h1–h6", "heading level"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
+  "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+]
+
+[what]
+ru = "Название страницы или её раздела. Уровни от h1 до h6 показывают, что внутри чего находится."
+en = "The title of a page or a section. Levels h1 to h6 show what belongs inside what."
+
+[search]
+ru = ["заголовок страницы", "подзаголовок", "название раздела", "h1 h2 h3"]
+en = ["page title", "section title", "subheading"]
+
+[[parts]]
+name = "h1"
+ru = "Главный заголовок: о чём вся страница. Обычно он один."
+en = "The main heading: what the whole page is about. There is usually one."
+
+[[parts]]
+name = "h2"
+ru = "Крупный раздел страницы."
+en = "A major section of the page."
+
+[[parts]]
+name = "h3"
+ru = "Подраздел внутри h2."
+en = "A subsection inside an h2."
+
+[[options]]
+name = "h1–h6"
+ru = "Шесть уровней. h1 самый важный, h6 — наименее."
+en = "Six levels. h1 is the most important, h6 the least."
+
+[[options]]
+name = "order"
+ru = "Уровни не пропускают: после h2 идёт h3, а не h4. Подняться обратно можно сразу."
+en = "Do not skip levels: h3 follows h2, not h4. Going back up in one jump is fine."
+
+[[options]]
+name = "size"
+ru = "Размер и уровень — разные вещи. Уровень выбирают по смыслу, вид меняют в CSS."
+en = "Size and level are separate. Pick the level by meaning and change the look in CSS."
+
+[[options]]
+name = "screen reader"
+ru = "Программа чтения с экрана прыгает по заголовкам, как по оглавлению."
+en = "A screen reader jumps between headings like a table of contents."
+
+[prompt]
+ru = "Проверь заголовки: на странице один h1, разделы — h2, подразделы — h3, уровни не пропущены. Размер меняй через CSS, а не выбором другого уровня."
+en = "Check the headings: one h1 per page, h2 for sections, h3 for subsections, no skipped levels. Change size in CSS, not by picking another level."
+
+[[confused]]
+name = "title"
+ru = "Тег `<title>`: название вкладки браузера. На самой странице его нет."
+en = "The `<title>` tag: the name on the browser tab. It is not on the page itself."
+
+[[confused]]
+name = "header"
+ru = "Шапка: верхняя полоса сайта с логотипом и меню."
+en = "The top strip of a site with the logo and menu."
+
+[[confused]]
+name = "bold text"
+ru = "Просто жирная строка. Выглядит как заголовок, но в оглавление не попадёт."
+en = "Just a bold line. It looks like a heading but is missing from the outline."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel doc">
+    <p class="one">[[Рецепты|Recipes]]<b data-is="h1">h1</b></p><span class="line"></span>
+    <p class="two">[[Супы|Soups]]<b data-is="h2">h2</b></p><span class="line"></span>
+    <p class="three">[[Борщ|Borscht]]<b data-is="h3">h3</b></p><span class="line"></span>
+    <p class="two">[[Десерты|Desserts]]<b>h2</b></p><span class="line"></span>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Только структура|Outline only]]</button>
+</div>
+'''
+css = '''
+p { display: flex; align-items: center; height: 32px; font-weight: 700; }
+b { width: 28px; margin-left: auto; border-radius: 4px; background: #d5defa; font-size: 0.8125rem; line-height: 20px; text-align: center; }
+.one b { margin-right: 72px; }
+.two b { margin-right: 36px; }
+.one { font-size: 1.5rem; }
+.two { font-size: 1.25rem; }
+.three { font-size: 1rem; }
+.line { margin-bottom: 6px; }
+.outline .line { visibility: hidden; }
+.outline .two { padding-left: 24px; }
+.outline .three { padding-left: 48px; }
+.outline p { font-size: 1rem; }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const on = demo.querySelector(".doc").classList.toggle("outline");
+  button.setAttribute("aria-pressed", on);
+});
+'''

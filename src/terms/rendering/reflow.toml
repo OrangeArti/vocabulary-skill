@@ -1,0 +1,123 @@
+term = "Reflow"
+level = "advanced"
+kind = "standard"
+aliases = ["layout"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Reflow",
+  "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing",
+]
+
+[what]
+ru = "Пересчёт размеров и мест. Один блок стал выше — браузер заново считает, где стоят остальные."
+en = "Recalculating sizes and positions. One block gets taller, and the browser works out again where the others go."
+
+[search]
+ru = ["страница дёргается при анимации", "всё съезжает вниз", "браузер пересчитывает размеры", "тормозит раскрытие блока"]
+en = ["page stutters when a block opens", "everything shifts down", "browser recalculates positions"]
+
+[[parts]]
+name = "changed box"
+ru = "Элемент, у которого поменяли размер, отступ или шрифт."
+en = "The element whose size, spacing or font was changed."
+
+[[parts]]
+name = "geometry"
+ru = "Место и размер, которые посчитал браузер. Здесь `y` — отступ сверху, `h` — высота, всё в px."
+en = "The position and size worked out by the browser. Here `y` is the distance from the top and `h` the height, in px."
+
+[[parts]]
+name = "moved boxes"
+side = "above"
+ru = "Соседи. Сами не менялись, но их место тоже пришлось посчитать заново."
+en = "The neighbors. They did not change, but their positions had to be worked out again."
+
+[[options]]
+name = "width, height, margin"
+ru = "Меняют геометрию, поэтому вызывают reflow. Так же действуют `padding`, `top` и `font-size`."
+en = "They change geometry, so they cause a reflow. So do `padding`, `top` and `font-size`."
+
+[[options]]
+name = "transform"
+ru = "Сдвигает уже посчитанный элемент. Соседи не трогаются, reflow нет."
+en = "Shifts an element that is already laid out. Neighbors stay put, no reflow."
+
+[[options]]
+name = "layout thrashing"
+ru = "Скрипт в цикле то меняет стили, то читает размеры. Браузер каждый раз считает всё заново. Сначала читайте, потом меняйте."
+en = "A script keeps changing styles and reading sizes in a loop, so the browser recalculates every time. Read first, then change."
+
+[[knobs]]
+id = "property"
+ru = "Что менять"
+en = "What to change"
+choices = ["height", "margin-bottom", "font-size"]
+
+[prompt]
+ru = "Анимация дёргается, потому что меняет `{property}` и вызывает reflow на каждом кадре. Перепиши её на `transform` и `opacity`, внешний вид сохрани."
+en = "The animation stutters because it changes `{property}` and causes a reflow on every frame. Rewrite it with `transform` and `opacity` and keep the look."
+
+[[confused]]
+name = "repaint"
+ru = "Перекраска без пересчёта мест: сменился цвет, а размеры прежние."
+en = "Repainting without recalculating positions: the color changed, the sizes did not."
+
+[[confused]]
+name = "layout shift"
+ru = "То, что видит человек: содержимое прыгнуло. Reflow — работа браузера, она бывает и незаметной."
+en = "What a person sees: the content jumped. Reflow is the browser’s work, and it can go unnoticed."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <div class="box first" data-is="changed box"><b>A</b><span data-is="geometry"></span></div>
+    <div class="box" data-is="moved boxes"><b>B</b><span></span></div>
+    <div class="box" data-is="moved boxes"><b>C</b><span></span></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost"></button>
+    <button type="button" class="btn ghost">transform</button>
+  </div>
+  <p class="note" role="status">[[Поменяйте блок A|Change block A]]</p>
+</div>
+'''
+css = '''
+.panel { position: relative; height: 144px; padding: 8px; }
+.box { display: flex; gap: 4px; align-items: center; min-height: 30px; margin-bottom: 4px; padding: 0 8px; border-radius: 6px; background: var(--surface); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.box b { width: 26px; }
+.box span { align-self: stretch; align-content: center; font-size: 14px; }
+.box.moved { background: var(--point); }
+.first { background: var(--plate); color: #fff; }
+.first.moved { color: var(--ink); }
+.btn { padding: 0 10px; }
+'''
+js = '''
+const boxes = [...demo.querySelectorAll(".box")];
+const [change, shift] = demo.querySelectorAll("button");
+const [first] = boxes;
+const big = { height: "56px", "margin-bottom": "30px", "font-size": "36px" };
+let property = "height";
+const measure = () => boxes.map((box) => "y " + box.offsetTop + ", h " + box.offsetHeight);
+const write = () => measure().forEach((size, index) => { boxes[index].lastElementChild.textContent = size; });
+const act = (action) => {
+  const before = measure();
+  action();
+  const count = measure().filter((size, index) => boxes[index].classList.toggle("moved", size !== before[index])).length;
+  write();
+  if (count) kit.say(demo.querySelector(".note"), "Новая геометрия у блоков: " + count, "Blocks with new geometry: " + count);
+  else kit.say(demo.querySelector(".note"), "Геометрия та же, reflow нет", "Same geometry, no reflow");
+};
+change.addEventListener("click", () => act(() => {
+  first.style.setProperty(property, first.style.getPropertyValue(property) ? "" : big[property]);
+}));
+shift.addEventListener("click", () => act(() => { first.style.transform = first.style.transform ? "" : "translateY(12px)"; }));
+new ResizeObserver(write).observe(demo);
+return (knobs) => {
+  property = knobs.property;
+  change.textContent = property;
+  first.style.cssText = "";
+  for (const box of boxes) box.classList.remove("moved");
+  kit.say(demo.querySelector(".note"), "Поменяйте блок A", "Change block A");
+  write();
+};
+'''

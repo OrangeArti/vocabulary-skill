@@ -1,0 +1,167 @@
+term = "Cron"
+level = "base"
+kind = "standard"
+aliases = ["cron job", "scheduled task"]
+sources = [
+  "https://man7.org/linux/man-pages/man5/crontab.5.html",
+  "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html",
+]
+
+[what]
+ru = "Запуск задачи по расписанию: каждую ночь, по будням в девять. Расписание записывают пятью полями."
+en = "Running a task on a schedule: every night, at nine on weekdays. The schedule is written in five fields."
+
+[search]
+ru = ["запускать каждый день", "задача по расписанию", "пять звёздочек", "делать каждую ночь автоматически"]
+en = ["run every day", "task on a schedule", "five stars * * * * *", "do it every night"]
+
+[[parts]]
+name = "minute"
+ru = "Минута: от 0 до 59."
+en = "Minute: 0 to 59."
+
+[[parts]]
+name = "hour"
+ru = "Час: от 0 до 23."
+en = "Hour: 0 to 23."
+
+[[parts]]
+name = "day"
+ru = "Число месяца: от 1 до 31. Полное название — day of month."
+en = "Day of the month: 1 to 31."
+
+[[parts]]
+name = "month"
+ru = "Месяц: от 1 до 12."
+en = "Month: 1 to 12."
+
+[[parts]]
+name = "weekday"
+ru = "День недели: от 0 до 7. И 0, и 7 — воскресенье. Полное название — day of week."
+en = "Day of the week: 0 to 7. Both 0 and 7 mean Sunday."
+
+[[options]]
+name = "*"
+ru = "Любое значение: каждую минуту, каждый день."
+en = "Any value: every minute, every day."
+
+[[options]]
+name = "*/15"
+ru = "С шагом: каждые 15 минут."
+en = "A step: every 15 minutes."
+
+[[options]]
+name = "1-5"
+ru = "Промежуток. В последнем поле — с понедельника по пятницу."
+en = "A range. In the last field it means Monday to Friday."
+
+[[options]]
+name = "1,15"
+ru = "Список: например, 1-го и 15-го числа."
+en = "A list: the 1st and the 15th, for example."
+
+[[options]]
+name = "time zone"
+ru = "Время берётся с сервера. Часто это UTC, а не ваш город, поэтому уточняйте."
+en = "The time comes from the server. It is often UTC and not your city, so check."
+
+[prompt]
+ru = "Запускай отправку отчёта по cron: `0 9 * * 1-5`, часовой пояс Europe/Berlin. Если прошлый запуск ещё не закончился, новый не начинай. Об ошибке пиши в лог и присылай уведомление."
+en = "Send the report on a cron schedule: `0 9 * * 1-5`, time zone Europe/Berlin. If the last run has not finished, do not start a new one. Log any error and send an alert."
+
+[[confused]]
+name = "queue"
+ru = "Задача в очереди начинается, как только дойдут руки. Cron начинает её в назначенное время."
+en = "A queued task starts as soon as someone is free. Cron starts it at a set time."
+
+[[confused]]
+name = "setInterval"
+ru = "Повтор внутри работающей программы. Программа закрылась — повторов больше нет."
+en = "Repeats inside a running program. Close the program and the repeats stop."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="fields">
+    <input class="field" data-is="minute" aria-label="minute" value="0" maxlength="8" autocomplete="off">
+    <input class="field" data-is="hour" aria-label="hour" value="9" maxlength="8" autocomplete="off">
+    <input class="field" data-is="day" aria-label="day of month" value="*" maxlength="8" autocomplete="off">
+    <input class="field" data-is="month" aria-label="month" value="*" maxlength="8" autocomplete="off">
+    <input class="field" data-is="weekday" aria-label="day of week" value="1-5" maxlength="8" autocomplete="off">
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" data-cron="0 9 * * 1-5">[[Будни в 9|Weekdays at 9]]</button>
+    <button type="button" class="btn ghost" data-cron="*/15 * * * *">[[Каждые 15 мин|Every 15 min]]</button>
+    <button type="button" class="btn ghost" data-cron="30 3 1 * *">[[1-го числа|On the 1st]]</button>
+  </div>
+  <div role="status"><p class="note"></p><ul class="runs"></ul></div>
+</div>
+'''
+css = '''
+.fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.fields input { padding: 0 2px; font-size: 1.125rem; font-weight: 700; text-align: center; }
+.row { gap: 6px; }
+.btn { min-height: 32px; padding: 0 6px; }
+[role="status"] { min-height: 96px; }
+.runs { font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const inputs = [...demo.querySelectorAll("input")];
+const limits = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 7]];
+// Числа, которые подходят полю, или null, если запись непонятна
+const parse = (text, [min, max]) => {
+  const found = new Set();
+  for (const piece of text.trim().split(",")) {
+    const match = piece.match(/^(?:\*|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/);
+    if (!match) return null;
+    const from = match[1] === undefined ? min : Number(match[1]);
+    const to = match[1] === undefined || (match[3] && !match[2]) ? max : Number(match[2] ?? match[1]);
+    const step = Number(match[3] ?? 1);
+    if (from < min || to > max || from > to || !step) return null;
+    for (let number = from; number <= to; number += step) found.add(number);
+  }
+  return found;
+};
+const next = ([minutes, hours, days, months, weekdays]) => {
+  if (weekdays.has(7)) weekdays.add(0);
+  const anyDay = inputs[2].value.trim().startsWith("*");
+  const anyWeekday = inputs[4].value.trim().startsWith("*");
+  const now = new Date();
+  const runs = [];
+  for (let ahead = 0; ahead < 1500 && runs.length < 3; ahead++) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ahead);
+    const byDay = days.has(day.getDate()), byWeekday = weekdays.has(day.getDay());
+    // Если заданы и число, и день недели, cron запускает по любому из них
+    if (!months.has(day.getMonth() + 1) || !(anyDay || anyWeekday ? byDay && byWeekday : byDay || byWeekday)) continue;
+    for (const hour of [...hours].sort((a, b) => a - b)) {
+      for (const minute of [...minutes].sort((a, b) => a - b)) {
+        const run = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute);
+        if (run > now && runs.length < 3) runs.push(run);
+      }
+    }
+  }
+  return runs;
+};
+const draw = () => {
+  const fields = inputs.map((input, index) => parse(input.value, limits[index]));
+  inputs.forEach((input, index) => input.setAttribute("aria-invalid", !fields[index]));
+  const runs = fields.every(Boolean) ? next(fields) : [];
+  if (runs.length) kit.say(demo.querySelector(".note"), "Ближайшие запуски:", "Next runs:");
+  else if (fields.every(Boolean)) kit.say(demo.querySelector(".note"), "Такого времени не бывает", "There is no such time");
+  else kit.say(demo.querySelector(".note"), "Проверьте поля: здесь только числа и знаки * , - /", "Check the fields: only numbers and * , - / here");
+  demo.querySelector(".runs").replaceChildren(...runs.map((run) => {
+    const item = document.createElement("li");
+    const show = (lang) => run.toLocaleString(lang, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    kit.say(item, show("ru"), show("en-GB"));
+    return item;
+  }));
+};
+for (const input of inputs) input.addEventListener("input", draw);
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    button.dataset.cron.split(" ").forEach((value, index) => { inputs[index].value = value; });
+    draw();
+  });
+}
+draw();
+'''

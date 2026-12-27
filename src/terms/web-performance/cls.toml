@@ -1,0 +1,157 @@
+term = "CLS"
+level = "base"
+kind = "standard"
+aliases = ["Cumulative Layout Shift"]
+sources = ["https://web.dev/articles/cls", "https://web.dev/articles/optimize-cls"]
+
+[what]
+ru = "Насколько сильно содержимое прыгает само, без действий человека. Это число без единиц. Хорошо — 0,1 или меньше."
+en = "How much the content jumps around on its own, with no action from the user. It is a number without units. Good is 0.1 or less."
+
+[search]
+ru = ["страница прыгает при загрузке", "кнопка уезжает из-под пальца", "текст сдвигается, когда грузится картинка", "дёргается вёрстка"]
+en = ["page jumps while loading", "button moves as I tap it", "text shifts when an image loads"]
+
+[[parts]]
+name = "late content"
+ru = "То, что пришло позже: баннер, картинка, шрифт. Места для него не оставили."
+en = "What arrived late: a banner, an image, a font. No room was left for it."
+
+[[parts]]
+name = "layout shift"
+ru = "На сколько всё сдвинулось. Пунктир — где содержимое было раньше."
+en = "How far everything moved. The dashed line shows where the content used to be."
+
+[[parts]]
+name = "CLS"
+side = "below"
+ru = "Оценка сдвига: какую долю экрана он задел, умножить на расстояние в долях экрана. Сдвиги одной серии складываются."
+en = "The score of a shift: the share of the screen affected, times the distance as a share of the screen. Shifts in one burst add up."
+
+[[options]]
+name = "good"
+ru = "0,1 или меньше хотя бы в 75% открытий."
+en = "0.1 or less in at least 75% of visits."
+
+[[options]]
+name = "poor"
+ru = "Больше 0,25."
+en = "More than 0.25."
+
+[[options]]
+name = "burst"
+ru = "Серия сдвигов: паузы меньше 1 s, вся серия до 5 s. В CLS идёт худшая серия за визит."
+en = "Shifts less than 1 s apart, 5 s at most in total. CLS is the worst burst of the visit."
+
+[[options]]
+name = "width, height"
+ru = "Размеры в теге картинки или видео. По ним браузер оставит место заранее."
+en = "Sizes in the image or video tag. The browser uses them to leave room in advance."
+
+[[options]]
+name = "min-height"
+ru = "Место под баннер или блок, который загрузится позже."
+en = "Room for a banner or a block that loads later."
+
+[[options]]
+name = "after a click"
+ru = "Сдвиг в первые 500 ms после нажатия не считается: человек его ждёт. После прокрутки считается."
+en = "A shift within 500 ms of a press does not count: the user expects it. After scrolling it does count."
+
+[[knobs]]
+id = "banner"
+ru = "Высота баннера"
+en = "Banner height"
+unit = "px"
+value = 250
+min = 100
+max = 280
+step = 10
+
+[prompt]
+ru = "Страница прыгает, когда загружается баннер. Зарезервируй под него {banner} px через min-height, всем картинкам и видео задай width и height. CLS должен стать не больше 0,1."
+en = "The page jumps when the banner loads. Reserve {banner} px for it with min-height, and set width and height on every image and video. CLS should end up at 0.1 or less."
+
+[[confused]]
+name = "animation"
+ru = "Движение через `transform` в CLS не входит. А если двигать через `top` или `left`, сдвиг засчитают."
+en = "Motion with `transform` does not count toward CLS. Moving things with `top` or `left` does."
+
+[[confused]]
+name = "reflow"
+ru = "Пересчёт раскладки браузером. Он бывает и без видимых прыжков."
+en = "The browser recalculating the layout. It can happen with no visible jump."
+
+[demo]
+html = '''
+<div class="two">
+<div class="shot">
+  <span class="banner" data-is="late content">[[Баннер|Banner]]</span>
+  <span class="goods"><span class="line"></span><b>[[Купить|Buy]]</b></span>
+  <span class="old"></span>
+  <span class="jump" data-is="layout shift"></span>
+</div>
+<div class="ways">
+  <button type="button" class="btn ghost">[[Загрузить|Load]]</button>
+  <label><input type="checkbox"> [[Оставить место|Reserve space]]</label>
+</div>
+</div>
+<div class="gauge"><span>≤ 0.1</span><span>≤ 0.25</span><span>&gt; 0.25</span><i class="mark" data-is="CLS"><b class="score" role="status"></b></i></div>
+'''
+css = '''
+padding-bottom: 14px;
+.two { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 12px; }
+.shot { position: relative; height: 160px; aspect-ratio: 3 / 4; border-radius: 10px; background: #fff; color: var(--ink); overflow: hidden; }
+.banner { position: absolute; inset: 0 0 auto; height: var(--banner); background: var(--point); font-size: 0.875rem; font-weight: 600; line-height: calc(var(--banner) + 6px); text-align: center; overflow: hidden; }
+.goods, .old { position: absolute; left: 4%; right: 16%; height: 80px; }
+.goods { top: calc(4px + var(--banner)); display: grid; align-content: center; gap: 8px; padding: 0 8px; }
+.goods b { padding: 4px; border-radius: 6px; background: var(--ink); color: #fff; line-height: 1.2; text-align: center; }
+.old { top: 4px; border: 2px dashed var(--ink); border-radius: 6px; }
+.jump { position: absolute; right: 4px; top: 4px; width: 12px; height: var(--banner); background: linear-gradient(var(--ink) 0 0) center / 3px 100% no-repeat; }
+.jump::after { content: ""; position: absolute; left: 1px; bottom: 0; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg; }
+.early .banner { visibility: hidden; }
+.early:not(.room) .goods { top: 4px; }
+:is(.early, .room) :is(.old, .jump) { display: none; }
+.ways { display: grid; justify-items: start; gap: 12px; }
+.ways .btn { padding: 0 12px; }
+label { display: flex; align-items: center; gap: 8px; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+.gauge { position: relative; display: grid; grid-template-columns: 20% 30% 50%; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 28px; text-align: center; }
+.gauge span:nth-child(1) { border-radius: 6px 0 0 6px; background: #fff; }
+.gauge span:nth-child(2) { background: #c6cedd; }
+.gauge span:nth-child(3) { border-radius: 0 6px 6px 0; background: #ffb4a8; }
+.mark { position: absolute; top: calc(100% + 2px); left: clamp(0px, var(--at) - 8px, 100% - 16px); width: 16px; height: 10px; }
+.mark::before { content: ""; position: absolute; inset: 0; background: var(--point); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.score { position: absolute; top: 0; left: 20px; color: #fff; line-height: 1; font-style: normal; }
+.end .score { left: auto; right: 20px; }
+'''
+js = '''
+// Экран 480 × 640 px, нарисован в 4 раза меньше. Товар занимает 80% ширины
+const SPAN = 0.5, SCALE = 4, SCREEN = 640, WIDE = 0.8, GOODS = 320;
+const shot = demo.querySelector(".shot");
+const room = demo.querySelector("input");
+const score = demo.querySelector(".score");
+let banner = 0;
+const draw = () => {
+  shot.classList.toggle("room", room.checked);
+  const moved = room.checked || shot.classList.contains("early") ? 0 : banner;
+  // Формула CLS: задетая доля экрана × доля, на которую сдвинулось
+  const cls = moved && WIDE * ((GOODS + moved) / SCREEN) * (moved / SCREEN);
+  demo.style.setProperty("--at", (cls / SPAN) * 100 + "%");
+  score.textContent = cls.toFixed(2);
+  score.parentElement.classList.toggle("end", cls / SPAN > 0.6);
+};
+kit.run(demo.querySelector("button"), async () => {
+  shot.classList.add("early");
+  draw();
+  await kit.wait(1000);
+  shot.classList.remove("early");
+  draw();
+});
+room.addEventListener("change", draw);
+return (knobs) => {
+  banner = knobs.banner;
+  demo.style.setProperty("--banner", banner / SCALE + "px");
+  draw();
+};
+'''

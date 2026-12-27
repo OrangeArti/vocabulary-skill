@@ -22,6 +22,7 @@ en = "A small box with the current value. It usually sits above the thumb and mo
 
 [[parts]]
 name = "fill"
+side = "above"
 ru = "Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track."
 en = "The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track."
 
@@ -195,7 +196,7 @@ input::-moz-range-thumb {
 .bubble {
   position: absolute;
   top: 0;
-  left: clamp(24px, var(--at), 100% - 24px);
+  left: clamp(28px, var(--at), 100% - 28px);
   translate: -50%;
   min-width: 48px;
   padding: 2px 8px;
@@ -209,7 +210,7 @@ input::-moz-range-thumb {
 .spot { position: absolute; top: 60px; translate: 0 -50%; height: var(--track); pointer-events: none; }
 .spot.hot { outline: none; }
 [data-is="fill"] { left: 0; width: var(--at); }
-[data-is="track"] { right: 0; width: calc(100% - var(--at)); }
+[data-is="track"] { right: 0; width: max(90px, 100% - var(--at)); }
 [data-is="thumb"] { left: var(--at); width: var(--thumb); height: var(--thumb); translate: -50% -50%; }
 '''
 js = '''

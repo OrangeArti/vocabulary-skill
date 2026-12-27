@@ -1,0 +1,102 @@
+term = "Text wrap"
+level = "advanced"
+kind = "standard"
+aliases = ["text-wrap"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style",
+]
+
+[what]
+ru = "Правило, по которому текст делится на строки. Может выровнять их по длине и убрать одинокое слово в конце."
+en = "The rule for breaking text into lines. It can even out their length and avoid a lonely word at the end."
+
+[search]
+ru = ["одно слово на последней строке", "ровные строки в заголовке", "некрасивый перенос заголовка", "висячее слово"]
+en = ["one word on the last line", "even lines in a heading", "ugly line break"]
+
+[[parts]]
+name = "orphan"
+side = "below"
+ru = "Последнее слово, которое осталось на строке одно. Браузер заполнил строки подряд, и ему не хватило места."
+en = "The last word left alone on its line. The browser filled the lines one by one and ran out of room."
+
+[[parts]]
+name = "text-wrap"
+side = "above"
+ru = "Тот же текст с выбранным правилом. Закрашенные полосы показывают длину строк."
+en = "The same text with the chosen rule. The shaded strips show how long each line is."
+
+[[options]]
+name = "wrap"
+ru = "Обычный перенос: строка заполняется до края, остаток уходит вниз."
+en = "The usual way: a line fills to the edge and the rest goes down."
+
+[[options]]
+name = "balance"
+ru = "Делает строки примерно одинаковыми. Для заголовков: работает до 6 строк в Chrome и до 10 в Firefox."
+en = "Makes lines about equal. For headings: it works up to 6 lines in Chrome and 10 in Firefox."
+
+[[options]]
+name = "pretty"
+ru = "Для абзацев: медленнее, но следит за красивой разбивкой на строки."
+en = "For paragraphs: slower, but it cares about good-looking breaks."
+
+[[options]]
+name = "nowrap"
+ru = "Запрещает перенос. Длинный текст вылезет за край."
+en = "Forbids wrapping. Long text will stick out."
+
+[[knobs]]
+id = "mode"
+ru = "Правило"
+en = "Rule"
+choices = ["balance","pretty","wrap"]
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "px"
+value = 200
+min = 140
+max = 208
+step = 4
+
+[prompt]
+ru = "Заголовкам карточек шириной {width} px поставь text-wrap: {mode}, чтобы последнее слово не оставалось одно. Где свойство не поддерживается, пусть будет обычный перенос."
+en = "Set text-wrap: {mode} on headings in {width} px wide cards so the last word is not left alone. Where it is not supported, normal wrapping is fine."
+
+[[confused]]
+name = "text-align"
+ru = "Прижимает строки к краю или центру. Где строка закончится, не решает."
+en = "Moves lines to an edge or the center. It does not decide where a line ends."
+
+[[confused]]
+name = "hyphens"
+ru = "Переносит части слова через дефис."
+en = "Splits words across lines with a hyphen."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="rule mode"></p>
+  <p class="text live"><mark data-is="text-wrap">[[Как выбрать обувь для первых забегов зимой|How to pick shoes for long runs in cold rain]]</mark></p>
+  <p class="rule">wrap</p>
+  <p class="text"><mark>[[Как выбрать обувь для первых забегов|How to pick shoes for long runs in cold]] <span data-is="orphan">[[зимой|rain]]</span></mark></p>
+</div>
+'''
+css = '''
+.panel { width: fit-content; margin: 0 auto; }
+.rule { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.text { width: var(--width); font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.text + .rule { margin-top: 12px; }
+mark { padding: 1px 0; background: #d5defa; color: inherit; }
+'''
+js = '''
+return (knobs) => {
+  demo.querySelector(".mode").textContent = knobs.mode;
+  demo.querySelector(".live").style.textWrap = knobs.mode;
+  demo.style.setProperty("--width", knobs.width + "px");
+};
+'''

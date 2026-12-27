@@ -1,0 +1,120 @@
+term = "Session"
+level = "base"
+kind = "standard"
+aliases = ["user session", "login session"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Session_management",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Память сервера о том, что вы уже вошли. Браузер показывает номер, и пароль на каждой странице не нужен."
+en = "The server’s memory that you are logged in. The browser shows an ID, so no page asks for the password again."
+
+[search]
+ru = ["оставаться в аккаунте", "сайт помнит, что я вошёл", "почему выкинуло из аккаунта", "выйти на всех устройствах"]
+en = ["stay logged in", "site remembers me", "log out on all devices"]
+
+[[parts]]
+name = "session ID"
+ru = "Длинный случайный номер из цифр и букв. Кто его знает, тот и вошёл, поэтому его берегут как пароль."
+en = "A long random string. Whoever knows it is logged in, so it is guarded like a password."
+
+[[parts]]
+name = "session store"
+ru = "Записи на сервере: какой номер какому человеку принадлежит."
+en = "Records on the server: which ID belongs to which person."
+
+[[options]]
+name = "cookie"
+ru = "Где браузер обычно хранит номер. Cookie прикладывается к каждому запросу сама."
+en = "Where the browser usually keeps the ID. The cookie goes with every request by itself."
+
+[[options]]
+name = "HttpOnly"
+ru = "Флаг cookie: код на странице не может прочитать номер."
+en = "A cookie flag: code on the page cannot read the ID."
+
+[[options]]
+name = "Secure"
+ru = "Флаг cookie: номер уходит только по HTTPS."
+en = "A cookie flag: the ID travels only over HTTPS."
+
+[[options]]
+name = "idle timeout"
+ru = "Выход после бездействия. По OWASP, обычно 2–5 минут там, где на кону многое, например в банке, и 15–30 — где риск невелик."
+en = "Log out after inactivity. OWASP lists 2–5 minutes as common for high-value apps such as banks, and 15–30 for low-risk ones."
+
+[[options]]
+name = "absolute timeout"
+ru = "Сколько session живёт всего, даже если человек активен."
+en = "How long a session lives in total, even when the person is active."
+
+[[options]]
+name = "regenerate ID"
+ru = "После входа выдают новый номер, чтобы старый нельзя было использовать."
+en = "A new ID is issued after login so the old one is useless."
+
+[prompt]
+ru = "Храни вход в session на сервере. Session ID клади в cookie с флагами HttpOnly, Secure и SameSite=Lax, после входа выдавай новый. Добавь выход, который удаляет session на сервере."
+en = "Keep the login in a server-side session. Put the session ID in a cookie with HttpOnly, Secure and SameSite=Lax, and issue a new one after login. Add a logout that deletes the session on the server."
+
+[[confused]]
+name = "JWT"
+ru = "Данные о человеке лежат в самом токене, а не на сервере. Поэтому отозвать его сразу труднее."
+en = "The data about the person sits in the token itself, not on the server. That makes it harder to cancel at once."
+
+[[confused]]
+name = "cookie"
+ru = "Маленькая запись, которую браузер хранит и сам отправляет сайту. В ней может лежать session ID, а может и что-то другое."
+en = "A small record the browser keeps and sends to the site by itself. It can hold a session ID or something else."
+
+[[confused]]
+name = "sessionStorage"
+ru = "Хранилище внутри одной вкладки браузера. Со входом в аккаунт не связано."
+en = "Storage inside one browser tab. It has nothing to do with logging in."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="ends">
+    <div class="node"><code data-is="session ID">a81f</code><br>[[Браузер|Browser]]</div>
+    <div class="node" data-is="session store"><code class="saved"></code><br>[[Сервер|Server]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost open">[[Открыть страницу|Open a page]]</button>
+    <button type="button" class="btn ghost toggle">[[Выйти|Log out]]</button>
+  </div>
+  <p class="note" role="status">[[Вы вошли как Анна|You are logged in as Anna]]</p>
+</div>
+'''
+css = '''
+.ends { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 8px; }
+.node { flex: 0 1 200px; min-width: 0; }
+.node code { display: inline-block; min-height: 24px; margin-bottom: 8px; padding: 4px 6px; }
+'''
+js = '''
+const [browser, server] = demo.querySelectorAll(".node");
+const saved = demo.querySelector(".saved");
+const note = demo.querySelector(".note");
+const toggle = demo.querySelector(".toggle");
+let id = "a81f", active = true;
+const draw = () => {
+  demo.querySelector("[data-is='session ID']").textContent = id;
+  kit.say(saved, active ? id + " = Анна" : "пусто", active ? id + " = Anna" : "empty");
+  kit.say(toggle, active ? "Выйти" : "Войти", active ? "Log out" : "Log in");
+};
+kit.run(demo.querySelector(".open"), async () => {
+  await kit.send(browser, server, id);
+  if (active) kit.say(note, "Номер найден: привет, Анна", "ID found: hello, Anna");
+  else kit.say(note, "Такого номера нет: войдите", "No such ID: please log in");
+});
+toggle.addEventListener("click", () => {
+  active = !active;
+  if (active) id = Math.floor(4096 + Math.random() * 61439).toString(16);
+  draw();
+  if (active) kit.say(note, "Вошли: сервер выдал новый номер", "Logged in: the server gave a new ID");
+  else kit.say(note, "Сервер забыл этот номер", "The server forgot this ID");
+});
+draw();
+'''

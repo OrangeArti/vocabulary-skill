@@ -1,0 +1,152 @@
+term = "Lightbox"
+level = "advanced"
+kind = "standard"
+aliases = ["image viewer", "photo viewer"]
+sources = [
+  "https://lokeshdhakar.com/projects/lightbox2/",
+  "https://photoswipe.com/getting-started/",
+]
+
+[what]
+ru = "Картинка крупно поверх затемнённой страницы. Открывается нажатием на миниатюру, соседние можно листать."
+en = "A large image over the darkened page. It opens when you click a thumbnail, and you can flip through the others."
+
+[search]
+ru = ["открыть фото на весь экран", "увеличить картинку по нажатию", "просмотр фотографий", "галерея на тёмном фоне"]
+en = ["open photo full screen", "click to enlarge an image", "photo gallery on a dark background"]
+
+[[parts]]
+name = "arrow"
+side = "above"
+ru = "Кнопка к предыдущей или следующей картинке."
+en = "The button to the previous or next image."
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка в большом размере, целиком."
+en = "The image, large and in full."
+
+[[parts]]
+name = "close button"
+side = "above"
+ru = "Возвращает на страницу. Работает и Escape."
+en = "Takes you back to the page. Escape works too."
+
+[[parts]]
+name = "caption"
+side = "below"
+ru = "Подпись к картинке. Рядом часто пишут номер: «2 из 3»."
+en = "The text for the image. A counter often sits next to it: “2 of 3”."
+
+[[options]]
+name = "gallery"
+ru = "Картинки одной группы листаются стрелками и клавишами ← →."
+en = "Images of one group can be flipped with the arrows and the ← → keys."
+
+[[options]]
+name = "zoom"
+ru = "Приближение: двойное нажатие или два пальца."
+en = "Zoom in with a double tap or two fingers."
+
+[[options]]
+name = "loop"
+ru = "После последней картинки снова идёт первая."
+en = "The first image comes again after the last one."
+
+[[options]]
+name = "thumbnail"
+ru = "Уменьшенная картинка на странице. Большую обычно загружают только при открытии."
+en = "The small image on the page. The large one usually loads only when opened."
+
+[prompt]
+ru = "По нажатию на фото в галерее открывай lightbox: крупная картинка на тёмном backdrop, arrows по бокам, caption и счётчик снизу, close button сверху. Работают клавиши ← → и Escape, на телефоне — свайп. После закрытия фокус возвращается на миниатюру."
+en = "When a gallery photo is clicked, open a lightbox: a large image on a dark backdrop, arrows on the sides, a caption and counter below, a close button on top. Support ← → and Escape, plus swipe on phones. After closing, focus returns to the thumbnail."
+
+[[confused]]
+name = "carousel"
+ru = "Листается прямо на странице и ничего не закрывает."
+en = "Flips images right on the page and covers nothing."
+
+[[confused]]
+name = "modal"
+ru = "Окно для форм и вопросов. Lightbox — его вариант только для просмотра."
+en = "A window for forms and questions. A lightbox is a version made only for viewing."
+
+[demo]
+html = '''
+<div class="app">
+  <dialog open aria-label="Lightbox">
+    <div class="photo" data-n="1" data-is="image"></div>
+    <button type="button" class="cross" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <button type="button" class="back" data-is="arrow"><span class="hidden">[[Назад|Previous]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg></button>
+    <button type="button" class="next" data-is="arrow"><span class="hidden">[[Вперёд|Next]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg></button>
+    <p role="status"><span data-is="caption"></span></p>
+  </dialog>
+  <div class="base" inert>
+    <b>[[Горы|Mountains]]</b>
+    <div class="shelf">
+      <button type="button" class="photo" data-n="0"><span class="hidden">[[Открыть: утро|Open: morning]]</span></button>
+      <button type="button" class="photo" data-n="1"><span class="hidden">[[Открыть: день|Open: noon]]</span></button>
+      <button type="button" class="photo" data-n="2"><span class="hidden">[[Открыть: вечер|Open: evening]]</span></button>
+    </div>
+    <span class="line"></span><span class="line"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 216px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; gap: 12px; padding: 16px; }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.photo { --c: var(--visual); display: block; padding: 0; border: 0; border-radius: 6px; background: conic-gradient(from 145deg at 32% 34%, var(--c) 70deg, transparent 0), conic-gradient(from 145deg at 74% 52%, color-mix(in srgb, var(--c) 70%, #fff) 70deg, transparent 0), radial-gradient(circle at 78% 24%, #fff 9%, transparent 10%), color-mix(in srgb, var(--c) 30%, #fff); }
+.photo[data-n="0"] { --c: var(--backend); }
+.photo[data-n="2"] { --c: var(--logic); }
+.shelf .photo { height: 72px; }
+.base :focus-visible { outline-color: var(--visual); }
+dialog { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 40px 48px 36px; border: 0; background: rgb(22 32 58 / 0.94); color: #fff; }
+dialog .photo { height: 100%; max-width: 100%; margin: 0 auto; aspect-ratio: 3 / 2; }
+dialog button { position: absolute; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.2); color: #fff; }
+dialog button:hover { background: rgb(255 255 255 / 0.4); }
+.cross { top: 2px; right: 6px; }
+.back, .next { top: calc(50% - 16px); }
+.back { left: 6px; }
+.next { right: 6px; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+dialog p { position: absolute; right: 0; bottom: 6px; left: 0; text-align: center; }
+'''
+js = '''
+const NAMES = [["Утро", "Morning"], ["День", "Noon"], ["Вечер", "Evening"]];
+const box = demo.querySelector("dialog");
+const base = demo.querySelector(".base");
+const thumbs = [...base.querySelectorAll("button")];
+let now = 1;
+const go = (to) => {
+  now = (to + NAMES.length) % NAMES.length;
+  const [ru, en] = NAMES[now];
+  box.querySelector(".photo").dataset.n = now;
+  kit.say(box.querySelector("p span"), ru + ", " + (now + 1) + " из 3", en + ", " + (now + 1) + " of 3");
+};
+const close = () => {
+  if (!box.open) return;
+  base.inert = false;
+  box.close();
+  thumbs[now].focus();
+};
+thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => {
+  go(index);
+  box.show();
+  base.inert = true;
+}));
+demo.querySelector(".cross").addEventListener("click", close);
+demo.querySelector(".back").addEventListener("click", () => go(now - 1));
+demo.querySelector(".next").addEventListener("click", () => go(now + 1));
+// Мимо картинки — тоже закрыть
+box.addEventListener("click", (event) => event.target === box && close());
+box.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") close();
+  if (event.key === "ArrowLeft") go(now - 1);
+  if (event.key === "ArrowRight") go(now + 1);
+});
+go(1);
+'''

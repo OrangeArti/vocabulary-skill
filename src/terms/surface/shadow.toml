@@ -1,0 +1,164 @@
+term = "Shadow"
+level = "base"
+kind = "standard"
+aliases = ["box shadow", "box-shadow", "drop shadow"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/drop-shadow",
+]
+
+[what]
+ru = "Тень от элемента. Кажется, что он приподнят над страницей."
+en = "The shade an element casts. It makes the element look raised above the page."
+
+[search]
+ru = ["тень под карточкой", "сделать тень мягче", "чтобы блок выглядел приподнятым"]
+en = ["shade under a card", "make the shadow softer", "make a box look raised"]
+
+[[parts]]
+name = "element"
+ru = "Сам элемент. Тень места не занимает и соседей не двигает."
+en = "The element itself. Its shadow takes no space and moves nothing."
+
+[[parts]]
+name = "offset"
+side = "below"
+ru = "Сдвиг тени: по горизонтали X и по вертикали Y. Тень вниз — свет сверху."
+en = "How far the shadow moves: X sideways, Y up or down. A shadow below means light from above."
+
+[[parts]]
+name = "blur"
+side = "below"
+ru = "Размытие края. 0 — чёткий край, больше — мягче и светлее."
+en = "How soft the edge is. 0 is a sharp edge; larger is softer and lighter."
+
+[[options]]
+name = "offset-x, offset-y"
+ru = "Сдвиг в px. Отрицательные числа двигают влево и вверх."
+en = "The shift in px. Negative numbers move it left and up."
+
+[[options]]
+name = "blur-radius"
+ru = "Размытие в px. Отрицательным не бывает."
+en = "The blur in px. It cannot be negative."
+
+[[options]]
+name = "spread-radius"
+ru = "Делает тень больше самого элемента, а с минусом — меньше."
+en = "Makes the shadow larger than the element, or smaller with a minus."
+
+[[options]]
+name = "color"
+ru = "Цвет с прозрачностью: `rgb(0 0 0 / 0.2)`. Плотная чёрная тень выглядит грубо."
+en = "A color with transparency: `rgb(0 0 0 / 0.2)`. A solid black shadow looks harsh."
+
+[[options]]
+name = "inset"
+ru = "Тень внутри элемента: он кажется вдавленным."
+en = "A shadow inside the element, so it looks pressed in."
+
+[[options]]
+name = "layered shadow"
+ru = "Две или больше теней через запятую: короткая чёткая и длинная мягкая. Выглядит натуральнее."
+en = "Two or more shadows separated by commas: a short sharp one and a long soft one. It looks more natural."
+
+[[knobs]]
+id = "y"
+ru = "Сдвиг Y"
+en = "Offset Y"
+unit = "px"
+value = 14
+min = -20
+max = 32
+
+[[knobs]]
+id = "blur"
+ru = "Blur"
+en = "Blur"
+unit = "px"
+value = 24
+min = 0
+max = 48
+
+[[knobs]]
+id = "x"
+ru = "Сдвиг X"
+en = "Offset X"
+unit = "px"
+value = 0
+min = -30
+max = 30
+
+[[knobs]]
+id = "spread"
+ru = "Spread"
+en = "Spread"
+unit = "px"
+value = 0
+min = -16
+max = 16
+
+[[knobs]]
+id = "alpha"
+ru = "Плотность"
+en = "Strength"
+unit = "%"
+value = 30
+min = 0
+max = 100
+step = 5
+
+[prompt]
+ru = "Добавь карточке box-shadow: X {x} px, Y {y} px, blur {blur} px, spread {spread} px, тёмный цвет с прозрачностью {alpha}%. Сохрани её как токен и используй ту же тень у всех карточек."
+en = "Give the card a box-shadow: X {x} px, Y {y} px, blur {blur} px, spread {spread} px, a dark color at {alpha}% opacity. Save it as a token and use the same shadow for every card."
+
+[[confused]]
+name = "drop-shadow()"
+ru = "Фильтр. Тень повторяет форму картинки с прозрачным фоном, а box-shadow всегда идёт по контуру самого блока."
+en = "A filter. Its shadow follows the shape of a transparent picture, while box-shadow follows the element’s box."
+
+[[confused]]
+name = "elevation"
+ru = "Высота элемента над страницей. Тень — способ её показать."
+en = "How high an element sits above the page. A shadow is a way to show it."
+
+[[confused]]
+name = "text-shadow"
+ru = "Тень у букв, а не у блока. Задают сдвиг, размытие и цвет."
+en = "A shadow for letters, not for the box. You set the offset, the blur and the color."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="box" data-is="element">
+  <b>[[Карточка|Card]]</b>
+  <span class="line"></span>
+  <i class="down" data-is="offset"></i>
+  <i class="soft" data-is="blur"></i>
+</div>
+'''
+css = '''
+padding: 24px 0 72px;
+.box {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  width: min(100% - 48px, 260px);
+  height: 104px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--x) var(--y) var(--blur) var(--spread) rgb(22 32 58 / var(--alpha));
+}
+i { position: absolute; width: 8px; border: solid var(--visual); border-width: 2px 0; background: linear-gradient(90deg, transparent 3px, var(--visual) 3px 5px, transparent 5px); }
+.down { left: 25%; top: calc(100% + min(0px, var(--y))); height: max(6px, var(--y), -1 * var(--y)); }
+.soft { left: 70%; top: calc(100% + var(--y) + var(--spread)); height: max(6px, var(--blur)); }
+'''
+js = '''
+return (knobs) => {
+  for (const name of ["x", "y", "blur", "spread"]) demo.style.setProperty("--" + name, knobs[name] + "px");
+  demo.style.setProperty("--alpha", knobs.alpha + "%");
+};
+'''

@@ -1,0 +1,122 @@
+term = "Semantic colors"
+level = "base"
+kind = "standard"
+aliases = ["status colors", "functional colors"]
+sources = [
+  "https://atlassian.design/foundations/color",
+  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+  "https://design-system.service.gov.uk/styles/colour/",
+]
+
+[what]
+ru = "Цвета с постоянным значением: зелёный для успеха, красный для ошибки. Их не берут просто для красоты."
+en = "Colors with a fixed meaning: green for success, red for an error. They are not used just for looks."
+
+[search]
+ru = ["красный для ошибки", "цвет успеха и предупреждения", "какими цветами показывать статус", "зелёная и красная плашка"]
+en = ["red for errors", "colors for success and warning", "status colors"]
+
+[[parts]]
+name = "color role"
+ru = "Цвет назван по смыслу, а не по виду: `danger`, а не «красный»."
+en = "A color named by meaning, not by look: `danger` rather than “red”."
+
+[[parts]]
+name = "icon"
+ru = "Значок с тем же смыслом. Нужен тем, кто плохо различает цвета."
+en = "An icon with the same meaning. It helps people who cannot tell the colors apart."
+
+[[parts]]
+name = "message"
+ru = "Слова, которые говорят то же самое. Один цвет без текста может быть непонятен."
+en = "Words that say the same thing. Color alone may not be understood."
+
+[[options]]
+name = "success"
+ru = "Получилось. Обычно зелёный."
+en = "It worked. Usually green."
+
+[[options]]
+name = "warning"
+ru = "Осторожно, возможна проблема. Обычно жёлтый или оранжевый."
+en = "Careful, there may be a problem. Usually yellow or orange."
+
+[[options]]
+name = "danger"
+ru = "Ошибка или опасное действие, например удаление. Обычно красный. Ещё называют `error`."
+en = "An error or a risky action such as deleting. Usually red. Also called `error`."
+
+[[options]]
+name = "info"
+ru = "Нейтральная подсказка. Обычно синий."
+en = "A neutral hint. Usually blue."
+
+[[options]]
+name = "--color-danger"
+ru = "Имя по роли. В тёмной теме оттенок другой, а имя то же."
+en = "A name by role. The dark theme changes the shade but keeps the name."
+
+[prompt]
+ru = "Заведи semantic colors: success, warning, danger, info. У каждого фон, текст и рамка. Везде рядом с цветом ставь значок и текст, чтобы смысл был понятен без цвета."
+en = "Add semantic colors: success, warning, danger, info. Each gets a background, text and border shade. Always pair the color with an icon and text so the meaning is clear without color."
+
+[[confused]]
+name = "accent color"
+ru = "Цвет бренда для главных кнопок. Он ничего не сообщает о результате."
+en = "The brand color for main buttons. It says nothing about the result."
+
+[[confused]]
+name = "semantic tokens"
+ru = "Шире: любые имена по роли, в том числе для фона, текста и отступов."
+en = "Broader: any names given by role, including backgrounds, text and spacing."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="alert" data-is="color role">
+    <span class="icon" data-is="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="message" data-is="message" role="status"></p>
+  </div>
+  <div class="kinds">
+    <button type="button" class="btn ghost" data-kind="success"><i></i>success</button>
+    <button type="button" class="btn ghost" data-kind="warning"><i></i>warning</button>
+    <button type="button" class="btn ghost" data-kind="danger"><i></i>danger</button>
+    <button type="button" class="btn ghost" data-kind="info"><i></i>info</button>
+  </div>
+  <label class="row"><input type="checkbox"> [[Показать без цвета|Show without color]]</label>
+</div>
+'''
+css = '''
+.alert { display: flex; align-items: center; gap: 12px; min-height: 80px; padding: 12px 16px; border: 2px solid var(--c); border-radius: 10px; background: color-mix(in oklab, var(--c) 14%, #fff); color: var(--ink); }
+.icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: #fff; }
+.message { font-weight: 600; line-height: 1.35; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kinds .btn { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-color: var(--border); }
+.kinds .btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+i { width: 14px; height: 14px; border: 1px solid #fff; border-radius: 50%; background: var(--c); }
+[data-kind="success"] { --c: #1b7f4b; }
+[data-kind="warning"] { --c: #a85b00; }
+[data-kind="danger"] { --c: #c42b1c; }
+[data-kind="info"] { --c: #1d5fc4; }
+input { width: 20px; height: 20px; accent-color: var(--ink); }
+.col:has(:checked) :is(.alert, i) { filter: grayscale(1); }
+'''
+js = '''
+const kinds = {
+  success: ["M5 13l5 5 9-11", "Оплата прошла", "Payment received"],
+  warning: ["M12 5v9M12 19v.01", "Карта истекает через 3 дня", "Your card expires in 3 days"],
+  danger: ["M6 6l12 12M18 6L6 18", "Не удалось оплатить", "Payment failed"],
+  info: ["M12 11v8M12 5v.01", "Чек придёт на почту", "The receipt will be emailed"],
+};
+const buttons = demo.querySelectorAll("button");
+const show = (kind) => {
+  const [path, ru, en] = kinds[kind];
+  demo.querySelector(".alert").dataset.kind = kind;
+  demo.querySelector("path").setAttribute("d", path);
+  kit.say(demo.querySelector(".message"), ru, en);
+  for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.kind === kind);
+};
+for (const button of buttons) button.addEventListener("click", () => show(button.dataset.kind));
+show("danger");
+'''

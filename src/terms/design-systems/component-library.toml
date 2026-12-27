@@ -1,0 +1,134 @@
+term = "Component library"
+level = "base"
+kind = "standard"
+aliases = ["UI library"]
+sources = [
+  "https://storybook.js.org/docs",
+  "https://www.radix-ui.com/primitives/docs/overview/introduction",
+  "https://ui.shadcn.com/docs",
+  "https://mui.com/material-ui/getting-started/",
+]
+
+[what]
+ru = "Набор готовых деталей интерфейса в коде: кнопки, поля, окна. Берёте нужную вместо того, чтобы писать заново."
+en = "A set of ready interface pieces in code: buttons, fields, dialogs. You take one instead of writing it again."
+
+[search]
+ru = ["готовые кнопки и поля", "набор готовых элементов", "не писать каждый раз заново", "библиотека компонентов"]
+en = ["ready-made buttons and fields", "reuse the same button everywhere", "do not build UI from scratch"]
+
+[[parts]]
+name = "catalog"
+side = "above"
+ru = "Список всего, что уже есть. Сначала ищут здесь, потом пишут своё."
+en = "A list of everything that already exists. Look here first, build your own later."
+
+[[parts]]
+name = "preview"
+side = "above"
+ru = "Живой компонент: его можно нажать и проверить отдельно от приложения."
+en = "The live component: you can press it and check it apart from the app."
+
+[[parts]]
+name = "usage code"
+side = "below"
+ru = "Строка, которую вставляют в проект."
+en = "The line you paste into your project."
+
+[[options]]
+name = "ready-styled"
+ru = "Со своим видом сразу. Например, Material UI."
+en = "Comes with its own look. Material UI, for example."
+
+[[options]]
+name = "unstyled"
+ru = "Только поведение и доступность, вид делаете сами. Например, Radix Primitives."
+en = "Only behavior and accessibility, the look is up to you. Radix Primitives, for example."
+
+[[options]]
+name = "copy the code"
+ru = "Код компонента копируется в проект, и его можно менять. Так устроен shadcn/ui."
+en = "The component’s code is copied into your project and you can change it. This is how shadcn/ui works."
+
+[[options]]
+name = "Storybook"
+ru = "Инструмент, где компоненты показывают и проверяют по одному."
+en = "A tool for showing and testing components one by one."
+
+[prompt]
+ru = "Собери интерфейс из компонентов библиотеки, которая уже есть в проекте. Перед тем как писать новый компонент, проверь, нет ли похожего. Если нужного нет, предложи: расширить существующий или добавить новый."
+en = "Build the interface from the component library already in the project. Before writing a new component, check for a similar one. If nothing fits, suggest whether to extend an existing one or add a new one."
+
+[[confused]]
+name = "design system"
+ru = "Шире: ещё правила, токены и примеры, когда что применять. Библиотека — её часть в коде."
+en = "Broader: it also has rules, tokens and advice on when to use what. The library is its part in code."
+
+[[confused]]
+name = "framework"
+ru = "React или Vue решают, как писать приложение. Библиотека даёт готовые детали для него."
+en = "React or Vue decide how you write the app. A library gives you ready pieces for it."
+
+[[confused]]
+name = "UI kit"
+ru = "Обычно те же детали, но для дизайнера: файл в Figma, а не код. Иногда так называют и саму библиотеку."
+en = "Usually the same pieces for a designer: a Figma file and not code. Some people call the library itself that."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="book">
+    <div class="shelf" data-is="catalog"></div>
+    <div class="sample" data-is="preview">
+      <button type="button" class="btn">[[Купить|Buy]]</button>
+      <button type="button" class="flip" role="switch" aria-checked="true" hidden><span class="hidden">[[Звук|Sound]]</span></button>
+      <span class="badge" hidden>[[Новинка|New]]</span>
+      <span class="slot" hidden><label class="hidden" for="component-library-input">[[Имя|Name]]</label><input class="field" id="component-library-input" autocomplete="off"></span>
+    </div>
+  </div>
+  <code class="usage" data-is="usage code" role="status"></code>
+</div>
+'''
+css = '''
+.book { display: grid; grid-template-columns: 92px 1fr; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); }
+.shelf { display: grid; gap: 2px; padding: 8px; background: var(--surface); }
+.shelf button { min-height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; font-size: 0.9375rem; text-align: left; }
+.shelf button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+.sample { display: grid; place-items: center; padding: 12px; }
+.flip { width: 52px; height: 28px; padding: 3px; border: 0; border-radius: 99px; background: var(--border); text-align: left; }
+.flip::before { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.flip[aria-checked="true"] { background: #0a5a46; }
+.flip[aria-checked="true"]::before { margin-left: auto; }
+.badge { padding: 2px 10px; border-radius: 99px; background: var(--point); font-weight: 600; }
+.slot { width: 100%; }
+.usage { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+'''
+js = '''
+const samples = [...demo.querySelector(".sample").children];
+const usage = demo.querySelector(".usage");
+const codes = [
+  ["Button", "<Button>Купить</Button>", "<Button>Buy</Button>"],
+  ["Switch", "<Switch checked />"],
+  ["Badge", "<Badge>Новинка</Badge>", "<Badge>New</Badge>"],
+  ["Input", '<Input name="user" />'],
+];
+const buttons = codes.map(([name, ...code], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.addEventListener("click", () => {
+    for (const other of buttons) other.setAttribute("aria-pressed", other === button);
+    samples.forEach((sample, at) => { sample.hidden = at !== index; });
+    kit.say(usage, ...code);
+  });
+  return button;
+});
+demo.querySelector(".shelf").append(...buttons);
+const flip = demo.querySelector(".flip");
+flip.addEventListener("click", () => {
+  const on = flip.getAttribute("aria-checked") !== "true";
+  flip.setAttribute("aria-checked", on);
+  if (!flip.hidden) usage.textContent = on ? "<Switch checked />" : "<Switch />";
+});
+buttons[0].click();
+'''

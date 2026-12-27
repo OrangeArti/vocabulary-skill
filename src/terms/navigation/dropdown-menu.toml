@@ -1,0 +1,161 @@
+term = "Dropdown menu"
+level = "base"
+kind = "standard"
+aliases = ["dropdown", "menu button", "action menu"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+  "https://www.radix-ui.com/primitives/docs/components/dropdown-menu",
+]
+
+[what]
+ru = "Список действий, который открывается по кнопке. Выбрали пункт — действие выполнилось, меню закрылось."
+en = "A list of actions that opens from a button. Pick an item, the action runs and the menu closes."
+
+[search]
+ru = ["выпадающее меню", "меню под кнопкой", "кнопка с тремя точками", "список действий по нажатию"]
+en = ["menu under a button", "three dots button", "list of actions that drops down"]
+
+[[parts]]
+name = "trigger"
+ru = "Кнопка, которая открывает и закрывает меню. Стрелка вниз подсказывает, что будет список."
+en = "The button that opens and closes the menu. A down arrow hints at a list."
+
+[[parts]]
+name = "shortcut"
+side = "below"
+ru = "Клавиши для того же действия."
+en = "Keys for the same action."
+
+[[parts]]
+name = "separator"
+side = "below"
+ru = "Линия между группами пунктов. Часто отделяет опасное действие."
+en = "A line between groups of items. It often sets a dangerous action apart."
+
+[[parts]]
+name = "menu item"
+side = "below"
+ru = "Одно действие. Называйте глаголом: «Удалить», «Дублировать»."
+en = "One action. Name it with a verb: “Delete”, “Duplicate”."
+
+[[options]]
+name = "align"
+ru = "По какому краю кнопки ровнять меню: `start`, `center` или `end`."
+en = "Which edge of the button the menu lines up with: `start`, `center` or `end`."
+
+[[options]]
+name = "side offset"
+ru = "Расстояние между кнопкой и меню, например от 4 до 8 px."
+en = "The distance between the button and the menu, for example 4 to 8 px."
+
+[[options]]
+name = "submenu"
+ru = "Вложенное меню, которое открывается сбоку от пункта."
+en = "A nested menu that opens to the side of an item."
+
+[[options]]
+name = "checkbox item"
+ru = "Пункт с галочкой: включает и выключает настройку."
+en = "An item with a check mark that turns a setting on and off."
+
+[[options]]
+name = "keyboard"
+ru = "Стрелки двигают выбор, Enter выполняет, Escape закрывает."
+en = "Arrows move the choice, Enter runs it, Escape closes the menu."
+
+[[knobs]]
+id = "align"
+ru = "Выравнивание"
+en = "Align"
+choices = ["start", "end"]
+
+[[knobs]]
+id = "offset"
+ru = "Отступ"
+en = "Side offset"
+unit = "px"
+value = 8
+min = 0
+max = 24
+
+[prompt]
+ru = "Сделай dropdown menu на кнопке «Действия»: align {align}, отступ {offset} px. Пункты: переименовать, дублировать, после separator — удалить. Закрывается по Escape и по нажатию мимо, стрелки двигают выбор."
+en = "Add a dropdown menu to the “Actions” button: align {align}, side offset {offset} px. Items: rename, duplicate and, after a separator, delete. Escape and a click outside close it, arrows move the choice."
+
+[[confused]]
+name = "select"
+ru = "Поле формы: выбирают значение, и оно остаётся видно. Меню выполняет действия."
+en = "A form field: you pick a value and it stays visible. A menu runs actions."
+
+[[confused]]
+name = "context menu"
+ru = "Такой же список, но открывается правой кнопкой мыши там, где курсор."
+en = "The same kind of list, but it opens with a right click where the pointer is."
+
+[[confused]]
+name = "popover"
+ru = "Окошко с любым содержимым: текстом, полями, настройками."
+en = "A small window with any content: text, fields, settings."
+
+[demo]
+html = '''
+<div class="stack">
+  <p class="note" role="status"></p>
+  <div class="menu" role="menu" id="dropdown-menu-list" aria-labelledby="dropdown-menu-button">
+    <button type="button" role="menuitem" tabindex="-1">[[Переименовать|Rename]]</button>
+    <button type="button" role="menuitem" tabindex="-1">[[Дублировать|Duplicate]]<kbd aria-hidden="true">⌘D</kbd></button>
+    <span class="rule" role="separator" data-is="separator"></span>
+    <button type="button" role="menuitem" tabindex="-1" class="risky" data-is="menu item">[[Удалить|Delete]]<kbd data-is="shortcut" aria-hidden="true">⌘⌫</kbd></button>
+  </div>
+  <button type="button" class="btn ghost" id="dropdown-menu-button" data-is="trigger" aria-haspopup="menu" aria-expanded="true" aria-controls="dropdown-menu-list">[[Действия|Actions]] <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></button>
+</div>
+'''
+css = '''
+/* Кнопка стоит в разметке последней, а на экране сверху */
+.stack { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: var(--align); reading-flow: flex-visual; min-height: 208px; }
+.btn svg { width: 12px; height: 8px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 2; }
+.menu { width: 208px; margin-top: var(--offset); padding: 4px; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: none; text-align: left; }
+.menu button:is(:hover, :focus-visible) { background: var(--surface); outline-color: var(--visual); outline-offset: -3px; }
+.risky { color: #a8271c; font-weight: 600; }
+kbd { border-radius: 4px; color: var(--muted); font: inherit; }
+.rule { display: block; height: 1px; margin: 6px 0; background: var(--border); }
+.note { margin-top: 8px; }
+'''
+js = '''
+const menu = demo.querySelector(".menu");
+const trigger = demo.querySelector(".btn");
+const items = [...menu.querySelectorAll("button")];
+const done = [["Можно вводить новое имя", "Type a new name"], ["Копия готова", "Copy created"], ["Удалено", "Deleted"]];
+const show = (open) => {
+  menu.hidden = !open;
+  trigger.setAttribute("aria-expanded", open);
+};
+trigger.addEventListener("click", () => {
+  show(menu.hidden);
+  demo.querySelector(".note").replaceChildren();
+  if (!menu.hidden) items[0].focus();
+});
+items.forEach((item, index) => item.addEventListener("click", () => {
+  show(false);
+  trigger.focus();
+  kit.say(demo.querySelector(".note"), ...done[index]);
+}));
+demo.addEventListener("click", (event) => { if (!event.target.closest(".menu, .btn")) show(false); });
+demo.addEventListener("keydown", (event) => {
+  const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (event.key === "Escape" && !menu.hidden) {
+    show(false);
+    trigger.focus();
+  } else if (move) {
+    event.preventDefault();
+    show(true);
+    const now = items.indexOf(document.activeElement);
+    items[now < 0 ? (move > 0 ? 0 : items.length - 1) : (now + move + items.length) % items.length].focus();
+  }
+});
+return (knobs) => {
+  demo.style.setProperty("--align", "flex-" + knobs.align);
+  demo.style.setProperty("--offset", knobs.offset + "px");
+};
+'''

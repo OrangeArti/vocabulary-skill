@@ -1,0 +1,144 @@
+term = "Color notation"
+level = "base"
+kind = "standard"
+aliases = ["color code", "color value"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/hsl",
+  "https://developer.mozilla.org/en-US/docs/Glossary/Color_space",
+]
+
+[what]
+ru = "Как записать цвет в коде. Один и тот же цвет можно задать как hex, rgb или hsl."
+en = "How to write a color in code. The same color can be given as hex, rgb or hsl."
+
+[search]
+ru = ["код цвета", "решётка и буквы", "цвет цифрами", "полупрозрачный цвет"]
+en = ["color code with a hash", "make a color transparent"]
+
+[[parts]]
+name = "hex"
+side = "above"
+ru = "Три пары знаков от `00` до `ff`: красный, зелёный, синий."
+en = "Three pairs from `00` to `ff`: red, green, blue."
+
+[[parts]]
+name = "rgb"
+side = "above"
+ru = "Те же красный, зелёный и синий, но числами от 0 до 255."
+en = "The same red, green and blue as numbers from 0 to 255."
+
+[[parts]]
+name = "hsl"
+side = "below"
+ru = "Оттенок по кругу, насыщенность и светлота. Легко поправить руками."
+en = "Hue on a wheel, saturation and lightness. Easy to adjust by hand."
+
+[[options]]
+name = "#rgb"
+ru = "Короткая запись: `#f80` — то же, что `#ff8800`."
+en = "A short form: `#f80` is the same as `#ff8800`."
+
+[[options]]
+name = "alpha"
+ru = "Прозрачность: `rgb(0 0 0 / 50%)` или `#00000080`."
+en = "Transparency: `rgb(0 0 0 / 50%)` or `#00000080`."
+
+[[options]]
+name = "hue"
+ru = "Оттенок в градусах: 0 — красный, 120 — зелёный, 240 — синий."
+en = "Hue in degrees: 0 is red, 120 is green, 240 is blue."
+
+[[options]]
+name = "oklch()"
+ru = "Новая запись: у цветов с одинаковой светлотой и на глаз близкая яркость."
+en = "A newer form: colors with the same lightness also look about equally bright."
+
+[[options]]
+name = "currentColor"
+ru = "Взять цвет текста. Удобно для значков."
+en = "Reuse the text color. Handy for icons."
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 225
+min = 0
+max = 360
+
+[[knobs]]
+id = "light"
+ru = "Светлота"
+en = "Lightness"
+unit = "%"
+value = 50
+min = 0
+max = 100
+
+[[knobs]]
+id = "saturation"
+ru = "Насыщенность"
+en = "Saturation"
+unit = "%"
+value = 80
+min = 0
+max = 100
+
+[prompt]
+ru = "Возьми цвет акцента hsl({hue} {saturation}% {light}%). Сохрани его в CSS-переменной и сделай вариант для hover чуть темнее, меняя только светлоту."
+en = "Use hsl({hue} {saturation}% {light}%) as the accent color. Store it in a CSS variable and make a slightly darker hover version by changing only the lightness."
+
+[[confused]]
+name = "color palette"
+ru = "Набор цветов проекта. Запись — это лишь способ указать каждый из них."
+en = "The set of colors in a project. Notation is just the way to write each one."
+
+[[confused]]
+name = "color space"
+ru = "Система, по которой числа превращаются в цвет: sRGB, Display P3. От неё зависит, какие цвета доступны."
+en = "The system that turns numbers into a color: sRGB, Display P3. It sets which colors are available."
+
+[demo]
+html = '''
+<div class="scene">
+  <span class="swatch"></span>
+  <p class="code" data-is="hex"></p>
+  <div class="code">
+    <span class="pin" data-is="rgb"></span>
+    <p data-is="rgb"></p>
+    <div class="lights"><span></span><span></span><span></span></div>
+  </div>
+  <p class="code" data-is="hsl"></p>
+</div>
+'''
+css = '''
+.scene { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+.swatch { grid-row: span 3; border: 3px solid #fff; border-radius: 8px; background: var(--color); }
+.code { position: relative; padding: 8px; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lights { display: grid; gap: 4px; margin-top: 4px; }
+.lights span { height: 6px; min-width: 2px; border-radius: 3px; }
+.lights span:nth-child(1) { background: #d21f1f; }
+.lights span:nth-child(2) { background: #1c8a35; }
+.lights span:nth-child(3) { background: #2347d9; }
+.pin { position: absolute; width: 2px; height: 2px; top: 0; right: 16px; pointer-events: none; }
+.pin.hot { outline: none; }
+'''
+js = '''
+const [hex, rgb, hsl] = demo.querySelectorAll("p");
+const lights = demo.querySelectorAll(".lights span");
+return ({ hue, saturation, light }) => {
+  const [s, l] = [saturation / 100, light / 100];
+  const channels = [0, 8, 4].map((shift) => {
+    const k = (shift + hue / 30) % 12;
+    return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  });
+  hex.textContent = "#" + channels.map((channel) => channel.toString(16).padStart(2, "0")).join("");
+  rgb.textContent = "rgb(" + channels.join(" ") + ")";
+  hsl.textContent = "hsl(" + hue + " " + saturation + "% " + light + "%)";
+  demo.style.setProperty("--color", hex.textContent);
+  channels.forEach((channel, index) => { lights[index].style.width = channel / 2.55 + "%"; });
+};
+'''

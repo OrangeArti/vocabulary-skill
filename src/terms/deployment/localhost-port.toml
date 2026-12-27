@@ -1,0 +1,145 @@
+term = "localhost and port"
+level = "base"
+kind = "standard"
+aliases = ["127.0.0.1", "loopback"]
+sources = [
+  "https://datatracker.ietf.org/doc/html/rfc6761",
+  "https://www.rfc-editor.org/rfc/rfc6335.html",
+  "https://developer.mozilla.org/en-US/docs/Glossary/Port",
+  "https://vite.dev/config/server-options",
+  "https://nodejs.org/api/errors.html",
+]
+
+[what]
+ru = "localhost — это ваш собственный компьютер. Порт — номер двери, за которой ждёт одна программа."
+en = "localhost is your own computer. A port is the number of a door with one program waiting behind it."
+
+[search]
+ru = ["сайт открывается только у меня", "localhost:3000", "порт занят", "цифры после двоеточия в адресе"]
+en = ["site opens only on my computer", "localhost:3000", "port already in use", "number after the colon"]
+
+[[parts]]
+name = "localhost"
+ru = "Имя, которое всегда ведёт на этот же компьютер. По ссылке с ним другой человек попадёт к себе, а не к вам."
+en = "A name that always leads to this same computer. Anyone else opening such a link reaches their own machine, not yours."
+
+[[parts]]
+name = "port"
+ru = "Номер от 1 до 65535. Пишется после двоеточия."
+en = "A number from 1 to 65535. Written after the colon."
+
+[[parts]]
+name = "program"
+side = "below"
+ru = "Кто слушает порт. На одном порту обычно может ждать только одна программа."
+en = "Whoever listens on the port. Usually only one program can wait on a port."
+
+[[options]]
+name = "80, 443"
+ru = "Порты для HTTP и HTTPS. Браузер подставляет их сам, поэтому в адресах их не видно."
+en = "The ports for HTTP and HTTPS. The browser fills them in, so you do not see them in addresses."
+
+[[options]]
+name = "3000, 5173"
+ru = "Частые номера при разработке. 5173 по умолчанию берёт Vite."
+en = "Common numbers in development. 5173 is the Vite default."
+
+[[options]]
+name = "5432"
+ru = "Порт базы PostgreSQL по умолчанию."
+en = "The default port of a PostgreSQL database."
+
+[[options]]
+name = "127.0.0.1"
+ru = "То же самое числом: адрес своего компьютера."
+en = "The same thing as a number: the address of your own computer."
+
+[[options]]
+name = "0.0.0.0"
+ru = "Программа принимает запросы и от других устройств. Так сайт открывают с телефона в той же сети."
+en = "The program accepts requests from other devices too. This is how you open the site from a phone on the same network."
+
+[[options]]
+name = "EADDRINUSE"
+ru = "Ошибка Node.js: порт уже занят другой программой."
+en = "A Node.js error: another program already uses the port."
+
+[prompt]
+ru = "Запусти проект на localhost:3000. Если порт занят, скажи, какая программа его держит, и не останавливай её без моего согласия. Номер порта бери из переменной `PORT`."
+en = "Run the project on localhost:3000. If the port is taken, tell me which program holds it and do not stop it without my consent. Read the port number from the `PORT` variable."
+
+[[confused]]
+name = "public URL"
+ru = "Адрес, который откроется у всех. Чтобы он появился, сайт нужно выложить на сервер."
+en = "An address that opens for everyone. To get one, you have to put the site on a server."
+
+[[confused]]
+name = "file://"
+ru = "Страница, открытая просто как файл, без сервера. Часть возможностей браузера в ней не работает."
+en = "A page opened simply as a file, with no server. Some browser features do not work there."
+
+[demo]
+html = '''
+<div class="col">
+  <form class="bar">
+    <span data-is="localhost">localhost</span><b>:</b>
+    <label class="hidden" for="localhost-port-input">[[Порт|Port]]</label>
+    <input class="field" id="localhost-port-input" data-is="port" inputmode="numeric" maxlength="5" value="3000" autocomplete="off">
+    <button class="btn">[[Открыть|Open]]</button>
+  </form>
+  <button type="button" class="btn ghost start">[[Запустить тут ещё сайт|Start another site here]]</button>
+  <p class="note" role="status">[[Введите номер двери|Type a door number]]</p>
+  <div class="doors">
+    <div class="door" data-port="3000" data-is="program"><b>3000</b><span>[[сайт|site]]</span></div>
+    <div class="door" data-port="4000"><b>4000</b><span>API</span></div>
+    <div class="door" data-port="5432"><b>5432</b><span>[[база|database]]</span></div>
+    <div class="door free" data-port=""><b>?</b><span>[[пусто|empty]]</span></div>
+  </div>
+</div>
+'''
+css = '''
+.bar { display: flex; align-items: center; gap: 3px; padding: 4px 4px 4px 8px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; }
+.bar .field { flex: 1; width: 48px; min-width: 0; padding: 0 4px; font-weight: 700; }
+.bar .btn { padding: 0 6px; font-size: 0.875rem; }
+.note { min-height: 48px; }
+.doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.door { display: grid; justify-items: center; padding: 10px 0 8px; border: 3px solid #fff; border-radius: 10px 10px 0 0; background: #fff; color: var(--ink); font-size: 0.8125rem; }
+.door b { font-size: 1rem; }
+.door.free { border-style: dashed; background: none; color: #fff; }
+.door.open { border-color: var(--point); }
+'''
+js = '''
+const input = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const doors = [...demo.querySelectorAll(".door")];
+const find = () => {
+  for (const door of doors) door.classList.remove("open");
+  const door = doors.find((one) => one.dataset.port && one.dataset.port === input.value.trim());
+  door?.classList.add("open");
+  return door;
+};
+const valid = () => {
+  const ok = /^[1-9][0-9]*$/.test(input.value.trim()) && input.value < 65536;
+  if (!ok) kit.say(note, "Порт — число от 1 до 65535", "A port is a number from 1 to 65535");
+  return ok;
+};
+demo.querySelector("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!valid()) return;
+  const door = find();
+  if (!door) kit.say(note, "Соединение отклонено: за этой дверью никого", "Connection refused: nobody behind this door");
+  else if (door.dataset.port === "5432") kit.say(note, "Там база. Страниц она не показывает", "A database is there. It does not serve pages");
+  else kit.say(note, "Программа на порту " + door.dataset.port + " ответила", "The program on port " + door.dataset.port + " answered");
+});
+demo.querySelector(".start").addEventListener("click", () => {
+  if (!valid()) return;
+  if (find()) return kit.say(note, "Порт занят: EADDRINUSE. Возьмите другой", "Port already in use: EADDRINUSE. Take another");
+  const free = doors[3];
+  free.dataset.port = input.value.trim();
+  free.classList.remove("free");
+  free.querySelector("b").textContent = free.dataset.port;
+  kit.say(free.querySelector("span"), "сайт 2", "site 2");
+  find();
+  kit.say(note, "Второй сайт запущен рядом с первым", "The second site runs next to the first");
+});
+'''

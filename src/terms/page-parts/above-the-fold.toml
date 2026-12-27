@@ -1,0 +1,127 @@
+term = "Above the fold"
+level = "base"
+kind = "heuristic"
+aliases = ["first screen", "ATF"]
+sources = [
+  "https://www.nngroup.com/articles/page-fold-manifesto/",
+  "https://www.nngroup.com/articles/scrolling-and-attention/",
+  "https://web.dev/articles/extract-critical-css",
+]
+
+[what]
+ru = "Часть страницы, которую видно сразу, без прокрутки. Туда ставят самое важное."
+en = "The part of a page you see right away, without scrolling. The most important things go there."
+
+[search]
+ru = ["первый экран", "видно без прокрутки", "кнопку не видно, пока не прокрутишь"]
+en = ["visible without scrolling", "first screen of the page", "button is hidden until you scroll"]
+
+[[parts]]
+name = "above the fold"
+ru = "То, что человек видит, когда страница открылась."
+en = "What the person sees when the page has opened."
+
+[[parts]]
+name = "fold"
+ru = "Нижний край экрана, линия сгиба. Слово пришло из газет: главное печатали выше сгиба."
+en = "The bottom edge of the screen. The word comes from newspapers: the main story was printed above the fold."
+
+[[parts]]
+name = "below the fold"
+ru = "Всё, до чего надо прокручивать. Увидят не все."
+en = "Everything you have to scroll to. Not everyone gets there."
+
+[[options]]
+name = "fold height"
+ru = "Одной правильной высоты нет: у каждого экрана она своя. Проверяйте на телефоне и на ноутбуке."
+en = "There is no single right height: every screen has its own. Check on a phone and on a laptop."
+
+[[options]]
+name = "attention"
+ru = "В исследовании NN/g 2018 года на первый экран пришлось около 57% времени просмотра."
+en = "In a 2018 NN/g study the first screen got about 57% of viewing time."
+
+[[options]]
+name = "false floor"
+ru = "Ложное дно: первый экран выглядит законченным, и человек не догадывается, что ниже есть ещё."
+en = "The first screen looks complete, so people do not guess there is more below."
+
+[[options]]
+name = "critical CSS"
+ru = "Стили для первого экрана, которые отправляют сразу вместе с HTML, чтобы он появился быстрее."
+en = "Styles for the first screen, sent along with the HTML so it shows up sooner."
+
+[[knobs]]
+id = "screen"
+ru = "Высота экрана"
+en = "Screen height"
+unit = "px"
+value = 640
+min = 400
+max = 900
+step = 20
+
+[[knobs]]
+id = "image"
+ru = "Высота картинки"
+en = "Picture height"
+unit = "px"
+value = 220
+min = 100
+max = 600
+step = 20
+
+[prompt]
+ru = "На экране высотой {screen} px заголовок и главная кнопка должны быть above the fold, то есть видны без прокрутки. Картинку ограничь высотой {image} px. Пусть край следующего блока выглядывает снизу."
+en = "On a screen {screen} px high the headline and the main button must be above the fold, visible without scrolling. Keep the picture to {image} px high. Let the edge of the next section peek in at the bottom."
+
+[[confused]]
+name = "hero"
+ru = "Конкретный блок с заголовком и кнопкой. Above the fold — просто видимая область, что бы в ней ни стояло."
+en = "A specific section with a headline and a button. Above the fold is just the visible area, whatever is in it."
+
+[[confused]]
+name = "viewport"
+ru = "Окно, через которое смотрят на страницу. Above the fold — то, что попало в него до прокрутки."
+en = "The window you see the page through. Above the fold is what lands in it before any scrolling."
+
+[demo]
+html = '''
+<div class="sheet">
+  <span class="bar"></span>
+  <b>[[Билеты|Tickets]]</b>
+  <span class="pic"></span>
+  <span class="buy">[[Купить|Buy]]</span>
+  <span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  <span class="above" data-is="above the fold"></span>
+  <span class="below" data-is="below the fold"></span>
+  <span class="fold" data-is="fold"></span>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.sheet { position: relative; display: grid; align-content: start; gap: 8px; width: calc(100% - 116px); height: 208px; padding: 0 12px; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { height: 10px; margin: 0 -12px; background: #c6cedd; }
+b { font-weight: 800; line-height: 20px; }
+.pic { height: var(--image); }
+.buy { justify-self: start; padding: 0 12px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 24px; }
+.above, .below, .fold { position: absolute; left: 0; right: 0; }
+.above { top: 0; height: var(--fold); }
+.below { top: var(--fold); bottom: 0; background: repeating-linear-gradient(135deg, rgb(22 32 58 / 0.82) 0 8px, rgb(22 32 58 / 0.7) 8px 16px); }
+.fold { top: calc(var(--fold) - 2px); height: 4px; background: repeating-linear-gradient(90deg, var(--point) 0 10px, var(--ink) 10px 14px); }
+.note { position: absolute; right: 0; top: clamp(0px, var(--fold) - 36px, 136px); width: 104px; line-height: 24px; }
+'''
+js = '''
+const buy = demo.querySelector(".buy");
+const note = demo.querySelector(".note");
+let last;
+return (knobs) => {
+  const fold = knobs.screen / 5;
+  demo.style.setProperty("--fold", fold + "px");
+  demo.style.setProperty("--image", knobs.image / 5 + "px");
+  // Высота строк в примере постоянная, поэтому место кнопки считаем, а не измеряем
+  const seen = 10 + 8 + 20 + 8 + knobs.image / 5 + 8 + 24 <= fold;
+  if (seen !== last) kit.say(note, seen ? "Кнопку видно сразу" : "Кнопка ниже, её не видно", seen ? "The button is in view" : "The button is out of view");
+  last = seen;
+};
+'''

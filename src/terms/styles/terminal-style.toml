@@ -1,0 +1,141 @@
+term = "Terminal style"
+level = "advanced"
+kind = "trend"
+aliases = ["TUI style", "console style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Text-based_user_interface",
+  "https://en.wikipedia.org/wiki/Box-drawing_characters",
+  "https://terminalcss.xyz/",
+]
+
+[what]
+ru = "Сайт выглядит как командная строка: моноширинный шрифт, тёмный фон, один цвет текста, рамки из символов."
+en = "A site that looks like a command line: monospace type, dark background, one text color, frames drawn with characters."
+
+[search]
+ru = ["как в консоли у программистов", "зелёный текст на чёрном", "хакерский стиль", "сайт как командная строка"]
+en = ["hacker look", "green text on black", "looks like a console"]
+
+[[parts]]
+name = "box drawing"
+ru = "Рамка из символов `┌ ─ ┐ │`. Ровная только в моноширинном шрифте."
+en = "A frame made of the characters `┌ ─ ┐ │`. It lines up only in a monospace font."
+
+[[parts]]
+name = "prompt"
+side = "below"
+ru = "Приглашение к вводу: `$`, `>` или имя и папка перед ним."
+en = "The sign that invites you to type: `$`, `>`, or a name and folder before it."
+
+[[parts]]
+name = "cursor"
+side = "below"
+ru = "Прямоугольник там, где появится следующий символ. Мигает, когда поле активно."
+en = "A block where the next character will appear. It blinks while the field is active."
+
+[[options]]
+name = "monospace"
+ru = "Шрифт, где все символы одной ширины: JetBrains Mono, Menlo, `ui-monospace`."
+en = "A font where every character has the same width: JetBrains Mono, Menlo, `ui-monospace`."
+
+[[options]]
+name = "ch"
+ru = "Единица CSS: ширина цифры 0. Удобна для ширины колонок: `max-width: 80ch`."
+en = "A CSS unit: the width of the digit 0. Handy for column width: `max-width: 80ch`."
+
+[[options]]
+name = "green, amber"
+ru = "Цвета старых мониторов: зелёный и янтарный."
+en = "Colors of old monitors: green and amber."
+
+[[options]]
+name = "best for"
+ru = "Инструменты для разработчиков, личные сайты, игры-загадки."
+en = "Developer tools, personal sites, puzzle games."
+
+[[options]]
+name = "risk"
+ru = "Люди без опыта не знают команд. Дублируйте их кнопками или ссылками."
+en = "People without experience do not know the commands. Offer buttons or links as well."
+
+[[knobs]]
+id = "color"
+ru = "Цвет текста"
+en = "Text color"
+choices = ["green", "amber", "white"]
+
+[prompt]
+ru = "Оформи личный сайт в terminal style: моноширинный шрифт, почти чёрный фон, цвет текста {color}, рамки из box drawing, поле ввода с prompt и мигающим cursor. Команды help, about, clear, и для каждой ещё кнопка. Мигание выключай при prefers-reduced-motion."
+en = "Style a personal site as a terminal: monospace font, near-black background, {color} text, box drawing frames, an input with a prompt and a blinking cursor. Commands help, about and clear, each with a button too. Stop the blinking for prefers-reduced-motion."
+
+[[confused]]
+name = "terminal emulator"
+ru = "Настоящая программа для команд: Terminal, iTerm2. Здесь только внешний вид."
+en = "A real program for running commands: Terminal, iTerm2. This is only the look."
+
+[[confused]]
+name = "dark tech"
+ru = "Тоже тёмный, но с обычным шрифтом, карточками и свечением."
+en = "Also dark, but with a regular font, cards and a glow."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="term">
+  <pre data-is="box drawing">┌──────────────────────┐
+│ <b>[[АНЯ, ДИЗАЙНЕР     |ANNA, DESIGNER    ]]</b>   │
+└──────────────────────┘</pre>
+  <p class="out" role="status">[[Наберите help или нажмите кнопку|Type help or press a button]]</p>
+  <div class="row">
+    <button type="button">help</button>
+    <button type="button">about</button>
+    <button type="button">clear</button>
+  </div>
+  <form class="ask">
+    <span data-is="prompt">[[anya|anna]]@web:~$</span>
+    <label class="hidden" for="terminal-style-input">[[Команда|Command]]</label>
+    <span class="typed"></span><span class="cursor" data-is="cursor"></span>
+    <input id="terminal-style-input" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="12">
+  </form>
+</div>
+'''
+css = '''
+--text: #4af07a;
+.term { padding: 14px; border-radius: 10px; background: #0b0f0c; color: var(--text); font: 0.875rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+pre { margin: 0 0 8px; width: max-content; max-width: 100%; font: inherit; line-height: 1.2; overflow: hidden; }
+b { font-weight: 700; }
+.out { min-height: 2.8em; margin-bottom: 4px; }
+.ask { position: relative; display: flex; align-items: center; min-height: 32px; margin-top: 8px; }
+.typed { margin-left: 1ch; white-space: pre; }
+.cursor { width: 1ch; height: 1.3em; border: 1px solid var(--text); }
+.ask:focus-within .cursor { background: var(--text); }
+input { position: absolute; inset: 0; width: 100%; border: 0; opacity: 0; }
+button { min-height: 32px; padding: 0 1ch; border: 1px solid var(--text); background: none; color: inherit; font: inherit; }
+button:hover { background: var(--text); color: #0b0f0c; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const typed = demo.querySelector(".typed");
+const out = demo.querySelector(".out");
+const cursor = demo.querySelector(".cursor");
+const answers = {
+  help: ["Команды: help, about, clear", "Commands: help, about, clear"],
+  about: ["Рисую интерфейсы с 2015 года. Живу в Казани.", "Designing interfaces since 2015. Based in Leeds."],
+  clear: ["", ""],
+};
+const run = (command) => {
+  const name = command.trim().toLowerCase();
+  kit.say(out, ...(answers[name] ?? [name + ": нет такой команды, попробуйте help", name + ": no such command, try help"]));
+  input.value = typed.textContent = "";
+};
+input.addEventListener("input", () => { typed.textContent = input.value; });
+demo.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); if (input.value.trim()) run(input.value); });
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => run(button.textContent));
+let blink;
+input.addEventListener("focus", () => {
+  if (!kit.calm.matches) blink = cursor.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { duration: 1000, iterations: Infinity, easing: "steps(1)" });
+});
+input.addEventListener("blur", () => blink?.cancel());
+const colors = { green: "#4af07a", amber: "#ffb648", white: "#e8ece9" };
+return (knobs) => demo.style.setProperty("--text", colors[knobs.color]);
+'''

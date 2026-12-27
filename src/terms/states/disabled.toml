@@ -1,0 +1,135 @@
+term = "Disabled"
+level = "base"
+kind = "standard"
+aliases = ["disabled state", "inactive"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "https://m3.material.io/foundations/interaction/states/state-layers",
+  "https://getbootstrap.com/docs/5.3/components/buttons/",
+]
+
+[what]
+ru = "Элемент виден, но сейчас не работает: бледный и не отвечает на нажатие. Рядом стоит написать почему."
+en = "The element is visible but does not work right now: it is pale and ignores clicks. Say why next to it."
+
+[search]
+ru = ["серая кнопка, которая не нажимается", "кнопка заблокирована, пока не заполнишь", "бледный пункт"]
+en = ["greyed out button", "button that cannot be clicked yet"]
+
+[[parts]]
+name = "disabled option"
+ru = "Вариант, который выбрать нельзя: например, нет в наличии."
+en = "A choice you cannot make: out of stock, for example."
+
+[[parts]]
+name = "reason"
+side = "below"
+ru = "Почему не работает и что сделать."
+en = "Why it does not work and what to do."
+
+[[parts]]
+name = "disabled button"
+side = "below"
+ru = "Кнопка, которая ждёт условия."
+en = "A button that waits for a condition."
+
+[[options]]
+name = "disabled"
+ru = "HTML-атрибут. Элемент не нажимается, пропускает focus и не отправляется с формой."
+en = "An HTML attribute. The element cannot be clicked or focused and is not sent with the form."
+
+[[options]]
+name = "aria-disabled"
+ru = "Тоже «не работает», но focus остаётся, и причину можно прочитать. Нажатие отключают скриптом."
+en = "Also “not working”, but it keeps focus, so the reason can be read. A script has to block the click."
+
+[[options]]
+name = "<fieldset disabled>"
+ru = "Выключает сразу всю группу полей."
+en = "Switches off a whole group of fields at once."
+
+[[options]]
+name = "opacity"
+ru = "Непрозрачность. В Material Design 38%, у кнопок Bootstrap 65%."
+en = "How opaque it is. 38% in Material Design, 65% for Bootstrap buttons."
+
+[[options]]
+name = "contrast"
+ru = "WCAG не требует контраста от выключенных элементов, но текст всё равно должен читаться."
+en = "WCAG asks for no contrast on disabled elements, but the text should still be readable."
+
+[[knobs]]
+id = "opacity"
+ru = "Непрозрачность"
+en = "Opacity"
+unit = "%"
+value = 45
+min = 20
+max = 90
+
+[prompt]
+ru = "Кнопка «В корзину» disabled, пока не выбран размер: opacity {opacity}%, cursor: not-allowed. Рядом короткая причина: «Выберите размер». Размеры не в наличии тоже disabled."
+en = "The “Add to cart” button is disabled until a size is picked: opacity {opacity}%, cursor: not-allowed. Put a short reason next to it: “Pick a size”. Sizes out of stock are disabled too."
+
+[[confused]]
+name = "read-only"
+ru = "Значение нельзя менять, но можно выделить, скопировать и отправить с формой."
+en = "The value cannot be changed, but it can be selected, copied and sent with the form."
+
+[[confused]]
+name = "loading"
+ru = "Кнопка занята и скоро снова заработает."
+en = "The button is busy and will work again soon."
+
+[[confused]]
+name = "hidden"
+ru = "Элемента нет на экране вовсе."
+en = "The element is not on the screen at all."
+
+[demo]
+html = '''
+<div class="panel">
+  <fieldset>
+    <legend>[[Размер|Size]]</legend>
+    <label><input type="radio" name="disabled-size" value="S"><span>S</span></label>
+    <label><input type="radio" name="disabled-size" value="M"><span>M</span></label>
+    <label data-is="disabled option"><input type="radio" name="disabled-size" value="L" disabled><span>L</span></label>
+  </fieldset>
+  <div class="ends">
+    <p class="reason" role="status" data-is="reason">[[Выберите размер|Pick a size]]</p>
+    <button type="button" class="btn" disabled data-is="disabled button">[[Купить|Buy]]</button>
+  </div>
+</div>
+'''
+css = '''
+.panel { max-width: 340px; margin: 0 auto; }
+fieldset { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 4px; padding: 0; font-weight: 700; }
+label { position: relative; flex: 1; cursor: pointer; }
+input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+label span { display: grid; place-items: center; height: 44px; border: 2px solid var(--border); border-radius: 8px; font-weight: 700; }
+input:checked + span { border-color: var(--plate); background: var(--plate); color: #fff; }
+input:focus-visible + span { outline: 3px solid var(--visual); outline-offset: 2px; }
+.ends { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+:disabled { cursor: not-allowed; }
+.btn:disabled, :disabled + span { opacity: var(--opacity); }
+:disabled + span { border-style: dashed; text-decoration: line-through; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const reason = demo.querySelector(".reason");
+for (const input of demo.querySelectorAll("input")) input.addEventListener("change", () => {
+  button.disabled = false;
+  delete button.dataset.is;
+  kit.say(reason, "Размер " + input.value, "Size " + input.value);
+});
+button.addEventListener("click", () => {
+  demo.querySelector("input:checked").checked = false;
+  button.disabled = true;
+  button.dataset.is = "disabled button";
+  kit.say(reason, "Куплено. Ещё?", "Bought. More?");
+});
+return (knobs) => demo.style.setProperty("--opacity", knobs.opacity + "%");
+'''

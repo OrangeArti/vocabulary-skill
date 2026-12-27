@@ -1,0 +1,159 @@
+term = "Context menu"
+level = "advanced"
+kind = "standard"
+aliases = ["right-click menu", "shortcut menu"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event",
+  "https://www.radix-ui.com/primitives/docs/components/context-menu",
+  "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+]
+
+[what]
+ru = "Меню действий с объектом. Открывается правой кнопкой мыши или долгим нажатием, там же, где нажали."
+en = "A menu of actions for an object. It opens with a right click or a long press, right where you pressed."
+
+[search]
+ru = ["меню по правой кнопке мыши", "правый клик", "долгое нажатие открывает меню", "контекстное меню"]
+en = ["right click menu", "long press menu", "menu at the mouse pointer"]
+
+[[parts]]
+name = "target"
+side = "above"
+ru = "Объект, по которому нажали. Пункты меню относятся к нему."
+en = "The object you clicked. The items apply to it."
+
+[[parts]]
+name = "shortcut"
+side = "above"
+ru = "Клавиши для того же действия. Есть не везде: Apple советует показывать их только в главном меню."
+en = "Keys for the same action. Not everywhere: Apple advises showing them only in the main menus."
+
+[[parts]]
+name = "separator"
+side = "below"
+ru = "Линия между группами действий."
+en = "A line between groups of actions."
+
+[[parts]]
+name = "menu item"
+side = "below"
+ru = "Одно действие с объектом."
+en = "One action for the object."
+
+[[options]]
+name = "right click"
+ru = "Правая кнопка мыши. На Mac ещё и нажатие с клавишей Control, в Windows с клавиатуры — Shift + F10."
+en = "The right mouse button. On a Mac, also a click with the Control key. On a Windows keyboard, Shift + F10."
+
+[[options]]
+name = "long press"
+ru = "Долгое нажатие пальцем на телефоне и планшете."
+en = "A long press with a finger on phones and tablets."
+
+[[options]]
+name = "submenu"
+ru = "Вложенное меню сбоку. Apple советует не больше одного уровня."
+en = "A nested menu to the side. Apple advises no more than one level."
+
+[[options]]
+name = "contextmenu"
+ru = "Событие в браузере. Чтобы показать своё меню, вызывают `preventDefault()`. Safari на iPhone его не присылает, там долгое нажатие ловят сами."
+en = "The browser event. Call `preventDefault()` to show your own menu. Safari on iPhone does not send it, so detect the long press yourself."
+
+[[options]]
+name = "overflow menu"
+ru = "Видная кнопка «⋯» с теми же действиями. Нужна, потому что о скрытом меню могут не узнать."
+en = "A visible “⋯” button with the same actions. You need it because people may never find a hidden menu."
+
+[prompt]
+ru = "Добавь context menu для файлов в списке: открыть, копировать, после separator — удалить. Открывается у курсора по правой кнопке и по долгому нажатию, не выходит за край экрана, закрывается по Escape. Те же действия продублируй в dropdown menu под кнопкой «⋯»."
+en = "Add a context menu for files in the list: open, copy and, after a separator, delete. It opens at the pointer on right click and on long press, stays inside the screen and closes on Escape. Repeat the same actions in a dropdown menu under a “⋯” button."
+
+[[confused]]
+name = "dropdown menu"
+ru = "Такой же список, но открывается от видимой кнопки обычным нажатием."
+en = "The same kind of list, but it opens from a visible button with a normal click."
+
+[[confused]]
+name = "popover"
+ru = "Окошко с любым содержимым возле кнопки."
+en = "A small window with any content next to a button."
+
+[demo]
+html = '''
+<div class="desk">
+  <div class="menu" role="menu" aria-label="Context menu">
+    <button type="button" role="menuitem" tabindex="-1">[[Открыть|Open]]</button>
+    <button type="button" role="menuitem" tabindex="-1">[[Копировать|Copy]]<kbd data-is="shortcut" aria-hidden="true">⌘C</kbd></button>
+    <span class="rule" role="separator" data-is="separator"></span>
+    <button type="button" role="menuitem" tabindex="-1" class="risky" data-is="menu item">[[Удалить|Delete]]</button>
+  </div>
+  <button type="button" class="paper" data-is="target" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5"/></svg>[[Отчёт|Report]]</button>
+  <p class="note" role="status">[[Правой кнопкой|Right-click it]]</p>
+</div>
+'''
+css = '''
+isolation: isolate;
+.desk { position: relative; height: 200px; padding: 8px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.paper { display: grid; justify-items: center; width: 72px; padding: 8px 0; border: 0; border-radius: 8px; background: #dfe5f9; font-weight: 600; -webkit-touch-callout: none; user-select: none; }
+.paper svg { width: 40px; height: 40px; fill: #fff; stroke: currentColor; stroke-width: 1.5; }
+.note { position: absolute; bottom: 8px; left: 12px; font-size: 0.875rem; line-height: 1.3; }
+.menu { position: absolute; left: var(--x, 76px); top: var(--y, 36px); z-index: 1; width: 156px; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 6px; background: none; }
+.menu button:is(:hover, :focus-visible) { background: var(--surface); outline-offset: -3px; }
+.risky { color: #a8271c; font-weight: 600; }
+kbd { border-radius: 4px; color: var(--muted); font: inherit; }
+.rule { display: block; height: 1px; margin: 4px 0; background: var(--border); }
+.desk :focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const desk = demo.querySelector(".desk");
+const menu = demo.querySelector(".menu");
+const paper = demo.querySelector(".paper");
+const note = demo.querySelector(".note");
+const items = [...menu.querySelectorAll("button")];
+const done = [["Открыт", "Opened"], ["Скопирован", "Copied"], ["Удалён", "Deleted"]];
+let press = 0;
+const open = (x, y) => {
+  const box = desk.getBoundingClientRect();
+  menu.hidden = false;
+  const fit = (at, size, room) => Math.max(4, Math.min(at, room - size - 4)) + "px";
+  menu.style.setProperty("--x", fit(x - box.left, menu.offsetWidth, box.width));
+  menu.style.setProperty("--y", fit(y - box.top, menu.offsetHeight, box.height));
+  note.replaceChildren();
+};
+const close = () => {
+  if (menu.hidden) return;
+  menu.hidden = true;
+  paper.focus();
+};
+desk.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  open(event.clientX, event.clientY);
+});
+// Safari на iOS не присылает contextmenu (webkit.org/b/213953), поэтому долгое нажатие считаем сами
+paper.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse") press = setTimeout(() => open(event.clientX, event.clientY), 500);
+});
+for (const type of ["pointerup", "pointercancel", "pointerleave"]) paper.addEventListener(type, () => clearTimeout(press));
+paper.addEventListener("click", (event) => {
+  // detail равен 0, когда нажали с клавиатуры: открываем меню и без правой кнопки
+  if (event.detail) return kit.say(note, "Нужна правая кнопка", "Use the right button");
+  const box = paper.getBoundingClientRect();
+  open(box.right - 4, box.top + 28);
+  items[0].focus();
+});
+items.forEach((item, index) => item.addEventListener("click", () => {
+  close();
+  kit.say(note, ...done[index]);
+}));
+desk.addEventListener("click", (event) => event.target === desk && close());
+desk.addEventListener("keydown", (event) => {
+  const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (event.key === "Escape") close();
+  if (!move || menu.hidden) return;
+  event.preventDefault();
+  const now = items.indexOf(document.activeElement);
+  items[now < 0 ? (move > 0 ? 0 : items.length - 1) : (now + move + items.length) % items.length].focus();
+});
+'''

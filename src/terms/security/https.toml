@@ -1,0 +1,111 @@
+term = "HTTPS"
+level = "base"
+kind = "standard"
+aliases = ["HTTP over TLS"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS",
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
+]
+
+[what]
+ru = "Зашифрованная связь браузера с сайтом. Тот, кто сидит посередине, видит только набор символов."
+en = "An encrypted connection between the browser and the site. Anyone in the middle sees only a jumble."
+
+[search]
+ru = ["замочек в адресной строке", "сайт не защищён", "безопасное соединение", "сертификат для сайта"]
+en = ["padlock in the address bar", "site not secure", "certificate for a website"]
+
+[[parts]]
+name = "scheme"
+ru = "Начало адреса. Буква s значит «secure»: связь зашифрована."
+en = "The start of the address. The s means “secure”: the connection is encrypted."
+
+[[parts]]
+name = "eavesdropper"
+ru = "Тот, через кого идут данные: чужой Wi-Fi, провайдер. Без HTTPS он видит всё, включая пароли. С HTTPS — только на какой сайт вы зашли."
+en = "Someone the data passes through: a stranger’s Wi-Fi, a provider. Without HTTPS they see it all, passwords included. With HTTPS they see only which site you visit."
+
+[[options]]
+name = "TLS"
+ru = "Протокол, который шифрует. HTTPS — это HTTP внутри TLS. Старое название — SSL."
+en = "The protocol that does the encrypting. HTTPS is HTTP inside TLS. The old name is SSL."
+
+[[options]]
+name = "certificate"
+ru = "Документ сайта: подтверждает, что адрес принадлежит ему. Бесплатно выдаёт, например, Let’s Encrypt."
+en = "The site’s ID: it proves the address belongs to it. Let’s Encrypt, for example, gives them for free."
+
+[[options]]
+name = "redirect"
+ru = "Автоматический переход с `http` на `https`, если человек открыл старый адрес."
+en = "Automatic move from `http` to `https` when someone opens the old address."
+
+[[options]]
+name = "HSTS"
+ru = "Заголовок, который велит браузеру открывать сайт только по HTTPS, пока не выйдет указанный срок."
+en = "A header that tells the browser to open the site over HTTPS only, for as long as the header says."
+
+[[options]]
+name = "mixed content"
+ru = "Страница по HTTPS, а картинки или скрипты в ней — по HTTP. Браузер такое блокирует или исправляет."
+en = "A page over HTTPS with images or scripts over HTTP. The browser blocks or upgrades them."
+
+[prompt]
+ru = "Переведи сайт на HTTPS: сертификат с автоматическим продлением, redirect 301 с HTTP, заголовок HSTS. Проверь, что нет mixed content."
+en = "Move the site to HTTPS: a certificate that renews automatically, a 301 redirect from HTTP and an HSTS header. Check that there is no mixed content."
+
+[[confused]]
+name = "trusted site"
+ru = "HTTPS защищает связь, но не обещает, что сайт честный. У мошенников он тоже бывает."
+en = "HTTPS protects the connection but does not promise the site is honest. Scammers have it too."
+
+[[confused]]
+name = "VPN"
+ru = "Шифрует путь до сервера VPN, а не до самого сайта. HTTPS нужен и с ним."
+en = "Encrypts the way to the VPN server, not to the site itself. You still need HTTPS."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="address"><span><b class="scheme" data-is="scheme">http</b>://shop.example</span></div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Отправить пароль|Send password]]</button>
+    <label><input type="checkbox"> HTTPS</label>
+  </div>
+  <div class="net">
+    <div class="node">[[Вы|You]]</div>
+    <div class="node spy" data-is="eavesdropper">[[Чужой|Stranger’s]] <span class="wifi">Wi-Fi</span><code role="status">…</code></div>
+    <div class="node">[[Сайт|Site]]</div>
+  </div>
+</div>
+'''
+css = '''
+.address { padding: 8px 16px; border-radius: 99px; background: #fff; color: var(--ink); }
+.scheme { padding: 2px 4px; border-radius: 4px; background: #ffd9d3; }
+.scheme.on { background: #c9ecdf; }
+label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.net { gap: 8px; margin-top: 8px; }
+.node { min-width: 60px; }
+.spy { flex: 0 1 168px; min-width: 0; }
+.wifi { white-space: nowrap; }
+.spy code { display: block; overflow-wrap: anywhere; margin-top: 6px; padding: 4px; }
+'''
+js = '''
+const [you, spy, site] = demo.querySelectorAll(".node");
+const seen = demo.querySelector("code");
+const secure = demo.querySelector("input");
+const scheme = demo.querySelector(".scheme");
+secure.addEventListener("change", () => {
+  scheme.textContent = secure.checked ? "https" : "http";
+  scheme.classList.toggle("on", secure.checked);
+  seen.textContent = "…";
+});
+kit.run(demo.querySelector("button"), async () => {
+  const text = secure.checked ? "x9#K" : "kot7";
+  seen.textContent = "…";
+  await kit.send(you, spy, text);
+  seen.textContent = secure.checked ? "x9#Kq%2" : "kot7";
+  await kit.send(spy, site, text);
+});
+'''

@@ -1,0 +1,146 @@
+term = "Search field"
+level = "base"
+kind = "standard"
+aliases = ["search bar", "search input"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search",
+]
+
+[what]
+ru = "Поле, которое ищет: по сайту, списку или таблице. Узнаётся по лупе."
+en = "A field that looks things up: on a site, in a list or in a table. You know it by the magnifier."
+
+[search]
+ru = ["строка поиска", "поле с лупой", "крестик, который очищает поле", "искать по списку"]
+en = ["box with a magnifier", "find something in a list", "cross that clears the field"]
+
+[[parts]]
+name = "search icon"
+ru = "Лупа. Показывает, что поле ищет, а не сохраняет."
+en = "The magnifier. It says this field searches and does not save."
+
+[[parts]]
+name = "clear button"
+ru = "Крестик: стирает запрос одним нажатием. Виден, только когда есть что стирать."
+en = "The cross: clears the query in one press. Visible only when there is something to clear."
+
+[[parts]]
+name = "results"
+side = "below"
+ru = "Найденное. Рядом полезно показать, сколько нашлось."
+en = "What was found. It helps to show how many."
+
+[[options]]
+name = 'type="search"'
+ru = "Поле поиска в HTML. Работает как обычное текстовое, но браузер может добавить свой крестик."
+en = "The HTML search field. It works like a text field, but a browser may add its own cross."
+
+[[options]]
+name = "instant search"
+ru = "Результаты меняются при вводе. Для запросов к серверу добавляют debounce."
+en = "Results change while you type. Add a debounce if each search goes to a server."
+
+[[options]]
+name = "submit search"
+ru = "Поиск запускается по Enter или кнопке."
+en = "The search starts on Enter or with a button."
+
+[[options]]
+name = "suggestions"
+ru = "Подсказки под полем: прошлые или частые запросы."
+en = "Hints below the field: recent or popular queries."
+
+[[options]]
+name = "shortcut"
+ru = "Клавиша, которая сразу ставит курсор в поле. Часто это `/` или `⌘K`."
+en = "A key that jumps to the field. Often `/` or `⌘K`."
+
+[[options]]
+name = "empty state"
+ru = "Что показать, когда ничего не нашлось: совет или кнопка сброса."
+en = "What to show when nothing is found: a tip or a reset button."
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 44
+min = 32
+max = 60
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Corner radius"
+unit = "px"
+value = 30
+min = 0
+max = 30
+
+[prompt]
+ru = 'Добавь search field над списком: type="search", высота {height} px, border-radius {radius} px, слева лупа, справа clear button, если поле не пустое. Список фильтруется при вводе, рядом видно, сколько нашлось. Если ничего нет, покажи empty state.'
+en = 'Add a search field above the list: type="search", {height} px high, border-radius {radius} px, a magnifier on the left and a clear button on the right when the field is not empty. Filter the list while typing and show how many were found. If nothing matches, show an empty state.'
+
+[[confused]]
+name = "filter"
+ru = "Сужает список по признаку: цена, цвет, дата. Печатать не нужно."
+en = "Narrows a list by a property such as price, color or date. No typing."
+
+[[confused]]
+name = "combobox"
+ru = "Подбирает значение для поля формы."
+en = "Helps fill in a value in a form."
+
+[[confused]]
+name = "command palette"
+ru = "Окно поиска по командам, обычно открывается по ⌘K."
+en = "A search window for commands, usually opened with ⌘K."
+
+[demo]
+html = '''
+<label class="hidden" for="search-field-input">[[Поиск по файлам|Search files]]</label>
+<div class="box">
+  <svg data-is="search icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+  <input type="search" id="search-field-input" value="photo" autocomplete="off" spellcheck="false">
+  <button type="button" data-is="clear button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg><span class="hidden">[[Очистить|Clear]]</span></button>
+</div>
+<p class="note" role="status"></p>
+<ul data-is="results"><li>photo.jpg</li><li>photo-2.jpg</li><li>report.pdf</li><li>photo-3.jpg</li></ul>
+'''
+css = '''
+.box { position: relative; color: var(--ink); }
+svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.box > svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; }
+input { appearance: none; width: 100%; height: var(--h); padding: 0 44px; border: 0; border-radius: var(--r); background: #fff; }
+input::-webkit-search-cancel-button { appearance: none; }
+button { position: absolute; right: 8px; top: 50%; translate: 0 -50%; padding: 2px; border: 0; border-radius: 50%; background: #dfe5f3; }
+input:placeholder-shown + button { visibility: hidden; }
+.note { margin: 8px 12px; }
+ul { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 6px; min-height: 70px; }
+li { height: 32px; padding: 4px 12px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 0.9375rem; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const items = [...demo.querySelectorAll("li")];
+const draw = () => {
+  const typed = input.value.trim().toLowerCase();
+  for (const item of items) item.hidden = !item.textContent.includes(typed);
+  const count = items.filter((item) => !item.hidden).length;
+  if (count) kit.say(demo.querySelector(".note"), "Найдено: " + count, "Found: " + count);
+  else kit.say(demo.querySelector(".note"), "Ничего нет. Попробуйте photo", "Nothing here. Try photo");
+};
+input.placeholder = " ";
+input.addEventListener("input", draw);
+demo.querySelector("button").addEventListener("click", () => {
+  input.value = "";
+  input.focus();
+  draw();
+});
+draw();
+return (knobs) => {
+  demo.style.setProperty("--h", knobs.height + "px");
+  demo.style.setProperty("--r", knobs.radius + "px");
+};
+'''

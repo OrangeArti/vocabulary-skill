@@ -1,0 +1,133 @@
+term = "Feedback"
+level = "base"
+kind = "standard"
+aliases = ["system feedback", "visibility of system status"]
+sources = [
+  "https://www.nngroup.com/articles/visibility-system-status/",
+  "https://www.nngroup.com/articles/response-times-3-important-limits/",
+]
+
+[what]
+ru = "Ответ интерфейса на действие: нажатие принято, идёт работа, готово. Без него жмут ещё раз."
+en = "The interface’s answer to an action: got it, working, done. Without it people press again."
+
+[search]
+ru = ["нажал, а ничего не происходит", "непонятно, сохранилось или нет", "показать, что идёт загрузка", "обратная связь интерфейса"]
+en = ["clicked and nothing happens", "did it save or not", "show that it is working"]
+
+[[parts]]
+name = "no feedback"
+side = "above"
+ru = "Кнопка молчит. Человек не знает, сработало ли, и нажимает снова."
+en = "The button stays silent. People cannot tell if it worked and press again."
+
+[[parts]]
+name = "progress"
+side = "above"
+ru = "Показывает, что работа идёт и сколько осталось."
+en = "Shows that work is going on and how much is left."
+
+[[parts]]
+name = "result"
+side = "below"
+ru = "Итог словами: получилось или нет и что дальше."
+en = "The outcome in words: whether it worked and what comes next."
+
+[[options]]
+name = "0.1 s"
+ru = "Кажется мгновенным. Достаточно показать результат."
+en = "Feels instant. Showing the result is enough."
+
+[[options]]
+name = "1 s"
+ru = "Задержка заметна, но мысль не прерывается. Если дольше, покажите, что идёт работа."
+en = "The delay is noticeable but thought is not broken. Any longer and you should show that work is going on."
+
+[[options]]
+name = "10 s"
+ru = "Предел внимания. Дальше нужны проценты и кнопка отмены."
+en = "The limit of attention. Past it you need a percentage and a cancel button."
+
+[[options]]
+name = "pressed state"
+ru = "Кнопка меняется в момент нажатия, ещё до ответа сервера."
+en = "The button changes the moment it is pressed, before the server answers."
+
+[[options]]
+name = "toast, sound, haptics"
+ru = "Короткое сообщение, звук или вибрация. Звук и вибрацию дублируйте на экране."
+en = "A short message, sound or vibration. Repeat sound and vibration on the screen."
+
+[[knobs]]
+id = "delay"
+ru = "Ответ сервера"
+en = "Server response"
+unit = "ms"
+value = 3000
+min = 100
+max = 8000
+step = 100
+
+[prompt]
+ru = "Сохранение занимает около {delay} ms. Сразу после нажатия покажи pressed state и заблокируй повтор. Пока ждём, показывай прогресс, в конце напиши результат. При ошибке скажи, что делать."
+en = "Saving takes about {delay} ms. Right after the press show a pressed state and block repeats, show progress while waiting and state the result at the end. On an error, say what to do."
+
+[[confused]]
+name = "user feedback"
+ru = "Отзывы людей о продукте. Слово то же, а смысл другой."
+en = "What people say about the product. Same word, different meaning."
+
+[[confused]]
+name = "affordance"
+ru = "Подсказка до нажатия: сюда можно нажать. Feedback приходит после."
+en = "A hint before the press: you can press here. Feedback comes after."
+
+[demo]
+html = '''
+<div class="two">
+  <div class="panel" data-is="no feedback">
+    <span class="bar none"></span>
+    <button type="button" class="btn">[[Сохранить|Save]]</button>
+    <p role="status"></p>
+  </div>
+  <div class="panel">
+    <span class="bar" data-is="progress"><span class="fill"></span></span>
+    <button type="button" class="btn">[[Сохранить|Save]]</button>
+    <p data-is="result" role="status">[[Не сохранено|Not saved]]</p>
+  </div>
+</div>
+'''
+css = '''
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel { display: grid; gap: 12px; padding: 12px 8px; text-align: center; }
+.bar { height: 10px; border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+.bar.none { visibility: hidden; }
+.fill { display: block; width: 0; height: 100%; background: var(--plate); }
+.btn { padding: 0; font-size: 0.875rem; }
+.btn[aria-disabled="true"] { border-color: var(--border); background: var(--surface); color: var(--ink); }
+p { min-height: 48px; border-radius: 6px; font-size: 0.9375rem; line-height: 24px; }
+'''
+js = '''
+const [silent, clear] = demo.querySelectorAll(".btn");
+const [count, result] = demo.querySelectorAll("p");
+const fill = demo.querySelector(".fill");
+let delay = 0, saves = 0;
+silent.addEventListener("click", async () => {
+  await kit.wait(delay);
+  saves++;
+  kit.say(count, "Сохранено раз: " + saves, "Times saved: " + saves);
+});
+kit.run(clear, async () => {
+  clear.setAttribute("aria-disabled", "true");
+  kit.say(clear, "Ждём…", "Wait…");
+  kit.say(result, "Сохраняю", "Saving");
+  fill.style.width = "0";
+  if (!kit.calm.matches) fill.animate([{ width: "0" }, { width: "100%" }], delay);
+  await kit.wait(delay);
+  fill.style.width = "100%";
+  clear.removeAttribute("aria-disabled");
+  kit.say(clear, "Сохранить", "Save");
+  kit.say(result, "Сохранено", "Saved");
+});
+return (knobs) => { delay = knobs.delay; };
+'''

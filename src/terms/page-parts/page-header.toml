@@ -1,0 +1,150 @@
+term = "Page header"
+level = "base"
+kind = "standard"
+aliases = ["site header", "header", "top bar"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+]
+
+[what]
+ru = "Верхняя полоса сайта: логотип, меню и главная кнопка. По-русски её называют шапкой."
+en = "The strip at the top of a site with the logo, the menu and the main button."
+
+[search]
+ru = ["шапка сайта", "верхняя полоса с логотипом и меню", "меню прилипает сверху при прокрутке"]
+en = ["bar at the top of the site", "menu that sticks to the top", "logo and menu strip"]
+
+[[parts]]
+name = "logo"
+ru = "Знак или название. Нажатие обычно ведёт на главную страницу."
+en = "The mark or the name. A click usually leads to the home page."
+
+[[parts]]
+name = "navigation"
+ru = "Ссылки на главные разделы. Коротко — nav. На телефоне их часто прячут под кнопку с тремя полосками."
+en = "Links to the main sections, nav for short. On phones they often hide behind a button with three lines."
+
+[[parts]]
+name = "action"
+ru = "Главная кнопка: войти, купить, записаться. Обычно одна."
+en = "The main button: sign in, buy, book. Usually there is just one."
+
+[[options]]
+name = "static"
+ru = "Уезжает вверх вместе со страницей. Так работает по умолчанию."
+en = "Scrolls away with the page. This is the default."
+
+[[options]]
+name = "sticky"
+ru = "Доезжает до края окна и остаётся на виду: `position: sticky; top: 0`. Место на странице сохраняет."
+en = "Reaches the edge of the window and stays in view: `position: sticky; top: 0`. It keeps its place in the page."
+
+[[options]]
+name = "fixed"
+ru = "Тоже всегда на виду, но места не занимает и накрывает начало страницы. Контенту нужен отступ сверху."
+en = "Always in view too, but takes no space and covers the start of the page. The content needs a gap at the top."
+
+[[options]]
+name = "height"
+ru = "Высота в px. Часто от 56 до 80, на телефоне меньше."
+en = "Height in px. Often 56 to 80, less on a phone."
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 52
+min = 40
+max = 88
+step = 4
+
+[[knobs]]
+id = "position"
+ru = "Position"
+en = "Position"
+choices = ["sticky", "static"]
+
+[prompt]
+ru = "Сделай page header высотой {height} px: слева логотип, дальше навигация, справа одна кнопка действия. Position: {position}. На узком экране спрячь навигацию под кнопку меню."
+en = "Build a page header {height} px high: logo on the left, then navigation, one action button on the right. Position: {position}. On narrow screens hide the navigation behind a menu button."
+
+[[confused]]
+name = "heading"
+ru = "Заголовок текста, теги от `h1` до `h6`. Header — целая полоса, а не одна строка."
+en = "A title in the text, tags `h1` to `h6`. A header is a whole strip, not one line."
+
+[[confused]]
+name = "head"
+ru = "Невидимая часть HTML с настройками страницы: `<head>`. На экране её нет."
+en = "The invisible part of HTML with page settings: `<head>`. It is not on the screen."
+
+[[confused]]
+name = "hero"
+ru = "Большой первый экран под шапкой: заголовок, кнопка, картинка."
+en = "The large first section under the header: headline, button, picture."
+
+[demo]
+html = '''
+<div class="view" tabindex="0" role="group" aria-labelledby="page-header-name">
+  <p class="hidden" id="page-header-name">[[Страница, её можно прокрутить|A page you can scroll]]</p>
+  <div class="bar">
+    <b data-is="logo">Luma</b>
+    <div class="menu" data-is="navigation">
+      <button type="button" aria-current="true">[[Лампы|Lamps]]</button>
+      <button type="button">[[Цены|Prices]]</button>
+    </div>
+    <button type="button" class="btn" data-is="action">[[Войти|Sign in]]</button>
+  </div>
+  <div class="body">
+    <p class="big">[[Прокрутите страницу|Scroll this page]]</p>
+    <span class="pic"></span>
+    <span class="line"></span><span class="line"></span><span class="line short"></span>
+    <span class="pic"></span>
+    <span class="line"></span><span class="line"></span><span class="line short"></span>
+  </div>
+</div>
+'''
+css = '''
+.view { height: 184px; overflow-y: auto; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; }
+.view::-webkit-scrollbar { width: 8px; }
+.view::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--border); }
+.bar {
+  position: var(--position);
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--height);
+  padding: 0 10px;
+  border-bottom: 1px solid #c6cedd;
+  background: #fff;
+}
+.menu { display: flex; margin-right: auto; }
+.menu button { min-height: 28px; padding: 0 5px; border: 0; background: none; }
+.menu [aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 5px; }
+.btn { min-height: 28px; padding: 0 8px; }
+.body { display: grid; gap: 10px; padding: 12px 10px; }
+.big { font-size: 1.125rem; font-weight: 800; }
+.pic { height: 64px; }
+.short { width: 60%; }
+'''
+js = '''
+const links = [...demo.querySelectorAll(".menu button")];
+for (const link of links) {
+  link.addEventListener("click", () => {
+    for (const other of links) other.setAttribute("aria-current", other === link);
+  });
+}
+const enter = demo.querySelector(".btn");
+let inside = false;
+enter.addEventListener("click", () => {
+  inside = !inside;
+  kit.say(enter, inside ? "Выйти" : "Войти", inside ? "Sign out" : "Sign in");
+});
+return (knobs) => {
+  demo.style.setProperty("--height", knobs.height + "px");
+  demo.style.setProperty("--position", knobs.position);
+};
+'''

@@ -1,0 +1,132 @@
+term = "Container"
+level = "base"
+kind = "standard"
+aliases = ["wrapper", "page container"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/layout/containers/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-width",
+]
+
+[what]
+ru = "Обёртка, которая не даёт содержимому растянуться на весь широкий экран и держит его по центру."
+en = "A wrapper that keeps content from stretching across a wide screen and holds it in the center."
+
+[search]
+ru = ["ограничить ширину страницы", "содержимое по центру экрана", "чтобы текст не растягивался на весь монитор"]
+en = ["limit page width", "keep content centered on a wide screen"]
+
+[[parts]]
+name = "viewport"
+side = "above"
+ru = "Окно браузера: вся доступная ширина."
+en = "The browser window: all the width there is."
+
+[[parts]]
+name = "container"
+side = "above"
+ru = "Обёртка с наибольшей шириной. Внутри неё лежит всё содержимое страницы."
+en = "A wrapper with a maximum width. All page content sits inside it."
+
+[[parts]]
+name = "margin"
+side = "above"
+ru = "Поле сбоку. На широком экране растёт само, на узком остаётся небольшой запас."
+en = "The space at the side. It grows on a wide screen and shrinks to a small reserve on a narrow one."
+
+[[options]]
+name = "max-width"
+ru = "Наибольшая ширина. В Bootstrap на самых широких экранах это 1320 px."
+en = "The largest width. Bootstrap uses 1320 px on the widest screens."
+
+[[options]]
+name = "margin-inline: auto"
+ru = "Делит свободное место поровну слева и справа. Так контейнер встаёт по центру."
+en = "Splits the free space equally between left and right. This centers the container."
+
+[[options]]
+name = "padding-inline"
+ru = "Запас по бокам, чтобы на телефоне текст не прилипал к краям. Часто от 16 до 24 px."
+en = "Side padding so text does not touch the edges on a phone. Often 16 to 24 px."
+
+[[options]]
+name = "full-bleed"
+ru = "Блок, который нарочно выходит за контейнер и тянется от края до края экрана."
+en = "A block that breaks out of the container on purpose and runs from edge to edge."
+
+[[knobs]]
+id = "screen"
+ru = "Ширина экрана"
+en = "Screen width"
+unit = "px"
+value = 1600
+min = 360
+max = 1920
+step = 40
+
+[[knobs]]
+id = "max"
+ru = "Max-width"
+en = "Max-width"
+unit = "px"
+value = 1080
+min = 640
+max = 1440
+step = 20
+
+[prompt]
+ru = "Собери содержимое страницы в контейнер: max-width {max} px, по центру через margin-inline: auto, поля по бокам не меньше 24 px. Проверь, как это выглядит на экране {screen} px."
+en = "Put the page content in a container: max-width {max} px, centered with margin-inline: auto, at least 24 px of space on each side. Check how it looks on a {screen} px screen."
+
+[[confused]]
+name = "container query"
+ru = "Правило CSS, которое меняет вид элемента по ширине блока вокруг него, а не экрана."
+en = "A CSS rule that changes an element by the width of the box around it, not the screen."
+
+[[confused]]
+name = "Docker container"
+ru = "Упаковка программы для запуска на сервере. К раскладке отношения не имеет."
+en = "A package for running a program on a server. Nothing to do with layout."
+
+[demo]
+html = '''
+<div class="view">
+  <div class="screen" data-is="viewport">
+    <span class="pin" data-is="viewport"></span>
+    <span class="space" data-is="margin"></span>
+    <div class="box" data-is="container">
+      <span class="pic"></span><span class="line"></span><span class="line"></span>
+    </div>
+    <span class="space"></span>
+  </div>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.view { container-type: inline-size; }
+.screen {
+  /* Узкий экран рисуем крупнее, иначе поля на нём не видно */
+  --u: calc((60cqw + 40cqw * (var(--screen) - 360) / 1560) / var(--screen));
+  position: relative;
+  display: flex;
+  width: calc(var(--screen) * var(--u));
+  margin: 2px auto 12px;
+  padding: 12px 0;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.space { flex: 1; margin: -12px 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
+.box { display: grid; gap: 8px; width: calc(min(var(--screen) - 48, var(--max)) * var(--u)); padding: 8px; border-radius: 4px; background: #fff; }
+.pin { position: absolute; width: 2px; height: 2px; top: 0; right: 4px; pointer-events: none; }
+.pin.hot { outline: none; }
+.note { text-align: center; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ screen, max }) => {
+  demo.style.setProperty("--screen", screen);
+  demo.style.setProperty("--max", max);
+  const width = Math.min(screen - 48, max);
+  const side = (screen - width) / 2;
+  kit.say(note, "Контейнер " + width + " px, поля по " + side + " px", "Container " + width + " px, margins " + side + " px each");
+};
+'''

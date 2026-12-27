@@ -1,0 +1,119 @@
+term = "Encryption"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Encryption",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Текст превращают в бессмыслицу, которую прочитает только тот, у кого есть нужный ключ."
+en = "Turning text into nonsense that only someone with the right key can read."
+
+[search]
+ru = ["зашифровать данные", "чтобы никто не прочитал", "спрятать переписку", "шифр с ключом"]
+en = ["scramble data", "so nobody else can read it", "lock data with a key"]
+
+[[parts]]
+name = "plaintext"
+ru = "Исходный текст, понятный всем."
+en = "The original text that anyone can read."
+
+[[parts]]
+name = "ciphertext"
+ru = "Зашифрованный текст. Его можно хранить и пересылать: без ключа он бесполезен."
+en = "The encrypted text. It can be stored and sent: without the key it is useless."
+
+[[parts]]
+name = "key"
+ru = "Секрет, который открывает текст. Потеряли ключ — потеряли данные."
+en = "The secret that opens the text. Lose the key and you lose the data."
+
+[[options]]
+name = "symmetric"
+ru = "Один ключ и закрывает, и открывает. Например, AES."
+en = "One key both locks and unlocks. AES is an example."
+
+[[options]]
+name = "asymmetric"
+ru = "Пара ключей: открытым шифруют, закрытым читают. Например, RSA."
+en = "A pair of keys: the public one encrypts, the private one reads. RSA is an example."
+
+[[options]]
+name = "at rest"
+ru = "Шифруют то, что лежит: базу, диск, резервные копии."
+en = "Encrypting what is stored: a database, a disk, backups."
+
+[[options]]
+name = "in transit"
+ru = "Шифруют то, что идёт по сети. Для сайтов это HTTPS."
+en = "Encrypting what travels over the network. For websites this is HTTPS."
+
+[[options]]
+name = "end-to-end"
+ru = "Прочитать могут только собеседники, а сервис посередине — нет."
+en = "Only the people talking can read it, not the service in between."
+
+[prompt]
+ru = "Зашифруй номера документов в базе через AES-256-GCM готовой библиотекой. Ключ держи отдельно от базы, в secret manager, и предусмотри его замену."
+en = "Encrypt document numbers in the database with AES-256-GCM using an existing library. Keep the key outside the database, in a secret manager, and plan for replacing it."
+
+[[confused]]
+name = "hashing"
+ru = "В одну сторону: прочитать обратно нельзя. Для паролей нужен hashing, а не encryption."
+en = "One way only: it cannot be read back. Passwords need hashing, not encryption."
+
+[[confused]]
+name = "encoding"
+ru = "Просто другая запись, например Base64. Ключа нет, прочитает любой."
+en = "Just another way to write data, such as Base64. There is no key, so anyone can read it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <label data-is="plaintext">[[Сообщение|Message]]<input class="field" value="kot 17:00" maxlength="24" autocomplete="off" spellcheck="false"></label>
+    <div data-is="ciphertext">[[По сети|On the wire]]<code class="cipher"></code></div>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="row keys" role="group" data-is="key">
+    [[Ключ:|Key:]]
+    <button type="button" class="btn">[[верный|right]]</button>
+    <button type="button" class="btn">[[чужой|wrong]]</button>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cipher { display: block; min-height: 36px; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; overflow-wrap: anywhere; }
+.note { min-height: 48px; margin-top: 8px; overflow-wrap: anywhere; }
+.keys { border-radius: 8px; }
+.btn { padding: 0 12px; }
+'''
+js = '''
+// shortcut: простой сдвиг букв, только чтобы показать роль ключа; для настоящих данных не годится
+const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZабвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ0123456789 .,:;!?-+=#%&@";
+const shift = (text, key, way) => [...text].map((char, index) => {
+  const at = letters.indexOf(char);
+  const step = (key * (index + 3) * 17 + index * index * 7) % letters.length;
+  return at < 0 ? char : letters[(at + way * step + letters.length) % letters.length];
+}).join("");
+const input = demo.querySelector("input");
+const [right, wrong] = demo.querySelectorAll("button");
+let good = true;
+const draw = () => {
+  const secret = shift(input.value, 7, 1);
+  demo.querySelector(".cipher").textContent = secret;
+  const read = shift(secret, good ? 7 : 4, -1);
+  kit.say(demo.querySelector(".note"), "Прочитали: " + read, "They read: " + read);
+  for (const button of [right, wrong]) {
+    const on = (button === right) === good;
+    button.classList.toggle("ghost", !on);
+    button.setAttribute("aria-pressed", on);
+  }
+};
+input.addEventListener("input", draw);
+right.addEventListener("click", () => { good = true; draw(); });
+wrong.addEventListener("click", () => { good = false; draw(); });
+draw();
+'''

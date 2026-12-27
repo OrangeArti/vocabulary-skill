@@ -1,0 +1,178 @@
+term = "Chart"
+level = "base"
+kind = "standard"
+aliases = ["graph", "plot"]
+sources = [
+  "https://www.chartjs.org/docs/latest/",
+  "https://www.chartjs.org/docs/latest/axes/",
+  "https://echarts.apache.org/handbook/en/concepts/legend/",
+]
+
+[what]
+ru = "Числа, нарисованные линиями или столбиками. Рост, спад и разницу видно сразу, без чтения таблицы."
+en = "Numbers drawn as lines or bars. Growth, drops and differences show at once, with no table to read."
+
+[search]
+ru = ["график с линиями", "подписи внизу и слева графика", "цветные квадратики с названиями линий"]
+en = ["line graph", "labels along the bottom of a graph", "colored key next to a graph"]
+
+[[parts]]
+name = "legend"
+ru = "Какой цвет что значит. По щелчку ряд часто можно скрыть."
+en = "What each color stands for. Clicking often hides a series."
+
+[[parts]]
+name = "tooltip"
+ru = "Точные числа в месте, на которое навели."
+en = "The exact numbers at the point you hover."
+
+[[parts]]
+name = "series"
+ru = "Один ряд данных: линия или столбики одного цвета."
+en = "One set of data: a line or bars of one color."
+
+[[parts]]
+name = "axis"
+side = "below"
+ru = "Ось с делениями. Внизу x axis, обычно время. Слева y axis, обычно количество."
+en = "A line of marks. The x axis runs along the bottom, usually time. The y axis runs up the left, usually amounts."
+
+[[options]]
+name = "line"
+ru = "Линия: как значение меняется со временем."
+en = "A line: how a value changes over time."
+
+[[options]]
+name = "bar"
+ru = "Столбики: сравнить количества. Ось начинают с нуля."
+en = "Bars: compare amounts. The axis starts at zero."
+
+[[options]]
+name = "area"
+ru = "Линия с заливкой под ней."
+en = "A line with the space below filled in."
+
+[[options]]
+name = "pie, donut"
+ru = "Доли целого. Понятно, когда их немного."
+en = "Shares of a whole. Clear when there are only a few."
+
+[[options]]
+name = "stacked"
+ru = "Ряды ставят друг на друга: видно и части, и сумму."
+en = "Series sit on top of each other: you see the parts and the total."
+
+[[options]]
+name = "grid lines"
+ru = "Тонкие линии от делений оси. Помогают прочитать значение."
+en = "Thin lines from the axis marks. They help read a value."
+
+[[knobs]]
+id = "type"
+ru = "Вид"
+en = "Type"
+choices = ["line", "bar"]
+
+[prompt]
+ru = "Построй {type} chart: на x axis месяцы, на y axis количество от нуля, два series — заказы и возвраты. Legend сверху, tooltip с точными числами при наведении. Цвета различимы и для дальтоников."
+en = "Draw a {type} chart: months on the x axis, amounts from zero on the y axis, two series for orders and returns. Legend on top, a tooltip with exact numbers on hover. Colors that color-blind people can tell apart."
+
+[[confused]]
+name = "table"
+ru = "Точные числа. Chart показывает общую картину."
+en = "Exact numbers. A chart shows the overall picture."
+
+[[confused]]
+name = "diagram"
+ru = "Схема связей и шагов, без чисел и осей."
+en = "A drawing of links and steps, with no numbers or axes."
+
+[[confused]]
+name = "sparkline"
+ru = "Крошечный график внутри текста или карточки, без осей."
+en = "A tiny chart inside text or a card, with no axes."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="row" data-is="legend">
+    <button type="button" class="key one" aria-pressed="true">[[Заказы|Orders]]</button>
+    <button type="button" class="key two" aria-pressed="true">[[Возвраты|Returns]]</button>
+  </div>
+  <div class="area">
+    <div class="up" data-is="axis"><span>80</span><span>40</span><span>0</span></div>
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="lines" d="M0 0H100M0 50H100M0 100H100"/><g class="one" data-is="series"></g><g class="two" data-is="series"></g></svg>
+      <span class="bubble" data-is="tooltip" role="status"></span>
+      <div class="spots"></div>
+    </div>
+    <div class="along" data-is="axis"></div>
+  </div>
+</div>
+'''
+css = '''
+--one: var(--visual);
+--two: #c2410c;
+.panel { padding: 8px 12px; }
+.row { gap: 0; }
+.key { display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font-size: 0.875rem; }
+.key::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--one); }
+.key.two::before { background: var(--two); }
+.key[aria-pressed="false"] { text-decoration: line-through; }
+.key[aria-pressed="false"]::before { background: none; box-shadow: inset 0 0 0 2px var(--border); }
+.area { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; margin-top: 36px; }
+.up { display: flex; flex-direction: column; justify-content: space-between; margin: -10px 0; text-align: right; }
+.up, .along { color: var(--muted); font-size: 0.875rem; line-height: 20px; }
+.along { display: grid; grid-column: 2; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.plot { position: relative; height: 96px; }
+svg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+path { fill: none; stroke: var(--one); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.two path { stroke: var(--two); stroke-dasharray: 6 3; }
+rect { fill: var(--one); }
+.two rect { fill: var(--two); }
+.lines { stroke: #c6cedd; stroke-width: 1; }
+.spots { display: grid; position: absolute; inset: 0; grid-template-columns: repeat(4, 1fr); }
+.spots button { min-width: 0; margin: 0 4px; padding: 0; border: 0; background: none; }
+.spots .on { background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat; }
+.bubble { position: absolute; left: clamp(44px, var(--at), 100% - 44px); bottom: calc(100% + 4px); translate: -50%; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+'''
+js = '''
+const months = [["Янв", "Jan"], ["Фев", "Feb"], ["Мар", "Mar"], ["Апр", "Apr"]];
+const series = [{ look: ".one", points: [24, 40, 36, 68] }, { look: ".two", points: [8, 18, 10, 22] }];
+const keys = [...demo.querySelectorAll(".key")];
+const spots = demo.querySelector(".spots");
+let type = "line", month = 3;
+const draw = () => {
+  series.forEach(({ look, points }, order) => {
+    const shape = type === "line"
+      ? '<path d="M' + points.map((point, index) => index * 25 + 12.5 + " " + (100 - point * 1.25)).join("L") + '"/>'
+      : points.map((point, index) => '<rect width="8" x="' + (index * 25 + 4 + order * 9) + '" y="' + (100 - point * 1.25) + '" height="' + point * 1.25 + '"/>').join("");
+    demo.querySelector("g" + look).innerHTML = keys[order].ariaPressed === "true" ? shape : "";
+  });
+  const values = series.filter((_, order) => keys[order].ariaPressed === "true").map(({ points }) => points[month]).join(" / ");
+  kit.say(demo.querySelector(".bubble"), ...months[month].map((name) => name + ": " + values));
+  demo.style.setProperty("--at", month * 25 + 12.5 + "%");
+  [...spots.children].forEach((spot, index) => spot.classList.toggle("on", index === month));
+};
+months.forEach((names, index) => {
+  const label = document.createElement("span");
+  kit.say(label, ...names);
+  demo.querySelector(".along").append(label);
+  const spot = document.createElement("button");
+  spot.type = "button";
+  spot.append(label.cloneNode(true));
+  spot.firstChild.className = "hidden";
+  for (const event of ["pointerenter", "focus", "click"]) spot.addEventListener(event, () => { month = index; draw(); });
+  spots.append(spot);
+});
+keys.forEach((key, order) => key.addEventListener("click", () => {
+  // Последний видимый ряд не прячем
+  if (key.ariaPressed === "true" && keys[1 - order].ariaPressed === "false") return;
+  key.ariaPressed = key.ariaPressed !== "true";
+  draw();
+}));
+return (knobs) => {
+  type = knobs.type;
+  draw();
+};
+'''

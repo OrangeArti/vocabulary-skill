@@ -1,0 +1,134 @@
+term = "List"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul",
+  "https://mui.com/material-ui/react-list/",
+]
+
+[what]
+ru = "Одинаковые записи одна под другой: письма, контакты, настройки. Глаз быстро находит нужное, двигаясь сверху вниз."
+en = "Records of the same kind, one under another: emails, contacts, settings. The eye scans down and finds the right one."
+
+[search]
+ru = ["строчки друг под другом", "список писем", "записи с иконкой слева"]
+en = ["rows under each other", "inbox rows", "items with an icon on the left"]
+
+[[parts]]
+name = "leading"
+ru = "То, что стоит в начале строки: иконка, avatar или checkbox."
+en = "What starts the row: an icon, an avatar or a checkbox."
+
+[[parts]]
+name = "headline"
+ru = "Главный текст строки. По нему ищут глазами."
+en = "The main text of the row. People scan by it."
+
+[[parts]]
+name = "trailing"
+ru = "То, что стоит в конце: время, счётчик, стрелка или switch."
+en = "What ends the row: a time, a count, an arrow or a switch."
+
+[[parts]]
+name = "supporting text"
+side = "below"
+ru = "Вторая строчка помельче, с уточнением."
+en = "A smaller second line with details."
+
+[[parts]]
+name = "item"
+side = "below"
+ru = "Одна запись целиком. Если её можно нажать, нажимается вся строка, а не только текст."
+en = "One whole record. If it can be pressed, the whole row is clickable, not just the text."
+
+[[options]]
+name = "ul, ol"
+ru = "HTML-теги: `ul` — порядок не важен, `ol` — порядок важен, обычно с номерами."
+en = "HTML tags: `ul` when order does not matter, `ol` when it does, usually numbered."
+
+[[options]]
+name = "density"
+ru = "Плотность: сколько px воздуха сверху и снизу строки."
+en = "How tight it is: px of space above and below each row."
+
+[[options]]
+name = "divider"
+ru = "Тонкая линия между строками."
+en = "A thin line between rows."
+
+[[options]]
+name = "one-line, two-line"
+ru = "Сколько строчек текста в записи."
+en = "How many lines of text a record has."
+
+[[options]]
+name = "grouped list"
+ru = "Записи под заголовками: «Сегодня», «Вчера»."
+en = "Records under headings such as Today and Yesterday."
+
+[[options]]
+name = "virtualized list"
+ru = "Рисует только видимые строки. Нужен для тысяч записей."
+en = "Draws only the visible rows. Needed for thousands of records."
+
+[[knobs]]
+id = "padding"
+ru = "Воздух в строке"
+en = "Row padding"
+unit = "px"
+value = 6
+min = 0
+max = 16
+
+[[knobs]]
+id = "divider"
+ru = "Линия между строками"
+en = "Divider"
+choices = ["line", "none"]
+
+[prompt]
+ru = "Сделай list сообщений: leading — avatar, headline — имя, supporting text — начало письма в одну строку с многоточием, trailing — время. Отступ сверху и снизу {padding} px, divider: {divider}. Нажимается вся строка."
+en = "Build a list of messages: leading is an avatar, headline is the name, supporting text is the first line cut with an ellipsis, trailing is the time. Vertical padding {padding} px, divider: {divider}. The whole row is clickable."
+
+[[confused]]
+name = "table"
+ru = "Несколько столбцов с шапкой. Нужна, когда записи сравнивают."
+en = "Several columns with a header. Use it when records are compared."
+
+[[confused]]
+name = "menu"
+ru = "Список команд, который открывается по кнопке и закрывается после выбора."
+en = "A list of commands that opens from a button and closes after a choice."
+
+[[confused]]
+name = "feed"
+ru = "Лента крупных записей, которая подгружается при прокрутке."
+en = "A stream of large posts that loads more as you scroll."
+
+[demo]
+html = '''
+<ul class="rows">
+  <li><button type="button" class="new"><span class="ava" data-is="leading">[[А|A]]</span><span class="words"><span class="who" data-is="headline">[[Анна|Anna]]</span><span class="about">[[Макет готов, посмотри|The mockup is ready]]</span></span><span class="when" data-is="trailing">12:40</span></button></li>
+  <li><button type="button" class="new"><span class="ava">[[О|O]]</span><span class="words"><span class="who">[[Олег|Oleg]]</span><span class="about">[[Созвон переносим на пять|Moving the call to five]]</span></span><span class="when">11:05</span></button></li>
+  <li><button type="button" data-is="item"><span class="ava">[[М|M]]</span><span class="words"><span class="who">[[Мира|Mira]]</span><span class="about" data-is="supporting text">[[Спасибо, всё получилось|Thanks, it all worked]]</span></span><span class="when">09:12</span></button></li>
+</ul>
+'''
+css = '''
+.rows { border-radius: 10px; background: #fff; color: var(--ink); }
+li + li { border-top: var(--divider); }
+button { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: var(--pad) 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
+button:hover { background: var(--surface); }
+.ava { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #dfe5f3; font-weight: 700; }
+.words > span { display: block; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+.about { color: var(--muted); font-size: 0.875rem; }
+.when { font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.new :is(.who, .when) { font-weight: 800; }
+.new .when { padding: 2px 8px; border-radius: 99px; background: var(--plate); color: #fff; }
+'''
+js = '''
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => button.classList.toggle("new"));
+return (knobs) => {
+  demo.style.setProperty("--pad", knobs.padding + "px");
+  demo.style.setProperty("--divider", knobs.divider === "line" ? "1px solid #c6cedd" : "0");
+};
+'''

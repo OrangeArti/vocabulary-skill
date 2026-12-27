@@ -1,0 +1,110 @@
+term = "Pub/sub"
+level = "advanced"
+kind = "standard"
+aliases = ["publish/subscribe", "publish-subscribe"]
+sources = [
+  "https://docs.cloud.google.com/pubsub/docs/overview",
+  "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+]
+
+[what]
+ru = "Рассылка событий внутри системы. Одна программа сообщает новость, и её получают все, кто подписан."
+en = "Broadcasting events inside a system. One program announces an event, and everyone who subscribed receives it."
+
+[search]
+ru = ["одно событие для нескольких программ", "подписаться на события", "разослать всем сервисам", "издатель и подписчик"]
+en = ["one event for several programs", "subscribe to events", "tell every service"]
+
+[[parts]]
+name = "publisher"
+ru = "Тот, кто сообщает о событии. Кто его услышит, он не знает."
+en = "The one that announces the event. It does not know who will hear it."
+
+[[parts]]
+name = "topic"
+ru = "Тема, на которую подписываются: «заказы»."
+en = "The subject people subscribe to, such as “orders”."
+
+[[parts]]
+name = "subscriber"
+ru = "Тот, кто подписан. Каждый получает свою копию и делает своё дело."
+en = "The one that subscribed. Each gets its own copy and does its own job."
+
+[[options]]
+name = "fan-out"
+ru = "Одно сообщение превращается в несколько копий, по одной на подписчика."
+en = "One message becomes several copies, one per subscriber."
+
+[[options]]
+name = "push, pull"
+ru = "Push — сообщение приносят подписчику. Pull — он забирает сам, когда готов."
+en = "Push delivers the message to the subscriber. With pull it collects messages when ready."
+
+[[options]]
+name = "filter"
+ru = "Подписка только на часть событий, например на заказы дороже 100 евро."
+en = "A subscription to some of the events only, for example orders above 100 euros."
+
+[[options]]
+name = "Google Pub/Sub, Amazon SNS, Redis"
+ru = "Готовые сервисы и программы с pub/sub. Redis не хранит сообщения для тех, кто был отключён."
+en = "Ready-made services and tools with pub/sub. Redis does not keep messages for those who were offline."
+
+[prompt]
+ru = "Когда заказ оплачен, публикуй событие order.paid в topic orders. Письмо, склад и чек сделай отдельными подписчиками: ошибка одного не должна мешать другим. Повторно пришедшее событие обрабатывай один раз."
+en = "When an order is paid, publish order.paid to the orders topic. Make email, warehouse and receipt separate subscribers: one failing must not affect the others. Handle an event that arrives twice only once."
+
+[[confused]]
+name = "message queue"
+ru = "Там каждое сообщение достаётся кому-то одному. Здесь копию получает каждый подписчик."
+en = "There each message goes to one consumer. Here every subscriber gets a copy."
+
+[[confused]]
+name = "webhook"
+ru = "Сообщение о событии чужому серверу по адресу в интернете. Pub/sub обычно работает внутри одной системы."
+en = "Tells someone else’s server about an event at a web address. Pub/sub usually works inside one system."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <button type="button" class="node shop" data-is="publisher">[[Заказ|Order]]<small>[[+ оплата|+ payment]]</small></button>
+    <div class="node topic" data-is="topic">orders</div>
+  </div>
+  <p class="note" role="status">[[Галочка — это подписка|A tick is a subscription]]</p>
+  <div class="ears">
+    <label class="node" data-is="subscriber"><input type="checkbox" checked> [[Письмо|Email]]<b>0</b></label>
+    <label class="node"><input type="checkbox" checked> [[Склад|Stock]]<b>0</b></label>
+    <label class="node"><input type="checkbox"> [[Чек|Receipt]]<b>0</b></label>
+  </div>
+</div>
+'''
+css = '''
+.net .node { flex: 0 1 128px; border: 0; }
+small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.875rem; }
+.topic { padding: 20px 8px; border-radius: 99px; }
+.note { margin: 8px 0; }
+.ears { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ears .node { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 8px 2px; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const shop = demo.querySelector(".shop");
+const topic = demo.querySelector(".topic");
+const ears = [...demo.querySelectorAll(".ears .node")];
+const note = demo.querySelector(".note");
+let order = 0;
+kit.run(shop, async () => {
+  const number = "№" + ++order;
+  await kit.send(shop, topic, number, "#" + order);
+  const listening = ears.filter((ear) => ear.querySelector("input").checked);
+  await Promise.all(listening.map(async (ear) => {
+    await kit.send(topic, ear, number, "#" + order);
+    const count = ear.querySelector("b");
+    count.textContent = Number(count.textContent) + 1;
+  }));
+  if (listening.length) kit.say(note, "Копий: " + listening.length, "Copies: " + listening.length);
+  else kit.say(note, "Подписчиков нет", "Nobody is subscribed");
+});
+'''

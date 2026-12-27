@@ -1,0 +1,97 @@
+term = "Font pairing"
+level = "base"
+kind = "heuristic"
+aliases = ["typeface pairing"]
+sources = [
+  "https://fonts.google.com/knowledge/choosing_type/pairing_typefaces",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family",
+]
+
+[what]
+ru = "Подбор двух шрифтов, которые работают вместе: один для заголовков, другой для текста. Они должны явно различаться, но не спорить."
+en = "Choosing two typefaces that work together: one for headings, one for text. They should clearly differ without fighting."
+
+[search]
+ru = ["какие шрифты сочетаются", "два шрифта на сайте", "шрифт для заголовка и для текста", "подобрать пару к шрифту"]
+en = ["which fonts go together", "two fonts on one page", "heading and body font"]
+
+[[parts]]
+name = "heading font"
+side = "above"
+ru = "Шрифт заголовков. Крупный и короткий текст, поэтому можно взять выразительный."
+en = "The heading typeface. The text is large and short, so it can have character."
+
+[[parts]]
+name = "body font"
+side = "below"
+ru = "Шрифт основного текста. Главное, чтобы его было легко читать в мелком размере."
+en = "The body typeface. What matters most is that it reads easily at small sizes."
+
+[[options]]
+name = "serif + sans-serif"
+ru = "Шрифт с засечками и шрифт без них. Самый простой способ получить ясный контраст."
+en = "One face with serifs and one without. The easiest way to get a clear contrast."
+
+[[options]]
+name = "superfamily"
+ru = "Один большой шрифт, у которого есть версии с засечками и без. Они уже согласованы."
+en = "One large family with serif and sans versions. They already match."
+
+[[options]]
+name = "one family"
+ru = "Один шрифт на всё, а разницу дают размер и вес. Надёжно и быстрее загружается."
+en = "One typeface for everything, with size and weight making the difference. Safe and faster to load."
+
+[[options]]
+name = "too similar"
+ru = "Два почти одинаковых шрифта рядом выглядят как ошибка."
+en = "Two nearly identical faces side by side look like a mistake."
+
+[[knobs]]
+id = "heading"
+ru = "Заголовок"
+en = "Heading"
+choices = ["Georgia", "Golos Text", "Courier New"]
+
+[[knobs]]
+id = "body"
+ru = "Текст"
+en = "Body"
+choices = ["Golos Text", "Georgia", "Courier New"]
+
+[prompt]
+ru = "Заголовки набери шрифтом {heading}, основной текст — {body}. Других шрифтов не добавляй: остальную разницу делай размером и весом. Проверь, что в обоих есть кириллица."
+en = "Set headings in {heading} and body text in {body}. Add no other fonts: make the rest of the contrast with size and weight. Check that both cover the languages we need."
+
+[[confused]]
+name = "font stack"
+ru = "Список запасных шрифтов на случай, если первый не загрузился. Виден всегда только один из них."
+en = "A list of backups in case the first font does not load. Only one of them is seen at a time."
+
+[[confused]]
+name = "type scale"
+ru = "Согласованные размеры текста, а не сами шрифты."
+en = "Matching text sizes, not the typefaces themselves."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="headline" data-is="heading font">[[Хлеб за один вечер|Bread in one evening]]</p>
+  <p class="text" data-is="body font">[[Смешайте муку, воду и соль. Накройте миску и оставьте на два часа, пока тесто не вырастет.|Mix flour, water and salt. Cover the bowl and leave it for two hours, until the dough has risen.]]</p>
+</div>
+'''
+css = '''
+.headline { margin-bottom: 8px; padding-top: 4px; font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
+.text { padding-bottom: 4px; font-size: 1rem; }
+'''
+js = '''
+const stacks = {
+  "Georgia": 'Georgia, "Noto Serif", serif',
+  "Golos Text": '"Golos Text", sans-serif',
+  "Courier New": '"Courier New", monospace',
+};
+return (knobs) => {
+  demo.querySelector(".headline").style.fontFamily = stacks[knobs.heading];
+  demo.querySelector(".text").style.fontFamily = stacks[knobs.body];
+};
+'''

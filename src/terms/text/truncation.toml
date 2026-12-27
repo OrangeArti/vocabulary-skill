@@ -1,0 +1,100 @@
+term = "Truncation"
+level = "base"
+kind = "standard"
+aliases = ["text-overflow", "ellipsis", "line clamp"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-overflow",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp",
+]
+
+[what]
+ru = "Обрезка длинного текста, который не помещается. В конце ставят многоточие."
+en = "Cutting off long text that does not fit. Three dots mark the cut."
+
+[search]
+ru = ["многоточие в конце текста", "обрезать длинный текст", "текст не помещается", "показать только две строки"]
+en = ["three dots at the end", "cut long text", "show only two lines"]
+
+[[parts]]
+name = "ellipsis"
+side = "above"
+ru = "Многоточие на месте обрезки. Показывает, что текст продолжается."
+en = "The three dots at the cut. They say there is more text."
+
+[[parts]]
+name = "line clamp"
+side = "above"
+ru = "Обрезка по числу строк. Подходит для описаний."
+en = "A cut after a set number of lines. Good for descriptions."
+
+[[parts]]
+name = "show more"
+ru = "Кнопка, которая открывает весь текст. Без неё обрезанное не прочитать."
+en = "A button that opens the full text. Without it the hidden part cannot be read."
+
+[[options]]
+name = "one line"
+ru = "Одна строка: `text-overflow: ellipsis`. Нужны ещё `overflow: hidden` и `white-space: nowrap`."
+en = "A single line: `text-overflow: ellipsis`. It also needs `overflow: hidden` and `white-space: nowrap`."
+
+[[options]]
+name = "lines"
+ru = "Несколько строк: `-webkit-line-clamp: 2`. Нужны ещё `display: -webkit-box`, `-webkit-box-orient: vertical` и `overflow: hidden`. Несмотря на приставку, работает во всех браузерах."
+en = "Several lines: `-webkit-line-clamp: 2`. It also needs `display: -webkit-box`, `-webkit-box-orient: vertical` and `overflow: hidden`. Despite the prefix, it works in all browsers."
+
+[[options]]
+name = "middle"
+ru = "Обрезка в середине: `отчёт…2026.pdf`. Полезна, когда важен конец. Готового свойства нет, нужен скрипт."
+en = "A cut in the middle: `report…2026.pdf`. Handy when the end matters. There is no ready property, it takes a script."
+
+[[knobs]]
+id = "lines"
+ru = "Строк"
+en = "Lines"
+value = 2
+min = 1
+max = 4
+
+[prompt]
+ru = "Название файла обрезай в одну строку с ellipsis. Описание ограничь через -webkit-line-clamp: {lines}. Под ним кнопка «Показать всё», если текст не поместился."
+en = "Truncate the file name to one line with an ellipsis. Limit the description with -webkit-line-clamp: {lines} and add a “Show more” button below when the text does not fit."
+
+[[confused]]
+name = "overflow hidden"
+ru = "Просто прячет лишнее. Без многоточия непонятно, что текст обрезан."
+en = "Just hides the excess. With no dots, nobody can tell the text was cut."
+
+[[confused]]
+name = "text wrapping"
+ru = "Перенос на новую строку. Текст виден весь, но занимает больше места."
+en = "Moving text to the next line. All of it stays visible but takes more room."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="file"><p>[[Отчёт о продажах за третий квартал, итоговый.pdf|Sales report for the third quarter, final version.pdf]]</p><span data-is="ellipsis"></span></div>
+  <div class="clamp"><span data-is="line clamp"></span><p class="text" id="truncation-text">[[Продажи выросли в трёх городах из пяти. Лучше всего покупали обувь и рюкзаки. Хуже всего шли зонты: лето было сухим. Осенью добавим новые цвета и откроем доставку.|Sales grew in three cities out of five. Shoes and backpacks sold best. Umbrellas did worst: the summer was dry. In autumn we add new colors and start delivery.]]</p></div>
+  <button type="button" class="btn ghost" data-is="show more" aria-expanded="false" aria-controls="truncation-text">[[Показать всё|Show more]]</button>
+</div>
+'''
+css = '''
+.panel { max-width: 320px; margin: 0 auto; }
+.file { position: relative; min-width: 0; margin-right: 44px; font-weight: 700; }
+.file p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.file > span { position: absolute; right: 0; top: 0; width: 1.4em; height: 100%; }
+.clamp { position: relative; padding-right: 24px; }
+.clamp > span { position: absolute; right: 0; top: 0; width: 10px; height: 100%; border: 3px solid var(--visual); border-left: 0; }
+.text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; }
+.text.open { -webkit-line-clamp: none; }
+.btn { justify-self: start; }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const open = demo.querySelector(".text").classList.toggle("open");
+  button.setAttribute("aria-expanded", open);
+  if (open) kit.say(button, "Свернуть", "Show less");
+  else kit.say(button, "Показать всё", "Show more");
+});
+return (knobs) => demo.style.setProperty("--lines", knobs.lines);
+'''

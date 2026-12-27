@@ -1,0 +1,121 @@
+term = "Message queue"
+level = "base"
+kind = "standard"
+aliases = ["job queue", "task queue"]
+sources = ["https://aws.amazon.com/message-queue/", "https://www.rabbitmq.com/docs/queues"]
+
+[what]
+ru = "Очередь задач между программами. Одна кладёт, другая берёт, когда готова. Никто никого не ждёт."
+en = "A line of tasks between programs. One adds them, another takes them when ready. Nobody has to wait."
+
+[search]
+ru = ["список задач на потом", "сервер не справляется с наплывом", "выполнить позже", "задачи по очереди"]
+en = ["list of tasks for later", "too much work at once", "do it later in order"]
+
+[[parts]]
+name = "producer"
+ru = "Тот, кто кладёт сообщения. Положил и сразу свободен."
+en = "The one that adds messages. It adds one and is free right away."
+
+[[parts]]
+name = "consumer"
+ru = "Тот, кто забирает сообщения и выполняет работу."
+en = "The one that takes messages and does the work."
+
+[[parts]]
+name = "message"
+ru = "Одна задача с данными: «отправь письмо о заказе 17»."
+en = "One task with its data: “send the email for order 17”."
+
+[[parts]]
+name = "queue"
+side = "below"
+ru = "Сама очередь. Копит сообщения, если их кладут быстрее, чем забирают."
+en = "The line itself. It builds up when messages arrive faster than they are taken."
+
+[[options]]
+name = "ack"
+ru = "Отметка «сделано». Пока её нет, сообщение не считается выполненным и может вернуться в очередь."
+en = "A “done” mark. Until it arrives, the message does not count as finished and may return to the queue."
+
+[[options]]
+name = "FIFO"
+ru = "First in, first out: первым пришёл, первым вышел. Строгий порядок есть не у всякой очереди."
+en = "First in, first out. Not every queue promises strict order."
+
+[[options]]
+name = "at-least-once"
+ru = "Сообщение точно дойдёт, но иногда дважды. Обработка должна это выдерживать."
+en = "The message will arrive, but sometimes twice. The code has to cope with that."
+
+[[options]]
+name = "queue length"
+ru = "Сколько сообщений ждёт. Если число растёт, обработчики не успевают."
+en = "How many messages are waiting. If it keeps growing, the consumers cannot keep up."
+
+[prompt]
+ru = "Отправку писем убери из запроса в message queue: сервер кладёт задачу и сразу отвечает 202, а consumer забирает её и отправляет. Подтверждай (ack) только после успешной отправки."
+en = "Move sending emails out of the request into a message queue: the server adds a task and answers 202 right away, a consumer takes it and sends. Acknowledge only after the email is sent."
+
+[[confused]]
+name = "pub/sub"
+ru = "Одно сообщение получают все подписчики. В очереди каждое достаётся кому-то одному."
+en = "Every subscriber gets each message. In a queue each one goes to a single consumer."
+
+[[confused]]
+name = "database table"
+ru = "Для небольшой нагрузки очередь иногда и правда делают таблицей. Но таблица сама не раздаёт задачи и не возвращает упавшие."
+en = "For light loads a table can serve as a queue. But a table alone does not hand out tasks or return failed ones."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <button type="button" class="node add" data-is="producer">[[Магазин|Shop]]<small>[[+ заказ|+ order]]</small></button>
+    <button type="button" class="node work" data-is="consumer">[[Почта|Mailer]]<small></small></button>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="line-up" data-is="queue"><span data-is="message">1</span><span>2</span><span>3</span></div>
+</div>
+'''
+css = '''
+.net .node { flex: 0 1 136px; border: 0; }
+small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.875rem; }
+.line-up { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 84px; padding: 8px; border: 2px dashed #fff; border-radius: 10px; }
+.line-up span { width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; line-height: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const queue = demo.querySelector(".line-up");
+const add = demo.querySelector(".add");
+const work = demo.querySelector(".work");
+let last = 3, running = false, busy = false;
+const draw = () => {
+  kit.say(work.querySelector("small"), running ? "пауза" : "включить", running ? "pause" : "start");
+  kit.say(demo.querySelector(".note"), "В очереди: " + queue.children.length, "In the queue: " + queue.children.length);
+};
+const take = async () => {
+  if (busy) return;
+  busy = true;
+  while (running && queue.children.length) {
+    const next = queue.firstElementChild;
+    const text = next.textContent;
+    next.remove();
+    if (queue.firstElementChild) queue.firstElementChild.dataset.is = "message";
+    draw();
+    await kit.send(queue, work, "№ " + text, "#" + text);
+    await kit.wait(700);
+  }
+  busy = false;
+};
+add.addEventListener("click", () => {
+  if (queue.children.length > 13) return;
+  const message = document.createElement("span");
+  message.textContent = ++last;
+  if (!queue.children.length) message.dataset.is = "message";
+  queue.append(message);
+  draw();
+  take();
+});
+work.addEventListener("click", () => { running = !running; draw(); take(); });
+draw();
+'''

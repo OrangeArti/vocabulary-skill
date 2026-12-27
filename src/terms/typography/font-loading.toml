@@ -1,0 +1,143 @@
+term = "Font loading"
+level = "advanced"
+kind = "standard"
+aliases = ["font-display"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display",
+  "https://www.w3.org/TR/css-fonts-4/#font-display-desc",
+  "https://web.dev/articles/font-best-practices",
+]
+
+[what]
+ru = "Что видит человек, пока файл шрифта ещё скачивается: пустое место, запасной шрифт или сразу нужный."
+en = "What people see while the font file is still downloading: blank space, a backup font or the right one at once."
+
+[search]
+ru = ["текст мигает при загрузке", "шрифт меняется на глазах", "сначала пусто, потом появляется текст", "сайт открывается с другим шрифтом"]
+en = ["text flashes on load", "font changes after the page opens", "invisible text at first"]
+
+[[parts]]
+name = "FOIT"
+side = "above"
+ru = "Flash of invisible text: текст уже на месте, но невидим, потому что браузер ждёт шрифт."
+en = "Flash of invisible text: the text is in place but unseen, because the browser waits for the font."
+
+[[parts]]
+name = "FOUT"
+side = "above"
+ru = "Flash of unstyled text: виден запасной шрифт из системы, а потом его на глазах заменяют."
+en = "Flash of unstyled text: a fallback font from the device is shown, then swapped before your eyes."
+
+[[parts]]
+name = "web font"
+side = "above"
+ru = "Нужный шрифт скачался и встал на место."
+en = "The right font has arrived and taken its place."
+
+[[options]]
+name = "swap"
+ru = "Почти сразу показать запасной, а нужный подставить, когда придёт. Текст читается сразу."
+en = "Show the fallback almost at once and swap in the web font whenever it arrives. Text is readable right away."
+
+[[options]]
+name = "block"
+ru = "Прятать текст примерно до 3 с, потом показать запасной."
+en = "Hide the text for up to about 3 s, then show the fallback."
+
+[[options]]
+name = "fallback"
+ru = "Ждать около 100 мс, потом запасной. Если нужный не пришёл примерно за 3 с, замены не будет."
+en = "Wait about 100 ms, then the fallback. If the font has not come in about 3 s, there is no swap."
+
+[[options]]
+name = "optional"
+ru = "Ждать около 100 мс. Не успел — страница останется с запасным."
+en = "Wait about 100 ms. If the font is late, the page keeps the fallback."
+
+[[options]]
+name = "preload"
+ru = "Начать скачивать шрифт раньше: `<link rel=\"preload\" as=\"font\" crossorigin>`."
+en = "Start the download earlier: `<link rel=\"preload\" as=\"font\" crossorigin>`."
+
+[[knobs]]
+id = "display"
+ru = "font-display"
+en = "font-display"
+choices = ["swap", "block", "fallback", "optional"]
+
+[[knobs]]
+id = "load"
+ru = "Шрифт качается"
+en = "Font takes"
+unit = "s"
+value = 2
+min = 0.5
+max = 5
+step = 0.5
+
+[prompt]
+ru = "Подключи шрифт с font-display: {display}, файл woff2 положи на свой сервер и добавь preload. Проверь на медленной сети, где шрифт приходит через {load} с: страница не должна прыгать при замене."
+en = "Load the font with font-display: {display}, host the woff2 file ourselves and add a preload. Test on a slow network where the font arrives after {load} s: the page must not jump on the swap."
+
+[[confused]]
+name = "font stack"
+ru = "Список запасных шрифтов. Он решает, чем заменить, а font-display — когда."
+en = "The list of backup fonts. It decides what to show instead; font-display decides when."
+
+[[confused]]
+name = "layout shift"
+ru = "Скачок страницы. Бывает при замене, если шрифты разной ширины."
+en = "A jump of the page. It happens on the swap when the fonts have different widths."
+
+[demo]
+html = '''
+<div class="time">
+  <span class="hide" data-is="FOIT"></span>
+  <span class="back" data-is="FOUT"></span>
+  <span class="web" data-is="web font"></span>
+  <i></i>
+</div>
+<div class="ends" aria-hidden="true"><span>0 [[с|s]]</span><span>6 [[с|s]]</span></div>
+<div class="panel" data-phase="web"><p>[[Свежий хлеб каждое утро|Fresh bread every morning]]</p></div>
+<button type="button" class="btn ghost">[[Открыть страницу|Open the page]]</button>
+'''
+css = '''
+.panel { min-height: 92px; margin: 4px 0 12px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.panel[data-phase="hidden"] p { visibility: hidden; }
+.panel[data-phase="fallback"] { font-family: Georgia, "Noto Serif", serif; }
+.time { position: relative; display: flex; height: 16px; }
+.hide { border: 2px solid #fff; }
+.back { background: repeating-linear-gradient(135deg, #fff 0 3px, transparent 3px 7px); }
+.web { background: #fff; }
+.time i { position: absolute; top: -4px; left: 0; width: 4px; height: 24px; background: var(--point); opacity: 0; }
+.ends { display: flex; justify-content: space-between; font-size: 0.875rem; }
+.btn { display: block; margin: 0 auto; }
+'''
+js = '''
+// Сроки из CSS Fonts 4 в секундах: сколько прятать текст и сколько потом ждать замены
+const PERIODS = { swap: [0.1, 60], block: [3, 60], fallback: [0.1, 3], optional: [0.1, 0] };
+const TOTAL = 6;
+const panel = demo.querySelector(".panel");
+const line = demo.querySelector(".time i");
+let phases = [];
+kit.run(demo.querySelector("button"), async () => {
+  if (!kit.calm.matches) line.animate([{ left: 0, opacity: 1 }, { left: "100%", opacity: 1 }], TOTAL * 1000);
+  for (const [phase, seconds] of phases) {
+    if (!seconds) continue;
+    panel.dataset.phase = phase;
+    await kit.wait(seconds * 1000);
+  }
+});
+return (knobs) => {
+  const [block, swap] = PERIODS[knobs.display];
+  const hidden = Math.min(knobs.load, block);
+  const arrives = knobs.load <= block + swap ? knobs.load : TOTAL;
+  phases = [["hidden", hidden], ["fallback", arrives - hidden], ["web", TOTAL - arrives]];
+  demo.querySelectorAll(".time span").forEach((span, index) => {
+    const seconds = phases[index][1];
+    span.hidden = !seconds;
+    span.style.flex = seconds + " 0 " + (seconds ? "6px" : "0");
+  });
+  panel.dataset.phase = arrives < TOTAL ? "web" : "fallback";
+};
+'''

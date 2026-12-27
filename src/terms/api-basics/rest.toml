@@ -1,0 +1,116 @@
+term = "REST"
+level = "base"
+kind = "standard"
+aliases = ["RESTful API", "REST API"]
+sources = [
+  "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+  "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+]
+
+[what]
+ru = "Способ устроить API: у каждой вещи свой адрес, а что с ней сделать, говорит метод."
+en = "A way to shape an API: every thing has its own address, and the method says what to do with it."
+
+[search]
+ru = ["обычное API", "как правильно назвать адреса в API", "у каждого объекта свой адрес"]
+en = ["ordinary web API", "how to name API addresses", "every object has its own URL"]
+
+[[parts]]
+name = "collection"
+ru = "Список одинаковых вещей под общим адресом: `/orders`."
+en = "A list of similar things under one address: `/orders`."
+
+[[parts]]
+name = "resource"
+ru = "Одна вещь со своим адресом: `/orders/1`."
+en = "One thing with its own address: `/orders/1`."
+
+[[parts]]
+name = "method"
+ru = "Действие. Его не пишут в адресе: `POST /orders`, а не `/createOrder`."
+en = "The action. It stays out of the address: `POST /orders`, not `/createOrder`."
+
+[[options]]
+name = "plural nouns"
+ru = "Частая привычка: адреса называют существительными во множественном числе — `/orders`, `/users`."
+en = "A common habit: addresses are plural nouns such as `/orders` and `/users`."
+
+[[options]]
+name = "nested resource"
+ru = "Вещь внутри другой вещи: `/orders/1/items` — товары заказа 1."
+en = "A thing inside another thing: `/orders/1/items` is the items of order 1."
+
+[[options]]
+name = "stateless"
+ru = "Каждый запрос содержит всё нужное. Сервер не обязан помнить предыдущие."
+en = "Every request carries all it needs. The server does not have to remember earlier ones."
+
+[[options]]
+name = "representation"
+ru = "Вид, в котором вещь приходит в ответе. Чаще всего это JSON."
+en = "The form in which the thing comes back. Most often it is JSON."
+
+[prompt]
+ru = "Сделай REST API для заказов: collection `/orders` и resource `/orders/:id`. Методы GET, POST, PATCH и DELETE. Действия в адресах не пиши, результат показывай через status code."
+en = "Build a REST API for orders: a collection at `/orders` and a resource at `/orders/:id`. Methods GET, POST, PATCH and DELETE. Keep verbs out of the addresses and report results with status codes."
+
+[[confused]]
+name = "GraphQL"
+ru = "Один адрес на всё, а нужные поля перечисляют в самом запросе."
+en = "One address for everything, and the request lists the fields it wants."
+
+[[confused]]
+name = "HTTP"
+ru = "Правила передачи сообщений. REST — способ устроить API, обычно поверх HTTP."
+en = "The rules for passing messages. REST is a way to shape an API, usually on top of HTTP."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="note" role="status">[[Прочитайте, удалите или создайте|Read, delete or create]]</p>
+  <div class="panel" data-is="collection">
+    <div class="item"><b>/orders</b><button type="button">GET</button><button type="button">POST</button></div>
+    <div class="item one"><span>/orders/2</span><button type="button">GET</button><button type="button">DELETE</button></div>
+    <div class="item one"><span data-is="resource">/orders/1</span><button type="button">GET</button><button type="button" data-is="method">DELETE</button></div>
+  </div>
+</div>
+'''
+css = '''
+/* Справа проходит выноска collection */
+.note { min-height: 48px; padding-right: 56px; }
+.panel { padding: 0 8px; }
+.item { display: grid; grid-template-columns: 1fr 52px 80px; align-items: center; gap: 4px; padding: 8px 0; }
+.one { border-top: 1px solid #c6cedd; }
+.item span { justify-self: start; }
+.item button { min-height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-weight: 600; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+const all = demo.querySelector(".item");
+const blank = demo.querySelector(".one").cloneNode(true);
+let last = 2;
+demo.addEventListener("click", ({ target }) => {
+  const method = target.closest("button")?.textContent;
+  const item = target.closest(".item");
+  const path = item?.firstElementChild.textContent;
+  if (method === "GET") kit.say(note, "200: прочитали " + path, "200: here is " + path);
+  if (method === "DELETE") {
+    if (item.nextElementSibling === null && item.previousElementSibling !== all) {
+      item.previousElementSibling.firstElementChild.dataset.is = "resource";
+      item.previousElementSibling.lastElementChild.dataset.is = "method";
+    }
+    item.remove();
+    kit.say(note, "204: адреса " + path + " больше нет", "204: " + path + " is gone");
+  }
+  if (method === "POST") {
+    const added = blank.cloneNode(true);
+    added.firstElementChild.textContent = "/orders/" + ++last;
+    all.after(added);
+    if (!added.nextElementSibling) {
+      added.firstElementChild.dataset.is = "resource";
+      added.lastElementChild.dataset.is = "method";
+    }
+    kit.say(note, "201: новый адрес /orders/" + last, "201: new address /orders/" + last);
+  }
+});
+'''

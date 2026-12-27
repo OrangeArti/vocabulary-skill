@@ -1,0 +1,128 @@
+term = "Design tokens"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.designtokens.org/tr/2025.10/format/",
+  "https://spectrum.adobe.com/page/design-tokens/",
+]
+
+[what]
+ru = "Решения дизайна с именами: цвет, отступ, скругление. Меняете значение в одном месте, и оно меняется везде."
+en = "Design decisions with names: a color, a gap, a radius. Change the value in one place and it changes everywhere."
+
+[search]
+ru = ["поменять цвет сразу везде", "переменные для цветов и отступов", "один источник стилей", "дизайн-токены"]
+en = ["change a color everywhere at once", "variables for colors and spacing", "single source of styles"]
+
+[[parts]]
+name = "token name"
+side = "above"
+ru = "Имя. Обычно от общего к частному: тип, потом роль или размер."
+en = "The name. It usually goes from general to specific: the type, then the role or size."
+
+[[parts]]
+name = "value"
+side = "above"
+ru = "Значение: цвет, число с единицей, шрифт, длительность."
+en = "The value: a color, a number with a unit, a font, a duration."
+
+[[parts]]
+name = "usage"
+side = "below"
+ru = "Компоненты берут значение по имени, а не пишут его сами."
+en = "Components take the value by name and never spell it out."
+
+[[options]]
+name = "color"
+ru = "Цвет: `color.accent`."
+en = "A color: `color.accent`."
+
+[[options]]
+name = "dimension"
+ru = "Размер в `px` или `rem`: отступы, скругления, толщина линий."
+en = "A size in `px` or `rem`: spacing, radii, line width."
+
+[[options]]
+name = "CSS variable"
+ru = "Так токен попадает в код сайта: `--color-accent`."
+en = "How a token reaches website code: `--color-accent`."
+
+[[options]]
+name = "alias"
+ru = "Токен, который ссылается на другой: `{color.blue}`."
+en = "A token that points to another one: `{color.blue}`."
+
+[[options]]
+name = "JSON file"
+ru = "Общий формат для разных программ, поля `$type` и `$value`. Его ведёт группа Design Tokens при W3C, но это не стандарт W3C."
+en = "A shared format for different tools with `$type` and `$value` fields. It is run by the Design Tokens Community Group at W3C but is not a W3C standard."
+
+[[knobs]]
+id = "radius"
+ru = "radius.m"
+en = "radius.m"
+unit = "px"
+value = 10
+min = 0
+max = 24
+
+[[knobs]]
+id = "space"
+ru = "space.m"
+en = "space.m"
+unit = "px"
+value = 12
+min = 4
+max = 20
+
+[prompt]
+ru = "Заведи design tokens как CSS-переменные: --color-accent, --radius-m: {radius} px, --space-m: {space} px. В компонентах используй только их. Найди цвета и числа, записанные напрямую, и замени на токены."
+en = "Set up design tokens as CSS variables: --color-accent, --radius-m: {radius} px, --space-m: {space} px. Use only these in components. Find colors and numbers written directly in the code and replace them with tokens."
+
+[[confused]]
+name = "semantic tokens"
+ru = "Токены, названные по роли: `color.action`, а не `color.blue`. Это один из уровней токенов."
+en = "Tokens named by role: `color.action` and not `color.blue`. They are one of the levels of tokens."
+
+[[confused]]
+name = "access token"
+ru = "Ключ для входа в сервис или API. К дизайну отношения не имеет."
+en = "A key for signing in to a service or an API. It has nothing to do with design."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel tokens">
+    <label for="design-tokens-color"><code data-is="token name">color.accent</code></label>
+    <input type="color" id="design-tokens-color" value="#1d3fbb" data-is="value">
+    <code>radius.m</code><b class="r"></b>
+    <code>space.m</code><b class="s"></b>
+  </div>
+  <div class="use" data-is="usage">
+    <span class="badge">[[Новинка|New]]</span>
+    <b>[[Зелёный чай|Green tea]]</b>
+    <span class="buy">[[Купить|Buy]]</span>
+  </div>
+</div>
+'''
+css = '''
+.tokens { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 12px 16px; }
+.tokens b { text-align: right; font-variant-numeric: tabular-nums; }
+input { width: 56px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.use { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); padding: var(--space); border-radius: var(--radius); background: #fff; color: var(--ink); }
+.badge, .buy { padding: calc(var(--space) / 3) var(--space); border: 2px solid var(--accent); border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; }
+.use b { flex: 1; }
+.buy { background: var(--accent); color: #fff; }
+'''
+js = '''
+const color = demo.querySelector("input");
+const paint = () => demo.style.setProperty("--accent", color.value);
+color.addEventListener("input", paint);
+paint();
+return ({ radius, space }) => {
+  demo.style.setProperty("--radius", radius + "px");
+  demo.style.setProperty("--space", space + "px");
+  demo.querySelector(".r").textContent = radius + " px";
+  demo.querySelector(".s").textContent = space + " px";
+};
+'''

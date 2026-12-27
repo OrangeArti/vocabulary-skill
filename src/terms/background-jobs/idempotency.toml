@@ -1,0 +1,122 @@
+term = "Idempotency"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+  "https://docs.stripe.com/api/idempotent_requests",
+]
+
+[what]
+ru = "Свойство операции: сколько ни повторяй, итог тот же. Запрос пришёл трижды, а деньги списали один раз."
+en = "A property of an operation: repeat it and the result stays the same. The request arrives three times, the money is taken once."
+
+[search]
+ru = ["списали деньги дважды", "нажал кнопку два раза", "повторный запрос создаёт дубль", "защита от дублей"]
+en = ["charged twice", "clicked the button twice", "duplicate orders"]
+
+[[parts]]
+name = "idempotency key"
+ru = "Уникальный номер операции. Повтор приходит с тем же номером, и сервер его узнаёт."
+en = "A unique number for the operation. A repeat carries the same number, so the server recognizes it."
+
+[[parts]]
+name = "result"
+ru = "Что изменилось на сервере. С ключом от повторов ничего не прибавляется."
+en = "What changed on the server. With the key, repeats add nothing."
+
+[[options]]
+name = "GET, PUT, DELETE"
+ru = "По стандарту HTTP эти запросы идемпотентны: удалить дважды — то же, что удалить один раз."
+en = "By the HTTP standard these are idempotent: deleting twice equals deleting once."
+
+[[options]]
+name = "POST"
+ru = "Повтор может создать вторую запись. Поэтому здесь и нужен ключ."
+en = "A repeat may create a second record. This is where the key is needed."
+
+[[options]]
+name = "Idempotency-Key"
+ru = "Заголовок, в котором передают ключ. Его используют, например, платежи Stripe. Обычно это UUID."
+en = "The header that carries the key. Stripe payments use it, for example. It is usually a UUID."
+
+[[options]]
+name = "key lifetime"
+ru = "Сколько сервер помнит ключ. У Stripe в API v1 — не меньше 24 часов."
+en = "How long the server remembers the key. Stripe’s API v1 keeps it for at least 24 hours."
+
+[[options]]
+name = "unique constraint"
+ru = "Запрет одинаковых значений в базе. Ловит дубль, даже если два запроса пришли одновременно."
+en = "A database rule against equal values. It catches a duplicate even when two requests arrive together."
+
+[prompt]
+ru = "Сделай создание платежа идемпотентным: клиент присылает Idempotency-Key, сервер сохраняет его вместе с ответом, с unique constraint. На повтор с тем же ключом верни сохранённый ответ и ничего не списывай."
+en = "Make payment creation idempotent: the client sends an Idempotency-Key, the server stores it with the response under a unique constraint. For a repeat with the same key return the stored response and charge nothing."
+
+[[confused]]
+name = "deduplication"
+ru = "Поиск и удаление уже появившихся дублей. Idempotency не даёт им появиться."
+en = "Finding and removing duplicates that already exist. Idempotency keeps them from appearing."
+
+[[confused]]
+name = "disabled button"
+ru = "Выключить кнопку после нажатия полезно, но запрос может повторить и сама сеть."
+en = "Turning the button off after a click helps, but the network itself may repeat a request."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node phone"><code data-is="idempotency key"></code><span>[[Телефон|Phone]]</span></div>
+    <div class="node bank" data-is="result"><b class="sum"></b><span>[[Банк|Bank]]</span></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost pay">[[Оплатить 500 ₽|Pay $5]]</button>
+    <button type="button" class="btn ghost next">[[Новый заказ|New order]]</button>
+  </div>
+  <label><input type="checkbox" checked> [[Отправлять ключ|Send the key]]</label>
+  <p class="note" role="status">[[Оплатите несколько раз|Pay several times]]</p>
+</div>
+'''
+css = '''
+.net { margin-bottom: 8px; }
+.node { flex: 0 1 136px; min-width: 0; }
+.node > * { display: block; }
+.note { min-height: 48px; }
+.node code { margin-bottom: 4px; padding: 4px; }
+.node .sum { margin-bottom: 4px; line-height: 1.5; }
+.off code { text-decoration: line-through; }
+.btn { padding: 0 12px; }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const [phone, bank] = demo.querySelectorAll(".node");
+const note = demo.querySelector(".note");
+const withKey = demo.querySelector("input");
+const seen = new Set();
+let key = "7f3a", charges = 0;
+const draw = () => {
+  phone.querySelector("code").textContent = key;
+  phone.classList.toggle("off", !withKey.checked);
+  kit.say(demo.querySelector(".sum"), "−" + charges * 500 + " ₽", "−$" + charges * 5);
+};
+kit.run(demo.querySelector(".pay"), async () => {
+  const sent = withKey.checked ? key : "";
+  await kit.send(phone, bank, sent ? "500 ₽, " + sent : "500 ₽", sent ? "$5, " + sent : "$5");
+  if (seen.has(sent)) return kit.say(note, "Уже оплачено, второй раз не списали", "Already paid, not charged again");
+  if (sent) seen.add(sent);
+  charges++;
+  draw();
+  if (sent || charges === 1) kit.say(note, "Списали 500 ₽", "Charged $5");
+  else kit.say(note, "Списали ещё раз!", "Charged again!");
+});
+demo.querySelector(".next").addEventListener("click", () => {
+  key = Math.floor(4096 + Math.random() * 61439).toString(16);
+  charges = 0;
+  draw();
+  kit.say(note, "Новый заказ, новый ключ", "New order, new key");
+});
+withKey.addEventListener("change", draw);
+draw();
+'''

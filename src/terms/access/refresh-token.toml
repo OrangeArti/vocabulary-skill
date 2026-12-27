@@ -1,0 +1,112 @@
+term = "Refresh token"
+level = "advanced"
+kind = "standard"
+sources = ["https://www.rfc-editor.org/rfc/rfc6749.html", "https://www.rfc-editor.org/rfc/rfc9700.html"]
+
+[what]
+ru = "Долгий токен, который нужен только для одного: получить новый короткий, когда старый истёк. Пароль снова не спросят."
+en = "A long-lived token with one job: to get a new short-lived one when the old one expires. No password needed."
+
+[search]
+ru = ["продлить вход без пароля", "токен быстро истекает", "почему разлогинивает каждые 15 минут", "обновить токен"]
+en = ["renew login without password", "token expires too fast", "keep the user signed in"]
+
+[[parts]]
+name = "access token"
+ru = "Короткий токен. Его показывают в каждом запросе, поэтому живёт он недолго."
+en = "The short-lived token. It goes with every request, so it does not live long."
+
+[[parts]]
+name = "refresh token"
+ru = "Долгий токен. Его отправляют редко и только серверу входа."
+en = "The long-lived token. It is sent rarely and only to the login server."
+
+[[options]]
+name = "access lifetime"
+ru = "Сколько живёт access token. Часто от 5 до 60 минут."
+en = "How long the access token lives. Often 5 to 60 minutes."
+
+[[options]]
+name = "refresh lifetime"
+ru = "Сколько можно не входить заново. Часто дни или недели."
+en = "How long a person can go without signing in again. Often days or weeks."
+
+[[options]]
+name = "rotation"
+ru = "При каждом обновлении выдают и новый refresh token, а старый отключают. Повтор старого — признак кражи."
+en = "Every renewal also issues a new refresh token and turns the old one off. Seeing the old one again suggests theft."
+
+[[options]]
+name = "revocation"
+ru = "Отключение refresh token на сервере: выход и «выйти на всех устройствах»."
+en = "Turning the refresh token off on the server: logout and “log out everywhere”."
+
+[[knobs]]
+id = "life"
+ru = "Access token, минут"
+en = "Access token, minutes"
+value = 15
+min = 5
+max = 60
+step = 5
+
+[prompt]
+ru = "Сделай access token на {life} минут и refresh token на 30 дней с rotation. На ответ 401 один раз обнови токен и повтори запрос. Refresh token храни в cookie с HttpOnly и Secure."
+en = "Issue an access token for {life} minutes and a refresh token for 30 days with rotation. On a 401, refresh once and repeat the request. Keep the refresh token in an HttpOnly, Secure cookie."
+
+[[confused]]
+name = "access token"
+ru = "Открывает данные. Refresh token сам ничего не открывает, а только выдаёт новый access token."
+en = "Opens the data. A refresh token opens nothing itself, it only gets a new access token."
+
+[[confused]]
+name = "session"
+ru = "Сервер сам помнит вход, и второй токен не нужен. Для обычного сайта этого часто достаточно."
+en = "The server remembers the login, so no second token is needed. Often enough for an ordinary website."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="life" data-is="access token">Access: <b class="left"></b><span class="bar"><span class="short"></span></span></div>
+  <div class="row">
+    <button type="button" class="btn ghost pass">[[+10 минут|+10 minutes]]</button>
+    <button type="button" class="btn ghost ask">[[Запрос|Request]]</button>
+  </div>
+  <p class="note" role="status">[[Токен свежий|The token is fresh]]</p>
+  <div class="life" data-is="refresh token">Refresh: <b>[[30 дней|30 days]]</b><span class="bar"><span></span></span></div>
+</div>
+'''
+css = '''
+.life { padding: 6px 12px; border-radius: 10px; background: #fff; color: var(--ink); }
+.bar { display: block; height: 12px; margin: 4px 0; border-radius: 99px; background: #c6cedd; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: var(--plate); transition: width 0.3s; }
+.btn { padding: 0 10px; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+'''
+js = '''
+const note = demo.querySelector(".note");
+let life = 15, left = 15;
+const draw = () => {
+  kit.say(demo.querySelector(".left"), left ? left + " мин" : "истёк", left ? left + " min" : "expired");
+  demo.querySelector(".short").style.width = (left / life) * 100 + "%";
+};
+demo.querySelector(".pass").addEventListener("click", () => {
+  left = Math.max(0, left - 10);
+  draw();
+  if (left) kit.say(note, "Токен ещё действует", "The token still works");
+  else kit.say(note, "Истёк. Сделайте запрос", "Expired. Make a request");
+});
+kit.run(demo.querySelector(".ask"), async () => {
+  if (left) return kit.say(note, "200 OK: токен принят", "200 OK: token accepted");
+  kit.say(note, "401: access token истёк", "401: the access token expired");
+  await kit.wait(900);
+  left = life;
+  draw();
+  kit.say(note, "Обновили без пароля: 200 OK", "Renewed, no login: 200 OK");
+});
+return (knobs) => {
+  life = left = knobs.life;
+  draw();
+  kit.say(note, "Токен свежий", "The token is fresh");
+};
+'''

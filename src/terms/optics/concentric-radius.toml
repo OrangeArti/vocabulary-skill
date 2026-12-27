@@ -1,0 +1,120 @@
+term = "Concentric radius"
+level = "advanced"
+kind = "heuristic"
+aliases = ["concentric corners", "nested border radius"]
+sources = [
+  "https://developer.apple.com/documentation/swiftui/concentricrectangle",
+  "https://www.w3.org/TR/css-backgrounds-3/#corner-shaping",
+]
+
+[what]
+ru = "Радиус вложенного элемента равен внешнему минус отступ. Тогда углы идут параллельно, а зазор везде одинаковый."
+en = "The radius of a nested element equals the outer one minus the padding. The corners then run in parallel and the gap stays even."
+
+[search]
+ru = ["скругление внутри скругления", "углы карточки и картинки не совпадают", "зазор в углу толще", "какой радиус у вложенного блока"]
+en = ["rounded box inside a rounded box", "inner corners look wrong", "radius of a nested element"]
+
+[[parts]]
+name = "outer radius"
+side = "above"
+ru = "Радиус внешнего блока."
+en = "The radius of the outer block."
+
+[[parts]]
+name = "inner radius"
+side = "above"
+ru = "Радиус вложенного блока. Центр у обеих окружностей общий, отсюда и название."
+en = "The radius of the nested block. Both circles share one center, hence the name."
+
+[[parts]]
+name = "padding"
+side = "below"
+ru = "Отступ между краями. Именно его вычитают."
+en = "The space between the edges. This is what you subtract."
+
+[[options]]
+name = "outer − padding"
+ru = "Основная формула: 32 − 12 = 20."
+en = "The basic formula: 32 − 12 = 20."
+
+[[options]]
+name = "0"
+ru = "Если отступ больше внешнего радиуса, внутренний угол остаётся прямым или берут небольшой радиус на вкус."
+en = "If the padding is larger than the outer radius, the inner corner stays square or takes a small radius to taste."
+
+[[options]]
+name = "calc()"
+ru = "Чтобы радиусы не разошлись: `border-radius: calc(var(--outer) - var(--padding))`."
+en = "Keeps the radii in step: `border-radius: calc(var(--outer) - var(--padding))`."
+
+[[options]]
+name = "ConcentricRectangle"
+ru = "Готовая фигура в SwiftUI: сама считает радиус по внешнему блоку."
+en = "A ready shape in SwiftUI: it works out the radius from its container."
+
+[[knobs]]
+id = "outer"
+ru = "Внешний радиус"
+en = "Outer radius"
+unit = "px"
+value = 32
+min = 8
+max = 40
+
+[[knobs]]
+id = "padding"
+ru = "Отступ"
+en = "Padding"
+unit = "px"
+value = 12
+min = 4
+max = 24
+
+[prompt]
+ru = "Сделай углы концентрическими: у карточки радиус {outer} px и отступ {padding} px, радиус вложенного элемента посчитай через calc() как внешний минус отступ, но не меньше 0."
+en = "Make the corners concentric: the card has a radius of {outer} px and a padding of {padding} px; compute the nested radius with calc() as outer minus padding, but never below 0."
+
+[[confused]]
+name = "corner radius"
+ru = "Скругление одного элемента. Concentric radius — правило для двух вложенных."
+en = "The rounding of one element. Concentric radius is a rule for two nested ones."
+
+[[confused]]
+name = "squircle"
+ru = "Другая форма самого угла, а не соотношение двух радиусов."
+en = "A different shape of the corner itself, not a relation between two radii."
+
+[demo]
+html = '''
+<div class="pair">
+  <div>
+    <div class="outer same"><i class="inner"></i><i class="ring big" data-is="outer radius"></i><i class="ring small"></i></div>
+    <p><b></b></p>
+  </div>
+  <div>
+    <div class="outer"><i class="inner"></i><i class="ring big"></i><i class="ring small" data-is="inner radius"></i><i class="strip" data-is="padding"></i></div>
+    <p><b></b></p>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 400px; margin: 0 auto; }
+.pair p { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.outer { --inner: max(0px, var(--outer) - var(--padding)); position: relative; aspect-ratio: 1; border-radius: var(--outer); background: #fff; }
+.same { --inner: var(--outer); }
+.inner { position: absolute; inset: var(--padding); border-radius: var(--inner); background: #c3cfee; }
+.ring { position: absolute; border: 2px dashed var(--plate); border-radius: 50%; background: radial-gradient(circle, var(--plate) 3px, transparent 3.5px); }
+.big { left: 0; top: 0; width: calc(2 * var(--outer)); height: calc(2 * var(--outer)); }
+.small { left: var(--padding); top: var(--padding); width: calc(2 * var(--inner)); height: calc(2 * var(--inner)); }
+.strip { position: absolute; top: 50%; right: 0; bottom: 0; width: var(--padding); }
+'''
+js = '''
+const [same, right] = demo.querySelectorAll("b");
+return ({ outer, padding }) => {
+  demo.style.setProperty("--outer", outer + "px");
+  demo.style.setProperty("--padding", padding + "px");
+  same.textContent = outer + " = " + outer;
+  right.textContent = outer + " − " + padding + " = " + Math.max(0, outer - padding);
+};
+'''

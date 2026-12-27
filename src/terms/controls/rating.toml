@@ -1,0 +1,157 @@
+term = "Rating"
+level = "base"
+kind = "standard"
+aliases = ["star rating"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-rating/",
+]
+
+[what]
+ru = "Оценка в виде ряда звёзд. Можно поставить свою или просто показать среднюю."
+en = "A score shown as a row of stars. People set their own, or you just show the average."
+
+[search]
+ru = ["звёздочки", "поставить оценку", "пять звёзд", "оценка товара"]
+en = ["five stars", "rate a product", "stars you click"]
+
+[[parts]]
+name = "filled"
+ru = "Закрашенные звёзды: сама оценка."
+en = "Filled stars: the score itself."
+
+[[parts]]
+name = "empty"
+ru = "Пустые звёзды: сколько осталось до максимума. Их контур должен быть виден."
+en = "Empty stars: how far it is to the maximum. Their outline must be visible."
+
+[[parts]]
+name = "score"
+side = "below"
+ru = "Оценка числом. Без него «почти пять» трудно отличить от пяти."
+en = "The score as a number. Without it “almost five” is hard to tell from five."
+
+[[options]]
+name = "interactive"
+ru = "Оценку ставят нажатием. По наведению звёзды закрашиваются до курсора."
+en = "People click to rate. On hover the stars fill up to the cursor."
+
+[[options]]
+name = "read-only"
+ru = "Только показывает среднюю оценку, например 4.3, и число отзывов."
+en = "Only shows the average, 4.3 for example, and the number of reviews."
+
+[[options]]
+name = "precision"
+ru = "Точность: целая звезда или половина."
+en = "How exact it is: a whole star or a half."
+
+[[options]]
+name = "max"
+ru = "Сколько всего звёзд. Чаще всего 5."
+en = "How many stars in total. Usually 5."
+
+[[options]]
+name = "icon"
+ru = "Не только звезда: сердце, палец вверх, лицо."
+en = "Not only a star: a heart, a thumb, a face."
+
+[[knobs]]
+id = "step"
+ru = "Точность"
+en = "Precision"
+choices = ["0.5", "1"]
+
+[[knobs]]
+id = "max"
+ru = "Всего звёзд"
+en = "Stars in total"
+value = 5
+min = 4
+max = 8
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 40
+min = 20
+max = 48
+
+[prompt]
+ru = "Добавь rating: {max} звёзд по {size} px, точность {step}. При наведении показывай будущую оценку, рядом пиши её числом. Работает с клавиатуры, а экранный диктор читает «4 из {max}»."
+en = "Add a rating: {max} stars, {size} px each, precision {step}. Preview the score on hover and show it as a number next to the stars. Support the keyboard and have screen readers say “4 out of {max}”."
+
+[[confused]]
+name = "like button"
+ru = "Одно нажатие: нравится или нет. Без шкалы."
+en = "One press: like it or not. No scale."
+
+[[confused]]
+name = "slider"
+ru = "Тоже выбирает на шкале, но подходит для любых чисел."
+en = "Also picks from a scale, but works for any numbers."
+
+[[confused]]
+name = "score badge"
+ru = "Просто число в плашке, нажать на неё нельзя."
+en = "Just a number in a badge. You cannot press it."
+
+[demo]
+html = '''
+<label class="hidden" for="rating-input">[[Ваша оценка|Your rating]]</label>
+<div class="stars">
+  <svg aria-hidden="true"><defs><path id="rating-star" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/></defs><g class="all"></g></svg>
+  <span class="spot" data-is="filled"></span>
+  <span class="spot rest-stars" data-is="empty"></span>
+  <input type="range" id="rating-input" min="0" step="0.5" value="3.5">
+</div>
+<p class="score"><b data-is="score"></b></p>
+'''
+css = '''
+text-align: center;
+.stars { position: relative; width: min(100%, calc(var(--max) * var(--size))); aspect-ratio: var(--max); margin: 0 auto; border-radius: 6px; }
+.stars:has(:focus-visible) { outline: 3px solid var(--point); outline-offset: 4px; }
+svg { display: block; width: 100%; height: 100%; }
+.no { fill: none; stroke: #fff; stroke-width: 1.5; }
+.yes { fill: #ffd23f; stroke: #ffd23f; stroke-width: 1.5; }
+.spot { position: absolute; top: 0; bottom: 0; left: 0; width: var(--p); }
+.rest-stars { left: var(--p); width: calc(100% - var(--p)); }
+input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.score { margin-top: 12px; }
+b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const svg = demo.querySelector("svg");
+const show = (value) => {
+  demo.style.setProperty("--p", 100 * value / input.max + "%");
+  demo.querySelector(".cut")?.setAttribute("width", 24 * value);
+  kit.say(demo.querySelector("b"), value + " из " + input.max, value + " out of " + input.max);
+};
+const draw = () => show(Number(input.value));
+const under = (event) => {
+  const box = input.getBoundingClientRect(), step = Number(input.step);
+  return Math.min(input.max, Math.max(step, Math.ceil((event.clientX - box.left) / box.width * input.max / step) * step));
+};
+input.addEventListener("input", draw);
+input.addEventListener("pointermove", (event) => event.pointerType === "mouse" && !event.buttons && show(under(event)));
+input.addEventListener("pointerleave", draw);
+// Range считает от центра бегунка, а звезда закрашивается вся, на которую нажали
+input.addEventListener("click", (event) => {
+  if (!event.detail) return;
+  input.value = under(event);
+  draw();
+});
+return (knobs) => {
+  input.max = knobs.max;
+  input.step = knobs.step;
+  demo.style.setProperty("--max", knobs.max);
+  demo.style.setProperty("--size", knobs.size + "px");
+  svg.setAttribute("viewBox", "0 0 " + 24 * knobs.max + " 24");
+  const row = (look) => Array.from({ length: knobs.max }, (_, index) => '<use href="#rating-star" class="' + look + '" x="' + 24 * index + '"/>').join("");
+  svg.querySelector(".all").innerHTML = '<clipPath id="rating-cut"><rect class="cut" height="24"/></clipPath>' + row("no") + '<g clip-path="url(#rating-cut)">' + row("yes") + "</g>";
+  draw();
+};
+'''

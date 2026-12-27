@@ -1,0 +1,113 @@
+term = "Line height"
+level = "base"
+kind = "standard"
+aliases = ["line-height", "leading", "line spacing"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height",
+  "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+]
+
+[what]
+ru = "Высота одной строки текста. От неё зависит, насколько строки далеко друг от друга."
+en = "The height of one line of text. It sets how far apart the lines are."
+
+[search]
+ru = ["расстояние между строками", "строки слишком близко", "межстрочный интервал", "интерлиньяж"]
+en = ["space between lines", "lines too close together"]
+
+[[parts]]
+name = "line box"
+ru = "Одна строка целиком. Её высота и есть line-height."
+en = "One whole line. Its height is the line-height."
+
+[[parts]]
+name = "leading"
+side = "above"
+ru = "Лишнее место между строками, примерно line-height минус размер шрифта. Дизайнеры так называют и всю высоту строки."
+en = "The extra room between lines, roughly line-height minus the font size. Designers also use the word for the whole line height."
+
+[[options]]
+name = "1.5"
+ru = "Число без единиц: во сколько раз строка выше шрифта. Самый удобный способ записи."
+en = "A number with no unit: how many times taller the line is than the font. The handiest way to write it."
+
+[[options]]
+name = "px"
+ru = "Точная высота: `24px`. Не подстроится, если шрифт станет крупнее."
+en = "An exact height: `24px`. It will not adapt if the font grows."
+
+[[options]]
+name = "normal"
+ru = "Значение по умолчанию, примерно 1.2. Зависит от шрифта."
+en = "The default, roughly 1.2. It depends on the font."
+
+[[options]]
+name = "body text"
+ru = "Для абзацев MDN советует не меньше 1.5."
+en = "For paragraphs MDN advises at least 1.5."
+
+[[options]]
+name = "headings"
+ru = "Крупным заголовкам часто хватает от 1.1 до 1.2, иначе строки разваливаются."
+en = "Large headings often need only 1.1 to 1.2, or the lines drift apart."
+
+[[knobs]]
+id = "height"
+ru = "Высота строки"
+en = "Line height"
+value = 1.6
+min = 1.1
+max = 2.2
+step = 0.1
+
+[[knobs]]
+id = "size"
+ru = "Размер шрифта"
+en = "Font size"
+unit = "px"
+value = 18
+min = 14
+max = 22
+
+[prompt]
+ru = "Основному тексту поставь font-size {size} px и line-height {height}, числом без единиц. Заголовкам — line-height 1.1."
+en = "Set body text to font-size {size} px and line-height {height}, as a number with no unit. Use line-height 1.1 for headings."
+
+[[confused]]
+name = "paragraph spacing"
+ru = "Отступ между абзацами. Его задают через margin."
+en = "The space between paragraphs. It is set with margin."
+
+[[confused]]
+name = "letter-spacing"
+ru = "Расстояние между буквами, а не между строками."
+en = "The space between letters, not lines."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="block">
+    <span class="box" data-is="line box"></span>
+    <span class="gap"><span class="end" data-is="leading"></span></span>
+    <p>[[Когда строки стоят слишком близко, глаз сбивается и читает одну дважды. Немного воздуха помогает.|When lines sit too close, the eye slips and reads one of them twice. A little air between them helps.]]</p>
+  </div>
+  <p class="sum" role="status"></p>
+</div>
+'''
+css = '''
+.panel { max-width: 340px; margin: 0 auto; }
+.block { position: relative; font-size: var(--size); line-height: var(--height); }
+.block p { position: relative; margin-right: 32px; pointer-events: none; }
+.box, .gap { position: absolute; left: -8px; right: -8px; border-radius: 3px; }
+.box { top: 0; height: 1lh; background: #d5defa; }
+.gap { top: calc(1.5lh + 0.5em); height: calc(1lh - 1em); background: #8fa5f0; }
+.end { position: absolute; right: 4px; top: 0; width: 28px; height: 100%; }
+.sum { margin-top: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--height", knobs.height);
+  demo.querySelector(".sum").textContent = knobs.size + " px × " + knobs.height + " = " + +(knobs.size * knobs.height).toFixed(1) + " px";
+};
+'''

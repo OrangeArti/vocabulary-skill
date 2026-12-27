@@ -1,0 +1,130 @@
+term = "Color harmony"
+level = "base"
+kind = "heuristic"
+aliases = ["color scheme types"]
+sources = [
+  "https://www.figma.com/color-wheel/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely",
+]
+
+[what]
+ru = "Способ подобрать сочетание по цветовому кругу: берут один цвет, а остальные ставят от него под заданным углом."
+en = "A way to match colors on a color wheel: take one color and place the others at a set angle from it."
+
+[search]
+ru = ["какие цвета сочетаются", "подобрать второй цвет", "цветовой круг", "противоположный цвет"]
+en = ["which colors go together", "pick a second color", "opposite color on the wheel", "color theory"]
+
+[[parts]]
+name = "base color"
+ru = "Цвет, с которого начинают. От него отсчитывают углы."
+en = "The color you start from. The angles are counted from it."
+
+[[parts]]
+name = "partner"
+ru = "Цвет, найденный по углу. В некоторых схемах таких два."
+en = "A color found by the angle. Some schemes have two of them."
+
+[[parts]]
+name = "color wheel"
+ru = "Все оттенки по кругу, от 0° до 360°. Круги бывают разные (HSL, OKLCH), поэтому и пары в них немного разные."
+en = "All hues in a circle, from 0° to 360°. Wheels differ (HSL, OKLCH), so the matches differ a little too."
+
+[[options]]
+name = "complementary"
+ru = "Противоположный, 180°. Самый сильный контраст оттенков."
+en = "The opposite one, 180°. The strongest hue contrast."
+
+[[options]]
+name = "analogous"
+ru = "Соседние, часто по 30° в обе стороны. Спокойно, похоже на природу."
+en = "Neighbors, often 30° to each side. Calm, close to nature."
+
+[[options]]
+name = "triadic"
+ru = "Три через 120°. Ярко и пестро, поэтому один делают главным."
+en = "Three colors 120° apart. Lively, so one of them usually leads."
+
+[[options]]
+name = "split-complementary"
+ru = "Два соседа противоположного: 150° и 210°. Мягче, чем complementary."
+en = "Two neighbors of the opposite color: 150° and 210°. Softer than complementary."
+
+[[options]]
+name = "monochromatic"
+ru = "Один оттенок, меняются только яркость и насыщенность."
+en = "One hue; only lightness and saturation change."
+
+[[knobs]]
+id = "scheme"
+ru = "Схема"
+en = "Scheme"
+choices = ["complementary", "analogous", "triadic", "split-complementary"]
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 255
+min = 0
+max = 359
+
+[prompt]
+ru = "Подбери палитру по схеме {scheme} от оттенка {hue}° в OKLCH. Один цвет главный, остальные для мелких деталей. Проверь контраст текста отдельно."
+en = "Build a palette with a {scheme} scheme from hue {hue}° in OKLCH. One color leads, the others are for small details. Check text contrast separately."
+
+[[confused]]
+name = "palette"
+ru = "Готовый набор цветов с ролями. Схема помогает найти только оттенки для него."
+en = "The finished set of colors with roles. A scheme only helps find hues for it."
+
+[[confused]]
+name = "contrast ratio"
+ru = "Измеряет читаемость. Противоположные цвета могут плохо читаться друг на друге."
+en = "Measures readability. Opposite colors can still be hard to read on each other."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="both">
+  <div class="wheel">
+    <span class="ring" data-is="color wheel"></span>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg>
+    <span class="dot" data-is="base color"></span>
+    <span class="dot" data-is="partner"></span>
+    <span class="dot"></span>
+  </div>
+  <div class="poster" aria-hidden="true"><span class="sun"></span><span class="hill"></span><span class="hill near"></span></div>
+</div>
+'''
+css = '''
+.both { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; max-width: 420px; margin: 0 auto; }
+.wheel { position: relative; aspect-ratio: 1; }
+.ring { position: absolute; inset: 0; border-radius: 50%; background: var(--wheel); mask: radial-gradient(closest-side, transparent 68%, #000 69%); }
+svg { position: absolute; inset: 0; width: 100%; }
+.dot { position: absolute; left: calc(50% + 42% * sin(var(--a))); top: calc(50% - 42% * cos(var(--a))); width: 28px; height: 28px; margin: -14px; border: 4px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ink); }
+.dot[data-is="base color"] { width: 36px; height: 36px; margin: -18px; }
+.poster { position: relative; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--c0); }
+.sun { position: absolute; left: 22%; top: 14%; width: 56%; aspect-ratio: 1; border-radius: 50%; background: var(--c1); }
+.hill { position: absolute; left: -30%; top: 62%; width: 130%; height: 60%; border-radius: 50%; background: var(--c2); }
+.near { left: 20%; top: 74%; background: color-mix(in oklab, var(--c0), #000 45%); }
+'''
+js = '''
+const dots = demo.querySelectorAll(".dot");
+const angles = { complementary: [180], analogous: [30, -30], triadic: [120, 240], "split-complementary": [150, 210] };
+const color = (hue, light = 68) => "oklch(" + light + "% 0.14 " + hue + ")";
+const wheel = Array.from({ length: 25 }, (_, index) => color(index * 15));
+demo.style.setProperty("--wheel", "conic-gradient(" + wheel + ")");
+return ({ scheme, hue }) => {
+  const hues = [hue, ...angles[scheme].map((angle) => hue + angle)];
+  dots.forEach((dot, index) => {
+    dot.hidden = index >= hues.length;
+    dot.style.setProperty("--a", (hues[index] ?? 0) + "deg");
+    dot.style.setProperty("--c", color(hues[index] ?? 0));
+  });
+  for (const index of [0, 1, 2]) demo.style.setProperty("--c" + index, color(hues[index] ?? hue, hues[index] === undefined ? 45 : 68));
+  const points = hues.map((angle) => [100 + 84 * Math.sin(angle * Math.PI / 180), 100 - 84 * Math.cos(angle * Math.PI / 180)]);
+  demo.querySelector("path").setAttribute("d", "M" + points.join("L") + "Z");
+};
+'''

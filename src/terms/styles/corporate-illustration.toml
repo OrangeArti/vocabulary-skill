@@ -1,0 +1,161 @@
+term = "Corporate Memphis"
+level = "advanced"
+kind = "trend"
+aliases = ["Alegria", "big tech art style"]
+sources = ["https://en.wikipedia.org/wiki/Corporate_Memphis", "https://buck.co/work/facebook-alegria"]
+
+[what]
+ru = "Плоские человечки с крошечной головой, длинными руками и ногами и фиолетовой кожей, как в рекламе IT-компаний."
+en = "Flat people with tiny heads, long arms and legs and purple skin, as seen in tech company ads."
+
+[search]
+ru = ["человечки с длинными руками", "картинки людей как у Facebook", "плоские иллюстрации с маленькой головой"]
+en = ["flat people with long arms", "tiny head illustration", "big tech illustrations"]
+
+[[parts]]
+name = "long limbs"
+ru = "Длинные гнущиеся руки и ноги без локтей и деталей."
+en = "Long bendy arms and legs without elbows or detail."
+
+[[parts]]
+name = "small head"
+ru = "Голова заметно меньше, чем у живого человека. Лица почти нет."
+en = "A head much smaller than a real one, with hardly any face."
+
+[[parts]]
+name = "flat color"
+side = "below"
+ru = "Ровная заливка без теней. Кожа бывает синей или фиолетовой, чтобы человек был «любым»."
+en = "A solid fill without shading. Skin may be blue or purple so the person could be anyone."
+
+[[options]]
+name = "proportions"
+ru = "Чем длиннее руки и меньше голова, тем узнаваемее стиль."
+en = "The longer the arms and the smaller the head, the more recognizable the style."
+
+[[options]]
+name = "palette"
+ru = "Несколько ярких цветов из палитры бренда."
+en = "A few bright colors from the brand palette."
+
+[[options]]
+name = "origin"
+ru = "Систему Alegria студия Buck сделала для Facebook, работа началась в 2017 году. Потом её много копировали."
+en = "The studio Buck made the Alegria system for Facebook, starting in 2017. It was widely copied afterwards."
+
+[[options]]
+name = "best for"
+ru = "Пустые экраны, подсказки для новичков, статьи справки."
+en = "Empty screens, onboarding tips, help articles."
+
+[[options]]
+name = "risk"
+ru = "Стиль приелся: сайт выглядит как десятки других и кажется безликим."
+en = "People are tired of it: the site looks like dozens of others and feels faceless."
+
+[[knobs]]
+id = "head"
+ru = "Размер головы"
+en = "Head size"
+unit = "%"
+value = 50
+min = 30
+max = 120
+step = 5
+
+[[knobs]]
+id = "limbs"
+ru = "Длина рук и ног"
+en = "Limb length"
+unit = "%"
+value = 120
+min = 60
+max = 140
+step = 5
+
+[prompt]
+ru = "Нарисуй SVG-иллюстрацию в стиле Corporate Memphis: человек машет рукой, голова {head}% от обычной, руки и ноги {limbs}% от обычных, заливки flat color без теней, кожа фиолетовая. Используй цвета из палитры проекта, без градиентов."
+en = "Draw an SVG illustration in the Corporate Memphis style: a person waving, head at {head}% of normal size, arms and legs at {limbs}%, flat color fills with no shading, purple skin. Use the project palette, no gradients."
+
+[[confused]]
+name = "Memphis"
+ru = "Стиль 1980-х с узорами и рассыпанными фигурами. Людей в нём почти нет."
+en = "A 1980s style with patterns and scattered shapes and hardly any people."
+
+[[confused]]
+name = "flat design"
+ru = "Стиль всего интерфейса. Corporate Memphis — это только картинки."
+en = "A style for a whole interface. Corporate Memphis is only about pictures."
+
+[demo]
+plate = "plain"
+html = '''
+<svg class="art" viewBox="0 -22 320 232" aria-hidden="true">
+  <path d="M0-22h320v232H0z" fill="#fff3e0"/>
+  <circle cx="262" cy="150" r="46" fill="#ffd6a5"/>
+  <path d="M40 200q-34-40-8-92 34 40 20 92zM52 200q0-44 34-66 8 40-22 66z" fill="#2a9d8f" data-is="flat color"/>
+  <path d="M0 198h320v12H0z" fill="#264653"/>
+  <path class="skin leg back"/><path class="trousers thigh back"/>
+  <path class="skin leg front"/><path class="trousers thigh front"/>
+  <path class="skin arm still"/>
+  <g class="figure">
+    <path d="M-7 6v-22H7V6z" class="skinfill"/>
+    <path d="M-30 14q0-16 18-16h24q18 0 20 18l6 66h-62z" data-is="flat color" class="shirt"/>
+  </g>
+  <g class="skull" data-is="small head"><circle r="24" class="skinfill"/><path d="M-26 0a26 26 0 0 1 48-14q-14 12-30 8-2 8-10 12z" fill="#1d1b38"/></g>
+  <path class="skin arm wave" data-is="long limbs"/>
+</svg>
+<div class="row">
+  <button type="button" class="btn hello">[[Помахать|Wave]]</button>
+  <button type="button" class="btn ghost paint">[[Сменить цвета|Change colors]]</button>
+</div>
+'''
+css = '''
+--skin: #7b5cf0;
+--shirt: #ff7a59;
+.art { display: block; width: 100%; border-radius: 12px; }
+.skin, .trousers { fill: none; stroke: var(--skin); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+.trousers { stroke: #264fd8; stroke-width: 30; }
+.skinfill { fill: var(--skin); }
+.shirt { fill: var(--shirt); }
+.hot[data-is] { outline: none; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
+/* Кнопки справа, чтобы выноска от листа прошла слева от них */
+.row { justify-content: flex-end; margin: 12px 0 0 80px; }
+'''
+js = '''
+const line = (selector, points) => {
+  const [a, b, c] = points.map((point) => point.map(Math.round).join(" "));
+  demo.querySelector(selector).setAttribute("d", "M" + a + (c ? "Q" + b + " " + c : "L" + b));
+};
+let size = 1, reach = 1;
+const draw = (turn = 0) => {
+  const hip = 192 - 56 * reach, top = hip - 70, middle = 150;
+  const leg = (side, name) => {
+    const knee = [middle + side * 62 * reach, hip + 8], foot = [middle + side * 50 * reach, 190];
+    line(".leg." + name, [[middle + side * 12, hip], knee, foot]);
+    line(".thigh." + name, [[middle + side * 14, hip], [middle + side * 34 * reach, hip + 20 * reach]]);
+  };
+  leg(-1, "back");
+  leg(1, "front");
+  demo.querySelector(".figure").setAttribute("transform", "translate(" + middle + " " + top + ")");
+  demo.querySelector(".skull").setAttribute("transform", "translate(" + (middle + 4) + " " + (top - 12 - 20 * size) + ") scale(" + size + ")");
+  line(".still", [[middle - 22, top + 14], [middle - 80 * reach, top + 50 * reach], [middle - 34, hip - 6]]);
+  const angle = -0.75 + turn;
+  line(".wave", [[middle + 24, top + 14], [middle + 24 + 66 * reach, top + 40 * reach], [middle + 24 + (50 + 40 * Math.cos(angle)) * reach, top + 22 * reach + 62 * Math.sin(angle) * reach]]);
+};
+kit.run(demo.querySelector(".hello"), async () => {
+  if (kit.calm.matches) return draw(0.5);
+  for (let step = 0; step <= 60; step++) {
+    draw(Math.sin((step / 60) * Math.PI * 4) * 0.5);
+    await kit.wait(16);
+  }
+});
+const looks = [["#7b5cf0", "#ff7a59"], ["#2f8fd8", "#ffc145"], ["#ff8fab", "#2a9d8f"], ["#8d5a3b", "#c77dff"]];
+let look = 0;
+demo.querySelector(".paint").addEventListener("click", () => {
+  look = (look + 1) % looks.length;
+  demo.style.setProperty("--skin", looks[look][0]);
+  demo.style.setProperty("--shirt", looks[look][1]);
+});
+return (knobs) => { size = knobs.head / 100; reach = knobs.limbs / 100; draw(); };
+'''

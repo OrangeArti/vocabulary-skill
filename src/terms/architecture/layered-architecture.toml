@@ -1,0 +1,115 @@
+term = "Layered architecture"
+level = "advanced"
+kind = "standard"
+aliases = ["N-layer architecture"]
+sources = [
+  "https://martinfowler.com/bliki/PresentationDomainDataLayering.html",
+  "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier",
+]
+
+[what]
+ru = "Код делят на слои: экран, правила, хранение. Каждый слой обращается только вниз, поэтому менять их можно по одному."
+en = "Code is split into layers: screen, rules, storage. Each layer only calls downwards, so you can change them one at a time."
+
+[search]
+ru = ["отделить логику от экрана", "куда положить этот код", "не смешивать запросы к базе с кнопками", "слои приложения"]
+en = ["separate logic from the screen", "where should this code go", "keep database queries out of the buttons"]
+
+[[parts]]
+name = "presentation"
+ru = "Экран или API: показывает и принимает ввод. О базе не знает."
+en = "The screen or the API: shows things and takes input. Knows nothing about the database."
+
+[[parts]]
+name = "business logic"
+ru = "Правила: скидки, проверки, расчёты. Ещё говорят domain."
+en = "The rules: discounts, checks, calculations. Also called the domain layer."
+
+[[parts]]
+name = "data access"
+ru = "Читает и пишет в базу. Только этот слой знает, какая она."
+en = "Reads from and writes to the database. Only this layer knows which one it is."
+
+[[options]]
+name = "closed layers"
+ru = "Слой вызывает только соседа снизу. Строже и легче менять."
+en = "A layer calls only the one right below. Stricter and easier to change."
+
+[[options]]
+name = "open layers"
+ru = "Можно обратиться к любому слою ниже, минуя соседа. Быстрее, но связей больше."
+en = "A layer may call any layer below and skip its neighbor. Faster, but with more ties."
+
+[[options]]
+name = "one direction"
+ru = "Нижний слой не вызывает верхний. Иначе их уже не поменять по отдельности."
+en = "A lower layer never calls an upper one. Otherwise they can no longer be changed separately."
+
+[prompt]
+ru = "Раздели код на три слоя: presentation, business logic, data access. Слой вызывает только соседа снизу. Запросы к базе держи только в data access, расчёт скидок — в business logic, в компонентах экрана не должно быть ни того ни другого."
+en = "Split the code into three layers: presentation, business logic, data access. A layer calls only the one right below. Keep database queries in data access only and discount rules in business logic; screen components must contain neither."
+
+[[confused]]
+name = "tier"
+ru = "Уровень — отдельная машина. Три слоя могут работать и на одном сервере."
+en = "A tier is a separate machine. Three layers can run on a single server."
+
+[[confused]]
+name = "MVC"
+ru = "Делит на части в основном сам экран: данные, вид и управление."
+en = "Mostly splits the screen itself: data, view and control."
+
+[[confused]]
+name = "microservices"
+ru = "Делят приложение по задачам: каталог, заказы. Слои делят каждую задачу по роли кода."
+en = "Split an app by task: catalog, orders. Layers split each task by the role of the code."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="stairs">
+    <div class="layer"><div class="node" data-is="presentation">[[Экран|Screen]]</div></div>
+    <div class="layer"><span class="end" data-is="business logic"></span><div class="node" data-is="business logic">[[Правила|Rules]]</div></div>
+    <div class="layer"><span class="end" data-is="data access"></span><div class="node" data-is="data access">[[Хранение|Storage]]</div></div>
+  </div>
+  <p class="note" role="status">[[Что нужно поменять?|What do you want to change?]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost" data-layer="0">[[Цвет кнопки|Button color]]</button>
+    <button type="button" class="btn ghost" data-layer="1">[[Скидку|A discount]]</button>
+    <button type="button" class="btn ghost" data-layer="2">[[Базу|The database]]</button>
+    <button type="button" class="btn order">[[Показать путь заказа|Follow an order]]</button>
+  </div>
+</div>
+'''
+css = '''
+.stairs { display: grid; gap: 6px; }
+.layer { position: relative; }
+.layer:nth-child(1) { width: 60%; }
+.layer:nth-child(2) { width: 80%; }
+.node { padding: 12px 16px; text-align: left; }
+.node.change { background: var(--point); }
+.end { position: absolute; right: 0; top: 0; width: 32px; height: 100%; pointer-events: none; }
+.end.hot { outline: none; }
+/* Справа проходит выноска data access */
+.note, .row { padding-right: 24px; }
+.btn { padding: 0 10px; }
+'''
+js = '''
+const nodes = [...demo.querySelectorAll(".node")];
+const note = demo.querySelector(".note");
+const mark = (index) => nodes.forEach((node, i) => node.classList.toggle("change", i === index));
+for (const button of demo.querySelectorAll("[data-layer]")) button.addEventListener("click", () => {
+  mark(Number(button.dataset.layer));
+  kit.say(note, "Меняем один слой, остальные не трогаем", "One layer changes, the others stay as they are");
+});
+kit.run(demo.querySelector(".order"), async () => {
+  const [screen, rules, storage] = nodes;
+  mark();
+  kit.say(note, "Каждый слой просит соседа снизу", "Each layer asks the one below");
+  await kit.send(screen, rules, "купить", "buy");
+  await kit.send(rules, storage, "−10%, запиши", "−10%, save");
+  await kit.send(storage, rules, "записано", "saved");
+  await kit.send(rules, screen, "готово", "done");
+  kit.say(note, "Экран получил ответ и не знает о базе", "The screen got its answer and knows nothing of the database");
+});
+'''

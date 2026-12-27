@@ -1,0 +1,123 @@
+term = "Z-index"
+level = "base"
+kind = "standard"
+aliases = ["stack order", "layer order"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/z-index",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context",
+]
+
+[what]
+ru = "Число, которое решает, кто лежит сверху, когда элементы перекрываются. Больше число — выше слой."
+en = "A number that decides which element is on top when they overlap. The larger the number, the higher the layer."
+
+[search]
+ru = ["меню прячется под картинкой", "вывести элемент поверх остальных", "какой слой выше", "перекрывает другой элемент"]
+en = ["menu hidden behind an image", "bring to front"]
+
+[[parts]]
+name = "front layer"
+side = "above"
+ru = "Верхний слой. Виден целиком и получает нажатия."
+en = "The upper layer. Fully visible, and it gets the clicks."
+
+[[parts]]
+name = "overlap"
+side = "below"
+ru = "Место, где элементы накладываются. Только здесь z-index и заметен."
+en = "The area where elements overlap. The only place z-index shows."
+
+[[parts]]
+name = "back layer"
+side = "above"
+ru = "Нижний слой. Часть его закрыта."
+en = "The lower layer. Part of it is covered."
+
+[[options]]
+name = "auto"
+ru = "По умолчанию. Выше тот, кто позже в HTML."
+en = "The default. The one later in the HTML is on top."
+
+[[options]]
+name = "1, 10, 100"
+ru = "Целое число без единиц. Удобно завести шкалу: меню 10, окно 100."
+en = "A whole number with no unit. A scale helps: menu 10, dialog 100."
+
+[[options]]
+name = "-1"
+ru = "Можно и меньше нуля: элемент уходит под содержимое."
+en = "It can go below zero: the element slips under the content."
+
+[[options]]
+name = "position"
+ru = "Без position работает только внутри flexbox и grid. В остальных случаях нужен, например, `position: relative`."
+en = "Without position it works only inside flexbox and grid. Elsewhere you need, say, `position: relative`."
+
+[[options]]
+name = "stacking context"
+ru = "Группа слоёв. Элемент не выйдет выше своей группы, даже с `z-index: 9999`."
+en = "A group of layers. An element cannot rise above its group, even with `z-index: 9999`."
+
+[[knobs]]
+id = "menu"
+ru = "Меню"
+en = "Menu"
+value = 2
+min = 0
+max = 5
+
+[[knobs]]
+id = "photo"
+ru = "Фото"
+en = "Photo"
+value = 1
+min = 0
+max = 5
+
+[prompt]
+ru = "Настрой порядок слоёв: у меню z-index {menu}, у фото z-index {photo}. Если меню всё равно оказывается под фото, найди родителя, который создаёт отдельный stacking context."
+en = "Set the layer order: z-index {menu} for the menu, z-index {photo} for the photo. If the menu still ends up under the photo, find the parent that creates its own stacking context."
+
+[[confused]]
+name = "top layer"
+ru = "Особый слой браузера для модальных окон `dialog` и popover. Он выше любого z-index."
+en = "A special browser layer for modal `dialog` windows and popover. It sits above any z-index."
+
+[[confused]]
+name = "elevation"
+ru = "Ощущение высоты за счёт тени. На порядок слоёв не влияет."
+en = "A sense of height made with a shadow. It does not change the layer order."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="layer photo" data-is="back layer"><span class="pic"></span><p>[[Фото|Photo]]: <b></b></p></div>
+  <div class="layer menu" data-is="front layer"><p>[[Меню|Menu]]: <b></b></p><span class="line"></span><span class="line"></span><span class="line"></span></div>
+  <span class="cross" data-is="overlap"></span>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.scene { position: relative; isolation: isolate; height: 164px; }
+.layer { position: absolute; display: grid; align-content: start; gap: 10px; padding: 12px; border-radius: 8px; color: var(--ink); box-shadow: 0 0 0 2px var(--ink); font-weight: 600; }
+.photo { inset: 44px 36% 0 0; background: #c9d4fb; }
+.menu { inset: 0 0 48px 44%; background: #fff; }
+.photo .pic { height: 48px; }
+.cross { position: absolute; z-index: 9; inset: 44px 36% 48px 44%; border: 2px dashed var(--ink); pointer-events: none; }
+.note { width: 52%; min-height: 48px; margin-top: 8px; }
+'''
+js = '''
+const [photo, menu] = demo.querySelectorAll(".layer");
+const note = demo.querySelector(".note");
+return (knobs) => {
+  menu.style.zIndex = menu.querySelector("b").textContent = knobs.menu;
+  photo.style.zIndex = photo.querySelector("b").textContent = knobs.photo;
+  // При равных числах выше тот, кто позже в HTML, то есть меню
+  const menuWins = knobs.menu >= knobs.photo;
+  menu.dataset.is = menuWins ? "front layer" : "back layer";
+  photo.dataset.is = menuWins ? "back layer" : "front layer";
+  if (knobs.menu === knobs.photo) kit.say(note, "Поровну: меню позже в HTML", "A tie: the menu is later in HTML");
+  else if (menuWins) kit.say(note, "Меню сверху", "The menu is on top");
+  else kit.say(note, "Фото сверху", "The photo is on top");
+};
+'''

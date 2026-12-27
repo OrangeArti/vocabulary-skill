@@ -1,0 +1,138 @@
+term = "Replication"
+level = "advanced"
+kind = "standard"
+aliases = ["database replication"]
+sources = [
+  "https://www.postgresql.org/docs/current/high-availability.html",
+  "https://www.postgresql.org/docs/current/warm-standby.html",
+]
+
+[what]
+ru = "База держит свои копии на других серверах и сама их обновляет. Пишут в главную, читать можно из копий."
+en = "A database keeps copies of itself on other servers and updates them. You write to the main one and may read from the copies."
+
+[search]
+ru = ["копия базы на другом сервере", "база не справляется с чтением", "сохранил, а на странице старое", "запасная база"]
+en = ["read replica", "copy of the database on another server", "database cannot keep up with reads", "saved but the page shows old data"]
+
+[[parts]]
+name = "primary"
+ru = "Главная база. Все изменения идут сюда."
+en = "The main database. All changes go here."
+
+[[parts]]
+name = "replica"
+ru = "Копия только для чтения. В PostgreSQL такая называется hot standby."
+en = "A read-only copy. PostgreSQL calls it a hot standby."
+
+[[parts]]
+name = "replication lag"
+ru = "Отставание: сколько изменений ещё не дошло до копии. Измеряют временем или объёмом журнала изменений."
+en = "How far a copy is behind: changes that have not reached it yet. Measured in time or in the size of the change log."
+
+[[options]]
+name = "asynchronous"
+ru = "Главная база не ждёт копий. Быстро, но при аварии последние записи могут пропасть. В PostgreSQL так по умолчанию."
+en = "The primary does not wait for the copies. Fast, but the last writes can be lost in a crash. The PostgreSQL default."
+
+[[options]]
+name = "synchronous"
+ru = "Запись считается сохранённой, только когда её подтвердила копия. Надёжнее, но медленнее."
+en = "A write counts as saved only after a copy confirms it. Safer but slower."
+
+[[options]]
+name = "failover"
+ru = "Главная база упала — её место занимает одна из копий."
+en = "The primary goes down and one of the copies takes its place."
+
+[[options]]
+name = "read your writes"
+ru = "Правило: человек сразу видит то, что сам сохранил. Простой способ: после записи читать из primary."
+en = "A rule: people see what they have just saved. The simple way: read from the primary after a write."
+
+[[knobs]]
+id = "lag"
+ru = "Задержка копии"
+en = "Delay of the copy"
+unit = "ms"
+value = 1500
+min = 500
+max = 4000
+step = 500
+
+[prompt]
+ru = "Отчёты и списки читай из replica, а записывай в primary. Сразу после сохранения показывай человеку данные из primary. Если replication lag больше {lag} ms, пришли предупреждение."
+en = "Read reports and lists from the replica and write to the primary. Right after a save, show the user data from the primary. Send an alert if replication lag exceeds {lag} ms."
+
+[[confused]]
+name = "backup"
+ru = "Копия на момент в прошлом. Replica повторяет всё сразу, и случайное удаление тоже, поэтому backup она не заменяет."
+en = "A copy from a moment in the past. A replica repeats everything at once, accidental deletes too, so it does not replace a backup."
+
+[[confused]]
+name = "sharding"
+ru = "Делит данные между серверами по частям. При replication на каждом сервере лежит всё."
+en = "Splits the data between servers. With replication every server holds all of it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="top-row">
+    <div class="node primary" data-is="primary">[[Главная|Main]]<b></b></div>
+    <p class="lag" data-is="replication lag">[[Отстаёт на|Behind by]]<br><b></b></p>
+  </div>
+  <p class="note" role="status">[[Запишите и сразу прочитайте|Write, then read right away]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost write">[[Записать|Write]]</button>
+    <button type="button" class="btn ghost read">[[Прочитать|Read]]</button>
+  </div>
+  <div class="net">
+    <div class="node copy" data-is="replica">[[Копия 1|Copy 1]]<b></b></div>
+    <div class="node copy">[[Копия 2|Copy 2]]<b></b></div>
+  </div>
+</div>
+'''
+css = '''
+.top-row { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; align-items: center; text-align: center; }
+.node b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.node { flex: 1; }
+.lag { padding-top: 5px; line-height: 1.2; }
+.lag b { font-size: 1.25rem; }
+.old { background: #ffd9d2; }
+.note { min-height: 48px; }
+'''
+js = '''
+const primary = demo.querySelector(".primary");
+const copies = [...demo.querySelectorAll(".copy")];
+const note = demo.querySelector(".note");
+let lag = 0, value = 10;
+const held = copies.map(() => value);
+const draw = () => {
+  primary.lastElementChild.textContent = value;
+  copies.forEach((copy, index) => {
+    copy.lastElementChild.textContent = held[index];
+    copy.classList.toggle("old", held[index] < value);
+  });
+  demo.querySelector(".lag b").textContent = value - held[0];
+};
+demo.querySelector(".write").addEventListener("click", () => {
+  const sent = ++value;
+  draw();
+  kit.say(note, "В главной уже " + sent + ", копии ещё не знают", "The main one has " + sent + ", the copies do not know yet");
+  copies.forEach(async (copy, index) => {
+    await kit.wait(lag);
+    await kit.send(primary, copy, String(sent));
+    held[index] = Math.max(held[index], sent);
+    draw();
+  });
+});
+kit.run(demo.querySelector(".read"), async () => {
+  const got = held[0];
+  const fresh = got === value;
+  await kit.send(copies[0], note, String(got), undefined, fresh ? "" : "bad");
+  if (fresh) kit.say(note, "Копия ответила " + got + ", данные свежие", "The copy says " + got + ", the data is fresh");
+  else kit.say(note, "Копия ответила " + got + ", это уже устарело", "The copy says " + got + ", which is out of date");
+});
+draw();
+return (knobs) => { lag = knobs.lag; };
+'''

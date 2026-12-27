@@ -1,0 +1,109 @@
+term = "Derived state"
+level = "advanced"
+kind = "standard"
+aliases = ["computed value", "computed property"]
+sources = ["https://react.dev/learn/choosing-the-state-structure", "https://vuejs.org/guide/essentials/computed.html"]
+
+[what]
+ru = "Значение, которое не хранят, а вычисляют из state: сумма, число найденных. Поэтому оно никогда не устаревает."
+en = "A value you do not store but work out from state: a total, a number of results. That is why it never goes out of date."
+
+[search]
+ru = ["сумма не обновилась", "цифры в разных местах не совпадают", "посчитать из других данных", "не хранить лишнее"]
+en = ["total did not update", "numbers do not match", "calculate from other data"]
+
+[[parts]]
+name = "state"
+ru = "То, что нельзя вычислить: сколько чего выбрал человек."
+en = "What cannot be calculated: how many of each the user chose."
+
+[[parts]]
+name = "derived value"
+side = "below"
+ru = "Сумма. Считается заново при каждом изменении state."
+en = "The total. It is calculated again on every state change."
+
+[[parts]]
+name = "stored copy"
+side = "below"
+ru = "Та же сумма, но записанная отдельно. Забыли обновить — она врёт."
+en = "The same total saved separately. Forget to update it and it is wrong."
+
+[[options]]
+name = "total, count"
+ru = "Суммы и количества: `items.length`, стоимость корзины."
+en = "Sums and counts: `items.length`, the cart total."
+
+[[options]]
+name = "filtered list"
+ru = "Список после поиска или фильтра. Хранят полный список и сам фильтр."
+en = "A list after search or a filter. You store the full list and the filter itself."
+
+[[options]]
+name = "flag"
+ru = "Да или нет из других данных: `isValid`, `isEmpty`."
+en = "Yes or no worked out from other data: `isValid`, `isEmpty`."
+
+[[options]]
+name = "computed"
+ru = "Так это называется во Vue. В React просто считают в теле компонента, а долгий расчёт оборачивают в `useMemo`."
+en = "The Vue name for it. In React you calculate in the component body and wrap slow work in `useMemo`."
+
+[prompt]
+ru = "Сделай сумму корзины и число товаров derived state: вычисляй их из списка товаров при каждой перерисовке. Отдельный state для суммы и useEffect, который его обновляет, убери."
+en = "Make the cart total and item count derived state: calculate them from the item list on every redraw. Remove the separate total state and the useEffect that updates it."
+
+[[confused]]
+name = "state"
+ru = "Исходные данные. Если значение можно посчитать из них, в state его не кладут."
+en = "The source data. If a value can be calculated from it, do not put that value in state."
+
+[[confused]]
+name = "memoization"
+ru = "Запоминает результат, чтобы не считать дважды. Нужна, только если расчёт долгий."
+en = "Remembers a result so it is not calculated twice. Needed only when the calculation is slow."
+
+[demo]
+html = '''
+<div class="panel" data-is="state">
+  <div class="goods"><span>[[Чай|Tea]], 200</span><button type="button" class="btn" data-at="0" data-by="-1"><span aria-hidden="true">−</span><span class="hidden">[[Меньше чая|Less tea]]</span></button><b class="amount">2</b><button type="button" class="btn" data-at="0" data-by="1"><span aria-hidden="true">+</span><span class="hidden">[[Больше чая|More tea]]</span></button></div>
+  <div class="goods"><span>[[Кофе|Coffee]], 300</span><button type="button" class="btn" data-at="1" data-by="-1"><span aria-hidden="true">−</span><span class="hidden">[[Меньше кофе|Less coffee]]</span></button><b class="amount">1</b><button type="button" class="btn" data-at="1" data-by="1"><span aria-hidden="true">+</span><span class="hidden">[[Больше кофе|More coffee]]</span></button></div>
+</div>
+<div class="sums">
+  <div class="sum" data-is="derived value"><span>[[Вычислено|Calculated]]</span><b class="total"></b></div>
+  <div class="sum" data-is="stored copy"><span>[[Записано|Saved]]</span><b class="copy-value">500</b><button type="button" class="btn ghost save">[[Обновить|Update]]</button></div>
+</div>
+'''
+css = '''
+.panel { display: grid; gap: 8px; padding: 12px; }
+.goods { display: grid; grid-template-columns: 1fr 32px 24px 32px; align-items: center; gap: 4px; text-align: center; }
+.goods span:first-child { text-align: left; }
+.goods .btn { min-height: 32px; padding: 0; }
+.sums { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 8px; margin-top: 12px; }
+.sum { display: grid; justify-items: center; padding: 8px; border-radius: 10px; }
+.sum > b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stale > b { color: #ffb4a8; text-decoration: line-through 3px; }
+.save { margin-top: 4px; }
+'''
+js = '''
+const amounts = [2, 1];
+const saved = demo.querySelector(".copy-value");
+const total = demo.querySelector(".total");
+const draw = () => {
+  demo.querySelectorAll(".amount").forEach((place, at) => { place.textContent = amounts[at]; });
+  total.textContent = amounts[0] * 200 + amounts[1] * 300;
+  saved.parentElement.classList.toggle("stale", saved.textContent !== total.textContent);
+};
+for (const button of demo.querySelectorAll("[data-at]")) {
+  button.addEventListener("click", () => {
+    const { at, by } = button.dataset;
+    amounts[at] = Math.min(9, Math.max(0, amounts[at] + Number(by)));
+    draw();
+  });
+}
+demo.querySelector(".save").addEventListener("click", () => {
+  saved.textContent = total.textContent;
+  draw();
+});
+draw();
+'''

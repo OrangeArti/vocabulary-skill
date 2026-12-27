@@ -1,0 +1,143 @@
+term = "Popover"
+level = "base"
+kind = "standard"
+aliases = ["popup", "flyout"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+  "https://www.radix-ui.com/primitives/docs/components/popover",
+]
+
+[what]
+ru = "Окошко возле кнопки, которое открывается по нажатию. Внутри может быть что угодно: поля, настройки, кнопки."
+en = "A small window next to a button that opens on click. It can hold anything: fields, settings, buttons."
+
+[search]
+ru = ["окошко возле кнопки", "всплывашка с настройками", "маленькое окно со стрелкой", "попап у кнопки"]
+en = ["small window next to a button", "bubble with settings", "popup with an arrow"]
+
+[[parts]]
+name = "trigger"
+ru = "Кнопка, которая открывает и закрывает окошко."
+en = "The button that opens and closes the window."
+
+[[parts]]
+name = "arrow"
+side = "below"
+ru = "Стрелка. Показывает, к чему относится окошко."
+en = "The arrow. It shows what the window belongs to."
+
+[[parts]]
+name = "popover"
+side = "below"
+ru = "Само окошко. В Radix — content."
+en = "The window itself. Radix calls it content."
+
+[[options]]
+name = "side"
+ru = "С какой стороны от кнопки: `top`, `right`, `bottom`, `left`."
+en = "Which side of the button: `top`, `right`, `bottom`, `left`."
+
+[[options]]
+name = "side offset"
+ru = "Расстояние до кнопки, например от 4 до 12 px."
+en = "The distance to the button, for example 4 to 12 px."
+
+[[options]]
+name = "flip"
+ru = "Если с нужной стороны нет места, окошко открывается с другой."
+en = "If there is no room on one side, the window opens on the other."
+
+[[options]]
+name = "light dismiss"
+ru = "Закрывается нажатием мимо и клавишей Escape."
+en = "Closes on a click outside and on the Escape key."
+
+[[options]]
+name = "popover=\"auto\""
+ru = "Атрибут HTML: браузер сам показывает окошко поверх страницы и закрывает нажатием мимо. Место у кнопки задают отдельно, в CSS."
+en = "An HTML attribute: the browser puts the window on top of the page and closes it on a click outside. Its place by the button is set separately, in CSS."
+
+[[knobs]]
+id = "side"
+ru = "Сторона"
+en = "Side"
+choices = ["bottom", "top"]
+
+[[knobs]]
+id = "offset"
+ru = "Отступ"
+en = "Side offset"
+unit = "px"
+value = 12
+min = 8
+max = 32
+
+[prompt]
+ru = "Добавь к кнопке «Фильтры» popover: side {side}, отступ {offset} px, со стрелкой. Внутри чекбоксы и кнопка «Применить». Закрывается нажатием мимо и по Escape. Если не помещается, открывается с другой стороны. Используй атрибут popover и CSS anchor positioning."
+en = "Add a popover to the “Filters” button: side {side}, offset {offset} px, with an arrow. Inside: checkboxes and an “Apply” button. A click outside and Escape close it. If it does not fit, open it on the other side. Use the popover attribute and CSS anchor positioning."
+
+[[confused]]
+name = "tooltip"
+ru = "Короткая подсказка по наведению. Нажимать внутри неё нечего."
+en = "A short hint on hover. There is nothing to click inside it."
+
+[[confused]]
+name = "dropdown menu"
+ru = "Тоже открывается от кнопки, но внутри только список действий."
+en = "Also opens from a button, but holds only a list of actions."
+
+[[confused]]
+name = "modal"
+ru = "Встаёт по центру и блокирует страницу."
+en = "Sits in the center and blocks the page."
+
+[demo]
+html = '''
+<div class="stack">
+  <div class="bubble" role="dialog" id="popover-box" aria-label="Popover" data-is="popover">
+    <span class="arrow" data-is="arrow"></span>
+    <label>[[В наличии|In stock]] <input type="checkbox" checked></label>
+    <label>[[Со скидкой|On sale]] <input type="checkbox"></label>
+    <button type="button" class="btn">[[Готово|Done]]</button>
+  </div>
+  <button type="button" class="btn ghost" data-is="trigger" aria-expanded="true" aria-controls="popover-box">[[Фильтры|Filters]]: <span class="count">1</span></button>
+</div>
+'''
+css = '''
+isolation: isolate;
+.stack { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 200px; }
+/* Кнопка стоит в разметке последней, а на экране сверху */
+&[data-side="bottom"] .stack { flex-direction: column-reverse; reading-flow: flex-visual; }
+.bubble { position: relative; display: grid; gap: 4px; width: 232px; margin: var(--offset) 0; padding: 12px; border-radius: 12px; background: #fff; color: var(--ink); }
+.arrow { position: absolute; left: calc(50% - 10px); bottom: -10px; width: 20px; height: 11px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+&[data-side="bottom"] .arrow { top: -10px; bottom: auto; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.arrow.hot { background: var(--point); outline: none; }
+label { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--visual); }
+.bubble .btn { justify-self: end; padding: 0 10px; }
+.bubble :focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const bubble = demo.querySelector(".bubble");
+const trigger = demo.querySelector(".ghost");
+const show = (open) => {
+  bubble.hidden = !open;
+  trigger.setAttribute("aria-expanded", open);
+};
+const close = () => {
+  if (bubble.hidden) return;
+  show(false);
+  trigger.focus();
+};
+trigger.addEventListener("click", () => show(bubble.hidden));
+bubble.querySelector("button").addEventListener("click", close);
+bubble.addEventListener("change", () => {
+  demo.querySelector(".count").textContent = bubble.querySelectorAll(":checked").length;
+});
+demo.addEventListener("click", (event) => { if (!event.target.closest(".bubble, .btn")) show(false); });
+demo.addEventListener("keydown", (event) => event.key === "Escape" && close());
+return (knobs) => {
+  demo.dataset.side = knobs.side;
+  demo.style.setProperty("--offset", knobs.offset + "px");
+};
+'''

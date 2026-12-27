@@ -1,0 +1,109 @@
+term = "Visual hierarchy"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+  "https://www.nngroup.com/articles/principles-visual-design/",
+]
+
+[what]
+ru = "Порядок, в котором глаз замечает части экрана. Главное крупнее и ярче, второстепенное тише."
+en = "The order in which the eye notices parts of a screen. The main thing is bigger and bolder, the rest is quieter."
+
+[search]
+ru = ["что главное на странице", "всё одинаковое, взгляду не за что зацепиться", "выделить важное", "порядок внимания"]
+en = ["make the important part stand out", "everything looks the same", "where the eye goes first"]
+
+[[parts]]
+name = "primary"
+side = "above"
+ru = "Первое, что видно. На экране такое место обычно одно."
+en = "The first thing you see. A screen usually has one such spot."
+
+[[parts]]
+name = "secondary"
+side = "below"
+ru = "Второй взгляд: то, что помогает принять решение."
+en = "The second look: details that help you decide."
+
+[[parts]]
+name = "tertiary"
+side = "below"
+ru = "Подробности для тех, кто уже заинтересовался."
+en = "Details for people who are already interested."
+
+[[options]]
+name = "size"
+ru = "Самый заметный приём. Хватает двух или трёх размеров, больше уже путает."
+en = "The most noticeable tool. Two or three sizes are enough, more gets confusing."
+
+[[options]]
+name = "weight"
+ru = "Жирность: `700` против `400`. Работает и без смены размера."
+en = "Boldness: `700` against `400`. Works even at the same size."
+
+[[options]]
+name = "color"
+ru = "Важное контрастнее, вторичное приглушено, но читается: не ниже 4.5:1."
+en = "Important text has more contrast, minor text is muted but still readable: 4.5:1 or higher."
+
+[[options]]
+name = "spacing"
+ru = "Воздух вокруг выделяет элемент и отделяет группы друг от друга."
+en = "Empty space around an element makes it stand out and separates groups."
+
+[prompt]
+ru = "Выстрой visual hierarchy: один primary элемент на экран, крупный и жирный; secondary средний; tertiary мелкий и приглушённый, контраст не ниже 4.5:1. Не больше трёх размеров текста."
+en = "Set up a visual hierarchy: one primary element per screen, large and bold; secondary at medium size; tertiary small and muted, contrast at least 4.5:1. No more than three text sizes."
+
+[[confused]]
+name = "heading levels"
+ru = "Теги `h1`–`h6` описывают строение текста для программ. Как они выглядят, решают отдельно."
+en = "The `h1`–`h6` tags describe structure for software. How they look is a separate choice."
+
+[[confused]]
+name = "information architecture"
+ru = "Как разложено содержание по страницам и меню, а не вид одного экрана."
+en = "How content is split across pages and menus, not how one screen looks."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="tools">
+    <button type="button" class="btn ghost" data-tool="size">[[Размер|Size]]</button>
+    <button type="button" class="btn ghost" data-tool="weight">[[Жирность|Weight]]</button>
+    <button type="button" class="btn ghost" data-tool="tone">[[Цвет|Color]]</button>
+    <button type="button" class="btn ghost" data-tool="space">[[Отступы|Spacing]]</button>
+  </div>
+  <div class="panel size weight tone space">
+    <p class="first" data-is="primary">[[Концерт в парке|Concert in the park]]</p>
+    <div class="under">
+      <p class="second" data-is="secondary">[[12 июля, 19:00|July 12, 7 pm]]</p>
+      <p class="third" data-is="tertiary">[[Вход с Садовой, детям бесплатно|Garden Street gate, free for kids]]</p>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.panel p { line-height: 1.3; }
+.under p { padding-bottom: 6px; }
+.under { display: grid; grid-template-columns: 1fr 1fr; }
+.size .first { font-size: 1.75rem; line-height: 1.15; }
+.size .second { font-size: 1.125rem; }
+.size .third { font-size: 0.875rem; }
+.weight .first { font-weight: 800; }
+.weight .second { font-weight: 600; }
+.tone .second { color: var(--plate); }
+.tone .third { color: var(--muted); }
+.space .under { gap: 16px; margin-top: 16px; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tools .btn { border-color: #fff; background: none; color: #fff; }
+.tools [aria-pressed="true"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const panel = demo.querySelector(".panel");
+for (const button of demo.querySelectorAll("button")) {
+  button.setAttribute("aria-pressed", "true");
+  button.addEventListener("click", () => button.setAttribute("aria-pressed", panel.classList.toggle(button.dataset.tool)));
+}
+'''

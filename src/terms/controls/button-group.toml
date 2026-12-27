@@ -1,0 +1,131 @@
+term = "Button group"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role",
+  "https://m3.material.io/components/button-groups/overview",
+]
+
+[what]
+ru = "Несколько кнопок об одном и том же, собранных вместе. Каждая сразу делает своё действие."
+en = "A few related buttons kept together. Each one does its own action right away."
+
+[search]
+ru = ["кнопки слиплись в одну", "ряд кнопок вместе", "кнопки плюс и минус рядом"]
+en = ["buttons stuck together", "row of related buttons", "joined buttons"]
+
+[[parts]]
+name = "group"
+ru = "Общая рамка. Показывает, что кнопки про одно."
+en = "The shared outline. It says these buttons belong together."
+
+[[parts]]
+name = "button"
+ru = "Обычная кнопка внутри группы."
+en = "A regular button inside the group."
+
+[[parts]]
+name = "gap"
+ru = "Промежуток. При 0 кнопки слипаются, а соседние углы становятся прямыми."
+en = "The space between. At 0 the buttons join and the corners between them become square."
+
+[[options]]
+name = "attached"
+ru = "Кнопки вплотную, рамка общая. Скруглены только крайние углы."
+en = "Buttons touch and share a border. Only the outer corners are round."
+
+[[options]]
+name = "spaced"
+ru = "Кнопки с промежутком, например 8 px."
+en = "Buttons with a gap, 8 px for example."
+
+[[options]]
+name = "vertical"
+ru = "Столбец вместо ряда. Удобно на узком экране."
+en = "A column instead of a row. Handy on a narrow screen."
+
+[[options]]
+name = "split button"
+ru = "Две слитые кнопки: главное действие и стрелка с другими вариантами."
+en = "Two joined buttons: the main action and an arrow with more choices."
+
+[[options]]
+name = 'role="group"'
+ru = "Сообщает экранному диктору, что кнопки связаны. Группе нужно имя."
+en = "Tells screen readers the buttons are related. The group needs a name."
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 0
+min = 0
+max = 12
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Corner radius"
+unit = "px"
+value = 10
+min = 0
+max = 20
+
+[prompt]
+ru = "Собери button group из трёх кнопок «Меньше», «Сброс», «Больше»: gap {gap} px, border-radius {radius} px. Если gap равен 0, скругли только внешние углы и сделай границу между кнопками общей."
+en = "Build a button group with three buttons, “Smaller”, “Reset” and “Larger”: gap {gap} px, border-radius {radius} px. When the gap is 0, round only the outer corners and share the border between buttons."
+
+[[confused]]
+name = "segmented control"
+ru = "Выбирает один вариант, и он остаётся подсвеченным. В button group кнопки обычно просто срабатывают. В Material Design 3 так называют оба элемента."
+en = "Picks one option that stays highlighted. Buttons in a group usually just run. Material Design 3 uses this name for both."
+
+[[confused]]
+name = "toolbar"
+ru = "Панель побольше: много инструментов, часто из нескольких групп."
+en = "A bigger strip with many tools, often made of several groups."
+
+[demo]
+html = '''
+<span class="hidden" id="button-group-name">[[Размер квадрата|Square size]]</span>
+<div class="spread">
+  <div class="frame" data-is="group">
+    <div class="group" role="group" aria-labelledby="button-group-name">
+      <button type="button" data-by="-0.2" data-is="button"><span aria-hidden="true">−</span><span class="hidden">[[Меньше|Smaller]]</span></button>
+      <button type="button" data-by="0">[[Сброс|Reset]]<span class="gap" data-is="gap"></span></button>
+      <button type="button" data-by="0.2"><span aria-hidden="true">+</span><span class="hidden">[[Больше|Larger]]</span></button>
+    </div>
+  </div>
+  <div class="view"><span class="shape"></span></div>
+</div>
+'''
+css = '''
+.spread { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.frame { padding: 8px; border-radius: 12px; background: rgb(255 255 255 / 0.25); }
+.group { display: flex; gap: var(--gap); }
+.view { display: grid; flex: 0 1 88px; place-items: center; }
+.shape { width: 28px; height: 28px; border-radius: 6px; background: #fff; transition: scale 0.2s; }
+button { position: relative; min-width: 40px; min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--r); background: #fff; color: var(--ink); font-weight: 600; }
+button:hover { background: #dfe5f3; }
+.joined button + button { margin-left: -1px; }
+.joined button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.joined button:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.gap { position: absolute; top: 0; bottom: 0; left: 100%; width: max(1px, var(--gap)); }
+@media (prefers-reduced-motion: reduce) { .shape { transition: none; } }
+'''
+js = '''
+const shape = demo.querySelector(".shape");
+let size = 1;
+demo.querySelector(".group").addEventListener("click", (event) => {
+  const by = event.target.closest("button")?.dataset.by;
+  if (!by) return;
+  size = by === "0" ? 1 : Math.min(1.6, Math.max(0.4, size + Number(by)));
+  shape.style.scale = size;
+});
+return (knobs) => {
+  demo.style.setProperty("--gap", knobs.gap + "px");
+  demo.style.setProperty("--r", knobs.radius + "px");
+  demo.querySelector(".group").classList.toggle("joined", knobs.gap === 0);
+};
+'''

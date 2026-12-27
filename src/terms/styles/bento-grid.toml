@@ -1,0 +1,156 @@
+term = "Bento grid"
+level = "base"
+kind = "trend"
+aliases = ["bento layout", "bento box design"]
+sources = [
+  "https://www.freecodecamp.org/news/bento-grids-in-web-design/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
+  "https://bentogrids.com/",
+]
+
+[what]
+ru = "Раскладка из плиток разного размера, плотно сложенных в прямоугольник, как еда в коробке бэнто."
+en = "A layout of tiles in different sizes packed into one rectangle, like food in a bento box."
+
+[search]
+ru = [
+  "плитки разного размера",
+  "сетка карточек как у Apple",
+  "блоки как в коробке для еды",
+  "одна большая плитка и маленькие вокруг",
+]
+en = ["tiles of different sizes", "Apple style feature grid", "one big card with small ones around"]
+
+[[parts]]
+name = "hero tile"
+ru = "Самая большая плитка. В ней главное."
+en = "The largest tile. It holds the main point."
+
+[[parts]]
+name = "gap"
+ru = "Промежуток. Он одинаковый между всеми плитками."
+en = "The space between tiles, the same everywhere."
+
+[[parts]]
+name = "tile"
+ru = "Одна плитка — одна мысль: число, картинка или короткая фраза."
+en = "One tile, one idea: a number, a picture or a short phrase."
+
+[[options]]
+name = "span"
+ru = "Сколько колонок и рядов занимает плитка: `grid-column: span 2`."
+en = "How many columns and rows a tile takes: `grid-column: span 2`."
+
+[[options]]
+name = "gap"
+ru = "Промежуток в px, часто от `12px` до `24px`."
+en = "The space in px, often `12px` to `24px`."
+
+[[options]]
+name = "radius"
+ru = "Скругление плиток. Берут одно на все, часто крупное: `16px` и больше."
+en = "How round the tiles are. One value for all, often large: `16px` or more."
+
+[[options]]
+name = "mobile"
+ru = "На телефоне плитки встают в один или два столбца. Первой ставят hero tile."
+en = "On a phone tiles stack in one or two columns, with the hero tile first."
+
+[[options]]
+name = "best for"
+ru = "Обзор возможностей продукта, сводка с цифрами, портфолио."
+en = "Product feature overviews, dashboards with figures, portfolios."
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 10
+min = 2
+max = 24
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Radius"
+unit = "px"
+value = 16
+min = 0
+max = 28
+
+[prompt]
+ru = "Собери блок возможностей как bento grid: CSS Grid из 3 колонок, одна hero tile 2 на 2, остальные меньше, gap {gap} px, радиус {radius} px у всех плиток. В каждой плитке одна мысль. На телефоне — один столбец, hero tile первой."
+en = "Build the features section as a bento grid: a 3-column CSS Grid, one 2 by 2 hero tile, the rest smaller, gap {gap} px, radius {radius} px on every tile. One idea per tile. On a phone use one column with the hero tile first."
+
+[[confused]]
+name = "card grid"
+ru = "Ровные ряды одинаковых карточек. В bento размеры разные и показывают важность."
+en = "Even rows of identical cards. In a bento grid sizes differ and show importance."
+
+[[confused]]
+name = "masonry"
+ru = "Колонки карточек разной высоты с рваным нижним краем, как в Pinterest. Bento складывается в ровный прямоугольник."
+en = "Columns of cards with uneven heights and a ragged bottom, as on Pinterest. A bento grid forms a neat rectangle."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="box">
+  <button type="button" class="cell" style="grid-area: a; --c: #1e1b4b; --t: #fff" data-is="hero tile"><b>24&nbsp;[[ч|h]]</b><span>[[без зарядки|on one charge]]</span></button>
+  <button type="button" class="cell" style="grid-area: b; --c: #ffd9c2; --t: #4a1d06" data-is="tile"><b>98%</b><span>[[точность|accuracy]]</span></button>
+  <button type="button" class="cell" style="grid-area: c; --c: #c9f0dc; --t: #06402b"><b>32&nbsp;[[г|g]]</b><span>[[вес|weight]]</span></button>
+  <button type="button" class="cell" style="grid-area: d; --c: #fff; --t: #16203a"><b>IP68</b><span>[[защита|rated]]</span></button>
+  <button type="button" class="cell" style="grid-area: e; --c: #d5dcff; --t: #1b2566"><b>5&nbsp;[[мин|min]]</b><span>[[зарядка|to charge]]</span></button>
+  <span class="slit" data-is="gap"></span>
+</div>
+<p class="hint">[[Нажмите на плитку, и она станет главной|Press a tile to make it the main one]]</p>
+'''
+css = '''
+.box {
+  position: relative;
+  display: grid;
+  grid-template: "a a b" 58px "a a c" 58px "d e e" 58px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--c);
+  color: var(--t);
+  line-height: 1.15;
+  text-align: center;
+  overflow: hidden;
+}
+.cell b { font-size: 1.125rem; font-weight: 800; }
+.cell > span { font-size: 0.8125rem; }
+.cell[style*="area: a"] { b { font-size: 2.25rem; } span { font-size: 1rem; } b span { font-size: inherit; } }
+.slit { position: absolute; left: calc((100% - 2 * var(--gap)) / 3 * 2 + var(--gap)); top: 0; width: var(--gap); height: calc(116px + var(--gap)); pointer-events: none; }
+.hint { margin-top: 10px; color: var(--ink); font-size: 0.875rem; }
+'''
+js = '''
+const cells = [...demo.querySelectorAll(".cell")];
+for (const cell of cells) {
+  cell.addEventListener("click", () => {
+    const hero = cells.find((other) => other.style.gridArea.startsWith("a"));
+    if (hero === cell) return;
+    [hero.style.gridArea, cell.style.gridArea] = [cell.style.gridArea, hero.style.gridArea];
+    // Подпись остаётся за местом, а не за плиткой
+    for (const other of cells) {
+      const name = { a: "hero tile", b: "tile" }[other.style.gridArea[0]];
+      if (name) other.dataset.is = name;
+      else delete other.dataset.is;
+    }
+    if (!kit.calm.matches) for (const moved of [hero, cell]) moved.animate([{ opacity: 0.2, scale: 0.9 }, {}], 250);
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--gap", knobs.gap + "px");
+  demo.style.setProperty("--radius", knobs.radius + "px");
+};
+'''

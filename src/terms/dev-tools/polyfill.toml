@@ -1,0 +1,119 @@
+term = "Polyfill"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Polyfill",
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at",
+  "https://developer.mozilla.org/en-US/docs/Glossary/Shim",
+  "https://github.com/zloirock/core-js",
+]
+
+[what]
+ru = "Код, который добавляет старому браузеру недостающую возможность. Если она уже есть, он ничего не делает."
+en = "Code that gives an old browser a feature it lacks. If the feature is already there, it does nothing."
+
+[search]
+ru = ["не работает в старом браузере", "is not a function в старом safari", "добавить поддержку старых браузеров", "заплатка для браузера"]
+en = ["does not work in an old browser", "is not a function in old safari", "support older browsers"]
+
+[[parts]]
+name = "feature check"
+ru = "Проверка: умеет ли браузер это сам."
+en = "The check: can the browser do it on its own?"
+
+[[parts]]
+name = "polyfill"
+ru = "Своя версия метода. Подставляется, только если проверка не прошла."
+en = "Our own version of the method. It is added only if the check fails."
+
+[[parts]]
+name = "result"
+ru = "Что вышло при запуске."
+en = "What happened when the code ran."
+
+[[options]]
+name = "core-js"
+ru = "Большой набор polyfill для JavaScript. Можно подключать по частям."
+en = "A large set of JavaScript polyfills. You can include only the parts you need."
+
+[[options]]
+name = "browser targets"
+ru = "Список браузеров, которые вы поддерживаете. От него зависит, какие polyfill нужны."
+en = "The list of browsers you support. It decides which polyfills you need."
+
+[[options]]
+name = "weight"
+ru = "Лишний код скачивают все, даже те, у кого новый браузер. Поэтому берут только нужное."
+en = "Everyone downloads the extra code, even people with a new browser. So take only what you need."
+
+[prompt]
+ru = "Проверь, каких методов нет в браузерах, которые мы поддерживаем, и подключи polyfill из core-js только для них. Покажи, на сколько вырос размер сборки."
+en = "Find out which methods are missing in the browsers we support and add core-js polyfills only for those. Show how much the build size grew."
+
+[[confused]]
+name = "transpiler"
+ru = "Переписывает синтаксис, например `??`. Недостающий метод он не добавит."
+en = "Rewrites syntax, such as `??`. It does not add a missing method."
+
+[[confused]]
+name = "fallback"
+ru = "Запасной вариант попроще, когда возможности нет. Polyfill возвращает саму возможность."
+en = "A simpler backup for when a feature is missing. A polyfill brings the feature itself."
+
+[[confused]]
+name = "shim"
+ru = "Меняет поведение того, что уже есть, часто через свой API. Polyfill добавляет стандартную возможность, которой не хватает."
+en = "Corrects how existing code behaves, often through an API of its own. A polyfill adds a standard feature that is missing."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="panel code">
+    <span data-is="feature check">if (!list.at)</span><br>
+    <span class="patch" data-is="polyfill">list.at = [[своя версия|our version]]</span><br>
+    <b>list.at(-1)</b> // list: 3, 7, 9
+  </p>
+  <label><input type="checkbox" class="old" checked> [[Старый браузер|Old browser]]</label>
+  <label><input type="checkbox" class="patched" checked> [[Подключить polyfill|Add the polyfill]]</label>
+  <p class="panel answer" data-is="result" role="status"></p>
+</div>
+'''
+css = '''
+.code { padding: 12px 16px; font-weight: 600; line-height: 1.8; }
+.code b { font-weight: 700; }
+.code span[data-is] { border-radius: 4px; }
+.patch { margin-left: 24px; padding: 2px 4px; background: #e9d5ee; }
+.patch.idle { background: none; color: var(--muted); }
+.patch.gone { background: none; color: var(--muted); text-decoration: line-through; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.answer { display: grid; align-content: center; min-height: 72px; padding: 8px 16px; font-weight: 700; line-height: 1.3; }
+.answer.bad { color: #a8271c; }
+'''
+js = '''
+const old = demo.querySelector(".old");
+const patched = demo.querySelector(".patched");
+const patch = demo.querySelector(".patch");
+const answer = demo.querySelector(".answer");
+const run = () => {
+  const list = [3, 7, 9];
+  // Изображаем старый браузер: у этого списка метода нет
+  if (old.checked) list.at = undefined;
+  const needed = !list.at;
+  if (patched.checked && needed) list.at = (index) => list[index < 0 ? list.length + index : index];
+  patch.classList.toggle("gone", !patched.checked);
+  patch.classList.toggle("idle", patched.checked && !needed);
+  let error = "";
+  try {
+    const last = list.at(-1);
+    if (needed) kit.say(answer, last + ": помог polyfill", last + ": the polyfill helped");
+    else kit.say(answer, last + ": браузер справился сам", last + ": the browser did it alone");
+  } catch (problem) {
+    error = problem.message;
+    answer.textContent = "TypeError: " + error;
+  }
+  answer.classList.toggle("bad", Boolean(error));
+};
+for (const input of [old, patched]) input.addEventListener("input", run);
+run();
+'''

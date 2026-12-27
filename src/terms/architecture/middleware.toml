@@ -1,0 +1,126 @@
+term = "Middleware"
+level = "base"
+kind = "standard"
+sources = [
+  "https://expressjs.com/en/guide/using-middleware/",
+  "https://expressjs.com/en/guide/writing-middleware/",
+]
+
+[what]
+ru = "Код на пути между запросом и ответом. Через него проходит каждый запрос: записать, проверить вход, отклонить лишнее."
+en = "Code on the way between a request and its answer. Every request passes through it to be logged, checked or refused."
+
+[search]
+ru = ["проверять вход перед каждым запросом", "код, который выполняется до обработчика", "общая проверка для всех страниц", "промежуточный слой"]
+en = ["check login before every request", "code that runs before the handler", "same check for all routes"]
+
+[[parts]]
+name = "request"
+ru = "То, что пришло от браузера: адрес, данные и, возможно, токен входа."
+en = "What came from the browser: an address, data and maybe a login token."
+
+[[parts]]
+name = "middleware"
+ru = "Один шаг цепочки. Пропускает запрос дальше или отвечает сам."
+en = "One step of the chain. It lets the request through or answers by itself."
+
+[[parts]]
+name = "handler"
+ru = "Конец цепочки: готовит настоящий ответ."
+en = "The end of the chain: it prepares the real answer."
+
+[[options]]
+name = "next()"
+ru = "Вызов «пропустить дальше». Если его забыть и не ответить, запрос зависнет."
+en = "The “let it through” call. Forget it without sending an answer and the request hangs."
+
+[[options]]
+name = "order"
+ru = "Шаги идут в том порядке, в каком их подключили. Проверку входа ставят до обработчиков."
+en = "Steps run in the order they were added. The login check goes before the handlers."
+
+[[options]]
+name = "early response"
+ru = "Middleware отвечает сам, и до handler не доходит. Например, `401`: нет входа, `429`: слишком часто."
+en = "Middleware answers by itself and the handler never runs. For example `401`: not logged in, `429`: too many requests."
+
+[[options]]
+name = "scope"
+ru = "Где работает: во всём приложении или только на части адресов, например `/api`."
+en = "Where it applies: the whole app or only some addresses, such as `/api`."
+
+[[options]]
+name = "error middleware"
+ru = "Ловит ошибки остальных шагов. В Express у него четыре аргумента: `err, req, res, next`."
+en = "Catches errors from the other steps. In Express it takes four arguments: `err, req, res, next`."
+
+[prompt]
+ru = "Добавь middleware для всех адресов `/api`: сначала запись в журнал, потом проверка токена. Без токена сразу отвечай 401 и не вызывай handler. Не копируй проверку в каждый handler."
+en = "Add middleware for every `/api` address: first logging, then a token check. Without a token answer 401 right away and do not call the handler. Do not copy the check into each handler."
+
+[[confused]]
+name = "handler"
+ru = "Отвечает за один адрес. Middleware работает для многих."
+en = "Takes care of one address. Middleware works for many."
+
+[[confused]]
+name = "API gateway"
+ru = "Похожие проверки, но в отдельной программе перед всеми сервисами."
+en = "Similar checks, but in a separate program in front of all services."
+
+[demo]
+html = '''
+<div class="sides">
+  <div class="col">
+    <div class="node" data-is="request">GET /me</div>
+    <label><input type="checkbox" class="token" checked> [[с токеном|with token]]</label>
+    <button type="button" class="btn ghost">[[Отправить|Send]]</button>
+    <p class="note" role="status">[[Уберите токен или проверку входа|Remove the token or the login check]]</p>
+  </div>
+  <div class="chain">
+    <label class="node step" data-is="middleware"><input type="checkbox" checked> [[журнал|log]] <span class="count">0</span></label>
+    <label class="node step auth"><input type="checkbox" checked> [[вход|login]]</label>
+    <div class="node" data-is="handler">[[Ваш профиль|Your profile]]</div>
+  </div>
+</div>
+'''
+css = '''
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; }
+.col { align-content: start; }
+.node { min-width: 0; padding: 10px 6px; }
+.btn { padding: 0 8px; }
+.note { min-height: 96px; line-height: 1.3; }
+.chain { display: flex; flex-direction: column; justify-content: space-between; }
+.chain .node { position: relative; padding-block: 16px; }
+.step { cursor: pointer; }
+.chain .node + .node::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 40px; background: #fff; }
+.step:not(:has(:checked)) { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+input { width: 18px; height: 18px; margin: 0; vertical-align: -3px; accent-color: var(--ink); }
+.count { font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const request = demo.querySelector("[data-is=request]");
+const [logger, auth, handler] = demo.querySelectorAll(".chain .node");
+const token = demo.querySelector(".token");
+const note = demo.querySelector(".note");
+const on = (step) => step.querySelector("input").checked;
+kit.run(demo.querySelector("button"), async () => {
+  let at = request;
+  const go = async (step) => { await kit.send(at, step, "GET"); at = step; };
+  if (on(logger)) {
+    await go(logger);
+    demo.querySelector(".count").textContent++;
+  }
+  if (on(auth)) {
+    await go(auth);
+    if (!token.checked) {
+      await kit.send(auth, request, "401", "401", "bad");
+      return kit.say(note, "Токена нет, дальше не пустили", "No token, stopped right here");
+    }
+  }
+  await go(handler);
+  await kit.send(handler, request, "200 OK");
+  if (token.checked) kit.say(note, "Все шаги пройдены, ответ получен", "Every step passed, here is the answer");
+  else kit.say(note, "Никто не проверил вход: данные ушли чужому", "Nobody checked the login: a stranger got the data");
+});
+'''

@@ -1,0 +1,92 @@
+term = "Compositing"
+level = "advanced"
+kind = "standard"
+aliases = ["composite"]
+sources = [
+  "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change",
+]
+
+[what]
+ru = "Последний шаг отрисовки: браузер складывает готовые слои в одну картинку. Сдвинуть слой дёшево, рисовать его заново не нужно."
+en = "The last step of drawing: the browser stacks finished layers into one picture. Moving a layer is cheap, it is not drawn again."
+
+[search]
+ru = ["слои страницы", "плавная анимация без рывков", "анимация на видеокарте", "страница из прозрачных листов"]
+en = ["page layers", "compositor layers", "smooth animation without stutter", "GPU animation"]
+
+[[parts]]
+name = "page layer"
+ru = "Основной слой, на котором нарисована вся остальная страница."
+en = "The main layer with the rest of the page drawn on it."
+
+[[parts]]
+name = "own layer"
+ru = "Элемент, вынесенный на отдельный слой. Его двигают, как лист поверх страницы."
+en = "An element moved to a layer of its own. It slides like a sheet over the page."
+
+[[options]]
+name = "transform"
+ru = "Сдвиг, поворот, масштаб: `translate`, `rotate`, `scale`. На отдельном слое хватает одного compositing."
+en = "Move, rotate, scale: `translate`, `rotate`, `scale`. On a separate layer, compositing alone is enough."
+
+[[options]]
+name = "opacity"
+ru = "Прозрачность от 0 до 1. Тоже обходится без layout и paint."
+en = "Transparency from 0 to 1. It needs no layout or paint either."
+
+[[options]]
+name = "will-change: transform"
+ru = "Просьба заранее вынести элемент на слой. Ставьте только тому, что правда двигается: каждый слой занимает память."
+en = "A request to give the element a layer in advance. Use it only for things that really move: every layer takes memory."
+
+[prompt]
+ru = "Анимируй выезд панели только через `transform` и `opacity`, чтобы хватало compositing без reflow и repaint. `will-change` ставь на время анимации, а не на все элементы сразу."
+en = "Animate the panel with `transform` and `opacity` only, so compositing is enough and there is no reflow or repaint. Set `will-change` for the time of the animation, not on every element."
+
+[[confused]]
+name = "z-index"
+ru = "Решает, что лежит сверху. Отдельный слой отрисовки сам по себе не создаёт."
+en = "It decides what lies on top. It does not create a drawing layer by itself."
+
+[[confused]]
+name = "repaint"
+ru = "Рисует пиксели внутри слоя заново. Compositing берёт уже нарисованные."
+en = "It draws the pixels inside a layer again. Compositing takes the ones already drawn."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="view">
+    <div class="scene">
+      <div class="sheet" data-is="page layer"><span class="line"></span><span class="pic"></span><span class="line"></span></div>
+      <div class="tea" data-is="own layer">[[Чай|Tea]]</div>
+    </div>
+  </div>
+  <label>[[Раздвинуть слои|Pull the layers apart]]<input type="range" min="0" max="1" step="0.01" value="0.8"></label>
+  <button type="button" class="btn ghost">[[Сдвинуть карточку|Move the card]]</button>
+</div>
+'''
+css = '''
+--t: 0.8;
+.view { display: grid; place-items: center; height: 156px; overflow: hidden; }
+.scene { position: relative; width: 160px; height: 108px; transform: rotateX(calc(var(--t) * 58deg)) rotateZ(calc(var(--t) * -32deg)); transform-style: preserve-3d; }
+.sheet { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 10px; border-radius: 8px; background: #fff; }
+.sheet .pic { height: 48px; }
+.tea { position: absolute; left: 16px; top: 34px; width: 72px; border: 2px solid var(--ink); border-radius: 8px; background: var(--point); color: var(--ink); font-weight: 700; line-height: 44px; text-align: center; transform: translate3d(var(--x, 0px), 0, calc(var(--t) * 56px)); }
+.tea.moved { --x: 64px; }
+input { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--point); }
+.btn { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) { .tea.go { transition: transform 0.6s; } }
+'''
+js = '''
+const card = demo.querySelector(".tea");
+demo.querySelector("input").addEventListener("input", (event) => {
+  card.classList.remove("go");
+  demo.style.setProperty("--t", event.target.value);
+});
+demo.querySelector("button").addEventListener("click", () => {
+  card.classList.add("go");
+  card.classList.toggle("moved");
+});
+'''

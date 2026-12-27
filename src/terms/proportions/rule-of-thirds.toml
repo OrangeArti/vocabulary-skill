@@ -1,0 +1,118 @@
+term = "Rule of thirds"
+level = "base"
+kind = "heuristic"
+sources = [
+  "https://en.wikipedia.org/wiki/Rule_of_thirds",
+  "https://support.apple.com/guide/iphone/use-camera-tools-iph3dc593597/ios",
+]
+
+[what]
+ru = "Приём для кадра: делим его на 3 × 3 и ставим главное на линию или на пересечение, а не в центр."
+en = "A framing trick: divide the picture into 3 × 3 and place the subject on a line or a crossing, not in the center."
+
+[search]
+ru = ["правило третей", "куда поставить главное на фото", "сетка 3 на 3 в камере", "картинка скучная, всё по центру"]
+en = ["3 by 3 camera grid", "where to place the subject in a photo", "off-center photo"]
+
+[[parts]]
+name = "third line"
+side = "below"
+ru = "Линия на трети кадра. На неё удобно класть горизонт."
+en = "A line at one third of the frame. A good place for the horizon."
+
+[[parts]]
+name = "crossing point"
+side = "below"
+ru = "Пересечение линий, таких точек четыре. По-английски ещё power point."
+en = "Where two lines cross. There are four such points, also called power points."
+
+[[parts]]
+name = "subject"
+side = "below"
+ru = "То, ради чего сделан кадр: человек, товар, лодка."
+en = "What the picture is about: a person, a product, a boat."
+
+[[options]]
+name = "33% and 67%"
+ru = "Где проходят линии по ширине и высоте."
+en = "Where the lines run across the width and height."
+
+[[options]]
+name = "horizon"
+ru = "Нижняя линия, если важно небо. Верхняя, если важна земля или вода."
+en = "The lower line if the sky matters. The upper one if land or water matters."
+
+[[options]]
+name = "room to look"
+ru = "Оставляйте больше места с той стороны, куда смотрит или движется герой."
+en = "Leave more space on the side the subject faces or moves toward."
+
+[[options]]
+name = "center"
+ru = "Для симметричного кадра или портрета центр часто лучше. Это приём, а не закон."
+en = "For a symmetrical shot or a portrait the center is often better. This is a trick, not a law."
+
+[prompt]
+ru = "Скадрируй фото в hero по rule of thirds: главный объект на правой линии трети, слева свободное место под заголовок. Задай object-position, чтобы на телефоне объект не обрезался."
+en = "Crop the hero photo by the rule of thirds: the subject on the right third line, free space on the left for the heading. Set object-position so the subject is not cut off on phones."
+
+[[confused]]
+name = "golden ratio"
+ru = "Похожее деление, но неравное: линии на 38% и 62%."
+en = "A similar division, but uneven: lines at 38% and 62%."
+
+[[confused]]
+name = "column grid"
+ru = "Сетка для блоков страницы. Правило третей про композицию картинки."
+en = "A grid for page blocks. The rule of thirds is about composing a picture."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="btn ghost" style="--x: 1.5; --y: 1.5">[[В центр|Center]]</button>
+    <p class="note" role="status"></p>
+  </div>
+  <div class="frame">
+    <span class="sea"></span>
+    <span class="line v"></span><span class="line v far"></span>
+    <span class="line h"></span><span class="line h far end" data-is="third line"></span><span class="line h far" data-is="third line"></span>
+    <svg class="boat" data-is="subject" viewBox="0 0 60 60" aria-hidden="true"><path d="M31 4v36h22z" fill="#fff"/><path d="M27 12v28H10z" fill="#ffd9d3"/><path d="M4 44h52l-8 12H12z" fill="#a8271c"/></svg>
+    <button type="button" style="--x: 1; --y: 1"><span class="hidden">[[Слева вверху|Top left]]</span></button>
+    <button type="button" style="--x: 2; --y: 1"><span class="hidden">[[Справа вверху|Top right]]</span></button>
+    <button type="button" style="--x: 1; --y: 2" data-is="crossing point"><span class="hidden">[[Слева внизу|Bottom left]]</span></button>
+    <button type="button" style="--x: 2; --y: 2"><span class="hidden">[[Справа внизу|Bottom right]]</span></button>
+  </div>
+</div>
+'''
+css = '''
+.frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: linear-gradient(#5aa9dd, #cdeaf7); }
+.sea { position: absolute; inset: calc(var(--sy) * 100% / 3) 0 0; background: linear-gradient(#1f6f9c, #124a6e); }
+.line { position: absolute; background: rgb(255 255 255 / 0.8); }
+.v { left: calc(100% / 3 - 1px); top: 0; width: 2px; height: 100%; }
+.h { top: calc(100% / 3 - 1px); left: 0; width: 100%; height: 2px; }
+.v.far { left: calc(200% / 3 - 1px); }
+.h.far { top: calc(200% / 3 - 1px); }
+/* Конец линии: выноска встаёт у края и не спорит с точкой и лодкой */
+.h.end { left: 94%; width: 6%; }
+.boat { position: absolute; left: calc(var(--sx) * 100% / 3); top: calc(var(--sy) * 100% / 3); width: 22%; translate: -50% -72%; }
+.frame button { position: absolute; left: calc(var(--x) * 100% / 3); top: calc(var(--y) * 100% / 3); width: 28px; height: 28px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: rgb(22 32 58 / 0.55); translate: -50% -50%; }
+.frame button[aria-pressed="true"] { border-color: transparent; background: none; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const note = demo.querySelector(".note");
+const place = (chosen) => {
+  for (const button of buttons) button.setAttribute("aria-pressed", button === chosen);
+  const [x, y] = ["--x", "--y"].map((name) => chosen.style.getPropertyValue(name));
+  demo.style.setProperty("--sx", x);
+  demo.style.setProperty("--sy", y);
+  // Метку точки держим на другой стороне от лодки, чтобы выноски не сошлись
+  for (const button of buttons) button.removeAttribute("data-is");
+  buttons[x === "1" ? 4 : 3].dataset.is = "crossing point";
+  if (x === "1.5") kit.say(note, "Спокойно, но статично", "Calm but static");
+  else kit.say(note, "Лодке есть куда плыть", "Room for the boat to sail");
+};
+for (const button of buttons) button.addEventListener("click", () => place(button));
+place(buttons[4]);
+'''

@@ -1,0 +1,158 @@
+term = "Chip"
+level = "base"
+kind = "standard"
+aliases = ["pill"]
+sources = [
+  "https://developer.android.com/develop/ui/compose/components/chip",
+  "https://mui.com/material-ui/react-chip/",
+]
+
+[what]
+ru = "Маленькая пилюля с коротким текстом. Ею включают фильтр, показывают выбранное значение или предлагают вариант."
+en = "A small pill with a short label. It turns a filter on, shows a chosen value or offers a suggestion."
+
+[search]
+ru = ["овальная кнопочка с крестиком", "фильтры-пилюли над списком", "выбранные теги в поле"]
+en = ["little pill with an x", "filter pills above a list"]
+
+[[parts]]
+name = "filter chip"
+side = "above"
+ru = "Включает и выключает фильтр. Можно выбрать несколько сразу."
+en = "Turns a filter on and off. Several can be on at once."
+
+[[parts]]
+name = "leading icon"
+ru = "Значок в начале. У выбранного filter chip это часто галочка."
+en = "An icon at the start. On a selected filter chip it is often a check mark."
+
+[[parts]]
+name = "input chip"
+side = "below"
+ru = "То, что ввёл или выбрал человек: адресат, метка, город."
+en = "Something the person entered or picked: a recipient, a tag, a city."
+
+[[parts]]
+name = "remove button"
+side = "below"
+ru = "Крестик, который убирает chip."
+en = "The cross that removes the chip."
+
+[[options]]
+name = "filter"
+ru = "Фильтр: включён или выключен."
+en = "A filter that is on or off."
+
+[[options]]
+name = "input"
+ru = "Введённое значение, с крестиком."
+en = "An entered value, with a cross."
+
+[[options]]
+name = "assist"
+ru = "Подсказка действия: «Добавить в календарь»."
+en = "A shortcut to an action, such as Add to calendar."
+
+[[options]]
+name = "suggestion"
+ru = "Готовый вариант: быстрый ответ в чате."
+en = "A ready-made option, such as a quick reply in a chat."
+
+[[options]]
+name = "height"
+ru = "Высота в px, часто от 24 до 36."
+en = "Height in px, often 24 to 36."
+
+[[options]]
+name = "outlined, filled"
+ru = "С рамкой или с заливкой."
+en = "With a border or with a solid background."
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 32
+min = 24
+max = 40
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Radius"
+unit = "px"
+value = 16
+min = 0
+max = 20
+
+[prompt]
+ru = "Над списком сделай ряд filter chips: можно выбрать несколько, у выбранного галочка слева. Высота {height} px, скругление {radius} px, ряд переносится на новую строку. Адресатов в поле показывай как input chips с крестиком."
+en = "Put a row of filter chips above the list: several can be on, and a selected one gets a check mark on the left. Height {height} px, radius {radius} px, the row wraps. Show recipients in the field as input chips with a cross."
+
+[[confused]]
+name = "badge"
+ru = "Метка на другом элементе. На неё не нажимают."
+en = "A mark on another element. You do not press it."
+
+[[confused]]
+name = "button"
+ru = "Запускает действие. Chip обычно хранит выбор или значение."
+en = "Starts an action. A chip usually holds a choice or a value."
+
+[[confused]]
+name = "segmented control"
+ru = "Слитный ряд вариантов, где выбран всегда один."
+en = "A joined row of options where exactly one is always on."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="chip" aria-pressed="true"><span class="tick" data-is="leading icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>[[Новые|New]]</button>
+    <button type="button" class="chip" aria-pressed="false" data-is="filter chip"><span class="tick" data-is="leading icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>[[Рядом|Nearby]]</button>
+    <button type="button" class="chip" aria-pressed="false" data-is="filter chip"><span class="tick" data-is="leading icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span>[[До 500|Under 500]]</button>
+  </div>
+  <div class="box">
+    <span class="chip who" data-is="input chip">[[Анна|Anna]]<button type="button"><span class="hidden">[[Убрать Анну|Remove Anna]]</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span>
+    <span class="chip who">[[Олег|Oleg]]<button type="button" data-is="remove button"><span class="hidden">[[Убрать Олега|Remove Oleg]]</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span>
+    <button type="button" class="back" hidden>[[Вернуть|Bring back]]</button>
+  </div>
+</div>
+'''
+css = '''
+.chip { display: inline-flex; align-items: center; gap: 4px; height: var(--height); padding: 0 12px; border: 2px solid #fff; border-radius: var(--radius); background: none; color: #fff; font-weight: 600; }
+.chip[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.chip[aria-pressed="false"] .tick { display: none; }
+.tick { padding: 4px 0; }
+.tick svg { display: block; }
+.box { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; margin-top: 8px; padding: 8px; border-radius: 8px; background: #fff; }
+.who { position: relative; padding-right: 4px; border-color: #dfe5f3; background: #dfe5f3; color: var(--ink); }
+.who button { display: grid; place-items: center; width: 24px; height: 20px; padding: 0; border: 0; border-radius: 99px; background: none; }
+.who button:hover { background: #fff; }
+.back { padding: 0 8px; border: 0; background: none; color: var(--ink); text-decoration: underline; }
+.box :focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const back = demo.querySelector(".back");
+const people = [...demo.querySelectorAll(".who")];
+for (const chip of demo.querySelectorAll("[aria-pressed]")) {
+  chip.addEventListener("click", () => { chip.ariaPressed = chip.ariaPressed !== "true"; });
+}
+for (const chip of people) {
+  chip.querySelector("button").addEventListener("click", () => {
+    chip.hidden = true;
+    back.hidden = false;
+    back.focus();
+  });
+}
+back.addEventListener("click", () => {
+  for (const chip of people) chip.hidden = false;
+  back.hidden = true;
+  people[0].querySelector("button").focus();
+});
+return (knobs) => {
+  demo.style.setProperty("--height", knobs.height + "px");
+  demo.style.setProperty("--radius", knobs.radius + "px");
+};
+'''

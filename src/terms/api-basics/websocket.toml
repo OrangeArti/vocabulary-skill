@@ -1,0 +1,124 @@
+term = "WebSocket"
+level = "base"
+kind = "standard"
+aliases = ["WebSockets", "WS"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+  "https://www.rfc-editor.org/rfc/rfc6455.html",
+]
+
+[what]
+ru = "Соединение, которое остаётся открытым. Браузер и сервер пишут друг другу в любой момент, как в чате."
+en = "A connection that stays open. The browser and the server write to each other at any moment, as in a chat."
+
+[search]
+ru = ["чат в реальном времени", "сообщения без перезагрузки страницы", "связь в обе стороны", "совместное редактирование"]
+en = ["real-time chat", "messages without reloading the page", "talk both ways"]
+
+[[parts]]
+name = "client"
+ru = "Обычно браузер. Он открывает соединение."
+en = "Usually a browser. It opens the connection."
+
+[[parts]]
+name = "connection"
+ru = "Одно соединение на всю беседу. По нему идут сообщения в обе стороны."
+en = "One connection for the whole conversation. Messages travel both ways."
+
+[[parts]]
+name = "server"
+ru = "Может написать первым, не дожидаясь вопроса."
+en = "Can write first, without waiting for a question."
+
+[[options]]
+name = "ws://, wss://"
+ru = "Начало адреса. `wss` — с шифрованием, как `https`. На настоящем сайте берут его."
+en = "The start of the address. `wss` is encrypted, like `https`. Real sites use it."
+
+[[options]]
+name = "handshake"
+ru = "Начало: обычный запрос HTTP с просьбой перейти на WebSocket. Сервер отвечает кодом 101."
+en = "The start: a normal HTTP request asking to switch to WebSocket. The server answers with code 101."
+
+[[options]]
+name = "reconnect"
+ru = "Повторное подключение после обрыва. Браузер сам этого не делает, нужен свой код или библиотека."
+en = "Connecting again after a drop. The browser does not do it for you: you need code or a library."
+
+[[options]]
+name = "ping, pong"
+ru = "Короткие служебные сообщения: проверяют, что связь жива."
+en = "Short service messages that check the connection is alive."
+
+[prompt]
+ru = "Сделай чат через WebSocket: новые сообщения приходят сразу. После обрыва подключайся снова с растущей паузой и догружай пропущенное. Проверяй, что человек вошёл, до открытия соединения."
+en = "Build the chat over WebSocket so new messages arrive at once. After a drop, reconnect with a growing pause and load what was missed. Check that the user is signed in before opening the connection."
+
+[[confused]]
+name = "server-sent events"
+ru = "Тоже открытое соединение, но пишет только сервер. Для уведомлений этого хватает."
+en = "Also an open connection, but only the server writes. Enough for notifications."
+
+[[confused]]
+name = "polling"
+ru = "Браузер раз за разом спрашивает «есть новое?». Проще, но больше лишних запросов."
+en = "The browser keeps asking “anything new?”. Simpler, but with more wasted requests."
+
+[[confused]]
+name = "webhook"
+ru = "Сообщение от сервера к серверу об одном событии, без постоянного соединения."
+en = "A message from server to server about one event, with no lasting connection."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="client">[[Браузер|Browser]]</div>
+    <span class="wire" data-is="connection"></span>
+    <div class="node" data-is="server">[[Сервер|Server]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost ask">[[Пишу я|I write]]</button>
+    <button type="button" class="btn ghost push">[[Пишет сервер|The server writes]]</button>
+  </div>
+  <p class="note" role="status">[[Соединение открыто|The connection is open]]</p>
+  <button type="button" class="btn toggle">[[Закрыть|Close]]</button>
+</div>
+'''
+css = '''
+.net { gap: 0; padding: 12px 0; }
+.node { min-width: 88px; }
+.wire { flex: 1; height: 12px; border: solid #fff; border-width: 3px 0; }
+.closed .wire { height: 0; border-width: 0 0 3px; border-style: dashed; }
+.btn { padding: 0 12px; }
+.toggle { justify-self: start; }
+'''
+js = '''
+const [client, server] = demo.querySelectorAll(".node");
+const net = demo.querySelector(".net");
+const note = demo.querySelector(".note");
+const toggle = demo.querySelector(".toggle");
+let count = 0;
+const write = (from, to, ru, en) => async () => {
+  if (net.classList.contains("closed")) return kit.say(note, "Сначала откройте соединение", "Open the connection first");
+  await kit.send(from, to, ru, en);
+  count++;
+  kit.say(note, "Сообщений: " + count + ", соединение одно", "Messages: " + count + ", one connection");
+};
+kit.run(demo.querySelector(".ask"), write(client, server, "Привет", "Hi"));
+kit.run(demo.querySelector(".push"), write(server, client, "Новое", "News"));
+kit.run(toggle, async () => {
+  if (net.classList.contains("closed")) {
+    await kit.send(client, server, "GET");
+    await kit.send(server, client, "101");
+    net.classList.remove("closed");
+    kit.say(toggle, "Закрыть", "Close");
+    kit.say(note, "Соединение открыто", "The connection is open");
+  } else {
+    count = 0;
+    net.classList.add("closed");
+    kit.say(toggle, "Открыть", "Open");
+    kit.say(note, "Соединение закрыто", "The connection is closed");
+  }
+});
+'''

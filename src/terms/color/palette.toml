@@ -1,0 +1,127 @@
+term = "Palette"
+level = "base"
+kind = "standard"
+aliases = ["color palette", "color scheme"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely",
+  "https://atlassian.design/foundations/color",
+]
+
+[what]
+ru = "Небольшой набор цветов, из которого собран весь интерфейс. У каждого цвета своя роль: фон, текст, главное действие."
+en = "A small set of colors the whole interface is built from. Each color has a role: background, text, main action."
+
+[search]
+ru = ["набор цветов для сайта", "какие цвета сочетаются", "цветовая схема", "поменять все цвета сразу"]
+en = ["set of colors for a site", "which colors go together", "change all colors at once"]
+
+[[parts]]
+name = "background"
+ru = "Цвет, на котором лежит всё остальное. Его на экране больше всего."
+en = "The color everything else sits on. It takes up most of the screen."
+
+[[parts]]
+name = "text"
+ru = "Цвет текста. С фоном у него должен быть заметный контраст."
+en = "The color of text. It needs clear contrast with the background."
+
+[[parts]]
+name = "primary"
+ru = "Главный цвет: кнопка основного действия, ссылки, выбранная вкладка."
+en = "The main color: the primary button, links, the selected tab."
+
+[[parts]]
+name = "accent"
+ru = "Редкий цвет для мелких пометок. Привлекает внимание, поэтому его мало."
+en = "A rare color for small marks. It draws the eye, so there is little of it."
+
+[[options]]
+name = "neutral"
+ru = "Белый, серые, почти чёрный: фон, текст, рамки. Обычно их нужно больше всего оттенков."
+en = "White, grays, near black: backgrounds, text, borders. They usually need the most shades."
+
+[[options]]
+name = "semantic"
+ru = "Цвета со смыслом: успех, предупреждение, ошибка. Их держат отдельно от главного цвета."
+en = "Colors with a meaning: success, warning, error. They are kept apart from the main color."
+
+[[options]]
+name = "#1f6f5c"
+ru = "Запись цвета в HEX: по два знака (0–9, a–f) на красный, зелёный и синий."
+en = "A color in HEX: two characters (0–9, a–f) each for red, green and blue."
+
+[[options]]
+name = "CSS variable"
+ru = "Имя для цвета: `--color-primary`. Меняете в одном месте, и он меняется везде."
+en = "A name for a color: `--color-primary`. Change it in one place and it changes everywhere."
+
+[prompt]
+ru = "Собери палитру: background, text, primary, accent и нейтральные серые. Задай её CSS-переменными по ролям и нигде не пиши цвета напрямую. Контраст текста с фоном не ниже 4.5:1."
+en = "Build a palette: background, text, primary, accent and neutral grays. Define it as CSS variables named by role and never hard-code colors. Keep text contrast at 4.5:1 or higher."
+
+[[confused]]
+name = "theme"
+ru = "Облик целиком: палитра, шрифты, скругления. Палитра — только часть темы."
+en = "A complete look: palette, fonts, corner radii. A palette is only one part of a theme."
+
+[[confused]]
+name = "tonal scale"
+ru = "Много оттенков одного цвета, от светлого к тёмному. В палитре таких шкал несколько."
+en = "Many shades of one color, from light to dark. A palette holds several such scales."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="swatches">
+    <label data-is="text"><span class="hidden">[[Цвет текста|Text color]]</span><input type="color" value="#22302b"></label>
+    <label data-is="primary"><span class="hidden">[[Главный цвет|Primary color]]</span><input type="color" value="#1f6f5c"></label>
+    <label data-is="background"><span class="hidden">[[Цвет фона|Background color]]</span><input type="color" value="#f3eee3"></label>
+    <label data-is="accent"><span class="hidden">[[Цвет акцента|Accent color]]</span><input type="color" value="#ffb32c"></label>
+  </div>
+  <div class="screen" data-is="background">
+    <p class="product"><b data-is="text">[[Кофе в зёрнах|Coffee beans]]</b> <span class="badge" data-is="accent">[[Новый|New]]</span></p>
+    <p>[[Обжарили сегодня утром|Roasted this morning]]</p>
+    <span class="buy" data-is="primary">[[В корзину|Add to cart]]</span>
+  </div>
+  <button type="button" class="btn">[[Другая палитра|Another palette]]</button>
+</div>
+'''
+css = '''
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatches label { border-radius: 8px; }
+input { display: block; width: 100%; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; }
+input::-webkit-color-swatch-wrapper { padding: 0; }
+input::-webkit-color-swatch { border: 0; }
+input::-moz-color-swatch { border: 0; }
+.screen { padding: 16px; border-radius: 10px; background: var(--c2); color: var(--c0); }
+.product { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+b { font-size: 1.25rem; }
+.badge { padding: 0 10px; border-radius: 99px; background: var(--c3); color: var(--on3); font-weight: 600; }
+.buy { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 8px; background: var(--c1); color: var(--on1); font-weight: 600; }
+'''
+js = '''
+const inputs = [...demo.querySelectorAll("input")];
+const sets = [
+  ["#1b1f3b", "#5b3df5", "#ffffff", "#ffd23f"],
+  ["#f3eefb", "#ff8a7a", "#1d1b26", "#5ce1c6"],
+  ["#22302b", "#1f6f5c", "#f3eee3", "#ffb32c"],
+];
+// Надпись на кнопке белая или тёмная: что лучше читается на выбранном цвете
+const on = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return r * 0.3 + g * 0.59 + b * 0.11 > 140 ? "#16203a" : "#fff";
+};
+const draw = () => inputs.forEach((input, index) => {
+  demo.style.setProperty("--c" + index, input.value);
+  demo.style.setProperty("--on" + index, on(input.value));
+});
+for (const input of inputs) input.addEventListener("input", draw);
+let next = 0;
+demo.querySelector("button").addEventListener("click", () => {
+  inputs.forEach((input, index) => { input.value = sets[next][index]; });
+  next = (next + 1) % sets.length;
+  draw();
+});
+draw();
+'''

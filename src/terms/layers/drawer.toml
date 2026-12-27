@@ -1,0 +1,175 @@
+term = "Drawer"
+level = "base"
+kind = "standard"
+aliases = ["side sheet", "offcanvas", "slide-over", "side panel"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/components/offcanvas/",
+  "https://mui.com/material-ui/react-drawer/",
+]
+
+[what]
+ru = "Панель, которая выезжает от края экрана поверх страницы. В ней показывают корзину, фильтры или меню."
+en = "A panel that slides in from the edge of the screen over the page. It holds a cart, filters or a menu."
+
+[search]
+ru = ["панель выезжает сбоку", "корзина справа", "выдвижная панель", "шторка сбоку"]
+en = ["panel slides in from the side", "cart on the right", "menu that slides out"]
+
+[[parts]]
+name = "trigger"
+side = "above"
+ru = "Кнопка, которая открывает панель."
+en = "The button that opens the panel."
+
+[[parts]]
+name = "backdrop"
+side = "below"
+ru = "Затемнение. Нажатие на него закрывает панель."
+en = "The dark layer. A click on it closes the panel."
+
+[[parts]]
+name = "close button"
+side = "above"
+ru = "Крестик внутри панели."
+en = "The cross inside the panel."
+
+[[parts]]
+name = "drawer"
+side = "below"
+ru = "Сама панель, высотой во весь экран. В shadcn/ui — sheet, в Bootstrap — offcanvas."
+en = "The panel itself, as tall as the screen. shadcn/ui calls it sheet, Bootstrap calls it offcanvas."
+
+[[options]]
+name = "side"
+ru = "С какого края выезжает: `right`, `left`, `top`, `bottom`."
+en = "Which edge it comes from: `right`, `left`, `top`, `bottom`."
+
+[[options]]
+name = "width"
+ru = "Ширина, например от 320 до 480 px. На телефоне — почти весь экран."
+en = "The width, for example 320 to 480 px. On phones, almost the whole screen."
+
+[[options]]
+name = "temporary"
+ru = "Открывается поверх страницы и закрывается. Самый частый вариант."
+en = "Opens over the page and closes. The most common kind."
+
+[[options]]
+name = "permanent"
+ru = "Всегда на экране, рядом с содержимым. По сути это sidebar."
+en = "Always on the screen next to the content. In effect, a sidebar."
+
+[[options]]
+name = "swipeable"
+ru = "На телефоне панель можно вытянуть и убрать пальцем."
+en = "On phones you can pull the panel out and push it back with a finger."
+
+[[knobs]]
+id = "side"
+ru = "Сторона"
+en = "Side"
+choices = ["right", "left"]
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "px"
+value = 320
+min = 280
+max = 480
+step = 20
+
+[prompt]
+ru = "Сделай корзину в drawer: side {side}, ширина {width} px, на телефоне почти во весь экран. Выезжает за 250 ms, под ним backdrop. Закрывается крестиком, по Escape и нажатием на backdrop. При prefers-reduced-motion без движения."
+en = "Put the cart in a drawer: side {side}, {width} px wide, almost full width on phones. It slides in over 250 ms with a backdrop behind. The close button, Escape and a backdrop click close it. No motion with prefers-reduced-motion."
+
+[[confused]]
+name = "sidebar"
+ru = "Стоит рядом с содержимым постоянно и ничего не закрывает."
+en = "Stays next to the content and covers nothing."
+
+[[confused]]
+name = "bottom sheet"
+ru = "Выезжает снизу, на телефоне. Высоту можно менять, потянув за край."
+en = "Comes from the bottom on phones. You can drag it to change its height."
+
+[[confused]]
+name = "modal"
+ru = "Окно по центру экрана, а не у края."
+en = "A window in the center of the screen, not at the edge."
+
+[demo]
+html = '''
+<div class="app">
+  <dialog open aria-labelledby="drawer-title" data-is="drawer">
+    <span class="spot" data-is="close button"></span>
+    <div class="slab">
+    <div class="first">
+      <b id="drawer-title">[[Корзина|Cart]]</b>
+      <button type="button" class="cross" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <span class="line"></span><span class="line"></span><span class="line short"></span>
+    <button type="button" class="btn">[[Купить|Buy]]</button>
+    </div>
+  </dialog>
+  <span class="open-part" data-is="backdrop"></span>
+  <span class="shade" data-is="backdrop"></span>
+  <div class="base" inert>
+    <button type="button" class="btn ghost" data-is="trigger">[[Корзина|Cart]]</button>
+    <span class="pic"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 200px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; gap: 12px; justify-items: start; padding: 16px; }
+.shade { position: absolute; inset: 0; z-index: 1; background: rgb(22 32 58 / 0.5); }
+.open-part { position: absolute; inset: 0 min(var(--w), 85%) 0 0; pointer-events: none; }
+dialog:not([open]) ~ :is(.open-part, .shade) { display: none; }
+/* Едет только .slab. Метки ставятся по неподвижным dialog, .spot и .open-part */
+dialog { inset: 0 0 0 auto; z-index: 2; width: var(--w); max-width: 85%; height: 100%; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: var(--ink); transition: display 0.25s allow-discrete; }
+.slab { display: grid; align-content: start; gap: 12px; height: 100%; padding: 12px; background: #fff; transition: translate 0.25s; }
+.spot { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; pointer-events: none; }
+dialog:not([open]) .slab { translate: var(--away); }
+&[data-side="left"] dialog { inset: 0 auto 0 0; }
+&[data-side="left"] .base > .btn { justify-self: end; }
+&[data-side="left"] .open-part { inset: 0 0 0 min(var(--w), 85%); }
+.live .slab { @starting-style { translate: var(--away); } }
+.first { display: flex; align-items: center; justify-content: space-between; font-size: 1.125rem; }
+.cross { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; }
+.cross:hover { background: var(--surface); }
+.cross svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; }
+.short { width: 60%; }
+@media (prefers-reduced-motion: reduce) { dialog, .slab { transition: none; } }
+'''
+js = '''
+const box = demo.querySelector("dialog");
+const base = demo.querySelector(".base");
+const opener = base.querySelector("button");
+const app = demo.querySelector(".app");
+const close = () => {
+  if (!box.open) return;
+  base.inert = false;
+  box.close();
+  opener.focus();
+  // Когда панель пропадает, transitionend не приходит, поэтому метки просим обновить сами
+  setTimeout(() => demo.dispatchEvent(new Event("toggle")), 300);
+};
+opener.addEventListener("click", () => {
+  // До первого нажатия панель стоит открытой и не выезжает
+  app.classList.add("live");
+  box.show();
+  base.inert = true;
+});
+box.addEventListener("transitionend", () => app.classList.remove("live"));
+for (const item of demo.querySelectorAll("dialog button, .shade")) item.addEventListener("click", close);
+demo.addEventListener("keydown", (event) => event.key === "Escape" && close());
+// Окно в примере уменьшено вдвое
+return (knobs) => {
+  demo.dataset.side = knobs.side;
+  demo.style.setProperty("--away", knobs.side === "left" ? "-100%" : "100%");
+  demo.style.setProperty("--w", knobs.width / 2 + "px");
+};
+'''

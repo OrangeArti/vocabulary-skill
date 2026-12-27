@@ -1,0 +1,123 @@
+term = "Editorial style"
+level = "advanced"
+kind = "trend"
+aliases = ["editorial design", "magazine layout"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/initial-letter",
+  "https://en.wikipedia.org/wiki/Pull_quote",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/columns",
+]
+
+[what]
+ru = "Страница как разворот журнала: крупный заголовок с засечками, колонки текста, буквица и вынесенная цитата."
+en = "A page like a magazine spread: a large serif headline, columns of text, a drop cap and a pull quote."
+
+[search]
+ru = ["как в журнале", "большая первая буква", "цитата крупно посреди текста", "сайт как газета"]
+en = ["magazine look", "big first letter", "large quote inside the text", "newspaper style site"]
+
+[[parts]]
+name = "kicker"
+ru = "Строчка над заголовком: рубрика или тема."
+en = "A small line above the headline: the section or topic."
+
+[[parts]]
+name = "headline"
+ru = "Заголовок. Крупный, часто с засечками, занимает всю ширину."
+en = "The headline. Large, often in a serif font, across the full width."
+
+[[parts]]
+name = "drop cap"
+ru = "Буквица: первая буква высотой в несколько строк."
+en = "The first letter, several lines tall."
+
+[[parts]]
+name = "pull quote"
+ru = "Яркая фраза из текста, набранная крупно. Цепляет тех, кто листает."
+en = "A striking phrase from the text set in large type. It catches people who skim."
+
+[[options]]
+name = "serif"
+ru = "Шрифт с засечками для заголовков: Georgia, Playfair Display, Times."
+en = "A serif typeface for headlines: Georgia, Playfair Display, Times."
+
+[[options]]
+name = "columns"
+ru = "Несколько колонок текста. На экране редко больше двух-трёх, на телефоне одна."
+en = "Several text columns. Rarely more than two or three on a screen, one on a phone."
+
+[[options]]
+name = "initial-letter"
+ru = "Свойство CSS для буквицы. Работает не во всех браузерах, запасной вариант — `::first-letter` с `float`."
+en = "The CSS property for a drop cap. Not every browser supports it: the fallback is `::first-letter` with `float`."
+
+[[options]]
+name = "byline"
+ru = "Строка с автором и датой, обычно под заголовком."
+en = "The line with the author and date, usually under the headline."
+
+[[options]]
+name = "best for"
+ru = "Статьи, интервью, истории брендов, лукбуки."
+en = "Articles, interviews, brand stories, lookbooks."
+
+[[knobs]]
+id = "columns"
+ru = "Колонок"
+en = "Columns"
+value = 2
+min = 1
+max = 3
+
+[[knobs]]
+id = "lines"
+ru = "Высота буквицы"
+en = "Drop cap height"
+value = 3
+min = 1
+max = 5
+
+[prompt]
+ru = "Свёрстай статью в editorial style: kicker над заголовком, headline крупным шрифтом с засечками, число колонок: {columns}, высота drop cap в строках: {lines}, один pull quote между абзацами. На телефоне одна колонка, основной текст не мельче 16 px."
+en = "Lay out the article in an editorial style: a kicker above the headline, the headline in a large serif, columns: {columns}, drop cap height in lines: {lines}, one pull quote between paragraphs. One column on a phone, body text no smaller than 16 px."
+
+[[confused]]
+name = "Swiss style"
+ru = "Тоже колонки, но шрифт без засечек и видимая строгость сетки вместо украшений."
+en = "Also uses columns, but with sans serif type and a strict visible grid in place of ornament."
+
+[[confused]]
+name = "blockquote"
+ru = "Обычная цитата другого человека внутри текста. Pull quote повторяет фразу из самой статьи."
+en = "A regular quotation from someone else. A pull quote repeats a phrase from the article itself."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="mag">
+  <p class="kick"><span data-is="kicker">[[Город|City]]</span></p>
+  <p class="huge"><span data-is="headline">[[Тихие улицы|Quiet streets]]</span></p>
+  <div class="body">
+    <p><span class="cap" data-is="drop cap">[[У|A]]</span>[[тром здесь слышно, как открывают ставни. Пекарь выносит хлеб, и день начинается без спешки.|t dawn you can hear the shutters open. The baker brings out bread, and the day begins without a rush.]]</p>
+  </div>
+  <p class="pull"><span data-is="pull quote">[[«День начинается без спешки»|“The day begins without a rush”]]</span></p>
+</div>
+'''
+css = '''
+.mag { padding: 14px 16px 14px 20px; background: #fbf7ef; color: #231a14; font-family: Georgia, "Times New Roman", serif; }
+.kick { color: #9b1c1c; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+.huge { margin: 2px 0 8px; padding-bottom: 8px; border-bottom: 1px solid #231a14; font-size: clamp(1.75rem, 12.5cqi, 4rem); line-height: 1; letter-spacing: -0.02em; }
+.huge [data-is] { display: inline-block; }
+/* Уже 88px буквица не влезает в колонку, тогда колонок меньше */
+.body { columns: var(--columns) 88px; column-gap: 14px; column-rule: 1px solid #cdbfa9; font-size: 0.8125rem; line-height: 18px; }
+/* Буквица заходит на поле страницы: там выноска не задевает текст */
+.cap { float: left; margin: 0 5px 0 -14px; padding-left: 14px; color: #9b1c1c; font-size: calc((var(--lines) - 1) * 25px + 14px); line-height: calc(var(--lines) * 18px); height: calc(var(--lines) * 18px); }
+.pull { margin-top: 10px; font-size: 1.125rem; font-style: italic; line-height: 1.2; text-align: right; }
+container-type: inline-size;
+'''
+js = '''
+return (knobs) => {
+  demo.style.setProperty("--columns", knobs.columns);
+  demo.style.setProperty("--lines", knobs.lines);
+};
+'''

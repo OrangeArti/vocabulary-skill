@@ -1,0 +1,116 @@
+term = "Role"
+level = "base"
+kind = "standard"
+aliases = ["user role"]
+sources = [
+  "https://csrc.nist.gov/glossary/term/role_based_access_control",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Набор прав с названием. Человеку дают роль, а не настраивают каждое право отдельно."
+en = "A named set of permissions. A person gets a role instead of having every permission set by hand."
+
+[search]
+ru = ["админ, редактор, читатель", "разные права у разных пользователей", "сделать админа", "уровень доступа"]
+en = ["admin, editor, viewer", "different rights for different users", "make someone an admin"]
+
+[[parts]]
+name = "user"
+ru = "Человек, которому дают роль. Одна роль может быть у многих."
+en = "The person who gets the role. Many people can share one role."
+
+[[parts]]
+name = "role"
+ru = "Название набора: `viewer`, `editor`, `admin`."
+en = "The name of the set: `viewer`, `editor`, `admin`."
+
+[[parts]]
+name = "permission"
+ru = "Одно право из набора."
+en = "One right from the set."
+
+[[options]]
+name = "viewer"
+ru = "Только смотрит."
+en = "Can only look."
+
+[[options]]
+name = "editor"
+ru = "Смотрит и меняет содержимое."
+en = "Can look and change content."
+
+[[options]]
+name = "admin"
+ru = "Управляет людьми и настройками. Таких делают как можно меньше."
+en = "Manages people and settings. Keep these as few as possible."
+
+[[options]]
+name = "default role"
+ru = "Роль, которую получает новый пользователь. Разумно брать самую слабую."
+en = "The role a new user starts with. The weakest one is a sensible choice."
+
+[[options]]
+name = "RBAC"
+ru = "Role-based access control: права выдают ролям, а роли — людям."
+en = "Role-based access control: permissions go to roles, and roles go to people."
+
+[prompt]
+ru = "Добавь роли viewer, editor и admin. Новым пользователям давай viewer. Права привяжи к ролям в одном месте, а в коде проверяй право, а не название роли. Менять роли может только admin."
+en = "Add the roles viewer, editor and admin. New users start as viewer. Map roles to permissions in one place, and check the permission in code, not the role name. Only an admin can change roles."
+
+[[confused]]
+name = "permission"
+ru = "Одно право. Роль — это несколько прав под общим названием."
+en = "A single right. A role is several rights under one name."
+
+[[confused]]
+name = "ARIA role"
+ru = "Совсем другое: атрибут `role` в HTML говорит программе чтения с экрана, что это за элемент."
+en = "Something else entirely: the `role` attribute in HTML tells a screen reader what an element is."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="person" data-is="user"><b class="face" aria-hidden="true">[[О|O]]</b> [[Олег|Oleg]]</div>
+  <div class="roles" role="group" aria-label="Role">
+    <button type="button" class="btn">viewer</button>
+    <button type="button" class="btn">editor</button>
+    <button type="button" class="btn" data-is="role">admin</button>
+  </div>
+  <ul class="rights" data-is="permission">
+    <li>[[Смотреть|View]]</li>
+    <li>[[Править|Edit]]</li>
+    <li>[[Удалять|Delete]]</li>
+    <li>[[Звать людей|Invite]]</li>
+  </ul>
+  <p class="hidden" role="status"></p>
+</div>
+'''
+css = '''
+.person { display: flex; width: fit-content; align-items: center; gap: 8px; font-weight: 600; }
+.face { width: 32px; height: 32px; border-radius: 50%; background: var(--plate); color: #fff; line-height: 32px; text-align: center; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.btn { padding: 0 4px; }
+.rights { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
+.rights li { display: flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); line-height: 1.2; text-decoration: line-through; }
+.rights li::before { content: ""; flex: none; width: 14px; height: 14px; border: 2px solid var(--border); border-radius: 50%; }
+.rights .on { color: var(--ink); font-weight: 600; text-decoration: none; }
+.rights .on::before { border-color: var(--plate); background: var(--plate); }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const rights = [...demo.querySelectorAll(".rights li")];
+const counts = { viewer: 1, editor: 2, admin: 4 };
+const choose = (chosen) => {
+  for (const button of buttons) {
+    button.classList.toggle("ghost", button !== chosen);
+    button.setAttribute("aria-pressed", button === chosen);
+  }
+  const count = counts[chosen.textContent];
+  rights.forEach((right, index) => right.classList.toggle("on", index < count));
+  kit.say(demo.querySelector("[role=status]"), "Прав: " + count + " из 4", "Permissions: " + count + " of 4");
+};
+for (const button of buttons) button.addEventListener("click", () => choose(button));
+choose(buttons[1]);
+'''

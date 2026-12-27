@@ -1,0 +1,103 @@
+term = "Authentication"
+level = "base"
+kind = "standard"
+aliases = ["authn"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Проверка, кто перед нами. Человек называет себя и подтверждает это: паролем, кодом или отпечатком."
+en = "Checking who someone is. A person says who they are and proves it with a password, a code or a fingerprint."
+
+[search]
+ru = ["вход в аккаунт", "проверка логина и пароля", "как сайт узнаёт, кто я", "залогиниться"]
+en = ["log in to an account", "check login and password", "how a site knows who I am"]
+
+[[parts]]
+name = "identity"
+ru = "Кем человек себя называет: логин, email или телефон."
+en = "Who the person claims to be: a login, an email or a phone number."
+
+[[parts]]
+name = "credential"
+ru = "Доказательство: пароль, код, ключ на устройстве."
+en = "The proof: a password, a code, a key on a device."
+
+[[parts]]
+name = "user"
+ru = "Итог проверки. Теперь сервер знает, кто это, или отказывает."
+en = "The outcome. The server now knows who this is, or refuses."
+
+[[options]]
+name = "password"
+ru = "Пароль. Привычно, но его можно подсмотреть, угадать или выманить."
+en = "Familiar, but it can be seen, guessed or tricked out of someone."
+
+[[options]]
+name = "one-time code"
+ru = "Одноразовый код из письма, SMS или приложения."
+en = "A code that works once, from an email, a text message or an app."
+
+[[options]]
+name = "magic link"
+ru = "Ссылка для входа, которую присылают на почту. Пароль не нужен."
+en = "A sign-in link sent by email. No password needed."
+
+[[options]]
+name = "passkey"
+ru = "Ключ в устройстве или менеджере паролей. Его открывают отпечатком, лицом или PIN."
+en = "A key kept on a device or in a password manager. A fingerprint, a face or a PIN unlocks it."
+
+[[options]]
+name = "401 Unauthorized"
+ru = "Ответ сервера, когда личность не подтверждена. Название сбивает с толку: речь о входе, а не о правах."
+en = "The server’s answer when identity is not proven. The name is misleading: it is about signing in, not about permissions."
+
+[prompt]
+ru = "Сделай authentication по email и паролю. Пароли храни только как hash. При ошибке отвечай одинаково, не уточняя, что неверно: email или пароль. Ограничь число попыток входа."
+en = "Add authentication by email and password. Store passwords only as hashes. On failure give the same answer whether the email or the password was wrong. Limit the number of login attempts."
+
+[[confused]]
+name = "authorization"
+ru = "Следующий шаг: что этому человеку разрешено. Authentication отвечает только на вопрос «кто это»."
+en = "The next step: what this person may do. Authentication only answers “who is this”."
+
+[[confused]]
+name = "registration"
+ru = "Создание аккаунта. Authentication проверяет того, у кого аккаунт уже есть."
+en = "Creating an account. Authentication checks someone who already has one."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="pair">
+    <label data-is="identity">[[Логин|Login]]<input class="field login" value="anna" autocomplete="off" spellcheck="false"></label>
+    <label data-is="credential">[[Пароль|Password]]<input class="field pass" value="1111" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <p class="hint">[[Верно: anna 2468, oleg 1357|Correct: anna 2468, oleg 1357]]</p>
+  <button type="button" class="btn">[[Войти|Log in]]</button>
+  <p class="who" data-is="user" role="status"><b class="face" aria-hidden="true">?</b> <span class="verdict">[[Пока неизвестно, кто это|Nobody knows who this is yet]]</span></p>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hint { color: var(--muted); }
+.who { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; line-height: 1.25; }
+.face { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); line-height: 36px; text-align: center; }
+.who.known .face { background: var(--plate); color: #fff; }
+'''
+js = '''
+const users = { anna: ["2468", "Анна", "Anna"], oleg: ["1357", "Олег", "Oleg"] };
+const who = demo.querySelector(".who");
+const login = () => {
+  const [pass, ru, en] = users[demo.querySelector(".login").value.trim().toLowerCase()] ?? [];
+  const known = pass !== undefined && pass === demo.querySelector(".pass").value.trim();
+  who.classList.toggle("known", known);
+  kit.say(demo.querySelector(".face"), known ? ru[0] : "?", known ? en[0] : "?");
+  kit.say(demo.querySelector(".verdict"), known ? "Это " + ru + ", впускаем" : "401: не доказано, кто это", known ? "This is " + en + ", come in" : "401: identity not proven");
+};
+demo.querySelector("button").addEventListener("click", login);
+for (const input of demo.querySelectorAll("input")) input.addEventListener("keydown", (event) => event.key === "Enter" && login());
+'''

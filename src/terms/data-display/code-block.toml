@@ -1,0 +1,148 @@
+term = "Code block"
+level = "base"
+kind = "standard"
+aliases = ["code snippet"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre",
+  "https://docusaurus.io/docs/markdown-features/code-blocks",
+]
+
+[what]
+ru = "Кусок кода на странице: шрифт с буквами одной ширины, цвета по смыслу и кнопка, чтобы скопировать."
+en = "A piece of code on a page: letters of equal width, colors by meaning and a button to copy it."
+
+[search]
+ru = ["блок с кодом и кнопкой копировать", "чёрный прямоугольник с кодом", "код с номерами строк"]
+en = ["code box with a copy button", "code with line numbers"]
+
+[[parts]]
+name = "title"
+ru = "Имя файла или язык."
+en = "The file name or the language."
+
+[[parts]]
+name = "copy button"
+ru = "Копирует код целиком, без номеров строк."
+en = "Copies all of the code, without the line numbers."
+
+[[parts]]
+name = "line number"
+side = "below"
+ru = "Номер строки. На него ссылаются в тексте."
+en = "The number of a line. The text around can refer to it."
+
+[[parts]]
+name = "highlighted line"
+side = "below"
+ru = "Строка, на которую обращают внимание."
+en = "The line you want people to notice."
+
+[[options]]
+name = "syntax highlighting"
+ru = "Раскраска по языку: ключевые слова, функции, строки."
+en = "Colors by language: keywords, functions, strings."
+
+[[options]]
+name = "language"
+ru = "Язык кода: `js`, `python`, `bash`. От него зависит раскраска."
+en = "The code language: `js`, `python`, `bash`. The colors depend on it."
+
+[[options]]
+name = "wrap"
+ru = "Длинная строка переносится."
+en = "A long line wraps."
+
+[[options]]
+name = "scroll"
+ru = "Длинная строка прокручивается вбок, отступы целы."
+en = "A long line scrolls sideways and indentation stays intact."
+
+[[options]]
+name = "diff"
+ru = "Добавленные строки зелёные, удалённые красные."
+en = "Added lines are green, removed ones are red."
+
+[[options]]
+name = "<pre><code>"
+ru = "Теги для блока кода: сохраняют пробелы и переносы."
+en = "The tags for a code block: they keep spaces and line breaks."
+
+[[knobs]]
+id = "line"
+ru = "Выделить строку"
+en = "Highlight line"
+value = 3
+min = 1
+max = 4
+
+[[knobs]]
+id = "long"
+ru = "Длинные строки"
+en = "Long lines"
+choices = ["scroll", "wrap"]
+
+[prompt]
+ru = "Сделай code block на <pre><code>: title с именем файла, copy button, syntax highlighting, номера строк, которые не попадают в копию. Выдели строку {line}. Длинные строки: {long}."
+en = "Build a code block with <pre><code>: a title with the file name, a copy button, syntax highlighting, and line numbers that are left out of the copy. Highlight line {line}. Long lines: {long}."
+
+[[confused]]
+name = "inline code"
+ru = "Одно слово кода внутри предложения, тег `<code>`."
+en = "A single word of code inside a sentence, the `<code>` tag."
+
+[[confused]]
+name = "code editor"
+ru = "Код в нём можно менять, как в VS Code."
+en = "You can change the code in it, like in VS Code."
+
+[[confused]]
+name = "terminal"
+ru = "Окно, где команды запускают."
+en = "A window where commands run."
+
+[demo]
+html = '''
+<div class="box">
+  <div class="bar"><span data-is="title">cart.js</span><button type="button" data-is="copy button">[[Копировать|Copy]]</button></div>
+  <pre tabindex="0"><span class="ln"><span class="num"></span><code><i>const</i> cart = <em>getCart</em>();</code></span><span class="ln"><span class="num"></span><code><i>if</i> (cart.empty) {</code></span><span class="ln" data-is="highlighted line"><span class="num"></span><code>  <em>showEmpty</em>();</code></span><span class="ln"><span class="num" data-is="line number"></span><code>}</code></span></pre>
+</div>
+'''
+css = '''
+.box { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 10px; background: var(--ink); color: #fff; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+button { min-height: 32px; padding: 0 12px; border: 1px solid #fff; border-radius: 6px; background: none; font-weight: 600; }
+button:hover { background: #fff; color: var(--ink); }
+pre { margin: 0; padding: 8px 0; overflow-x: auto; }
+.ln { display: grid; grid-template-columns: 40px minmax(max-content, 1fr); border-left: 4px solid transparent; font: 0.875rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
+.wrap .ln { grid-template-columns: 40px 1fr; }
+.wrap code { white-space: pre-wrap; }
+.ln.on { border-color: var(--point); background: #33405f; }
+.num { justify-self: center; color: #b9c5e6; user-select: none; }
+code { padding: 0 16px 0 0; background: none; font: inherit; }
+i { color: #ffb4a8; font-style: normal; }
+em { color: #a9e5cb; font-style: normal; }
+'''
+js = '''
+const lines = [...demo.querySelectorAll(".ln")];
+lines.forEach((line, index) => { line.firstElementChild.textContent = index + 1; });
+const button = demo.querySelector("button");
+kit.run(button, async () => {
+  try {
+    await navigator.clipboard.writeText(lines.map((line) => line.lastElementChild.textContent).join("\n"));
+    kit.say(button, "Готово", "Copied");
+  } catch {
+    kit.say(button, "Не вышло", "Failed");
+  }
+  await kit.wait(1200);
+  kit.say(button, "Копировать", "Copy");
+});
+return (knobs) => {
+  demo.querySelector(".box").classList.toggle("wrap", knobs.long === "wrap");
+  lines.forEach((line, index) => {
+    const on = index === knobs.line - 1;
+    line.classList.toggle("on", on);
+    if (on) line.dataset.is = "highlighted line";
+    else delete line.dataset.is;
+  });
+};
+'''

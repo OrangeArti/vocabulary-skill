@@ -1,0 +1,158 @@
+term = "Skeuomorphism"
+level = "base"
+kind = "standard"
+aliases = ["skeuomorphic design"]
+sources = ["https://www.nngroup.com/articles/skeuomorphism/", "https://en.wikipedia.org/wiki/Skeuomorph"]
+
+[what]
+ru = "Стиль, где элементы экрана похожи на настоящие предметы: металлическая ручка, кожа, стеклянная лампочка."
+en = "A style where things on the screen look like real objects: a metal dial, leather, a glass bulb."
+
+[search]
+ru = ["как настоящие предметы", "кнопки как на старом приёмнике", "реалистичные иконки", "дизайн старого айфона"]
+en = ["looks like a real object", "old iPhone style", "realistic buttons and dials"]
+
+[[parts]]
+name = "metaphor"
+ru = "Знакомый предмет, который подсказывает, что делать. Ручку хочется крутить."
+en = "A familiar object that tells you what to do. You want to turn a dial."
+
+[[parts]]
+name = "indicator"
+ru = "Лампочка или стрелка вместо строки с числом."
+en = "A lamp or a needle in place of a line of text."
+
+[[parts]]
+name = "texture"
+ru = "Рисунок материала: кожа, дерево, металл, бумага."
+en = "The look of a material: leather, wood, metal, paper."
+
+[[parts]]
+name = "bevel"
+ru = "Скошенный край. Светлый сверху и тёмный снизу, поэтому кнопка кажется выпуклой."
+en = "A slanted edge. Light on top and dark below, it makes a button look raised."
+
+[[options]]
+name = "shadow and highlight"
+ru = "Свет обычно падает сверху: блик на верхнем крае, тень под нижним."
+en = "Light usually comes from above: a highlight on the top edge, a shadow under the bottom one."
+
+[[options]]
+name = "functional"
+ru = "Сходство помогает понять действие: корзина, папка, лупа."
+en = "The likeness helps you understand the action: a bin, a folder, a magnifier."
+
+[[options]]
+name = "decorative"
+ru = "Сходство ради красоты: деревянная полка в читалке. По NN/g, пик моды пришёлся на начало 2010-х."
+en = "The likeness is there for looks: a wooden shelf in a reading app. NN/g places the peak in the early 2010s."
+
+[[options]]
+name = "best for"
+ru = "Музыкальные программы, игры, приложения для детей и новичков."
+en = "Music software, games, apps for children and beginners."
+
+[[options]]
+name = "risk"
+ru = "Много места и графики, трудно менять под разные экраны."
+en = "It takes a lot of space and artwork and is hard to fit to different screens."
+
+[[knobs]]
+id = "depth"
+ru = "Глубина тени"
+en = "Shadow depth"
+unit = "px"
+value = 8
+min = 0
+max = 16
+
+[prompt]
+ru = "Сделай регулятор громкости в стиле skeuomorphism: металлическая ручка, которую крутят, на кожаной панели, тень глубиной {depth} px, свет сверху. Внутри оставь обычный input range, чтобы работали клавиатура и экранный диктор."
+en = "Make a volume control in a skeuomorphic style: a metal dial you turn, on a leather panel, shadow {depth} px deep, light from above. Keep a real input range inside so the keyboard and screen readers work."
+
+[[confused]]
+name = "neumorphism"
+ru = "Берёт только мягкие тени: детали выдавлены из фона. Материалов и предметов нет."
+en = "Takes only the soft shadows: shapes pushed out of the background. No materials or objects."
+
+[[confused]]
+name = "realism"
+ru = "Рисует предмет как настоящий, но не обязательно подсказывает, как им пользоваться."
+en = "Draws an object true to life but does not have to hint at how to use it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="amp">
+  <span class="hide" data-is="texture"></span>
+  <div class="turn">
+    <label class="hidden" for="skeuomorphism-volume">[[Громкость|Volume]]</label>
+    <input type="range" id="skeuomorphism-volume" min="0" max="10" value="6">
+    <span class="dial" data-is="metaphor"><span class="mark"></span></span>
+  </div>
+  <div class="side">
+    <span class="lamps" data-is="indicator" aria-hidden="true"></span>
+    <button type="button" class="push" data-is="bevel" aria-pressed="true">[[Питание|Power]]</button>
+  </div>
+</div>
+'''
+css = '''
+.amp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 12px;
+  min-height: 176px;
+  padding: 18px;
+  border-radius: 14px;
+  background: radial-gradient(#5b3a24 30%, transparent 32%) 0 0 / 7px 7px, radial-gradient(#6d4830 30%, transparent 32%) 3px 4px / 7px 7px, #472b19;
+  box-shadow: inset 0 2px 3px rgb(255 255 255 / 0.35), inset 0 -4px 8px rgb(0 0 0 / 0.6), 0 calc(var(--depth) / 2) var(--depth) rgb(0 0 0 / 0.5);
+}
+.hide { position: absolute; inset: 7px; border: 2px dashed #d9b48c; border-radius: 9px; pointer-events: none; }
+.turn { position: relative; flex: 0 1 112px; min-width: 80px; aspect-ratio: 1; }
+.dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  rotate: var(--turn);
+  pointer-events: none;
+  background: repeating-conic-gradient(#8b9096 0 4deg, #d8dce0 4deg 8deg);
+  filter: drop-shadow(0 0 1px #000);
+}
+.dial::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: conic-gradient(#f7f8f9, #9aa0a6, #f2f3f5, #8b9096, #f7f8f9, #9aa0a6, #f2f3f5, #8b9096, #f7f8f9); }
+.mark { position: absolute; left: calc(50% - 3px); top: 14px; width: 6px; height: 24px; border-radius: 3px; background: #b3261e; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6); }
+.turn::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 var(--depth) calc(var(--depth) * 1.5) rgb(0 0 0 / 0.75); }
+input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; }
+.turn:has(:focus-visible) .dial { outline: 3px solid var(--point); outline-offset: 3px; }
+.side { position: relative; display: grid; gap: 20px; justify-items: center; }
+.lamps { display: flex; gap: 3px; padding: 6px; border-radius: 6px; background: #1c120b; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgb(255 255 255 / 0.25); }
+.lamps i { width: 6px; height: 20px; border-radius: 2px; background: #4a3a20; }
+.lamps .on { background: linear-gradient(#fff2b8, #ffb020); box-shadow: 0 0 6px #ffb020; }
+.push {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #2b2f33;
+  border-radius: 8px;
+  background: linear-gradient(#fdfdfd, #b7bcc2);
+  color: #1c2024;
+  font-weight: 700;
+  text-shadow: 0 1px 0 #fff;
+  box-shadow: inset 0 2px 1px #fff, inset 0 -3px 2px rgb(0 0 0 / 0.3), 0 calc(var(--depth) / 2) calc(var(--depth) / 2) rgb(0 0 0 / 0.6);
+}
+.push[aria-pressed="true"] { background: linear-gradient(#a9aeb4, #dfe2e5); box-shadow: inset 0 3px 5px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.3); }
+'''
+js = '''
+const input = demo.querySelector("input");
+const lamps = demo.querySelector(".lamps");
+const push = demo.querySelector(".push");
+lamps.append(...Array.from({ length: 10 }, () => document.createElement("i")));
+const draw = () => {
+  demo.style.setProperty("--turn", input.value * 27 - 135 + "deg");
+  [...lamps.children].forEach((lamp, index) => lamp.classList.toggle("on", push.ariaPressed === "true" && index < input.value));
+};
+input.addEventListener("input", draw);
+push.addEventListener("click", () => { push.ariaPressed = push.ariaPressed !== "true"; draw(); });
+draw();
+return (knobs) => demo.style.setProperty("--depth", knobs.depth + "px");
+'''

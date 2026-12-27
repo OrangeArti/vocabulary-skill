@@ -1,0 +1,104 @@
+term = "Component"
+level = "base"
+kind = "standard"
+aliases = ["UI component", "reusable component"]
+sources = ["https://react.dev/learn/your-first-component"]
+
+[what]
+ru = "Самостоятельный кусок интерфейса: пишут один раз, используют много раз. Поменяли сам компонент — поменялись все его копии."
+en = "A self-contained piece of interface: written once, used many times. Change the component and every copy changes too."
+
+[search]
+ru = ["одинаковые карточки в разных местах", "поменять сразу везде", "повторяющийся блок", "не копировать один и тот же код"]
+en = ["same block in many places", "change it everywhere at once", "reuse a piece of interface"]
+
+[[parts]]
+name = "component"
+ru = "Описание блока: что внутри и как выглядит. Существует в одном месте."
+en = "The description of the block: what is inside and how it looks. It lives in one place."
+
+[[parts]]
+name = "instance"
+ru = "Копия на странице. Текст у каждой свой, а устройство общее."
+en = "A copy on the page. Each has its own text, but they are all built the same way."
+
+[[options]]
+name = "props"
+ru = "Настройки одной копии: `<ProductCard name=\"Чай\" />`."
+en = "Settings of one copy: `<ProductCard name=\"Tea\" />`."
+
+[[options]]
+name = "name"
+ru = "Имя пишут с большой буквы: `ProductCard`. В React это обязательно."
+en = "The name starts with a capital letter: `ProductCard`. React requires it."
+
+[[options]]
+name = "children"
+ru = "Содержимое, которое кладут внутрь: `<Card>…</Card>`."
+en = "Content placed inside: `<Card>…</Card>`."
+
+[[options]]
+name = "nesting"
+ru = "Компоненты собирают друг из друга: страница из секций, секция из карточек."
+en = "Components are built from one another: a page from sections, a section from cards."
+
+[[options]]
+name = "component library"
+ru = "Готовый набор кнопок, полей и окон. Например, MUI."
+en = "A ready-made set of buttons, fields and dialogs. MUI is one example."
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Radius"
+unit = "px"
+value = 10
+min = 0
+max = 24
+
+[prompt]
+ru = "Вынеси карточку товара в компонент ProductCard с props name и price. Скругление {radius} px задай внутри него. Замени им все копии этой разметки в каталоге."
+en = "Move the product card into a ProductCard component with name and price props. Set its {radius} px radius inside it. Replace every copy of this markup in the catalog with it."
+
+[[confused]]
+name = "element"
+ru = "HTML-тег, который браузер знает сам: `<button>`. Компонент пишете вы или берёте из библиотеки."
+en = "An HTML tag the browser already knows: `<button>`. A component is written by you or taken from a library."
+
+[[confused]]
+name = "module"
+ru = "Файл с кодом. В нём может лежать компонент, а может и обычная функция."
+en = "A file with code. It may hold a component or just a plain function."
+
+[demo]
+html = '''
+<div class="item blueprint" data-is="component">
+  <span class="slot">name</span>
+  <span class="slot">button</span>
+</div>
+<svg class="links" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 50 24M150 0V24M150 0 250 24"/></svg>
+<div class="copies">
+  <div class="item" data-is="instance"><b>[[Чай|Tea]]</b><button type="button" class="btn">[[Купить|Buy]]</button></div>
+  <div class="item"><b>[[Кофе|Coffee]]</b><button type="button" class="btn">[[Купить|Buy]]</button></div>
+  <div class="item"><b>[[Какао|Cocoa]]</b><button type="button" class="btn">[[Купить|Buy]]</button></div>
+</div>
+'''
+css = '''
+.copies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.item { display: grid; gap: 8px; min-width: 0; padding: 8px; border-radius: var(--r); background: #fff; color: var(--ink); text-align: center; }
+.item .btn { min-width: 0; padding: 0; border-radius: calc(var(--r) * 0.7); font-size: 0.875rem; }
+.blueprint { width: calc((100% - 16px) / 3); margin: 0 auto; border: 2px dashed #fff; background: none; color: #fff; }
+.slot { padding: 2px 0; border: 1px dashed #fff; border-radius: calc(var(--r) * 0.7); font-size: 0.875rem; }
+.links { display: block; width: 100%; height: 24px; }
+path { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+'''
+js = '''
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    const bought = button.classList.toggle("ghost");
+    if (bought) kit.say(button, "Куплено", "Bought");
+    else kit.say(button, "Купить", "Buy");
+  });
+}
+return (knobs) => demo.style.setProperty("--r", knobs.radius + "px");
+'''

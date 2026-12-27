@@ -1,0 +1,111 @@
+term = "Duration"
+level = "base"
+kind = "standard"
+aliases = ["animation duration"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-duration",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
+
+[what]
+ru = "Сколько длится движение от начала до конца. Измеряют в миллисекундах: 1000 ms — это секунда."
+en = "How long a movement takes from start to finish. Measured in milliseconds: 1000 ms is one second."
+
+[search]
+ru = ["скорость анимации", "анимация слишком медленная", "сколько миллисекунд", "окно открывается долго"]
+en = ["animation speed", "animation is too slow", "how many milliseconds"]
+
+[[parts]]
+name = "fast"
+ru = "100 ms. Почти мгновенно: подходит для галочек и переключателей."
+en = "100 ms. Almost instant: good for checkboxes and toggles."
+
+[[parts]]
+name = "duration"
+ru = "Ваша длительность. Сравните её с соседями."
+en = "Your duration. Compare it with the neighbors."
+
+[[parts]]
+name = "slow"
+ru = "1000 ms. Целая секунда ощущается как ожидание."
+en = "1000 ms. A full second feels like waiting."
+
+[[options]]
+name = "100 ms"
+ru = "Отклик на нажатие: галочка, переключатель."
+en = "Response to a press: a checkbox, a toggle."
+
+[[options]]
+name = "200–300 ms"
+ru = "Крупные изменения: появилось окно или панель."
+en = "Bigger changes: a window or panel appears."
+
+[[options]]
+name = "400–500 ms"
+ru = "Верхняя граница для обычных анимаций, по данным NN/g. Дольше уже мешает."
+en = "The upper limit for ordinary animation, according to NN/g. Longer gets in the way."
+
+[[options]]
+name = "in and out"
+ru = "Исчезать лучше чуть быстрее, чем появляться: например, 300 и 200 ms."
+en = "Leaving should be a bit faster than arriving: 300 and 200 ms, for example."
+
+[[options]]
+name = "ms, s"
+ru = "`300ms` и `0.3s` — одно и то же."
+en = "`300ms` and `0.3s` are the same."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 50
+max = 1500
+step = 50
+
+[prompt]
+ru = "Панель снизу открывай за {duration} ms с ease-out, закрывай чуть быстрее. Отклик на нажатие кнопок — около 100 ms."
+en = "Open the bottom panel in {duration} ms with ease-out and close it a little faster. Keep button press feedback at about 100 ms."
+
+[[confused]]
+name = "delay"
+ru = "Пауза до начала движения. Duration — само движение."
+en = "The pause before the movement. Duration is the movement itself."
+
+[[confused]]
+name = "easing"
+ru = "Как меняется скорость внутри этого времени."
+en = "How the speed changes within that time."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="phones">
+    <div class="phone" data-is="fast"><span class="line"></span><span class="line"></span><span class="sheet" style="--time: 100ms"></span></div>
+    <div class="phone" data-is="duration"><span class="line"></span><span class="line"></span><span class="sheet mine"></span></div>
+    <div class="phone" data-is="slow"><span class="line"></span><span class="line"></span><span class="sheet" style="--time: 1000ms"></span></div>
+    <b>100 ms</b><b class="time"></b><b>1000 ms</b>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Открыть панели|Open the panels]]</button>
+</div>
+'''
+css = '''
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 88px)); justify-content: space-between; gap: 4px 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.phone { position: relative; display: grid; align-content: start; gap: 8px; height: 112px; padding: 12px 8px; border-radius: 10px; background: #fff; overflow: hidden; }
+.sheet { position: absolute; left: 0; right: 0; top: 100%; height: 76px; margin-top: -14px; border-radius: 10px; background: #ffb4a8; transition: translate var(--time) ease-out; }
+.open .sheet { translate: 0 -62px; }
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const open = demo.querySelector(".phones").classList.toggle("open");
+  button.setAttribute("aria-pressed", open);
+});
+return ({ duration }) => {
+  demo.querySelector(".mine").style.setProperty("--time", duration + "ms");
+  demo.querySelector(".time").textContent = duration + " ms";
+};
+'''

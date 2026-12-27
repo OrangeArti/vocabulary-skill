@@ -1,0 +1,130 @@
+term = "Checkbox"
+level = "base"
+kind = "standard"
+aliases = ["tick box"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/",
+]
+
+[what]
+ru = "Квадратик с галочкой: да или нет. В списке можно отметить сколько угодно."
+en = "A small box with a check mark: yes or no. In a list you can tick as many as you like."
+
+[search]
+ru = ["галочка", "квадратик, который отмечают", "выбрать несколько вариантов", "выбрать всё", "чёрточка вместо галочки"]
+en = ["tick mark box", "choose several options", "select all", "dash instead of a check mark"]
+
+[[parts]]
+name = "indeterminate"
+ru = "Чёрточка: внутри отмечено не всё. Это только вид, в коде его включают через JavaScript."
+en = "A dash: only some items inside are ticked. It is a look only and is set with JavaScript."
+
+[[parts]]
+name = "label"
+ru = "Подпись. Нажатие на неё тоже ставит галочку."
+en = "The text. Pressing it ticks the box too."
+
+[[parts]]
+name = "checkmark"
+side = "below"
+ru = "Галочка: пункт выбран, состояние `checked`."
+en = "The tick: the item is selected, or `checked`."
+
+[[options]]
+name = "checked"
+ru = "Отмечен. Пустой квадратик — `unchecked`."
+en = "Ticked. An empty box is `unchecked`."
+
+[[options]]
+name = "select all"
+ru = "Главный checkbox над списком: отмечает или снимает все сразу."
+en = "A parent checkbox above a list: it ticks or clears everything at once."
+
+[[options]]
+name = "required"
+ru = "Без галочки форму не отправить. Например, согласие с условиями."
+en = "The form cannot be sent without it. Agreeing to terms, for example."
+
+[[options]]
+name = "size"
+ru = "Часто 16–24 px. Нажимать удобнее, когда срабатывает вся строка."
+en = "Often 16 to 24 px. It is easier to use when the whole row can be pressed."
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 24
+min = 14
+max = 36
+
+[[knobs]]
+id = "gap"
+ru = "До подписи"
+en = "Gap to label"
+unit = "px"
+value = 8
+min = 4
+max = 24
+
+[prompt]
+ru = "Сделай список checkbox: квадратик {size} px, gap до label {gap} px, нажимается вся строка. Сверху checkbox «Выбрать все»: если отмечена только часть, показывай indeterminate."
+en = "Create a checkbox list: {size} px boxes, {gap} px gap to the label, the whole row is clickable. Put a “Select all” checkbox on top and show indeterminate when only some items are checked."
+
+[[confused]]
+name = "radio button"
+ru = "Кружок: из группы можно выбрать только один."
+en = "A circle: only one in the group can be selected."
+
+[[confused]]
+name = "switch"
+ru = "Включает что-то сразу. Checkbox обычно ждёт кнопки «Сохранить»."
+en = "Turns something on right away. A checkbox usually waits for a “Save” button."
+
+[[confused]]
+name = "chip"
+ru = "Плашка с текстом, которую тоже можно выбрать. Часто служит фильтром."
+en = "A text pill that can also be selected. Often used as a filter."
+
+[demo]
+html = '''
+<div class="panel">
+  <label><span class="box"><input type="checkbox" class="all"><span class="spot dash" data-is="indeterminate"></span></span><span data-is="label">[[Все уведомления|All notifications]]</span></label>
+  <div class="kids">
+    <label><span class="box"><input type="checkbox" checked></span>[[Письма|Email]]</label>
+    <label><span class="box"><input type="checkbox"></span>[[Звонки|Calls]]</label>
+    <label><span class="box"><input type="checkbox" checked><span class="spot tick" data-is="checkmark"></span></span>[[Сообщения|Messages]]</label>
+  </div>
+</div>
+'''
+css = '''
+label { display: flex; align-items: center; gap: var(--gap); min-height: 36px; cursor: pointer; }
+.kids { margin-left: calc(var(--size) + var(--gap)); }
+.box { position: relative; flex: none; width: var(--size); height: var(--size); }
+input { width: 100%; height: 100%; margin: 0; accent-color: var(--visual); cursor: pointer; }
+.spot { display: none; position: absolute; inset: 0; border-radius: 4px; pointer-events: none; }
+:indeterminate + .dash, :checked + .tick { display: block; }
+'''
+js = '''
+const all = demo.querySelector(".all");
+const kids = [...demo.querySelectorAll(".kids input")];
+const draw = () => {
+  const on = kids.filter((kid) => kid.checked).length;
+  all.checked = on === kids.length;
+  all.indeterminate = on > 0 && on < kids.length;
+  // Чтобы метки частей переставились
+  demo.dataset.on = on;
+};
+all.addEventListener("change", () => {
+  for (const kid of kids) kid.checked = all.checked;
+  draw();
+});
+for (const kid of kids) kid.addEventListener("change", draw);
+draw();
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--gap", knobs.gap + "px");
+};
+'''

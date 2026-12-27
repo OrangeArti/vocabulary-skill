@@ -1,0 +1,156 @@
+term = "Accent color"
+level = "base"
+kind = "heuristic"
+sources = [
+  "https://m3.material.io/styles/color/roles",
+  "https://atlassian.design/foundations/color",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color",
+]
+
+[what]
+ru = "Главный цвет интерфейса. Им красят то, что человек должен нажать, поэтому на экране его немного."
+en = "The main color of an interface. It marks what people should press, so there is little of it on the screen."
+
+[search]
+ru = ["как выбрать главный цвет", "фирменный цвет сайта", "каким цветом сделать кнопку", "цвет, который выделяется"]
+en = ["how to pick the main color", "primary or brand color for buttons", "color that stands out"]
+
+[[parts]]
+name = "accent"
+ru = "Цвет главного действия. Одно яркое пятно на экран видно сразу."
+en = "The color of the main action. One bright spot per screen is noticed at once."
+
+[[parts]]
+name = "neutral"
+ru = "Всё остальное: белый, серый, почти чёрный. На спокойном фоне акцент заметнее."
+en = "Everything else: white, gray, near black. The accent stands out against a calm background."
+
+[[parts]]
+name = "check"
+ru = "Две проверки: читается ли белый текст на кнопке и не путается ли цвет с ошибкой."
+en = "Two checks: is white text readable on the button, and can the color be mistaken for an error."
+
+[[options]]
+name = "1. hue"
+ru = "Начните с оттенка: цвет логотипа или темы. Посмотрите, какой уже занят у конкурентов."
+en = "Start with the hue: the logo or the subject. See which hue your competitors already use."
+
+[[options]]
+name = "2. lightness"
+ru = "Подгоните яркость, чтобы белый текст на кнопке читался: контраст от 4.5:1."
+en = "Adjust the lightness until white text on the button reads well: contrast of 4.5:1 or more."
+
+[[options]]
+name = "3. meaning"
+ru = "Отойдите от красного и зелёного: их обычно ждут у ошибки и успеха."
+en = "Stay away from red and green: people expect them for errors and success."
+
+[[options]]
+name = "4. amount"
+ru = "Красьте только важное: главную кнопку, ссылки, выбранный пункт."
+en = "Color only what matters: the main button, links, the selected item."
+
+[[options]]
+name = "hover, pressed"
+ru = "Соседние оттенки того же цвета: обычно чуть темнее при наведении, ещё темнее при нажатии."
+en = "Nearby shades of the same color: usually a bit darker on hover, darker still when pressed."
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 275
+min = 0
+max = 359
+
+[[knobs]]
+id = "light"
+ru = "Яркость"
+en = "Lightness"
+unit = "%"
+value = 50
+min = 30
+max = 85
+
+[prompt]
+ru = "Возьми accent color oklch({light}% 0.17 {hue}). Крась им только главную кнопку, ссылки и выбранный пункт, остальное оставь нейтральным. Проверь контраст текста на кнопке: не меньше 4.5:1."
+en = "Use the accent color oklch({light}% 0.17 {hue}). Apply it only to the main button, links and the selected item; keep the rest neutral. Check the text contrast on the button: at least 4.5:1."
+
+[[confused]]
+name = "CSS accent-color"
+ru = "Свойство с тем же именем. Красит только стандартные галочки, переключатели и ползунки браузера."
+en = "A property with the same name. It only colors the browser’s own checkboxes, radios and sliders."
+
+[[confused]]
+name = "primary color"
+ru = "Главный цвет бренда. Часто это и есть акцент, но в некоторых палитрах accent — отдельный, более редкий цвет."
+en = "The main brand color. Often it is the accent, but some palettes keep accent as a separate, rarer color."
+
+[[confused]]
+name = "semantic colors"
+ru = "Цвета со значением: ошибка, успех. Они не меняются вместе с брендом."
+en = "Colors with a meaning: error, success. They do not change with the brand."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="panel">
+    <b data-is="neutral">[[Билет на концерт|Concert ticket]]</b>
+    <p class="about">[[Суббота, 19:00|Saturday, 7 pm]]</p>
+    <p class="row"><span class="act">[[Отмена|Cancel]]</span><span class="act main" data-is="accent">[[Купить|Buy]]</span></p>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Покрасить всё подряд|Color everything]]</button>
+  <ul class="checks" data-is="check">
+    <li class="read"></li>
+    <li class="calm"></li>
+  </ul>
+</div>
+'''
+css = '''
+b { font-size: 1.125rem; }
+.row { justify-content: end; }
+.about { margin-bottom: 12px; color: var(--muted); }
+.act { padding: 6px 16px; border: 2px solid var(--border); border-radius: 8px; font-weight: 600; }
+.act.main { border-color: var(--accent); background: var(--accent); color: var(--on); }
+.loud .panel { box-shadow: inset 0 0 0 4px var(--accent); }
+.loud :is(b, .about) { color: var(--accent); }
+.loud .act { border-color: var(--accent); background: var(--accent); color: var(--on); }
+.checks { display: grid; gap: 4px; justify-self: start; }
+.checks li { position: relative; padding-left: 28px; }
+.checks li::before { content: "!"; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-weight: 800; line-height: 16px; text-align: center; }
+.checks .ok::before { content: ""; background: var(--ink); }
+.checks .ok::after { content: ""; position: absolute; left: 7px; top: 6px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
+'''
+js = '''
+const ctx = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+const light = (color) => {
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const [read, calm] = demo.querySelectorAll("li");
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const loud = demo.firstElementChild.classList.toggle("loud");
+  button.setAttribute("aria-pressed", loud);
+});
+return (knobs) => {
+  const accent = "oklch(" + knobs.light + "% 0.17 " + knobs.hue + ")";
+  const ratio = 1.05 / (light(accent) + 0.05);
+  const good = ratio >= 4.5;
+  demo.style.setProperty("--accent", accent);
+  demo.style.setProperty("--on", good ? "#fff" : "#000");
+  const shown = (Math.floor(ratio * 10) / 10).toFixed(1);
+  read.className = good ? "ok" : "";
+  if (good) kit.say(read, "Белый текст читается, " + shown + ":1", "White text is readable, " + shown + ":1");
+  else kit.say(read, "Белый не читается, нужен тёмный", "White is hard to read, use dark text");
+  const far = (angle) => Math.min(Math.abs(knobs.hue - angle), 360 - Math.abs(knobs.hue - angle));
+  calm.className = far(25) < 25 || far(145) < 20 ? "" : "ok";
+  if (far(25) < 25) kit.say(calm, "Похож на цвет ошибки", "Looks like an error color");
+  else if (far(145) < 20) kit.say(calm, "Похож на цвет успеха", "Looks like a success color");
+  else kit.say(calm, "Не спутать с ошибкой", "Not mistaken for an error");
+};
+'''

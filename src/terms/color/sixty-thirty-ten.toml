@@ -1,0 +1,127 @@
+term = "60-30-10"
+level = "base"
+kind = "heuristic"
+aliases = ["60-30-10 rule"]
+sources = [
+  "https://blog.logrocket.com/ux-design/60-30-10-rule/",
+  "https://uxbyexample.co.uk/entries/60-30-10-rule/",
+  "https://www.diamondvogel.com/architectural/blog/603010-rule",
+]
+
+[what]
+ru = "Приём для баланса цветов: примерно 60% площади занимает главный фон, 30% второй цвет, 10% акцент."
+en = "A way to balance colors: about 60% of the area is the main background, 30% a second color, 10% an accent."
+
+[search]
+ru = ["сколько какого цвета брать", "правило трёх цветов", "слишком пёстрый сайт", "пропорции цветов"]
+en = ["how much of each color to use", "three color rule", "page looks too colorful"]
+
+[[parts]]
+name = "dominant"
+ru = "Главный цвет, около 60%. Обычно спокойный фон: белый, бежевый, тёмно-серый."
+en = "The main color, about 60%. Usually a calm background: white, beige, dark gray."
+
+[[parts]]
+name = "secondary"
+ru = "Второй цвет, около 30%: боковая панель, шапка, карточки."
+en = "The second color, about 30%: sidebar, header, cards."
+
+[[parts]]
+name = "accent"
+ru = "Акцент, около 10%: главная кнопка, важная пометка."
+en = "The accent, about 10%: the main button, an important label."
+
+[[options]]
+name = "60 / 30 / 10"
+ru = "Отправная точка, а не закон. Так же делят цвета комнаты в дизайне интерьеров."
+en = "A starting point, not a law. Interior designers split the colors of a room the same way."
+
+[[options]]
+name = "80 / 15 / 5"
+ru = "Пример спокойнее: когда на экране в основном текст или таблицы."
+en = "A calmer example: for screens that are mostly text or tables."
+
+[[options]]
+name = "shades"
+ru = "В каждой доле может быть несколько оттенков одного цвета."
+en = "Each share can hold several shades of the same color."
+
+[[options]]
+name = "contrast"
+ru = "Доли не гарантируют читаемость. Контраст текста проверяют отдельно."
+en = "The shares do not guarantee readability. Check text contrast separately."
+
+[[knobs]]
+id = "second"
+ru = "Второй цвет"
+en = "Second color"
+unit = "%"
+value = 30
+min = 10
+max = 50
+
+[[knobs]]
+id = "accent"
+ru = "Акцент"
+en = "Accent"
+unit = "%"
+value = 10
+min = 2
+max = 35
+
+[prompt]
+ru = "Распредели цвета по площади примерно так: secondary {second}%, accent {accent}%, всё остальное спокойный фон dominant. Акцентом крась только главное действие."
+en = "Split colors by area roughly like this: secondary {second}%, accent {accent}%, everything else the calm dominant background. Use the accent only for the main action."
+
+[[confused]]
+name = "palette"
+ru = "Какие цвета взять. А 60-30-10 говорит, сколько каждого."
+en = "Which colors to use. 60-30-10 tells you how much of each."
+
+[[confused]]
+name = "golden ratio"
+ru = "Пропорция около 62 к 38 для размеров, а не для цветов."
+en = "A proportion of about 62 to 38, used for sizes rather than colors."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="screen" data-is="dominant">
+    <div class="side" data-is="secondary"><i></i><i></i><i></i></div>
+    <div class="main"><span class="pic"></span><span class="line"></span><span class="line short"></span></div>
+    <div class="buy" data-is="accent"></div>
+  </div>
+  <p class="note shares" role="status"></p>
+</div>
+'''
+css = '''
+--c60: #f7efe0;
+--c30: #24485c;
+--c10: #c2410c;
+.screen { position: relative; display: grid; grid-template-columns: calc(var(--second) * 1%) 1fr; grid-template-rows: 1fr calc(var(--accent) / (100 - var(--second)) * 100%); height: 176px; border-radius: 10px; overflow: hidden; background: var(--c60); }
+.side { grid-row: 1 / 3; display: grid; align-content: start; gap: 10px; padding: 16px 12px; background: var(--c30); }
+i { height: 6px; border-radius: 4px; background: #9fc0cf; }
+i:first-child { width: 60%; background: #fff; }
+.main { display: grid; align-content: start; gap: 10px; min-height: 0; padding: 16px; overflow: hidden; }
+.pic { height: 56px; background: #e3d5b8; }
+.line { background: #cbbb99; }
+.short { width: 60%; }
+.buy { background: var(--c10); }
+.shares { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-variant-numeric: tabular-nums; }
+.shares span { white-space: nowrap; }
+.shares span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; border: 1px solid var(--border); border-radius: 4px; vertical-align: -2px; background: var(--dot); }
+'''
+js = '''
+const shares = demo.querySelector(".shares");
+return ({ second, accent }) => {
+  demo.style.setProperty("--second", second);
+  demo.style.setProperty("--accent", accent);
+  shares.replaceChildren(...[100 - second - accent, second, accent].map((share, index) => {
+    const item = document.createElement("span");
+    item.style.setProperty("--dot", "var(--c" + [60, 30, 10][index] + ")");
+    item.textContent = share + "%";
+    return item;
+  }));
+};
+'''

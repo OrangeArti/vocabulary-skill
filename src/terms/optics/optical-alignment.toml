@@ -1,0 +1,99 @@
+term = "Optical alignment"
+level = "base"
+kind = "heuristic"
+aliases = ["visual alignment"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/icons",
+  "https://bjango.com/articles/opticaladjustments/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box-trim",
+]
+
+[what]
+ru = "Выравнивание по тому, что видит глаз, а не по числам. Координаты совпадают, но крупная буква всё равно кажется сдвинутой: вокруг неё есть запас."
+en = "Aligning by what the eye sees, not by numbers. The coordinates match, yet a large letter still looks shifted: it carries extra space around it."
+
+[search]
+ru = ["вроде ровно, а выглядит криво", "заголовок не на одной линии с текстом", "подвинуть на глаз", "кажется, что съехало"]
+en = ["looks off but numbers are right", "heading does not line up with text", "nudge it by eye"]
+
+[[parts]]
+name = "side bearing"
+side = "above"
+ru = "Пустой запас слева и справа от каждой буквы, записанный в шрифте. Чем крупнее текст, тем он заметнее."
+en = "Empty space the font keeps on each side of a letter. The larger the text, the more you notice it."
+
+[[parts]]
+name = "text edge"
+side = "below"
+ru = "Линия, по которой глаз сравнивает края."
+en = "The line the eye uses to compare edges."
+
+[[options]]
+name = "large heading"
+ru = "Крупный заголовок сдвигают влево на свой запас: `margin-left: -0.1em`. У буквы Н в обычном Golos Text он как раз 0.1em, в жирном меньше."
+en = "A large heading moves left by its own bearing: `margin-left: -0.1em`. For H in regular Golos Text it is exactly 0.1em, in bold it is less."
+
+[[options]]
+name = "icon + text"
+ru = "В кнопке со стороны иконки отступ часто делают чуть меньше, чем со стороны текста."
+en = "In a button the padding on the icon side is often a little smaller than on the text side."
+
+[[options]]
+name = "asymmetric icon"
+ru = "Несимметричной иконке добавляют пустое поле внутри файла. Тогда её можно ставить по центру обычным способом."
+en = "An asymmetric icon gets extra padding inside the file. Then it can be centered the usual way."
+
+[[options]]
+name = "text-box-trim"
+ru = "Свойство CSS, которое срезает запас над и под буквами. Помогает ровно поставить текст по вертикали."
+en = "A CSS property that trims the space above and below letters. It helps to place text evenly on the vertical."
+
+[[knobs]]
+id = "shift"
+ru = "Сдвиг влево"
+en = "Shift left"
+unit = "px"
+value = 6
+min = 0
+max = 12
+
+[prompt]
+ru = "Крупный заголовок выглядит сдвинутым относительно текста под ним. Подвинь его влево на {shift} px, чтобы край буквы встал на линию текста. Проверь на разных первых буквах: запас у них разный."
+en = "The large heading looks shifted against the text below it. Move it left by {shift} px so the edge of the letter sits on the text line. Check different first letters: their bearings differ."
+
+[[confused]]
+name = "text-align"
+ru = "Прижимает строку к краю блока по числам. Запас вокруг букв остаётся."
+en = "Pushes a line to the edge of the block by numbers. The space around letters stays."
+
+[[confused]]
+name = "kerning"
+ru = "Расстояние между двумя соседними буквами, а не между буквой и краем."
+en = "The space between two neighboring letters, not between a letter and the edge."
+
+[demo]
+html = '''
+<div class="pair">
+  <div>
+    <div class="panel"><i class="gap" data-is="side bearing"></i><b>[[Но|He]]</b><span class="line"></span><span class="line"></span><i class="edge"></i></div>
+    <p>[[По числам|By numbers]]</p>
+  </div>
+  <div>
+    <div class="panel fixed"><b>[[Но|He]]</b><span class="line"></span><span class="line"></span><i class="edge" data-is="text edge"></i></div>
+    <p>[[На глаз|By eye]]</p>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; }
+.pair p { margin-top: 4px; }
+.panel { position: relative; padding: 8px 12px 20px 20px; text-align: left; }
+b { display: block; font-size: 60px; font-weight: 400; line-height: 1; }
+.fixed b { margin-left: calc(var(--shift) * -1px); }
+.line { margin-top: 10px; }
+.gap { position: absolute; left: 20px; top: 19px; width: 6px; height: 42px; background: var(--point); }
+.edge { position: absolute; left: 18px; top: 0; bottom: 0; border-left: 2px dashed var(--plate); }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--shift", knobs.shift);
+'''

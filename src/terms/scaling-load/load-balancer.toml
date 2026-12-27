@@ -1,0 +1,142 @@
+term = "Load balancer"
+level = "base"
+kind = "standard"
+aliases = ["LB"]
+sources = ["https://nginx.org/en/docs/http/load_balancing.html"]
+
+[what]
+ru = "Принимает все запросы на один адрес и раздаёт их одинаковым серверам. Если один упал, работают остальные."
+en = "Takes all requests at one address and spreads them across identical servers. If one goes down, the rest keep working."
+
+[search]
+ru = ["распределить запросы между серверами", "балансировщик нагрузки", "один сервер не справляется", "чтобы сайт работал, когда сервер упал"]
+en = ["spread traffic between servers", "one server cannot cope", "keep the site up when a server dies"]
+
+[[parts]]
+name = "load balancer"
+ru = "Единая точка входа. Сам ничего не считает, только выбирает, кому отдать запрос."
+en = "The single way in. It does no work itself, it only picks who gets the request."
+
+[[parts]]
+name = "server"
+ru = "Одна из одинаковых копий приложения. Число показывает, сколько запросов сейчас в работе."
+en = "One of the identical copies of the app. The number shows how many requests it is handling now."
+
+[[parts]]
+name = "health check"
+ru = "Проверка, жив ли сервер. Кто не отвечает, тому запросов не дают."
+en = "A check that the server is alive. One that does not answer gets no requests."
+
+[[options]]
+name = "round robin"
+ru = "По очереди: A, B, C, снова A. В nginx так по умолчанию."
+en = "In turn: A, B, C, then A again. The default in nginx."
+
+[[options]]
+name = "least connections"
+ru = "Тому, у кого сейчас меньше работы. Хорошо, когда одни запросы быстрые, а другие долгие."
+en = "To whoever has the least work now. Good when some requests are quick and others are slow."
+
+[[options]]
+name = "IP hash"
+ru = "Сервер выбирают по IP-адресу, поэтому человек каждый раз попадает на один и тот же."
+en = "The server is chosen by IP address, so a person lands on the same one every time."
+
+[[options]]
+name = "weight"
+ru = "Вес сервера. При `weight=3` он получит втрое больше запросов, чем сосед с весом 1."
+en = "The weight of a server. With `weight=3` it gets three times as many requests as a neighbor with weight 1."
+
+[[options]]
+name = "sticky session"
+ru = "Правило «всегда на тот же сервер». Нужно, если сервер помнит человека в своей памяти."
+en = "The “always the same server” rule. Needed when a server remembers people in its own memory."
+
+[[knobs]]
+id = "method"
+ru = "Кому отдать запрос"
+en = "Who gets the request"
+choices = ["round robin", "least connections", "IP hash"]
+
+[prompt]
+ru = "Поставь load balancer перед тремя копиями приложения. Алгоритм: {method}. Сервер, который не прошёл health check, исключай из раздачи. Сессии храни в общем хранилище, а не в памяти сервера."
+en = "Put a load balancer in front of three copies of the app. Algorithm: {method}. Take a server out of rotation when it fails its health check. Keep sessions in shared storage, not in server memory."
+
+[[confused]]
+name = "API gateway"
+ru = "Раздаёт запросы разным сервисам по адресу: `/orders` одному, `/catalog` другому. Балансировщик делит их между одинаковыми."
+en = "Sends requests to different services by address: `/orders` to one, `/catalog` to another. A balancer splits them between identical ones."
+
+[[confused]]
+name = "reverse proxy"
+ru = "Любой посредник перед серверами, даже если сервер один. Балансировка — одна из его возможных задач."
+en = "Any go-between in front of servers, even a single one. Balancing is one of the jobs it can do."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <button type="button" class="btn ghost send">[[3 запроса|3 requests]]</button>
+    <div class="node" data-is="load balancer">[[Балансировщик|Balancer]]</div>
+  </div>
+  <p class="note" role="status">[[Нажмите на сервер, и он упадёт|Click a server to take it down]]</p>
+  <div class="net servers">
+    <button type="button" class="node server" aria-pressed="false" data-is="server">A<b>0</b><span class="mood">[[быстрый|fast]]</span><span class="lamp"></span></button>
+    <button type="button" class="node server" aria-pressed="false">B<b>0</b><span class="mood">[[быстрый|fast]]</span><span class="lamp"></span></button>
+    <button type="button" class="node server" aria-pressed="false">C<b>0</b><span class="mood">[[слабый|slow]]</span><span class="lamp" data-is="health check"></span></button>
+  </div>
+</div>
+'''
+css = '''
+.net { gap: 8px; }
+.node { flex: 1; min-width: 0; padding-inline: 4px; }
+.send { padding: 0 4px; }
+.note { min-height: 48px; }
+.server { border: 0; padding-bottom: 28px; position: relative; }
+.server b { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.mood { display: block; font-size: 0.875rem; }
+.lamp { position: absolute; left: 50%; bottom: 8px; width: 28px; height: 12px; margin-left: -14px; border: 2px solid var(--plate); border-radius: 99px; background: var(--plate); }
+.down { background: #ffb4a8; }
+.down .lamp { border-color: var(--ink); background: none; }
+'''
+js = '''
+const balancer = demo.querySelector("[data-is='load balancer']");
+const button = demo.querySelector(".send");
+const note = demo.querySelector(".note");
+const servers = [...demo.querySelectorAll(".server")].map((node, index) => ({ node, slow: index === 2, up: true, active: 0 }));
+let method = "", turn = 0;
+const add = (server, change) => { server.node.querySelector("b").textContent = server.active += change; };
+const pick = () => {
+  const alive = servers.filter((server) => server.up);
+  if (method === "IP hash") return alive[1] ?? alive[0];
+  if (method === "least connections") return alive.toSorted((a, b) => a.active - b.active)[0];
+  return alive[turn++ % alive.length];
+};
+const request = async (pause) => {
+  await kit.wait(pause);
+  await kit.send(button, balancer, "GET");
+  const server = pick();
+  if (!server) {
+    kit.say(note, "Живых серверов нет, запрос отклонён", "No server is alive, the request is refused");
+    return kit.send(balancer, button, "503", "503", "bad");
+  }
+  add(server, 1);
+  setTimeout(() => add(server, -1), server.slow ? 9000 : 2500);
+  await kit.send(balancer, server.node, "GET");
+};
+kit.run(button, () => {
+  if (method === "IP hash") kit.say(note, "Запросы одного человека идут на один сервер", "One person’s requests go to one server");
+  else if (method === "round robin") kit.say(note, "По очереди, даже если C ещё занят", "In turn, even while C is still busy");
+  else kit.say(note, "Туда, где меньше работы", "To whoever has less work");
+  return Promise.all([0, 350, 700].map(request));
+});
+for (const server of servers) server.node.addEventListener("click", () => {
+  server.up = !server.up;
+  server.node.classList.toggle("down", !server.up);
+  server.node.setAttribute("aria-pressed", !server.up);
+  kit.say(server.node.querySelector(".mood"), ...(server.up ? (server.slow ? ["слабый", "slow"] : ["быстрый", "fast"]) : ["упал", "down"]));
+  if (server.up) kit.say(note, "Сервер снова отвечает и получает запросы", "The server answers again and gets requests");
+  else kit.say(note, "Health check не прошёл, запросы пойдут другим", "The health check failed, requests go to the others");
+});
+return (knobs) => { method = knobs.method; };
+'''

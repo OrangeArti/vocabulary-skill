@@ -1,0 +1,130 @@
+term = "Normalization"
+level = "advanced"
+kind = "standard"
+aliases = ["database normalization", "normal forms"]
+sources = ["https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description"]
+
+[what]
+ru = "Разложить данные по таблицам так, чтобы каждый факт был записан один раз. Тогда его не забудут поправить в другом месте."
+en = "Splitting data into tables so that every fact is written once. Then nobody forgets to fix it somewhere else."
+
+[search]
+ru = ["одни и те же данные повторяются в таблице", "как разбить таблицу на несколько", "у клиента два разных адреса в базе"]
+en = ["same data repeated in a table", "how to split one table into several", "customer has two different addresses"]
+
+[[parts]]
+name = "duplicates"
+ru = "Город клиента повторяется в каждом его заказе. Переехал — меняй везде."
+en = "The customer’s city is repeated in every order. After a move you must change them all."
+
+[[parts]]
+name = "single source"
+ru = "Город записан один раз, в таблице клиентов."
+en = "The city is written once, in the customers table."
+
+[[parts]]
+name = "foreign key"
+ru = "В заказе остаётся только номер клиента. По нему находят остальное."
+en = "The order keeps only the customer’s number. The rest is found by it."
+
+[[options]]
+name = "1NF"
+ru = "Первая нормальная форма: в ячейке одно значение, а не список через запятую."
+en = "First normal form: one value in a cell, not a list with commas."
+
+[[options]]
+name = "2NF"
+ru = "Вторая: если ключ составной, остальные столбцы зависят от него целиком, а не от одной его части."
+en = "Second: if the key has several columns, the rest depend on the whole key, not on one part of it."
+
+[[options]]
+name = "3NF"
+ru = "Третья: остальные столбцы зависят только от ключа, а не друг от друга. Для большинства приложений этого хватает."
+en = "Third: the other columns depend only on the key, not on each other. Enough for most applications."
+
+[[options]]
+name = "denormalization"
+ru = "Обратный шаг: повтор оставляют нарочно, чтобы читать быстрее. За совпадением следит ваш код."
+en = "The reverse: a repeat is kept on purpose to read faster. Your code has to keep the copies equal."
+
+[prompt]
+ru = "Приведи таблицу `orders` к 3NF: имя и город клиента вынеси в `customers`, в заказе оставь `customer_id`. Перенеси данные в migration и покажи клиентов, у которых сейчас записаны разные города. Цену на момент покупки оставь в заказе."
+en = "Bring the `orders` table to 3NF: move the customer’s name and city to `customers` and keep `customer_id` in the order. Move the data in a migration and list customers who now have different cities. Keep the price at the time of purchase in the order."
+
+[[confused]]
+name = "data cleaning"
+ru = "Исправляет сами значения: опечатки, формат телефонов. Normalization меняет устройство таблиц."
+en = "Fixes the values: typos, phone formats. Normalization changes how tables are built."
+
+[[confused]]
+name = "min-max scaling"
+ru = "В анализе данных normalization — это приведение чисел к одному диапазону, например от 0 до 1."
+en = "In data analysis, normalization means bringing numbers to one range, such as 0 to 1."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <table class="wide">
+      <thead><tr><th>id</th><th>name</th><th data-is="duplicates">city</th></tr></thead>
+      <tbody>
+        <tr><td>71</td><td>[[Анна|Anna]]</td><td data-is="duplicates" class="city"></td></tr>
+        <tr><td>72</td><td>[[Анна|Anna]]</td><td data-is="duplicates" class="forgot">[[Рим|Rome]]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="btn ghost"></button>
+  <p class="note" role="status"></p>
+  <div class="pair">
+    <div class="panel">
+      <table>
+        <thead><tr><th>id</th><th>name</th><th>city</th></tr></thead>
+        <tbody><tr><td>1</td><td>[[Анна|Anna]]</td><td data-is="single source" class="city"></td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>id</th><th>customer_id</th></tr></thead>
+        <tbody><tr><td>71</td><td>1</td></tr><tr><td>72</td><td data-is="foreign key">1</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.panel { padding: 5px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2px 8px; border: 1px solid #c6cedd; text-align: left; }
+th { background: var(--surface); }
+.hot:is(th, td) { background: var(--point); outline: 0; }
+th, td { padding: 2px 4px; font-size: 0.875rem; }
+.pair :is(th, td) { padding: 2px 3px; font-size: 0.8125rem; }
+.wide th { width: 33%; }
+.pair { display: grid; grid-template-columns: auto auto; align-items: end; gap: 8px; }
+.new { background: #cfe8df; font-weight: 700; }
+.wrong { background: #ffd9d2; font-weight: 700; }
+.btn { justify-self: start; }
+.note { min-height: 48px; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+let moved = true;
+const flip = () => {
+  moved = !moved;
+  for (const cell of demo.querySelectorAll(".city")) {
+    kit.say(cell, moved ? "Осло" : "Рим", moved ? "Oslo" : "Rome");
+    cell.classList.toggle("new", moved);
+  }
+  demo.querySelector(".forgot").classList.toggle("wrong", moved);
+  if (moved) {
+    kit.say(button, "Вернуть как было", "Put it back");
+    kit.say(note, "Вверху один заказ забыли, внизу ячейка всего одна", "Above, one order was missed. Below, one cell is enough");
+  } else {
+    kit.say(button, "Анна переехала в Осло", "Anna moved to Oslo");
+    kit.say(note, "Вверху одна таблица, внизу две", "One table above, two below");
+  }
+};
+button.addEventListener("click", flip);
+flip();
+'''

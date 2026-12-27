@@ -1,0 +1,142 @@
+term = "Server cache"
+level = "base"
+kind = "standard"
+aliases = ["server-side cache"]
+sources = [
+  "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+  "https://redis.io/docs/latest/commands/expire/",
+]
+
+[what]
+ru = "Быстрая память рядом с сервером. Готовый ответ берут оттуда и не спрашивают базу каждый раз."
+en = "Fast memory next to the server. A ready answer comes from there, so the database is not asked every time."
+
+[search]
+ru = ["не спрашивать базу каждый раз", "запомнить готовый ответ на сервере", "база тормозит на одинаковых запросах", "кэш на сервере, Redis"]
+en = ["do not hit the database every time", "remember a ready answer on the server", "Redis for speed"]
+
+[[parts]]
+name = "cache"
+ru = "Копия ответа в оперативной памяти. Читается быстро, но может пропасть или устареть."
+en = "A copy of the answer in memory. Quick to read, but it can vanish or go out of date."
+
+[[parts]]
+name = "TTL"
+ru = "Time to live: сколько ещё живёт копия. Время вышло — её удаляют."
+en = "Time to live: how long the copy has left. When time is up, it is removed."
+
+[[parts]]
+name = "database"
+ru = "Главное хранилище. Данные здесь самые свежие, но ответ дольше."
+en = "The main storage. Its data is the most recent, but the answer takes longer."
+
+[[options]]
+name = "TTL"
+ru = "Срок жизни копии, обычно в секундах. Короткий: чаще ходим в базу. Длинный: дольше показываем старое."
+en = "How long a copy lives, usually in seconds. Short means more trips to the database. Long means old data stays longer."
+
+[[options]]
+name = "cache hit, cache miss"
+ru = "Hit: ответ нашёлся в кэше. Miss: не нашёлся, идём в базу."
+en = "Hit: the answer was in the cache. Miss: it was not, so we go to the database."
+
+[[options]]
+name = "cache-aside"
+ru = "Самая частая схема: сначала смотрим в кэш, при miss читаем базу и кладём ответ в кэш."
+en = "The most common scheme: look in the cache first, on a miss read the database and store the answer."
+
+[[options]]
+name = "invalidation"
+ru = "Удаление копии сразу после изменения данных, не дожидаясь конца TTL."
+en = "Removing a copy right after the data changes, without waiting for the TTL."
+
+[[options]]
+name = "eviction"
+ru = "Память кончилась, и кэш сам выбрасывает лишнее. Часто то, к чему дольше всего не обращались (LRU)."
+en = "Memory is full, so the cache throws something out. Often it is whatever was not used for longest (LRU)."
+
+[[knobs]]
+id = "ttl"
+ru = "TTL"
+en = "TTL"
+unit = "s"
+value = 10
+min = 3
+max = 30
+
+[prompt]
+ru = "Закэшируй карточку товара на сервере в Redis по схеме cache-aside, TTL {ttl} s. Когда товар меняют, сразу удаляй его запись из кэша. Личные данные не кэшируй."
+en = "Cache the product card on the server in Redis using cache-aside, TTL {ttl} s. When a product changes, delete its cache entry right away. Do not cache personal data."
+
+[[confused]]
+name = "browser cache"
+ru = "Копии лежат на устройстве человека и помогают только ему. Кэш сервера общий для всех."
+en = "Copies sit on one person’s device and help only that person. A server cache is shared by everyone."
+
+[[confused]]
+name = "CDN"
+ru = "Тоже хранит копии, но на серверах по всему миру и чаще всего картинки и файлы."
+en = "Also keeps copies, but on servers around the world, and mostly images and files."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="stores">
+    <div class="node" data-is="cache"><span class="ttl" data-is="TTL"><span class="left"></span></span>[[Кэш|Cache]]<b class="kept"></b></div>
+    <div class="node" data-is="database">[[База|Database]]<b class="price">$50</b></div>
+  </div>
+  <div class="node server">[[Сервер|Server]]<p class="note" role="status">[[Сколько стоит товар?|What does the product cost?]]</p></div>
+  <div class="row">
+    <button type="button" class="btn ghost open">[[Узнать цену|Get the price]]</button>
+    <button type="button" class="btn ghost change">[[Поменять в базе|Change in database]]</button>
+  </div>
+</div>
+'''
+css = '''
+.stores { display: grid; grid-template-columns: 1fr auto; gap: 16px; margin-bottom: 8px; }
+.stores .node { position: relative; padding: 24px 8px 10px; }
+.node b { display: block; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ttl { position: absolute; left: 10px; top: 8px; width: 55%; height: 12px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
+.left { display: block; width: 0; height: 100%; background: var(--ink); }
+.server { padding: 8px; }
+.note { min-height: 48px; font-weight: 400; line-height: 1.4; }
+.btn { padding: 0 10px; }
+'''
+js = '''
+const [cache, base, server] = demo.querySelectorAll(".node");
+const kept = demo.querySelector(".kept");
+const left = demo.querySelector(".left");
+const note = demo.querySelector(".note");
+let ttl = 0, price = 50, saved = 0, clock;
+const forget = () => { saved = 0; kit.say(kept, "пусто", "empty"); };
+const keep = () => {
+  saved = price;
+  kept.textContent = "$" + saved;
+  clock?.cancel();
+  clock = left.animate([{ width: "100%" }, { width: "0" }], ttl * 1000);
+  clock.onfinish = forget;
+};
+forget();
+kit.run(demo.querySelector(".open"), async () => {
+  kit.say(note, "Сначала смотрим в кэш", "Looking in the cache first");
+  await kit.send(server, cache, "цена?", "price?");
+  if (saved) {
+    const old = saved !== price;
+    await kit.send(cache, server, "$" + saved);
+    if (old) kit.say(note, "Cache hit, но цена уже старая", "Cache hit, but the price is out of date");
+    else kit.say(note, "Cache hit: 3 ms, базу не трогали", "Cache hit: 3 ms, the database was left alone");
+    return;
+  }
+  await kit.send(cache, server, "нет", "no", "bad");
+  await kit.send(server, base, "цена?", "price?");
+  await kit.send(base, server, "$" + price);
+  keep();
+  kit.say(note, "Cache miss: 300 ms, копия теперь в кэше", "Cache miss: 300 ms, a copy is now in the cache");
+});
+demo.querySelector(".change").addEventListener("click", () => {
+  price = price === 90 ? 50 : price + 10;
+  demo.querySelector(".price").textContent = "$" + price;
+  if (saved) kit.say(note, "В базе новая цена, в кэше ещё старая", "The database has the new price, the cache still has the old one");
+});
+return (knobs) => { ttl = knobs.ttl; };
+'''

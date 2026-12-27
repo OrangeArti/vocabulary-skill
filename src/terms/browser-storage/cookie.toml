@@ -1,0 +1,130 @@
+term = "Cookie"
+level = "base"
+kind = "standard"
+aliases = ["HTTP cookie"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+]
+
+[what]
+ru = "Маленькая запись, которую сервер оставляет в браузере. Браузер сам прикладывает её к запросам на этот сайт, и сервер узнаёт человека."
+en = "A small note the server leaves in the browser. The browser attaches it to requests to that site, so the server knows who it is."
+
+[search]
+ru = ["сайт помнит, что я вошёл", "чтобы не входить каждый раз", "хранить сессию входа", "баннер про куки"]
+en = ["site remembers that I am logged in", "stay signed in", "where to keep the login session"]
+
+[[parts]]
+name = "name"
+ru = "Имя записи. По нему сервер находит нужную."
+en = "The name of the note. The server looks it up by name."
+
+[[parts]]
+name = "value"
+ru = "Значение. Для входа это случайный номер сессии, а не пароль."
+en = "The value. For a login it is a random session ID, not a password."
+
+[[parts]]
+name = "attributes"
+ru = "Правила: сколько хранить и кому показывать."
+en = "The rules: how long to keep it and who may see it."
+
+[[options]]
+name = "HttpOnly"
+ru = "Скрипты страницы не видят cookie. Ставьте для сессии входа."
+en = "Page scripts cannot see the cookie. Use it for the login session."
+
+[[options]]
+name = "Secure"
+ru = "Отправлять только по HTTPS."
+en = "Send over HTTPS only."
+
+[[options]]
+name = "SameSite"
+ru = "Отправлять ли cookie, когда запрос идёт с чужого сайта: `Strict` — нет, `Lax` — только при переходе по ссылке, `None` — да, но нужен `Secure`."
+en = "Whether to send it when the request comes from another site: `Strict` no, `Lax` only when following a link, `None` yes, but it needs `Secure`."
+
+[[options]]
+name = "Max-Age"
+ru = "Срок жизни в секундах: `86400` — сутки. Без срока cookie исчезнет вместе с сеансом браузера."
+en = "Lifetime in seconds: `86400` is one day. Without it, the cookie goes away with the browser session."
+
+[[options]]
+name = "size"
+ru = "Обычно не больше 4 KB на одну запись. Большие данные сюда не кладут."
+en = "Usually up to 4 KB per cookie. Large data does not belong here."
+
+[prompt]
+ru = "Сессию входа храни в cookie с `HttpOnly`, `Secure`, `SameSite=Lax` и `Max-Age=604800` (7 дней). В значении — только случайный номер сессии. При выходе удаляй и cookie, и сессию на сервере."
+en = "Keep the login session in a cookie with `HttpOnly`, `Secure`, `SameSite=Lax` and `Max-Age=604800` (7 days). Store only a random session ID in it. On logout, delete both the cookie and the session on the server."
+
+[[confused]]
+name = "localStorage"
+ru = "Память в браузере. Сама на сервер не уходит, её читают скрипты страницы."
+en = "It stays in the browser and is never sent on its own. Page scripts read it."
+
+[[confused]]
+name = "cache"
+ru = "Копии файлов для скорости. Cookie — данные о посетителе."
+en = "Copies of files for speed. A cookie is data about the visitor."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="crumb">
+    <code data-is="name"></code><code data-is="value"></code><code data-is="attributes"></code>
+  </div>
+  <div class="net">
+    <div class="node">[[Браузер|Browser]]</div>
+    <div class="node">[[Сервер|Server]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Запрос|Request]]</button>
+    <button type="button" class="btn ghost"></button>
+  </div>
+  <p class="note" role="status">[[Отправьте запрос|Send a request]]</p>
+</div>
+'''
+css = '''
+.crumb { display: grid; grid-template-columns: 66px 48px minmax(0, 1fr); gap: 4px; padding: 6px; border-radius: 10px 10px 10px 0; background: var(--point); font-size: 14px; }
+.crumb code { align-content: center; padding: 4px 6px; background: #fff; color: var(--ink); }
+.gone { background: none; outline: 2px dashed #fff; outline-offset: -2px; }
+.gone code { background: none; color: #fff; }
+.net { margin-top: -8px; }
+.node:first-child { border-radius: 0 0 10px 10px; }
+.btn { padding: 0 10px; }
+.note { min-height: 48px; }
+'''
+js = '''
+const crumb = demo.querySelector(".crumb");
+const [browser, server] = demo.querySelectorAll(".node");
+const [ask, toggle] = demo.querySelectorAll("button");
+const note = demo.querySelector(".note");
+let known;
+const keep = (value) => {
+  known = value;
+  crumb.classList.toggle("gone", !known);
+  ["session", "a81f", "Secure; HttpOnly"].forEach((text, index) => { crumb.children[index].textContent = known ? text : "—"; });
+  if (known) kit.say(toggle, "Удалить cookie", "Delete cookie");
+  else kit.say(toggle, "Войти", "Log in");
+};
+kit.run(ask, async () => {
+  if (known) await kit.send(browser, server, "a81f");
+  else await kit.send(browser, server, "кто я?", "who am I?", "bad");
+  if (known) kit.say(note, "Сервер узнал: это Аня", "The server knows: it is Ann");
+  else kit.say(note, "Cookie нет, сервер просит войти", "No cookie, the server asks to log in");
+});
+kit.run(toggle, async () => {
+  if (known) {
+    keep(false);
+    kit.say(note, "Cookie удалена", "The cookie is gone");
+    return;
+  }
+  await kit.send(browser, server, "пароль", "password");
+  await kit.send(server, browser, "Set-Cookie");
+  keep(true);
+  kit.say(note, "Браузер запомнил cookie", "The browser keeps the cookie");
+});
+keep(true);
+'''

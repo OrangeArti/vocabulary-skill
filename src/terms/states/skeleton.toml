@@ -1,0 +1,139 @@
+term = "Skeleton"
+level = "base"
+kind = "standard"
+aliases = ["skeleton screen", "skeleton loader"]
+sources = [
+  "https://www.nngroup.com/articles/skeleton-screens/",
+  "https://mui.com/material-ui/react-skeleton/",
+]
+
+[what]
+ru = "Серые заготовки на месте текста и картинок, пока они грузятся. Видно, что и где появится, и страница не прыгает."
+en = "Gray shapes in place of text and pictures while they load. You see what will appear where, and the page does not jump."
+
+[search]
+ru = ["серые полоски вместо текста при загрузке", "заглушка, пока грузится", "переливающиеся прямоугольники"]
+en = ["gray bars while loading", "placeholder shapes before content"]
+
+[[parts]]
+name = "image shape"
+side = "below"
+ru = "Круг или прямоугольник на месте картинки. Размер как у настоящей."
+en = "A circle or a rectangle in place of a picture. The same size as the real one."
+
+[[parts]]
+name = "text line"
+side = "below"
+ru = "Полоска на месте строки текста. Последнюю часто делают короче."
+en = "A bar in place of a line of text. The last one is often shorter."
+
+[[parts]]
+name = "shimmer"
+side = "below"
+ru = "Светлый блик, который пробегает по заготовкам: загрузка идёт. Ещё его называют wave."
+en = "A light glare that runs across the shapes: loading is going on. Also called a wave."
+
+[[options]]
+name = "circular"
+ru = "Круг: на месте avatar."
+en = "A circle: in place of an avatar."
+
+[[options]]
+name = "rectangular, rounded"
+ru = "Прямоугольник, острый или скруглённый: на месте картинки и кнопки."
+en = "A rectangle, sharp or rounded: in place of an image or a button."
+
+[[options]]
+name = "text"
+ru = "Полоска высотой со строку текста."
+en = "A bar as tall as a line of text."
+
+[[options]]
+name = "pulse"
+ru = "Вместо блика заготовки плавно бледнеют и темнеют."
+en = "No glare: the shapes slowly fade in and out."
+
+[[options]]
+name = "under 10 seconds"
+ru = "Nielsen Norman Group советует skeleton, когда страница целиком грузится меньше 10 секунд. Дольше — progress bar."
+en = "Nielsen Norman Group advises a skeleton when a whole page loads in under 10 seconds. For longer waits use a progress bar."
+
+[[knobs]]
+id = "time"
+ru = "Пробег shimmer"
+en = "Shimmer run"
+unit = "ms"
+value = 1200
+min = 400
+max = 3000
+step = 100
+
+[prompt]
+ru = "Пока список грузится, показывай skeleton: круг на месте avatar и две text lines, вторая короче. Размеры как у готовой строки, чтобы ничего не прыгало. Shimmer пробегает за {time} ms, при prefers-reduced-motion его нет."
+en = "While the list loads, show a skeleton: a circle in place of the avatar and two text lines, the second one shorter. Same sizes as a finished row, so nothing jumps. The shimmer takes {time} ms per run and is off with prefers-reduced-motion."
+
+[[confused]]
+name = "spinner"
+ru = "Крутящийся значок. Не показывает, что появится."
+en = "A turning icon. It does not show what will appear."
+
+[[confused]]
+name = "placeholder"
+ru = "Бледная подсказка внутри пустого поля ввода."
+en = "A pale hint inside an empty input field."
+
+[[confused]]
+name = "empty state"
+ru = "Загрузка закончилась, но показывать нечего."
+en = "Loading is over, but there is nothing to show."
+
+[demo]
+html = '''
+<div class="col">
+  <ul class="panel">
+    <li><span class="blank" hidden><span class="round"></span><span><span class="bar"></span><span class="bar short"></span></span><span class="glow"></span></span><span class="real"><span class="round">[[А|A]]</span><span><b>[[Анна|Anna]]</b><small>[[Макет готов|The mockup is ready]]</small></span></span></li>
+    <li><span class="blank"><span class="round"></span><span><span class="bar"></span><span class="bar short"></span></span><span class="glow"></span></span><span class="real" hidden><span class="round">[[О|O]]</span><span><b>[[Олег|Oleg]]</b><small>[[Созвон в пять|The call is at five]]</small></span></span></li>
+    <li><span class="blank"><span class="round"></span><span><span class="bar"></span><span class="bar short"></span></span><span class="glow"></span></span><span class="real" hidden><span class="round">[[М|M]]</span><span><b>[[Мира|Mira]]</b><small>[[Всё получилось|It all worked]]</small></span></span></li>
+    <li><span class="blank"><span class="round" data-is="image shape"></span><span><span class="bar" data-is="text line"></span><span class="bar short"></span></span><span class="glow" data-is="shimmer"></span></span><span class="real" hidden><span class="round">[[И|I]]</span><span><b>[[Иван|Ivan]]</b><small>[[До завтра|See you tomorrow]]</small></span></span></li>
+  </ul>
+  <button type="button" class="btn ghost">[[Загрузить строку|Load a row]]</button>
+</div>
+'''
+css = '''
+.col { grid-template-columns: minmax(0, 1fr); }
+.panel { display: grid; gap: 4px; padding: 10px 16px; }
+.blank, .real { display: grid; position: relative; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 12px; height: 36px; overflow: clip; }
+.round { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #dfe5f3; font-weight: 700; }
+.blank .round, .bar { background: #c6cedd; }
+.bar { display: block; width: 100%; height: 10px; border-radius: 5px; }
+.short { width: 75%; margin-top: 8px; }
+b, small { display: block; font-size: 0.875rem; line-height: 18px; }
+small { color: var(--muted); }
+.glow { position: absolute; left: 74%; top: 0; width: 26%; height: 100%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.8), transparent); }
+.btn { justify-self: end; order: -1; }
+'''
+js = '''
+const rows = [...demo.querySelectorAll("li")].map((row) => row.children);
+const glows = [...demo.querySelectorAll(".glow")];
+const button = demo.querySelector("button");
+let loaded = 1, time = 1200;
+const draw = () => {
+  rows.forEach(([blank, real], index) => {
+    blank.hidden = index < loaded;
+    real.hidden = index >= loaded;
+  });
+  if (loaded < rows.length) kit.say(button, "Загрузить строку", "Load a row");
+  else kit.say(button, "Сначала", "Start over");
+};
+kit.run(button, async () => {
+  if (loaded === rows.length) loaded = 0;
+  else {
+    const runs = kit.calm.matches ? [] : glows.map((glow) => glow.animate([{ translate: "-360%" }, { translate: "125%" }], { duration: time, iterations: Infinity }));
+    await kit.wait(1300);
+    for (const run of runs) run.cancel();
+    loaded++;
+  }
+  draw();
+});
+return (knobs) => { time = knobs.time; };
+'''

@@ -1,0 +1,158 @@
+term = "Dark tech"
+level = "base"
+kind = "trend"
+aliases = ["Linear style", "linear design"]
+sources = ["https://blog.logrocket.com/ux-design/linear-design/", "https://linear.app/now/how-we-redesigned-the-linear-ui"]
+
+[what]
+ru = "Тёмный строгий стиль сервисов для разработчиков: почти чёрный фон, тонкие линии и мягкое свечение."
+en = "The dark, strict look of developer tools: near-black background, thin lines and a soft glow."
+
+[search]
+ru = ["тёмный сайт как у Linear", "чёрный фон со свечением", "сайт стартапа для разработчиков", "карточка светится под курсором"]
+en = ["dark startup website", "glow follows the cursor", "looks like Linear or Vercel"]
+
+[[parts]]
+name = "glow"
+ru = "Мягкое цветное пятно. Часто следует за курсором и подсвечивает рамки."
+en = "A soft spot of color. It often follows the cursor and lights up the borders."
+
+[[parts]]
+name = "hairline border"
+ru = "Рамка 1 px из полупрозрачного белого: `rgb(255 255 255 / 0.12)`. Делит поверхности вместо тени."
+en = "A 1 px border in translucent white: `rgb(255 255 255 / 0.12)`. It separates surfaces in place of a shadow."
+
+[[parts]]
+name = "shortcut hint"
+ru = "Подсказка с клавишей рядом с действием."
+en = "A key hint next to an action."
+
+[[options]]
+name = "naming"
+ru = "Устоявшегося имени у стиля нет. Надёжнее назвать пример: «как у Linear или Vercel»."
+en = "The style has no settled name. Naming an example is safer: “like Linear or Vercel”."
+
+[[options]]
+name = "background"
+ru = "Почти чёрный, а не чистый `#000`: например `#08090b`. Карточки чуть светлее фона."
+en = "Near black and not pure `#000`: for example `#08090b`. Cards are slightly lighter than the background."
+
+[[options]]
+name = "muted text"
+ru = "Главный текст почти белый, второстепенный серый. Серому тоже нужен контраст 4.5:1."
+en = "Main text is near white, secondary text is gray. The gray also needs 4.5:1 contrast."
+
+[[options]]
+name = "gradient text"
+ru = "Заголовок с переходом от белого к серому."
+en = "A headline fading from white to gray."
+
+[[options]]
+name = "best for"
+ru = "Инструменты для разработчиков, программы для долгой работы вечером."
+en = "Developer tools, software for long evening work."
+
+[[options]]
+name = "risk"
+ru = "Так выглядят очень многие стартапы. LogRocket прямо называет этот тренд скучным."
+en = "Very many startups look like this. LogRocket openly calls the trend boring."
+
+[[knobs]]
+id = "glow"
+ru = "Размер свечения"
+en = "Glow size"
+unit = "px"
+value = 200
+min = 60
+max = 360
+step = 10
+
+[[knobs]]
+id = "line"
+ru = "Яркость рамки"
+en = "Border strength"
+unit = "%"
+value = 14
+min = 0
+max = 50
+
+[prompt]
+ru = "Оформи страницу в тёмном стиле как у Linear: фон #08090b, карточки чуть светлее, hairline border 1 px белым с opacity {line}%, за курсором следует glow диаметром {glow} px. Один accent color, контраст текста не ниже 4.5:1."
+en = "Style the page in a dark look like Linear: background #08090b, slightly lighter cards, 1 px hairline borders in white at {line}% opacity, a {glow} px glow that follows the cursor. One accent color, text contrast 4.5:1 or higher."
+
+[[confused]]
+name = "dark mode"
+ru = "Тёмный вариант темы, который можно включить в любом стиле."
+en = "A dark version of a theme. Any style can have one."
+
+[[confused]]
+name = "terminal style"
+ru = "Подражает командной строке: моноширинный шрифт и один цвет текста."
+en = "Imitates the command line: monospace type and one text color."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="night">
+  <span class="glow" data-is="glow"></span>
+  <p class="big">[[Без мыши|No mouse]]</p>
+  <div class="tiles">
+    <button type="button" class="tile" data-is="hairline border"><b>[[Новая задача|New task]]</b><span class="muted">[[Из любого окна|From any window]]</span><kbd>N</kbd></button>
+    <button type="button" class="tile"><b>[[Поиск|Search]]</b><span class="muted">[[По всему проекту|Across the project]]</span><kbd data-is="shortcut hint">⌘ K</kbd></button>
+  </div>
+</div>
+'''
+css = '''
+.night { position: relative; padding: 18px 16px; border-radius: 14px; background: #08090b; color: #f4f5f7; overflow: hidden; }
+.glow {
+  position: absolute;
+  left: var(--x, 26%);
+  top: var(--y, 30%);
+  width: var(--glow);
+  height: var(--glow);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(112 126 255 / 0.6), transparent);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.big { position: relative; margin-bottom: 14px; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #f4f5f7; }
+.tiles { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / var(--line));
+  border-radius: 10px;
+  background: rgb(16 18 23 / 0.72);
+  line-height: 1.25;
+  text-align: left;
+}
+.tile:hover { background: rgb(30 33 42 / 0.72); }
+.tile.on { border-color: #8f9bff; }
+.muted { color: #b3b8c4; font-size: 0.875rem; }
+kbd { margin-top: 6px; padding: 1px 7px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 5px; background: #15171d; font: 0.8125rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+'''
+js = '''
+const night = demo.querySelector(".night");
+const tiles = [...demo.querySelectorAll(".tile")];
+const shine = (x, y) => {
+  const box = night.getBoundingClientRect();
+  night.style.setProperty("--x", x - box.left + "px");
+  night.style.setProperty("--y", y - box.top + "px");
+};
+night.addEventListener("pointermove", (event) => shine(event.clientX, event.clientY));
+for (const tile of tiles) {
+  tile.addEventListener("focus", () => {
+    const box = tile.getBoundingClientRect();
+    shine(box.left + box.width / 2, box.top + box.height / 2);
+  });
+  tile.addEventListener("click", () => { for (const other of tiles) other.classList.toggle("on", other === tile); });
+}
+return (knobs) => {
+  demo.style.setProperty("--glow", knobs.glow + "px");
+  demo.style.setProperty("--line", knobs.line + "%");
+};
+'''

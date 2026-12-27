@@ -1,0 +1,110 @@
+term = "Streaming"
+level = "advanced"
+kind = "standard"
+aliases = ["streaming SSR", "HTML streaming"]
+sources = [
+  "https://react.dev/reference/react-dom/server/renderToPipeableStream",
+  "https://web.dev/articles/rendering-on-the-web",
+  "https://nextjs.org/docs/app/guides/streaming",
+]
+
+[what]
+ru = "Сервер отдаёт страницу частями: готовое показывает сразу, а медленные блоки присылает позже, каждый на своё место."
+en = "The server sends the page in parts: what is ready shows at once, slow blocks arrive later, each in its own place."
+
+[search]
+ru = ["один медленный блок задерживает всю страницу", "показывать страницу по частям", "сначала шапка, потом остальное"]
+en = ["one slow block holds up the whole page", "show the page in parts", "header first, the rest later"]
+
+[[parts]]
+name = "shell"
+ru = "Каркас: шапка, меню и места под блоки. Приходит первым."
+en = "The frame: header, menu and places for the blocks. It arrives first."
+
+[[parts]]
+name = "chunk"
+ru = "Кусок HTML, который пришёл позже и встал на своё место."
+en = "A piece of HTML that arrived later and took its place."
+
+[[parts]]
+name = "fallback"
+ru = "Заглушка на месте блока, который ещё не готов. Потом её заменит chunk."
+en = "A placeholder for a block that is not ready yet. A chunk will replace it."
+
+[[options]]
+name = "<Suspense>"
+ru = "Граница в React: всё внутри может прийти позже. Пока ждём, видна заглушка из `fallback`."
+en = "A boundary in React: everything inside may arrive later. Meanwhile the `fallback` is shown."
+
+[[options]]
+name = "loading.js"
+ru = "Файл в Next.js с заглушкой для целой страницы, пока она не готова."
+en = "A file in Next.js with the placeholder for a whole page until it is ready."
+
+[[options]]
+name = "status code"
+ru = "Код ответа уходит вместе с shell. Если ошибка случится позже, сменить его уже нельзя."
+en = "The response code leaves with the shell. If an error happens later, it can no longer be changed."
+
+[prompt]
+ru = "Отзывы на странице товара грузятся долго и держат всю страницу. Включи streaming: описание и цену отдавай сразу, отзывы оберни в `<Suspense>` со skeleton той же высоты, чтобы страница не прыгала."
+en = "Reviews on the product page load slowly and hold up the whole page. Turn on streaming: send the description and price at once and wrap the reviews in `<Suspense>` with a skeleton of the same height so the page does not jump."
+
+[[confused]]
+name = "lazy loading"
+ru = "Браузер сам просит картинку или код, когда они понадобились. При streaming всё идёт в одном ответе сервера."
+en = "The browser asks for an image or code when it is needed. With streaming, everything comes in one server reply."
+
+[[confused]]
+name = "video streaming"
+ru = "Похожая мысль, смотреть до полной загрузки, но про видео и звук."
+en = "A similar idea, watching before the full download, but for video and sound."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+    <div class="win">
+      <span class="slot head" data-is="shell"></span>
+      <span class="slot" data-is="chunk"></span>
+      <span class="slot" data-is="fallback"></span>
+    </div>
+    <div class="win">
+      <span class="slot head"></span>
+      <span class="slot"></span>
+      <span class="slot"></span>
+    </div>
+    <p>streaming</p>
+    <p>[[целиком|all at once]]</p>
+  </div>
+  <label>[[Прошло|Elapsed]]: <b class="time"></b> [[с|s]]<input type="range" min="0" max="3" step="0.1" value="1.5"></label>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-weight: 600; text-align: center; }
+.win { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 20px 64px; gap: 8px; padding: 8px; border-radius: 10px; background: #fff; }
+.slot { border: 2px solid var(--plate); border-radius: 6px; background: var(--plate); visibility: hidden; }
+.slot.head { grid-column: 1 / -1; }
+.wait { visibility: visible; border-style: dashed; background: var(--surface); }
+.here { visibility: visible; }
+b { font-variant-numeric: tabular-nums; }
+input { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const [live, whole] = [...demo.querySelectorAll(".win")].map((win) => [...win.children]);
+const time = demo.querySelector("input");
+const arrive = [0.3, 1.2, 2.5];
+const draw = () => {
+  const now = Number(time.value);
+  demo.querySelector(".time").textContent = now.toFixed(1);
+  live.forEach((slot, index) => {
+    const here = now >= arrive[index];
+    slot.classList.toggle("here", here);
+    slot.classList.toggle("wait", !here && now >= arrive[0]);
+    if (index) slot.dataset.is = here ? "chunk" : now >= arrive[0] ? "fallback" : "";
+  });
+  for (const slot of whole) slot.classList.toggle("here", now >= arrive[2]);
+};
+time.addEventListener("input", draw);
+draw();
+'''

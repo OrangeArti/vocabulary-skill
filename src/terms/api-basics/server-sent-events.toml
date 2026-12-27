@@ -1,0 +1,136 @@
+term = "Server-sent events"
+level = "advanced"
+kind = "standard"
+aliases = ["SSE", "EventSource"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+  "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+]
+
+[what]
+ru = "Открытое соединение, по которому сервер сам шлёт новости в браузер. Обратно по нему писать нельзя."
+en = "An open connection through which the server keeps sending news to the browser. It does not work the other way."
+
+[search]
+ru = ["сервер сам обновляет страницу", "ответ нейросети появляется по словам", "показывать ход выполнения", "живые уведомления"]
+en = ["server updates the page by itself", "AI answer appears word by word", "live progress", "live notifications"]
+
+[[parts]]
+name = "client"
+ru = "Браузер. Один раз открывает поток и слушает."
+en = "The browser. It opens the stream once and listens."
+
+[[parts]]
+name = "stream"
+ru = "Поток: ответ сервера, который не заканчивается. Только в одну сторону."
+en = "A server response that does not end. It goes one way only."
+
+[[parts]]
+name = "server"
+ru = "Пишет в поток, когда есть что сказать."
+en = "Writes to the stream whenever there is something to say."
+
+[[parts]]
+name = "event"
+ru = "Одно сообщение: несколько строк текста. В конце пустая строка."
+en = "One message: a few lines of text with an empty line at the end."
+
+[[options]]
+name = "data"
+ru = "Содержимое сообщения. Часто это JSON."
+en = "The contents of the message. Often JSON."
+
+[[options]]
+name = "event"
+ru = "Название события, чтобы браузер отличал одни сообщения от других."
+en = "The name of the event, so the browser can tell messages apart."
+
+[[options]]
+name = "id"
+ru = "Номер сообщения. После обрыва браузер пришлёт последний номер в `Last-Event-ID`, а дослать пропущенное должен ваш сервер."
+en = "The message number. After a drop the browser sends the last one in `Last-Event-ID`, and your server has to resend what was missed."
+
+[[options]]
+name = "retry"
+ru = "Через сколько миллисекунд подключаться снова."
+en = "How many milliseconds to wait before connecting again."
+
+[[options]]
+name = "text/event-stream"
+ru = "Тип ответа, по которому браузер узнаёт поток."
+en = "The response type that tells the browser it is a stream."
+
+[prompt]
+ru = "Показывай ход обработки файла через server-sent events: сервер шлёт процент, страница двигает progress bar. Добавь каждому событию id и после обрыва досылай пропущенное по Last-Event-ID."
+en = "Show file processing progress with server-sent events: the server sends the percentage and the page moves a progress bar. Give every event an id and resend missed ones after a drop using Last-Event-ID."
+
+[[confused]]
+name = "WebSocket"
+ru = "Пишут обе стороны. Нужен для чата или игры, а для новостей от сервера хватает SSE."
+en = "Both sides write. Needed for a chat or a game, while SSE is enough for news from the server."
+
+[[confused]]
+name = "push notification"
+ru = "Уведомление, которое приходит, даже когда сайт закрыт. SSE работает, только пока страница открыта."
+en = "A notice that arrives even when the site is closed. SSE works only while the page is open."
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="client">[[Браузер|Browser]]</div>
+    <span class="wire" data-is="stream"></span>
+    <div class="node" data-is="server">[[Сервер|Server]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost news">[[Новая цена|New price]]</button>
+    <button type="button" class="btn ghost cut">[[Оборвать связь|Cut the connection]]</button>
+  </div>
+  <p class="note" role="status">[[Браузер слушает|The browser is listening]]</p>
+  <div class="panel" data-is="event">id: <b class="id">1</b><br>data: { "price": <b class="price">100</b> }</div>
+</div>
+'''
+css = '''
+.net { gap: 0; padding: 4px 0 12px; }
+.node { min-width: 88px; }
+.wire { position: relative; flex: 1; height: 16px; margin: 0 4px 0 12px; }
+.wire::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; border-top: 3px solid #fff; }
+.wire::after { content: ""; position: absolute; top: 1px; left: -8px; border: solid transparent; border-width: 7px 12px 7px 0; border-right-color: #fff; }
+.offline .wire::before { border-top-style: dotted; }
+.panel { padding: 8px 12px; }
+.btn { padding: 0 12px; }
+.note { min-height: 48px; }
+'''
+js = '''
+const [client, server] = demo.querySelectorAll(".node");
+const net = demo.querySelector(".net");
+const note = demo.querySelector(".note");
+const prices = [100];
+let shown = 1, sending = false;
+const deliver = async () => {
+  if (sending) return;
+  sending = true;
+  while (shown < prices.length && !net.classList.contains("offline")) {
+    await kit.send(server, client, "id " + (shown + 1));
+    demo.querySelector(".price").textContent = prices[shown];
+    demo.querySelector(".id").textContent = ++shown;
+  }
+  sending = false;
+};
+kit.run(demo.querySelector(".news"), async () => {
+  prices.push(prices.at(-1) + 5);
+  if (net.classList.contains("offline")) return kit.say(note, "Событие " + prices.length + " ждёт на сервере", "Event " + prices.length + " waits on the server");
+  await deliver();
+  kit.say(note, "Сервер написал сам, без вопроса", "The server wrote without being asked");
+});
+kit.run(demo.querySelector(".cut"), async () => {
+  net.classList.add("offline");
+  kit.say(note, "Связи нет. Браузер скоро подключится сам", "No connection. The browser will reconnect by itself");
+  await kit.wait(3000);
+  const missed = prices.length - shown;
+  await kit.send(client, server, "id " + shown);
+  net.classList.remove("offline");
+  await deliver();
+  if (missed) kit.say(note, "Снова на связи, пропущенное дошло", "Back online, the missed events arrived");
+  else kit.say(note, "Снова на связи", "Back online");
+});
+'''

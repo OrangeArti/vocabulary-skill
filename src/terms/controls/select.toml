@@ -1,0 +1,148 @@
+term = "Select"
+level = "base"
+kind = "standard"
+aliases = ["dropdown", "select box"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select",
+]
+
+[what]
+ru = "Поле с готовыми вариантами: нажали, открылся список, выбрали один."
+en = "A field with ready-made options: press it, a list opens, pick one."
+
+[search]
+ru = ["выпадающий список", "выбрать из списка", "поле со стрелочкой вниз"]
+en = ["drop down list", "field with a small arrow", "choose from a list"]
+
+[[parts]]
+name = "trigger"
+ru = "Закрытое поле. Показывает выбранное и открывает список."
+en = "The closed field. It shows the choice and opens the list."
+
+[[parts]]
+name = "chevron"
+ru = "Стрелочка: здесь есть список."
+en = "The small arrow: there is a list here."
+
+[[parts]]
+name = "listbox"
+side = "below"
+ru = "Открытый список. Закрывается после выбора или по Escape."
+en = "The open list. It closes after a choice or on Escape."
+
+[[parts]]
+name = "option"
+side = "below"
+ru = "Один вариант списка."
+en = "One item in the list."
+
+[[options]]
+name = "native select"
+ru = "Обычный `<select>`. На телефоне открывает системный список. Надёжнее, но почти не оформляется."
+en = "A plain `<select>`. On phones it opens the system list. Reliable, but hard to style."
+
+[[options]]
+name = "custom select"
+ru = "Список собран вручную и выглядит как угодно. Клавиатуру и доступность нужно делать самим."
+en = "A hand-built list with any look. Keyboard and accessibility are up to you."
+
+[[options]]
+name = "base-select"
+ru = "Новый способ оформить родной select: `appearance: base-select`. Работает пока не во всех браузерах."
+en = "A new way to style the native select: `appearance: base-select`. Not supported in every browser yet."
+
+[[options]]
+name = "multiple"
+ru = "Можно выбрать несколько вариантов."
+en = "Several options can be chosen."
+
+[[options]]
+name = "optgroup"
+ru = "Подзаголовок, который делит длинный список на группы."
+en = "A subheading that splits a long list into groups."
+
+[[knobs]]
+id = "height"
+ru = "Высота option"
+en = "Option height"
+unit = "px"
+value = 36
+min = 28
+max = 48
+
+[prompt]
+ru = "Добавь select «Когда привезти» с тремя вариантами. Высота option {height} px, у выбранного галочка. Список закрывается после выбора, по Escape и по нажатию мимо, стрелки на клавиатуре меняют вариант."
+en = "Add a “Delivery day” select with three options. Option height {height} px, a check mark on the selected one. Close the list after a choice, on Escape and on an outside click; arrow keys change the option."
+
+[[confused]]
+name = "combobox"
+ru = "Похож, но в поле можно печатать, и список сужается."
+en = "Looks similar, but you can type and the list gets shorter."
+
+[[confused]]
+name = "dropdown menu"
+ru = "Список действий: «Копировать», «Удалить». Ничего не выбирает и не запоминает."
+en = "A list of actions such as “Copy” or “Delete”. It does not store a choice."
+
+[[confused]]
+name = "radio button"
+ru = "Те же варианты, но все сразу на виду."
+en = "The same options, but all visible at once."
+
+[demo]
+html = '''
+<span class="title-text" id="select-name">[[Доставка|Delivery]]</span>
+<button type="button" class="field trigger" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-list" aria-labelledby="select-name select-now" data-is="trigger">
+  <span id="select-now"></span>
+  <svg data-is="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<ul class="choices" id="select-list" role="listbox" aria-labelledby="select-name" data-is="listbox">
+  <li role="option" id="select-1" aria-selected="true">[[Сегодня|Today]]</li>
+  <li role="option" id="select-2" aria-selected="false">[[Завтра|Tomorrow]]</li>
+  <li role="option" id="select-3" aria-selected="false" data-is="option">[[В субботу|On Saturday]]</li>
+</ul>
+'''
+css = '''
+.title-text { display: block; margin-bottom: 4px; font-weight: 600; }
+.trigger { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+[aria-expanded="true"] svg path { transform-origin: center; transform: rotate(180deg); }
+.choices { margin-top: 4px; padding: 4px; border-radius: 8px; outline: 1px dashed #fff; }
+.open { background: #fff; color: var(--ink); outline: 0; }
+.choices:not(.open) li { visibility: hidden; }
+li { display: flex; align-items: center; justify-content: space-between; height: var(--h); padding: 0 8px; border-radius: 6px; cursor: pointer; }
+li:hover { background: var(--surface); }
+li[aria-selected="true"] { font-weight: 700; }
+li[aria-selected="true"]::after { content: "✓"; }
+'''
+js = '''
+const trigger = demo.querySelector(".trigger");
+const list = demo.querySelector(".choices");
+const options = [...list.children];
+let at = 0;
+const open = (on) => {
+  trigger.setAttribute("aria-expanded", on);
+  list.classList.toggle("open", on);
+};
+const choose = (index) => {
+  at = Math.max(0, Math.min(options.length - 1, index));
+  options.forEach((option, i) => option.setAttribute("aria-selected", i === at));
+  trigger.setAttribute("aria-activedescendant", options[at].id);
+  demo.querySelector("#select-now").replaceChildren(...options[at].cloneNode(true).childNodes);
+};
+trigger.addEventListener("click", () => open(trigger.ariaExpanded !== "true"));
+trigger.addEventListener("keydown", (event) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (event.key === "Escape") open(false);
+  if (!step) return;
+  event.preventDefault();
+  open(true);
+  choose(at + step);
+});
+options.forEach((option, index) => option.addEventListener("click", () => { choose(index); open(false); }));
+choose(0);
+open(true);
+return (knobs) => demo.style.setProperty("--h", knobs.height + "px");
+'''

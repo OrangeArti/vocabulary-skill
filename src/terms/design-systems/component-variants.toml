@@ -1,0 +1,130 @@
+term = "Component variants"
+level = "base"
+kind = "standard"
+aliases = ["variants", "component set"]
+sources = [
+  "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
+  "https://storybook.js.org/docs/writing-stories",
+]
+
+[what]
+ru = "Один компонент в нескольких видах: главная и второстепенная кнопка, маленькая и большая. Вид выбирают настройкой."
+en = "One component in several looks: a main and a secondary button, a small and a large one. You pick the look with a setting."
+
+[search]
+ru = ["кнопка в разных видах", "главная и второстепенная кнопка", "размеры кнопок", "варианты компонента"]
+en = ["button in different styles", "primary and secondary button", "button sizes"]
+
+[[parts]]
+name = "variant"
+side = "above"
+ru = "Вид по важности. Названия бывают разные: primary, secondary, ghost, danger."
+en = "The look by importance. Names vary: primary, secondary, ghost, danger."
+
+[[parts]]
+name = "size"
+side = "above"
+ru = "Размер. Обычно хватает двух или трёх."
+en = "The size. Two or three are usually enough."
+
+[[parts]]
+name = "props"
+side = "below"
+ru = "Настройки компонента в коде. Ими и выбирают вид."
+en = "The component’s settings in code. They pick the look."
+
+[[options]]
+name = "primary"
+ru = "Главное действие. Обычно одно на экран."
+en = "The main action. Usually one per screen."
+
+[[options]]
+name = "secondary"
+ru = "Другое действие рядом с главным, спокойнее на вид."
+en = "Another action next to the main one, with a calmer look."
+
+[[options]]
+name = "ghost"
+ru = "Без фона и рамки. Для мелких и частых действий. Ещё называют text или tertiary."
+en = "No background or border. For small, frequent actions. Also called text or tertiary."
+
+[[options]]
+name = "danger"
+ru = "Удаление и другое необратимое. Часто красная."
+en = "Deleting and other things you cannot undo. Often red."
+
+[[options]]
+name = "state"
+ru = "Состояния: hover, pressed, focus, disabled, loading. Они нужны каждому виду."
+en = "States: hover, pressed, focus, disabled, loading. Every look needs them."
+
+[prompt]
+ru = "Сделай компонент Button: variant — primary, secondary, ghost, danger; size — S, M, L; плюс disabled и loading. По умолчанию secondary и M. Все стили бери из токенов, новых видов не добавляй."
+en = "Build a Button component: variant is primary, secondary, ghost or danger; size is S, M or L; plus disabled and loading. Default to secondary and M. Take all styles from tokens and add no other looks."
+
+[[confused]]
+name = "state"
+ru = "Временный вид: навели курсор, нажали, идёт загрузка. Variant выбирают заранее, в коде."
+en = "A temporary look: hovered, pressed, loading. A variant is chosen in advance, in code."
+
+[[confused]]
+name = "A/B variant"
+ru = "Версия страницы в эксперименте, где сравнивают, какая лучше работает."
+en = "A version of a page in an experiment that compares which one works better."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel matrix">
+    <span></span><b data-is="size">S</b><b>M</b><b>L</b>
+    <b class="kind" data-is="variant">primary</b>
+    <b class="kind">secondary</b>
+    <b class="kind">ghost</b>
+  </div>
+  <label class="off"><input type="checkbox"> disabled</label>
+  <code class="props" data-is="props" role="status"></code>
+</div>
+'''
+css = '''
+.matrix { display: grid; grid-template-columns: auto repeat(3, 1fr); place-items: center; gap: 8px 5px; padding: 12px; font-size: 0.875rem; }
+.matrix b { grid-column: auto; border-radius: 4px; color: var(--muted); }
+.kind { grid-column: 1; justify-self: start; }
+.matrix button { padding: 0; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; line-height: 1; }
+.S { width: 32px; height: 24px; font-size: 0.75rem; }
+.M { width: 42px; height: 34px; }
+.L { width: 48px; height: 44px; font-size: 1.125rem; }
+.matrix .primary { background: var(--ink); color: #fff; }
+.matrix .secondary { background: #fff; }
+.matrix .ghost { border-color: transparent; background: none; }
+.matrix button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--point); }
+.matrix button[aria-disabled="true"] { opacity: 0.45; }
+.off { display: flex; align-items: center; gap: 8px; }
+.off input { width: 18px; height: 18px; accent-color: var(--ink); }
+.props { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+'''
+js = '''
+const box = demo.querySelector("input");
+const props = demo.querySelector(".props");
+let picked;
+const buttons = ["primary", "secondary", "ghost"].flatMap((kind, row) => ["S", "M", "L"].map((size, column) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = kind + " " + size;
+  button.style.gridArea = `${row + 2} / ${column + 2}`;
+  button.textContent = "OK";
+  button.addEventListener("click", () => draw(button));
+  return button;
+}));
+function draw(button) {
+  picked = button;
+  const [kind, size] = button.className.split(" ");
+  for (const other of buttons) {
+    other.setAttribute("aria-pressed", other === button);
+    other.setAttribute("aria-disabled", box.checked);
+  }
+  props.textContent = `<Button variant="${kind}" size="${size}"${box.checked ? " disabled" : ""}>`;
+}
+demo.querySelector(".matrix").append(...buttons);
+box.addEventListener("change", () => draw(picked));
+draw(buttons[1]);
+'''

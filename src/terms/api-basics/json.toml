@@ -1,0 +1,142 @@
+term = "JSON"
+level = "base"
+kind = "standard"
+aliases = ["JavaScript Object Notation", ".json"]
+sources = [
+  "https://www.rfc-editor.org/rfc/rfc8259.html",
+  "https://www.json.org/json-en.html",
+]
+
+[what]
+ru = "Способ записать данные текстом: название и значение. В таком виде программы часто передают данные друг другу."
+en = "A way to write data as text: a name and a value. Programs often pass data to each other in this form."
+
+[search]
+ru = ["данные в фигурных скобках", "формат данных для API", "файл с настройками в скобках", "ошибка из-за запятой"]
+en = ["data in curly braces", "data format for an API", "error because of a comma"]
+
+[[parts]]
+name = "object"
+ru = "Набор пар в фигурных скобках `{ }`."
+en = "A set of pairs in curly braces `{ }`."
+
+[[parts]]
+name = "key"
+ru = "Название. Всегда в двойных кавычках."
+en = "The name. Always in double quotes."
+
+[[parts]]
+name = "value"
+ru = "Значение. Текст берут в кавычки, числа — нет."
+en = "The value. Text goes in quotes, numbers do not."
+
+[[parts]]
+name = "type"
+ru = "Вид значения: текст, число, список и другие."
+en = "The kind of value: text, number, list and so on."
+
+[[options]]
+name = "string"
+ru = 'Текст в двойных кавычках: `"Anna"`. Одинарные не подходят.'
+en = 'Text in double quotes: `"Anna"`. Single quotes do not work.'
+
+[[options]]
+name = "number"
+ru = "Число без кавычек: `30` или `4.8`."
+en = "A number without quotes: `30` or `4.8`."
+
+[[options]]
+name = "boolean"
+ru = "Да или нет: `true`, `false`."
+en = "Yes or no: `true`, `false`."
+
+[[options]]
+name = "null"
+ru = "Значения нет."
+en = "There is no value."
+
+[[options]]
+name = "array"
+ru = 'Список в квадратных скобках: `["new", "vip"]`.'
+en = 'A list in square brackets: `["new", "vip"]`.'
+
+[[options]]
+name = "nesting"
+ru = "Внутри значения может лежать ещё один object или array."
+en = "A value can hold another object or array."
+
+[prompt]
+ru = "Отвечай в JSON: `id` — number, `name` — string, `tags` — array из string, `deleted_at` — string с датой ISO 8601 или null. Покажи пример ответа и проверь входящий JSON по схеме."
+en = "Answer in JSON: `id` is a number, `name` a string, `tags` an array of strings, `deleted_at` a string with an ISO 8601 date or null. Show a sample response and validate incoming JSON against a schema."
+
+[[confused]]
+name = "JavaScript object"
+ru = "Похож с виду, но это данные внутри программы. JSON — текст, и правила строже: кавычки обязательны, лишних запятых и комментариев нет."
+en = "Looks alike but lives inside a program. JSON is text with stricter rules: quotes are required, extra commas and comments are not allowed."
+
+[[confused]]
+name = "YAML"
+ru = "Другой формат текста с данными: обычно отступы вместо скобок. Часто встречается в настройках."
+en = "Another text format for data, usually with indents instead of braces. Common in settings files."
+
+[demo]
+html = '''
+<div class="col">
+  <label class="hidden" for="json-input">[[Текст JSON, его можно менять|JSON text, you can edit it]]</label>
+  <textarea class="field" id="json-input" data-is="object" rows="5" spellcheck="false">{
+  "name": "Anna",
+  "age": 30,
+  "tags": ["new", "vip"]
+}</textarea>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Лишняя запятая|Extra comma]]</button>
+    <p class="note" role="status">[[Всё читается|It reads fine]]</p>
+  </div>
+  <div class="panel rows">
+    <div class="pair"><b data-is="key">name</b><span data-is="value">"Anna"</span><i data-is="type">string</i></div>
+  </div>
+</div>
+'''
+css = '''
+textarea { display: block; padding: 8px 12px; line-height: 1.4; resize: none; }
+.panel { padding: 4px 12px; }
+.pair { display: grid; grid-template-columns: 3fr 7fr 4fr; gap: 4px; font-size: 0.9375rem; }
+.pair > * { justify-self: start; overflow-wrap: anywhere; }
+.pair:last-child > * { padding-bottom: 6px; }
+i { color: var(--muted); font-style: normal; }
+.broken .panel { background: #ffd9d2; }
+'''
+js = '''
+const input = demo.querySelector("textarea");
+const note = demo.querySelector(".note");
+const rows = demo.querySelector(".rows");
+const blank = rows.firstElementChild.cloneNode(true);
+const start = input.value;
+const typeOf = (value) => value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+const draw = () => {
+  let data;
+  try { data = JSON.parse(input.value); } catch {}
+  const good = typeOf(data) === "object";
+  demo.firstElementChild.classList.toggle("broken", !good);
+  if (!good) {
+    if (/,\s*[}\]]/.test(input.value)) kit.say(note, "Не читается: лишняя запятая", "Unreadable: an extra comma");
+    else if (input.value.includes("'")) kit.say(note, "Не читается: нужны двойные кавычки", "Unreadable: use double quotes");
+    else kit.say(note, "Не читается: проверьте скобки, кавычки и запятые", "Unreadable: check braces, quotes and commas");
+    return;
+  }
+  kit.say(note, "Всё читается", "It reads fine");
+  rows.replaceChildren(...Object.entries(data).slice(0, 5).map(([key, value], at, all) => {
+    const row = blank.cloneNode(true);
+    // Подписана последняя строка, чтобы выноски снизу не шли по тексту
+    if (at < Math.min(all.length, 5) - 1) for (const cell of row.children) delete cell.dataset.is;
+    [key, JSON.stringify(value), typeOf(value)].forEach((text, index) => { row.children[index].textContent = text; });
+    return row;
+  }));
+};
+input.addEventListener("input", draw);
+demo.querySelector("button").addEventListener("click", () => {
+  input.value = input.value === start ? start.replace("]", "],") : start;
+  draw();
+});
+draw();
+'''

@@ -1,0 +1,117 @@
+term = "Event loop"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+  "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+  "https://html.spec.whatwg.org/multipage/webappapis.html",
+]
+
+[what]
+ru = "Порядок, в котором страница выполняет код. Выполняется что-то одно, остальное ждёт в очередях: сначала срочная, потом обычная."
+en = "The order in which a page runs code. One job at a time, the rest wait in queues: the urgent one first, then the normal one."
+
+[search]
+ru = ["почему код выполняется не по порядку", "setTimeout 0 срабатывает позже", "страница зависла и не нажимается", "очередь задач в javascript"]
+en = ["code runs in the wrong order", "setTimeout 0 runs late", "page is frozen and does not respond"]
+
+[[parts]]
+name = "call stack"
+ru = "То, что выполняется сейчас. Пока здесь занято, страница не отвечает на нажатия."
+en = "What is running right now. While it is busy, the page does not react to clicks."
+
+[[parts]]
+name = "microtasks"
+ru = "Срочная очередь: продолжения Promise, код после `await`. Выполняется вся до конца, прежде чем дойдёт до обычной."
+en = "The urgent queue: Promise callbacks, code after `await`. It is emptied completely before the normal one gets a turn."
+
+[[parts]]
+name = "tasks"
+ru = "Обычная очередь: нажатия, таймеры, ответы сети. За один круг берётся одна задача."
+en = "The normal queue: clicks, timers, network replies. One task is taken per turn."
+
+[[options]]
+name = "setTimeout(fn, 0)"
+ru = "Ставит функцию в обычную очередь. Ноль значит «не раньше, чем через 0 ms», а не «сразу»."
+en = "Puts a function in the normal queue. Zero means “no sooner than 0 ms”, not “at once”."
+
+[[options]]
+name = "queueMicrotask(fn)"
+ru = "Ставит функцию в срочную очередь: сразу после текущего кода."
+en = "Puts a function in the urgent queue: right after the current code."
+
+[[options]]
+name = "requestAnimationFrame(fn)"
+ru = "Вызывает функцию перед следующей отрисовкой. Подходит для анимаций."
+en = "Calls a function before the next redraw. Good for animation."
+
+[[options]]
+name = "long task"
+ru = "Задача дольше 50 ms. Её делят на части или уносят в Web Worker."
+en = "A task longer than 50 ms. Split it into parts or move it to a Web Worker."
+
+[prompt]
+ru = "Страница замирает при обработке большого списка: call stack занят слишком долго. Раздели работу на части короче 50 ms и между ними отдавай управление в event loop, чтобы нажатия срабатывали."
+en = "The page freezes while it handles a large list: the call stack is busy for too long. Split the work into parts under 50 ms and yield to the event loop between them so clicks still work."
+
+[[confused]]
+name = "async / await"
+ru = "Удобная запись ожидания. Отдельного потока она не создаёт, порядок всё равно решает event loop."
+en = "A handy way to write waiting. It creates no extra thread; the event loop still decides the order."
+
+[[confused]]
+name = "Web Worker"
+ru = "Настоящий отдельный поток со своим event loop. Страницу не тормозит."
+en = "A truly separate thread with an event loop of its own. It does not slow the page."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="queues">
+    <ul data-is="call stack"></ul>
+    <ul data-is="microtasks"></ul>
+    <ul data-is="tasks"></ul>
+  </div>
+  <div class="row">
+    <button type="button" class="btn step">[[Дальше|Next]]</button>
+    <button type="button" class="btn ghost">+ then</button>
+    <button type="button" class="btn ghost">+ click</button>
+  </div>
+  <p class="note">[[Готово:|Done:]] <span class="done" role="status"></span></p>
+</div>
+'''
+css = '''
+.queues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.queues ul { display: grid; align-content: start; gap: 4px; min-height: 100px; padding: 6px; border-radius: 10px; background: #fff; color: var(--ink); }
+.queues ul:first-child { border: 3px solid var(--point); padding: 3px; }
+.queues li { border-radius: 6px; background: var(--surface); font-size: 14px; font-weight: 600; line-height: 26px; text-align: center; }
+.queues ul:first-child li { background: var(--point); }
+.btn { flex: 1 1 auto; padding: 0 8px; font-size: 14px; }
+.step { border-color: #fff; }
+.note { min-height: 48px; }
+'''
+js = '''
+const lists = [...demo.querySelectorAll("ul")];
+const [step, then, click] = demo.querySelectorAll("button");
+const count = { then: 2, click: 1 };
+let running = "script", micro = ["then 1", "then 2"], tasks = ["timer", "click 1"], done = [];
+const draw = () => {
+  [running ? [running] : [], micro, tasks].forEach((names, index) => {
+    lists[index].replaceChildren(...names.map((name) => {
+      const item = document.createElement("li");
+      item.textContent = name;
+      return item;
+    }));
+  });
+  demo.querySelector(".done").textContent = done.slice(-5).join(", ");
+};
+// Закончилось текущее — берём срочное, и только если срочного нет, обычное
+step.addEventListener("click", () => {
+  if (running) done.push(running);
+  running = micro.shift() ?? tasks.shift();
+  draw();
+});
+then.addEventListener("click", () => { if (micro.length < 3) micro.push("then " + ++count.then); draw(); });
+click.addEventListener("click", () => { if (tasks.length < 3) tasks.push("click " + ++count.click); draw(); });
+draw();
+'''

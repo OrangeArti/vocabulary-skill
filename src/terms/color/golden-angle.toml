@@ -1,0 +1,133 @@
+term = "Golden angle"
+level = "advanced"
+kind = "heuristic"
+aliases = ["golden angle hues", "137.5°"]
+sources = [
+  "https://mathworld.wolfram.com/GoldenAngle.html",
+  "https://martin.ankerl.com/2009/12/09/how-to-create-random-colors-programmatically/",
+]
+
+[what]
+ru = "Приём, чтобы получить сколько угодно разных цветов: каждый следующий оттенок сдвигают по кругу на 137.5°."
+en = "A trick for getting any number of different colors: shift each next hue around the wheel by 137.5°."
+
+[search]
+ru = ["много разных цветов автоматически", "цвета для графиков и меток", "цвет для каждого пользователя", "чтобы цвета не повторялись"]
+en = ["generate many distinct colors", "colors for chart series or tags", "a color for each user"]
+
+[[parts]]
+name = "angle"
+ru = "Сдвиг между соседними по счёту цветами. Около 137.5°: круг, поделённый по золотому сечению."
+en = "The shift between one color and the next. About 137.5°: a full circle divided by the golden ratio."
+
+[[parts]]
+name = "hues"
+ru = "Точки на цветовом круге. Новая попадает в промежуток между прежними, а не поверх них."
+en = "Dots on the color wheel. A new one lands in a gap between the earlier ones, not on top of them."
+
+[[parts]]
+name = "colors"
+ru = "Готовый ряд. Соседи по списку заметно отличаются."
+en = "The finished row. Neighbors in the list differ clearly."
+
+[[options]]
+name = "hue = n × 137.508"
+ru = "Формула: номер цвета умножают на угол. Лишние обороты браузер отбросит сам."
+en = "The formula: multiply the color number by the angle. The browser drops the extra turns."
+
+[[options]]
+name = "120°, 90°"
+ru = "Удобные доли круга подходят хуже: после третьего или четвёртого цвета всё повторяется."
+en = "Neat fractions of a circle work worse: everything repeats after the third or fourth color."
+
+[[options]]
+name = "more than 10"
+ru = "Чем больше цветов, тем они ближе друг к другу. Добавьте разную яркость или подписи."
+en = "The more colors, the closer they get. Vary the lightness too, or add labels."
+
+[[options]]
+name = "fixed L and C"
+ru = "Яркость и насыщенность оставляют одинаковыми, меняют только hue."
+en = "Keep lightness and chroma the same and change only the hue."
+
+[[knobs]]
+id = "angle"
+ru = "Угол"
+en = "Angle"
+unit = "°"
+value = 137.5
+min = 90
+max = 180
+step = 0.5
+
+[[knobs]]
+id = "count"
+ru = "Сколько цветов"
+en = "Number of colors"
+value = 9
+min = 3
+max = 20
+
+[prompt]
+ru = "Сгенерируй {count} цветов для меток: oklch(70% 0.13 h), где h = номер × {angle}°. Порядок закрепи за id метки, чтобы цвет не менялся. Рядом с цветом всегда показывай название."
+en = "Generate {count} label colors: oklch(70% 0.13 h), where h = index × {angle}°. Tie the index to the label id so its color never changes. Always show the name next to the color."
+
+[[confused]]
+name = "golden ratio"
+ru = "Число 1.618 для размеров. Золотой угол получен из него делением круга."
+en = "The number 1.618, used for sizes. The golden angle comes from dividing a circle by it."
+
+[[confused]]
+name = "color harmony"
+ru = "Подбирает два-три сочетающихся цвета. Здесь цель другая: много непохожих."
+en = "Finds two or three matching colors. The goal here is different: many distinct ones."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="wheel">
+    <span class="ring" data-is="hues"></span>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path data-is="angle"/></svg>
+    <b class="value"></b>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="colors" data-is="colors"></div>
+</div>
+'''
+css = '''
+.wheel { position: relative; width: 176px; height: 176px; margin: 0 auto; }
+.ring { position: absolute; inset: 9%; border: 2px solid #aeb8cc; border-radius: 50%; }
+svg { position: absolute; inset: 0; pointer-events: none; }
+path { fill: #fff; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.value, .dot { position: absolute; left: calc(50% + var(--r) * sin(var(--a))); top: calc(50% - var(--r) * cos(var(--a))); translate: -50% -50%; }
+.value { --r: 17%; line-height: 1; font-variant-numeric: tabular-nums; }
+.dot { --r: 41%; width: 24px; height: 24px; border: 2px solid #fff; border-radius: 50%; background: var(--c); font-size: 0.75rem; font-weight: 700; line-height: 20px; text-align: center; }
+.colors { display: flex; height: 36px; border-radius: 8px; overflow: hidden; }
+.colors span { flex: 1; background: var(--c); }
+.note { text-align: center; }
+'''
+js = '''
+const [wheel, colors, value, path, note] = [".wheel", ".colors", ".value", "path", ".note"].map((name) => demo.querySelector(name));
+const make = (index, turn, className) => {
+  const item = document.createElement("span");
+  item.className = className;
+  item.style.setProperty("--a", turn + "deg");
+  item.style.setProperty("--c", "oklch(70% 0.13 " + turn + ")");
+  if (className) item.textContent = index + 1;
+  return item;
+};
+return ({ angle, count }) => {
+  const turns = Array.from({ length: count }, (_, index) => (index * angle) % 360);
+  for (const dot of demo.querySelectorAll(".dot")) dot.remove();
+  wheel.append(...turns.map((turn, index) => make(index, turn, "dot")));
+  colors.replaceChildren(...turns.map((turn, index) => make(index, turn, "")));
+  const end = [100 + 60 * Math.sin(angle * Math.PI / 180), 100 - 60 * Math.cos(angle * Math.PI / 180)];
+  path.setAttribute("d", "M100 100V40A60 60 0 0 1 " + end + "Z");
+  value.textContent = angle + "°";
+  value.style.setProperty("--a", angle / 2 + 180 + "deg");
+  const unique = new Set(turns).size;
+  if (unique < count) kit.say(note, "Повторы: разных только " + unique + " из " + count, "Repeats: only " + unique + " of " + count + " differ");
+  else kit.say(note, "Все " + count + " разные", "All " + count + " are different");
+};
+'''

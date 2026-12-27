@@ -1,0 +1,120 @@
+term = "API key"
+level = "base"
+kind = "standard"
+sources = ["https://docs.stripe.com/keys", "https://docs.cloud.google.com/docs/authentication/api-keys"]
+
+[what]
+ru = "Длинная строка, по которой чужой сервис узнаёт вашу программу. Как пароль, только для программ."
+en = "A long string that tells another service which program is calling. Like a password, but for programs."
+
+[search]
+ru = ["ключ для подключения сервиса", "строка, которую просит чужой сервис", "ключ от ChatGPT или карт", "пароль для программы"]
+en = ["key to connect a service", "string a service asks for", "password for a program"]
+
+[[parts]]
+name = "prefix"
+ru = "Начало, по которому видно, что это за ключ. У Stripe `sk_live_` — секретный, рабочий."
+en = "The start tells you what kind of key it is. At Stripe `sk_live_` means secret and live."
+
+[[parts]]
+name = "random part"
+ru = "Случайная часть. Угадать её нельзя, но можно украсть, поэтому ключ держат в секрете."
+en = "The random part. It cannot be guessed, but it can be stolen, so the key is kept secret."
+
+[[parts]]
+name = "usage"
+ru = "Сколько запросов сделали с этим ключом. По нему считают лимиты и деньги."
+en = "How many requests used this key. Limits and bills are based on it."
+
+[[options]]
+name = "secret key"
+ru = "Только для сервера. В коде сайта его увидит каждый."
+en = "For the server only. In website code everyone would see it."
+
+[[options]]
+name = "publishable key"
+ru = "Можно показывать в браузере: сам по себе он почти ничего не разрешает."
+en = "Safe to show in the browser: on its own it allows very little."
+
+[[options]]
+name = "test and live"
+ru = "Отдельные ключи для проб и для настоящей работы."
+en = "Separate keys for trying things out and for real work."
+
+[[options]]
+name = "restrictions"
+ru = "Что ключу можно и откуда: только чтение, только этот адрес."
+en = "What the key may do and from where: read only, this address only."
+
+[[options]]
+name = "revoke, rotate"
+ru = "Отключить ключ или заменить его новым. Делают сразу, если ключ утёк."
+en = "Turn a key off or replace it with a new one. Done at once if a key leaks."
+
+[prompt]
+ru = "Подключи сервис по API key. Ключ читай на сервере из переменной окружения, в браузер и в репозиторий он попасть не должен. Если ключа нет, при запуске покажи понятную ошибку."
+en = "Connect the service with an API key. Read it on the server from an environment variable; it must never reach the browser or the repository. If the key is missing, show a clear error at startup."
+
+[[confused]]
+name = "access token"
+ru = "Обычно выдаётся после входа человека и живёт недолго. API key обычно принадлежит программе и действует, пока его не отключат."
+en = "Usually issued after a person signs in and short-lived. An API key usually belongs to a program and works until it is turned off."
+
+[[confused]]
+name = "password"
+ru = "Пароль вводит человек. API key программа отправляет сама с каждым запросом."
+en = "A person types a password. A program sends its API key by itself with every request."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="key"><code data-is="prefix">sk_live_</code><code class="tail" data-is="random part">7Qm2x9Fb</code></div>
+  <div class="net">
+    <div class="node">[[Ваш сервер|Your server]]</div>
+    <div class="node">[[Оплата|Payments]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost ask">[[Запрос|Request]]</button>
+    <button type="button" class="btn ghost toggle"></button>
+  </div>
+  <p class="note"><span class="state" role="status">[[Ключ работает|The key works]]</span> · <span class="count" data-is="usage">0</span></p>
+</div>
+'''
+css = '''
+.key { display: flex; overflow: hidden; border-radius: 8px; background: #fff; color: var(--ink); font-size: 1.125rem; }
+.key code { padding: 6px 0 6px 12px; border-radius: 0; background: none; }
+.key .tail { flex: 1; padding: 6px 12px; background: #ffe9a3; }
+.off .tail { text-decoration: line-through; }
+.net { margin: 8px 0; }
+.count { border-radius: 4px; white-space: nowrap; }
+'''
+js = '''
+const [server, bank] = demo.querySelectorAll(".node");
+const state = demo.querySelector(".state");
+const toggle = demo.querySelector(".toggle");
+const tail = demo.querySelector(".tail");
+let active = true, count = 0;
+const draw = () => {
+  demo.querySelector(".key").classList.toggle("off", !active);
+  kit.say(toggle, active ? "Отозвать" : "Новый ключ", active ? "Revoke" : "New key");
+  kit.say(demo.querySelector(".count"), "запросов: " + count, "requests: " + count);
+};
+kit.run(demo.querySelector(".ask"), async () => {
+  await kit.send(server, bank, "sk_live_…");
+  if (active) count++;
+  if (active) kit.say(state, "200 OK", "200 OK");
+  else kit.say(state, "401: ключ отключён", "401: key revoked");
+  draw();
+  await kit.send(bank, server, active ? "200" : "401", undefined, active ? "" : "bad");
+});
+toggle.addEventListener("click", () => {
+  active = !active;
+  if (active) {
+    count = 0;
+    tail.textContent = Array.from({ length: 8 }, () => "abcdefghkmnpqrstuvwxyzABCDEFGHKLMNPQRST23456789"[Math.floor(Math.random() * 47)]).join("");
+    kit.say(state, "Ключ работает", "The key works");
+  } else kit.say(state, "Ключ отключён", "Key revoked");
+  draw();
+});
+draw();
+'''

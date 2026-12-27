@@ -1,0 +1,119 @@
+term = "Virtual DOM"
+level = "advanced"
+kind = "standard"
+aliases = ["VDOM"]
+sources = [
+  "https://legacy.reactjs.org/docs/faq-internals.html",
+  "https://react.dev/learn/render-and-commit",
+  "https://vuejs.org/guide/extras/rendering-mechanism.html",
+]
+
+[what]
+ru = "Черновик страницы в памяти. Библиотека сравнивает новый черновик со старым и меняет на странице только разницу."
+en = "A draft of the page in memory. The library compares the new draft with the old one and changes only the difference on the page."
+
+[search]
+ru = ["как react обновляет страницу", "обновить только то, что изменилось", "сравнение старой и новой разметки"]
+en = ["how react updates the page", "update only what changed", "compare old and new markup"]
+
+[[parts]]
+name = "old tree"
+ru = "Черновик прошлого показа."
+en = "The draft from the previous render."
+
+[[parts]]
+name = "new tree"
+ru = "Черновик после смены данных. Собран из обычных объектов JavaScript."
+en = "The draft after the data changed. It is built out of plain JavaScript objects."
+
+[[parts]]
+name = "real DOM"
+ru = "Настоящая страница. Меняются только узлы, в которых нашлась разница."
+en = "The actual page. Only the nodes with a difference are changed."
+
+[[options]]
+name = "diffing"
+ru = "Сравнение двух деревьев. В React его называют reconciliation."
+en = "Comparing the two trees. React calls it reconciliation."
+
+[[options]]
+name = "patch, commit"
+ru = "Перенос найденной разницы в настоящий DOM. В React этот шаг называется commit. Во Vue patch — это и сравнение, и перенос."
+en = "Moving the difference into the real DOM. React calls this step commit. In Vue, patch covers both comparing and moving."
+
+[[options]]
+name = "key"
+ru = "Постоянное имя пункта в списке. По нему библиотека понимает, что пункт переехал, а не появился заново."
+en = "A stable name for a list item. It tells the library that an item moved and is not a new one."
+
+[prompt]
+ru = "При вводе в поле перерисовывается весь список. Дай каждому пункту постоянный `key` из id, а не из номера, и сделай так, чтобы заново рендерились только изменившиеся пункты."
+en = "Typing in the field re-renders the whole list. Give each item a stable `key` from its id, not its index, and make only the changed items render again."
+
+[[confused]]
+name = "DOM"
+ru = "Настоящее дерево страницы, его держит браузер. Virtual DOM — копия внутри библиотеки."
+en = "The real tree of the page, kept by the browser. The virtual DOM is a copy inside the library."
+
+[[confused]]
+name = "Shadow DOM"
+ru = "Возможность браузера прятать стили и разметку компонента от остальной страницы. С черновиками не связана."
+en = "A browser feature that shields a component’s styles and markup from the rest of the page. Nothing to do with drafts."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+    <ul class="tree" data-is="old tree"></ul>
+    <ul class="tree" data-is="new tree"></ul>
+  </div>
+  <p class="note" role="status">[[Измените данные|Change the data]]</p>
+  <div class="view" data-is="real DOM">
+    <div><b class="cell"></b><span class="cell"></span><span class="cell"></span></div>
+    <div class="row">
+      <button type="button" class="btn ghost">[[+1 штука|+1 item]]</button>
+      <button type="button" class="btn ghost">[[Другой чай|Other tea]]</button>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tree { padding: 4px; border: 2px dashed #fff; border-radius: 10px; }
+.tree li { padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; line-height: 24px; white-space: nowrap; }
+.view { display: grid; gap: 8px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); }
+.view div { display: flex; gap: 4px; }
+.cell { flex: 1 1 auto; padding: 0 4px; border-radius: 4px; white-space: nowrap; }
+.diff { background: var(--point); color: var(--ink); }
+.btn { flex: 1; padding: 0 4px; white-space: nowrap; }
+'''
+js = '''
+const [before, after] = demo.querySelectorAll(".tree");
+const cells = demo.querySelectorAll(".cell");
+const [more, rename] = demo.querySelectorAll("button");
+const teas = [["Улун", "Oolong"], ["Пуэр", "Puerh"], ["Сенча", "Sencha"]];
+let amount = 1, tea = 0, old;
+const tags = ["b", "span", "span"];
+const build = () => [teas[tea], [amount + " шт.", amount + " pcs"], [amount * 200 + " ₽", "$" + amount * 2]];
+const show = (list, tree, changed) => list.replaceChildren(...tree.map((text, index) => {
+  const item = document.createElement("li");
+  kit.say(item, tags[index] + " " + text[0], tags[index] + " " + text[1]);
+  item.classList.toggle("diff", changed.includes(index));
+  return item;
+}));
+const render = () => {
+  const next = build();
+  const changed = old ? next.flatMap((text, index) => (text[0] === old[index][0] ? [] : [index])) : [];
+  show(before, old ?? next, []);
+  show(after, next, changed);
+  cells.forEach((cell, index) => {
+    if (!old || changed.includes(index)) kit.say(cell, ...next[index]);
+    cell.classList.toggle("diff", changed.includes(index));
+  });
+  if (old) kit.say(demo.querySelector(".note"), "Сравнили узлов: 3, изменили: " + changed.length, "Nodes compared: 3, changed: " + changed.length);
+  old = next;
+};
+more.addEventListener("click", () => { amount = amount % 9 + 1; render(); });
+rename.addEventListener("click", () => { tea = (tea + 1) % teas.length; render(); });
+render();
+'''

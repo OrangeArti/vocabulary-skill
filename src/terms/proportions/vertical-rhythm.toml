@@ -1,0 +1,111 @@
+term = "Vertical rhythm"
+level = "advanced"
+kind = "heuristic"
+aliases = ["baseline rhythm"]
+sources = [
+  "https://24ways.org/2006/compose-to-a-vertical-rhythm/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height",
+]
+
+[what]
+ru = "Все строки и отступы по вертикали кратны одному шагу. Текст в соседних колонках стоит на общих линиях."
+en = "All lines and vertical gaps are multiples of one step. Text in neighboring columns sits on the same lines."
+
+[search]
+ru = ["строки в колонках не совпадают", "ровный шаг строк", "текст как в тетради в линейку", "отступы между абзацами"]
+en = ["lines in columns do not match", "text on ruled lines", "even line spacing"]
+
+[[parts]]
+name = "step"
+ru = "Один шаг ритма. Обычно равен высоте строки основного текста."
+en = "One step of the rhythm. Usually equal to the line height of body text."
+
+[[parts]]
+name = "heading"
+ru = "Заголовок крупнее, но занимает целое число шагов вместе с отступом."
+en = "A heading is larger, but together with its gap it takes a whole number of steps."
+
+[[parts]]
+name = "side note"
+ru = "Мелкий текст рядом. Шрифт меньше, а высота строки та же, поэтому линии общие."
+en = "Small text next to it. The font is smaller but the line height is the same, so the lines match."
+
+[[options]]
+name = "line-height"
+ru = "Высота строки. Для абзацев советуют от `1.5`: при 16 px это 24 px, они и станут шагом."
+en = "Line height. At least `1.5` is advised for paragraphs: 24 px at 16 px text, which becomes the step."
+
+[[options]]
+name = "margin = 1 step"
+ru = "Отступ между абзацами равен одному шагу или его доле: 24 или 12 px."
+en = "The gap between paragraphs is one step or a fraction of it: 24 or 12 px."
+
+[[options]]
+name = "1lh"
+ru = "Единица CSS: высота строки самого элемента. Удобно для отступов: `margin-block: 1lh`."
+en = "A CSS unit: the element’s own line height. Handy for gaps: `margin-block: 1lh`."
+
+[[options]]
+name = "worth it?"
+ru = "Заметно в статьях и журналах. В интерфейсе с кнопками обычно хватает ряда отступов."
+en = "Visible in articles and magazines. For interfaces with buttons a spacing scale is usually enough."
+
+[[knobs]]
+id = "step"
+ru = "Шаг"
+en = "Step"
+unit = "px"
+value = 24
+min = 20
+max = 32
+step = 2
+
+[prompt]
+ru = "Настрой vertical rhythm с шагом {step} px: line-height текста и сносок {step} px, высота заголовков и все вертикальные отступы кратны {step} px. Проверь, что строки в соседних колонках стоят на одних линиях."
+en = "Set a vertical rhythm with a step of {step} px: line-height {step} px for body text and side notes, headings and all vertical gaps in multiples of {step} px. Check that lines in neighboring columns match."
+
+[[confused]]
+name = "line height"
+ru = "Высота одной строки. Ритм это договорённость, которая связывает все строки и отступы."
+en = "The height of one line. Rhythm is the agreement that ties all lines and gaps together."
+
+[[confused]]
+name = "8-point grid"
+ru = "Шаг 8 px для размеров всего интерфейса. Шаг ритма берут от текста."
+en = "An 8 px step for sizes across the interface. The rhythm step comes from the text."
+
+[[confused]]
+name = "baseline grid"
+ru = "Сама разлиновка: ряд горизонтальных линий, на которые ставят строки. С её помощью ритм держат и проверяют."
+en = "The ruling itself: a set of horizontal lines that text sits on. It helps to keep and check the rhythm."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="sheet">
+    <div class="article">
+      <p class="big" data-is="heading">[[Прилив|High tide]]</p>
+      <p>[[Море приходит дважды в день и поднимает лодки|The sea comes in twice a day and lifts the boats]]</p>
+    </div>
+    <p class="aside" data-is="side note">[[Высота воды зависит от Луны, ветра и формы берега|The level depends on the Moon, wind and the shape of the shore]]</p>
+    <span class="unit" data-is="step"></span>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Сбить ритм|Break the rhythm]]</button>
+</div>
+'''
+css = '''
+.sheet { --base: calc(var(--step) / 2 + 7px); position: relative; display: grid; grid-template-columns: 3fr 2fr; gap: 16px; padding: var(--step) 12px 8px 24px; border-radius: 8px; background: repeating-linear-gradient(#fff 0 calc(var(--step) - 1px), #e79a91 0 var(--step)) 0 calc(var(--base) - var(--step)); color: var(--ink); line-height: var(--step); }
+.article { padding-bottom: var(--step); }
+.big { position: relative; top: -3px; width: fit-content; margin-bottom: var(--step); font-size: 1.5rem; font-weight: 800; }
+.aside { position: relative; top: 1px; margin-top: calc(2 * var(--step)); font-size: 0.875rem; }
+.off .big { top: 0; margin-bottom: 14px; line-height: 34px; }
+.off .aside { margin-top: 41px; line-height: 1.35; }
+.unit { position: absolute; left: 6px; top: calc(var(--base) + 2 * var(--step)); width: 8px; height: var(--step); border: 2px solid var(--plate); border-right: 0; }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  button.setAttribute("aria-pressed", demo.querySelector(".sheet").classList.toggle("off"));
+});
+return ({ step }) => demo.style.setProperty("--step", step + "px");
+'''

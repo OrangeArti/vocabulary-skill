@@ -1,0 +1,132 @@
+term = "Focus trap"
+level = "advanced"
+kind = "standard"
+aliases = ["focus trapping", "trap focus"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal",
+]
+
+[what]
+ru = "Пока открыто окно, клавиша Tab ходит только внутри него: с последнего элемента возвращается к первому."
+en = "While a window is open, the Tab key stays inside it: after the last element it goes back to the first."
+
+[search]
+ru = ["tab уходит под окно", "tab не выходит за пределы окна", "фокус убегает из попапа", "удержать клавиатуру внутри окна"]
+en = ["tab goes behind the popup", "keep the keyboard inside the dialog", "focus escapes the modal"]
+
+[[parts]]
+name = "focus"
+side = "below"
+ru = "Элемент, на который сейчас попадут клавиши."
+en = "The element that gets the key presses now."
+
+[[parts]]
+name = "dialog"
+side = "below"
+ru = "Открытое окно. Фокус ходит по кругу внутри него."
+en = "The open window. Focus loops inside it."
+
+[[parts]]
+name = "background"
+side = "below"
+ru = "Страница под окном. Пока окно открыто, она недоступна."
+en = "The page under the window. It is out of reach while the window is open."
+
+[[options]]
+name = "showModal()"
+ru = "Метод тега `<dialog>`. Сам отключает страницу под окном. Tab ещё может выйти в панель браузера, это нормально."
+en = "A method of the `<dialog>` tag. It switches off the page behind the window. Tab can still reach the browser toolbar, and that is fine."
+
+[[options]]
+name = "inert"
+ru = "Атрибут, который отключает часть страницы: ни нажать, ни дойти клавишей Tab."
+en = "An attribute that switches off a part of the page: no clicks, no Tab."
+
+[[options]]
+name = "initial focus"
+ru = "Куда встаёт фокус при открытии. Обычно на первый элемент, а перед удалением — на безопасную кнопку «Отмена»."
+en = "Where focus lands when the window opens. Usually the first element, but before a deletion it is the safe “Cancel” button."
+
+[[options]]
+name = "return focus"
+ru = "После закрытия фокус возвращается на кнопку, которая открыла окно."
+en = "After closing, focus goes back to the button that opened the window."
+
+[[options]]
+name = "Escape"
+ru = "Закрывает окно. Без выхода с клавиатуры ловушка превращается в ошибку."
+en = "Closes the window. With no way out by keyboard, a trap becomes a bug."
+[prompt]
+ru = "Сделай модальное окно на <dialog> и showModal(), чтобы Tab не уходил на страницу под ним. Escape закрывает окно, после закрытия верни фокус на кнопку, которая его открыла."
+en = "Build the modal with <dialog> and showModal() so Tab does not leave for the page behind it. Escape closes it, and focus then returns to the button that opened it."
+
+[[confused]]
+name = "keyboard trap"
+ru = "Ошибка: фокус застрял и клавиатурой не выйти. Из focus trap всегда есть выход: Escape или кнопка закрытия."
+en = "A bug: focus is stuck and the keyboard cannot get out. A focus trap always has a way out: Escape or a close button."
+
+[[confused]]
+name = "autofocus"
+ru = "Только ставит фокус в начале, но не удерживает его."
+en = "Only sets focus at the start, it does not hold it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="btn ghost">Tab</button>
+    <button type="button" class="btn ghost">Shift + Tab</button>
+    <label><input type="checkbox" checked> Focus trap</label>
+  </div>
+  <p class="note" role="status">[[Нажимайте Tab|Keep pressing Tab]]</p>
+  <div class="screen" data-is="background">
+    <div class="behind">
+      <span class="stop">[[Каталог|Shop]]</span><span class="stop">[[Корзина|Cart]]</span>
+    </div>
+    <div class="win" data-is="dialog">
+      <b>[[Удалить заказ?|Delete the order?]]</b>
+      <div class="row">
+        <span class="stop at" data-is="focus">[[Отмена|Cancel]]</span><span class="stop">[[Удалить|Delete]]</span>
+      </div>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.screen { border-radius: 10px; background: #aeb8cc; color: var(--ink); }
+.behind { display: flex; gap: 12px; padding: 12px 16px; }
+.win { display: grid; gap: 12px; margin: 0 16px 16px; padding: 12px; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgb(22 32 58 / 0.4); }
+.stop { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; }
+.at { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--visual); }
+.win .row { gap: 12px; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+'''
+js = '''
+const stops = [...demo.querySelectorAll(".win .stop"), ...demo.querySelectorAll(".behind .stop")];
+const inside = 2;
+const trap = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const [next, back] = demo.querySelectorAll("button");
+let at = 0;
+const move = (by) => {
+  const count = trap.checked ? inside : stops.length;
+  const from = at;
+  at = (at + by + count) % count;
+  stops.forEach((stop, index) => {
+    stop.classList.toggle("at", index === at);
+    if (index === at) stop.dataset.is = "focus";
+    else stop.removeAttribute("data-is");
+  });
+  if (at >= inside) kit.say(note, "Фокус ушёл под окно", "Focus went behind the window");
+  else if (Math.abs(at - from) !== 1 || (by > 0) !== (at > from)) kit.say(note, "Круг замкнулся", "Looped back around");
+  else kit.say(note, "Фокус внутри окна", "Focus is inside the window");
+};
+next.addEventListener("click", () => move(1));
+back.addEventListener("click", () => move(-1));
+trap.addEventListener("input", () => {
+  if (trap.checked && at >= inside) { at = 1; move(1); }
+  kit.say(note, ...(trap.checked ? ["Tab останется в окне", "Tab will stay in the window"] : ["Tab сможет уйти под окно", "Tab can now go behind the window"]));
+});
+'''

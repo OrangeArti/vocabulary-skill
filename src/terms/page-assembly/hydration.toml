@@ -1,0 +1,109 @@
+term = "Hydration"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://react.dev/reference/react-dom/client/hydrateRoot",
+  "https://web.dev/articles/rendering-on-the-web",
+]
+
+[what]
+ru = "Оживление готового HTML: JavaScript подключается к кнопкам, которые прислал сервер. До этого их видно, но они не работают."
+en = "Bringing ready HTML to life: JavaScript connects to the buttons the server sent. Before that, they are visible but do nothing."
+
+[search]
+ru = ["кнопка видна, но не нажимается сразу после загрузки", "страница открылась, но не реагирует", "оживить html с сервера", "ошибка hydration mismatch"]
+en = ["button is visible but does not work right after loading", "page loaded but does not respond", "hydration mismatch error", "rehydration"]
+
+[[parts]]
+name = "server HTML"
+ru = "Разметка с сервера. Выглядит как готовая страница, но обработчиков нажатий в ней нет."
+en = "Markup from the server. It looks finished but has no click handlers."
+
+[[parts]]
+name = "event handler"
+side = "above"
+ru = "Код, который запускается по нажатию. Его подключает hydration."
+en = "The code that runs on a click. Hydration connects it."
+
+[[options]]
+name = "hydrateRoot()"
+ru = "Команда React: взять HTML с сервера и подключиться к нему, а не рисовать заново."
+en = "The React command to take the HTML from the server and connect to it instead of drawing it again."
+
+[[options]]
+name = "hydration mismatch"
+ru = "Ошибка: HTML с сервера не совпал с тем, что получилось в браузере. Частые причины — время, случайные числа, `window`."
+en = "An error: the server’s HTML differs from what the browser produced. Common causes are the time, random numbers and `window`."
+
+[[options]]
+name = "selective hydration"
+ru = "В React страница может оживать частями: сначала то, что готово или что человек нажал."
+en = "In React the page can come to life in parts: first what is ready or what the person clicked."
+
+[prompt]
+ru = "В консоли ошибка hydration mismatch. Найди, что на сервере и в браузере рендерится по-разному: дата, случайное число или проверка `window`. Сделай первый рендер одинаковым, а браузерное значение подставляй уже после hydration."
+en = "The console shows a hydration mismatch. Find what renders differently on the server and in the browser: a date, a random number or a `window` check. Make the first render identical and set the browser value after hydration."
+
+[[confused]]
+name = "SSR"
+ru = "Собирает HTML на сервере. Hydration идёт следом, уже в браузере."
+en = "Builds the HTML on the server. Hydration follows it, in the browser."
+
+[[confused]]
+name = "loading"
+ru = "Загрузка — это скачивание файлов. Hydration начинается, когда код уже скачан и запущен."
+en = "Loading means downloading files. Hydration starts once the code is downloaded and running."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="win" data-is="server HTML">
+    <div class="body">
+      <span class="line"></span>
+      <div class="row">
+        <button type="button" class="btn like">[[Нравится|Like]]: <span class="likes">0</span></button>
+        <code class="wire" data-is="event handler">onClick</code>
+      </div>
+      <span class="line"></span>
+    </div>
+  </div>
+  <button type="button" class="btn ghost load">[[Загрузить JS|Load the JS]]</button>
+  <p class="note" role="status">[[Нажмите «Нравится»: пока не сработает|Click Like: it does nothing yet]]</p>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.body { display: grid; gap: 12px; padding: 8px 12px 16px; }
+.like { padding: 0 10px; white-space: nowrap; }
+.row { flex-wrap: nowrap; }
+.wire { padding: 0 8px; border: 2px dashed var(--border); border-radius: 6px; background: none; }
+.live .wire { border: 2px solid var(--ink); background: var(--point); }
+.load { justify-self: start; }
+.note { min-height: 48px; }
+'''
+js = '''
+const win = demo.querySelector(".win");
+const likes = demo.querySelector(".likes");
+const load = demo.querySelector(".load");
+const note = demo.querySelector(".note");
+let lost = 0;
+demo.querySelector(".like").addEventListener("click", () => {
+  if (win.classList.contains("live")) likes.textContent = Number(likes.textContent) + 1;
+  else {
+    lost++;
+    kit.say(note, "Кнопка не ответила. Пропало нажатий: " + lost, "No response. Clicks lost: " + lost);
+  }
+});
+load.addEventListener("click", () => {
+  lost = 0;
+  likes.textContent = 0;
+  if (win.classList.toggle("live")) {
+    kit.say(load, "Начать заново", "Start over");
+    kit.say(note, "Hydration прошла: кнопка работает", "Hydration is done: the button works");
+  } else {
+    kit.say(load, "Загрузить JS", "Load the JS");
+    kit.say(note, "Снова только HTML с сервера", "Only the server HTML again");
+  }
+});
+'''

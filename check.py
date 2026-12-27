@@ -92,7 +92,7 @@ def check_tips(page, where):
 def check_page(page, card):
     """То, что одинаково для всех карточек: копирование, адреса, язык."""
     go(page, card)
-    page.locator(".copy").click()
+    page.locator(".say .copy").click()
     page.locator(".say [role=status] span:visible").wait_for()
     phrase = page.locator(".say p > span:visible").inner_text()
     check(page.evaluate("navigator.clipboard.readText()") == phrase, "скопирована не та фраза")
