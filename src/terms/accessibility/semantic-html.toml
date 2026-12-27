@@ -1,0 +1,142 @@
+term = "Semantic HTML"
+level = "base"
+kind = "standard"
+aliases = ["semantic markup", "semantic tags"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+  "https://html.spec.whatwg.org/multipage/sections.html",
+]
+
+[what]
+ru = "Разметка, где тег говорит, что это за часть страницы: меню, кнопка, основной текст. Её понимают скринридеры и поисковики."
+en = "Markup where each tag says what a part of the page is: a menu, a button, the main text. Screen readers and search engines understand it."
+
+[search]
+ru = ["правильные теги вместо div", "чтобы поисковик понимал страницу", "всё сделано на div", "теги со смыслом"]
+en = ["use proper tags instead of div", "everything is a div", "tags with meaning"]
+
+[[parts]]
+name = "header"
+ru = "Шапка страницы или раздела: логотип, название, поиск."
+en = "The top of a page or section: logo, title, search."
+
+[[parts]]
+name = "nav"
+ru = "Главные ссылки сайта. Скринридер умеет перейти к ним сразу."
+en = "The main links of the site. A screen reader can jump straight to them."
+
+[[parts]]
+name = "main"
+ru = "Основное содержимое. Видимый `<main>` на странице один."
+en = "The main content. A page has one visible `<main>`."
+
+[[parts]]
+name = "announcement"
+ru = "Что услышит человек со скринридером, если дойдёт до этой части."
+en = "What a person with a screen reader hears on reaching this part."
+
+[[options]]
+name = "<article>"
+ru = "Самостоятельный кусок: статья, отзыв, карточка товара."
+en = "A piece that stands on its own: a post, a review, a product card."
+
+[[options]]
+name = "<section>"
+ru = "Раздел страницы, обычно со своим заголовком."
+en = "A section of the page, usually with its own heading."
+
+[[options]]
+name = "<h1>–<h6>"
+ru = "Заголовки по уровням. Уровень выбирают по смыслу, а размер задают в CSS."
+en = "Headings by level. Pick the level by meaning and set the size in CSS."
+
+[[options]]
+name = "<footer>"
+ru = "Низ страницы или раздела: контакты, права, ссылки."
+en = "The bottom of a page or section: contacts, copyright, links."
+
+[[options]]
+name = "<button>, <a>"
+ru = "Кнопка выполняет действие, ссылка ведёт на другую страницу или в другое место этой. До обеих доходит Tab, их нажимают с клавиатуры."
+en = "A button does something, a link goes to another page or another place on this one. Tab reaches both and the keyboard can press them."
+
+[prompt]
+ru = "Перепиши разметку на семантический HTML: header, nav, main, footer, заголовки по порядку. Всё, что нажимается, сделай через button или a, а не через div с onclick. Внешний вид не меняй."
+en = "Rewrite the markup in semantic HTML: header, nav, main, footer, headings in order. Make everything clickable a button or an a, not a div with onclick. Keep the look the same."
+
+[[confused]]
+name = "ARIA"
+ru = "Атрибуты, которые добавляют смысл, когда подходящего тега нет. Если тег есть, берут тег."
+en = "Attributes that add meaning when no suitable tag exists. If there is a tag, use the tag."
+
+[[confused]]
+name = "<div>, <span>"
+ru = "Теги без смысла. Нужны, чтобы сгруппировать и оформить."
+en = "Tags with no meaning. They are for grouping and styling."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel screen">
+    <div class="block" data-is="header"><button type="button" class="chip" data-tag="header"></button> [[Кофейня|Coffee shop]]</div>
+    <div class="block" data-is="nav"><button type="button" class="chip" data-tag="nav"></button> [[Меню, адреса|Menu, places]]</div>
+    <div class="block wide" data-is="main">
+      <button type="button" class="chip" data-tag="main"></button> [[Кофе дня|Coffee of the day]]
+      <div class="block"><button type="button" class="chip" data-tag="button"></button> [[Купить|Buy]]</div>
+    </div>
+  </div>
+  <div class="seg">
+    <button type="button" aria-pressed="true">[[По смыслу|Semantic]]</button>
+    <button type="button" aria-pressed="false">[[Одни div|Only divs]]</button>
+  </div>
+  <div class="panel voice" data-is="announcement">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13.5 7a4 4 0 0 1 0 6M16 4.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <p role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.seg { display: flex; }
+.seg button { flex: 1; min-height: 36px; padding: 0 8px; border: 2px solid #fff; background: none; color: #fff; font-weight: 600; line-height: 1.2; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { border-left: 0; }
+.seg [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.screen { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 8px; }
+.block { padding: 4px; border: 2px solid var(--logic); border-radius: 6px; line-height: 1.3; }
+.wide { grid-column: 1 / -1; }
+.block .block { margin-top: 4px; }
+.chip { min-height: 24px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--logic); color: #fff; font-weight: 600; }
+.plain .block { border-color: var(--border); }
+.plain .chip { background: var(--muted); }
+.screen > .block:not(.wide) > .chip { display: block; }
+.chip[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--point); }
+.voice { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 12px; font-weight: 700; line-height: 1.3; }
+.voice svg { flex: none; }
+'''
+js = '''
+const screen = demo.querySelector(".screen");
+const [meaning, plain] = demo.querySelectorAll(".seg button");
+const chips = [...demo.querySelectorAll(".chip")];
+const heard = {
+  header: [["Шапка страницы. Кофейня", "Page header. Coffee shop"], ["Кофейня", "Coffee shop"]],
+  nav: [["Навигация. Меню, адреса", "Navigation. Menu, places"], ["Меню, адреса", "Menu, places"]],
+  main: [["Основное содержимое. Кофе дня", "Main content. Coffee of the day"], ["Кофе дня", "Coffee of the day"]],
+  button: [["Купить, кнопка", "Buy, button"], ["Купить", "Buy"]],
+};
+let current = "nav", onlyDivs = false;
+const draw = () => {
+  screen.classList.toggle("plain", onlyDivs);
+  meaning.setAttribute("aria-pressed", !onlyDivs);
+  plain.setAttribute("aria-pressed", onlyDivs);
+  for (const chip of chips) {
+    chip.textContent = onlyDivs ? "<div>" : "<" + chip.dataset.tag + ">";
+    chip.setAttribute("aria-pressed", chip.dataset.tag === current);
+  }
+  kit.say(demo.querySelector("[role=status]"), ...heard[current][onlyDivs ? 1 : 0]);
+};
+meaning.addEventListener("click", () => { onlyDivs = false; draw(); });
+plain.addEventListener("click", () => { onlyDivs = true; draw(); });
+for (const chip of chips) chip.addEventListener("click", () => { current = chip.dataset.tag; draw(); });
+draw();
+'''

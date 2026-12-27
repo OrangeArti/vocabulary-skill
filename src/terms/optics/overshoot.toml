@@ -1,0 +1,106 @@
+term = "Overshoot"
+level = "advanced"
+kind = "heuristic"
+sources = [
+  "https://fonts.google.com/knowledge/glossary/overshoot",
+  "https://en.wikipedia.org/wiki/Overshoot_(typography)",
+]
+
+[what]
+ru = "Круглые и острые буквы делают чуть выше и ниже плоских. Иначе О рядом с Н кажется меньше, хотя высота у них одна."
+en = "Round and pointed letters are drawn slightly taller than flat ones. Otherwise O looks smaller next to H, even at the same height."
+
+[search]
+ru = ["буква О кажется меньше", "увеличить букву, чтобы выглядела ровно", "круглые буквы ниже остальных", "буквы в логотипе разной высоты"]
+en = ["letter O looks smaller", "round letters look too small", "make letters look the same height"]
+
+[[parts]]
+name = "cap height"
+side = "above"
+ru = "Линия, до которой доходят плоские заглавные буквы."
+en = "The line that flat capital letters reach."
+
+[[parts]]
+name = "overshoot"
+side = "above"
+ru = "Насколько круглая буква выходит за линию. Сверху и снизу одинаково."
+en = "How far the round letter goes past the line. The same at the top and the bottom."
+
+[[parts]]
+name = "baseline"
+side = "below"
+ru = "Линия, на которой стоят плоские буквы. Круглые заходят чуть ниже."
+en = "The line flat letters stand on. Round ones dip slightly below it."
+
+[[options]]
+name = "1 – 3%"
+ru = "Обычная величина для буквы О, в долях от высоты заглавной."
+en = "The usual amount for the letter O, as a share of capital height."
+
+[[options]]
+name = "5%"
+ru = "Советуют для острых букв, таких как А: острие кажется ещё меньше круга."
+en = "Suggested for pointed letters such as A: a tip looks even smaller than a curve."
+
+[[options]]
+name = "icons"
+ru = "То же правило работает для значков: круг и треугольник рисуют чуть крупнее квадрата."
+en = "The same rule works for icons: a circle and a triangle are drawn slightly larger than a square."
+
+[[options]]
+name = "logo"
+ru = "Готовые шрифты уже учитывают overshoot. Поправка нужна, когда буквы рисуют самостоятельно."
+en = "Ready fonts already include overshoot. You need it when you draw letters yourself."
+
+[[knobs]]
+id = "over"
+ru = "Overshoot"
+en = "Overshoot"
+unit = "%"
+value = 3
+min = 1
+max = 8
+
+[prompt]
+ru = "В логотипе круглые буквы кажутся меньше плоских. Добавь overshoot {over}% от высоты заглавной: пусть О и С выходят за верхнюю и нижнюю линии. Плоские буквы не меняй."
+en = "Round letters in the logo look smaller than flat ones. Add an overshoot of {over}% of the capital height: let O and C go past the top and bottom lines. Leave flat letters as they are."
+
+[[confused]]
+name = "optical size"
+ru = "Про то же обманчивое впечатление, но между целыми фигурами: кругом и квадратом."
+en = "The same false impression, but between whole shapes: a circle and a square."
+
+[[confused]]
+name = "overshoot in animation"
+ru = "Движение проскакивает цель и возвращается, как на пружине."
+en = "A motion runs past its target and comes back, like on a spring."
+
+[demo]
+html = '''
+<svg viewBox="0 0 312 124" aria-hidden="true">
+  <circle cx="52" cy="62" r="41"/>
+  <path d="M122 12V112M184 12V112M122 62H184"/>
+  <circle class="right" cx="256" cy="62"/>
+  <rect class="extra" x="204" width="104" data-is="overshoot"/>
+  <rect class="extra" x="204" y="112" width="104"/>
+  <rect y="11" width="312" height="1.5" data-is="cap height"/>
+  <rect y="111.5" width="312" height="1.5" data-is="baseline"/>
+</svg>
+<div class="sizes"><p>[[Ровно 100%|Exactly 100%]]</p><p></p><p>[[С запасом|Now]] <b></b></p></div>
+'''
+css = '''
+svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; }
+circle, path { fill: none; stroke: #fff; stroke-width: 18; }
+.extra { fill: var(--point); }
+rect { fill: #ffb4a8; }
+.sizes { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 420px; margin: 0 auto; text-align: center; }
+'''
+js = '''
+const [top, bottom] = demo.querySelectorAll(".extra");
+return ({ over }) => {
+  demo.querySelector(".right").setAttribute("r", 41 + over);
+  top.setAttribute("y", 12 - over);
+  for (const zone of [top, bottom]) zone.setAttribute("height", over);
+  demo.querySelector("b").textContent = 100 + 2 * over + "%";
+};
+'''

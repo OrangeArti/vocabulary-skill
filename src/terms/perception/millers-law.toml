@@ -1,0 +1,134 @@
+term = "Miller’s law"
+level = "advanced"
+kind = "heuristic"
+aliases = ["7 plus or minus 2"]
+sources = [
+  "https://lawsofux.com/millers-law/",
+  "https://www.nngroup.com/articles/chunking/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/",
+]
+
+[what]
+ru = "Кратковременная память мала: по Миллеру, около семи кусочков. Длинное делят на группы, чтобы кусочков стало меньше."
+en = "Short-term memory is small: about seven pieces, by Miller’s count. Long things are split into groups so that there are fewer pieces."
+
+[search]
+ru = ["разбить номер на группы", "трудно запомнить длинный код", "семь плюс минус два", "сколько человек держит в голове"]
+en = ["split a long number into groups", "chunking", "hard to remember a code", "seven plus or minus two"]
+
+[[parts]]
+name = "chunk"
+side = "above"
+ru = "Группа, которую память хранит как один кусочек."
+en = "A group that memory keeps as one piece."
+
+[[parts]]
+name = "recall"
+side = "below"
+ru = "Вспомнить без подсказки. Хороший интерфейс об этом не просит."
+en = "Remembering without a hint. A good interface does not ask for it."
+
+[[options]]
+name = "7 ± 2"
+ru = "Вывод Джорджа Миллера 1956 года. Поздние исследования дают меньше: от трёх до пяти. Это про память, а не про число пунктов в меню."
+en = "George Miller’s finding from 1956. Later research gives less: three to five. It is about memory, not about how many items a menu may have."
+
+[[options]]
+name = "phone, card"
+ru = "Номер показывают группами: `4827 1935 6042`. Хранят всё равно без пробелов."
+en = "Numbers are shown in groups: `4827 1935 6042`. They are still stored without spaces."
+
+[[options]]
+name = "text"
+ru = "Абзацы, подзаголовки и списки делают то же самое со страницей."
+en = "Paragraphs, subheadings and lists do the same for a page."
+
+[[knobs]]
+id = "chunk"
+ru = "Цифр в группе"
+en = "Digits per group"
+value = 4
+min = 2
+max = 12
+
+[[knobs]]
+id = "digits"
+ru = "Всего цифр"
+en = "Digits in total"
+value = 12
+min = 4
+max = 12
+
+[prompt]
+ru = "Номер из {digits} цифр показывай группами по {chunk}. При вводе расставляй пробелы сам, при копировании и отправке убирай."
+en = "Show the {digits}-digit number in groups of {chunk}. Add the spaces while the user types and strip them on copy and submit."
+
+[[confused]]
+name = "Hick’s law"
+ru = "Про время на выбор из вариантов, которые видны. Закон Миллера — про то, что нужно помнить."
+en = "About choosing among options you can see. Miller’s law is about what you have to remember."
+
+[[confused]]
+name = "seven menu items"
+ru = "Частая ошибка: будто в меню нельзя больше семи пунктов. Меню перед глазами, помнить его не нужно."
+en = "A common mistake: no more than seven menu items. A menu is in front of you, there is nothing to remember."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="number"><span data-is="chunk"></span></p>
+  <p class="note" role="status">[[Запомните число|Remember the number]]</p>
+  <div class="row">
+    <label class="hidden" for="millers-law-input">[[Число по памяти|The number from memory]]</label>
+    <input class="field" id="millers-law-input" inputmode="numeric" autocomplete="off" data-is="recall">
+    <button type="button" class="btn">[[Запомнил, скрыть|Got it, hide]]</button>
+  </div>
+</div>
+'''
+css = '''
+.number { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; min-height: 76px; align-content: center; font-size: 1.75rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.number span { border-radius: 4px; }
+.row { flex-wrap: nowrap; }
+.field { flex: 1; min-width: 0; }
+.btn { flex: none; font-size: 0.875rem; }
+.note { text-align: center; }
+'''
+js = '''
+const [number, input, button, note] = [".number", "input", "button", ".note"].map((name) => demo.querySelector(name));
+let digits = "", size = 0, hidden = false;
+function draw() {
+  const groups = digits.match(new RegExp(`.{1,${size}}`, "g"));
+  number.replaceChildren(...groups.map((group, index) => {
+    const span = document.createElement("span");
+    if (!index) span.dataset.is = "chunk";
+    span.textContent = hidden ? "•".repeat(group.length) : group;
+    return span;
+  }));
+}
+function restart(length) {
+  digits = Array.from({ length }, () => Math.floor(Math.random() * 10)).join("");
+  hidden = false;
+  input.value = "";
+  kit.say(button, "Запомнил, скрыть", "Got it, hide");
+  draw();
+}
+button.addEventListener("click", () => {
+  if (!hidden) {
+    hidden = true;
+    kit.say(button, "Проверить", "Check");
+    kit.say(note, "Введите по памяти", "Type it from memory");
+    draw();
+    input.focus({ preventScroll: true });
+    return;
+  }
+  const typed = input.value.replace(/\D/g, "");
+  const right = [...digits].filter((digit, index) => digit === typed[index]).length;
+  kit.say(note, `Верно ${right} из ${digits.length}. Вот новое число`, `${right} of ${digits.length} right. Here is a new number`);
+  restart(digits.length);
+});
+return (knobs) => {
+  size = knobs.chunk;
+  if (digits.length !== knobs.digits) restart(knobs.digits);
+  else draw();
+};
+'''

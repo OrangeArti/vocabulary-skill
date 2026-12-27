@@ -1,0 +1,149 @@
+term = "Log"
+level = "base"
+kind = "standard"
+aliases = ["logs", "logging"]
+sources = [
+  "https://opentelemetry.io/docs/concepts/signals/logs/",
+  "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+  "https://12factor.net/logs",
+]
+
+[what]
+ru = "Дневник программы: строка на каждое событие, с временем и важностью. По нему ищут, что случилось перед ошибкой."
+en = "A program’s diary: one line per event, with time and importance. It shows what happened before an error."
+
+[search]
+ru = ["записи о том, что делала программа", "где посмотреть ошибку на сервере", "история событий", "дневник программы"]
+en = ["what did the program do", "where to see the server error", "history of events"]
+
+[[parts]]
+name = "timestamp"
+ru = "Когда это случилось. По времени сопоставляют записи разных программ."
+en = "When it happened. The time lets you match lines from different programs."
+
+[[parts]]
+name = "level"
+ru = "Насколько это важно: от мелочей для отладки до ошибок."
+en = "How important it is: from debugging details to errors."
+
+[[parts]]
+name = "message"
+ru = "Что произошло. Хорошая запись называет, с кем и с чем: номер заказа, код ответа."
+en = "What happened. A good line says who and what: an order number, a response code."
+
+[[options]]
+name = "DEBUG"
+ru = "Подробности для разработчика. В production их обычно не пишут."
+en = "Details for the developer. Usually turned off in production."
+
+[[options]]
+name = "INFO"
+ru = "Обычные события: человек вошёл, заказ оплачен."
+en = "Normal events: a user signed in, an order was paid."
+
+[[options]]
+name = "WARN"
+ru = "Странно, но программа справилась. Например, со второй попытки."
+en = "Odd, but the program coped. On the second try, for example."
+
+[[options]]
+name = "ERROR"
+ru = "Действие не выполнено, нужно разбираться."
+en = "Something did not get done and needs a look."
+
+[[options]]
+name = "structured log"
+ru = "Запись в JSON вместо простой фразы. По её полям удобно искать."
+en = "A line written as JSON instead of plain text. Its fields are easy to search."
+
+[[options]]
+name = "request ID"
+ru = "Общий номер для всех записей одного запроса."
+en = "One number shared by all lines of a single request."
+
+[[options]]
+name = "retention"
+ru = "Сколько хранить записи. Например, 30 дней."
+en = "How long lines are kept. For example, 30 days."
+
+[[knobs]]
+id = "level"
+ru = "Показывать от уровня"
+en = "Show from level"
+choices = ["INFO", "DEBUG", "WARN", "ERROR"]
+
+[prompt]
+ru = "Добавь структурированные логи в JSON: время, уровень, request ID и сообщение. Пиши записи уровня {level} и выше. Пароли, токены и номера карт в лог попадать не должны."
+en = "Add structured JSON logs with time, level, request ID and message. Write lines of level {level} and above. Passwords, tokens and card numbers must never get into the log."
+
+[[confused]]
+name = "metric"
+ru = "Число во времени: сколько ошибок в минуту. Лог рассказывает о каждой отдельно."
+en = "A number over time: how many errors a minute. A log tells about each one."
+
+[[confused]]
+name = "trace"
+ru = "Путь одного запроса через все программы с длительностью шагов."
+en = "The path of one request through all programs, with the time each step took."
+
+[[confused]]
+name = "changelog"
+ru = "Список изменений в версиях для людей, а не записи о работе программы."
+en = "A list of changes between versions, written for people, not a record of the program running."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="lines">
+    <p class="entry"><span class="time" data-is="timestamp"></span><b data-is="level"></b><span class="text" data-is="message"></span></p>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Войти|Sign in]]</button>
+    <button type="button" class="btn ghost">[[Оплатить|Pay]]</button>
+    <button type="button" class="btn ghost">[[Сломать|Break]]</button>
+  </div>
+</div>
+'''
+css = '''
+.lines { display: grid; align-content: start; min-height: 148px; padding: 4px 8px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.8125rem; }
+.entry { display: grid; grid-template-columns: auto 48px 1fr; gap: 6px; min-height: 35px; line-height: 1.2; }
+.entry > * { align-content: center; }
+.entry + .entry { border-top: 1px solid #c6cedd; }
+.time { font-variant-numeric: tabular-nums; }
+.WARN b { color: #8a5300; }
+.ERROR b { color: #a8271c; }
+.DEBUG b { color: var(--muted); }
+.row { display: grid; grid-template-columns: repeat(3, auto); }
+.btn { padding: 0 4px; font-size: 0.875rem; }
+'''
+js = '''
+const LEVELS = ["DEBUG", "INFO", "WARN", "ERROR"];
+const EVENTS = [
+  [["DEBUG", "сессия создана", "session created"], ["INFO", "вход: user 42", "sign-in: user 42"]],
+  [["DEBUG", "ответ банка 200", "bank answered 200"], ["INFO", "заказ 17 оплачен", "order 17 paid"]],
+  [["WARN", "банк молчит, повтор", "bank silent, retrying"], ["ERROR", "оплата не прошла", "payment failed"]],
+];
+const lines = demo.querySelector(".lines");
+const sample = demo.querySelector(".entry");
+const entries = [];
+let from = 0;
+const add = (event) => {
+  const time = new Date().toTimeString().slice(0, 8);
+  entries.push(...EVENTS[event].map((entry) => [time, ...entry]));
+};
+const draw = () => {
+  const shown = entries.filter(([, level]) => LEVELS.indexOf(level) >= from).slice(-4);
+  lines.replaceChildren(...shown.map(([time, level, ru, en]) => {
+    const line = sample.cloneNode(true);
+    line.className = "entry " + level;
+    line.querySelector(".time").textContent = time;
+    line.querySelector("b").textContent = level;
+    kit.say(line.querySelector(".text"), ru, en);
+    return line;
+  }));
+};
+demo.querySelectorAll("button").forEach((button, event) => button.addEventListener("click", () => { add(event); draw(); }));
+add(0);
+add(2);
+return (knobs) => { from = LEVELS.indexOf(knobs.level); draw(); };
+'''

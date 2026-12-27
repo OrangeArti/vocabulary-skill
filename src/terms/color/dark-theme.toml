@@ -1,0 +1,123 @@
+term = "Dark theme"
+level = "base"
+kind = "standard"
+aliases = ["dark mode"]
+sources = [
+  "https://m2.material.io/design/color/dark-theme.html",
+  "https://codelabs.developers.google.com/codelabs/design-material-darktheme",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
+]
+
+[what]
+ru = "Второй набор цветов: тёмный фон и светлый текст. Цвета подбирают заново, а не просто переворачивают."
+en = "A second set of colors: dark background, light text. The colors are chosen again, not simply inverted."
+
+[search]
+ru = ["ночной режим", "сделать сайт тёмным", "чёрный фон и белый текст", "переключатель темы"]
+en = ["night mode", "make the site dark", "light and dark switch"]
+
+[[parts]]
+name = "background"
+ru = "Самый нижний слой. Чаще тёмно-серый, а не чисто чёрный: в Material Design это `#121212`."
+en = "The bottom layer. Usually dark gray rather than pure black: Material Design uses `#121212`."
+
+[[parts]]
+name = "surface"
+ru = "Карточка или окно над фоном. В тёмной теме чем выше слой, тем он светлее: тень почти не видна."
+en = "A card or window above the background. In a dark theme higher layers are lighter, because shadows barely show."
+
+[[parts]]
+name = "accent"
+ru = "Тот же оттенок, но светлее и спокойнее, иначе он режет глаз или сливается с фоном."
+en = "The same hue, but lighter and calmer. Otherwise it glares or sinks into the background."
+
+[[options]]
+name = "prefers-color-scheme"
+ru = "Запрос в CSS: какую тему человек выбрал в системе."
+en = "A CSS query: which theme the person chose in the system."
+
+[[options]]
+name = "color-scheme"
+ru = "Свойство, которое переводит на тёмный вид поля, прокрутку и стандартный фон."
+en = "A property that switches form fields, scrollbars and the default background to dark."
+
+[[options]]
+name = "light / dark / system"
+ru = "Три положения переключателя. System повторяет настройку устройства."
+en = "The three positions of a switch. System follows the device setting."
+
+[[options]]
+name = "text color"
+ru = "Не чисто белый, а чуть приглушённый, например `#ececf1`. Контраст всё равно не ниже 4.5:1."
+en = "Slightly muted rather than pure white, for example `#ececf1`. Contrast still stays at 4.5:1 or higher."
+
+[[options]]
+name = "images"
+ru = "Фото не инвертируют. Логотипу и схемам часто нужна отдельная версия."
+en = "Photos are not inverted. Logos and diagrams often need their own version."
+
+[prompt]
+ru = "Добавь тёмную тему через CSS-переменные: фон #121212, слои выше светлее, текст не чисто белый, акцент светлее, чем в светлой теме. По умолчанию следуй prefers-color-scheme, выбор человека запоминай."
+en = "Add a dark theme with CSS variables: background #121212, higher layers lighter, text not pure white, accent lighter than in the light theme. Follow prefers-color-scheme by default and remember the user’s choice."
+
+[[confused]]
+name = "inverted colors"
+ru = "Просто перевёрнутые цвета. Фото превращаются в негатив, тени начинают светиться."
+en = "Colors simply flipped. Photos turn into negatives and shadows start to glow."
+
+[[confused]]
+name = "high contrast mode"
+ru = "Режим для слабовидящих: контраст намного сильнее, цветов меньше."
+en = "A mode for people with low vision: much stronger contrast, fewer colors."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="screen dark" data-is="background">
+    <div class="sheet" data-is="surface">
+      <svg class="photo" viewBox="0 0 80 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="80" fill="#8fd0f5"/><circle cx="56" cy="24" r="11" fill="#ffd23f"/><path d="M0 62 28 30l20 24 10-10 22 22v14H0z" fill="#2f7d4f"/></svg>
+      <p><b>[[Поход|Hike]]</b><br><span class="when">[[Сб, 9:00|Sat, 9 am]]</span></p>
+      <span class="go" data-is="accent">[[Пойду|Join]]</span>
+    </div>
+  </div>
+  <div class="modes">
+    <button type="button" class="btn ghost" data-mode="light">[[Светлая|Light]]</button>
+    <button type="button" class="btn ghost" data-mode="dark">[[Тёмная|Dark]]</button>
+    <button type="button" class="btn ghost" data-mode="light flip">[[Негатив|Inverted]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.col { grid-template-columns: minmax(0, 1fr); }
+.screen { padding: 28px 12px; border-radius: 10px; background: var(--back); color: var(--text); }
+.light { --back: #e9ecf3; --sheet: #fff; --text: #16203a; --soft: #4c5672; --main: #2f49c8; --on: #fff; }
+.dark { --back: #121212; --sheet: #2a2a2e; --text: #ececf1; --soft: #b9b9c4; --main: #a9b8ff; --on: #16203a; }
+.flip { filter: invert(1); }
+.sheet { display: flex; align-items: center; gap: 8px; padding: 16px 12px; border-radius: 10px; background: var(--sheet); }
+.light .sheet { box-shadow: 0 6px 16px rgb(22 32 58 / 0.35); }
+.photo { flex: 0 1 64px; min-width: 0; margin-right: 4px; height: 64px; border-radius: 8px; }
+.when { color: var(--soft); white-space: nowrap; }
+.go { margin-left: auto; padding: 4px 10px; border-radius: 8px; background: var(--main); color: var(--on); font-weight: 600; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.modes .btn { min-width: 0; padding: 0; border-color: var(--border); }
+.modes [aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+'''
+js = '''
+const screen = demo.querySelector(".screen");
+const note = demo.querySelector(".note");
+const buttons = demo.querySelectorAll("button");
+const notes = {
+  light: ["Карточку отделяет тень", "A shadow lifts the card"],
+  dark: ["Карточка светлее фона", "The card is lighter than the page"],
+  "light flip": ["Фото испорчено, тень светится", "The photo is ruined, the shadow glows"],
+};
+const show = (mode) => {
+  screen.className = "screen " + mode;
+  kit.say(note, ...notes[mode]);
+  for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.mode === mode);
+};
+for (const button of buttons) button.addEventListener("click", () => show(button.dataset.mode));
+show("dark");
+'''

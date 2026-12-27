@@ -1,0 +1,143 @@
+term = "Horizontal scaling"
+level = "base"
+kind = "standard"
+aliases = ["scaling out"]
+sources = [
+  "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
+  "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+]
+
+[what]
+ru = "Нагрузка растёт — добавляют ещё такие же серверы, а не меняют один на более мощный."
+en = "As load grows, you add more servers of the same kind and do not replace one with a bigger machine."
+
+[search]
+ru = ["добавить ещё серверов", "сайт не выдерживает много людей", "горизонтальное масштабирование", "автоматически запускать копии сервера"]
+en = ["add more servers", "site cannot handle many visitors", "start server copies automatically"]
+
+[[parts]]
+name = "load"
+ru = "Сколько запросов приходит. Меняется днём, ночью и в распродажу."
+en = "How many requests come in. It changes by day, by night and during a sale."
+
+[[parts]]
+name = "replica"
+ru = "Одна из одинаковых копий сервера. По-английски ещё говорят instance."
+en = "One of the identical copies of the server. People also say instance."
+
+[[parts]]
+name = "utilization"
+ru = "Насколько копия занята. По этому числу решают, пора ли добавить ещё одну."
+en = "How busy a copy is. This number decides whether it is time to add another."
+
+[[options]]
+name = "min, max replicas"
+ru = "Сколько копий держать самое меньшее и самое большее. Верхняя граница бережёт бюджет."
+en = "The fewest and the most copies to keep. The upper limit protects your budget."
+
+[[options]]
+name = "target utilization"
+ru = "Какую занятость держать, в процентах. Копий становится столько, чтобы попасть в это число."
+en = "How busy the copies should be, in percent. Their number changes to match it."
+
+[[options]]
+name = "autoscaling"
+ru = "Копии добавляются и убираются сами. Без него число серверов меняет человек."
+en = "Copies are added and removed on their own. Without it a person changes the number of servers."
+
+[[options]]
+name = "scale out, scale in"
+ru = "Добавить копии и убрать копии."
+en = "Add copies and remove copies."
+
+[[options]]
+name = "stabilization window"
+ru = "Пауза перед тем, как убрать копии, чтобы их число не прыгало. В Kubernetes по умолчанию 5 минут."
+en = "A pause before copies are removed, so their number does not jump around. 5 minutes by default in Kubernetes."
+
+[[options]]
+name = "stateless"
+ru = "Сервер ничего важного не хранит у себя. Тогда любую копию можно добавить или убрать без потерь."
+en = "The server keeps nothing important to itself. Then any copy can be added or removed without loss."
+
+[[knobs]]
+id = "target"
+ru = "Цель занятости"
+en = "Target utilization"
+unit = "%"
+value = 70
+min = 30
+max = 90
+step = 5
+
+[[knobs]]
+id = "max"
+ru = "Не больше копий"
+en = "Max replicas"
+value = 6
+min = 2
+max = 8
+
+[prompt]
+ru = "Настрой horizontal scaling: от 1 до {max} копий сервера, целевая загрузка CPU {target}%. Перед копиями поставь load balancer. Файлы и сессии вынеси в общее хранилище, чтобы копию можно было удалить в любой момент."
+en = "Set up horizontal scaling: 1 to {max} replicas of the server, target CPU utilization {target}%. Put a load balancer in front. Move files and sessions to shared storage so a copy can be removed at any time."
+
+[[confused]]
+name = "vertical scaling"
+ru = "Тот же один сервер, но мощнее: больше памяти и процессоров. Проще, но есть потолок."
+en = "Still one server, only stronger: more memory and processors. Simpler, but there is a ceiling."
+
+[[confused]]
+name = "sharding"
+ru = "Делит данные между базами. Здесь же копии одинаковые, и любая может ответить на любой запрос."
+en = "Splits data between databases. Here the copies are identical and any of them can answer any request."
+
+[demo]
+html = '''
+<div class="col">
+  <div data-is="load">
+    <label for="horizontal-scaling-load">[[Запросов в секунду|Requests per second]]: <b class="count"></b></label>
+    <input type="range" id="horizontal-scaling-load" min="50" max="1000" step="10" value="250">
+  </div>
+  <p class="note" role="status"></p>
+  <div class="farm"><span class="box" data-is="replica"><span class="fill" data-is="utilization"></span></span></div>
+</div>
+'''
+css = '''
+input { display: block; width: 100%; height: 32px; margin: 0; accent-color: #fff; cursor: grab; }
+.count { font-variant-numeric: tabular-nums; }
+.note { min-height: 48px; }
+.farm { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.box { position: relative; height: 88px; border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
+.fill { position: absolute; inset: auto 0 0; background: #fff; }
+.full .box { border-color: #ffb4a8; }
+.full .fill { background: repeating-linear-gradient(45deg, #ffb4a8 0 8px, #ff8f7e 8px 12px); }
+'''
+js = '''
+const input = demo.querySelector("input");
+const farm = demo.querySelector(".farm");
+const note = demo.querySelector(".note");
+const sample = farm.firstElementChild;
+const POWER = 100;
+let target = 0, max = 0;
+const draw = () => {
+  const load = Number(input.value);
+  const count = Math.min(max, Math.ceil(load / (POWER * target / 100)));
+  const busy = Math.round(load / count / POWER * 100);
+  demo.querySelector(".count").textContent = load;
+  farm.replaceChildren(...Array.from({ length: count }, (_, index) => {
+    const box = sample.cloneNode(true);
+    box.firstElementChild.style.height = Math.min(busy, 100) + "%";
+    if (index < count - 1) box.firstElementChild.removeAttribute("data-is");
+    return box;
+  }));
+  farm.classList.toggle("full", busy > 100);
+  if (busy > 100) kit.say(note, "Копий: " + count + ", больше нельзя. Не справляются: нужно " + busy + "%", "Replicas: " + count + ", the maximum. Not enough: " + busy + "% needed");
+  else kit.say(note, "Копий: " + count + ", каждая занята на " + busy + "%", "Replicas: " + count + ", each is " + busy + "% busy");
+};
+input.addEventListener("input", draw);
+return (knobs) => {
+  ({ target, max } = knobs);
+  draw();
+};
+'''

@@ -1,0 +1,136 @@
+term = "Throttle"
+level = "base"
+kind = "standard"
+aliases = ["throttling"]
+sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Throttle"]
+
+[what]
+ru = "Ограничение частоты: действие срабатывает не чаще раза за промежуток, сколько бы событий ни пришло. Лишние пропускаются."
+en = "A limit on frequency: the action runs at most once per interval, however many events arrive. The extra ones are skipped."
+
+[search]
+ru = ["функция срабатывает слишком часто при прокрутке", "не чаще одного раза в секунду", "тормозит при скролле"]
+en = ["runs too often while scrolling", "at most once per second", "scrolling is laggy"]
+
+[[parts]]
+name = "events"
+ru = "Все события подряд. При прокрутке их десятки в секунду."
+en = "Every event. Scrolling makes dozens of them per second."
+
+[[parts]]
+name = "calls"
+side = "below"
+ru = "Сколько раз действие сработало на самом деле. Идут ровно, пока идут события."
+en = "How many times the action really ran. They come at an even pace while events keep coming."
+
+[[parts]]
+name = "interval"
+side = "below"
+ru = "Наименьший промежуток между срабатываниями."
+en = "The shortest gap between two runs."
+
+[[options]]
+name = "interval"
+ru = "В миллисекундах. Для прокрутки, например, 100. Чем больше, тем реже и заметнее скачки."
+en = "In milliseconds. For scrolling, 100 for example. The larger it is, the rarer and jumpier the updates."
+
+[[options]]
+name = "leading"
+ru = "Сработать на первом же событии, не дожидаясь промежутка."
+en = "Run on the very first event without waiting for the interval."
+
+[[options]]
+name = "trailing"
+ru = "Сработать ещё раз в конце, чтобы не потерять последнее положение."
+en = "Run once more at the end, so the last position is not lost."
+
+[[options]]
+name = "requestAnimationFrame"
+ru = "Встроенный способ делать не чаще одного раза за кадр. Подходит для движения на экране."
+en = "The built-in way to run at most once per frame. Good for motion on screen."
+
+[[knobs]]
+id = "interval"
+ru = "Промежуток"
+en = "Interval"
+unit = "ms"
+value = 500
+min = 100
+max = 1000
+step = 50
+
+[prompt]
+ru = "Добавь throttle {interval} ms на обработчик прокрутки, который сохраняет место чтения. Включи trailing, чтобы записать и последнее положение."
+en = "Throttle the scroll handler that saves the reading position to {interval} ms. Turn on trailing so the final position is saved too."
+
+[[confused]]
+name = "debounce"
+ru = "Ждёт тишины и срабатывает один раз в конце. Throttle срабатывает и пока события идут."
+en = "Waits for silence and runs once at the end. Throttle also runs while events keep coming."
+
+[[confused]]
+name = "rate limit"
+ru = "Ограничение на сервере: сколько запросов можно прислать. Лишним он отвечает `429`."
+en = "A limit on the server: how many requests you may send. Extra ones get a `429`."
+
+[demo]
+html = '''
+<div class="tracks">
+  <div class="track" data-is="events"></div><b class="many"></b>
+  <div class="panel area" tabindex="0" role="group" aria-labelledby="throttle-label">
+    <p id="throttle-label">[[Прокрутите быстро|Scroll me fast]] ↓</p>
+  </div>
+  <div class="track wide" data-is="calls"></div><b class="few"></b>
+  <span class="gap" data-is="interval"></span>
+</div>
+'''
+css = '''
+.tracks { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
+.track { position: relative; height: 28px; border-radius: 6px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
+.track i { position: absolute; top: 4px; bottom: 4px; width: 2px; background: #fff; }
+.wide i { width: 6px; border-radius: 2px; background: var(--point); }
+b { text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.gap { justify-self: start; width: calc(100% * var(--gap)); height: 8px; border: solid #fff; border-width: 0 2px 2px; }
+.area { grid-column: 1 / -1; height: 80px; padding: 8px 16px; overflow-y: scroll; }
+.area p { height: 2400px; font-weight: 600; background: repeating-linear-gradient(#fff 0 32px, #c6cedd 32px 40px); }
+'''
+js = '''
+const SPAN = 3000;
+const area = demo.querySelector(".area");
+const [events, calls] = demo.querySelectorAll(".track");
+let interval = 500, start = -SPAN, last = -SPAN;
+const reset = () => {
+  last = -SPAN;
+  events.replaceChildren();
+  calls.replaceChildren();
+};
+const tick = (track, time) => {
+  const mark = document.createElement("i");
+  mark.style.left = (time / SPAN) * 100 + "%";
+  track.append(mark);
+};
+const feed = (time) => {
+  tick(events, time);
+  if (time - last >= interval) {
+    last = time;
+    tick(calls, time);
+  }
+  demo.querySelector(".many").textContent = events.children.length;
+  demo.querySelector(".few").textContent = calls.children.length;
+};
+area.addEventListener("scroll", () => {
+  const now = performance.now();
+  if (now - start >= SPAN) {
+    start = now;
+    reset();
+  }
+  feed(now - start);
+});
+return (knobs) => {
+  interval = knobs.interval;
+  demo.style.setProperty("--gap", interval / SPAN);
+  start = -SPAN;
+  reset();
+  for (let time = 0; time < SPAN; time += 50) feed(time);
+};
+'''

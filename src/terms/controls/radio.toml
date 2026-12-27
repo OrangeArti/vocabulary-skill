@@ -1,0 +1,127 @@
+term = "Radio button"
+level = "base"
+kind = "standard"
+aliases = ["radio"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+]
+
+[what]
+ru = "Кружок с точкой. Из группы можно выбрать только один вариант."
+en = "A circle with a dot. Only one option in the group can be selected."
+
+[search]
+ru = ["кружок с точкой", "выбрать один вариант из нескольких", "выбор способа доставки"]
+en = ["circle with a dot", "pick only one option", "choose one from a short list"]
+
+[[parts]]
+name = "group label"
+ru = "Вопрос или название группы. В HTML это `legend` внутри `fieldset`."
+en = "The question or the name of the group. In HTML it is a `legend` inside a `fieldset`."
+
+[[parts]]
+name = "dot"
+side = "above"
+ru = "Точка: выбран этот вариант. Прежний снимается сам."
+en = "The dot: this option is selected. The previous one clears itself."
+
+[[parts]]
+name = "label"
+side = "below"
+ru = "Подпись варианта. Нажатие на неё тоже выбирает."
+en = "The text of the option. Pressing it selects too."
+
+[[parts]]
+name = "radio button"
+side = "below"
+ru = "Сам кружок. Пустой, пока вариант не выбран."
+en = "The circle itself. Empty until the option is selected."
+
+[[options]]
+name = "name"
+ru = 'Общее имя для всей группы: `name="delivery"`. По нему браузер понимает, что выбрать можно только один.'
+en = 'One shared name for the group: `name="delivery"`. It tells the browser that only one can be selected.'
+
+[[options]]
+name = "default"
+ru = "Вариант, выбранный заранее. Снять выбор совсем человек не сможет."
+en = "The option selected in advance. A person cannot go back to no choice at all."
+
+[[options]]
+name = "arrow keys"
+ru = "Стрелки на клавиатуре переключают варианты внутри группы."
+en = "Arrow keys move the choice inside the group."
+
+[[options]]
+name = "radio card"
+ru = "Вариант в виде большой карточки с описанием и ценой."
+en = "An option shown as a large card with a description and a price."
+
+[[knobs]]
+id = "size"
+ru = "Размер кружка"
+en = "Circle size"
+unit = "px"
+value = 24
+min = 16
+max = 36
+
+[[knobs]]
+id = "dot"
+ru = "Размер точки"
+en = "Dot size"
+unit = "%"
+value = 50
+min = 20
+max = 80
+
+[prompt]
+ru = "Сделай radio group «Доставка» с тремя вариантами: кружок {size} px, точка {dot}% от него. Первый вариант выбран заранее, нажимается вся строка, цена обновляется сразу."
+en = "Create a “Delivery” radio group with three options: {size} px circles with a dot at {dot}% of that. The first option is selected by default, the whole row is clickable and the price updates right away."
+
+[[confused]]
+name = "checkbox"
+ru = "Квадратик: можно отметить несколько или ни одного."
+en = "A square: you can tick several or none."
+
+[[confused]]
+name = "segmented control"
+ru = "Тот же выбор одного, но в виде слитых кнопок. Для 2–5 коротких вариантов."
+en = "The same single choice shown as joined buttons. For 2 to 5 short options."
+
+[[confused]]
+name = "select"
+ru = "Прячет варианты в список. Подходит, когда их много."
+en = "Hides the options in a list. Good when there are many."
+
+[demo]
+html = '''
+<fieldset class="panel">
+  <legend class="hidden">[[Доставка|Delivery]]</legend>
+  <p class="caption" aria-hidden="true"><span data-is="group label">[[Доставка|Delivery]]</span><b class="price"></b></p>
+  <label><span class="ring"><input type="radio" name="radio-delivery" value="0" checked><span class="dot" data-is="dot"></span></span>[[Самовывоз|Pickup]]</label>
+  <label><span class="ring"><input type="radio" name="radio-delivery" value="5"><span class="dot" data-is="dot"></span></span>[[Почта|Post]]</label>
+  <label><span class="ring" data-is="radio button"><input type="radio" name="radio-delivery" value="9"><span class="dot" data-is="dot"></span></span><span data-is="label">[[Курьер|Courier]]</span></label>
+</fieldset>
+'''
+css = '''
+fieldset { margin: 0; border: 0; }
+.caption { display: flex; justify-content: space-between; padding-left: calc(var(--size) + 8px); font-weight: 700; }
+label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.ring { position: relative; width: var(--size); height: var(--size); border-radius: 50%; }
+input { appearance: none; display: block; width: 100%; height: 100%; margin: 0; border: 2px solid var(--border); border-radius: 50%; background: #fff; cursor: pointer; }
+input:checked { border-color: var(--visual); }
+.dot { display: none; position: absolute; inset: calc((100% - var(--dot)) / 2); border-radius: 50%; background: var(--visual); pointer-events: none; }
+:checked + .dot { display: block; }
+'''
+js = '''
+const price = demo.querySelector(".price");
+const draw = () => { price.textContent = "$" + demo.querySelector(":checked").value; };
+demo.addEventListener("change", draw);
+draw();
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--dot", knobs.dot + "%");
+};
+'''

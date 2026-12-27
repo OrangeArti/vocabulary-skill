@@ -1,0 +1,145 @@
+term = "Infinite scroll"
+level = "base"
+kind = "standard"
+aliases = ["endless scrolling"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/feed/",
+]
+
+[what]
+ru = "Список, который догружает себя сам: приближаетесь к концу — появляется следующая порция."
+en = "A list that loads more by itself: as you get near the end, the next batch appears."
+
+[search]
+ru = ["лента подгружается при прокрутке", "бесконечная лента", "подгрузить ещё в конце списка"]
+en = ["load more on scroll", "endless feed", "load the next items at the bottom"]
+
+[[parts]]
+name = "viewport"
+ru = "Видимая часть списка. Справа видно, какую долю всей ленты она занимает."
+en = "The visible part of the list. On the right you see how much of the whole feed it covers."
+
+[[parts]]
+name = "preload zone"
+side = "below"
+ru = "Запас под видимой частью. Коснулся конца списка — пора грузить."
+en = "A margin below the visible part. When it touches the end of the list, it is time to load."
+
+[[parts]]
+name = "loader"
+side = "below"
+ru = "Строка, по которой видно, что новая порция в пути."
+en = "The line that shows the next batch is on its way."
+
+[[options]]
+name = "rootMargin"
+ru = "Размер запаса в IntersectionObserver: `0px 0px 300px 0px`. С запасом человек не видит ожидания."
+en = "The size of the margin in IntersectionObserver: `0px 0px 300px 0px`. With a margin the user never sees the wait."
+
+[[options]]
+name = "sentinel"
+ru = "Невидимый элемент в конце списка. За его появлением следит браузер."
+en = "An invisible element at the end of the list. The browser watches for it to appear."
+
+[[options]]
+name = "page size"
+ru = "Сколько записей в порции. Часто 20."
+en = "How many items come in one batch. Often 20."
+
+[[options]]
+name = "end of list"
+ru = "Что показать, когда всё загружено: «Вы посмотрели всё»."
+en = "What to show when everything is loaded: “You have seen it all”."
+
+[[options]]
+name = "load more"
+ru = "Кнопка вместо автозагрузки. С ней можно добраться до подвала страницы."
+en = "A button instead of automatic loading. It lets people reach the footer."
+
+[[knobs]]
+id = "zone"
+ru = "Запас"
+en = "Margin"
+unit = "px"
+value = 80
+min = 0
+max = 200
+step = 10
+
+[prompt]
+ru = "Сделай infinite scroll через IntersectionObserver: грузи по 20 записей, начинай за {zone} px до конца. Покажи loader, конец списка и ошибку с кнопкой «Повторить». При возврате назад сохрани место прокрутки."
+en = "Build infinite scroll with IntersectionObserver: load 20 items at a time, start {zone} px before the end. Show a loader, the end of the list, and an error with a Retry button. Keep the scroll position when the user comes back."
+
+[[confused]]
+name = "pagination"
+ru = "Страницы с номерами. По ним легко вернуться к нужному месту, а в ленте его трудно найти."
+en = "Numbered pages. It is easy to return to a place there and hard to find it in a feed."
+
+[[confused]]
+name = "list virtualization"
+ru = "Держит в странице только видимые строки. Новых данных не грузит, но длинной ленте помогает не тормозить."
+en = "Keeps only visible rows in the page. It loads no new data but keeps a long feed fast."
+
+[demo]
+html = '''
+<div class="two">
+  <ul class="feed" tabindex="0" data-is="viewport"></ul>
+  <div class="map" aria-hidden="true"><span class="window"></span><span class="zone" data-is="preload zone"></span></div>
+</div>
+<p class="note" role="status" data-is="loader"></p>
+'''
+css = '''
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 24px; height: 160px; }
+.feed { height: 160px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); overflow-y: scroll; }
+.feed:focus-visible { outline: 3px solid var(--point); }
+li { display: flex; align-items: center; gap: 8px; height: 40px; border-bottom: 1px solid #c6cedd; }
+li::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: #b9c5e6; }
+.map { position: relative; height: 160px; border-radius: 6px; background: repeating-linear-gradient(rgb(255 255 255 / 0.4) 0 6px, transparent 6px 10px); overflow: hidden; }
+.map span { position: absolute; left: 0; right: 0; }
+.window { border: 3px solid #fff; border-radius: 4px; }
+.zone { background: var(--point); opacity: 0.85; }
+.note { width: fit-content; margin-top: 12px; padding: 0 8px 6px; border-radius: 6px; }
+'''
+js = '''
+const feed = demo.querySelector(".feed");
+const frame = demo.querySelector(".window");
+const area = demo.querySelector(".zone");
+const note = demo.querySelector(".note");
+let zone = 0, busy = false;
+const add = () => {
+  for (let step = 0; step < 8; step++) {
+    const item = document.createElement("li");
+    const number = feed.children.length + 1;
+    kit.say(item, "Запись " + number, "Post " + number);
+    feed.append(item);
+  }
+  kit.say(note, "Загружено: " + feed.children.length, "Loaded: " + feed.children.length);
+};
+const draw = () => {
+  const scale = 160 / feed.scrollHeight;
+  const bottom = feed.scrollTop + feed.clientHeight;
+  frame.style.top = feed.scrollTop * scale + "px";
+  frame.style.height = feed.clientHeight * scale + "px";
+  area.style.top = bottom * scale + "px";
+  area.style.height = Math.max(2, zone * scale) + "px";
+  return feed.scrollHeight - bottom;
+};
+const check = async () => {
+  if (draw() > zone || busy || !feed.clientHeight) return;
+  busy = true;
+  kit.say(note, "Загружаем ещё…", "Loading more…");
+  await kit.wait(900);
+  add();
+  busy = false;
+  check();
+};
+add();
+feed.addEventListener("scroll", check);
+// Когда карточку открывают, прокрутка сбрасывается без события scroll
+new ResizeObserver(draw).observe(feed);
+return (knobs) => {
+  zone = knobs.zone;
+  check();
+};
+'''

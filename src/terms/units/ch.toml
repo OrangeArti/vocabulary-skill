@@ -1,0 +1,94 @@
+term = "Ch"
+level = "base"
+kind = "standard"
+aliases = ["character unit"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+  "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
+]
+
+[what]
+ru = "Ширина цифры 0 в текущем шрифте. В ней задают длину строки, чтобы текст было удобно читать."
+en = "The width of the digit 0 in the current font. Used to set line length so text is comfortable to read."
+
+[search]
+ru = ["ограничить длину строки", "сколько букв в строке", "слишком широкий текст"]
+en = ["limit line length", "text lines are too long"]
+
+[[parts]]
+name = "1ch"
+side = "above"
+ru = "Ширина одного нуля."
+en = "The width of one zero."
+
+[[parts]]
+name = "text block"
+side = "below"
+ru = "Блок, ширина которого задана в ch."
+en = "A block whose width is set in ch."
+
+[[options]]
+name = "60ch"
+ru = "Частый выбор для статей и описаний."
+en = "A common choice for articles and descriptions."
+
+[[options]]
+name = "80 characters"
+ru = "Верхний предел строки в WCAG, уровень AAA."
+en = "The upper limit for a line in WCAG, level AAA."
+
+[[options]]
+name = "max-width"
+ru = "Обычно ch пишут здесь: на узком экране блок сожмётся сам."
+en = "Where ch usually goes: on a narrow screen the block shrinks by itself."
+
+[[options]]
+name = "input width"
+ru = "Поле под короткий код: `width: 6ch` плюс отступы."
+en = "A field for a short code: `width: 6ch` plus padding."
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "ch"
+value = 20
+min = 10
+max = 24
+
+[prompt]
+ru = "Ограничь ширину этого текста: max-width {width}ch. Для длинных статей поставь около 60ch."
+en = "Limit the width of this text: max-width {width}ch. Use about 60ch for long articles."
+
+[[confused]]
+name = "character count"
+ru = "Букв в строке не ровно столько же: «ш» шире нуля, «г» уже. Ch даёт примерную длину."
+en = "The number of letters is not exact: “m” is wider than a zero, “i” is narrower. Ch gives an approximate length."
+
+[[confused]]
+name = "em"
+ru = "Считается от размера шрифта, а не от ширины знака."
+en = "Counted from the font size, not the width of a character."
+
+[demo]
+html = '''
+<p class="zeros" aria-hidden="true"><span class="one" data-is="1ch">0</span></p>
+<p class="text" data-is="text block">[[Короткую строку легко читать: глаз сразу находит начало следующей.|A short line is easy to read: the eye finds the next one right away.]]</p>'''
+css = '''
+.zeros { width: max-content; max-width: 100%; font-weight: 400; white-space: nowrap; overflow: hidden; }
+.zeros span { display: inline-block; box-shadow: inset 1px 0 #9db1f5; }
+.zeros .one { background: #fff; color: var(--ink); }
+.text { width: calc(var(--width) * 1ch); max-width: 100%; margin-top: 4px; padding: 4px 0; background: #fff; color: var(--ink); }
+'''
+js = '''
+const zeros = demo.querySelector(".zeros");
+return ({ width }) => {
+  demo.style.setProperty("--width", width);
+  while (zeros.children.length > width) zeros.lastChild.remove();
+  while (zeros.children.length < width) {
+    const zero = document.createElement("span");
+    zero.textContent = "0";
+    zeros.append(zero);
+  }
+};
+'''

@@ -1,0 +1,104 @@
+term = "Islands"
+level = "advanced"
+kind = "standard"
+aliases = ["islands architecture", "component islands"]
+sources = ["https://docs.astro.build/en/concepts/islands/"]
+
+[what]
+ru = "Почти вся страница — обычный HTML, а JavaScript получают только отдельные живые блоки, острова. Поэтому кода грузится мало."
+en = "Most of the page is plain HTML, and only a few live blocks, the islands, get JavaScript. So little code is loaded."
+
+[search]
+ru = ["меньше javascript на странице", "оживить только один блок", "сайт на astro", "статичная страница с живой кнопкой"]
+en = ["less javascript on the page", "make only one block interactive", "static page with a live widget"]
+
+[[parts]]
+name = "static HTML"
+ru = "Текст, картинки, меню. Работают без JavaScript, поэтому его сюда не грузят."
+en = "Text, images, menu. They work without JavaScript, so none is loaded for them."
+
+[[parts]]
+name = "island"
+ru = "Блок, с которым взаимодействуют. Загружается и оживает отдельно от остальных."
+en = "A block people interact with. It loads and comes to life separately from the others."
+
+[[options]]
+name = "client:load"
+ru = "Запись из Astro: оживить остров сразу при загрузке."
+en = "Astro syntax: bring the island to life right on page load."
+
+[[options]]
+name = "client:idle"
+ru = "Когда браузер освободился от срочных дел."
+en = "When the browser is done with urgent work."
+
+[[options]]
+name = "client:visible"
+ru = "Когда до острова докрутили. Для блоков внизу страницы."
+en = "When the island is scrolled into view. For blocks far down the page."
+
+[[options]]
+name = "server island"
+ru = "Блок с `server:defer`: сервер собирает его отдельно и присылает позже. Например, аватар пользователя."
+en = "A block with `server:defer`: the server builds it separately and sends it later. The user’s avatar, for example."
+
+[prompt]
+ru = "Сделай лендинг с islands architecture на Astro: вся страница — статичный HTML, а калькулятор и форма — острова. Калькулятор грузи с `client:load`, форму внизу — с `client:visible`."
+en = "Build the landing page with islands architecture in Astro: the page is static HTML, the calculator and the form are islands. Load the calculator with `client:load` and the form at the bottom with `client:visible`."
+
+[[confused]]
+name = "hydration"
+ru = "Подключение JavaScript к готовому HTML. На островах оно идёт по отдельным блокам, а не по всей странице."
+en = "Connecting JavaScript to ready HTML. With islands it happens block by block, not for the whole page."
+
+[[confused]]
+name = "microfrontends"
+ru = "Делят сайт между командами. Острова делят страницу на живое и неживое."
+en = "They split a site between teams. Islands split a page into live and static."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="win">
+    <div class="block" data-is="static HTML">[[Меню|Menu]]</div>
+    <div class="block live" data-is="island"><button type="button" class="like">[[Нравится|Like]]: <span>3</span></button></div>
+    <div class="block">[[Текст|Text]]</div>
+    <div class="block">[[Фото|Photo]]</div>
+    <div class="block live" data-is="island"><button type="button" class="less">−<span class="hidden">[[Меньше|Less]]</span></button><b>1</b><button type="button" class="plus">+<span class="hidden">[[Больше|More]]</span></button></div>
+    <div class="block">[[Контакты|Contacts]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" aria-pressed="true">[[Острова|Islands]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Вся страница|Whole page]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.win { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; border-radius: 10px; background: #fff; color: var(--ink); }
+.block { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 2px solid var(--surface); border-radius: 8px; background: var(--surface); }
+.block.js { border-color: var(--ink); background: var(--point); }
+.block.js:not(.live) { border-style: dashed; }
+.block button { min-width: 28px; min-height: 28px; padding: 0 8px; border: 1px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 600; }
+.like { white-space: nowrap; font-size: 14px; }
+.row .btn { padding: 0 10px; }
+.row [aria-pressed="true"] { background: var(--ink); color: #fff; border-color: #fff; }
+.note { min-height: 48px; }
+'''
+js = '''
+const blocks = [...demo.querySelectorAll(".block")];
+const modes = [...demo.querySelectorAll("[aria-pressed]")];
+const likes = demo.querySelector(".like > span:last-child");
+const amount = demo.querySelector(".block b");
+demo.querySelector(".like").addEventListener("click", () => { likes.textContent = Number(likes.textContent) + 1; });
+demo.querySelector(".less").addEventListener("click", () => { amount.textContent = Math.max(0, amount.textContent - 1); });
+demo.querySelector(".plus").addEventListener("click", () => { amount.textContent = Number(amount.textContent) + 1; });
+const show = (whole) => {
+  modes.forEach((mode, index) => mode.setAttribute("aria-pressed", index === Number(whole)));
+  for (const block of blocks) block.classList.toggle("js", whole || block.classList.contains("live"));
+  if (whole) kit.say(demo.querySelector(".note"), "JS получили все 6 блоков, а нужен он двум", "All 6 blocks got JS, but only 2 need it");
+  else kit.say(demo.querySelector(".note"), "JS получили 2 блока из 6", "2 blocks out of 6 got JS");
+};
+modes.forEach((mode, index) => mode.addEventListener("click", () => show(index === 1)));
+show(false);
+'''

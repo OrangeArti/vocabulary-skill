@@ -1,0 +1,119 @@
+term = "Accordion"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+]
+
+[what]
+ru = "Несколько заголовков друг под другом. Нажали на заголовок — под ним раскрылся текст. Так прячут длинное, например вопросы и ответы."
+en = "Several headings stacked up. Press one and its text opens below. It hides long content such as questions and answers."
+
+[search]
+ru = ["раскрывающийся список вопросов", "текст прячется под заголовком", "плюсик открывает ответ"]
+en = ["questions that expand", "click a heading to show text", "collapsible sections"]
+
+[[parts]]
+name = "header"
+ru = "Заголовок, на который нажимают. Его ещё называют trigger."
+en = "The heading you press. Also called the trigger."
+
+[[parts]]
+name = "icon"
+ru = "Стрелка или плюс. Показывает, открыта ли часть."
+en = "An arrow or a plus. It shows whether the section is open."
+
+[[parts]]
+name = "panel"
+side = "below"
+ru = "Содержимое, которое открывается под заголовком."
+en = "The content that opens under the heading."
+
+[[options]]
+name = "single"
+ru = "Открыта одна часть: новая закрывает прежнюю."
+en = "One section is open: a new one closes the previous."
+
+[[options]]
+name = "multiple"
+ru = "Можно открыть сколько угодно частей."
+en = "Any number of sections can be open."
+
+[[options]]
+name = "<details name>"
+ru = "Готовый HTML-тег. Одинаковый `name` закрывает остальные без скрипта."
+en = "A built-in HTML tag. The same `name` closes the others with no script."
+
+[[options]]
+name = "default open"
+ru = "Какая часть открыта сразу. Часто первая."
+en = "Which section starts open. Often the first."
+
+[[options]]
+name = "aria-expanded"
+ru = "Для своей кнопки вместо `<details>`: сообщает, открыта ли часть."
+en = "For a custom button instead of `<details>`: tells whether the section is open."
+
+[[knobs]]
+id = "type"
+ru = "Сколько открыто"
+en = "How many open"
+choices = ["single", "multiple"]
+
+[prompt]
+ru = "Сделай accordion с вопросами на `<details>` и `<summary>`, режим {type}. Icon справа поворачивается, header нажимается по всей ширине и работает с клавиатуры."
+en = "Build an accordion of questions with `<details>` and `<summary>`, {type} mode. The icon on the right rotates, and the header is clickable across its full width and works from the keyboard."
+
+[[confused]]
+name = "disclosure"
+ru = "Один такой раскрывающийся блок сам по себе. Accordion — несколько вместе."
+en = "A single block like this on its own. An accordion is several together."
+
+[[confused]]
+name = "tabs"
+ru = "Названия стоят в ряд, и одна вкладка открыта всегда."
+en = "The names sit in a row and one tab is always open."
+
+[[confused]]
+name = "dropdown"
+ru = "Список поверх страницы. Accordion раздвигает саму страницу."
+en = "A list over the page. An accordion pushes the page itself apart."
+
+[demo]
+html = '''
+<div class="box">
+  <details name="accordion-demo">
+    <summary data-is="header">[[Как вернуть деньги?|How do I get a refund?]]<span class="turn" data-is="icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span></summary>
+    <p data-is="panel">[[Напишите нам за 14 дней.|Write to us within 14 days.]]</p>
+  </details>
+  <details name="accordion-demo">
+    <summary>[[Где мой заказ?|Where is my order?]]<span class="turn"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span></summary>
+    <p data-is="panel">[[Номер для поиска — в письме.|The tracking number is in the email.]]</p>
+  </details>
+  <details name="accordion-demo" open>
+    <summary>[[Можно ли обменять?|Can I exchange it?]]<span class="turn"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span></summary>
+    <p data-is="panel">[[Да, на другой размер.|Yes, for another size.]]</p>
+  </details>
+</div>
+'''
+css = '''
+.box { border-radius: 10px; background: #fff; color: var(--ink); }
+details + details { border-top: 1px solid #c6cedd; }
+details:not([open]) p { display: none; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 700; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--surface); }
+summary:focus-visible { outline-color: var(--visual); outline-offset: -3px; }
+.turn { display: block; padding: 8px 0; }
+.turn svg { display: block; rotate: 90deg; }
+[open] .turn svg { rotate: -90deg; }
+p { padding: 4px 16px 16px; }
+@media (prefers-reduced-motion: no-preference) { .turn svg { transition: rotate 200ms; } }
+'''
+js = '''
+const sections = demo.querySelectorAll("details");
+return (knobs) => {
+  for (const section of sections) section.name = knobs.type === "single" ? "accordion-demo" : "";
+};
+'''

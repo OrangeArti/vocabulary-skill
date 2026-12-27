@@ -1,0 +1,136 @@
+term = "Gap"
+level = "base"
+kind = "standard"
+aliases = ["gutter"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap"]
+
+[what]
+ru = "Промежуток между соседними элементами. По внешним краям его нет, в отличие от margin у каждого элемента."
+en = "The space between neighboring items. Unlike a margin on every item, it adds nothing at the outer edges."
+
+[search]
+ru = ["расстояние между карточками", "промежуток между кнопками", "лишний отступ по краям"]
+en = ["space between cards", "extra space at the edges"]
+
+[[parts]]
+name = "column-gap"
+side = "above"
+ru = "Промежуток между колонками, по горизонтали."
+en = "The space between columns, horizontally."
+
+[[parts]]
+name = "row-gap"
+side = "above"
+ru = "Промежуток между рядами, по вертикали."
+en = "The space between rows, vertically."
+
+[[options]]
+name = "gap: 16px"
+ru = "Одинаково между рядами и колонками."
+en = "The same between rows and columns."
+
+[[options]]
+name = "gap: 24px 16px"
+ru = "Первое число — между рядами, второе — между колонками."
+en = "The first number is between rows, the second between columns."
+
+[[options]]
+name = "normal"
+ru = "Значение по умолчанию. В grid и flexbox это 0."
+en = "The default value. In grid and flexbox it equals 0."
+
+[[options]]
+name = "spacing scale"
+ru = "Готовый набор промежутков, например 4, 8, 16, 24, 32. Так отступы не выглядят случайными."
+en = "A fixed set of gaps, such as 4, 8, 16, 24, 32. It keeps spacing from looking random."
+
+[[knobs]]
+id = "column"
+ru = "Column-gap"
+en = "Column-gap"
+unit = "px"
+value = 20
+min = 4
+max = 32
+
+[[knobs]]
+id = "row"
+ru = "Row-gap"
+en = "Row-gap"
+unit = "px"
+value = 20
+min = 4
+max = 32
+
+[prompt]
+ru = "Задай расстояния между карточками через gap: {row} px между рядами и {column} px между колонками. Margin у самих карточек убери, чтобы не было лишних отступов по краям."
+en = "Set the space between cards with gap: {row} px between rows and {column} px between columns. Remove margins from the cards so there is no extra space at the edges."
+
+[[confused]]
+name = "margin"
+ru = "Отступ снаружи одного элемента. Если задать его каждому, место появится и по краям группы."
+en = "Space outside a single element. Set it on every item, and it also shows up at the edges of the group."
+
+[[confused]]
+name = "padding"
+ru = "Отступ внутри элемента, от рамки до содержимого."
+en = "Space inside an element, from the border to the content."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="box">
+    <span class="item">1</span><span class="item">2</span><span class="item">3</span>
+    <span class="item">4</span><span class="item">5</span><span class="item">6</span>
+    <span class="mark across" data-is="column-gap"></span>
+    <span class="mark down cross" data-is="row-gap"></span>
+    <span class="mark down" data-is="row-gap"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" value="gap" aria-pressed="true">gap</button>
+    <button type="button" class="btn ghost" value="margin" aria-pressed="false">margin</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.box {
+  position: relative;
+  display: grid;
+  grid-template: auto auto / repeat(3, 1fr);
+  gap: var(--row) var(--column);
+  outline: 2px solid #fff;
+  background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px);
+}
+.item { border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; line-height: 40px; text-align: center; }
+.mark { position: absolute; inset: 0; pointer-events: none; }
+.across { grid-column: 1 / 2; left: 100%; width: var(--column); }
+.down { grid-row: 1 / 2; top: 100%; height: var(--row); }
+.cross { grid-column: 2 / 3; left: 100%; width: var(--column); }
+.cross.hot { outline: none; }
+.spread { gap: 0; }
+.spread .item { margin: calc(var(--row) / 2) calc(var(--column) / 2); }
+.spread :is(.across, .cross) { left: calc(100% - var(--column) / 2); }
+.spread .down { top: calc(100% - var(--row) / 2); }
+.row { margin-top: 8px; }
+'''
+js = '''
+const box = demo.querySelector(".box");
+const note = demo.querySelector(".note");
+const buttons = demo.querySelectorAll("button");
+const choose = (way) => {
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", button.value === way);
+    button.classList.toggle("ghost", button.value !== way);
+  }
+  box.classList.toggle("spread", way === "margin");
+  if (way === "gap") kit.say(note, "Место только между элементами", "Space only between the items");
+  else kit.say(note, "Отступы появились и по краям", "Space at the outer edges too");
+};
+for (const button of buttons) button.addEventListener("click", () => choose(button.value));
+choose("gap");
+return ({ column, row }) => {
+  demo.style.setProperty("--column", column + "px");
+  demo.style.setProperty("--row", row + "px");
+};
+'''

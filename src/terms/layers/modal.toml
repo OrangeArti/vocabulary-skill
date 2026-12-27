@@ -1,0 +1,159 @@
+term = "Modal"
+level = "base"
+kind = "standard"
+aliases = ["modal dialog", "modal window", "dialog"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+]
+
+[what]
+ru = "Окно поверх страницы, которое требует внимания. Пока оно открыто, остальной страницей пользоваться нельзя."
+en = "A window on top of the page that asks for attention. While it is open, the rest of the page cannot be used."
+
+[search]
+ru = ["всплывающее окно", "попап по центру экрана", "окно с затемнением", "модалка", "модальное окно"]
+en = ["popup window in the center", "window that blocks the page", "box over a dark page"]
+
+[[parts]]
+name = "backdrop"
+ru = "Затемнение, которое закрывает страницу под окном."
+en = "The dark layer that covers the page under the window."
+
+[[parts]]
+name = "title"
+side = "above"
+ru = "Заголовок: о чём это окно."
+en = "The heading that says what the window is about."
+
+[[parts]]
+name = "close button"
+side = "above"
+ru = "Крестик. Закрывает окно без изменений, как и клавиша Escape."
+en = "The cross. Closes the window with no changes, just like the Escape key."
+
+[[parts]]
+name = "actions"
+side = "below"
+ru = "Кнопки внизу. Главную делают заметнее."
+en = "The buttons at the bottom. The main one stands out."
+
+[[options]]
+name = "width"
+ru = "Ширина, например от 400 до 800 px. На телефоне — почти во весь экран."
+en = "The width, for example 400 to 800 px. On phones it takes almost the whole screen."
+
+[[options]]
+name = "showModal()"
+ru = "Способ открыть тег `<dialog>`. Браузер сам блокирует страницу под окном и закрывает его по Escape."
+en = "The way to open a `<dialog>` tag. The browser blocks the page underneath and closes the window on Escape."
+
+[[options]]
+name = "closedby"
+ru = "Как разрешено закрыть: `any` — и нажатием мимо, `closerequest` — по Escape, `none` — только кнопкой. У `showModal()` по умолчанию `closerequest`."
+en = "How it may close: `any` allows a click outside too, `closerequest` means Escape, `none` means only a button. `showModal()` uses `closerequest` by default."
+
+[[options]]
+name = "focus trap"
+ru = "Клавиша Tab ходит только внутри окна. После закрытия фокус возвращается на кнопку, которая его открыла."
+en = "The Tab key stays inside the window. After closing, focus returns to the button that opened it."
+
+[[options]]
+name = "non-modal"
+ru = "Окно, которое не блокирует страницу. Его открывают через `show()`."
+en = "A window that does not block the page. It is opened with `show()`."
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "px"
+value = 480
+min = 400
+max = 800
+step = 20
+
+[[knobs]]
+id = "dim"
+ru = "Backdrop"
+en = "Backdrop"
+unit = "%"
+value = 60
+min = 10
+max = 90
+step = 5
+
+[prompt]
+ru = "Сделай modal на теге dialog через showModal(): ширина до {width} px, backdrop {dim}%, заголовок, крестик, снизу кнопки «Отмена» и «Создать». Закрывается по Escape и по нажатию на backdrop. Фокус возвращается на кнопку, которая открыла окно."
+en = "Build a modal with the dialog tag and showModal(): up to {width} px wide, {dim}% backdrop, a title, a close button, “Cancel” and “Create” at the bottom. Escape and a click on the backdrop close it. Focus returns to the button that opened it."
+
+[[confused]]
+name = "alert dialog"
+ru = "Короткий вопрос перед важным действием. Нажатием мимо обычно не закрывается."
+en = "A short question before an important action. A click outside usually does not close it."
+
+[[confused]]
+name = "drawer"
+ru = "Тоже поверх страницы, но выезжает от края экрана."
+en = "Also on top of the page, but it slides in from the edge of the screen."
+
+[[confused]]
+name = "popover"
+ru = "Маленькое окошко возле кнопки. Страница не затемняется и не блокируется."
+en = "A small window next to a button. The page is neither dimmed nor blocked."
+
+[demo]
+html = '''
+<div class="app">
+  <dialog open aria-labelledby="modal-title">
+    <div class="first">
+      <b id="modal-title" data-is="title">[[Новый проект|New project]]</b>
+      <button type="button" class="cross" data-is="close button"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <label class="hidden" for="modal-name">[[Название|Name]]</label>
+    <input class="field" id="modal-name" autocomplete="off">
+    <div class="last"><span class="row" data-is="actions"><button type="button" class="btn ghost">[[Отмена|Cancel]]</button><button type="button" class="btn">[[Создать|Create]]</button></span></div>
+  </dialog>
+  <span class="shade" data-is="backdrop"></span>
+  <div class="base" inert>
+    <button type="button" class="btn">[[Открыть|Open]]</button>
+    <span class="line"></span><span class="line"></span><span class="pic"></span><span class="line"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 224px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; gap: 12px; justify-items: start; padding: 16px; }
+.shade { position: absolute; inset: 0; z-index: 1; background: rgb(22 32 58 / var(--dim)); }
+dialog:not([open]) + .shade { display: none; }
+dialog { inset: 0; z-index: 2; width: var(--w); max-width: calc(100% - 24px); margin: auto auto 12px; padding: 12px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); }
+.first { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 1.125rem; }
+.cross { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; }
+.cross:hover { background: var(--surface); }
+.cross svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; }
+.last { display: flex; justify-content: flex-end; margin-top: 12px; }
+.last .btn { padding: 0 10px; }
+'''
+js = '''
+const box = demo.querySelector("dialog");
+const base = demo.querySelector(".base");
+const opener = base.querySelector("button");
+const close = () => {
+  if (!box.open) return;
+  base.inert = false;
+  box.close();
+  opener.focus();
+};
+opener.addEventListener("click", () => {
+  box.show();
+  base.inert = true;
+});
+for (const item of demo.querySelectorAll("dialog button, .shade")) item.addEventListener("click", close);
+demo.addEventListener("keydown", (event) => event.key === "Escape" && close());
+// Окно в примере уменьшено вдвое
+return (knobs) => {
+  demo.style.setProperty("--w", knobs.width / 2 + "px");
+  demo.style.setProperty("--dim", knobs.dim + "%");
+};
+'''

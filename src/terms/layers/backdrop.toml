@@ -1,0 +1,134 @@
+term = "Backdrop"
+level = "base"
+kind = "standard"
+aliases = ["scrim", "overlay"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+  "https://mui.com/material-ui/react-backdrop/",
+]
+
+[what]
+ru = "Полупрозрачный слой между страницей и открытым окном. Приглушает страницу и показывает, что она пока недоступна."
+en = "A see-through layer between the page and an open window. It dims the page and shows that you cannot use it for now."
+
+[search]
+ru = ["затемнение фона", "тёмный фон под окном", "размыть страницу под попапом", "подложка"]
+en = ["dark background behind a popup", "dim the page", "blur the page behind a window"]
+
+[[parts]]
+name = "backdrop"
+side = "above"
+ru = "Сам слой. Закрывает весь экран. В Material Design — scrim."
+en = "The layer itself. It covers the whole screen. Material Design calls it a scrim."
+
+[[parts]]
+name = "dialog"
+side = "above"
+ru = "Окно. Лежит выше backdrop, поэтому остаётся ярким."
+en = "The window. It sits above the backdrop, so it stays bright."
+
+[[parts]]
+name = "page"
+side = "below"
+ru = "Страница под слоем. Видна, но нажать на неё нельзя."
+en = "The page under the layer. You see it but cannot click it."
+
+[[options]]
+name = "opacity"
+ru = "Плотность. В Bootstrap и MUI — 50%. У `<dialog>` по умолчанию всего 10%, поэтому её часто задают сами."
+en = "Density. 50% in Bootstrap and MUI. `<dialog>` has only 10% by default, so people often set their own."
+
+[[options]]
+name = "blur"
+ru = "Размытие страницы в px: `backdrop-filter: blur(4px)`. На слабых устройствах может тормозить."
+en = "Blur of the page in px: `backdrop-filter: blur(4px)`. It can be slow on weak devices."
+
+[[options]]
+name = "::backdrop"
+ru = "Псевдоэлемент CSS. Браузер сам создаёт его под окном, открытым через `showModal()`."
+en = "A CSS pseudo-element. The browser adds it under a window opened with `showModal()`."
+
+[[options]]
+name = "click to close"
+ru = "Нажатие на слой закрывает окно. Для важных вопросов это отключают."
+en = "A click on the layer closes the window. Turned off for important questions."
+
+[[knobs]]
+id = "opacity"
+ru = "Плотность"
+en = "Opacity"
+unit = "%"
+value = 50
+min = 0
+max = 90
+step = 5
+
+[[knobs]]
+id = "blur"
+ru = "Размытие"
+en = "Blur"
+unit = "px"
+value = 2
+min = 0
+max = 12
+
+[prompt]
+ru = "Добавь под modal backdrop: чёрный {opacity}%, blur {blur} px, плавное появление за 200 ms. Нажатие на него закрывает окно, страница под ним не прокручивается."
+en = "Add a backdrop under the modal: black at {opacity}%, {blur} px blur, fading in over 200 ms. A click on it closes the window, and the page underneath does not scroll."
+
+[[confused]]
+name = "modal"
+ru = "Само окно. Backdrop — только слой под ним."
+en = "The window itself. The backdrop is only the layer under it."
+
+[[confused]]
+name = "backdrop-filter"
+ru = "Свойство CSS, которое размывает то, что за элементом. Работает и без окна."
+en = "A CSS property that blurs what is behind an element. It works without a window too."
+
+[demo]
+html = '''
+<div class="app">
+  <span class="shade" data-is="backdrop"></span>
+  <div class="box" role="dialog" aria-labelledby="backdrop-title" data-is="dialog"><b id="backdrop-title">[[Нажмите мимо|Click outside]]</b><button type="button" class="btn ghost">[[Закрыть|Close]]</button></div>
+  <div class="base">
+    <b class="big">[[Наш хлеб|Our bread]]</b>
+    <p>[[Всегда свежий|Always fresh]]</p>
+    <button type="button" class="btn">[[Открыть окно|Open the window]]</button>
+    <span class="pic" data-is="page"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 216px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; gap: 8px; justify-items: start; padding: 16px; }
+.big { font-size: 1.5rem; line-height: 1.2; }
+.pic { height: 64px; }
+.shade { position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / var(--dim)); backdrop-filter: blur(var(--blur)); }
+.box { position: absolute; inset: 0; z-index: 2; display: grid; gap: 8px; justify-items: center; width: fit-content; height: fit-content; margin: auto; padding: 12px 24px; border-radius: 12px; background: #fff; }
+.box[hidden] { display: none; }
+'''
+js = '''
+const base = demo.querySelector(".base");
+const opener = base.querySelector("button");
+const closer = demo.querySelector(".box button");
+const show = (open) => {
+  for (const layer of demo.querySelectorAll(".shade, .box")) layer.hidden = !open;
+  base.inert = open;
+};
+opener.addEventListener("click", () => {
+  show(true);
+  closer.focus();
+});
+for (const item of [closer, demo.querySelector(".shade")]) item.addEventListener("click", () => {
+  show(false);
+  opener.focus();
+});
+show(true);
+return (knobs) => {
+  demo.style.setProperty("--dim", knobs.opacity + "%");
+  demo.style.setProperty("--blur", knobs.blur + "px");
+};
+'''

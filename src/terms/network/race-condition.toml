@@ -1,0 +1,150 @@
+term = "Race condition"
+level = "advanced"
+kind = "standard"
+aliases = ["race hazard"]
+sources = ["https://react.dev/learn/you-might-not-need-an-effect", "https://react.dev/reference/react/useEffect"]
+
+[what]
+ru = "Ошибка, когда итог зависит от того, что закончится раньше. Например, старый ответ пришёл последним и затёр новый."
+en = "A bug where the result depends on what finishes first. For example, an old answer arrives last and replaces the new one."
+
+[search]
+ru = ["показывает данные не той вкладки", "при быстром переключении старые данные", "ошибка появляется через раз", "ответы приходят не по порядку"]
+en = ["shows data for the wrong tab", "old results after fast switching", "bug that happens only sometimes"]
+
+[[parts]]
+name = "request 1"
+side = "above"
+ru = "Запрос за чаем. Ушёл раньше, но сервер отвечает на него дольше."
+en = "The request for tea. It left earlier, but the server takes longer to answer it."
+
+[[parts]]
+name = "request 2"
+side = "above"
+ru = "Запрос за кофе. Его человек выбрал последним, и нужен ответ именно на него."
+en = "The request for coffee. The user chose it last, so this is the answer they need."
+
+[[parts]]
+name = "result"
+side = "below"
+ru = "То, что осталось на экране. Побеждает ответ, который пришёл последним."
+en = "What stays on screen. The answer that arrives last wins."
+
+[[options]]
+name = "ignore"
+ru = "Запомнить номер последнего запроса и пропускать ответы на прежние."
+en = "Remember the number of the latest request and skip answers to earlier ones."
+
+[[options]]
+name = "abort"
+ru = "Отменить прежний запрос через AbortController, как только ушёл новый."
+en = "Cancel the earlier request with AbortController as soon as a new one leaves."
+
+[[options]]
+name = "lock"
+ru = "Не давать начать второе действие, пока не закончилось первое. Например, выключить кнопку."
+en = "Do not let the second action start until the first is done. Disable the button, for example."
+
+[[options]]
+name = "on the server"
+ru = "Двое покупают последний товар сразу. Там спасает транзакция или блокировка строки в базе."
+en = "Two people buy the last item at once. There a transaction or a row lock in the database helps."
+
+[[knobs]]
+id = "first"
+ru = "Чай"
+en = "Tea"
+unit = "s"
+value = 2.5
+min = 0.5
+max = 3
+step = 0.5
+
+[[knobs]]
+id = "second"
+ru = "Кофе"
+en = "Coffee"
+unit = "s"
+value = 1
+min = 0.5
+max = 3
+step = 0.5
+
+[prompt]
+ru = "При быстром переключении вкладок race condition: ответ первой идёт {first} s, второй — {second} s, и на экране остаются данные не той вкладки. Отменяй прежний запрос через AbortController и показывай только ответ на последний."
+en = "Fast tab switching causes a race condition: the first tab’s answer takes {first} s, the second {second} s, and the wrong tab’s data stays on screen. Abort the earlier request with AbortController and show only the answer to the latest one."
+
+[[confused]]
+name = "slow request"
+ru = "Просто долгий ответ. Данные придут правильные, только позже."
+en = "Just a long answer. The data is right, it only comes later."
+
+[[confused]]
+name = "deadlock"
+ru = "Два действия ждут друг друга и не заканчиваются никогда."
+en = "Two actions wait for each other and never finish."
+
+[demo]
+html = '''
+<div class="lanes">
+  <span>[[Чай|Tea]]</span><div class="lane"><span class="bar" data-is="request 1"></span></div>
+  <span>[[Кофе|Coffee]]</span><div class="lane"><span class="bar" data-is="request 2"></span></div>
+</div>
+<label class="guard"><input type="checkbox"> [[Пропускать старый ответ|Skip the old answer]]</label>
+<div class="row">
+  <button type="button" class="btn ghost">[[Повторить|Replay]]</button>
+  <p class="out" data-is="result" role="status"></p>
+</div>
+'''
+css = '''
+.lanes { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; font-weight: 600; }
+.lane { height: 28px; border-radius: 6px; background: rgb(255 255 255 / 0.16); }
+.bar { display: block; height: 100%; border-radius: 6px; background: #fff; }
+.bar.skipped { background: none; border: 2px dashed #fff; }
+.guard { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+.out { flex: 1; min-width: 120px; min-height: 36px; padding: 6px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; text-align: center; }
+.out.bad { background: #ffb4a8; }
+'''
+js = '''
+const SPAN = 3.5, LATER = 0.5;
+const bars = demo.querySelectorAll(".bar");
+const guard = demo.querySelector("input");
+const out = demo.querySelector(".out");
+let ends = [0, 0];
+const show = (coffee) => {
+  out.classList.toggle("bad", !coffee);
+  if (coffee) kit.say(out, "На экране: кофе", "On screen: coffee");
+  else kit.say(out, "На экране: чай", "On screen: tea");
+};
+const teaWins = () => ends[0] > ends[1] && !guard.checked;
+const settle = () => {
+  bars[0].classList.toggle("skipped", guard.checked);
+  show(!teaWins());
+};
+guard.addEventListener("change", settle);
+kit.run(demo.querySelector("button"), async () => {
+  settle();
+  out.classList.remove("bad");
+  kit.say(out, "ждём…", "waiting…");
+  const [tea, coffee] = ends;
+  if (!kit.calm.matches) {
+    [0, LATER].forEach((start, at) => bars[at].animate(
+      [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+      { duration: (ends[at] - start) * 1000, delay: start * 1000, fill: "backwards" },
+    ));
+  }
+  await kit.wait(Math.min(tea, coffee) * 1000);
+  if (coffee <= tea) show(true);
+  else if (!guard.checked) show(false);
+  await kit.wait(Math.abs(tea - coffee) * 1000);
+  settle();
+});
+return (knobs) => {
+  ends = [knobs.first, LATER + knobs.second];
+  bars[0].style.width = (ends[0] / SPAN) * 100 + "%";
+  bars[1].style.width = (knobs.second / SPAN) * 100 + "%";
+  bars[1].style.marginLeft = (LATER / SPAN) * 100 + "%";
+  settle();
+};
+'''

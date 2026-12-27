@@ -1,0 +1,146 @@
+term = "OKLCH"
+level = "advanced"
+kind = "standard"
+aliases = ["oklch()"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch",
+  "https://www.w3.org/TR/css-color-4/#ok-lab",
+  "https://bottosson.github.io/posts/oklab/",
+]
+
+[what]
+ru = "Запись цвета тремя числами: яркость, насыщенность, оттенок. При равной яркости цвета и на глаз почти одинаково светлые."
+en = "A color written as three numbers: lightness, chroma, hue. Colors with equal lightness also look about equally light."
+
+[search]
+ru = ["как записать цвет понятно", "сделать цвет светлее, не меняя оттенок", "современный формат цвета в CSS", "одинаковая яркость разных цветов"]
+en = ["modern color format in CSS", "make a color lighter without shifting the hue"]
+
+[[parts]]
+name = "lightness"
+ru = "Яркость, `L`: 0% чёрный, 100% белый."
+en = "Lightness, `L`: 0% is black, 100% is white."
+
+[[parts]]
+name = "chroma"
+ru = "Насыщенность, `C`: 0 серый, дальше цвет всё сочнее. На деле не бывает больше 0.5."
+en = "Colorfulness, `C`: 0 is gray, higher is more vivid. In practice it stays below 0.5."
+
+[[parts]]
+name = "hue"
+ru = "Оттенок, `H`: угол на цветовом круге от 0 до 360."
+en = "Hue, `H`: an angle on the color wheel from 0 to 360."
+
+[[options]]
+name = "oklch(62% 0.17 250)"
+ru = "Синий средней яркости. Числа пишут через пробел, без запятых."
+en = "A mid-light blue. The numbers are separated by spaces, not commas."
+
+[[options]]
+name = "/ 50%"
+ru = "Прозрачность пишут через косую черту: `oklch(62% 0.17 250 / 50%)`."
+en = "Opacity goes after a slash: `oklch(62% 0.17 250 / 50%)`."
+
+[[options]]
+name = "hue angles"
+ru = "Примерно: 30 красный, 110 жёлтый, 145 зелёный, 260 синий. В HSL углы другие."
+en = "Roughly: 30 is red, 110 yellow, 145 green, 260 blue. HSL uses different angles."
+
+[[options]]
+name = "gamut"
+ru = "Не каждая тройка чисел доступна экрану. Тогда браузер покажет близкий цвет из возможных."
+en = "A screen cannot show every combination. The browser then shows a close color it can display."
+
+[[knobs]]
+id = "l"
+ru = "Яркость L"
+en = "Lightness L"
+unit = "%"
+value = 65
+min = 20
+max = 95
+
+[[knobs]]
+id = "c"
+ru = "Насыщенность C"
+en = "Chroma C"
+value = 0.15
+min = 0
+max = 0.3
+step = 0.01
+
+[[knobs]]
+id = "h"
+ru = "Оттенок H"
+en = "Hue H"
+value = 250
+min = 0
+max = 359
+
+[prompt]
+ru = "Запиши цвета в OKLCH. Основной: oklch({l}% {c} {h}). Для наведения и нажатия меняй только lightness, оттенок и chroma не трогай."
+en = "Write colors in OKLCH. The main one is oklch({l}% {c} {h}). For hover and pressed states change only the lightness; leave chroma and hue alone."
+
+[[confused]]
+name = "HSL"
+ru = "Похожая запись, но яркость там условная: жёлтый и синий с `50%` на глаз совсем разные."
+en = "A similar notation, but its lightness is nominal: yellow and blue at `50%` look very different."
+
+[[confused]]
+name = "OKLab"
+ru = "То же цветовое пространство, но вместо насыщенности и угла две оси: `a` и `b`."
+en = "The same color space with two axes, `a` and `b`, instead of chroma and hue."
+
+[[confused]]
+name = "HEX"
+ru = "Запись `#3b82f6`. Компактная, но по ней не понять, что изменится, если поправить цифру."
+en = "The `#3b82f6` notation. Compact, but you cannot tell what changing a digit will do."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="values"><b data-is="lightness"></b><b data-is="chroma"></b><b data-is="hue"></b></div>
+  <p class="big"><span></span></p>
+  <div class="strips">
+    <p>[[OKLCH: яркость равная|OKLCH: equally light]]</p>
+    <div class="strip ok"></div>
+    <p>[[HSL: яркость разная|HSL: unevenly light]]</p>
+    <div class="strip hsl"></div>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Сравнить без цвета|Compare without color]]</button>
+</div>
+'''
+css = '''
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.values b { border-radius: 8px; background: #fff; font-size: 1.25rem; line-height: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+.big { padding: 16px; border-radius: 8px; background: var(--color); text-align: center; }
+.big span { display: inline-block; padding: 0 8px; border-radius: 6px; background: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.strips p { line-height: 1.4; }
+.strip { display: flex; height: 24px; margin-bottom: 4px; border-radius: 6px; overflow: hidden; }
+.strip span { flex: 1; }
+.gray .strip { filter: grayscale(1); }
+'''
+js = '''
+const [l, c, h] = demo.querySelectorAll("b");
+const button = demo.querySelector("button");
+const cells = (selector) => {
+  const strip = demo.querySelector(selector);
+  for (let i = 0; i < 12; i++) strip.append(document.createElement("span"));
+  return [...strip.children];
+};
+const [ok, hsl] = [cells(".ok"), cells(".hsl")];
+hsl.forEach((cell, index) => { cell.style.background = "hsl(" + index * 30 + " 80% 50%)"; });
+button.addEventListener("click", () => {
+  button.setAttribute("aria-pressed", demo.firstElementChild.classList.toggle("gray"));
+});
+return (knobs) => {
+  l.textContent = knobs.l + "%";
+  c.textContent = knobs.c;
+  h.textContent = knobs.h;
+  const color = "oklch(" + knobs.l + "% " + knobs.c + " " + knobs.h + ")";
+  demo.style.setProperty("--color", color);
+  demo.querySelector(".big span").textContent = color;
+  ok.forEach((cell, index) => { cell.style.background = "oklch(" + knobs.l + "% 0.1 " + index * 30 + ")"; });
+};
+'''

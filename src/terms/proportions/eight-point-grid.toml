@@ -1,0 +1,139 @@
+term = "8-point grid"
+level = "base"
+kind = "heuristic"
+aliases = ["8pt grid", "8px grid", "eight-point grid"]
+sources = [
+  "https://m2.material.io/design/layout/spacing-methods.html",
+  "https://atlassian.design/foundations/spacing",
+  "https://designsystem.digital.gov/design-tokens/spacing-units/",
+]
+
+[what]
+ru = "Привычка брать все размеры и отступы кратными 8 px: 8, 16, 24, 32. Экран выходит ровным без подбора на глаз."
+en = "A habit of making all sizes and gaps multiples of 8 px: 8, 16, 24, 32. The screen looks even without guesswork."
+
+[search]
+ru = ["отступы кратные 8", "какие отступы ставить", "сетка 8 пикселей", "отступы вразнобой"]
+en = ["multiples of 8 spacing", "which spacing values to use", "uneven gaps"]
+
+[[parts]]
+name = "grid unit"
+ru = "Одна клетка, 8 × 8 px. Из таких шагов складывают всё остальное."
+en = "One cell, 8 × 8 px. Everything else is built from such steps."
+
+[[parts]]
+name = "padding"
+ru = "Отступ внутри карточки, от края до содержимого."
+en = "The space inside the card, from its edge to the content."
+
+[[parts]]
+name = "gap"
+ru = "Промежуток между соседними элементами."
+en = "The space between neighboring elements."
+
+[[options]]
+name = "8, 16, 24, 32, 40…"
+ru = "Основной ряд: отступы, высота кнопок, размер значков."
+en = "The main row: spacing, button height, icon size."
+
+[[options]]
+name = "4 px"
+ru = "Половина шага для мелочей: значок рядом с текстом. В Material Design так ровняют текст и значки."
+en = "Half a step for small details such as an icon next to text. Material Design aligns text and icons this way."
+
+[[options]]
+name = "1–2 px"
+ru = "Рамки и линии в сетку не входят, их толщина остаётся своей."
+en = "Borders and lines are not part of the grid and keep their own thickness."
+
+[[options]]
+name = "0.5rem"
+ru = "То же самое в rem, если базовый шрифт 16 px. Отступ растёт вместе со шрифтом."
+en = "The same step in rem when the base font is 16 px. Spacing then grows with the font."
+
+[[knobs]]
+id = "padding"
+ru = "Padding"
+en = "Padding"
+unit = "px"
+value = 16
+min = 8
+max = 32
+step = 8
+
+[[knobs]]
+id = "gap"
+ru = "Gap"
+en = "Gap"
+unit = "px"
+value = 16
+min = 8
+max = 24
+step = 8
+
+[prompt]
+ru = "Приведи все отступы и размеры к сетке 8 px: внутри карточки padding {padding} px, между элементами gap {gap} px. Для мелких деталей можно 4 px. Других значений не добавляй."
+en = "Bring all spacing and sizes to an 8 px grid: card padding {padding} px, gap between elements {gap} px. Small details may use 4 px. Do not add other values."
+
+[[confused]]
+name = "column grid"
+ru = "Колонки на всю страницу. 8-point grid про шаг размеров внутри них."
+en = "Columns across the page. The 8-point grid is about the step of sizes inside them."
+
+[[confused]]
+name = "spacing scale"
+ru = "Короткий список разрешённых отступов с именами. Часто он как раз кратен 8."
+en = "A short list of allowed gaps with names. It is often based on 8."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="sheet">
+    <div class="person">
+      <span class="face"></span>
+      <span class="space" data-is="gap"></span>
+      <p><b>[[Анна Ким|Anna Kim]]</b><br>[[Дизайнер|Designer]]</p>
+    </div>
+    <span class="photo"></span>
+    <span class="cta">[[Написать|Message]]</span>
+    <span class="space edge" data-is="padding"></span>
+    <span class="unit" data-is="grid unit"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" aria-pressed="false">[[Сбить сетку|Break the grid]]</button>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.sheet { --p: var(--padding); --g: var(--gap); --s: 40px; position: relative; display: grid; gap: var(--g); padding: var(--p); border-radius: 8px; background: #fff; color: var(--ink); transition: 0.2s; }
+.off .sheet { --p: calc(var(--padding) + 3px); --g: calc(var(--gap) - 3px); --s: 45px; }
+.sheet::after { content: ""; position: absolute; inset: 0; border-radius: 8px; background: repeating-linear-gradient(90deg, transparent 0 7px, rgb(168 39 28 / 0.28) 7px 8px), repeating-linear-gradient(transparent 0 7px, rgb(168 39 28 / 0.28) 7px 8px); pointer-events: none; }
+.person { display: flex; }
+.person p { line-height: 20px; }
+.face { flex: none; width: var(--s); height: var(--s); border-radius: 50%; background: #56658c; }
+.space { flex: none; width: var(--g); background: #ffc9c2; }
+.edge { position: absolute; left: 0; top: var(--p); width: var(--p); height: var(--s); }
+.photo { height: var(--s); border-radius: 8px; background: #c3cee6; }
+.cta { height: var(--s); border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; line-height: var(--s); text-align: center; }
+.unit { position: absolute; right: 16px; top: 16px; width: 8px; height: 8px; background: var(--plate); }
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+let off = false, padding = 0;
+const draw = () => {
+  demo.firstElementChild.classList.toggle("off", off);
+  button.setAttribute("aria-pressed", off);
+  if (off) kit.say(note, "padding " + (padding + 3) + " мимо сетки", "padding " + (padding + 3) + " is off grid");
+  else kit.say(note, "padding " + padding + " = " + padding / 8 + " × 8");
+};
+button.addEventListener("click", () => { off = !off; draw(); });
+return (knobs) => {
+  padding = knobs.padding;
+  demo.style.setProperty("--padding", knobs.padding + "px");
+  demo.style.setProperty("--gap", knobs.gap + "px");
+  draw();
+};
+'''

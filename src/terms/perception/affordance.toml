@@ -1,0 +1,107 @@
+term = "Affordance"
+level = "advanced"
+kind = "standard"
+aliases = ["perceived affordance"]
+sources = [
+  "https://ixdf.org/literature/topics/affordances",
+  "https://jnd.org/signifiers-not-affordances/",
+]
+
+[what]
+ru = "То, что с вещью можно сделать. В интерфейсе это должно быть видно: на кнопку хочется нажать."
+en = "What you can do with a thing. In an interface it has to show: a button looks like something you can press."
+
+[search]
+ru = ["непонятно, что можно нажать", "не похоже на кнопку", "выглядит как кнопка, но не нажимается"]
+en = ["cannot tell what is clickable", "does not look like a button", "looks clickable but is not"]
+
+[[parts]]
+name = "signifier"
+side = "above"
+ru = "Видимая подсказка, что сюда можно нажать: рамка, тень, цвет, подчёркивание."
+en = "A visible hint that you can press here: a border, shadow, color or underline."
+
+[[parts]]
+name = "false affordance"
+side = "above"
+ru = "Обман: похоже на кнопку, но ничего не происходит."
+en = "A false promise: it looks like a button but nothing happens."
+
+[[parts]]
+name = "no signifier"
+side = "above"
+ru = "Нажать можно, но по виду этого не понять."
+en = "You can press it, but nothing tells you so."
+
+[[options]]
+name = "shape, shadow"
+ru = "Рамка, заливка или лёгкая тень говорят «это кнопка»."
+en = "A border, a fill or a light shadow say “this is a button”."
+
+[[options]]
+name = "underline"
+ru = "Самый понятный знак ссылки внутри текста."
+en = "The clearest sign of a link inside text."
+
+[[options]]
+name = "cursor, hover"
+ru = "Курсор-рука и изменение при наведении. На телефоне их нет, поэтому одних мало."
+en = "The hand cursor and a hover change. Phones have neither, so they are not enough alone."
+
+[[options]]
+name = "drag handle"
+ru = "Точки или полоски на краю подсказывают, что элемент можно перетащить."
+en = "Dots or lines on the edge hint that an item can be dragged."
+
+[prompt]
+ru = "Проверь signifiers на этой странице: всё, что нажимается, должно выглядеть нажимаемым и без наведения, а всё остальное не должно быть похоже на кнопку. Ссылки в тексте подчеркни."
+en = "Check the signifiers on this page: everything clickable must look clickable even without hover, and nothing else should look like a button. Underline links inside text."
+
+[[confused]]
+name = "signifier"
+ru = "Affordance — сама возможность, signifier — её видимый признак. В разговоре о дизайне оба часто называют affordance."
+en = "Affordance is the possibility itself, signifier is its visible sign. In design talk both are often called affordance."
+
+[[confused]]
+name = "feedback"
+ru = "Ответ после нажатия. Signifier подсказывает до него."
+en = "The response after a press. A signifier gives a hint before it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel three">
+    <button type="button" class="thing solid" data-is="signifier">[[Готово|Done]]</button>
+    <span class="thing solid" data-is="false affordance">[[Готово|Done]]</span>
+    <button type="button" class="thing" data-is="no signifier">[[Готово|Done]]</button>
+  </div>
+  <p class="note" role="status">[[Нажмите на каждое слово|Press each word]]</p>
+  <button type="button" class="btn ghost honest" aria-pressed="false">[[Честный вид|Honest look]]</button>
+</div>
+'''
+css = '''
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 24px 8px; }
+.thing { display: grid; place-items: center; min-height: 44px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: default; user-select: none; }
+.thing.solid { border-color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); font-weight: 700; }
+button.solid:active { translate: 0 3px; box-shadow: none; }
+.note { display: grid; place-items: center; min-height: 48px; text-align: center; }
+.honest { justify-self: center; }
+'''
+js = '''
+const [real, fake, plain] = demo.querySelectorAll(".thing");
+const note = demo.querySelector(".note");
+const honest = demo.querySelector(".honest");
+real.addEventListener("click", () => kit.say(note, "Сработало, как и обещал вид", "It worked, just as it looked"));
+fake.addEventListener("click", () => kit.say(note, "Ничего не произошло", "Nothing happened"));
+plain.addEventListener("click", () => {
+  if (plain.matches(".solid")) kit.say(note, "Сработало, и это было видно", "It worked, and you could tell");
+  else kit.say(note, "Сработало! Но кто бы догадался", "It worked! But who would guess");
+});
+honest.addEventListener("click", () => {
+  const on = plain.classList.toggle("solid");
+  fake.classList.toggle("solid", !on);
+  honest.setAttribute("aria-pressed", on);
+  if (on) kit.say(note, "Теперь вид говорит правду", "Now the look tells the truth");
+  else kit.say(note, "Нажмите на каждое слово", "Press each word");
+});
+'''

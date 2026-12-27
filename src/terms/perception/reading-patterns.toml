@@ -1,0 +1,134 @@
+term = "Reading patterns"
+level = "advanced"
+kind = "heuristic"
+aliases = ["scanning patterns"]
+sources = [
+  "https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/",
+  "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+]
+
+[what]
+ru = "Как взгляд идёт по странице. Текст в интернете чаще просматривают, чем читают, и заголовки решают, что заметят."
+en = "How eyes move across a page. Web text is scanned more often than read, and headings decide what gets noticed."
+
+[search]
+ru = ["как люди читают страницу", "никто не читает текст", "куда смотрят глаза", "F-паттерн"]
+en = ["how people read a page", "nobody reads my text", "where people look", "F-shaped pattern"]
+
+[[parts]]
+name = "fixations"
+side = "above"
+ru = "Места, где взгляд остановился. Только здесь человек действительно читает."
+en = "Spots where the eyes stopped. Only here does a person really read."
+
+[[parts]]
+name = "heading"
+side = "below"
+ru = "Заголовок. По нему решают, читать ли дальше."
+en = "A heading. People use it to decide whether to read on."
+
+[[parts]]
+name = "body text"
+side = "below"
+ru = "Основной текст. Чем ниже, тем меньше его видят."
+en = "Body text. The lower it sits, the fewer people see it."
+
+[[options]]
+name = "F-pattern"
+ru = "Первые строки читают целиком, дальше скользят вдоль левого края. Так бывает со сплошным текстом, и это плохо: важное пропускают."
+en = "The first lines are read in full, then the eyes slide down the left side. It happens with a wall of text and it is bad: people miss important things."
+
+[[options]]
+name = "layer-cake"
+ru = "Смотрят только на заголовки, пока не найдут нужный. Получается, когда заголовки понятные."
+en = "People look only at headings until they find the right one. It happens when headings are clear."
+
+[[options]]
+name = "spotted"
+ru = "Выхватывают отдельные слова: ссылки, числа, жирный текст."
+en = "People pick out single words: links, numbers, bold text."
+
+[[options]]
+name = "commitment"
+ru = "Читают почти всё подряд. Нужен сильный интерес."
+en = "People read almost everything. It takes strong interest."
+
+[[knobs]]
+id = "pattern"
+ru = "Как смотрят"
+en = "Pattern"
+choices = ["F-pattern", "layer-cake", "spotted", "commitment"]
+
+[prompt]
+ru = "Проверь, поймут ли статью, если её просматривают так: {pattern}. Главное поставь в первые два абзаца, каждому блоку дай понятный подзаголовок, важные слова ставь в начало строк, перечисления оформи списком."
+en = "Check that the article still makes sense to people who scan it this way: {pattern}. Put key points in the first two paragraphs, give every block a clear subheading, start lines with the important words and turn enumerations into lists."
+
+[[confused]]
+name = "visual hierarchy"
+ru = "То, как расставлены размеры и акценты. Она направляет взгляд, а pattern описывает его путь."
+en = "How sizes and accents are arranged. Hierarchy guides the eyes, a pattern describes their path."
+
+[[confused]]
+name = "zigzag pattern"
+ru = "Встречается там, где картинки и текст чередуются слева и справа."
+en = "Seen where images and text alternate left and right."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel text">
+    <span class="spot" data-is="fixations"></span>
+    <span class="spot head-row" data-is="heading"></span>
+    <span class="spot last-row" data-is="body text"></span>
+  </div>
+  <button type="button" class="btn ghost">[[Повторить|Replay]]</button>
+</div>
+'''
+css = '''
+.text { display: grid; grid-template-rows: repeat(9, auto); gap: 10px; }
+.strip { position: relative; grid-column: 1; height: 7px; border-radius: 4px; background: #c6cedd; }
+.strip.big { width: 46%; height: 13px; background: #8d99b5; }
+.strip.big + .strip + .strip + .big { margin-top: 6px; }
+.seen { position: absolute; height: 100%; border-radius: 4px; background: var(--plate); transform-origin: left; }
+.spot { grid-area: 1 / 1; width: 46%; z-index: 1; margin: -2px; border-radius: 4px; }
+.head-row { grid-row: 7; margin-top: 4px; }
+/* Справа, чтобы выноска не слилась с выноской заголовка; кнопка между ними */
+.last-row { grid-row: 9; justify-self: end; }
+.btn { justify-self: center; }
+'''
+js = '''
+// Номер строки: где на ней остановился взгляд, в процентах
+const patterns = {
+  "F-pattern": [[0, 100], [0, 100], [0, 82], [0, 90], [0, 58], [0, 22], [0, 50], [0, 14], [0, 9]],
+  "layer-cake": [[0, 100], 0, 0, [0, 100], 0, 0, [0, 100], 0, 0],
+  spotted: [[0, 100], [32, 50], [68, 86], 0, [8, 24], [54, 76], 0, [38, 52], [4, 20]],
+  commitment: Array(9).fill([0, 100]),
+};
+const text = demo.querySelector(".text");
+const strips = Array.from({ length: 9 }, (_, row) => {
+  const strip = document.createElement("span");
+  strip.className = row % 3 ? "strip" : "strip big";
+  strip.style.gridRow = row + 1;
+  return strip;
+});
+text.append(...strips);
+let current = "F-pattern";
+function draw(play) {
+  strips.forEach((strip, row) => {
+    const range = patterns[current][row];
+    const seen = document.createElement("span");
+    if (range) {
+      seen.className = "seen";
+      seen.style.left = range[0] + "%";
+      seen.style.width = range[1] - range[0] + "%";
+    }
+    strip.replaceChildren(seen);
+    if (play && !kit.calm.matches) seen.animate([{ scale: "0 1" }, { scale: "1 1" }], { duration: 300, delay: row * 300, fill: "backwards" });
+  });
+}
+demo.querySelector("button").addEventListener("click", () => draw(true));
+return ({ pattern }) => {
+  current = pattern;
+  draw(false);
+};
+'''

@@ -1,0 +1,120 @@
+term = "Pressed"
+level = "base"
+kind = "standard"
+aliases = ["active state", "pressed state"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed",
+]
+
+[what]
+ru = "Вид кнопки, пока её держат нажатой. Кнопка словно продавливается и отвечает: нажатие принято."
+en = "How a button looks while it is held down. It seems to sink in and answers: got it."
+
+[search]
+ru = ["кнопка продавливается", "вид кнопки в момент нажатия", "кнопка уменьшается при клике"]
+en = ["button sinks when clicked", "button shrinks on tap"]
+
+[[parts]]
+name = "default state"
+ru = "Обычный вид: кнопку не трогают."
+en = "The normal look: nobody touches the button."
+
+[[parts]]
+name = "pressed state"
+ru = "Вид, пока держат: темнее, ниже или чуть меньше."
+en = "The look while held: darker, lower or slightly smaller."
+
+[[options]]
+name = ":active"
+ru = "Так это состояние пишут в CSS."
+en = "This is how the state is written in CSS."
+
+[[options]]
+name = "scale"
+ru = "Кнопка чуть сжимается: `scale: 0.97`. Часто от 0.95 до 0.98."
+en = "The button shrinks a little: `scale: 0.97`. Often 0.95 to 0.98."
+
+[[options]]
+name = "translate"
+ru = "Кнопка сдвигается вниз на 1–2 px, будто клавиша."
+en = "The button moves down 1 or 2 px, like a key."
+
+[[options]]
+name = "ripple"
+ru = "Круг, который расходится от пальца. Приём из Material Design."
+en = "A circle that spreads from the finger. Comes from Material Design."
+
+[[options]]
+name = "click"
+ru = "Действие обычно срабатывает, когда кнопку отпустили, а не когда нажали."
+en = "The action usually fires when the button is released, not when it goes down."
+
+[[knobs]]
+id = "scale"
+ru = "Сжатие"
+en = "Scale"
+value = 0.94
+min = 0.8
+max = 1
+step = 0.01
+
+[[knobs]]
+id = "depth"
+ru = "Глубина"
+en = "Depth"
+unit = "px"
+value = 6
+min = 0
+max = 12
+
+[prompt]
+ru = "Добавь кнопкам pressed state через :active: scale {scale} и сдвиг вниз {depth} px. Нажатие мгновенное, возврат за 100 ms. Работает и от клавиши Space. При prefers-reduced-motion меняй только цвет."
+en = "Give the buttons a pressed state with :active: scale {scale} and {depth} px down. Going down is instant, coming back takes 100 ms. It works with the Space key too. With prefers-reduced-motion change only the color."
+
+[[confused]]
+name = "toggle button"
+ru = "Кнопка, которая остаётся нажатой, как Bold в редакторе. Это `aria-pressed`, а не `:active`."
+en = "A button that stays down, like Bold in an editor. That is `aria-pressed`, not `:active`."
+
+[[confused]]
+name = "hover"
+ru = "Курсор над кнопкой, но её ещё не нажали."
+en = "The cursor is over the button but nothing is pressed yet."
+
+[[confused]]
+name = "disabled"
+ru = "Кнопка бледная и не отвечает на нажатие."
+en = "The button is pale and does not answer a press."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair" aria-hidden="true">
+    <span class="slot" data-is="default state"><span class="key">[[Купить|Buy]]</span></span>
+    <span class="slot" data-is="pressed state"><span class="key down">[[Купить|Buy]]</span></span>
+  </div>
+  <button type="button" class="key">[[Нажмите и подержите|Press and hold]]</button>
+  <p class="note" role="status">[[Сработало: 0|Fired: 0]]</p>
+</div>
+'''
+css = '''
+.col { justify-items: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; margin-bottom: 12px; }
+.slot { border-radius: 10px; }
+.key { display: grid; place-items: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #fff; box-shadow: 0 var(--depth) 0 #8da2ea; color: var(--ink); font-weight: 700; user-select: none; touch-action: manipulation; transition: scale 100ms, translate 100ms, box-shadow 100ms; }
+.key:active, .down { scale: var(--scale); translate: 0 var(--depth); background: #c9d3f5; box-shadow: 0 0 0 #8da2ea; transition: none; }
+.note { margin-top: 12px; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+let fired = 0;
+demo.querySelector("button").addEventListener("click", () => {
+  fired++;
+  kit.say(note, "Сработало: " + fired, "Fired: " + fired);
+});
+return (knobs) => {
+  demo.style.setProperty("--scale", knobs.scale);
+  demo.style.setProperty("--depth", knobs.depth + "px");
+};
+'''

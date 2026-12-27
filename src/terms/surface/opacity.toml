@@ -1,0 +1,94 @@
+term = "Opacity"
+level = "base"
+kind = "standard"
+aliases = ["transparency"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/alpha-value",
+]
+
+[what]
+ru = "Насколько элемент непрозрачный. `1` — плотный, `0` — невидимый, посередине просвечивает."
+en = "How solid an element is. `1` is solid, `0` is invisible, and anything between is see-through."
+
+[search]
+ru = ["сделать полупрозрачным", "прозрачность блока", "фон просвечивает, а текст нет"]
+en = ["make it see-through", "fade an element", "transparent background but solid text"]
+
+[[parts]]
+name = "opacity"
+ru = "Делает прозрачным весь элемент: фон, текст, картинки внутри."
+en = "Fades the whole element: the background, the text, the pictures inside."
+
+[[parts]]
+name = "alpha"
+ru = "Прозрачность одного цвета, здесь — фона. Текст остаётся плотным."
+en = "The transparency of a single color, here the background. The text stays solid."
+
+[[options]]
+name = "0 to 1"
+ru = "Записывают числом от `0` до `1` или в процентах: `0.5` и `50%` — одно и то же."
+en = "Written as a number from `0` to `1` or in percent: `0.5` and `50%` are the same."
+
+[[options]]
+name = "rgb( / alpha)"
+ru = "Прозрачность только у цвета: `background: rgb(255 255 255 / 50%)`. Берите для фона под текстом."
+en = "Transparency of one color: `background: rgb(255 255 255 / 50%)`. Use it for a background under text."
+
+[[options]]
+name = "opacity: 0"
+ru = "Элемент не виден, но он на месте: занимает место и ловит нажатия. Чтобы убрать совсем, нужно `display: none`."
+en = "The element is invisible but still there: it takes up space and catches clicks. To remove it, use `display: none`."
+
+[[options]]
+name = "disabled"
+ru = "Неактивную кнопку часто делают бледной, например `0.5`. Проверьте, что надпись ещё можно прочитать."
+en = "A disabled button is often faded, for example `0.5`. Check that the label can still be read."
+
+[[knobs]]
+id = "opacity"
+ru = "Непрозрачность"
+en = "Opacity"
+unit = "%"
+value = 45
+min = 0
+max = 100
+step = 5
+
+[prompt]
+ru = "Сделай фон панели полупрозрачным: белый с alpha {opacity}%. Не ставь opacity на всю панель: текст и иконки должны остаться плотными. Проверь контраст текста."
+en = "Make the panel background see-through: white at {opacity}% alpha. Do not put opacity on the whole panel: text and icons must stay solid. Check the text contrast."
+
+[[confused]]
+name = "visibility"
+ru = "`visibility: hidden` прячет элемент и отключает нажатия, но место за ним остаётся."
+en = "`visibility: hidden` hides an element and turns off clicks, but its place stays empty."
+
+[[confused]]
+name = "blur"
+ru = "Размытие. Прозрачное показывает фон чётко, размытое — мутно."
+en = "Softening. Transparent shows the background sharply, blurred shows it softly."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="scene">
+  <button type="button" class="box whole" data-is="opacity">[[Бледнеет всё|All fades]]</button>
+  <div class="box" data-is="alpha">[[Бледнеет фон|Background fades]]</div>
+</div>
+<p class="note" role="status">[[Уберите до 0 и нажмите на левый блок|Go down to 0 and press the left box]]</p>
+'''
+css = '''
+.scene { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px 12px; border-radius: 10px; background: repeating-linear-gradient(135deg, #9db1f5 0 14px, #dfe5f3 14px 28px); }
+.box { display: grid; place-items: center; min-width: 0; height: 96px; padding: 8px; border: 0; border-radius: 10px; background: rgb(255 255 255 / var(--opacity)); font-weight: 700; line-height: 1.25; text-align: center; }
+.whole { background: #fff; opacity: var(--opacity); }
+.note { min-height: 48px; margin-top: 12px; }
+'''
+js = '''
+let count = 0;
+demo.querySelector("button").addEventListener("click", () => {
+  count++;
+  kit.say(demo.querySelector(".note"), "Нажатий: " + count + ". Работает, даже когда не видно", "Clicks: " + count + ". It works even when invisible");
+});
+return (knobs) => demo.style.setProperty("--opacity", knobs.opacity + "%");
+'''

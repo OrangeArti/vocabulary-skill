@@ -1,0 +1,129 @@
+term = "Blur"
+level = "base"
+kind = "standard"
+aliases = ["background blur", "backdrop blur", "frosted glass"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur",
+]
+
+[what]
+ru = "Размытие. Можно размыть сам элемент или то, что за ним: тогда получается матовое стекло."
+en = "Softening the picture. You can blur an element itself or what is behind it, which gives frosted glass."
+
+[search]
+ru = ["размытый фон", "матовое стекло", "полупрозрачная шапка с размытием", "сделать фон мутным"]
+en = ["blurry background", "frosted glass panel", "see-through header"]
+
+[[parts]]
+name = "backdrop"
+ru = "То, что лежит за панелью. При `backdrop-filter` размывается только его часть под панелью."
+en = "What lies behind the panel. With `backdrop-filter` only the part under the panel gets blurred."
+
+[[parts]]
+name = "panel"
+side = "above"
+ru = "Панель с полупрозрачным фоном. Если фон плотный, размытия за ним не видно."
+en = "A panel with a see-through fill. If the fill is solid, you cannot see the blur behind it."
+
+[[options]]
+name = "backdrop-filter"
+ru = "Размывает то, что позади элемента: `backdrop-filter: blur(8px)`. Текст на панели остаётся чётким."
+en = "Blurs what is behind the element: `backdrop-filter: blur(8px)`. Text on the panel stays sharp."
+
+[[options]]
+name = "filter"
+ru = "Размывает сам элемент вместе с текстом и картинками внутри: `filter: blur(8px)`."
+en = "Blurs the element itself, with the text and pictures inside it: `filter: blur(8px)`."
+
+[[options]]
+name = "radius"
+ru = "Сила размытия в px. 0 — чётко. Чем больше, тем труднее узнать, что было на картинке."
+en = "Blur strength in px. 0 is sharp. The larger it is, the harder it gets to tell what was there."
+
+[[options]]
+name = "fill opacity"
+ru = "Плотность фона панели. Чем она выше, тем легче читать текст."
+en = "How solid the panel fill is. The higher it is, the easier the text is to read."
+
+[[knobs]]
+id = "radius"
+ru = "Radius"
+en = "Radius"
+unit = "px"
+value = 6
+min = 0
+max = 24
+
+[[knobs]]
+id = "fill"
+ru = "Плотность панели"
+en = "Panel fill"
+unit = "%"
+value = 35
+min = 0
+max = 100
+step = 5
+
+[prompt]
+ru = "Сделай шапку как матовое стекло: backdrop-filter: blur({radius}px), белый фон с непрозрачностью {fill}%, тонкая светлая рамка. Текст поверх должен читаться на любом фоне, контраст не ниже 4.5:1."
+en = "Make the header look like frosted glass: backdrop-filter: blur({radius}px), a white fill at {fill}% opacity, a thin light border. Text on it must be readable over any background, contrast at least 4.5:1."
+
+[[confused]]
+name = "opacity"
+ru = "Прозрачность: видно, что позади, но без размытия."
+en = "Transparency: you see what is behind, but it stays sharp."
+
+[[confused]]
+name = "glassmorphism"
+ru = "Стиль интерфейса, который построен на таких стеклянных панелях."
+en = "An interface style built on such glass panels."
+
+[[confused]]
+name = "blur-radius"
+ru = "Размытие края у тени. К картинке и фону отношения не имеет."
+en = "The softness of a shadow’s edge. It does not touch pictures or backgrounds."
+
+[demo]
+html = '''
+<div class="scene" data-mode="backdrop-filter">
+  <div class="behind" data-is="backdrop"><b>[[Лето у моря|Summer sea]]</b></div>
+  <div class="glass" data-is="panel">[[Текст на панели|Text on a panel]]</div>
+</div>
+<div class="row">
+  <button type="button" class="btn" aria-pressed="true">backdrop-filter</button>
+  <button type="button" class="btn" aria-pressed="false">filter</button>
+</div>
+'''
+css = '''
+.scene { position: relative; height: 148px; overflow: hidden; border-radius: 10px; color: var(--ink); }
+.behind {
+  position: absolute;
+  inset: 0;
+  padding: 10px 16px;
+  background:
+    radial-gradient(circle at 82% 30%, #ff8a5c 0 26px, transparent 27px),
+    repeating-linear-gradient(90deg, #4fc3d9 0 18px, #a8ecf5 18px 36px) 0 100% / 100% 45% no-repeat,
+    #ffe9b0;
+}
+.behind b { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+.glass { position: absolute; left: 22%; right: 8%; top: 36px; bottom: 24px; display: grid; place-items: center; border: 1px solid #fff; border-radius: 10px; background: rgb(255 255 255 / var(--fill)); font-weight: 600; text-align: center; }
+[data-mode="backdrop-filter"] .glass { backdrop-filter: blur(var(--radius)); }
+[data-mode="filter"] .behind { filter: blur(var(--radius)); }
+.row { margin-top: 12px; }
+.btn { padding: 0 10px; font-size: 0.875rem; }
+.btn[aria-pressed="false"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    demo.querySelector(".scene").dataset.mode = button.textContent;
+    for (const other of buttons) other.setAttribute("aria-pressed", other === button);
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--radius", knobs.radius + "px");
+  demo.style.setProperty("--fill", knobs.fill + "%");
+};
+'''

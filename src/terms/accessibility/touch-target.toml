@@ -1,0 +1,144 @@
+term = "Touch target"
+level = "base"
+kind = "standard"
+aliases = ["tap target", "target size", "hit area"]
+sources = [
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+  "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+  "https://support.google.com/accessibility/android/answer/7101858",
+]
+
+[what]
+ru = "Область, которая откликается на палец. Она может быть больше самой иконки, чтобы не промахиваться."
+en = "The area that reacts to a finger. It can be larger than the icon itself so that people do not miss."
+
+[search]
+ru = ["трудно попасть пальцем по кнопке", "увеличить область нажатия", "маленький крестик, не попасть", "зона клика"]
+en = ["hard to tap the button", "make the clickable area bigger", "tiny close icon"]
+
+[[parts]]
+name = "target area"
+ru = "Всё, что откликается на нажатие. На готовом сайте её границ не видно."
+en = "Everything that reacts to a tap. On a real site its edges are invisible."
+
+[[parts]]
+name = "icon"
+ru = "То, что видно. Может быть меньше области нажатия."
+en = "What people see. It can be smaller than the target."
+
+[[parts]]
+name = "gap"
+side = "below"
+ru = "Расстояние между соседними областями, чтобы не нажать чужую кнопку."
+en = "The distance between neighboring targets, so you do not press the wrong one."
+
+[[options]]
+name = "24 × 24 px"
+ru = "Минимум WCAG 2.2, уровень AA. Меньше можно, если вокруг достаточно места."
+en = "The WCAG 2.2 minimum, level AA. Smaller is allowed if there is enough space around."
+
+[[options]]
+name = "44 × 44 px"
+ru = "Строгий уровень WCAG, AAA. У Apple тот же размер в pt — обычный для кнопок в iOS."
+en = "The strict WCAG level, AAA. Apple uses the same number in pt as the default for iOS controls."
+
+[[options]]
+name = "48 × 48 dp"
+ru = "Рекомендация для Android, с промежутком от 8 dp."
+en = "The Android recommendation, with a gap of 8 dp or more."
+
+[[options]]
+name = "padding"
+ru = "Самый простой способ увеличить область: отступ внутри кнопки, а не вокруг неё."
+en = "The simplest way to grow the target: space inside the button, not around it."
+
+[[knobs]]
+id = "target"
+ru = "Область нажатия"
+en = "Target size"
+unit = "px"
+value = 44
+min = 16
+max = 64
+step = 4
+
+[[knobs]]
+id = "icon"
+ru = "Иконка"
+en = "Icon"
+unit = "px"
+value = 20
+min = 12
+max = 40
+step = 2
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 16
+min = 4
+max = 40
+step = 4
+
+[prompt]
+ru = "Сделай область нажатия у кнопок-иконок не меньше {target} × {target} px за счёт padding, сами иконки оставь {icon} px. Между соседними кнопками должно быть {gap} px."
+en = "Make the touch target of icon buttons at least {target} × {target} px using padding and keep the icons at {icon} px. Leave {gap} px between neighboring buttons."
+
+[[confused]]
+name = "margin"
+ru = "Отступ снаружи кнопки. Он раздвигает кнопки, но на нажатие не откликается."
+en = "Space outside the button. It pushes buttons apart but does not react to taps."
+
+[[confused]]
+name = "button size"
+ru = "Видимый размер. Область нажатия бывает больше него, и важна именно она."
+en = "The visible size. The target can be larger, and the target is what counts."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel pad">
+    <button type="button" class="hit" data-is="target area"><span class="hidden">[[Нравится|Like]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 18S1.500 12.500 1.500 7A4.500 4.500 0 0 1 10 5a4.500 4.500 0 0 1 8.500 2c0 5.500-8.500 11-8.500 11z"/></svg></button>
+    <span class="gap" data-is="gap"></span>
+    <button type="button" class="hit"><span class="hidden">[[Удалить|Delete]]</span><svg data-is="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="m4 4 12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div class="score" role="status"><p>[[Попали|Hits]]: <b>0</b></p><p>[[Мимо|Misses]]: <b>0</b></p></div>
+</div>
+'''
+css = '''
+.pad { position: relative; display: flex; align-items: center; justify-content: center; height: 128px; overflow: hidden; cursor: crosshair; }
+.hit { flex: none; display: grid; place-items: center; width: var(--target); height: var(--target); padding: 0; border: 2px dashed var(--plate); border-radius: 6px; background: #efdff3; color: var(--ink); }
+/* Крупная иконка вылезает за область, но нажатий не ловит */
+.hit svg { width: var(--icon); height: var(--icon); pointer-events: none; }
+.gap { flex: none; width: var(--gap); height: 4px; background: var(--border); }
+.score { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-weight: 600; }
+.score b { font-weight: 700; }
+.score p + p { text-align: right; }
+.dot { position: absolute; width: 28px; height: 28px; margin: -14px; border: 3px solid; border-radius: 50%; pointer-events: none; }
+.dot.yes { border-color: #0a5a46; }
+.dot.no { border-color: #a8271c; }
+'''
+js = '''
+const pad = demo.querySelector(".pad");
+const [hits, misses] = demo.querySelectorAll(".score b");
+pad.addEventListener("click", (event) => {
+  const hit = event.target.closest(".hit");
+  const count = hit ? hits : misses;
+  count.textContent = Number(count.textContent) + 1;
+  pad.querySelector(".dot")?.remove();
+  // У нажатия с клавиатуры нет места на экране
+  if (!event.detail) return;
+  const box = pad.getBoundingClientRect();
+  const dot = document.createElement("span");
+  dot.className = "dot " + (hit ? "yes" : "no");
+  dot.style.left = event.clientX - box.left + "px";
+  dot.style.top = event.clientY - box.top + "px";
+  pad.append(dot);
+});
+return (knobs) => {
+  for (const [name, value] of Object.entries(knobs)) demo.style.setProperty("--" + name, value + "px");
+};
+'''

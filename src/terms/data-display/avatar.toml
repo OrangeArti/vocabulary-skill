@@ -1,0 +1,137 @@
+term = "Avatar"
+level = "base"
+kind = "standard"
+aliases = ["userpic", "profile picture"]
+sources = [
+  "https://www.radix-ui.com/primitives/docs/components/avatar",
+  "https://mui.com/material-ui/react-avatar/",
+]
+
+[what]
+ru = "Маленькая картинка, которая обозначает человека или компанию. Если фото нет, вместо него показывают инициалы."
+en = "A small picture that stands for a person or a company. With no photo, it shows initials instead."
+
+[search]
+ru = ["кружок с фото пользователя", "буквы вместо фото", "аватарка в углу"]
+en = ["round user photo", "initials in a circle", "profile circle"]
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Фото или рисунок, обрезанный по форме."
+en = "A photo or a drawing cropped to the shape."
+
+[[parts]]
+name = "status"
+side = "above"
+ru = "Точка на краю: в сети, занят, отошёл."
+en = "A dot on the edge: online, busy, away."
+
+[[parts]]
+name = "fallback"
+side = "above"
+ru = "Замена, если фото нет или оно не загрузилось: инициалы или силуэт."
+en = "The replacement when there is no photo or it failed to load: initials or a silhouette."
+
+[[parts]]
+name = "group"
+side = "above"
+ru = "Стопка: несколько человек внахлёст и число остальных."
+en = "A stack: several people overlapping, plus the number of the rest."
+
+[[options]]
+name = "size"
+ru = "Размер в px, часто от 24 до 64."
+en = "Size in px, often 24 to 64."
+
+[[options]]
+name = "circular"
+ru = "Круг. Обычно для людей."
+en = "A circle. Usually for people."
+
+[[options]]
+name = "rounded, square"
+ru = "Скруглённый или прямой квадрат. Часто для компаний и проектов."
+en = "A rounded or plain square. Often for companies and projects."
+
+[[options]]
+name = "max"
+ru = "Сколько показать в группе. Остальные становятся `+3`."
+en = "How many to show in a group. The rest turn into `+3`."
+
+[[options]]
+name = "object-fit: cover"
+ru = "Чтобы фото заполняло форму и не сплющивалось."
+en = "Makes the photo fill the shape without squashing."
+
+[[options]]
+name = "alt"
+ru = "Имя человека для тех, кто слушает страницу."
+en = "The person’s name for people who listen to the page."
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 52
+min = 28
+max = 64
+
+[[knobs]]
+id = "shape"
+ru = "Форма"
+en = "Shape"
+choices = ["circular", "rounded", "square"]
+
+[prompt]
+ru = "Сделай avatar {size} px, форма {shape}, фото с object-fit: cover. Если фото нет или оно не загрузилось, показывай fallback с инициалами. В группе до трёх человек внахлёст, остальных покажи числом: +3."
+en = "Build an avatar: {size} px, {shape} shape, photo with object-fit: cover. If the photo is missing or fails to load, show a fallback with initials. In a group show up to three people overlapping and the rest as a number: +3."
+
+[[confused]]
+name = "icon"
+ru = "Обозначает действие или предмет, а не конкретного человека."
+en = "Stands for an action or an object, not for a particular person."
+
+[[confused]]
+name = "badge"
+ru = "Метка на avatar: точка статуса или число."
+en = "A mark on the avatar: a status dot or a number."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="people">
+    <span class="ava main"><b>[[АК|AK]]</b><span class="photo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#7e92cf" d="M0 0h48v48H0z"/><circle cx="24" cy="19" r="9" fill="#fff"/><path fill="#16203a" d="M6 48c0-24 36-24 36 0z"/></svg></span><span class="status" data-is="status"></span></span>
+    <span class="stack" data-is="group">
+      <span class="ava"><b>[[ИЛ|IL]]</b><span class="photo" data-is="image"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#6fae9b" d="M0 0h48v48H0z"/><circle cx="24" cy="19" r="9" fill="#fff"/><path fill="#0a5a46" d="M6 48c0-24 36-24 36 0z"/></svg></span></span>
+      <span class="ava"><b data-is="fallback">[[ЕС|EC]]</b></span>
+      <span class="ava"><b>+3</b></span>
+    </span>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Фото не загрузилось|Photo failed to load]]</button>
+</div>
+'''
+css = '''
+.people { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 64px; }
+.ava { display: inline-block; position: relative; width: var(--size); height: var(--size); }
+.ava :is(b, svg) { display: grid; place-items: center; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--shape); }
+.ava b { background: #dfe5f3; color: var(--ink); font-size: calc(var(--size) * 0.32); }
+.photo { position: absolute; inset: 0; }
+.broken .main .photo { display: none; }
+.stack { display: flex; }
+.stack .ava + .ava { margin-left: calc(var(--size) / -5); }
+.stack .ava :is(b, svg) { box-shadow: 0 0 0 3px var(--plate); }
+.status { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; border-radius: 50%; background: #5fe0a0; box-shadow: 0 0 0 3px var(--plate); }
+.btn { justify-self: start; }
+.btn[aria-pressed="true"] { background: var(--point); }
+'''
+js = '''
+const button = demo.querySelector("button");
+const people = demo.querySelector(".people");
+button.addEventListener("click", () => { button.ariaPressed = people.classList.toggle("broken"); });
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--shape", { circular: "50%", rounded: "20%", square: "0" }[knobs.shape]);
+};
+'''

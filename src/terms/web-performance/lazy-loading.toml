@@ -1,0 +1,139 @@
+term = "Lazy loading"
+level = "base"
+kind = "standard"
+aliases = ["lazy load", "deferred loading"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading",
+  "https://web.dev/articles/browser-level-image-lazy-loading",
+]
+
+[what]
+ru = "Картинки и другие тяжёлые части скачиваются, только когда до них почти долистали. Страница открывается быстрее, трафика уходит меньше."
+en = "Images and other heavy parts download only when the user has nearly scrolled to them. The page opens faster and uses less data."
+
+[search]
+ru = ["картинки грузятся при прокрутке", "не грузить всё сразу", "много картинок тормозят страницу"]
+en = ["images load as you scroll", "do not load everything at once", "too many images slow the page"]
+
+[[parts]]
+name = "viewport"
+ru = "Видимая часть страницы. По ней браузер решает, что пора скачивать."
+en = "The visible part of the page. The browser uses it to decide what to download."
+
+[[parts]]
+name = "loaded"
+ru = "Уже скачано: было на экране или рядом."
+en = "Already downloaded: it was on screen or close to it."
+
+[[parts]]
+name = "placeholder"
+side = "below"
+ru = "Пустое место нужного размера. Картинка встанет сюда, и ничего не сдвинется."
+en = "An empty space of the right size. The image lands here and nothing moves."
+
+[[options]]
+name = "loading=\"lazy\""
+ru = "Готовый атрибут для `<img>` и `<iframe>`, без JavaScript."
+en = "A ready-made attribute for `<img>` and `<iframe>`, no JavaScript needed."
+
+[[options]]
+name = "loading=\"eager\""
+ru = "Скачать сразу. Так и работает браузер, если ничего не указать."
+en = "Download right away. This is what the browser does if you set nothing."
+
+[[options]]
+name = "distance"
+ru = "Насколько заранее качать, решает браузер. В Chrome это 1250 px на быстрой связи и 2500 px на медленной."
+en = "The browser decides how early to start. In Chrome it is 1250 px on a fast connection and 2500 px on a slow one."
+
+[[options]]
+name = "first screen"
+ru = "Картинкам первого экрана lazy не ставят: они появятся позже и испортят LCP."
+en = "Do not make first-screen images lazy: they would appear later and hurt LCP."
+
+[prompt]
+ru = "Добавь loading=\"lazy\" всем картинкам и iframe ниже первого экрана. Главную картинку первого экрана не трогай. Всем картинкам задай width и height, чтобы страница не прыгала."
+en = "Add loading=\"lazy\" to every image and iframe below the first screen. Leave the main first-screen image alone. Set width and height on all images so the page does not jump."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Догружает новые записи. Lazy loading откладывает картинки, которые уже есть на странице."
+en = "Loads new items. Lazy loading delays images that are already part of the page."
+
+[[confused]]
+name = "code splitting"
+ru = "То же «потом», но про JavaScript, а не про картинки."
+en = "The same idea of “later”, but for JavaScript instead of images."
+
+[demo]
+html = '''
+<div class="two">
+  <div class="scroller" tabindex="0" role="group" aria-labelledby="lazy-loading-hint" data-is="viewport"></div>
+  <div class="map" aria-hidden="true"><i class="on" data-is="loaded"></i><i data-is="placeholder"></i></div>
+  <div>
+    <label><input type="checkbox" checked> <code>loading="lazy"</code></label>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+<p class="hidden" id="lazy-loading-hint">[[Страница с картинками|A page with images]]</p>
+'''
+css = '''
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px 24px; }
+.scroller { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 152px; padding: 8px; border-radius: 10px; background: #fff; overflow-y: scroll; }
+.shot { height: 60px; border: 2px dashed var(--border); border-radius: 6px; }
+.shot.on { border: 0; background: linear-gradient(135deg, #7f97d8, #c9d4f3); }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 152px; }
+.map i { border: 2px dashed #fff; border-radius: 4px; }
+.map i.on { border-style: solid; background: #fff; }
+label { display: flex; align-items: center; gap: 8px; }
+code { padding: 0; background: none; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const COUNT = 14;
+const scroller = demo.querySelector(".scroller");
+const map = demo.querySelector(".map");
+const lazy = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const shots = Array.from({ length: COUNT }, () => {
+  const shot = document.createElement("span");
+  shot.className = "shot";
+  return shot;
+});
+scroller.append(...shots);
+let loaded = [];
+const draw = () => {
+  shots.forEach((shot, at) => shot.classList.toggle("on", loaded[at] === "done"));
+  map.replaceChildren(...shots.map((_, at) => {
+    const cell = document.createElement("i");
+    cell.className = loaded[at] === "done" ? "on" : "";
+    // Placeholder отмечаем в последнем ряду, иначе выноска перечеркнёт соседние ячейки
+    if (cell.className) cell.dataset.is = "loaded";
+    else if (at >= COUNT - 2) cell.dataset.is = "placeholder";
+    return cell;
+  }));
+  const done = loaded.filter((status) => status === "done").length;
+  kit.say(note, `Скачано ${done} из ${COUNT}`, `${done} of ${COUNT} loaded`);
+};
+const load = (time) => shots.forEach((shot, at) => {
+  // Качаем чуть раньше, чем картинка покажется
+  const near = shot.offsetTop < scroller.scrollTop + scroller.clientHeight + 40;
+  if (loaded[at] || (lazy.checked && !near)) return;
+  loaded[at] = "going";
+  const mine = loaded;
+  const finish = () => {
+    mine[at] = "done";
+    if (mine === loaded) draw();
+  };
+  if (time) setTimeout(finish, time);
+  else finish();
+});
+scroller.addEventListener("scroll", () => load(500));
+lazy.addEventListener("change", () => {
+  loaded = [];
+  scroller.scrollTop = 0;
+  draw();
+  load(500);
+});
+load(0);
+'''

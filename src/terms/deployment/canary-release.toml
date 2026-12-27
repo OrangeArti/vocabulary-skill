@@ -1,0 +1,132 @@
+term = "Canary release"
+level = "advanced"
+kind = "standard"
+aliases = ["canary deployment"]
+sources = [
+  "https://martinfowler.com/bliki/CanaryRelease.html",
+  "https://sre.google/workbook/canarying-releases/",
+]
+
+[what]
+ru = "Новую версию сначала получает небольшая часть людей. Если она сломана, это заметят немногие, и их легко вернуть обратно."
+en = "A small share of people gets the new version first. If it is broken, few notice and it is easy to send them back."
+
+[search]
+ru = ["показать новую версию только части людей", "выкатывать постепенно", "проверить релиз на 5 процентах"]
+en = ["show the new version to some users", "roll out gradually", "test a release on 5 percent"]
+
+[[parts]]
+name = "canary"
+ru = "Новая версия и те, кому она досталась. Названа в честь канареек, которые предупреждали шахтёров об опасном газе."
+en = "The new version and the people who got it. Named after the canaries that warned miners of dangerous gas."
+
+[[parts]]
+name = "stable"
+ru = "Прежняя, проверенная версия. Ею пользуются все остальные."
+en = "The previous, proven version. Everyone else uses it."
+
+[[parts]]
+name = "traffic"
+side = "below"
+ru = "Все посетители. Кому какую версию показать, решает сервер, сами они не выбирают."
+en = "All visitors. The server decides who sees which version, they do not choose."
+
+[[options]]
+name = "percentage"
+ru = "Доля посетителей на новой версии. Часто растёт ступенями, например 1, 10, 50, 100%."
+en = "The share of visitors on the new version. It often grows in steps, for example 1, 10, 50, 100%."
+
+[[options]]
+name = "who"
+ru = "Случайные люди, свои сотрудники или один регион."
+en = "Random people, your own staff or one region."
+
+[[options]]
+name = "metrics"
+ru = "По чему сравнивают версии: доля ошибок, время ответа."
+en = "What the versions are compared by: error rate, response time."
+
+[[options]]
+name = "duration"
+ru = "Сколько наблюдать на каждой ступени, прежде чем увеличить долю."
+en = "How long to watch at each step before raising the share."
+
+[[options]]
+name = "automatic rollback"
+ru = "Если показатели стали хуже, всех возвращают на прежнюю версию без участия человека."
+en = "If the numbers get worse, everyone goes back to the previous version without a person involved."
+
+[[knobs]]
+id = "percent"
+ru = "Доля новой версии"
+en = "New version share"
+unit = "%"
+value = 5
+min = 1
+max = 100
+
+[prompt]
+ru = "Выпусти новую версию через canary release: сначала на {percent}% посетителей. Сравни долю ошибок и время ответа с прежней версией. Стало хуже — верни всех обратно, всё хорошо — увеличивай долю ступенями до 100%."
+en = "Ship the new version as a canary release: start with {percent}% of visitors. Compare error rate and response time with the previous version. If it is worse, send everyone back; if it is fine, raise the share in steps up to 100%."
+
+[[confused]]
+name = "blue-green deployment"
+ru = "Две одинаковые среды: всех переключают с одной на другую сразу."
+en = "Two identical environments: everyone is switched from one to the other at once."
+
+[[confused]]
+name = "A/B test"
+ru = "Тоже две версии, но цель другая: узнать, какая лучше работает для людей, а не какая не ломается."
+en = "Also two versions, but with another goal: to learn which one works better for people, not which one is safe."
+
+[[confused]]
+name = "feature flag"
+ru = "Включает одну функцию внутри программы. Canary release выпускает на часть людей всю версию."
+en = "Turns on one feature inside the program. A canary release gives part of the people a whole new version."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="versions">
+    <div class="version fresh" data-is="canary"><b>v2</b> <span class="count"></span></div>
+    <div class="version" data-is="stable"><b>v1</b> <span class="count"></span></div>
+  </div>
+  <label><input type="checkbox"> [[В v2 ошибка|v2 has a bug]]</label>
+  <button type="button" class="btn ghost">[[Вернуть всех на v1|Send everyone to v1]]</button>
+  <p class="note" role="status"></p>
+  <div class="crowd" data-is="traffic" aria-hidden="true"></div>
+</div>
+'''
+css = '''
+.versions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.version { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+.version b { font-size: 1.25rem; }
+.crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px 2px; justify-items: center; }
+.crowd span { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.fresh, .crowd .fresh { background: var(--point); }
+.broken .version.fresh, .broken .crowd .fresh { background: #ff8f7d; }
+.broken .crowd .fresh { border-radius: 0; rotate: 45deg; scale: 0.7; }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const crowd = demo.querySelector(".crowd");
+const bug = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const [fresh, stable] = demo.querySelectorAll(".count");
+crowd.append(...Array.from({ length: 100 }, () => document.createElement("span")));
+let count = 0;
+const draw = () => {
+  // 37 взаимно просто со 100: новая версия достаётся людям вразброс, а не подряд
+  [...crowd.children].forEach((dot, index) => dot.classList.toggle("fresh", (index * 37) % 100 < count));
+  fresh.textContent = count + "%";
+  stable.textContent = 100 - count + "%";
+  crowd.parentElement.classList.toggle("broken", bug.checked);
+  if (!count) kit.say(note, "Все снова на v1, релиз отменён", "Everyone is back on v1, release cancelled");
+  else if (bug.checked) kit.say(note, "Ошибку видят: " + count + " из 100", "People who see the bug: " + count + " of 100");
+  else kit.say(note, "Новую версию видят: " + count + " из 100", "People on the new version: " + count + " of 100");
+};
+bug.addEventListener("input", draw);
+demo.querySelector("button").addEventListener("click", () => { count = 0; draw(); });
+return (knobs) => { count = knobs.percent; draw(); };
+'''

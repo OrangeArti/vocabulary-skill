@@ -1,0 +1,112 @@
+term = "Fibonacci scale"
+level = "advanced"
+kind = "heuristic"
+aliases = ["Fibonacci sequence", "Fibonacci spacing"]
+sources = [
+  "https://mathworld.wolfram.com/FibonacciNumber.html",
+  "https://oeis.org/A000045",
+]
+
+[what]
+ru = "Ряд размеров, где каждое число равно сумме двух прошлых: 3, 5, 8, 13, 21, 34. Чем дальше, тем крупнее шаг."
+en = "A row of sizes where each number is the sum of the two before it: 3, 5, 8, 13, 21, 34. The steps keep growing."
+
+[search]
+ru = ["числа Фибоначчи в дизайне", "отступы по Фибоначчи", "размеры, которые растут красиво", "ряд 8 13 21 34"]
+en = ["Fibonacci numbers in design", "spacing 8 13 21 34", "sizes that grow naturally"]
+
+[[parts]]
+name = "previous two"
+ru = "Два числа, из которых складывается следующее."
+en = "The two numbers that add up to the next one."
+
+[[parts]]
+name = "sum"
+ru = "Новая ступень. Она длиной ровно в две предыдущие."
+en = "The new step. It is exactly as long as the two before it."
+
+[[options]]
+name = "8, 13, 21, 34, 55"
+ru = "Ступени в px, которые чаще берут для отступов и блоков."
+en = "Steps in px that people often use for spacing and blocks."
+
+[[options]]
+name = "× 1.618"
+ru = "Соседние числа отличаются примерно в 1.618 раза, это золотое сечение."
+en = "Neighboring numbers differ by about 1.618 times, which is the golden ratio."
+
+[[options]]
+name = "8, 12, 20, 32"
+ru = "Округлённый вариант, если остальной интерфейс стоит на шаге 4 или 8 px."
+en = "A rounded version for interfaces built on a 4 or 8 px step."
+
+[[options]]
+name = "no magic"
+ru = "Ряд удобен тем, что ступени явно разные. Доказательств, что он красивее других, нет."
+en = "The row is handy because its steps are clearly different. There is no proof it looks better than others."
+
+[prompt]
+ru = "Возьми для отступов ряд Фибоначчи: 8, 13, 21, 34, 55 px. Между связанными элементами 8, внутри карточки 21, между секциями 55. Если есть сетка 4 px, округли до 8, 12, 20, 32, 56."
+en = "Use a Fibonacci row for spacing: 8, 13, 21, 34, 55 px. 8 between related items, 21 inside a card, 55 between sections. If there is a 4 px grid, round to 8, 12, 20, 32, 56."
+
+[[confused]]
+name = "golden ratio"
+ru = "Одно число, 1.618. Ряд Фибоначчи к нему приближается, но состоит из целых чисел."
+en = "A single number, 1.618. The Fibonacci row gets close to it but uses whole numbers."
+
+[[confused]]
+name = "Fibonacci in planning"
+ru = "Те же числа, которыми команды оценивают сложность задач. К размерам не относится."
+en = "The same numbers teams use to estimate task effort. Nothing to do with sizes."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <div class="rows">
+      <span class="step" style="--n: 3">3<i></i></span>
+      <span class="step" style="--n: 5">5<i></i></span>
+      <button type="button" class="step" style="--n: 8">8<i></i></button>
+      <button type="button" class="step" style="--n: 13">13<i></i></button>
+      <button type="button" class="step" style="--n: 21">21<i></i></button>
+      <button type="button" class="step" style="--n: 34">34<i></i></button>
+      <button type="button" class="step" style="--n: 55">55<i></i></button>
+      <span class="mark two" data-is="previous two"></span>
+      <span class="mark" data-is="sum"></span>
+    </div>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+--a: #8a9fe8;
+--b: #f0a04b;
+.panel { padding: 12px 16px; }
+.rows { position: relative; display: grid; grid-auto-rows: 24px; }
+.step { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 700; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.step i { width: calc(var(--n) / 55 * 100%); height: 16px; border-radius: 3px; background: #d3dae8; }
+button.step:hover i { background: #b4bfd6; }
+.step.a i { background: var(--a); }
+.step.b i { background: var(--b); }
+.step[aria-pressed="true"] i { background: linear-gradient(90deg, var(--a) var(--cut), var(--b) 0); }
+.mark { position: absolute; left: 0; right: 0; top: calc(var(--row) * 24px); height: 24px; border-radius: 4px; pointer-events: none; }
+.two { top: calc(var(--row) * 24px - 48px); height: 48px; }
+.note { text-align: center; }
+'''
+js = '''
+const steps = [...demo.querySelectorAll(".step")];
+const size = (step) => Number(step.textContent);
+const pick = (chosen) => {
+  steps.forEach((step, index) => {
+    step.classList.toggle("a", index === chosen - 1);
+    step.classList.toggle("b", index === chosen - 2);
+    if (index > 1) step.setAttribute("aria-pressed", index === chosen);
+  });
+  const [small, big, sum] = [chosen - 2, chosen - 1, chosen].map((index) => size(steps[index]));
+  steps[chosen].style.setProperty("--cut", (big / sum) * 100 + "%");
+  demo.style.setProperty("--row", chosen);
+  kit.say(demo.querySelector(".note"), big + " + " + small + " = " + sum);
+};
+steps.slice(2).forEach((step, index) => step.addEventListener("click", () => pick(index + 2)));
+pick(5);
+'''

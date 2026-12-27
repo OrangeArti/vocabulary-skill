@@ -1,0 +1,134 @@
+term = "Trace"
+level = "advanced"
+kind = "standard"
+aliases = ["distributed trace", "tracing"]
+sources = [
+  "https://opentelemetry.io/docs/concepts/signals/traces/",
+  "https://www.w3.org/TR/trace-context/",
+]
+
+[what]
+ru = "Путь одного запроса через все программы. Видно, где он провёл больше всего времени."
+en = "The path of one request through all programs. It shows where the time went."
+
+[search]
+ru = ["почему запрос такой медленный", "на каком шаге тормозит", "путь запроса через сервисы", "водопад с полосками"]
+en = ["why is this request slow", "which step takes so long", "follow a request across services"]
+
+[[parts]]
+name = "trace ID"
+ru = "Общий номер. По нему шаги из разных программ собирают в одну картину."
+en = "The shared number. It ties steps from different programs into one picture."
+
+[[parts]]
+name = "root span"
+ru = "Весь запрос целиком, от начала до ответа."
+en = "The whole request, from start to answer."
+
+[[parts]]
+name = "span"
+side = "below"
+ru = "Один шаг внутри запроса: обращение к базе или к другому сервису. У него есть начало и длительность."
+en = "One step inside the request: a call to a database or another service. It has a start and a duration."
+
+[[options]]
+name = "attributes"
+ru = "Подробности шага: текст запроса к базе, код ответа."
+en = "Details of a step: the database query, the response code."
+
+[[options]]
+name = "parent span"
+ru = "Шаг, внутри которого запущен этот. Так получается дерево."
+en = "The step that started this one. This is how the tree is built."
+
+[[options]]
+name = "traceparent"
+ru = "HTTP-заголовок по стандарту W3C, в котором номер передают следующей программе."
+en = "The HTTP header from a W3C standard that carries the number to the next program."
+
+[[options]]
+name = "sampling"
+ru = "Какую долю запросов записывать. Все подряд хранить дорого."
+en = "What share of requests to record. Keeping every one is expensive."
+
+[[options]]
+name = "OpenTelemetry"
+ru = "Открытый стандарт и библиотеки, которыми собирают traces, метрики и логи."
+en = "An open standard and libraries for collecting traces, metrics and logs."
+
+[[knobs]]
+id = "db"
+ru = "Ответ базы"
+en = "Database time"
+unit = "ms"
+value = 500
+min = 20
+max = 900
+step = 20
+
+[prompt]
+ru = "Подключи трассировку через OpenTelemetry: от входящего запроса до базы и внешних сервисов. Передавай trace ID между сервисами в заголовке `traceparent`. Найди запросы, где база отвечает дольше {db} ms, и покажи их самые медленные spans."
+en = "Add tracing with OpenTelemetry, from the incoming request to the database and external services. Pass the trace ID between services in the `traceparent` header. Find requests where the database takes longer than {db} ms and show their slowest spans."
+
+[[confused]]
+name = "log"
+ru = "Отдельные записи без связи и длительности. Trace ID в логах помогает их связать."
+en = "Separate lines with no links or durations. A trace ID in the logs helps to connect them."
+
+[[confused]]
+name = "stack trace"
+ru = "Список функций, которые выполнялись в момент ошибки внутри одной программы."
+en = "The list of functions that were running when an error happened inside one program."
+
+[[confused]]
+name = "profiler"
+ru = "Показывает, какие функции внутри программы тратят время процессора."
+en = "Shows which functions inside a program use processor time."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="id" data-is="trace ID">trace 5b8aa5a2…</div>
+  <div class="steps">
+    <button type="button" class="step"><span>[[Заказ|Order]]</span><span class="lane"><span class="bar" data-is="root span"></span></span></button>
+    <button type="button" class="step"><span>[[Вход|Auth]]</span><span class="lane"><span class="bar"></span></span></button>
+    <button type="button" class="step"><span>[[База|Database]]</span><span class="lane"><span class="bar"></span></span></button>
+    <button type="button" class="step"><span>[[Оплата|Payment]]</span><span class="lane"><span class="bar" data-is="span"></span></span></button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.id { justify-self: start; padding: 4px 8px; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 600; }
+.steps { display: grid; padding: 4px 8px; border-radius: 10px; background: #fff; color: var(--ink); }
+.step { display: grid; grid-template-columns: 68px 1fr; align-items: center; gap: 8px; min-height: 34px; padding: 0; border: 0; background: none; font-size: 0.875rem; font-weight: 600; text-align: left; }
+.lane { position: relative; height: 16px; border-radius: 4px; background: var(--surface); }
+.bar { position: absolute; top: 0; bottom: 0; left: var(--from); width: max(4px, var(--long)); border-radius: 4px; background: #4f8f7d; }
+.bar[data-is="root span"] { background: var(--ink); }
+.slow .bar { background: #c8412f; }
+.step:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const NAMES = [["Весь заказ", "Whole order"], ["Вход", "Auth"], ["База", "Database"], ["Оплата", "Payment"]];
+const steps = [...demo.querySelectorAll(".step")];
+const note = demo.querySelector(".note");
+let spans = [];
+const tell = (index) => {
+  const { long } = spans[index];
+  const share = Math.round((long / spans[0].long) * 100);
+  const [ru, en] = NAMES[index];
+  kit.say(note, ru + ": " + long + " ms, " + share + "%", en + ": " + long + " ms, " + share + "%");
+};
+steps.forEach((step, index) => step.addEventListener("click", () => tell(index)));
+return ({ db }) => {
+  const total = 60 + db + 180 + 20;
+  spans = [{ from: 0, long: total }, { from: 10, long: 60 }, { from: 70, long: db }, { from: 70 + db, long: 180 }];
+  const slowest = spans.reduce((best, span, index) => index && (!best || span.long > spans[best].long) ? index : best, 0);
+  steps.forEach((step, index) => {
+    step.style.setProperty("--from", (spans[index].from / total) * 100 + "%");
+    step.style.setProperty("--long", (spans[index].long / total) * 100 + "%");
+    step.classList.toggle("slow", index === slowest);
+  });
+  tell(slowest);
+};
+'''

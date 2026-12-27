@@ -1,0 +1,105 @@
+term = "Minification"
+level = "base"
+kind = "standard"
+aliases = ["minify", "code minification"]
+sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Minification"]
+
+[what]
+ru = "Из кода убирают всё, что нужно только людям: пробелы, комментарии, длинные имена. Работает так же, весит меньше."
+en = "Everything only people need is removed from the code: spaces, comments, long names. It works the same and weighs less."
+
+[search]
+ru = ["сжать код", "уменьшить размер файла js", "код в одну строку", "нечитаемый код на сайте"]
+en = ["compress code", "make a js file smaller", "code in one line", "unreadable code on a site"]
+
+[[parts]]
+name = "comment"
+ru = "Пояснение для людей. Браузер его пропускает."
+en = "A note for people. The browser skips it."
+
+[[parts]]
+name = "long name"
+ru = "Понятное имя. Компьютеру хватит одной буквы."
+en = "A readable name. One letter is enough for a computer."
+
+[[parts]]
+name = "size"
+side = "below"
+ru = "Размер файла в байтах. Чем он меньше, тем быстрее файл скачается."
+en = "The file size in bytes. The smaller it is, the faster the file downloads."
+
+[[options]]
+name = ".min.js"
+ru = "Частая пометка в имени сжатого файла: `app.min.js`."
+en = "A common mark in the name of a minified file: `app.min.js`."
+
+[[options]]
+name = "production build"
+ru = "Minification обычно включена в сборке для посетителей, а при разработке выключена."
+en = "Minification is usually on in the build for visitors and off during development."
+
+[[options]]
+name = "source map"
+ru = "Файл, который связывает сжатый код с исходным. По нему ищут ошибки."
+en = "A file that links the minified code to the original. It is used to track down errors."
+
+[[options]]
+name = "HTML, CSS"
+ru = "Сжимают не только JavaScript, но и разметку, и стили."
+en = "Not only JavaScript: markup and styles are minified too."
+
+[prompt]
+ru = "Включи minification для JavaScript и CSS в production-сборке. Сделай source map для поиска ошибок, но не публикуй их открыто. Покажи размер файлов до и после, отдельно с gzip."
+en = "Turn on minification for JavaScript and CSS in the production build. Generate source maps for debugging but do not publish them openly. Show file sizes before and after, and with gzip separately."
+
+[[confused]]
+name = "compression"
+ru = "Сжатие при передаче: gzip, Brotli. Браузер сам распаковывает файл. Обычно включают и то, и другое."
+en = "Compression in transit: gzip, Brotli. The browser unpacks the file itself. Usually both are on."
+
+[[confused]]
+name = "obfuscation"
+ru = "Код запутывают нарочно, чтобы его не поняли. Размер при этом может вырасти."
+en = "Code is scrambled on purpose so nobody understands it. It may even get bigger."
+
+[demo]
+html = '''
+<pre class="panel"><span class="comment" data-is="comment">// to pay
+</span>function total(<span class="word"><span>price</span><b>a</b></span>,<i class="gap"> </i><span class="word"><span data-is="long name">discount</span><b>b</b></span>)<i class="gap"> </i>{<i class="gap">
+  </i>return <span class="word"><span>price</span><b>a</b></span><i class="gap"> </i>-<i class="gap"> </i><span class="word"><span>discount</span><b>b</b></span><i class="gap">;
+</i>}</pre>
+<div class="picks">
+  <span>[[Убрать|Remove]]</span>
+  <label><input type="checkbox" value="no-comment"> [[комментарий|comment]]</label>
+  <label><input type="checkbox" value="no-gap"> [[пробелы|spaces]]</label>
+  <label><input type="checkbox" value="short"> [[длинные имена|long names]]</label>
+</div>
+<div class="bar" data-is="size"><span class="fill"></span><b class="bytes" role="status"></b></div>
+'''
+css = '''
+pre { min-height: 112px; margin: 0; font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.panel { padding: 12px; }
+i { font-style: normal; }
+.comment { color: var(--muted); }
+.word > span { color: var(--design); }
+.word > b, .short .word > span, .no-comment .comment, .no-gap .gap { display: none; }
+.short .word > b { display: inline; }
+.picks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 12px 0; }
+label { display: flex; align-items: center; gap: 6px; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+.bar { position: relative; height: 32px; border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; width: var(--size); background: var(--point); }
+.bytes { position: absolute; inset: 2px 2px 2px auto; padding: 0 8px; border-radius: 4px; background: #fff; color: var(--ink); line-height: 24px; }
+'''
+js = '''
+const code = demo.querySelector("pre");
+const full = code.innerText.length;
+const draw = () => {
+  for (const pick of demo.querySelectorAll("input")) code.classList.toggle(pick.value, pick.checked);
+  const size = code.innerText.length;
+  demo.style.setProperty("--size", (size / full) * 100 + "%");
+  demo.querySelector(".bytes").textContent = `${size} B`;
+};
+demo.addEventListener("change", draw);
+draw();
+'''

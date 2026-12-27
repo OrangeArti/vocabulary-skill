@@ -1,0 +1,153 @@
+term = "E2E test"
+level = "base"
+kind = "standard"
+aliases = ["end-to-end test", "end-to-end testing"]
+sources = [
+  "https://playwright.dev/docs/intro",
+  "https://playwright.dev/docs/best-practices",
+]
+
+[what]
+ru = "Программа сама открывает браузер и проходит путь пользователя: печатает, нажимает, проверяет, что появилось на экране."
+en = "A program opens a browser and walks the user’s path by itself: types, clicks and checks what appears on the screen."
+
+[search]
+ru = ["робот сам нажимает кнопки на сайте", "автоматически проверить регистрацию", "проверить сайт целиком", "тест в браузере"]
+en = ["robot clicks through the site", "test the sign up automatically", "check the whole site in a browser"]
+
+[[parts]]
+name = "browser"
+ru = "Настоящий браузер, но управляет им тест, а не человек."
+en = "A real browser, driven by the test and not by a person."
+
+[[parts]]
+name = "steps"
+ru = "Действия пользователя по порядку."
+en = "What the user does, step by step."
+
+[[parts]]
+name = "assertion"
+ru = "Проверка в конце: появилось ли то, что должно."
+en = "The check at the end: did the right thing appear?"
+
+[[options]]
+name = "Playwright"
+ru = "Инструмент для таких тестов. Работает с Chromium, Firefox и WebKit."
+en = "A tool for such tests. It works with Chromium, Firefox and WebKit."
+
+[[options]]
+name = "headless"
+ru = "Браузер работает без окна. Так тесты запускают на сервере, где нет экрана."
+en = "The browser runs with no window. This is how tests run on a server that has no screen."
+
+[[options]]
+name = "locator"
+ru = "Как тест находит элемент. Надёжнее всего по роли и тексту: кнопка «Войти»."
+en = "How a test finds an element. Role and text are the most reliable: the “Log in” button."
+
+[[options]]
+name = "flaky test"
+ru = "Тест, который то проходит, то падает без изменений в коде. Часто не дождался загрузки."
+en = "A test that passes one time and fails the next with no code change. Often it did not wait for loading."
+
+[prompt]
+ru = "Напиши E2E-тест на Playwright для входа: открыть страницу, ввести почту и пароль, нажать «Войти», проверить приветствие. Элементы ищи по роли и тексту, фиксированных пауз не ставь."
+en = "Write an E2E test in Playwright for logging in: open the page, enter the email and password, press “Log in”, check the greeting. Find elements by role and text and do not use fixed waits."
+
+[[confused]]
+name = "unit test"
+ru = "Проверяет одну функцию без браузера. Таких тестов обычно много, а E2E — несколько на главные пути."
+en = "Checks one function with no browser. There are usually many of those and a few E2E tests for the main paths."
+
+[[confused]]
+name = "integration test"
+ru = "Проверяет стык нескольких частей, а не весь путь пользователя."
+en = "Checks where a few parts meet, not the whole user path."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel site" data-is="browser">
+    <p class="address">/login</p>
+    <div class="screens">
+      <div class="form"><span class="box mail"></span><span class="box enter">[[Войти|Log in]]</span></div>
+      <b class="hello">[[Привет, Анна!|Hello, Anna!]]</b>
+    </div>
+    <svg class="hand" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v17l4.500-4 3 7 3-1.300-3-6.700H19z" fill="#16203a" stroke="#fff" stroke-width="1.500"/></svg>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Запустить|Run]]</button>
+    <label><input type="checkbox"> [[Сломать вход|Break the login]]</label>
+  </div>
+  <p class="note" role="status">[[Тест ещё не запускали|The test has not run yet]]</p>
+  <ol class="panel steps" data-is="steps">
+    <li>[[Ввести почту|Type the email]]</li>
+    <li>[[Нажать «Войти»|Press “Log in”]]</li>
+    <li><span data-is="assertion">[[Есть «Привет, Анна!»|See “Hello, Anna!”]]</span></li>
+  </ol>
+</div>
+'''
+css = '''
+.site { position: relative; padding: 8px 12px 12px; overflow: hidden; }
+.address { margin-bottom: 8px; padding: 0 12px; border-radius: 99px; background: var(--surface); }
+.screens { display: grid; align-items: center; }
+.screens > * { grid-area: 1 / 1; }
+.form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.box { height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; line-height: 34px; white-space: nowrap; }
+.enter { background: var(--ink); color: #fff; font-weight: 600; }
+.hello { font-size: 1.25rem; visibility: hidden; }
+.done .hello { visibility: visible; }
+.done .form { visibility: hidden; }
+.hand { position: absolute; left: 0; top: 0; translate: 200px 12px; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.steps { display: grid; gap: 2px; margin: 0; padding: 8px 12px 8px 32px; }
+.steps span { padding-bottom: 6px; border-radius: 4px; }
+.now { font-weight: 700; }
+.ok { color: #0a5a46; font-weight: 700; }
+.bad { color: #a8271c; font-weight: 700; }
+'''
+js = '''
+const site = demo.querySelector(".site");
+const mail = demo.querySelector(".mail");
+const enter = demo.querySelector(".enter");
+const hand = demo.querySelector(".hand");
+const broken = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const items = [...demo.querySelectorAll(".steps li")];
+const point = async (target) => {
+  const from = site.getBoundingClientRect(), to = target.getBoundingClientRect();
+  const place = to.left - from.left + to.width / 2 + "px " + (to.top - from.top + to.height / 2) + "px";
+  const duration = kit.calm.matches ? 0 : 500;
+  hand.animate([{ translate: getComputedStyle(hand).translate }, { translate: place }], { duration, easing: "ease-in-out" });
+  hand.style.translate = place;
+  await kit.wait(duration + 150);
+};
+const steps = [
+  async () => {
+    await point(mail);
+    for (const letter of "anna@mail.test") { mail.textContent += letter; await kit.wait(60); }
+    return true;
+  },
+  async () => {
+    await point(enter);
+    site.classList.toggle("done", !broken.checked);
+    return true;
+  },
+  async () => { await kit.wait(500); return site.classList.contains("done"); },
+];
+kit.run(demo.querySelector("button"), async () => {
+  site.classList.remove("done");
+  mail.textContent = "";
+  for (const item of items) item.className = "";
+  kit.say(note, "Тест идёт", "The test is running");
+  let passed = true;
+  for (const [index, step] of steps.entries()) {
+    items[index].className = "now";
+    passed = await step();
+    items[index].className = passed ? "ok" : "bad";
+  }
+  if (passed) kit.say(note, "Тест прошёл", "The test passed");
+  else kit.say(note, "Тест упал: приветствия нет", "The test failed: no greeting");
+});
+'''

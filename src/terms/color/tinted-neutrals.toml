@@ -1,0 +1,118 @@
+term = "Tinted neutrals"
+level = "advanced"
+kind = "heuristic"
+aliases = ["tinted grays"]
+sources = [
+  "https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette",
+  "https://tailwindcss.com/docs/colors",
+]
+
+[what]
+ru = "Серые с каплей главного цвета. Фон, рамки и текст выглядят родными рядом с акцентом, а не чужими."
+en = "Grays with a drop of the main color. Backgrounds, borders and text look related to the accent, not foreign to it."
+
+[search]
+ru = ["серый с оттенком", "серый выглядит грязным", "тёплый или холодный серый", "подогнать серый под цвет бренда"]
+en = ["warm or cool gray", "gray looks dull next to the brand color", "gray with a hint of color"]
+
+[[parts]]
+name = "pure gray"
+ru = "Серый без оттенка. Рядом с ярким цветом может казаться мёртвым."
+en = "Gray with no hue. Next to a bright color it can look lifeless."
+
+[[parts]]
+name = "tinted neutral"
+ru = "Тот же серый с примесью главного цвета. Яркость не меняется."
+en = "The same gray with a little of the main color mixed in. The lightness stays the same."
+
+[[options]]
+name = "chroma 0.005–0.05"
+ru = "Примерная доза в OKLCH. Светлым фонам хватает её начала. У slate-500 в Tailwind, заметно синего серого, 0.046."
+en = "A typical dose in OKLCH. Light backgrounds need only the low end. Tailwind’s slate-500, a clearly blue gray, has 0.046."
+
+[[options]]
+name = "same hue"
+ru = "Оттенок берут у акцента или у ближайшего к нему."
+en = "The hue comes from the accent or one close to it."
+
+[[options]]
+name = "slate, mauve, sand"
+ru = "Готовые серые в Radix Colors: с синим, фиолетовым и жёлтым оттенком."
+en = "Ready-made grays in Radix Colors: with a blue, purple and yellow tint."
+
+[[options]]
+name = "pure gray"
+ru = "Чистый серый уместен в редакторах фото и цвета: он не искажает восприятие."
+en = "Pure gray suits photo and color editors: it does not skew how colors look."
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок"
+en = "Hue"
+unit = "°"
+value = 40
+min = 0
+max = 359
+
+[[knobs]]
+id = "tint"
+ru = "Примесь цвета"
+en = "Tint"
+value = 0.015
+min = 0
+max = 0.05
+step = 0.005
+
+[prompt]
+ru = "Замени чистые серые на tinted neutrals: оттенок {hue}, chroma {tint} в OKLCH, яркость ступеней не меняй. Это касается фона, рамок и текста. Контраст текста проверь заново."
+en = "Replace pure grays with tinted neutrals: hue {hue}, chroma {tint} in OKLCH, keep the lightness of each step. This covers backgrounds, borders and text. Check text contrast again."
+
+[[confused]]
+name = "tonal scale"
+ru = "Полная шкала яркого цвета. Tinted neutrals почти серые."
+en = "A full scale of a vivid color. Tinted neutrals are almost gray."
+
+[[confused]]
+name = "tint"
+ru = "В живописи цвет, смешанный с белым. Здесь другое: серый, в который добавили цвет."
+en = "In painting, a color mixed with white. Here it is something else: gray with some color added."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="pair">
+  <div class="mini pure" data-is="pure gray">
+    <b>[[Кофейня|Coffee bar]]</b>
+    <span class="sheet"><i></i><i class="short"></i></span>
+    <span class="go">[[Меню|Menu]]</span>
+    <span class="steps"><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="mini" data-is="tinted neutral">
+    <b>[[Кофейня|Coffee bar]]</b>
+    <span class="sheet"><i></i><i class="short"></i></span>
+    <span class="go">[[Меню|Menu]]</span>
+    <span class="steps"><i></i><i></i><i></i><i></i></span>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini { --c: var(--tint); display: grid; gap: 10px; padding: 14px 12px; border: 1px solid oklch(80% var(--c) var(--hue)); border-radius: 10px; background: oklch(93% var(--c) var(--hue)); color: oklch(30% var(--c) var(--hue)); }
+.pure { --c: 0; }
+.sheet { display: grid; gap: 8px; padding: 12px 10px; border-radius: 8px; background: oklch(98% calc(var(--c) / 3) var(--hue)); }
+.sheet i { height: 7px; border-radius: 4px; background: oklch(70% var(--c) var(--hue)); }
+.sheet .short { width: 60%; }
+.go { padding: 4px; border-radius: 8px; background: oklch(48% 0.14 var(--hue)); color: #fff; font-weight: 600; text-align: center; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); height: 28px; border-radius: 6px; overflow: hidden; }
+.steps i { background: oklch(var(--l) var(--c) var(--hue)); }
+.steps :nth-child(1) { --l: 85%; }
+.steps :nth-child(2) { --l: 68%; }
+.steps :nth-child(3) { --l: 50%; }
+.steps :nth-child(4) { --l: 32%; }
+'''
+js = '''
+return ({ hue, tint }) => {
+  demo.style.setProperty("--hue", hue);
+  demo.style.setProperty("--tint", tint);
+};
+'''

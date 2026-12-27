@@ -1,0 +1,138 @@
+term = "Split view"
+level = "base"
+kind = "standard"
+aliases = ["split pane", "resizable panels"]
+sources = ["https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"]
+
+[what]
+ru = "Две области рядом, а между ними граница, которую можно тянуть. Как список файлов и код в редакторе."
+en = "Two areas side by side with a border you can drag. Like the file list and the code in an editor."
+
+[search]
+ru = ["перетаскивать границу между панелями", "разделитель, который двигается", "изменить ширину боковой панели"]
+en = ["drag the border between panels", "resize the sidebar"]
+
+[[parts]]
+name = "pane"
+side = "above"
+ru = "Одна из областей. Вторая занимает всё, что осталось."
+en = "One of the areas. The other takes whatever is left."
+
+[[parts]]
+name = "splitter"
+side = "above"
+ru = "Граница, которую тянут. Меняет размер обеих областей сразу. В W3C её зовут window splitter."
+en = "The border you drag. It resizes both areas at once. W3C calls it a window splitter."
+
+[[parts]]
+name = "handle"
+side = "below"
+ru = "Отметка на границе. Подсказывает, что её можно тянуть."
+en = "A mark on the border. It hints that you can drag it."
+
+[[options]]
+name = "min size"
+ru = "Наименьший размер области, чтобы её нельзя было случайно сжать в ноль."
+en = "The smallest pane size, so it cannot be squeezed to nothing by accident."
+
+[[options]]
+name = "default size"
+ru = "Размер при открытии, например 30%."
+en = "The size at the start, for example 30%."
+
+[[options]]
+name = "collapse"
+ru = "Область можно свернуть совсем. По рекомендации W3C это делает клавиша Enter."
+en = "The pane can be folded away. W3C guidance uses the Enter key for this."
+
+[[options]]
+name = "orientation"
+ru = "Граница стоит вертикально или лежит горизонтально."
+en = "The border is vertical or horizontal."
+
+[[options]]
+name = "keyboard"
+ru = "Стрелки двигают границу. Для скринридера у неё роль `separator`."
+en = "Arrow keys move the border. For screen readers it has the `separator` role."
+
+[[knobs]]
+id = "min"
+ru = "Минимум области"
+en = "Minimum pane"
+unit = "%"
+value = 20
+min = 20
+max = 40
+
+[prompt]
+ru = "Сделай split view: две области и splitter между ними, который можно тянуть мышью, пальцем и стрелками. Минимальный размер каждой области {min}%. Запоминай положение."
+en = "Build a split view: two panes with a splitter that works with mouse, touch and arrow keys. Each pane is at least {min}% wide. Remember the position."
+
+[[confused]]
+name = "divider"
+ru = "Просто линия между блоками. Тянуть её нельзя."
+en = "Just a line between blocks. You cannot drag it."
+
+[[confused]]
+name = "drawer"
+ru = "Панель, которая выезжает поверх страницы и закрывается."
+en = "A panel that slides over the page and closes."
+
+[[confused]]
+name = "sidebar"
+ru = "Боковая панель. Её ширина часто постоянная."
+en = "A side panel. Its width is often fixed."
+
+[demo]
+html = '''
+<div class="split">
+  <div class="pane" data-is="pane">
+    <b></b>
+    <p class="hidden" id="split-view-name">[[Список|List]]</p>
+    <span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  </div>
+  <div class="bar" role="separator" tabindex="0" aria-labelledby="split-view-name" aria-orientation="vertical" data-is="splitter">
+    <span class="grip" data-is="handle"></span>
+  </div>
+  <div class="pane"><b></b><span class="pic"></span><span class="line"></span><span class="line"></span></div>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: calc(var(--at) * 1% - 8px) 16px 1fr; height: 160px; }
+.pane { display: grid; align-content: start; gap: 12px; padding: 8px 4px; border-radius: 8px; background: #fff; color: var(--ink); overflow: hidden; }
+.bar { display: grid; place-items: center; border-radius: 4px; cursor: col-resize; touch-action: none; }
+.bar:hover, .bar:active { background: rgb(255 255 255 / 0.3); }
+.grip { width: 6px; height: 40px; border-radius: 3px; background: #fff; }
+b { text-align: center; }
+'''
+js = '''
+const split = demo.querySelector(".split");
+const bar = demo.querySelector(".bar");
+const [left, right] = demo.querySelectorAll("b");
+let min = 20, at = 40;
+const move = (value) => {
+  at = Math.round(Math.min(100 - min, Math.max(min, value)));
+  demo.style.setProperty("--at", at);
+  bar.ariaValueNow = at;
+  bar.ariaValueMin = min;
+  bar.ariaValueMax = 100 - min;
+  left.textContent = at + "%";
+  right.textContent = 100 - at + "%";
+};
+bar.addEventListener("pointerdown", (event) => bar.setPointerCapture(event.pointerId));
+bar.addEventListener("pointermove", (event) => {
+  if (!bar.hasPointerCapture(event.pointerId)) return;
+  const box = split.getBoundingClientRect();
+  move(((event.clientX - box.left) / box.width) * 100);
+});
+bar.addEventListener("keydown", (event) => {
+  const next = { ArrowLeft: at - 5, ArrowRight: at + 5, Home: min, End: 100 - min }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  move(next);
+});
+return (knobs) => {
+  min = knobs.min;
+  move(at);
+};
+'''

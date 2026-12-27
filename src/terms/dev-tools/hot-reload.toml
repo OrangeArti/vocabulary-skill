@@ -1,0 +1,117 @@
+term = "Hot reload"
+level = "base"
+kind = "standard"
+aliases = ["HMR", "hot module replacement"]
+sources = [
+  "https://webpack.js.org/concepts/hot-module-replacement/",
+  "https://vite.dev/guide/features.html",
+]
+
+[what]
+ru = "Сохранили файл — изменение сразу видно в открытом приложении. Страница не перезагружается, введённое обычно не пропадает."
+en = "Save a file and the change shows up in the running app at once. The page does not reload, and what you typed usually stays."
+
+[search]
+ru = ["чтобы страница обновлялась сама", "не перезагружать страницу после правок", "изменения сразу видны в браузере", "при обновлении всё сбрасывается"]
+en = ["page updates by itself when I save", "see changes without refreshing", "keep the form after an edit"]
+
+[[parts]]
+name = "source file"
+ru = "Файл, который вы правите в редакторе."
+en = "The file you edit in your editor."
+
+[[parts]]
+name = "running app"
+ru = "Приложение, открытое в браузере во время разработки."
+en = "The app open in the browser while you develop."
+
+[[parts]]
+name = "state"
+side = "above"
+ru = "То, что накопилось в приложении: счётчик, текст в форме, открытое окно."
+en = "What has built up in the app: a counter, text in a form, an open window."
+
+[[options]]
+name = "HMR"
+ru = "Hot module replacement: заменяется только изменённый модуль, состояние обычно остаётся."
+en = "Hot module replacement: only the changed module is swapped, the state usually stays."
+
+[[options]]
+name = "full reload"
+ru = "Страница открывается заново, состояние теряется. Так бывает, если заменить файл на ходу нельзя."
+en = "The page opens again and the state is lost. It happens when a file cannot be swapped on the fly."
+
+[[options]]
+name = "dev server"
+ru = "Программа на вашем компьютере, которая следит за файлами и отдаёт их браузеру. Например, Vite."
+en = "A program on your computer that watches the files and serves them to the browser. Vite is one."
+
+[[options]]
+name = "development only"
+ru = "Работает только при разработке. Посетители сайта этого не видят."
+en = "Works only during development. Visitors of the site never see it."
+
+[prompt]
+ru = "Настрой dev server с hot reload: при сохранении файла обновляется только изменённый модуль, а состояние страницы остаётся. Сейчас страница перезагружается целиком, найди почему."
+en = "Set up the dev server with hot reload: saving a file updates only the changed module and the page state stays. Right now the whole page reloads, find out why."
+
+[[confused]]
+name = "live reload"
+ru = "Тоже срабатывает само, но перезагружает страницу целиком."
+en = "Also works by itself, but reloads the whole page."
+
+[[confused]]
+name = "deploy"
+ru = "Выкладывает новую версию для всех. Hot reload виден только вам."
+en = "Publishes a new version for everyone. Only you see a hot reload."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="two">
+    <p class="panel file" data-is="source file">button {<br>&nbsp; color: <b class="value"></b>;<br>}</p>
+    <div class="panel app" data-is="running app">
+      <button type="button" class="like">[[Лайки|Likes]]: <b class="count" data-is="state">3</b></button>
+    </div>
+  </div>
+  <button type="button" class="btn ghost">[[Сменить цвет: hot reload|New color: hot reload]]</button>
+  <button type="button" class="btn ghost">[[Сменить цвет: full reload|New color: full reload]]</button>
+  <p class="note" role="status">[[Наберите лайки и смените цвет|Collect likes, then change the color]]</p>
+</div>
+'''
+css = '''
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two .panel { padding: 12px 8px; }
+.file { font-weight: 600; }
+.value { color: var(--c); font-weight: 700; }
+.app { display: grid; place-items: center; }
+.app.blank .like { visibility: hidden; }
+.like { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--c); color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.count { padding-top: 8px; font-weight: 700; border-radius: 4px; }
+.btn { padding: 0 8px; }
+'''
+js = '''
+const colors = [["blue", "#1d3fbb"], ["green", "#0a5a46"], ["red", "#a8271c"]];
+const app = demo.querySelector(".app");
+const count = demo.querySelector(".count");
+const note = demo.querySelector(".note");
+const [hot, full] = demo.querySelectorAll(".btn");
+let color = 0;
+const paint = () => {
+  demo.querySelector(".value").textContent = colors[color][0];
+  demo.style.setProperty("--c", colors[color][1]);
+};
+const save = () => { color = (color + 1) % colors.length; paint(); };
+demo.querySelector(".like").addEventListener("click", () => { count.textContent = Number(count.textContent) + 1; });
+hot.addEventListener("click", () => { save(); kit.say(note, "Цвет новый, лайки на месте", "New color, the likes are still there"); });
+kit.run(full, async () => {
+  app.classList.add("blank");
+  kit.say(note, "Страница загружается заново", "The page is loading again");
+  await kit.wait(700);
+  save();
+  count.textContent = 0;
+  app.classList.remove("blank");
+  kit.say(note, "Цвет новый, но лайки пропали", "New color, but the likes are gone");
+});
+paint();
+'''

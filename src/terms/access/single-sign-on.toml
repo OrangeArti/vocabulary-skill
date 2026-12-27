@@ -1,0 +1,126 @@
+term = "Single sign-on"
+level = "advanced"
+kind = "standard"
+aliases = ["SSO"]
+sources = [
+  "https://csrc.nist.gov/glossary/term/single_sign_on",
+  "https://openid.net/specs/openid-connect-core-1_0.html",
+]
+
+[what]
+ru = "Один вход на все сервисы. Вошли в аккаунт компании, и почта, чат и файлы открываются без нового пароля."
+en = "One login for many services. Sign in to the company account, and mail, chat and files open without another password."
+
+[search]
+ru = ["один пароль на все сервисы", "вход через корпоративный аккаунт", "не вводить пароль в каждой программе"]
+en = ["one login for everything", "log in with company account", "stop typing passwords in every app"]
+
+[[parts]]
+name = "IdP"
+ru = "Identity provider: сервис, который проверяет человека и ручается за него. Например, Google или Okta."
+en = "Identity provider: the service that checks the person and vouches for them. Google and Okta are examples."
+
+[[parts]]
+name = "SSO session"
+side = "above"
+ru = "Отметка, что человек уже вошёл. Пока она есть, пароль больше не спрашивают."
+en = "A mark that the person is already signed in. While it lasts, nobody asks for the password."
+
+[[parts]]
+name = "app"
+ru = "Сервис, который верит ответу IdP и сам пароль не видит."
+en = "A service that trusts the IdP’s answer and never sees the password."
+
+[[options]]
+name = "OpenID Connect"
+ru = "Протокол входа поверх OAuth 2.0. Обычный выбор для новых приложений."
+en = "A sign-in protocol on top of OAuth 2.0. The usual choice for new apps."
+
+[[options]]
+name = "SAML"
+ru = "Более старый протокол на XML. Его часто просят крупные компании."
+en = "An older protocol based on XML. Large companies often ask for it."
+
+[[options]]
+name = "single logout"
+ru = "Выход сразу отовсюду. Его настраивают отдельно, сам он не появляется."
+en = "Signing out everywhere at once. It needs its own setup and does not come for free."
+
+[[options]]
+name = "SCIM"
+ru = "Протокол, по которому компания сама создаёт и удаляет аккаунты сотрудников в вашем сервисе."
+en = "A protocol that lets a company create and remove its staff accounts in your service."
+
+[prompt]
+ru = "Добавь вход через SSO по OpenID Connect. При первом входе создавай аккаунт, связывай его по паре iss и sub, а не по email. Проверяй у ID token подпись, iss, aud, exp и nonce."
+en = "Add SSO through OpenID Connect. Create the account on first login and link it by iss and sub together, not by email. Verify the ID token’s signature, iss, aud, exp and nonce."
+
+[[confused]]
+name = "password manager"
+ru = "Хранит много разных паролей и подставляет их. При SSO отдельных паролей у сервисов нет."
+en = "Stores many different passwords and fills them in. With SSO the services have no separate passwords."
+
+[[confused]]
+name = "OAuth"
+ru = "Даёт приложению доступ к данным. Для входа поверх него нужен OpenID Connect."
+en = "Gives an app access to data. For signing in, OpenID Connect is added on top."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="top-row">
+    <div class="node idp" data-is="IdP">[[Аккаунт компании|Company account]]</div>
+    <div class="state" data-is="SSO session" role="status"></div>
+  </div>
+  <div class="row">
+    <p class="note">[[Пароль вводили:|Password typed:]] <b class="count">0</b></p>
+    <button type="button" class="btn ghost out">[[Сначала|Start over]]</button>
+  </div>
+  <div class="apps">
+    <button type="button" class="node" data-is="app">[[Почта|Mail]]<small></small></button>
+    <button type="button" class="node">[[Чат|Chat]]<small></small></button>
+    <button type="button" class="node">[[Файлы|Files]]<small></small></button>
+  </div>
+</div>
+'''
+css = '''
+.top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.state { display: grid; place-items: center; padding: 8px; border: 2px dashed #fff; border-radius: 10px; font-weight: 600; line-height: 1.2; text-align: center; }
+.state.on { border-style: solid; background: var(--ink); }
+.row { justify-content: space-between; margin: 8px 0; }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.apps .node { min-width: 0; border: 0; }
+small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.open small { color: var(--backend); font-weight: 700; }
+'''
+js = '''
+const idp = demo.querySelector(".idp");
+const state = demo.querySelector(".state");
+const apps = [...demo.querySelectorAll(".apps .node")];
+let signed = false, typed = 0;
+const mark = (app, open) => {
+  app.classList.toggle("open", open);
+  kit.say(app.querySelector("small"), open ? "открыто" : "закрыто", open ? "open" : "closed");
+};
+const draw = () => {
+  state.classList.toggle("on", signed);
+  kit.say(state, signed ? "Вход выполнен" : "Входа нет", signed ? "Signed in" : "Not signed in");
+  demo.querySelector(".count").textContent = typed;
+};
+for (const app of apps) {
+  mark(app, false);
+  kit.run(app, async () => {
+    await kit.send(app, idp, "кто это?", "who is it?");
+    if (!signed) { signed = true; typed++; draw(); }
+    await kit.send(idp, app, "Анна", "Anna");
+    mark(app, true);
+  });
+}
+demo.querySelector(".out").addEventListener("click", () => {
+  signed = false;
+  typed = 0;
+  for (const app of apps) mark(app, false);
+  draw();
+});
+draw();
+'''

@@ -1,0 +1,149 @@
+term = "Backup"
+level = "base"
+kind = "standard"
+aliases = ["database backup", "database dump"]
+sources = [
+  "https://www.postgresql.org/docs/current/backup.html",
+  "https://www.postgresql.org/docs/current/continuous-archiving.html",
+  "https://csrc.nist.gov/glossary/term/recovery_point_objective",
+  "https://csrc.nist.gov/glossary/term/recovery_time_objective",
+]
+
+[what]
+ru = "Копия данных на случай беды. То, что записали после неё, она не вернёт."
+en = "A copy of the data for a bad day. It cannot bring back what was written after it was made."
+
+[search]
+ru = ["резервная копия", "бэкап", "случайно удалил данные", "как не потерять базу"]
+en = ["spare copy of the data", "deleted data by accident", "how not to lose the database"]
+
+[[parts]]
+name = "backup"
+side = "below"
+ru = "Момент, когда сделали копию. К нему можно вернуться."
+en = "The moment a copy was made. You can go back to it."
+
+[[parts]]
+name = "data loss"
+side = "below"
+ru = "Работа между последней копией и сбоем. Чем чаще копии, тем она меньше."
+en = "Work between the last copy and the failure. The more often you copy, the less there is."
+
+[[parts]]
+name = "failure"
+side = "below"
+ru = "Сбой: сломался диск, ошиблась программа, кто-то удалил таблицу."
+en = "Something went wrong: a dead disk, a bug, a deleted table."
+
+[[options]]
+name = "RPO"
+ru = "Сколько последних данных не страшно потерять: час, день. Отсюда частота копий."
+en = "How much recent data you can afford to lose: an hour, a day. It sets how often to copy."
+
+[[options]]
+name = "RTO"
+ru = "За сколько всё должно снова заработать."
+en = "How soon everything has to work again."
+
+[[options]]
+name = "SQL dump"
+ru = "Копия в виде файла с командами, которые заново создают базу. В PostgreSQL её делает `pg_dump`."
+en = "A copy in the form of a file with commands that rebuild the database. PostgreSQL makes it with `pg_dump`."
+
+[[options]]
+name = "point-in-time"
+ru = "Восстановление на любой момент: к полной копии базы добавляют журнал всех изменений. Файл от `pg_dump` для этого не подходит. Сокращённо PITR."
+en = "Recovery to any moment: a full copy of the database plus a log of all changes. A `pg_dump` file does not work for this. PITR for short."
+
+[[options]]
+name = "retention"
+ru = "Сколько дней хранить копии. Например, 30."
+en = "How many days to keep copies. For example, 30."
+
+[[options]]
+name = "restore test"
+ru = "Пробное восстановление. Без него неизвестно, рабочая ли копия."
+en = "A trial recovery. Without it you do not know whether the copy works."
+
+[[knobs]]
+id = "interval"
+ru = "Время между копиями"
+en = "Time between copies"
+unit = "h"
+value = 24
+min = 2
+max = 36
+step = 2
+
+[prompt]
+ru = "Настрой автоматический backup базы раз в {interval} ч. Храни копии 30 дней в отдельном хранилище, не на сервере базы, и в зашифрованном виде. Напиши инструкцию по восстановлению и проверь её на пустой базе."
+en = "Set up an automatic database backup every {interval} h. Keep copies for 30 days in separate storage, not on the database server, and encrypted. Write restore instructions and test them on an empty database."
+
+[[confused]]
+name = "replication"
+ru = "Живая копия, которая повторяет всё сразу. Удалили таблицу — исчезла и там."
+en = "A live copy that repeats everything at once. Delete a table and it is gone there too."
+
+[[confused]]
+name = "git"
+ru = "Хранит историю кода. Данных пользователей там нет."
+en = "Keeps the history of the code. User data is not in it."
+
+[demo]
+html = '''
+<div class="col">
+  <label for="backup-crash">[[Когда случился сбой|When the failure happens]]</label>
+  <input type="range" id="backup-crash" min="6" max="48" value="44">
+  <p class="note" role="status"></p>
+  <div class="scale"><span>0</span><span>24 [[ч|h]]</span><span>48 [[ч|h]]</span></div>
+  <div class="time">
+    <span class="lost" data-is="data loss"></span>
+    <span class="tick" data-is="backup"></span>
+    <span class="crash" data-is="failure"></span>
+  </div>
+</div>
+'''
+css = '''
+.time { container-type: inline-size; position: relative; height: 64px; border-radius: 8px; background: #fff; }
+.time > * { position: absolute; }
+.tick { bottom: 0; width: 4px; height: 40px; margin-left: -2px; border-radius: 2px 2px 0 0; background: var(--plate); }
+.tick.last { height: 64px; border-radius: 0; }
+.tick.never { background: #c6cedd; }
+/* Не уже 24 px, чтобы метки data loss и failure не спорили за место. Закрашена только потерянная часть */
+.lost { top: 0; bottom: 0; width: max(24px, var(--loss)); background: linear-gradient(#ffb4a8 0 0) right / max(4px, var(--loss)) 100% no-repeat; }
+.crash { top: -6px; bottom: -6px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.scale { display: flex; justify-content: space-between; font-size: 0.875rem; }
+input { width: 86%; margin: 0 0 0 14%; accent-color: var(--point); }
+.note { min-height: 48px; }
+'''
+js = '''
+const HOURS = 48;
+const time = demo.querySelector(".time");
+const input = demo.querySelector("input");
+const first = demo.querySelector(".tick");
+const lost = demo.querySelector(".lost");
+let interval = 24;
+const at = (hour) => 2 + hour / HOURS * 96 + "%";
+const draw = () => {
+  const crash = Number(input.value);
+  const last = Math.floor(crash / interval) * interval;
+  for (const tick of [...time.querySelectorAll(".tick")].slice(1)) tick.remove();
+  for (let hour = 0; hour <= HOURS; hour += interval) {
+    const tick = hour ? first.cloneNode() : first;
+    tick.className = "tick" + (hour === last ? " last" : hour > crash ? " never" : "");
+    tick.style.left = at(hour);
+    if (hour) time.insertBefore(tick, demo.querySelector(".crash"));
+  }
+  lost.style.right = `calc(100% - ${at(crash)})`;
+  lost.style.setProperty("--loss", (crash - last) / HOURS * 96 + "cqw");
+  demo.querySelector(".crash").style.left = at(crash);
+  if (crash === last) kit.say(note, "Повезло: копия только что сделана", "Lucky: a copy has just been made");
+  else kit.say(note, "Вернёмся на " + last + "-й час. Пропало часов работы: " + (crash - last), "Back to hour " + last + ". Hours of work lost: " + (crash - last));
+};
+const note = demo.querySelector(".note");
+input.addEventListener("input", draw);
+return (knobs) => {
+  interval = knobs.interval;
+  draw();
+};
+'''

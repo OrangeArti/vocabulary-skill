@@ -1,0 +1,129 @@
+term = "Code splitting"
+level = "advanced"
+kind = "standard"
+aliases = ["bundle splitting", "chunking"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Code_splitting",
+  "https://webpack.js.org/guides/code-splitting/",
+]
+
+[what]
+ru = "JavaScript режут на части. Сначала скачивается только нужное для этой страницы, остальное — когда до него дойдёт дело."
+en = "JavaScript is cut into pieces. Only what this page needs downloads first; the rest comes when it is needed."
+
+[search]
+ru = ["сайт скачивает слишком много JavaScript", "грузить код только для открытой страницы", "огромный bundle", "первый вход очень долгий"]
+en = ["too much JavaScript to download", "load code only for the open page", "bundle is too big"]
+
+[[parts]]
+name = "main chunk"
+side = "below"
+ru = "Общий код. Нужен всегда, поэтому скачивается сразу."
+en = "Shared code. It is always needed, so it downloads right away."
+
+[[parts]]
+name = "lazy chunk"
+side = "below"
+ru = "Код одного раздела. Скачивается, когда раздел открыли."
+en = "The code of one section. It downloads when that section is opened."
+
+[[options]]
+name = "import()"
+ru = "Команда, по которой сборщик делает отдельный файл: `import(\"./reports.js\")`."
+en = "The command that makes the bundler create a separate file: `import(\"./reports.js\")`."
+
+[[options]]
+name = "by route"
+ru = "Своя часть для каждой страницы. С этого обычно начинают, многие фреймворки делают это сами."
+en = "A piece for each page. The usual first step, and many frameworks do it for you."
+
+[[options]]
+name = "by component"
+ru = "Отдельно тяжёлые вещи: редактор, карта, графики. В React для этого есть `lazy`."
+en = "Heavy things go separately: an editor, a map, charts. React has `lazy` for this."
+
+[[options]]
+name = "vendor chunk"
+ru = "Библиотеки отдельным файлом. Они меняются редко, и браузер берёт их из cache."
+en = "Libraries in their own file. They rarely change, so the browser takes them from cache."
+
+[[options]]
+name = "prefetch"
+ru = "Скачать следующую часть заранее, пока браузер свободен."
+en = "Download the next piece early, while the browser is idle."
+
+[prompt]
+ru = "Раздели код по маршрутам: каждая страница в своём chunk через import(). Редактор графиков вынеси отдельно и грузи при открытии, на время загрузки покажи skeleton. Сравни размер main chunk до и после."
+en = "Split the code by route: each page in its own chunk with import(). Move the chart editor to a separate chunk, load it when opened and show a skeleton meanwhile. Compare the main chunk size before and after."
+
+[[confused]]
+name = "tree shaking"
+ru = "Выбрасывает неиспользуемый код совсем. Code splitting ничего не удаляет, а откладывает."
+en = "Throws unused code away for good. Code splitting removes nothing, it postpones."
+
+[[confused]]
+name = "lazy loading"
+ru = "Общая идея «загрузить потом». Для JavaScript её обеспечивает code splitting."
+en = "The general idea of loading later. For JavaScript, code splitting makes it possible."
+
+[demo]
+html = '''
+<div class="tabs">
+  <button type="button" class="btn ghost" aria-pressed="true">[[Главная|Home]]</button>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Заказы|Orders]]</button>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Отчёты|Reports]]</button>
+</div>
+<label><input type="checkbox" checked> [[Делить код на части|Split the code]]</label>
+<p class="note" role="status"></p>
+<div class="chunks">
+  <span class="chunk" data-is="main chunk"><b>50</b></span>
+  <span class="chunk"><b>60</b></span>
+  <span class="chunk" data-is="lazy chunk"><b>130 KB</b></span>
+</div>
+'''
+css = '''
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tabs .btn { min-width: 0; padding: 0; border-color: #fff; font-size: 0.875rem; }
+.tabs [aria-pressed="false"] { background: none; color: #fff; }
+label { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+.chunks { display: grid; grid-template-columns: 50fr 60fr 130fr; gap: 6px; margin-top: 8px; }
+.whole { gap: 0; }
+.chunk { position: relative; display: grid; place-items: center; height: 56px; border: 2px dashed #fff; border-radius: 8px; background: linear-gradient(#fff 0 0) no-repeat 0 / 0; }
+.chunk.on { border-style: solid; background-size: 100%; color: var(--ink); }
+.whole .chunk { border-radius: 0; }
+'''
+js = '''
+const SIZES = [50, 60, 130];
+const tabs = [...demo.querySelectorAll(".tabs button")];
+const split = demo.querySelector("input");
+const chunks = demo.querySelectorAll(".chunk");
+const note = demo.querySelector(".note");
+let loaded = [true, false, false];
+const draw = () => {
+  chunks.forEach((chunk, at) => chunk.classList.toggle("on", loaded[at]));
+  demo.querySelector(".chunks").classList.toggle("whole", !split.checked);
+  // Без деления частей нет, есть один файл
+  chunks[0].dataset.is = split.checked ? "main chunk" : "";
+  chunks[2].dataset.is = split.checked ? "lazy chunk" : "";
+  const sum = SIZES.reduce((total, size, at) => total + (loaded[at] ? size : 0), 0);
+  kit.say(note, `Скачано ${sum} KB из 240`, `Downloaded ${sum} of 240 KB`);
+};
+const open = (tab) => tabs.forEach((other) => other.setAttribute("aria-pressed", other === tab));
+tabs.forEach((tab, at) => kit.run(tab, async () => {
+  open(tab);
+  if (loaded[at]) return;
+  const time = SIZES[at] * 8;
+  kit.say(note, `Качаем ещё ${SIZES[at]} KB…`, `Loading ${SIZES[at]} KB more…`);
+  if (!kit.calm.matches) chunks[at].animate([{ backgroundSize: "0 100%" }, { backgroundSize: "100% 100%" }], time);
+  await kit.wait(time);
+  loaded[at] = true;
+  draw();
+}));
+split.addEventListener("change", () => {
+  loaded = [true, !split.checked, !split.checked];
+  open(tabs[0]);
+  draw();
+});
+draw();
+'''

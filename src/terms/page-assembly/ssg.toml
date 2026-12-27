@@ -1,0 +1,114 @@
+term = "SSG"
+level = "base"
+kind = "standard"
+aliases = ["static site generation", "static rendering"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/SSG",
+  "https://web.dev/articles/rendering-on-the-web",
+  "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+]
+
+[what]
+ru = "Все страницы собирают заранее, один раз, и раздают как готовые файлы. Быстро, но новое появится только после новой сборки."
+en = "All pages are built once, in advance, and served as ready files. Fast, but changes appear only after the next build."
+
+[search]
+ru = ["сайт из готовых файлов", "поменял текст, а на сайте старый", "блог без сервера", "собрать страницы заранее"]
+en = ["site made of ready files", "changed the text but the site shows the old one", "blog without a server"]
+
+[[parts]]
+name = "content"
+ru = "Исходные данные: тексты, цены, статьи. Посетители их напрямую не видят."
+en = "The source data: texts, prices, posts. Visitors do not see it directly."
+
+[[parts]]
+name = "static file"
+ru = "Готовая страница. Каждый посетитель получает одну и ту же копию."
+en = "The finished page. Every visitor gets the same copy."
+
+[[parts]]
+name = "build"
+ru = "Сборка: превращает данные в файлы. Пока её не запустили, на сайте старая версия."
+en = "The step that turns data into files. Until you run it, the site shows the old version."
+
+[[options]]
+name = "CDN"
+ru = "Сеть серверов по миру. Готовые файлы лежат рядом с посетителем и открываются быстро."
+en = "A network of servers around the world. Ready files sit close to visitors and open fast."
+
+[[options]]
+name = "ISR"
+ru = "Incremental Static Regeneration из Next.js: обновляет отдельные страницы без сборки всего сайта."
+en = "Incremental Static Regeneration in Next.js: it updates single pages without rebuilding the whole site."
+
+[[options]]
+name = "revalidate"
+ru = "Через сколько секунд страницу с ISR можно собрать заново. Например, `60`."
+en = "After how many seconds an ISR page may be built again. For example, `60`."
+
+[prompt]
+ru = "Блог сделай на SSG: страницы собираются при build и раздаются через CDN. Когда статью меняют в CMS, новый build должен запускаться сам, по webhook."
+en = "Build the blog with SSG: pages are made at build time and served from a CDN. When a post changes in the CMS, a webhook should start a new build automatically."
+
+[[confused]]
+name = "SSR"
+ru = "Собирает страницу при каждом открытии. Данные всегда свежие, но нужен работающий сервер."
+en = "Builds the page on every visit. The data is always fresh, but a running server is needed."
+
+[[confused]]
+name = "cache"
+ru = "Хранит копию ответа какое-то время. SSG вообще не ждёт первого посетителя: файлы уже есть."
+en = "Keeps a copy of a reply for a while. SSG does not even wait for the first visitor: the files are already there."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+    <div class="panel" data-is="content"><small>[[Данные|Data]]</small><b class="now"></b><button type="button" class="btn ghost">+10</button></div>
+    <div class="win" data-is="static file"><small>price.html</small><b class="shown"></b><small class="time"></small></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn build" data-is="build">Build</button>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { display: grid; gap: 4px; padding: 12px; }
+.win { padding-bottom: 12px; border: 3px solid #fff; }
+.win > * { display: block; padding: 0 9px; }
+.old { border-style: dashed; border-color: var(--point); background: var(--surface); }
+small { font-size: 14px; }
+.time { font-variant-numeric: tabular-nums; }
+.build { border-color: #fff; }
+.row { flex-wrap: nowrap; }
+.note { min-height: 48px; align-content: center; line-height: 1.25; }
+'''
+js = '''
+const [source, file] = demo.querySelector(".split").children;
+const [raise, build] = demo.querySelectorAll("button");
+const note = demo.querySelector(".note");
+let price = 100;
+const show = (name) => kit.say(demo.querySelector(name), "Цена " + price, "Price " + price);
+const publish = () => {
+  show(".shown");
+  demo.querySelector(".time").textContent = new Date().toTimeString().slice(0, 8);
+  file.classList.remove("old");
+  kit.say(note, "Посетители видят этот файл", "Visitors see this file");
+};
+raise.addEventListener("click", () => {
+  price += 10;
+  show(".now");
+  file.classList.add("old");
+  kit.say(note, "Файл старый, нужен build", "The file is old, run a build");
+});
+kit.run(build, async () => {
+  await kit.send(source, file, "build");
+  publish();
+});
+show(".now");
+publish();
+'''

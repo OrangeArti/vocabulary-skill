@@ -1,0 +1,138 @@
+term = "Rate limiting"
+level = "base"
+kind = "standard"
+aliases = ["rate limit"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Rate_limit",
+  "https://www.rfc-editor.org/rfc/rfc6585.html",
+]
+
+[what]
+ru = "Ограничение: не больше стольких-то запросов за промежуток времени. Лишние сервер отклоняет."
+en = "A cap: no more than so many requests in a period of time. The server turns the extra ones away."
+
+[search]
+ru = ["слишком много запросов", "защита от перебора паролей", "ограничить число запросов", "ошибка 429"]
+en = ["too many requests", "stop password guessing", "limit how often someone can call", "error 429"]
+
+[[parts]]
+name = "limit"
+ru = "Сколько запросов можно сделать за один промежуток."
+en = "How many requests fit in one period."
+
+[[parts]]
+name = "response"
+ru = "Ответ сервера. Сверх лимита — код `429 Too Many Requests`."
+en = "The server’s answer. Over the limit it is `429 Too Many Requests`."
+
+[[parts]]
+name = "window"
+ru = "Промежуток времени. Когда он кончается, счёт начинается заново."
+en = "The period of time. When it ends, counting starts again."
+
+[[options]]
+name = "per IP, per user"
+ru = "Чьи запросы считают вместе: одного адреса, аккаунта или API key."
+en = "Whose requests are counted together: an address, an account or an API key."
+
+[[options]]
+name = "fixed window"
+ru = "Счёт обнуляется через равные промежутки. Просто, но на границе двух окон может пройти двойная порция."
+en = "The count resets at regular intervals. Simple, but a double portion can slip through at the border of two windows."
+
+[[options]]
+name = "sliding window"
+ru = "Считают последние секунды от текущего момента. Ровнее, чем fixed window."
+en = "Counts the last seconds from the current moment. Smoother than a fixed window."
+
+[[options]]
+name = "token bucket"
+ru = "Запас запросов пополняется с постоянной скоростью. Допускает короткие всплески."
+en = "A stock of requests refills at a steady speed. Short bursts are fine."
+
+[[options]]
+name = "Retry-After"
+ru = "Заголовок ответа: через сколько секунд или в какое время пробовать снова."
+en = "A response header: how many seconds to wait, or at what time to try again."
+
+[[knobs]]
+id = "limit"
+ru = "Лимит"
+en = "Limit"
+value = 5
+min = 1
+max = 12
+
+[[knobs]]
+id = "window"
+ru = "Окно, секунд"
+en = "Window, seconds"
+value = 10
+min = 3
+max = 60
+
+[prompt]
+ru = "Добавь rate limiting: не больше {limit} запросов за {window} секунд с одного пользователя. Лишним отвечай 429 с заголовком Retry-After. Для входа в аккаунт сделай лимит строже."
+en = "Add rate limiting: at most {limit} requests per {window} seconds for one user. Answer extra ones with 429 and a Retry-After header. Make the limit for login stricter."
+
+[[confused]]
+name = "throttle"
+ru = "Про сервер эти слова часто значат одно и то же. В коде страницы throttle — это когда программа сама реже запускает своё действие."
+en = "For servers the two words often mean the same. In page code, throttle means a program runs its own action less often."
+
+[[confused]]
+name = "quota"
+ru = "Общий запас на долгий срок, например 10 000 запросов в месяц."
+en = "A total for a long period, for example 10,000 requests a month."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+    <div class="slots" data-is="limit"></div>
+    <div class="answer" data-is="response" role="status">[[Ждём запрос|Waiting]]</div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Запрос|Request]]</button>
+    <p class="note"></p>
+  </div>
+  <div class="time" data-is="window"><span></span></div>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; margin-bottom: 8px; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.slots i { height: 20px; border: 2px solid #fff; border-radius: 4px; }
+.slots .used { background: #fff; }
+.answer { padding: 10px 6px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; line-height: 1.2; text-align: center; }
+.answer.no { background: #ffd9d3; }
+.time { height: 14px; margin-top: 8px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.time span { display: block; width: 100%; height: 100%; background: #fff; }
+.note { font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const answer = demo.querySelector(".answer");
+const slots = demo.querySelector(".slots");
+let limit = 0, size = 0, used = 0, left = 0, timer = 0;
+const draw = () => {
+  slots.replaceChildren(...Array.from({ length: limit }, (_, index) => {
+    const slot = document.createElement("i");
+    slot.classList.toggle("used", index < used);
+    return slot;
+  }));
+  demo.querySelector(".time span").style.width = (left / size) * 100 + "%";
+  kit.say(demo.querySelector(".note"), "Сброс: " + left + " с", "Reset: " + left + " s");
+};
+const reset = () => { clearInterval(timer); timer = 0; used = 0; left = size; draw(); };
+const tick = () => { left--; if (left > 0) draw(); else reset(); };
+demo.querySelector("button").addEventListener("click", () => {
+  timer ||= setInterval(tick, 1000);
+  const ok = used < limit;
+  if (ok) used++;
+  answer.classList.toggle("no", !ok);
+  if (ok) kit.say(answer, "200 OK");
+  else kit.say(answer, "429 слишком часто", "429 too many");
+  draw();
+});
+return (knobs) => { limit = knobs.limit; size = knobs.window; reset(); };
+'''

@@ -1,0 +1,116 @@
+term = "Rem"
+level = "base"
+kind = "standard"
+aliases = ["root em"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
+]
+
+[what]
+ru = "Размер относительно основного текста страницы. `1rem` — это обычно 16 px. Человек увеличил шрифт — выросло всё, что в rem."
+en = "A size relative to the main text of the page. `1rem` is usually 16 px. If a person enlarges the font, everything in rem grows."
+
+[search]
+ru = ["размер относительно шрифта страницы", "чтобы всё увеличивалось вместе", "шрифт не меняется в настройках браузера"]
+en = ["size relative to page font", "everything scales together"]
+
+[[parts]]
+name = "heading"
+side = "above"
+ru = "Заголовок, размер которого задан в rem."
+en = "A heading sized in rem."
+
+[[parts]]
+name = "1rem"
+side = "below"
+ru = "Обычный текст: ровно один размер основного шрифта."
+en = "Regular text: exactly one base font size."
+
+[[parts]]
+name = "16px"
+side = "below"
+ru = "Текст в px. На настройку не реагирует."
+en = "Text in px. It ignores the setting."
+
+[[options]]
+name = "root font size"
+ru = "Размер шрифта у `html`. По умолчанию в браузерах 16 px, человек может поменять его в настройках."
+en = "The font size on `html`. Browsers default to 16 px, and people can change it in settings."
+
+[[options]]
+name = "0.875rem"
+ru = "14 px: мелкие подписи."
+en = "14 px: small captions."
+
+[[options]]
+name = "1rem"
+ru = "16 px: обычный текст."
+en = "16 px: regular text."
+
+[[options]]
+name = "1.5rem"
+ru = "24 px: небольшой заголовок."
+en = "24 px: a small heading."
+
+[[options]]
+name = "px → rem"
+ru = "Разделите px на 16: `20 / 16 = 1.25rem`."
+en = "Divide px by 16: `20 / 16 = 1.25rem`."
+
+[[knobs]]
+id = "root"
+ru = "Шрифт страницы"
+en = "Page font size"
+unit = "px"
+value = 16
+min = 12
+max = 24
+
+[[knobs]]
+id = "heading"
+ru = "Заголовок"
+en = "Heading"
+unit = "rem"
+value = 2
+min = 1.25
+max = 2.5
+step = 0.25
+
+[prompt]
+ru = "Задай размеры шрифтов в rem: обычный текст 1rem, заголовок {heading}rem. Размер шрифта у html в px не фиксируй. Проверь страницу при шрифте браузера {root} px."
+en = "Set font sizes in rem: body text 1rem, heading {heading}rem. Do not fix the html font size in px. Test the page with the browser font at {root} px."
+
+[[confused]]
+name = "em"
+ru = "Считается от шрифта самого элемента или родителя, а не всей страницы."
+en = "Counted from the font of the element or its parent, not of the whole page."
+
+[[confused]]
+name = "px"
+ru = "Не меняется, когда человек увеличивает шрифт в настройках браузера."
+en = "Stays the same when a person enlarges the font in browser settings."
+
+[demo]
+html = '''
+<div class="panel">
+  <p><span class="big" data-is="heading">[[Текст|Title]]</span></p>
+  <p class="note" role="status"></p>
+  <p class="pair"><span class="base" data-is="1rem">[[Растёт|Grows]]</span><span class="fixed" data-is="16px">[[Не растёт|Does not]]</span></p>
+</div>
+'''
+css = '''
+.panel { display: grid; align-content: space-between; height: 180px; }
+.big { font-size: calc(var(--heading) * var(--root)); font-weight: 800; line-height: 1.1; }
+.pair { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.base { font-size: var(--root); }
+.fixed { font-size: 16px; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+return ({ root, heading }) => {
+  demo.style.setProperty("--root", root + "px");
+  demo.style.setProperty("--heading", heading);
+  kit.say(note, heading + "rem = " + heading + " × " + root + " = " + heading * root + " px");
+};
+'''

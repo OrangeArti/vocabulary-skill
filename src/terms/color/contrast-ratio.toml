@@ -1,0 +1,138 @@
+term = "Contrast ratio"
+level = "base"
+kind = "standard"
+aliases = ["color contrast"]
+sources = [
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+]
+
+[what]
+ru = "Число, которое показывает, насколько текст отличается от фона по яркости. От 1:1 (не видно) до 21:1 (чёрное на белом)."
+en = "A number that shows how much text differs from its background in brightness. From 1:1 (invisible) to 21:1 (black on white)."
+
+[search]
+ru = ["текст плохо видно на фоне", "бледный текст", "серые буквы не читаются", "проверить читаемость цвета"]
+en = ["text is hard to read", "text too light on the background", "check color readability"]
+
+[[parts]]
+name = "text"
+ru = "Цвет букв. В расчёт идёт его яркость, а не оттенок."
+en = "The color of the letters. The formula uses its brightness, not its hue."
+
+[[parts]]
+name = "background"
+ru = "Цвет прямо под буквами. Если там фото, проверяют самое неудачное место."
+en = "The color right behind the letters. Over a photo, check the worst spot."
+
+[[parts]]
+name = "ratio"
+ru = "Соотношение яркостей. Чем больше, тем легче читать."
+en = "The brightness ratio. The larger it is, the easier to read."
+
+[[parts]]
+name = "threshold"
+ru = "Порог WCAG для обычного текста: 4.5:1. Округлять нельзя, 4.49 не проходит."
+en = "The WCAG limit for normal text: 4.5:1. No rounding up: 4.49 fails."
+
+[[options]]
+name = "4.5:1"
+ru = "Минимум для обычного текста, уровень AA."
+en = "The minimum for normal text, level AA."
+
+[[options]]
+name = "3:1"
+ru = "Минимум для крупного текста: от 24 px или от 18.66 px жирным. Столько же нужно значкам и рамкам, без которых элемент не узнать."
+en = "The minimum for large text: 24 px and up, or 18.66 px bold. Icons and borders you need to recognize a control must reach it too."
+
+[[options]]
+name = "7:1"
+ru = "Строгий уровень AAA для обычного текста."
+en = "The stricter AAA level for normal text."
+
+[[options]]
+name = "no limit"
+ru = "Для логотипов, украшений и неактивных кнопок порога нет."
+en = "Logos, decoration and disabled buttons have no limit."
+
+[[knobs]]
+id = "text"
+ru = "Яркость текста"
+en = "Text lightness"
+unit = "%"
+value = 38
+min = 0
+max = 100
+
+[[knobs]]
+id = "back"
+ru = "Яркость фона"
+en = "Background lightness"
+unit = "%"
+value = 97
+min = 0
+max = 100
+
+[prompt]
+ru = "Поставь текст hsl(0 0% {text}%) на фон hsl(0 0% {back}%) и посчитай contrast ratio по WCAG. Обычному тексту нужно не меньше 4.5:1, крупному 3:1. Если не хватает, меняй яркость, а не оттенок."
+en = "Set text hsl(0 0% {text}%) on background hsl(0 0% {back}%) and calculate the WCAG contrast ratio. Normal text needs at least 4.5:1, large text 3:1. If it falls short, change lightness, not hue."
+
+[[confused]]
+name = "CSS contrast()"
+ru = "Фильтр, который делает картинку контрастнее. К читаемости текста по WCAG не относится."
+en = "A filter that makes an image punchier. It has nothing to do with WCAG text contrast."
+
+[[confused]]
+name = "opacity"
+ru = "Прозрачность. Полупрозрачный текст смешивается с фоном, и контраст падает."
+en = "Transparency. See-through text mixes with the background, so contrast drops."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="col">
+  <div class="sample" data-is="background">
+    <span class="big" data-is="text">[[Привет|Hello]]</span>
+    <span>[[Обычный текст 16 px|Normal text, 16 px]]</span>
+  </div>
+  <p class="result"><b data-is="ratio"></b> <span role="status"></span></p>
+  <div class="scale" aria-hidden="true">
+    <span class="fill"></span>
+    <span class="mark" style="--v: 36%">3</span>
+    <span class="mark" style="--v: 49.4%" data-is="threshold">4.5</span>
+    <span class="mark" style="--v: 63.9%">7</span>
+    <span class="mark" style="--v: 100%">21</span>
+  </div>
+</div>
+'''
+css = '''
+.sample { display: grid; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: hsl(0 0% var(--back)); color: hsl(0 0% var(--text)); }
+.big { justify-self: start; font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.result { display: flex; align-items: center; gap: 8px; min-height: 48px; line-height: 1.25; }
+.result b { min-width: 88px; font-size: 1.75rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.scale { position: relative; height: 44px; margin-right: 12px; }
+.scale::before, .fill { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 12px; border-radius: 99px; background: #c6cedd; }
+.fill { z-index: 1; width: var(--at); background: var(--ink); }
+.mark { position: absolute; left: var(--v); top: 16px; min-width: 24px; translate: -50%; font-weight: 600; line-height: 24px; text-align: center; }
+.mark::before { content: ""; position: absolute; z-index: 2; left: calc(50% - 1px); top: -18px; width: 2px; height: 16px; background: #fff; outline: 1px solid var(--ink); }
+'''
+js = '''
+const status = demo.querySelector("[role=status]");
+const light = (percent) => {
+  const v = percent / 100;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+return ({ text, back }) => {
+  const [high, low] = [light(text), light(back)].sort((a, b) => b - a);
+  const ratio = (high + 0.05) / (low + 0.05);
+  demo.style.setProperty("--text", text + "%");
+  demo.style.setProperty("--back", back + "%");
+  demo.style.setProperty("--at", (Math.log(ratio) / Math.log(21)) * 100 + "%");
+  demo.querySelector("b").textContent = (Math.floor(ratio * 10) / 10).toFixed(1) + ":1";
+  if (ratio >= 7) kit.say(status, "Отлично для любого текста", "Great for any text");
+  else if (ratio >= 4.5) kit.say(status, "Хватает обычному тексту", "Enough for normal text");
+  else if (ratio >= 3) kit.say(status, "Только крупному тексту", "Large text only");
+  else kit.say(status, "Не хватает никакому тексту", "Too low for any text");
+};
+'''

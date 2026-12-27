@@ -1,0 +1,120 @@
+term = "Progressive disclosure"
+level = "base"
+kind = "heuristic"
+sources = [
+  "https://www.nngroup.com/articles/progressive-disclosure/",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+]
+
+[what]
+ru = "Сначала показывают главное, а редкое открывают по нажатию. Так экран проще, и ничего не потеряно."
+en = "Show the main things first and open the rare ones on request. The screen stays simple and nothing is lost."
+
+[search]
+ru = ["спрятать лишние настройки", "показать ещё", "дополнительные параметры по кнопке", "слишком много всего на экране"]
+en = ["hide advanced settings", "show more button", "too much on one screen"]
+
+[[parts]]
+name = "essentials"
+side = "above"
+ru = "То, что нужно почти всем. Видно сразу."
+en = "What almost everyone needs. Visible right away."
+
+[[parts]]
+name = "trigger"
+side = "below"
+ru = "Кнопка, которая открывает остальное. По названию должно быть ясно, что внутри."
+en = "The button that opens the rest. Its name should make clear what is inside."
+
+[[parts]]
+name = "details"
+side = "below"
+ru = "Редкие и сложные настройки. Пока закрыты, никому не мешают."
+en = "Rare and complex settings. While closed, they are in nobody’s way."
+
+[[options]]
+name = "accordion"
+ru = "Несколько таких блоков друг под другом, каждый раскрывается отдельно."
+en = "Several such blocks in a stack, each opens on its own."
+
+[[options]]
+name = "“More” menu"
+ru = "Редкие действия под кнопкой с тремя точками."
+en = "Rare actions behind a button with three dots."
+
+[[options]]
+name = "levels"
+ru = "Обычно хватает двух: главное и остальное. На третьем уровне люди часто теряются."
+en = "Two are usually enough: the main part and the rest. On a third level people often get lost."
+
+[[options]]
+name = "staged disclosure"
+ru = "Близкий приём: один шаг за другим, как в мастере установки."
+en = "A close relative: one step after another, as in a setup wizard."
+
+[prompt]
+ru = "Примени progressive disclosure: оставь на виду число копий и кнопку печати, остальное убери под «Ещё настройки». Сделай кнопку с aria-expanded, запоминай, что блок открыт, и показывай, если внутри что-то изменено."
+en = "Use progressive disclosure: keep the number of copies and the print button in view and move the rest under “More settings”. Give the button aria-expanded, remember that the block is open and show when something inside was changed."
+
+[[confused]]
+name = "accordion"
+ru = "Сам элемент, который раскрывается. Progressive disclosure — идея, ради которой его ставят."
+en = "The element that opens. Progressive disclosure is the idea behind it."
+
+[[confused]]
+name = "lazy loading"
+ru = "Откладывает загрузку данных ради скорости. Здесь откладывают показ ради простоты."
+en = "Delays loading data for speed. Here the display is delayed for simplicity."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="row main" data-is="essentials">
+    <label for="progressive-disclosure-copies">[[Копий|Copies]]</label>
+    <input class="field" id="progressive-disclosure-copies" type="number" min="1" value="1">
+    <button type="button" class="btn">[[Печать|Print]]</button>
+  </div>
+  <button type="button" class="opener" data-is="trigger" aria-expanded="true"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+  <div class="inside" data-is="details">
+    <p class="count"></p>
+    <label class="option">[[С двух сторон|Both sides]] <input type="checkbox" checked></label>
+    <label class="option">[[Без цвета|No color]] <input type="checkbox"></label>
+    <label class="option">[[Без полей|No margins]] <input type="checkbox"></label>
+  </div>
+</div>
+'''
+css = '''
+.main { flex-wrap: nowrap; border-radius: 6px; }
+.field { width: 56px; padding: 0 4px 0 8px; }
+.main .btn { display: grid; place-items: center; margin-left: auto; padding: 0 12px; }
+.opener { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--surface); font-weight: 600; }
+svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+[aria-expanded="true"] svg { rotate: 180deg; }
+.inside { padding: 4px 8px; border: 1px dashed transparent; border-radius: 6px; }
+.option { display: flex; align-items: center; justify-content: space-between; min-height: 28px; }
+.option input { width: 18px; height: 18px; accent-color: var(--plate); }
+.count { display: none; color: var(--muted); font-size: 0.875rem; }
+.shut .inside { border-color: var(--border); }
+.shut .option { display: none; }
+.shut .count { display: block; }
+'''
+js = '''
+const opener = demo.querySelector(".opener");
+const options = [...demo.querySelectorAll(".option input")];
+function draw(open) {
+  opener.setAttribute("aria-expanded", open);
+  demo.firstElementChild.classList.toggle("shut", !open);
+  if (open) kit.say(opener.firstElementChild, "Меньше настроек", "Fewer settings");
+  else kit.say(opener.firstElementChild, "Ещё настройки", "More settings");
+  const on = options.filter((option) => option.checked).length;
+  kit.say(demo.querySelector(".count"), `Скрыто: 3, включено: ${on}`, `Hidden: 3, turned on: ${on}`);
+}
+opener.addEventListener("click", () => draw(opener.getAttribute("aria-expanded") !== "true"));
+const print = demo.querySelector(".btn");
+kit.run(print, async () => {
+  kit.say(print, "Готово", "Done");
+  await kit.wait(1200);
+  kit.say(print, "Печать", "Print");
+});
+draw(true);
+'''

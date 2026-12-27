@@ -1,0 +1,120 @@
+term = "Fetch"
+level = "base"
+kind = "standard"
+aliases = ["fetch request", "fetch API"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"]
+
+[what]
+ru = "Запрос страницы к серверу без перезагрузки: отправить или получить данные. Так же называется функция в JavaScript."
+en = "A request from the page to a server without a reload, to send or get data. The JavaScript function has the same name."
+
+[search]
+ru = ["получить данные с сервера", "загрузить без перезагрузки страницы", "отправить форму на сервер", "запрос к API"]
+en = ["get data from the server", "load without reloading the page", "call an API"]
+
+[[parts]]
+name = "request"
+ru = "Запрос: адрес и что сделать. Без уточнений это GET, то есть «дай данные»."
+en = "The request: an address and what to do. By default it is GET, meaning “give me the data”."
+
+[[parts]]
+name = "status"
+side = "below"
+ru = "Код ответа. От 200 до 299 — успех, тогда `response.ok` равен `true`."
+en = "The answer’s code. 200 to 299 means success, and `response.ok` is `true`."
+
+[[parts]]
+name = "body"
+side = "below"
+ru = "Сами данные, часто в формате JSON. Их достают через `response.json()`."
+en = "The data itself, often JSON. You read it with `response.json()`."
+
+[[options]]
+name = "method"
+ru = "Что сделать: `GET` — получить, `POST` — создать, `PATCH` — изменить, `DELETE` — удалить."
+en = "What to do: `GET` to read, `POST` to create, `PATCH` to change, `DELETE` to remove."
+
+[[options]]
+name = "headers"
+ru = "Сведения о запросе, например `Content-Type: application/json`."
+en = "Facts about the request, such as `Content-Type: application/json`."
+
+[[options]]
+name = "body"
+ru = "Данные, которые отправляют на сервер: `JSON.stringify(order)`."
+en = "Data sent to the server: `JSON.stringify(order)`."
+
+[[options]]
+name = "4xx, 5xx"
+ru = "Ошибки: `404` — не найдено, `500` — сломался сервер. Fetch не считает их сбоем, проверяйте `response.ok` сами."
+en = "Errors: `404` is not found, `500` is a broken server. Fetch does not treat them as a failure, so check `response.ok` yourself."
+
+[[options]]
+name = "network error"
+ru = "Сервер недоступен. Ответа нет совсем, ошибку ловят через `catch`."
+en = "The server cannot be reached. There is no answer at all, and `catch` gets the error."
+
+[prompt]
+ru = "Загружай список товаров через fetch с GET /api/products. Проверяй response.ok, отдельно обрабатывай сетевую ошибку. Покажи состояния: загрузка, ошибка с кнопкой «Повторить», пустой список."
+en = "Load the product list with fetch, GET /api/products. Check response.ok and handle a network error separately. Show loading, an error with a Retry button, and an empty list."
+
+[[confused]]
+name = "API"
+ru = "Набор адресов и правил на сервере. Fetch — способ к ним обратиться."
+en = "The set of addresses and rules on the server. Fetch is a way to call them."
+
+[[confused]]
+name = "axios"
+ru = "Библиотека для тех же запросов. В отличие от fetch, коды `4xx` и `5xx` для неё по умолчанию ошибка."
+en = "A library for the same requests. Unlike fetch, it treats `4xx` and `5xx` as errors by default."
+
+[demo]
+html = '''
+<p class="call" data-is="request">fetch("/api/tea")</p>
+<div class="net">
+  <div class="node">[[Страница|Page]]</div>
+  <div class="node">[[Сервер|Server]]</div>
+</div>
+<div class="row send">
+  <button type="button" class="btn">[[Отправить|Send]]</button>
+  <label for="fetch-reply">[[Ответ|Answer]]</label>
+  <select class="field" id="fetch-reply"><option>200</option><option>404</option><option>500</option><option>offline</option></select>
+</div>
+<div class="panel" role="status">
+  <p class="code" data-is="status">200</p>
+  <p class="body" data-is="body">{ "name": "Tea" }</p>
+</div>
+'''
+css = '''
+.call { width: fit-content; margin: 0 auto 12px; padding: 4px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+.send { margin: 16px 0 12px; }
+.send .btn { padding: 0 10px; }
+.send .field { width: auto; min-width: 0; padding: 0 4px; flex: 1; }
+.panel { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px; }
+.code { font-size: 1.5rem; font-weight: 800; text-align: center; }
+.panel p { min-height: 36px; border-radius: 6px; }
+.panel.bad { background: #ffb4a8; }
+.body { align-content: center; }
+'''
+js = '''
+const [page, server] = demo.querySelectorAll(".node");
+const reply = demo.querySelector("select");
+const panel = demo.querySelector(".panel");
+const [code, body] = panel.children;
+kit.run(demo.querySelector("button"), async () => {
+  const answer = reply.value;
+  panel.classList.remove("bad");
+  code.textContent = "…";
+  kit.say(body, "ждём ответа", "waiting");
+  await kit.send(page, server, "GET", "GET", answer === "offline" ? "bad" : "");
+  if (answer !== "offline") {
+    await kit.wait(200);
+    await kit.send(server, page, answer, answer, answer === "200" ? "" : "bad");
+  }
+  panel.classList.toggle("bad", answer !== "200");
+  code.textContent = answer === "offline" ? "—" : answer;
+  if (answer === "200") body.textContent = '{ "name": "Tea" }';
+  else if (answer === "offline") kit.say(body, "ответа нет, сработал catch", "no answer, catch runs");
+  else kit.say(body, "ответ есть, но ok: false", "answered, but ok: false");
+});
+'''

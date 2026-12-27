@@ -1,0 +1,99 @@
+term = "Kerning"
+level = "advanced"
+kind = "standard"
+aliases = ["font-kerning"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-kerning",
+  "https://learn.microsoft.com/en-us/typography/opentype/spec/features_ko",
+]
+
+[what]
+ru = "Поправка расстояния между двумя конкретными буквами. Без неё между A и V видна дыра, хотя шаг у букв ровный."
+en = "An adjustment of the space between two particular letters. Without it A and V seem to have a hole between them, even though all letters are spaced the same."
+
+[search]
+ru = ["дырка между буквами", "буквы стоят неравномерно", "сдвинуть две буквы ближе", "расстояние между А и V"]
+en = ["gap between two letters", "letters look unevenly spaced", "move two letters closer"]
+
+[[parts]]
+name = "no kerning"
+side = "above"
+ru = "Каждая буква занимает свою ширину. У A и V косые стороны, поэтому между ними пусто."
+en = "Every letter keeps its own width. A and V have slanted sides, so there is a gap between them."
+
+[[parts]]
+name = "kerning pair"
+side = "below"
+ru = "Пара букв, для которой автор шрифта заранее записал сдвиг."
+en = "Two letters the font author has stored a shift for."
+
+[[options]]
+name = "auto"
+ru = "Решает браузер. Обычно kerning включён, в мелком тексте браузер может его выключить."
+en = "The browser decides. Kerning is usually on; it may be off for small text."
+
+[[options]]
+name = "normal"
+ru = "Применять поправки из шрифта всегда: `font-kerning: normal`."
+en = "Always use the adjustments stored in the font: `font-kerning: normal`."
+
+[[options]]
+name = "none"
+ru = "Не применять."
+en = "Do not use them."
+
+[[options]]
+name = "manual kerning"
+ru = "Подвинуть пару вручную. Имеет смысл в логотипе или крупной надписи."
+en = "Shift a pair by hand. Worth it in a logo or a large headline."
+
+[prompt]
+ru = "Включи font-kerning: normal для заголовков. В логотипе проверь пары с A, V, T и Y и подвинь вручную те, где видны дыры, но не меняй letter-spacing всего слова."
+en = "Set font-kerning: normal on headings. In the logo check pairs with A, V, T and Y and shift the ones with visible holes by hand, without changing letter-spacing for the whole word."
+
+[[confused]]
+name = "letter-spacing"
+ru = "Меняет промежуток сразу между всеми буквами. Второе название — tracking."
+en = "Changes the space between all letters at once. Also known as tracking."
+
+[[confused]]
+name = "ligature"
+ru = "Две буквы сливаются в один знак, а не просто сдвигаются."
+en = "Two letters merge into one glyph instead of just moving closer."
+
+[demo]
+html = '''
+<p class="word off"><span data-is="no kerning"></span><span></span></p>
+<p class="word on"><span data-is="kerning pair"></span><span></span></p>
+<div class="row">
+  <label class="hidden" for="kerning-input">[[Слово для сравнения|Word to compare]]</label>
+  <input class="field" id="kerning-input" value="AVATAR" maxlength="7" autocomplete="off">
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.word { width: max-content; max-width: 100%; overflow: hidden; font-size: 3rem; font-weight: 500; line-height: 1.1; white-space: pre; }
+.off { font-kerning: none; }
+.on { margin-top: 8px; font-kerning: normal; }
+.word span:first-child { border-radius: 4px; background: rgb(255 255 255 / 0.22); }
+/* Слева пусто: там проходит выноска */
+.row { flex-wrap: nowrap; margin: 12px 0 0 56px; }
+.field { flex: 0 1 112px; min-width: 0; }
+.note { white-space: nowrap; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const rows = [...demo.querySelectorAll(".word")];
+const draw = () => {
+  for (const row of rows) {
+    row.children[0].textContent = input.value.slice(0, 2);
+    row.children[1].textContent = input.value.slice(2);
+  }
+  const [off, on] = rows.map((row) => row.scrollWidth);
+  demo.querySelector(".note").textContent = "−" + (off - on) + " px";
+};
+input.addEventListener("input", draw);
+// Ширина изменится ещё раз, когда загрузится шрифт
+new ResizeObserver(draw).observe(rows[1]);
+draw();
+'''

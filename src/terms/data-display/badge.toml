@@ -1,0 +1,125 @@
+term = "Badge"
+level = "base"
+kind = "standard"
+sources = [
+  "https://mui.com/material-ui/react-badge/",
+  "https://getbootstrap.com/docs/5.3/components/badge/",
+]
+
+[what]
+ru = "Маленькая метка на чём-то другом: число непрочитанных на иконке, точка «в сети» или слово «Новое»."
+en = "A small mark attached to something else: an unread count on an icon, an “online” dot or the word “New”."
+
+[search]
+ru = ["красный кружок с цифрой", "число непрочитанных на иконке", "точка на аватарке"]
+en = ["red circle with a number", "unread count on an icon", "little dot on the bell"]
+
+[[parts]]
+name = "count"
+ru = "Число. Большие сокращают: `99+`."
+en = "A number. Large ones are shortened: `99+`."
+
+[[parts]]
+name = "dot"
+ru = "Точка без числа. Говорит только «есть новое» или «в сети»."
+en = "A dot with no number. It only says “something new” or “online”."
+
+[[parts]]
+name = "label"
+ru = "Слово или статус рядом с названием."
+en = "A word or a status next to a name."
+
+[[options]]
+name = "max"
+ru = "Предел, после которого пишут плюс. В MUI по умолчанию `99`."
+en = "The limit after which a plus appears. `99` by default in MUI."
+
+[[options]]
+name = "zero"
+ru = "При нуле badge обычно прячут."
+en = "At zero the badge is usually hidden."
+
+[[options]]
+name = "placement"
+ru = "Обычно правый верхний угол иконки, немного за краем."
+en = "Usually the top right corner of the icon, slightly over the edge."
+
+[[options]]
+name = "color"
+ru = "Красный обычно требует внимания, серый просто сообщает."
+en = "Red usually asks for attention, gray just informs."
+
+[[options]]
+name = "ring"
+ru = "Кайма цвета фона. Отделяет badge от иконки."
+en = "An outline in the background color. It separates the badge from the icon."
+
+[[knobs]]
+id = "count"
+ru = "Непрочитанных"
+en = "Unread"
+value = 8
+min = 1
+max = 150
+
+[[knobs]]
+id = "max"
+ru = "Предел"
+en = "Limit"
+choices = ["99", "9"]
+
+[prompt]
+ru = "Добавь badge на иконку уведомлений: число непрочитанных в правом верхнем углу. Больше {max} показывай как {max}+, при нуле прячь. Число добавь и в доступное имя кнопки. Проверь вид при {count}."
+en = "Add a badge to the notifications icon: the unread count in the top right corner. Show more than {max} as {max}+ and hide it at zero. Include the count in the button’s accessible name. Check how it looks at {count}."
+
+[[confused]]
+name = "chip"
+ru = "Самостоятельная кнопка-пилюля: её нажимают или удаляют. Badge только сообщает."
+en = "A pill you can press or remove. A badge only informs."
+
+[[confused]]
+name = "toast"
+ru = "Сообщение, которое всплывает и исчезает само."
+en = "A message that pops up and goes away by itself."
+
+[demo]
+html = '''
+<div class="desk">
+  <div class="things">
+    <span class="thing"><svg viewBox="0 0 16 16" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V7a4 4 0 018 0v4l1 1H3zM7 14h2"/></svg><span class="mark count" data-is="count" role="status"></span></span>
+    <span class="thing round"><svg viewBox="0 0 16 16" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM3 14c0-6 10-6 10 0"/></svg><span class="mark dot" data-is="dot"></span></span>
+    <span class="thing wide">[[Отчёты|Reports]] <span class="word" data-is="label">[[Новое|New]]</span></span>
+  </div>
+  <div class="col">
+    <button type="button" class="btn ghost read">[[Сброс|Reset]]</button>
+    <button type="button" class="btn ghost plus">+1</button>
+  </div>
+</div>
+'''
+css = '''
+.desk { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.things { display: flex; flex-wrap: wrap; gap: 12px 24px; max-width: 170px; }
+.btn { padding: 0 12px; }
+.thing { display: flex; position: relative; align-items: center; justify-content: center; gap: 6px; min-width: 52px; height: 52px; border-radius: 12px; background: #fff; color: var(--ink); }
+.round { border-radius: 50%; }
+.wide { padding: 0 8px; font-weight: 600; }
+.mark { position: absolute; background: var(--design); box-shadow: 0 0 0 3px var(--plate); }
+.count { right: -10px; top: -8px; min-width: 24px; padding: 0 6px; border-radius: 99px; color: #fff; font-size: 0.875rem; font-weight: 700; line-height: 24px; text-align: center; }
+.dot { right: 2px; bottom: 2px; width: 14px; height: 14px; border-radius: 50%; }
+.word { padding: 2px 6px; border-radius: 6px; background: var(--plate); color: #fff; font-size: 0.875rem; }
+'''
+js = '''
+const count = demo.querySelector(".count");
+let unread = 0, max = 99;
+const draw = () => {
+  count.hidden = unread === 0;
+  count.textContent = unread > max ? max + "+" : unread;
+};
+demo.querySelector(".read").addEventListener("click", () => { unread = 0; draw(); });
+demo.querySelector(".plus").addEventListener("click", () => { unread++; draw(); });
+return (knobs) => {
+  unread = knobs.count;
+  max = Number(knobs.max);
+  draw();
+};
+'''

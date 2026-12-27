@@ -1,0 +1,124 @@
+term = "Jakob’s law"
+level = "base"
+kind = "heuristic"
+aliases = ["Jakob's law of internet user experience"]
+sources = ["https://lawsofux.com/jakobs-law/", "https://www.nngroup.com/articles/end-of-web-design/"]
+
+[what]
+ru = "Люди проводят больше времени на чужих сайтах, чем на вашем. Поэтому ждут, что ваш работает так же."
+en = "People spend more time on other sites than on yours. So they expect yours to work the same way."
+
+[search]
+ru = ["сделать как у всех", "привычное расположение", "люди не могут найти корзину", "закон Якоба"]
+en = ["make it work like other sites", "familiar layout", "people cannot find the cart"]
+
+[[parts]]
+name = "logo"
+side = "above"
+ru = "Обычно слева вверху. Нажатие ведёт на главную."
+en = "Usually top left. Clicking it leads to the home page."
+
+[[parts]]
+name = "search"
+side = "above"
+ru = "Обычно вверху: поле или значок лупы."
+en = "Usually at the top: a field or a magnifier icon."
+
+[[parts]]
+name = "cart"
+side = "above"
+ru = "Обычно справа вверху, со значком тележки или сумки."
+en = "Usually top right, with a trolley or bag icon."
+
+[[options]]
+name = "convention"
+ru = "Привычное решение: логотип ведёт домой, ссылка подчёркнута, крестик закрывает окно."
+en = "The familiar solution: the logo leads home, links are underlined, a cross closes the window."
+
+[[options]]
+name = "mental model"
+ru = "Представление человека о том, как всё устроено. Складывается из прошлого опыта."
+en = "A person’s idea of how things work. It comes from past experience."
+
+[[options]]
+name = "gradual change"
+ru = "Большую переделку показывают заранее и на время оставляют старый вид."
+en = "A big redesign is shown in advance and the old look stays available for a while."
+
+[[options]]
+name = "when to differ"
+ru = "Своё решение оправдано, если оно заметно удобнее. Проверьте это на людях."
+en = "Your own solution pays off when it is clearly easier. Test that with people."
+
+[prompt]
+ru = "Расположи шапку магазина привычно: логотип слева и ведёт на главную, поиск по центру, корзина справа со значком и числом товаров. Не придумывай новых мест и названий."
+en = "Lay out the shop header in the familiar way: logo on the left linking home, search in the middle, cart on the right with an icon and item count. Do not invent new places or names."
+
+[[confused]]
+name = "consistency"
+ru = "Одинаковость внутри вашего продукта. Закон Якоба — про сходство с чужими."
+en = "Being the same inside your product. Jakob’s law is about being like other products."
+
+[[confused]]
+name = "copying"
+ru = "Перенимают расположение и поведение, а не фирменный стиль."
+en = "You borrow placement and behavior, not someone’s brand look."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="site">
+    <button type="button" class="logo" data-is="logo">[[Чашка|Cups]]</button>
+    <button type="button" class="find" data-is="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L15 15"/></svg><span class="hidden">[[Поиск|Search]]</span></button>
+    <button type="button" class="cart" data-is="cart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h2l2 8h7l2-6H4"/><circle cx="6" cy="13" r="1"/><circle cx="11" cy="13" r="1"/></svg><span class="word">[[Корзина|Cart]]</span></button>
+    <div class="goods"><span class="pic"></span><span class="pic"></span><span class="pic"></span></div>
+  </div>
+  <p class="note" role="status">[[Откройте корзину|Open the cart]]</p>
+  <div class="row tabs">
+    <button type="button" class="btn" aria-pressed="true">[[Как у всех|Familiar]]</button>
+    <button type="button" class="btn" aria-pressed="false">[[По-своему|Unusual]]</button>
+  </div>
+</div>
+'''
+css = '''
+.tabs { justify-content: center; }
+.tabs .btn { min-height: 32px; padding: 0 12px; background: #fff; color: var(--ink); }
+.tabs .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.site { display: grid; grid-template: "logo find cart" 32px "goods goods goods" auto / auto 1fr auto; gap: 8px; padding: 12px; border-radius: 10px; background: #fff; color: var(--ink); }
+.odd .site { grid-template: "goods goods goods" auto "find cart logo" 32px / auto 1fr auto; }
+.site button { padding: 0 4px; border: 0; border-radius: 6px; background: none; font-weight: 700; }
+.logo { grid-area: logo; color: var(--plate); }
+.site .find { grid-area: find; text-align: left; border: 1px solid var(--border); padding: 0 8px; }
+.odd .site .find { border: 0; }
+.cart { grid-area: cart; }
+.goods { grid-area: goods; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.site .pic { height: 56px; }
+.word { font-size: 0; }
+.odd .cart svg { display: none; }
+.odd .word { font-size: 0.875rem; font-weight: 400; }
+svg { display: inline-block; width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.note { text-align: center; }
+'''
+js = '''
+const at = (name) => demo.querySelector(name);
+const [usual, odd] = demo.querySelectorAll(".tabs .btn");
+const note = at(".note");
+let started = 0;
+for (const tab of [usual, odd]) tab.addEventListener("click", () => {
+  const strange = tab === odd;
+  demo.firstElementChild.classList.toggle("odd", strange);
+  usual.setAttribute("aria-pressed", !strange);
+  odd.setAttribute("aria-pressed", strange);
+  if (strange) kit.say(at(".word"), "Запасы", "Stash");
+  else kit.say(at(".word"), "Корзина", "Cart");
+  kit.say(note, "Откройте корзину", "Open the cart");
+  started = performance.now();
+});
+at(".cart").addEventListener("click", () => {
+  // Время идёт только после выбора вида, иначе в счёт попадёт чтение карточки
+  if (!started) return kit.say(note, "Вот она, на привычном месте", "Right where you expect it");
+  const spent = ((performance.now() - started) / 1000).toFixed(1);
+  kit.say(note, `Нашли за ${spent.replace(".", ",")} с`, `Found in ${spent} s`);
+});
+for (const name of [".logo", ".find"]) at(name).addEventListener("click", () => kit.say(note, "Это не корзина", "That is not the cart"));
+'''

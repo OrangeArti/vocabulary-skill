@@ -1,0 +1,117 @@
+term = "Noise texture"
+level = "advanced"
+kind = "trend"
+aliases = ["grain", "film grain", "noise overlay"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
+  "https://css-tricks.com/grainy-gradients/",
+]
+
+[what]
+ru = "Мелкое зерно поверх цвета, как на плёночном фото. Гладкий фон становится похож на бумагу."
+en = "Fine grain over a color, like in a film photo. A smooth background starts to feel like paper."
+
+[search]
+ru = ["зернистый фон", "шум как на плёнке", "фон похож на бумагу", "шероховатый градиент"]
+en = ["grainy background", "film look", "background that feels like paper", "rough gradient"]
+
+[[parts]]
+name = "base"
+ru = "Основа: ровный цвет или градиент."
+en = "The base: a plain color or a gradient."
+
+[[parts]]
+name = "noise layer"
+ru = "Слой с зерном. Лежит поверх основы, почти прозрачный."
+en = "The grain layer. It lies over the base and is almost transparent."
+
+[[options]]
+name = "strength"
+ru = "Насколько слой заметен. Часто хватает 5–20%, дальше фон спорит с текстом."
+en = "How visible the layer is. Often 5–20% is enough; beyond that it fights with the text."
+
+[[options]]
+name = "baseFrequency"
+ru = "Размер зерна. Больше число — мельче зерно: `0.8` похоже на плёнку, `0.1` — на пятна."
+en = "The grain size. A larger number means finer grain: `0.8` looks like film, `0.1` like blotches."
+
+[[options]]
+name = "blend mode"
+ru = "Как зерно смешивается с цветом. `overlay` и `soft-light` сохраняют оттенок основы."
+en = "How the grain mixes with the color. `overlay` and `soft-light` keep the tint of the base."
+
+[[options]]
+name = "PNG or SVG"
+ru = "Маленькая повторяющаяся картинка рисуется быстро. SVG-фильтр `feTurbulence` весит меньше, но нагружает браузер."
+en = "A small repeating picture draws fast. The `feTurbulence` SVG filter weighs less but gives the browser more work."
+
+[[knobs]]
+id = "strength"
+ru = "Сила"
+en = "Strength"
+unit = "%"
+value = 20
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "grain"
+ru = "baseFrequency"
+en = "baseFrequency"
+value = 0.8
+min = 0.1
+max = 1.5
+step = 0.1
+
+[prompt]
+ru = "Добавь на фон hero noise texture: слой SVG feTurbulence, baseFrequency {grain}, непрозрачность {strength}%, blend mode overlay. Слой не ловит нажатия и лежит под текстом. Проверь, что прокрутка не тормозит."
+en = "Add a noise texture to the hero background: an SVG feTurbulence layer, baseFrequency {grain}, {strength}% opacity, overlay blend mode. The layer must not catch clicks and sits under the text. Check that scrolling stays smooth."
+
+[[confused]]
+name = "pattern"
+ru = "Узор повторяется и его видно: полоски, клетка. Зерно случайное."
+en = "A pattern repeats and you can see it: stripes, checks. Grain is random."
+
+[[confused]]
+name = "blur"
+ru = "Наоборот, сглаживает. Их часто ставят вместе: размытый фон и зерно сверху."
+en = "The opposite: it smooths things out. They often go together: a blurred background with grain on top."
+
+[demo]
+html = '''
+<div class="scene">
+  <span class="flat" data-is="base"></span>
+  <span class="rough" data-is="noise layer">
+    <svg width="100%" height="100%" aria-hidden="true">
+      <filter id="texture-noise-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="1.4 1.4 0 0 -0.9  1.4 1.4 0 0 -0.9  1.4 1.4 0 0 -0.9  0 0 0 0 1"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#texture-noise-grain)"/>
+    </svg>
+  </span>
+</div>
+<label class="hidden" for="texture-noise-edge">[[Граница шума|Where the noise starts]]</label>
+<input type="range" id="texture-noise-edge" min="10" max="90" value="45">
+<div class="ends"><span>[[Без шума|Smooth]]</span><span>[[С шумом|With noise]]</span></div>
+'''
+css = '''
+.scene { position: relative; isolation: isolate; height: 136px; overflow: hidden; border-radius: 10px; background: linear-gradient(120deg, #ffb35c, #e0457b 55%, #6a2a78); }
+.flat, .rough { position: absolute; top: 0; bottom: 0; }
+.flat { left: 0; width: var(--edge); border-right: 2px solid #fff; }
+.rough { left: var(--edge); right: 0; opacity: var(--strength); mix-blend-mode: overlay; }
+.rough svg { display: block; }
+input { width: 100%; height: 32px; margin: 4px 0 0; accent-color: #fff; cursor: ew-resize; }
+.ends { display: flex; justify-content: space-between; font-weight: 600; }
+'''
+js = '''
+const edge = demo.querySelector("input");
+const draw = () => demo.style.setProperty("--edge", edge.value + "%");
+edge.addEventListener("input", draw);
+draw();
+return (knobs) => {
+  demo.style.setProperty("--strength", knobs.strength + "%");
+  demo.querySelector("feTurbulence").setAttribute("baseFrequency", knobs.grain);
+};
+'''

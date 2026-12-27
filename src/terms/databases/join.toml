@@ -1,0 +1,140 @@
+term = "Join"
+level = "base"
+kind = "standard"
+aliases = ["SQL join", "table join"]
+sources = [
+  "https://www.postgresql.org/docs/current/tutorial-join.html",
+  "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+  "https://docs.aws.amazon.com/dms/latest/sql-server-to-aurora-mysql-migration-playbook/chap-sql-server-aurora-mysql.sql.tablejoin.html",
+]
+
+[what]
+ru = "Соединяет строки двух таблиц по общему значению: к каждому заказу — имя клиента."
+en = "Puts rows of two tables together by a shared value: next to each order, the name of its customer."
+
+[search]
+ru = ["соединить две таблицы", "показать заказ вместе с именем клиента", "пропали клиенты без заказов"]
+en = ["combine two tables", "show an order with the customer name", "customers without orders are missing"]
+
+[[parts]]
+name = "left table"
+ru = "Таблица, которая в запросе стоит первой, до слова JOIN."
+en = "The table named first in the query, before the word JOIN."
+
+[[parts]]
+name = "right table"
+ru = "Таблица после слова JOIN."
+en = "The table named after the word JOIN."
+
+[[parts]]
+name = "result"
+ru = "Новая таблица только для этого ответа. Исходные не меняются."
+en = "A new table made for this answer only. The originals do not change."
+
+[[options]]
+name = "INNER JOIN"
+ru = "Только совпавшие строки. Клиент без заказов пропадёт. Это вариант по умолчанию."
+en = "Matched rows only. A customer with no orders disappears. This is the default."
+
+[[options]]
+name = "LEFT JOIN"
+ru = "Все строки левой таблицы. Где пары нет, справа будет `NULL`."
+en = "Every row of the left table. Where there is no match, the right side is `NULL`."
+
+[[options]]
+name = "RIGHT JOIN"
+ru = "То же для правой таблицы."
+en = "The same for the right table."
+
+[[options]]
+name = "FULL JOIN"
+ru = "Все строки обеих таблиц, с парой и без. В MySQL его нет."
+en = "Every row of both tables, matched or not. MySQL does not have it."
+
+[[options]]
+name = "ON"
+ru = "Условие, по которому строки считаются парой: `ON orders.customer_id = customers.id`."
+en = "The condition that makes rows a match: `ON orders.customer_id = customers.id`."
+
+[[knobs]]
+id = "type"
+ru = "Вид join"
+en = "Type of join"
+choices = ["INNER", "LEFT", "RIGHT", "FULL"]
+
+[prompt]
+ru = "Собери список одним запросом: customers {type} JOIN orders ON `orders.customer_id = customers.id`. Проверь на клиенте без заказов и на заказе без клиента, что строки появляются или пропадают как задумано."
+en = "Build the list with one query: customers {type} JOIN orders ON `orders.customer_id = customers.id`. Test it with a customer who has no orders and an order with no customer, so rows appear or drop out as intended."
+
+[[confused]]
+name = "UNION"
+ru = "Ставит строки двух запросов друг под другом и убирает повторы. Join ставит столбцы рядом."
+en = "Stacks the rows of two queries on top of each other and drops repeats. A join puts columns side by side."
+
+[[confused]]
+name = "foreign key"
+ru = "Хранит связь между таблицами. Join пользуется ею в момент запроса."
+en = "Stores the link between tables. A join uses it at the moment of the query."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <div class="panel" data-is="left table">
+      <table>
+        <thead><tr><th>id</th><th>name</th></tr></thead>
+        <tbody><tr><td>1</td><td>[[Анна|Anna]]</td></tr><tr><td>2</td><td>[[Олег|Oleg]]</td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel" data-is="right table">
+      <table>
+        <thead><tr><th>customer_id</th><th>item</th></tr></thead>
+        <tbody><tr><td>1</td><td>Lamp</td></tr><tr><td>1</td><td>Desk</td></tr><tr><td><i>NULL</i></td><td>Chair</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="panel" data-is="result">
+    <table>
+      <thead><tr><th>name</th><th>item</th></tr></thead>
+      <tbody class="rows"></tbody>
+    </table>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: 8px; }
+.panel { padding: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2px 8px; border: 1px solid #c6cedd; text-align: left; }
+th { background: var(--surface); }
+.hot:is(th, td) { background: var(--point); outline: 0; }
+th, td { padding: 1px 4px; font-size: 0.875rem; }
+[data-is="result"] th { width: 50%; }
+i { color: var(--muted); }
+.half > td { background: #cfe8df; }
+'''
+js = '''
+const customers = [[1, "Анна", "Anna"], [2, "Олег", "Oleg"]];
+const orders = [[1, "Lamp"], [1, "Desk"], [null, "Chair"]];
+const rows = demo.querySelector(".rows");
+const add = (customer, order) => {
+  const row = rows.insertRow();
+  row.classList.toggle("half", !customer || !order);
+  if (customer) kit.say(row.insertCell(), customer[1], customer[2]);
+  else row.insertCell().append(Object.assign(document.createElement("i"), { textContent: "NULL" }));
+  if (order) row.insertCell().textContent = order[1];
+  else row.insertCell().append(Object.assign(document.createElement("i"), { textContent: "NULL" }));
+};
+return ({ type }) => {
+  rows.replaceChildren();
+  for (const customer of customers) {
+    const own = orders.filter(([id]) => id === customer[0]);
+    for (const order of own) add(customer, order);
+    if (!own.length && ["LEFT", "FULL"].includes(type)) add(customer, null);
+  }
+  if (["RIGHT", "FULL"].includes(type)) for (const order of orders) if (order[0] === null) add(null, order);
+  const count = rows.children.length;
+  kit.say(demo.querySelector(".note"), type + " JOIN, строк: " + count, type + " JOIN, rows: " + count);
+};
+'''

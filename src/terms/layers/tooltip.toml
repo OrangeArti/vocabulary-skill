@@ -1,0 +1,162 @@
+term = "Tooltip"
+level = "base"
+kind = "standard"
+aliases = ["hint"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
+  "https://www.radix-ui.com/primitives/docs/components/tooltip",
+]
+
+[what]
+ru = "Короткая подсказка к элементу. Видна, пока на нём курсор или фокус. Например, название иконки."
+en = "A short hint for an element. It shows while the pointer or focus is on it. For example, the name of an icon."
+
+[search]
+ru = ["подсказка при наведении", "всплывающая подсказка", "текст над иконкой", "надпись, когда навёл мышку"]
+en = ["text on hover", "hint above an icon", "label when I point at a button"]
+
+[[parts]]
+name = "tooltip"
+side = "above"
+ru = "Сама подсказка. Одна короткая фраза, без кнопок и ссылок."
+en = "The hint itself. One short phrase, no buttons or links."
+
+[[parts]]
+name = "trigger"
+side = "below"
+ru = "Элемент, на который навели мышь или перешли с клавиатуры."
+en = "The element under the pointer or in keyboard focus."
+
+[[options]]
+name = "delay"
+ru = "Пауза перед появлением, чтобы подсказки не мелькали. В Radix по умолчанию 700 ms."
+en = "A pause before it appears, so hints do not flicker. 700 ms by default in Radix."
+
+[[options]]
+name = "side"
+ru = "С какой стороны от элемента: `top`, `right`, `bottom`, `left`."
+en = "Which side of the element: `top`, `right`, `bottom`, `left`."
+
+[[options]]
+name = "arrow"
+ru = "Стрелка к элементу. Полезна, когда элементы стоят тесно."
+en = "A small arrow to the element. Useful when elements are close together."
+
+[[options]]
+name = "hoverable"
+ru = "Правило WCAG: курсор можно перевести на саму подсказку, и она не пропадёт."
+en = "A WCAG rule: you can move the pointer onto the hint and it stays."
+
+[[options]]
+name = "dismissible"
+ru = "Правило WCAG: подсказку можно убрать, не двигая мышь, например клавишей Escape."
+en = "A WCAG rule: you can hide the hint without moving the mouse, for example with Escape."
+
+[[options]]
+name = "touch"
+ru = "На телефоне наведения нет. Важное пишите на экране, а не в tooltip."
+en = "Phones have no hover. Put important things on the screen, not in a tooltip."
+
+[[knobs]]
+id = "delay"
+ru = "Пауза"
+en = "Delay"
+unit = "ms"
+value = 700
+min = 0
+max = 1500
+step = 100
+
+[[knobs]]
+id = "side"
+ru = "Сторона"
+en = "Side"
+choices = ["top", "bottom"]
+
+[prompt]
+ru = "Добавь tooltip к кнопкам с иконками: название действия и сочетание клавиш, side {side}, пауза {delay} ms. Появляется при наведении и при фокусе с клавиатуры, прячется по Escape. Самим кнопкам дай aria-label."
+en = "Add tooltips to the icon buttons: the action name and its shortcut, side {side}, delay {delay} ms. Show them on hover and on keyboard focus, hide on Escape. Give the buttons themselves an aria-label."
+
+[[confused]]
+name = "popover"
+ru = "Открывается по нажатию, и внутри можно нажимать и печатать."
+en = "Opens on click, and you can click and type inside."
+
+[[confused]]
+name = "toast"
+ru = "Сообщение у края экрана о том, что произошло. С элементом не связано."
+en = "A message near the edge of the screen about what happened. Not tied to an element."
+
+[[confused]]
+name = "title"
+ru = "Атрибут HTML с похожей подсказкой от браузера. Её нельзя оформить, и с клавиатуры она обычно не видна."
+en = "An HTML attribute with a similar hint from the browser. You cannot style it, and it usually does not show for keyboard users."
+
+[demo]
+html = '''
+<div class="tools">
+  <span class="spot"><button type="button" data-is="trigger" aria-describedby="tooltip-hint"><span class="hidden">[[Жирный|Bold]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/></svg></button><span class="bubble" role="tooltip" id="tooltip-hint" data-is="tooltip"></span></span>
+  <span class="spot"><button type="button"><span class="hidden">[[Курсив|Italic]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h8M6 20h8M14 4l-4 16"/></svg></button></span>
+  <span class="spot"><button type="button"><span class="hidden">[[Ссылка|Link]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button></span>
+</div>
+'''
+css = '''
+isolation: isolate;
+.tools { display: flex; justify-content: center; gap: 8px; width: fit-content; margin: 0 auto; padding: 48px 8px 0; }
+&[data-side="bottom"] .tools { padding: 0 8px 48px; }
+.spot { position: relative; }
+button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--ink); }
+button[aria-pressed="true"] { background: #c9d3f7; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.bubble { position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 1; padding: 4px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; translate: -50%; }
+/* Стрелка и невидимый мостик, по которому курсор доходит до подсказки */
+.bubble::before { content: ""; position: absolute; inset: 100% 0 -10px; }
+.bubble::after { content: ""; position: absolute; top: 100%; left: calc(50% - 7px); border: 7px solid transparent; border-top-color: var(--ink); }
+&[data-side="bottom"] .bubble { top: calc(100% + 10px); bottom: auto; }
+&[data-side="bottom"] .bubble::before { inset: -10px 0 100%; }
+&[data-side="bottom"] .bubble::after { top: auto; bottom: 100%; border-color: transparent transparent var(--ink); }
+'''
+js = '''
+const KEYS = ["⌘B", "⌘I", "⌘K"];
+const bubble = demo.querySelector(".bubble");
+const buttons = [...demo.querySelectorAll("button")];
+let delay = 0, timer = 0;
+const show = (button) => {
+  clearTimeout(timer);
+  for (const other of buttons) {
+    other.removeAttribute("aria-describedby");
+    delete other.dataset.is;
+  }
+  button.setAttribute("aria-describedby", bubble.id);
+  button.dataset.is = "trigger";
+  button.after(bubble);
+  bubble.replaceChildren(...button.querySelector(".hidden").cloneNode(true).childNodes, " " + KEYS[buttons.indexOf(button)]);
+  bubble.hidden = false;
+};
+const hide = () => {
+  clearTimeout(timer);
+  bubble.hidden = true;
+};
+for (const button of buttons) {
+  const spot = button.parentElement;
+  spot.addEventListener("pointerenter", () => {
+    clearTimeout(timer);
+    if (!spot.contains(bubble)) hide();
+    timer = setTimeout(() => show(button), delay);
+  });
+  spot.addEventListener("pointerleave", hide);
+  button.addEventListener("focus", () => button.matches(":focus-visible") && show(button));
+  button.addEventListener("blur", hide);
+  button.addEventListener("click", () => button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true"));
+}
+demo.addEventListener("keydown", (event) => event.key === "Escape" && hide());
+// Когда примером не пользуются, подсказка видна, чтобы было что подписать
+demo.addEventListener("pointerleave", () => show(buttons[0]));
+demo.addEventListener("focusout", (event) => demo.contains(event.relatedTarget) || show(buttons[0]));
+show(buttons[0]);
+return (knobs) => {
+  delay = knobs.delay;
+  demo.dataset.side = knobs.side;
+};
+'''

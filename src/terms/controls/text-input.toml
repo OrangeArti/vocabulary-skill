@@ -1,0 +1,146 @@
+term = "Text input"
+level = "base"
+kind = "standard"
+aliases = ["text field", "input"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+  "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+]
+
+[what]
+ru = "Поле, куда вводят одну строку текста: имя, почту, адрес."
+en = "A box for typing one line of text: a name, an email, an address."
+
+[search]
+ru = ["поле ввода", "куда печатать текст", "серый текст внутри поля", "надпись над полем"]
+en = ["box to type in", "gray text inside the field", "one line of text"]
+
+[[parts]]
+name = "label"
+ru = "Название поля. Остаётся на месте, когда человек печатает."
+en = "The name of the field. It stays while you type."
+
+[[parts]]
+name = "field"
+side = "above"
+ru = "Само поле. Нажали — в нём появился курсор, это состояние focus."
+en = "The box itself. Click it and a cursor appears: that is the focus state."
+
+[[parts]]
+name = "placeholder"
+side = "above"
+ru = "Пример внутри пустого поля. Исчезает с первой буквой, поэтому не заменяет label."
+en = "A sample inside an empty field. It goes away with the first letter, so it cannot replace the label."
+
+[[parts]]
+name = "helper text"
+side = "below"
+ru = "Пояснение под полем. При ошибке на его месте пишут, что исправить."
+en = "A hint under the field. If there is an error, it says what to fix instead."
+
+[[options]]
+name = "type"
+ru = "Вид данных: `text`, `email`, `tel`, `password`, `url`. На телефоне от него зависит клавиатура."
+en = "The kind of data: `text`, `email`, `tel`, `password`, `url`. On phones it changes the keyboard."
+
+[[options]]
+name = "error state"
+ru = "Красная рамка и текст ошибки. Одного цвета мало: WCAG просит объяснить словами."
+en = "A red border and an error message. Color alone is not enough: WCAG asks for text."
+
+[[options]]
+name = "disabled, readonly"
+ru = "В disabled нельзя войти, и его значение не отправляется. В readonly значение видно и отправляется, но не меняется."
+en = "A disabled field cannot be focused and is not submitted. A readonly one is submitted but cannot be edited."
+
+[[options]]
+name = "prefix, suffix"
+ru = "Приписка внутри поля: `https://` слева или `кг` справа."
+en = "A fixed bit inside the field: `https://` on the left or `kg` on the right."
+
+[[options]]
+name = "maxlength"
+ru = "Сколько знаков можно ввести."
+en = "How many characters are allowed."
+
+[[options]]
+name = "autocomplete"
+ru = "Подсказывает браузеру, что подставить: `email`, `name`."
+en = "Tells the browser what to fill in: `email`, `name`."
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 44
+min = 28
+max = 64
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Corner radius"
+unit = "px"
+value = 8
+min = 0
+max = 32
+
+[prompt]
+ru = 'Добавь text input для почты: label над полем, placeholder с примером, helper text под полем. Высота {height} px, border-radius {radius} px, type="email". Ошибку показывай текстом под полем, когда человек вышел из поля, и убирай, как только он исправил.'
+en = 'Add a text input for email: label above, placeholder with a sample, helper text below. Height {height} px, border-radius {radius} px, type="email". Show the error as text under the field on blur and clear it as soon as it is fixed.'
+
+[[confused]]
+name = "textarea"
+ru = "Поле на несколько строк."
+en = "A field with several lines."
+
+[[confused]]
+name = "search field"
+ru = "Тоже одна строка, но с лупой и крестиком: ищет, а не сохраняет."
+en = "Also one line, but with a magnifier and a clear button: it searches instead of saving."
+
+[[confused]]
+name = "combobox"
+ru = "Поле, под которым открывается список вариантов."
+en = "A field that opens a list of options below it."
+
+[demo]
+html = '''
+<div class="panel">
+  <label for="text-input-field"><span data-is="label">[[Почта|Email]]</span></label>
+  <div class="box">
+    <input id="text-input-field" type="email" placeholder=" " autocomplete="off" aria-describedby="text-input-hint" data-is="field">
+    <span class="sample" aria-hidden="true"><span data-is="placeholder">anna@example.com</span></span>
+  </div>
+  <p id="text-input-hint" role="status"><span class="hint" data-is="helper text">[[Пришлём только чек|We only send the receipt]]</span></p>
+</div>
+'''
+css = '''
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+.box { position: relative; }
+input { width: 100%; height: var(--h); padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r); background: #fff; }
+.sample { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 13px; color: var(--muted); pointer-events: none; }
+input:not(:placeholder-shown) + .sample { display: none; }
+[role="status"] { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; }
+&.wrong input { border: 2px solid #b3261e; padding: 0 11px; }
+&.wrong [role="status"] { color: #b3261e; font-weight: 600; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const hint = demo.querySelector(".hint");
+const show = (wrong) => {
+  demo.classList.toggle("wrong", wrong);
+  input.setAttribute("aria-invalid", wrong);
+  if (wrong) kit.say(hint, "Нужен адрес вида anna@example.com", "Use a format like anna@example.com");
+  else kit.say(hint, "Пришлём только чек", "We only send the receipt");
+};
+const bad = () => input.value !== "" && !/^\S+@\S+\.\S+$/.test(input.value);
+input.addEventListener("change", () => show(bad()));
+input.addEventListener("input", () => demo.classList.contains("wrong") && !bad() && show(false));
+return (knobs) => {
+  demo.style.setProperty("--h", knobs.height + "px");
+  demo.style.setProperty("--r", knobs.radius + "px");
+};
+'''

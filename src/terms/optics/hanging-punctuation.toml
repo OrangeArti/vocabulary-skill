@@ -1,0 +1,90 @@
+term = "Hanging punctuation"
+level = "advanced"
+kind = "standard"
+aliases = ["optical margin alignment"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hanging-punctuation",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-indent",
+]
+
+[what]
+ru = "Кавычки и другие знаки выносят за край текста. Тогда буквы строк стоят на одной линии, а не отступают из-за кавычки."
+en = "Quotes and other marks are moved outside the text edge. The letters of all lines then share one edge instead of being pushed in by the quote."
+
+[search]
+ru = ["кавычка сдвигает первую строку", "вынести кавычки за край", "цитата выглядит неровно слева", "висячая пунктуация"]
+en = ["quote mark pushes the first line", "quotes outside the text edge", "quote looks uneven on the left"]
+
+[[parts]]
+name = "quote mark"
+side = "above"
+ru = "Знак лёгкий на вид. Внутри строки он выглядит как дыра слева."
+en = "The mark is visually light. Inside the line it reads as a hole on the left."
+
+[[parts]]
+name = "text edge"
+side = "below"
+ru = "Линия, на которой должны стоять первые буквы всех строк."
+en = "The line where the first letters of all lines should stand."
+
+[[options]]
+name = "first"
+ru = "Выносит открывающую кавычку или скобку в первой строке: `hanging-punctuation: first`. Пока работает только в Safari."
+en = "Hangs an opening quote or bracket on the first line: `hanging-punctuation: first`. So far only Safari supports it."
+
+[[options]]
+name = "last"
+ru = "То же для закрывающей в последней строке."
+en = "The same for a closing one on the last line."
+
+[[options]]
+name = "allow-end"
+ru = "Выносит точку или запятую в конце строки, если она не помещается."
+en = "Hangs a stop or comma at the end of a line if it does not fit."
+
+[[options]]
+name = "text-indent"
+ru = "Запасной способ, который работает везде: отрицательный отступ первой строки, например `-0.5em`."
+en = "A fallback that works everywhere: a negative indent on the first line, for example `-0.5em`."
+
+[[knobs]]
+id = "hang"
+ru = "Вынос кавычки"
+en = "Quote hangs by"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[prompt]
+ru = "В цитатах вынеси открывающую кавычку за левый край на {hang}% её ширины отрицательным text-indent. Не добавляй к нему hanging-punctuation: в Safari сдвиг удвоится. Слева оставь место, чтобы кавычку не обрезало."
+en = "In quotes, hang the opening mark outside the left edge by {hang}% of its width with a negative text-indent. Do not add hanging-punctuation on top: Safari would shift the mark twice. Leave room on the left so it is not cut off."
+
+[[confused]]
+name = "hanging indent"
+ru = "Наоборот: первая строка начинается у края, а остальные сдвинуты вправо. Так делают списки."
+en = "The opposite: the first line starts at the edge and the rest move right. Lists use it."
+
+[[confused]]
+name = "blockquote"
+ru = "Элемент HTML для цитаты. Сам кавычки не ставит и не выносит."
+en = "The HTML element for a quote. It does not add or hang the marks."
+
+[demo]
+html = '''
+<div class="quote">
+  <p><span data-is="quote mark">[[«|“]]</span>[[Просто значит|Simple means]]<br>[[понятно|clear]]<br>[[каждому»|to everyone”]]</p>
+  <i data-is="text edge"></i>
+</div>
+'''
+css = '''
+.quote { position: relative; width: max-content; max-width: 100%; margin: 0 auto; padding: 4px 0 4px 20px; }
+p { --width: 0.55em; font-size: clamp(1.25rem, 6cqi, 1.75rem); font-weight: 600; line-height: 1.4; }
+:root[lang="en"] & p { --width: 0.52em; }
+p > span:first-child { margin-left: calc(var(--width) * var(--hang) * -1); }
+i { position: absolute; left: 19px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--point) 0 6px, transparent 6px 10px); }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--hang", knobs.hang / 100);
+'''

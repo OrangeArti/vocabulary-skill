@@ -1,0 +1,108 @@
+term = "localStorage"
+level = "base"
+kind = "standard"
+aliases = ["local storage"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+]
+
+[what]
+ru = "Память сайта в браузере: пары «имя — значение». Остаётся после обновления страницы и закрытия браузера."
+en = "A site’s memory in the browser: pairs of names and values. It stays after a refresh and after the browser is closed."
+
+[search]
+ru = ["запомнить выбор пользователя", "чтобы введённое не пропало после обновления", "сохранить тёмную тему", "хранить данные без сервера"]
+en = ["Web Storage", "remember the user’s choice", "keep typed text after a refresh", "save the dark theme setting"]
+
+[[parts]]
+name = "key"
+ru = "Имя, под которым лежит значение."
+en = "The name the value is stored under."
+
+[[parts]]
+name = "value"
+ru = "Само значение. Это всегда строка: число `5` станет `\"5\"`."
+en = "The value itself. It is always a string: the number `5` becomes `\"5\"`."
+
+[[options]]
+name = "setItem(), getItem()"
+ru = "Записать и прочитать: `localStorage.setItem(\"theme\", \"dark\")`."
+en = "Write and read: `localStorage.setItem(\"theme\", \"dark\")`."
+
+[[options]]
+name = "JSON.stringify()"
+ru = "Превращает список или объект в строку, чтобы его можно было сохранить. Обратно — `JSON.parse()`."
+en = "Turns a list or an object into a string so it can be saved. `JSON.parse()` turns it back."
+
+[[options]]
+name = "size"
+ru = "До 5 MiB на один сайт. Больше — ошибка `QuotaExceededError`."
+en = "Up to 5 MiB per site. Beyond that you get a `QuotaExceededError`."
+
+[[options]]
+name = "origin"
+ru = "Протокол, домен и порт. У каждого origin своя память: `http` и `https` или поддомен — уже другие."
+en = "Protocol, domain and port. Every origin has its own memory: `http` and `https`, or a subdomain, are separate."
+
+[prompt]
+ru = "Сохраняй черновик заметки в localStorage под ключом `draft` и возвращай его при открытии страницы. Если память недоступна или заполнена, страница должна работать дальше. Токены и пароли туда не клади."
+en = "Save the note draft in localStorage under the key `draft` and restore it when the page opens. If storage is blocked or full, the page must keep working. Never put tokens or passwords there."
+
+[[confused]]
+name = "sessionStorage"
+ru = "Такая же, но живёт, пока открыта вкладка."
+en = "The same thing, but it lives only while the tab is open."
+
+[[confused]]
+name = "cookie"
+ru = "Уходит на сервер с каждым запросом и вмещает около 4 KB."
+en = "It goes to the server with every request and holds about 4 KB."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="win">
+    <label>[[С памятью|Saved]] <input class="field" id="local-storage-kept" value="Earl Grey" autocomplete="off"></label>
+    <label>[[Без неё|Not saved]] <input class="field" id="local-storage-lost" value="Earl Grey" autocomplete="off"></label>
+    <div class="row">
+      <button type="button" class="btn">[[Обновить|Refresh]]</button>
+      <button type="button" class="btn ghost">[[Стереть|Clear]]</button>
+    </div>
+  </div>
+  <div class="store"><code data-is="key">draft</code><code data-is="value" role="status"></code></div>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.win { display: grid; gap: 8px; padding: 0 12px 12px; }
+.win label { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px; align-items: center; white-space: nowrap; }
+.win .btn { flex: 1; padding: 0 8px; }
+.reload > * { visibility: hidden; }
+.store { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px; padding: 4px; border: 2px dashed #fff; border-radius: 10px; }
+.store code { min-height: 32px; padding: 0 12px; border-radius: 6px; background: #fff; color: var(--ink); line-height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+'''
+js = '''
+const win = demo.querySelector(".win");
+const [kept, lost] = demo.querySelectorAll("input");
+const [reload, clear] = demo.querySelectorAll("button");
+const cell = demo.querySelector(".store code:last-child");
+let stored;
+const save = (value) => {
+  stored = value;
+  if (stored) cell.textContent = JSON.stringify(stored);
+  else kit.say(cell, "пусто", "empty");
+};
+kept.addEventListener("input", () => save(kept.value));
+clear.addEventListener("click", () => save(""));
+// Обновление страницы: поля пустеют, первое берёт значение из памяти
+kit.run(reload, async () => {
+  win.classList.add("reload");
+  await kit.wait(500);
+  lost.value = "";
+  kept.value = stored;
+  win.classList.remove("reload");
+});
+save(kept.value);
+'''

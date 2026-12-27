@@ -1,0 +1,82 @@
+term = "Corner radius"
+level = "base"
+kind = "standard"
+aliases = ["border radius", "border-radius", "rounded corners"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius"]
+
+[what]
+ru = "Насколько скруглены углы. Чем больше число, тем круглее."
+en = "How round the corners are. The larger the number, the rounder they get."
+
+[search]
+ru = ["скруглённые углы", "закруглить кнопку", "сделать края мягче"]
+en = ["round the edges", "make corners softer"]
+
+[[parts]]
+name = "corner"
+ru = "Угол. Каждый из четырёх можно скруглить отдельно."
+en = "A corner. Each of the four can have its own radius."
+
+[[parts]]
+name = "radius"
+ru = "Радиус круга, который вписан в угол."
+en = "The radius of the circle that fits into the corner."
+
+[[options]]
+name = "px"
+ru = "Одинаковое скругление при любом размере: `8px`."
+en = "The same rounding at any size: `8px`."
+
+[[options]]
+name = "%"
+ru = "Доля от размера. `50%` превращает квадрат в круг."
+en = "A share of the size. `50%` turns a square into a circle."
+
+[[options]]
+name = "pill"
+ru = "Полностью круглые края. Пишут заведомо большое число: `999px`."
+en = "Fully round ends. Written as a very large number: `999px`."
+
+[[options]]
+name = "0"
+ru = "Острые углы."
+en = "Sharp corners."
+
+[[knobs]]
+id = "radius"
+ru = "Радиус"
+en = "Radius"
+unit = "px"
+value = 24
+min = 0
+max = 60
+
+[prompt]
+ru = "Скругли углы карточки: border-radius {radius} px. У вложенных элементов сделай радиус меньше, чтобы углы шли параллельно."
+en = "Round the card corners: border-radius {radius} px. Give nested elements a smaller radius so the corners run in parallel."
+
+[[confused]]
+name = "border"
+ru = "Рамка вокруг элемента. Углы можно скруглить и без неё."
+en = "The line around an element. Corners can be round without it."
+
+[[confused]]
+name = "squircle"
+ru = "Более плавная форма, чем обычное скругление. Как у иконок в iOS."
+en = "A smoother shape than plain rounding. Like iOS app icons."
+
+[demo]
+html = '''
+<div class="box">
+  <span class="corner" data-is="corner"></span>
+  <span class="circle" data-is="radius"></span>
+</div>
+'''
+css = '''
+.box { position: relative; height: 120px; border-radius: var(--r); background: #fff; }
+.corner { position: absolute; right: 0; top: 0; width: max(12px, var(--r)); height: max(12px, var(--r)); }
+.circle { position: absolute; left: 0; top: 0; width: max(4px, 2 * var(--r)); height: max(4px, 2 * var(--r)); border: 2px dashed var(--visual); border-radius: 50%; }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--r", knobs.radius + "px");
+'''

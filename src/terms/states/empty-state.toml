@@ -1,0 +1,117 @@
+term = "Empty state"
+level = "base"
+kind = "standard"
+aliases = ["zero state", "blank slate"]
+sources = [
+  "https://www.nngroup.com/articles/empty-state-interface-design/",
+  "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
+]
+
+[what]
+ru = "Что показать, когда показывать пока нечего: почему пусто и что сделать дальше. Лучше, чем белый экран."
+en = "What to show when there is nothing to show yet: why it is empty and what to do next. Better than a blank screen."
+
+[search]
+ru = ["пустой экран с картинкой", "что показать, если список пустой", "здесь пока ничего нет"]
+en = ["blank screen with a picture", "nothing here yet message", "what to show when a list is empty"]
+
+[[parts]]
+name = "illustration"
+ru = "Простая картинка по теме. Можно и без неё."
+en = "A simple picture on the topic. It can be left out."
+
+[[parts]]
+name = "title"
+side = "above"
+ru = "Что тут будет или почему пусто."
+en = "What will be here or why it is empty."
+
+[[parts]]
+name = "description"
+side = "below"
+ru = "Одна строка о том, что делать дальше."
+en = "One line about what to do next."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Одна главная кнопка, которая заполнит пустоту."
+en = "One main button that fills the empty space."
+
+[[options]]
+name = "first use"
+ru = "Человек ещё ничего не создал. Объясните, что тут появится, и дайте кнопку."
+en = "The person has not created anything yet. Explain what will be here and give a button."
+
+[[options]]
+name = "no results"
+ru = "Поиск ничего не нашёл. Покажите запрос и предложите сбросить фильтры."
+en = "The search found nothing. Show the query and offer to clear the filters."
+
+[[options]]
+name = "cleared"
+ru = "Всё сделано или удалено: «Новых писем нет»."
+en = "Everything is done or deleted: “No new mail”."
+
+[[options]]
+name = "no access"
+ru = "Данные есть, но их не видно. Напишите, у кого просить доступ."
+en = "There is data but it is hidden. Say who can give access."
+
+[prompt]
+ru = "Сделай empty state для списка заметок: illustration, title «Здесь пока нет заметок», description в одну строку и action «Создать заметку». Для пустого поиска сделай отдельный вариант с кнопкой «Сбросить фильтры»."
+en = "Build an empty state for the notes list: illustration, title “No notes yet”, a one-line description and a “Create a note” action. Make a separate version for an empty search with a “Clear filters” button."
+
+[[confused]]
+name = "error state"
+ru = "Что-то сломалось. В empty state всё работает, просто данных нет."
+en = "Something broke. In an empty state everything works, there is just no data."
+
+[[confused]]
+name = "skeleton"
+ru = "Данные ещё грузятся."
+en = "The data is still loading."
+
+[[confused]]
+name = "404 page"
+ru = "Страницы по этому адресу нет."
+en = "There is no page at this address."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="void">
+    <svg data-is="illustration" viewBox="4 0 64 48" width="64" height="48" aria-hidden="true"><path fill="#dfe5f3" d="M8 18h56v28H8z"/><path fill="#b9c5e6" d="M8 18L16 4h40l8 14H46l-4 8H30l-4-8z"/></svg>
+    <div class="words">
+      <b data-is="title">[[Заметок нет|No notes yet]]</b>
+      <span class="hint" data-is="description">[[Запишите первую мысль|Write down a first thought]]</span>
+    </div>
+    <button type="button" class="btn" data-is="action">[[Создать|Create]]</button>
+  </div>
+  <div class="full" hidden>
+    <b>[[Мои заметки|My notes]]</b>
+    <p class="item">[[Купить билеты|Buy the tickets]]</p>
+    <button type="button" class="btn ghost">[[Удалить|Delete]]</button>
+  </div>
+</div>
+'''
+css = '''
+.panel { display: grid; max-width: 340px; min-height: 168px; margin: 0 auto; }
+.void { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; align-content: center; gap: 20px 16px; }
+.words { display: grid; justify-items: start; }
+.hint { width: 100%; color: var(--muted); line-height: 1.35; }
+.void .btn { grid-column: span 2; justify-self: start; }
+.full { display: grid; justify-items: start; align-content: start; gap: 12px; }
+.item { width: 100%; padding: 12px 16px; border-radius: 8px; background: var(--surface); }
+'''
+js = '''
+const [create, remove] = demo.querySelectorAll("button");
+const [empty, full] = demo.querySelector(".panel").children;
+const show = (filled) => {
+  empty.hidden = filled;
+  full.hidden = !filled;
+  (filled ? remove : create).focus();
+};
+create.addEventListener("click", () => show(true));
+remove.addEventListener("click", () => show(false));
+'''

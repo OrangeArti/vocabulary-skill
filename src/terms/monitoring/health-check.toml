@@ -1,0 +1,162 @@
+term = "Health check"
+level = "advanced"
+kind = "standard"
+aliases = ["probe", "healthcheck"]
+sources = [
+  "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+  "https://docs.docker.com/reference/dockerfile/",
+]
+
+[what]
+ru = "Регулярный вопрос программе: «ты работаешь?». Несколько раз не ответила — её перезапускают или перестают слать к ней людей."
+en = "A regular question to the program: “are you working?”. After several misses it gets restarted or stops receiving visitors."
+
+[search]
+ru = ["проверять, что сервер живой", "программа зависла, но не упала", "автоматически перезапустить", "адрес /health"]
+en = ["check that the server is alive", "app is stuck but not crashed", "restart automatically", "/health endpoint"]
+
+[[parts]]
+name = "endpoint"
+ru = "Адрес, который отвечает только на этот вопрос. Часто `/health`."
+en = "The address that answers only this question. Often `/health`."
+
+[[parts]]
+name = "threshold"
+ru = "Сколько сбоев подряд считать поломкой. Один сбой бывает случайным."
+en = "How many misses in a row count as a failure. A single one can be an accident."
+
+[[parts]]
+name = "status"
+ru = "Вывод: healthy или unhealthy. От него зависит, что делать дальше."
+en = "The verdict: healthy or unhealthy. It decides what happens next."
+
+[[options]]
+name = "liveness"
+ru = "Живая ли программа. Нет — перезапустить."
+en = "Is the program alive? If not, restart it."
+
+[[options]]
+name = "readiness"
+ru = "Готова ли принимать людей. Нет — подождать и пока не слать к ней запросы."
+en = "Is it ready for visitors? If not, wait and send no requests to it for now."
+
+[[options]]
+name = "startup"
+ru = "Запустилась ли до конца. Пока нет, другие проверки не начинают."
+en = "Has it finished starting? Until then the other checks do not begin."
+
+[[options]]
+name = "interval"
+ru = "Как часто спрашивать. По умолчанию 10 s в Kubernetes и 30 s в Docker."
+en = "How often to ask. The default is 10 s in Kubernetes and 30 s in Docker."
+
+[[options]]
+name = "timeout"
+ru = "Сколько ждать ответа, прежде чем засчитать сбой."
+en = "How long to wait for an answer before counting a miss."
+
+[[knobs]]
+id = "interval"
+ru = "Проверять каждые"
+en = "Check every"
+unit = "s"
+value = 10
+min = 5
+max = 60
+step = 5
+
+[[knobs]]
+id = "failures"
+ru = "Сбоев подряд"
+en = "Misses in a row"
+value = 3
+min = 1
+max = 5
+
+[prompt]
+ru = "Добавь endpoint `/health`, который отвечает 200, пока приложение работает. Проверяй его каждые {interval} s, после {failures} сбоев подряд перезапускай приложение. Внешние сервисы в этой проверке не трогай: их сбой перезапуском не лечится."
+en = "Add a `/health` endpoint that returns 200 while the app works. Check it every {interval} s and restart the app after this many misses in a row: {failures}. Leave external services out of this check, a restart does not fix them."
+
+[[confused]]
+name = "uptime monitoring"
+ru = "Проверяет сайт снаружи, как посетитель, и сообщает людям."
+en = "Checks the site from outside, like a visitor, and tells people."
+
+[[confused]]
+name = "heartbeat"
+ru = "Наоборот: программа сама регулярно сообщает, что жива."
+en = "The other way round: the program itself regularly reports that it is alive."
+
+[[confused]]
+name = "alert"
+ru = "Сообщение человеку. Health check обычно справляется без него."
+en = "A message to a person. A health check usually manages without one."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node"><span class="misses" data-is="threshold" aria-hidden="true"></span>[[Проверка|Checker]]</div>
+    <div class="node app"><span data-is="endpoint">/health</span><span class="state" data-is="status">healthy</span></div>
+  </div>
+  <label><input type="checkbox"> [[Программа зависла|The app is stuck]]</label>
+  <button type="button" class="btn ghost">[[Спросить: работаешь?|Ask: are you working?]]</button>
+  <p class="note" role="status">[[Программа отвечает|The app answers]]</p>
+</div>
+'''
+css = '''
+.net { gap: 12px; }
+.node { min-width: 88px; padding: 12px 6px; font-size: 0.875rem; }
+.app { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+.misses { display: flex; justify-content: center; gap: 2px; margin-bottom: 8px; padding-top: 6px; }
+.misses i { width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 50%; }
+.misses .miss { background: #c8412f; }
+.app [data-is="endpoint"] { padding: 6px 0; }
+.state { padding: 4px 6px; border-radius: 99px; background: #bfe8cf; font-size: 0.8125rem; }
+.sick .state { background: #ffb4a8; }
+.note { min-height: 48px; }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const [checker, app] = demo.querySelectorAll(".node");
+const stuck = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const misses = demo.querySelector(".misses");
+let interval = 0, limit = 0, missed = 0;
+const draw = () => misses.replaceChildren(...Array.from({ length: limit }, (_, index) => {
+  const dot = document.createElement("i");
+  dot.className = index < missed ? "miss" : "";
+  return dot;
+}));
+const setHealthy = (healthy) => {
+  app.classList.toggle("sick", !healthy);
+  app.querySelector(".state").textContent = healthy ? "healthy" : "unhealthy";
+};
+kit.run(demo.querySelector("button"), async () => {
+  await kit.send(checker, app, "GET");
+  if (!stuck.checked) {
+    await kit.send(app, checker, "200 OK");
+    missed = 0;
+    draw();
+    return kit.say(note, "Ответила. Счёт сбоев снова с нуля", "It answered. The miss count is back to zero");
+  }
+  missed++;
+  draw();
+  if (missed < limit) return kit.say(note, "Нет ответа: сбой " + missed + " из " + limit, "No answer: miss " + missed + " of " + limit);
+  setHealthy(false);
+  kit.say(note, "Поломку заметили примерно за " + interval * limit + " s. Перезапуск…", "Caught in about " + interval * limit + " s. Restarting…");
+  await kit.wait(1400);
+  stuck.checked = false;
+  missed = 0;
+  setHealthy(true);
+  draw();
+  kit.say(note, "Перезапущена и снова отвечает", "Restarted and answering again");
+});
+return (knobs) => {
+  interval = knobs.interval;
+  limit = knobs.failures;
+  missed = Math.min(missed, limit - 1);
+  draw();
+};
+'''

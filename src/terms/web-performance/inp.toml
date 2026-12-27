@@ -1,0 +1,139 @@
+term = "INP"
+level = "base"
+kind = "standard"
+aliases = ["Interaction to Next Paint"]
+sources = ["https://web.dev/articles/inp", "https://web.dev/articles/optimize-inp"]
+
+[what]
+ru = "Сколько проходит от нажатия до ответа на экране. Берут самое медленное нажатие за визит, кроме редких выбросов. Хорошо — 200 ms или меньше."
+en = "The time from a press to a visible response. The slowest press of the visit counts, except rare outliers. Good is 200 ms or less."
+
+[search]
+ru = ["кнопка реагирует с задержкой", "нажимаю, и ничего не происходит", "страница подвисает", "интерфейс тормозит"]
+en = ["button responds late", "I click and nothing happens", "page freezes", "laggy interface"]
+
+[[parts]]
+name = "processing"
+ru = "Вторая фаза: работает ваш код, который отвечает на нажатие. Полное название — processing duration."
+en = "The second phase: your code that handles the press is running. The full name is processing duration."
+
+[[parts]]
+name = "INP"
+side = "below"
+ru = "Вся длина целиком: от нажатия до нового кадра на экране."
+en = "The whole length: from the press to the new frame on screen."
+
+[[options]]
+name = "good"
+ru = "200 ms или меньше хотя бы в 75% визитов."
+en = "200 ms or less in at least 75% of visits."
+
+[[options]]
+name = "poor"
+ru = "Больше 500 ms. От 200 до 500 — «нужно улучшить»."
+en = "More than 500 ms. From 200 to 500 is “needs improvement”."
+
+[[options]]
+name = "input delay"
+ru = "Первая фаза: браузер ещё занят другим и не может начать."
+en = "The first phase: the browser is busy with something else and cannot start yet."
+
+[[options]]
+name = "presentation delay"
+ru = "Третья фаза: код закончил, браузер рисует новый кадр."
+en = "The third phase: the code is done and the browser draws the new frame."
+
+[[options]]
+name = "outliers"
+ru = "На каждые 50 нажатий одно самое медленное не считают. Если нажатий меньше 50, берут худшее."
+en = "For every 50 presses, the single slowest one is ignored. With fewer than 50, the worst one counts."
+
+[[options]]
+name = "what counts"
+ru = "Клик, касание и нажатие клавиши. Прокрутка и наведение не считаются."
+en = "Clicks, taps and key presses. Scrolling and hovering do not count."
+
+[[options]]
+name = "break up long tasks"
+ru = "Сначала показать ответ, а тяжёлую работу разбить на куски или вынести в Web Worker — отдельный поток, который не мешает нажатиям."
+en = "Show the response first, then split the heavy work into pieces or move it to a Web Worker, a separate thread that does not block presses."
+
+[[knobs]]
+id = "work"
+ru = "Код работает"
+en = "Code runs for"
+unit = "ms"
+value = 330
+min = 60
+max = 680
+step = 10
+
+[prompt]
+ru = "После нажатия на фильтр код работает {work} ms, и экран замирает. Уменьши INP до 200 ms: сразу покажи нажатое состояние, а пересчёт списка разбей на части или вынеси в Web Worker."
+en = "After a click on the filter, the code runs for {work} ms and the screen freezes. Bring INP down to 200 ms: show the pressed state at once and split the list calculation into parts or move it to a Web Worker."
+
+[[confused]]
+name = "FID"
+ru = "Прежний показатель: только input delay самого первого нажатия. INP его заменил."
+en = "The older metric: only the input delay of the very first press. INP replaced it."
+
+[[confused]]
+name = "server response time"
+ru = "Сколько отвечает сервер. В INP это не входит: показать «загружаем» можно и до ответа."
+en = "How long the server takes. It is not part of INP: you can show “loading” before the answer."
+
+[demo]
+html = '''
+<div class="phases">
+  <span class="idle"></span>
+  <span class="work" data-is="processing"></span>
+  <span class="paint"></span>
+</div>
+<p class="key"><span><i class="idle"></i> 1. input delay</span> <span><i class="paint"></i> 3. presentation delay</span></p>
+<div class="row">
+  <button type="button" class="btn ghost">[[Лайк|Like]] <b class="count">0</b></button>
+  <p class="note" role="status"></p>
+</div>
+<div class="gauge"><span>≤ 200</span><span>≤ 500</span><span>&gt; 500 ms</span><i class="mark" data-is="INP"></i></div>
+'''
+css = '''
+padding-bottom: 14px;
+.phases { display: flex; height: 32px; }
+.phases span { height: 100%; }
+.idle { width: 7.5%; border-radius: 6px 0 0 6px; background: #c6cedd; }
+.work { width: var(--work); background: var(--point); }
+.paint { width: 7.5%; border-radius: 0 6px 6px 0; background: #fff; }
+.key { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 0.875rem; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.gauge { position: relative; display: grid; grid-template-columns: 25% 37.5% 37.5%; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 28px; text-align: center; }
+.gauge span:nth-child(1) { border-radius: 6px 0 0 6px; background: #fff; }
+.gauge span:nth-child(2) { background: #c6cedd; }
+.gauge span:nth-child(3) { border-radius: 0 6px 6px 0; background: #ffb4a8; }
+.mark { position: absolute; top: calc(100% + 2px); left: clamp(0px, var(--at) - 8px, 100% - 16px); width: 16px; height: 10px; }
+.mark::before { content: ""; position: absolute; inset: 0; background: var(--point); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.row { margin: 12px 0; }
+.btn { padding: 0 12px; }
+'''
+js = '''
+const SPAN = 800, IDLE = 60, PAINT = 60;
+const phases = demo.querySelector(".phases");
+const count = demo.querySelector(".count");
+const note = demo.querySelector(".note");
+let total = 0;
+const grade = () => {
+  if (total <= 200) kit.say(note, `${total} ms: хорошо`, `${total} ms: good`);
+  else if (total <= 500) kit.say(note, `${total} ms: улучшить`, `${total} ms: improve`);
+  else kit.say(note, `${total} ms: плохо`, `${total} ms: poor`);
+};
+kit.run(demo.querySelector("button"), async () => {
+  if (!kit.calm.matches) phases.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }], total);
+  await kit.wait(total);
+  count.textContent = Number(count.textContent) + 1;
+});
+return (knobs) => {
+  total = IDLE + knobs.work + PAINT;
+  demo.style.setProperty("--work", (knobs.work / SPAN) * 100 + "%");
+  demo.style.setProperty("--at", (total / SPAN) * 100 + "%");
+  grade();
+};
+'''

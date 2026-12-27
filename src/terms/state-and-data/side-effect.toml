@@ -1,0 +1,104 @@
+term = "Side effect"
+level = "advanced"
+kind = "standard"
+aliases = ["effect"]
+sources = ["https://react.dev/learn/synchronizing-with-effects", "https://react.dev/reference/react/useEffect"]
+
+[what]
+ru = "Действие за пределами самого рисования: запрос, таймер, заголовок вкладки. React запускает эффект после обновления экрана."
+en = "An action outside of drawing itself: a request, a timer, the tab title. React runs an effect after the screen updates."
+
+[search]
+ru = ["сделать запрос при открытии страницы", "код запускается слишком часто", "бесконечные запросы", "поменять заголовок вкладки"]
+en = ["useEffect", "run code when the page opens", "code runs too often", "endless requests", "change the tab title"]
+
+[[parts]]
+name = "side effect"
+ru = "То, что меняется снаружи компонента. Заголовок вкладки принадлежит браузеру, а не компоненту."
+en = "What changes outside the component. The tab title belongs to the browser, not to the component."
+
+[[parts]]
+name = "component"
+ru = "Сначала обновляется он сам, потом запускается эффект."
+en = "It updates first, then the effect runs."
+
+[[parts]]
+name = "dependencies"
+side = "below"
+ru = "Список значений, за которыми эффект следит. Не изменились — эффект пропускают."
+en = "The list of values the effect watches. If none changed, the effect is skipped."
+
+[[options]]
+name = "[count]"
+ru = "Запустить после первого показа и потом при каждом изменении `count`."
+en = "Run after the first draw and then each time `count` changes."
+
+[[options]]
+name = "[]"
+ru = "Запустить один раз, когда компонент появился. В разработке React в Strict Mode нарочно делает это дважды."
+en = "Run once, when the component appears. In development, React Strict Mode does it twice on purpose."
+
+[[options]]
+name = "no list"
+ru = "Запускать после каждой перерисовки. Частая причина бесконечных запросов."
+en = "Run after every redraw. A common cause of endless requests."
+
+[[options]]
+name = "cleanup"
+ru = "Функция, которая убирает за эффектом: останавливает таймер, закрывает соединение."
+en = "A function that cleans up after the effect: stops a timer, closes a connection."
+
+[prompt]
+ru = "Показывай число новых писем в заголовке вкладки через useEffect с зависимостью [count]. При удалении компонента верни прежний заголовок в cleanup."
+en = "Show the number of new emails in the tab title with useEffect that depends on [count]. When the component is removed, restore the old title in cleanup."
+
+[[confused]]
+name = "event handler"
+ru = "Код, который отвечает на конкретное нажатие. Если причина — клик, эффект не нужен."
+en = "Code that answers a specific click. If a click is the cause, you do not need an effect."
+
+[[confused]]
+name = "render"
+ru = "Сам расчёт того, что показать. Запросов и таймеров внутри него быть не должно."
+en = "Working out what to show. It should contain no requests or timers."
+
+[demo]
+html = '''
+<div class="tab" data-is="side effect"><span><span class="count">2</span> [[новых|new]] · Mail</span></div>
+<div class="sheet" data-is="component">
+  <p>[[Новых писем|New emails]]: <b class="count">2</b></p>
+  <div class="row">
+    <button type="button" class="btn">[[+1 письмо|+1 email]]</button>
+    <button type="button" class="btn ghost">[[Сменить цвет|Change color]]</button>
+  </div>
+</div>
+<p class="rule"><span class="deps" data-is="dependencies">[count]</span> <span class="note" role="status">[[эффект ждёт|effect is waiting]]</span></p>
+'''
+css = '''
+.tab { width: fit-content; padding: 6px 16px; border-radius: 10px 10px 0 0; background: #dfe5f3; color: var(--ink); font-weight: 600; }
+.tab.on { background: var(--point); }
+.sheet { display: grid; gap: 8px; padding: 16px; border-radius: 0 10px 10px 10px; background: #fff; color: var(--ink); }
+.sheet.tint { background: #ffe9a8; }
+.rule { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; margin-top: 12px; line-height: 1.2; }
+.deps { padding: 2px 10px; border: 2px solid #fff; border-radius: 8px; font-weight: 700; }
+'''
+js = '''
+const [mail, color] = demo.querySelectorAll("button");
+const [title, count] = demo.querySelectorAll(".count");
+const tab = demo.querySelector(".tab");
+const note = demo.querySelector(".note");
+kit.run(mail, async () => {
+  count.textContent = Number(count.textContent) + 1;
+  kit.say(note, "count изменился…", "count changed…");
+  await kit.wait(700);
+  title.textContent = count.textContent;
+  tab.classList.add("on");
+  kit.say(note, "эффект сработал", "effect ran");
+  await kit.wait(500);
+  tab.classList.remove("on");
+});
+color.addEventListener("click", () => {
+  demo.querySelector(".sheet").classList.toggle("tint");
+  kit.say(note, "count тот же, пропуск", "count is the same, skipped");
+});
+'''

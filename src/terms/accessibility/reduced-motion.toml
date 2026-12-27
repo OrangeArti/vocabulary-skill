@@ -1,0 +1,102 @@
+term = "Reduced motion"
+level = "advanced"
+kind = "standard"
+aliases = ["prefers-reduced-motion"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+  "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+]
+
+[what]
+ru = "Настройка системы для тех, кого от движения на экране укачивает. Сайт может учесть её и заменить полёты спокойным появлением."
+en = "A system setting for people who get sick from motion on screen. A site can see it and swap big moves for a calm fade."
+
+[search]
+ru = ["отключить анимацию", "кружится голова от анимации", "меньше движения", "укачивает от сайта"]
+en = ["turn off animations", "animation makes me dizzy", "less motion"]
+
+[[parts]]
+name = "user setting"
+ru = "Человек включает её один раз в настройках системы, а не на каждом сайте."
+en = "People turn it on once in the system settings, not on every site."
+
+[[parts]]
+name = "animation"
+ru = "Смысл остаётся, меняется способ: вместо полёта — плавное появление."
+en = "The meaning stays, the way changes: a soft fade instead of a fly-in."
+
+[[options]]
+name = "no-preference"
+ru = "Человек ничего не просил, можно показывать обычную анимацию."
+en = "The person asked for nothing, regular animation is fine."
+
+[[options]]
+name = "reduce"
+ru = "Человек просит меньше движения: `@media (prefers-reduced-motion: reduce)`."
+en = "The person asks for less motion: `@media (prefers-reduced-motion: reduce)`."
+
+[[options]]
+name = "what to remove"
+ru = "Прежде всего параллакс, полёты через экран, увеличение и вращение."
+en = "First of all parallax, things flying across the screen, zooming and spinning."
+
+[[options]]
+name = "what to keep"
+ru = "Смену цвета и прозрачности. Они помогают заметить изменение и обычно не укачивают."
+en = "Changes of color and opacity. They help notice a change and rarely make people sick."
+
+[prompt]
+ru = "Учти prefers-reduced-motion: reduce. Убери параллакс, сдвиги, увеличение и вращение, вместо них оставь короткое появление через opacity. Ничего важного не показывай только анимацией."
+en = "Respect prefers-reduced-motion: reduce. Drop parallax, slides, zooms and spins, and keep a short opacity fade instead. Do not convey anything important by animation alone."
+
+[[confused]]
+name = "no animation"
+ru = "Reduce значит «меньше», а не «совсем без»: мягкие переходы можно оставить."
+en = "Reduce means less, not none: soft transitions can stay."
+
+[[confused]]
+name = "pause button"
+ru = "Останавливает одну анимацию на странице. Reduced motion действует сразу на все сайты, которые его учитывают."
+en = "Stops one animation on the page. Reduced motion covers every site that respects it."
+[demo]
+html = '''
+<div class="col">
+  <label class="panel os" data-is="user setting"><span>[[Уменьшить движение|Reduce motion]]</span> <input type="checkbox"></label>
+  <button type="button" class="btn ghost">[[Показать сообщение|Show the message]]</button>
+  <p class="note" role="status">[[Сравните с настройкой и без|Compare with the setting on and off]]</p>
+  <div class="scene"><div class="toast" data-is="animation">[[Заказ принят|Order placed]]</div></div>
+</div>
+'''
+css = '''
+.os { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; font-weight: 600; }
+input { appearance: none; flex: none; position: relative; width: 48px; height: 28px; margin: 0; border-radius: 99px; background: var(--border); cursor: pointer; }
+input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+input:checked { background: var(--plate); }
+input:checked::after { left: 24px; }
+.scene { display: grid; place-items: center; height: 88px; border-radius: 10px; background: #dfe5f3; overflow: hidden; }
+.toast { padding: 12px 24px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; }
+'''
+js = '''
+const setting = demo.querySelector("input");
+const toast = demo.querySelector(".toast");
+const note = demo.querySelector(".note");
+setting.checked = kit.calm.matches;
+const play = () => {
+  toast.getAnimations().forEach((animation) => animation.cancel());
+  if (setting.checked || kit.calm.matches) {
+    toast.animate([{ opacity: 0 }, { opacity: 1 }], 400);
+    if (setting.checked) kit.say(note, "Появилось на месте", "It faded in where it stands");
+    else kit.say(note, "В вашей системе движение уже уменьшено", "Your system already asks for less motion");
+  } else {
+    toast.animate([
+      { transform: "translateX(-140%) rotate(-24deg) scale(0.5)" },
+      { transform: "translateX(24%) rotate(8deg) scale(1.2)", offset: 0.6 },
+      { transform: "translateX(-8%) rotate(-3deg) scale(0.95)", offset: 0.8 },
+      { transform: "none" },
+    ], { duration: 900, easing: "ease-out" });
+    kit.say(note, "Полёт, вращение, увеличение", "It flew in, spun and zoomed");
+  }
+};
+setting.addEventListener("input", play);
+demo.querySelector("button").addEventListener("click", play);
+'''

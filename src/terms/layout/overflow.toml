@@ -1,0 +1,111 @@
+term = "Overflow"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-overflow",
+]
+
+[what]
+ru = "Содержимое не помещается в свой блок. Свойство overflow решает: показать лишнее, обрезать или дать прокрутить."
+en = "Content that does not fit its box. The overflow property decides whether to show the excess, cut it or let you scroll."
+
+[search]
+ru = ["текст вылезает за край", "не помещается в блок", "обрезать лишнее", "появилась лишняя прокрутка"]
+en = ["text spills out of the box", "cut off extra content"]
+
+[[parts]]
+name = "container"
+side = "above"
+ru = "Блок с ограниченной высотой или шириной."
+en = "A box with a limited height or width."
+
+[[parts]]
+name = "overflow"
+side = "below"
+ru = "Та часть содержимого, которая не поместилась."
+en = "The part of the content that did not fit."
+
+[[options]]
+name = "visible"
+ru = "По умолчанию. Лишнее вылезает и ложится поверх соседей."
+en = "The default. The excess spills out over its neighbors."
+
+[[options]]
+name = "hidden"
+ru = "Лишнее обрезано. Прокрутить его пальцем или мышью нельзя."
+en = "The excess is cut off. You cannot scroll to it by touch or mouse."
+
+[[options]]
+name = "auto"
+ru = "Прокрутка появляется, только когда она нужна."
+en = "Scrolling appears only when needed."
+
+[[options]]
+name = "scroll"
+ru = "Полоса прокрутки есть всегда, даже если всё поместилось. На телефонах и Mac она часто скрыта."
+en = "The scrollbar is always there, even when everything fits. Phones and Macs often hide it."
+
+[[options]]
+name = "overflow-x, overflow-y"
+ru = "Отдельно по горизонтали и по вертикали."
+en = "Horizontal and vertical set separately."
+
+[[options]]
+name = "text-overflow: ellipsis"
+ru = "Многоточие в конце обрезанной строки. Работает вместе с `overflow: hidden` и `white-space: nowrap`."
+en = "An ellipsis at the end of a cut line. Works together with `overflow: hidden` and `white-space: nowrap`."
+
+[[knobs]]
+id = "mode"
+ru = "Overflow"
+en = "Overflow"
+choices = ["visible", "hidden", "auto"]
+
+[[knobs]]
+id = "height"
+ru = "Высота блока"
+en = "Box height"
+unit = "px"
+value = 88
+min = 60
+max = 140
+
+[prompt]
+ru = "Ограничь высоту списка: {height} px, overflow: {mode}. Проверь на длинном списке: он не налезает на соседей, а до последней строки можно прокрутить. Если нельзя, поставь auto."
+en = "Limit the list height: {height} px, overflow: {mode}. Test it with a long list: it must not run over its neighbors, and you must be able to scroll to the last row. If you cannot, use auto."
+
+[[confused]]
+name = "truncation"
+ru = "Нарочно обрезанный текст с многоточием. Это один из способов справиться с overflow."
+en = "Text cut on purpose with an ellipsis. One way to deal with overflow."
+
+[[confused]]
+name = "scroll"
+ru = "Прокрутка — только один из ответов на overflow. Лишнее можно и обрезать."
+en = "Scrolling is only one answer to overflow. The excess can also be cut."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="box" tabindex="0" role="group" aria-labelledby="overflow-name" data-is="container">
+    <p class="hidden" id="overflow-name">[[Список покупок|Shopping list]]</p>
+    <p>[[Молоко|Milk]]</p><p>[[Хлеб|Bread]]</p><p>[[Яблоки|Apples]]</p><p>[[Сыр|Cheese]]</p><p>[[Кофе|Coffee]]</p><p>[[Чай|Tea]]</p>
+  </div>
+  <span class="extra" data-is="overflow"></span>
+</div>
+'''
+css = '''
+.scene { position: relative; height: 176px; }
+.box { position: relative; height: var(--height); border-radius: 6px; box-shadow: inset 0 0 0 3px #fff; }
+.box p:not(.hidden) { padding: 0 16px; font-weight: 600; line-height: 28px; }
+.extra { position: absolute; inset: var(--height) 0 0; border: 2px dashed #fff; border-top: 0; border-radius: 0 0 6px 6px; pointer-events: none; }
+'''
+js = '''
+const box = demo.querySelector(".box");
+return ({ mode, height }) => {
+  box.style.overflow = mode;
+  box.scrollTop = 0;
+  demo.style.setProperty("--height", height + "px");
+};
+'''

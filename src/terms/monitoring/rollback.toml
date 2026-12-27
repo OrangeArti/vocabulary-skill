@@ -1,0 +1,137 @@
+term = "Rollback"
+level = "base"
+kind = "standard"
+aliases = ["roll back", "revert a release"]
+sources = [
+  "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+  "https://vercel.com/docs/instant-rollback",
+  "https://git-scm.com/docs/git-revert",
+]
+
+[what]
+ru = "Возврат на прошлую рабочую версию. Сначала сайт снова работает, а причину ищут потом."
+en = "Going back to the last version that worked. First the site works again, then you look for the cause."
+
+[search]
+ru = ["вернуть как было", "отменить обновление", "после релиза всё сломалось", "откатить версию"]
+en = ["put it back the way it was", "undo the update", "everything broke after the release"]
+
+[[parts]]
+name = "site"
+ru = "То, что люди видят прямо сейчас."
+en = "What people see right now."
+
+[[parts]]
+name = "previous version"
+side = "below"
+ru = "Прошлая версия. Её не удаляют, чтобы было куда вернуться."
+en = "The version before. It is kept so there is something to go back to."
+
+[[parts]]
+name = "live version"
+side = "below"
+ru = "Версия, которая сейчас работает для всех."
+en = "The version that is running for everyone now."
+
+[[options]]
+name = "redeploy"
+ru = "Снова поставить прошлую сборку. Быстро: она уже собрана и проверена."
+en = "Put the previous build back. Fast, because it is already built and tested."
+
+[[options]]
+name = "git revert"
+ru = "Новый коммит, который отменяет старый. История сохраняется, но сборку нужно ждать."
+en = "A new commit that undoes an old one. History is kept, but you wait for a build."
+
+[[options]]
+name = "kubectl rollout undo"
+ru = "Команда возврата в Kubernetes."
+en = "The rollback command in Kubernetes."
+
+[[options]]
+name = "automatic rollback"
+ru = "Возврат без человека, если после выпуска выросло число ошибок."
+en = "A return without a person when errors grow after a release."
+
+[[options]]
+name = "database migration"
+ru = "Код вернётся, а база нет. Если новая версия поменяла таблицы, старая может с ними не справиться."
+en = "The code goes back, the database does not. If the new version changed tables, the old one may fail on them."
+
+[prompt]
+ru = "Верни в production прошлую рабочую версию. Сначала проверь, меняла ли новая версия структуру базы, и скажи, справится ли с ней старый код. После возврата проверь главную страницу и оплату, а потом найди причину сбоя."
+en = "Roll production back to the last working version. First check whether the new version changed the database structure and tell me if the old code can handle it. After the rollback check the home page and payment, then find the cause."
+
+[[confused]]
+name = "roll forward"
+ru = "Не вернуться, а быстро выпустить новую версию с исправлением."
+en = "Not going back, but quickly releasing a new version with a fix."
+
+[[confused]]
+name = "restore from backup"
+ru = "Возвращает данные, а не код."
+en = "Brings back data, not code."
+
+[[confused]]
+name = "git reset"
+ru = "Передвигает ветку в репозитории. Сам сайт от этого не меняется."
+en = "Moves the branch in the repository. The site itself does not change."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="screen" data-is="site"><b class="face" aria-hidden="true"></b><span role="status"></span></div>
+  <div class="row">
+    <button type="button" class="btn ghost back">[[Откатить|Roll back]]</button>
+    <button type="button" class="btn ghost next">[[Выпустить новую|Release new]]</button>
+  </div>
+  <div class="history">
+    <span class="build">v40</span>
+    <span class="build" data-is="previous version">v41</span>
+    <span class="build" data-is="live version">v42</span>
+  </div>
+</div>
+'''
+css = '''
+.screen { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 104px; padding: 12px; border-top: 12px solid #b9c4c0; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; text-align: center; }
+.screen.bad { background: #ffd9d2; }
+.face { font-size: 1.75rem; line-height: 1.1; }
+.row { display: grid; grid-template-columns: 2fr 3fr; }
+.btn { padding: 0 4px; font-size: 0.875rem; }
+.history { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.build { padding: 8px 0; border: 2px solid #fff; border-radius: 8px; font-weight: 700; text-align: center; }
+.build[data-is="live version"] { background: #fff; color: var(--ink); }
+.build.bad { text-decoration: line-through; }
+'''
+js = '''
+const screen = demo.querySelector(".screen");
+const builds = [...demo.querySelectorAll(".build")];
+let newest = 42;
+let live = 42;
+const broken = new Set([42]);
+const draw = () => {
+  builds.forEach((build, index) => {
+    const number = newest - 2 + index;
+    build.textContent = "v" + number;
+    build.classList.toggle("bad", broken.has(number));
+    build.dataset.is = number === live ? "live version" : number === live - 1 ? "previous version" : "";
+  });
+  const bad = broken.has(live);
+  screen.classList.toggle("bad", bad);
+  demo.querySelector(".face").textContent = bad ? "500" : "✓";
+  if (bad) kit.say(screen.lastElementChild, "Сайт сломан после v" + live, "The site broke after v" + live);
+  else kit.say(screen.lastElementChild, "Сайт работает на v" + live, "The site works on v" + live);
+};
+demo.querySelector(".back").addEventListener("click", () => {
+  if (!broken.has(live)) return kit.say(screen.lastElementChild, "Всё работает, откатывать незачем", "All is well, nothing to roll back");
+  live--;
+  draw();
+});
+// После сломанной версии выходит исправленная, после исправленной снова сломанная
+demo.querySelector(".next").addEventListener("click", () => {
+  if (!broken.has(newest)) broken.add(newest + 1);
+  live = ++newest;
+  draw();
+});
+draw();
+'''

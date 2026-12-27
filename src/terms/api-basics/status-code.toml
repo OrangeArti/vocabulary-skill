@@ -1,0 +1,126 @@
+term = "Status code"
+level = "base"
+kind = "standard"
+aliases = ["HTTP status code", "response code"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+  "https://www.rfc-editor.org/rfc/rfc9110.html",
+]
+
+[what]
+ru = "Трёхзначное число в ответе сервера. По нему видно, получилось или нет и на чьей стороне ошибка."
+en = "A three-digit number in the server’s answer. It tells whether it worked and whose side the error is on."
+
+[search]
+ru = ["ошибка 404", "ошибка 500", "число в ответе сервера", "страница не найдена", "что значит код ответа"]
+en = ["404 error", "error 500", "number in the server answer", "page not found"]
+
+[[parts]]
+name = "class"
+ru = "Первая цифра — смысл в целом: 2 — получилось, 3 — ищите в другом месте, 4 — ошибка в запросе, 5 — ошибка на сервере."
+en = "The first digit gives the gist: 2 means it worked, 3 look elsewhere, 4 the request is wrong, 5 the server failed."
+
+[[parts]]
+name = "code"
+side = "above"
+ru = "Код целиком. Уточняет, что именно произошло."
+en = "The whole code. It says what exactly happened."
+
+[[parts]]
+name = "reason phrase"
+ru = "Пояснение для людей. Программы смотрят на число, а в HTTP/2 этой фразы нет совсем."
+en = "A note for humans. Programs look at the number, and HTTP/2 has no such phrase at all."
+
+[[options]]
+name = "200, 201, 204"
+ru = "Получилось. Создано новое. Получилось, а присылать нечего."
+en = "It worked. Something new was created. It worked and there is nothing to send."
+
+[[options]]
+name = "301, 302"
+ru = "Адрес сменился навсегда. Адрес сменился на время."
+en = "The address changed for good. The address changed for now."
+
+[[options]]
+name = "401, 403"
+ru = "Непонятно, кто вы: нужно войти. Понятно, кто вы, но сюда нельзя."
+en = "We do not know who you are: sign in. We know who you are, but you may not enter."
+
+[[options]]
+name = "400, 422"
+ru = "Запрос не разобрать. Запрос понятен, но данные не подходят."
+en = "The request cannot be read. The request is readable, but its data does not fit."
+
+[[options]]
+name = "429"
+ru = "Слишком много запросов. Подождите и повторите."
+en = "Too many requests. Wait and try again."
+
+[[options]]
+name = "500, 503"
+ru = "На сервере сломался код. Сервер временно не может ответить."
+en = "The code on the server broke. The server cannot answer for now."
+
+[prompt]
+ru = "Возвращай из API точные status code: 201 при создании, 401 без входа, 403 без прав, 404 если записи нет, 422 при неверных данных. Не отвечай 200 с текстом ошибки внутри."
+en = "Return precise status codes from the API: 201 on create, 401 when not signed in, 403 when not allowed, 404 when the record is missing, 422 for invalid data. Do not answer 200 with an error inside."
+
+[[confused]]
+name = "error message"
+ru = "Текст для человека. Код читает программа, поэтому нужны оба."
+en = "Text for a person. The code is read by a program, so you need both."
+
+[[confused]]
+name = "exit code"
+ru = "Число, с которым закончилась программа в терминале. Там 0 обычно значит «всё хорошо»."
+en = "The number a terminal program ends with. There, 0 usually means all is well."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="answer">
+    <b data-is="code"><span data-is="class">4</span><span class="tail">04</span></b>
+    <span data-is="reason phrase">Not Found</span>
+  </div>
+  <p class="note" role="status">[[Ошибка в запросе: такого адреса нет|Wrong request: no such address]]</p>
+  <div class="codes"></div>
+</div>
+'''
+css = '''
+.answer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 1.125rem; font-weight: 600; }
+b { font-size: 3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.note { min-height: 48px; }
+.codes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.btn { padding: 0; }
+[aria-pressed="true"] { background: var(--point); }
+'''
+js = '''
+const codes = {
+  200: ["OK", "Получилось", "It worked"],
+  201: ["Created", "Получилось: создано новое", "It worked: something new was created"],
+  301: ["Moved Permanently", "Ищите в другом месте: адрес сменился навсегда", "Look elsewhere: the address changed for good"],
+  304: ["Not Modified", "Ничего не изменилось: берите сохранённую копию", "Nothing changed: use the copy you saved"],
+  400: ["Bad Request", "Ошибка в запросе: его не разобрать", "Wrong request: it cannot be read"],
+  401: ["Unauthorized", "Ошибка в запросе: сначала войдите", "Wrong request: sign in first"],
+  403: ["Forbidden", "Ошибка в запросе: вам сюда нельзя", "Wrong request: you are not allowed here"],
+  404: ["Not Found", "Ошибка в запросе: такого адреса нет", "Wrong request: no such address"],
+  429: ["Too Many Requests", "Ошибка в запросе: их слишком много", "Wrong request: there are too many of them"],
+  500: ["Internal Server Error", "Ошибка на сервере: сломался его код", "Server error: its code broke"],
+};
+const grid = demo.querySelector(".codes");
+for (const [code, [phrase, ru, en]] of Object.entries(codes)) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn ghost";
+  button.textContent = code;
+  button.setAttribute("aria-pressed", code === "404");
+  button.addEventListener("click", () => {
+    demo.querySelector('[data-is="class"]').textContent = code[0];
+    demo.querySelector(".tail").textContent = code.slice(1);
+    demo.querySelector('[data-is="reason phrase"]').textContent = phrase;
+    kit.say(demo.querySelector(".note"), ru, en);
+    for (const other of grid.children) other.setAttribute("aria-pressed", other === button);
+  });
+  grid.append(button);
+}
+'''

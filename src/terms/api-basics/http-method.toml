@@ -1,0 +1,145 @@
+term = "HTTP method"
+level = "base"
+kind = "standard"
+aliases = ["HTTP verb", "request method"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+  "https://www.rfc-editor.org/rfc/rfc9110.html",
+]
+
+[what]
+ru = "Слово в начале запроса, которое говорит серверу, что сделать: прочитать, создать, изменить или удалить."
+en = "The word at the start of a request that tells the server what to do: read, create, change or delete."
+
+[search]
+ru = ["GET и POST в чём разница", "какой запрос отправить, чтобы изменить", "PUT или PATCH", "тип запроса"]
+en = ["difference between GET and POST", "PUT or PATCH", "type of request"]
+
+[[parts]]
+name = "method"
+ru = "Действие. Пишется заглавными буквами."
+en = "The action. Written in capitals."
+
+[[parts]]
+name = "path"
+ru = "С чем это сделать."
+en = "What to do it to."
+
+[[parts]]
+name = "body"
+side = "above"
+ru = "Данные для сервера. С GET их обычно не отправляют."
+en = "Data for the server. GET usually does not send any."
+
+[[options]]
+name = "GET"
+ru = "Прочитать. На сервере ничего не меняется."
+en = "Read. Nothing changes on the server."
+
+[[options]]
+name = "POST"
+ru = "Обычно создать новое. Отправили дважды — может появиться два заказа."
+en = "Usually create something new. Send it twice and you may get two orders."
+
+[[options]]
+name = "PUT"
+ru = "Заменить запись целиком тем, что прислали."
+en = "Replace the whole record with what was sent."
+
+[[options]]
+name = "PATCH"
+ru = "Изменить только присланные поля, остальные не трогать."
+en = "Change only the fields that were sent and leave the rest."
+
+[[options]]
+name = "DELETE"
+ru = "Удалить."
+en = "Delete."
+
+[[options]]
+name = "safe"
+ru = "Метод только читает. Например, GET и HEAD."
+en = "The method only reads. GET and HEAD, for example."
+
+[[options]]
+name = "idempotent"
+ru = "Повтор даёт тот же итог, что и один запрос: GET, PUT, DELETE. POST и PATCH этого не обещают."
+en = "Repeating it leaves the same result as one request: GET, PUT, DELETE. POST and PATCH do not promise this."
+
+[prompt]
+ru = "Чтение делай через GET, создание через POST, частичную правку через PATCH, удаление через DELETE. GET не должен ничего менять. Для POST добавь защиту от повторной отправки через idempotency key."
+en = "Use GET to read, POST to create, PATCH to edit part of a record and DELETE to remove. GET must not change anything. Protect POST from being sent twice with an idempotency key."
+
+[[confused]]
+name = "endpoint"
+ru = "Метод вместе с адресом: `GET /orders`. Метод — только первое слово."
+en = "The method together with the address: `GET /orders`. The method is only the first word."
+
+[[confused]]
+name = "CRUD"
+ru = "Четыре действия с данными: создать, прочитать, изменить, удалить. Методы — то, как их просят по HTTP."
+en = "The four things done with data: create, read, update, delete. Methods are how you ask for them over HTTP."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <b data-is="method">GET</b> <span data-is="path">/orders/1</span>
+    <span class="body" data-is="body">[[без body|no body]]</span>
+  </div>
+  <div class="methods">
+    <button type="button" class="btn ghost">GET</button>
+    <button type="button" class="btn ghost">POST</button>
+    <button type="button" class="btn ghost">PUT</button>
+    <button type="button" class="btn ghost">PATCH</button>
+    <button type="button" class="btn ghost">DELETE</button>
+  </div>
+  <p>[[Заказов на сервере|Orders on the server]]: <b class="total">1</b><br>/orders/1: <span class="first"></span></p>
+  <p class="note" role="status">[[Нажмите один метод два раза|Press the same method twice]]</p>
+</div>
+'''
+css = '''
+.panel { padding: 4px 12px 12px; }
+.panel > :not(.body) { display: inline-block; padding-top: 8px; }
+.body { display: block; margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: var(--surface); }
+.methods { display: flex; flex-wrap: wrap; gap: 4px; }
+.btn { flex: 1 0 30%; padding: 0 6px; }
+.note { min-height: 48px; }
+'''
+js = '''
+const part = (name) => demo.querySelector('[data-is="' + name + '"]');
+const note = demo.querySelector(".note");
+let first = { item: "Lamp", qty: 1 }, others = 0, last = 1;
+const draw = () => {
+  demo.querySelector(".total").textContent = others + (first ? 1 : 0);
+  if (first) demo.querySelector(".first").textContent = JSON.stringify(first).replaceAll(":", ": ").replaceAll(",", ", ");
+  else kit.say(demo.querySelector(".first"), "нет", "none");
+};
+const actions = {
+  GET: [null, () => first ? ["200: прочитали, ничего не изменилось", "200: read, nothing changed"] : null],
+  POST: [{ item: "Chair" }, () => { others++; last++; return ["201: создан ещё один заказ, номер " + last, "201: one more order, number " + last]; }],
+  PUT: [{ item: "Table", qty: 2 }, (body) => {
+    const known = first;
+    first = body;
+    return known ? ["200: запись заменена целиком", "200: the whole record is replaced"] : ["201: заказ 1 создан заново", "201: order 1 is created again"];
+  }],
+  PATCH: [{ qty: 5 }, (body) => first && (first = { ...first, ...body }, ["200: изменилось только qty", "200: only qty changed"])],
+  DELETE: [null, () => first && (first = null, ["204: заказ 1 удалён", "204: order 1 is deleted"])],
+};
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    const [body, act] = actions[button.textContent];
+    const before = JSON.stringify([first, others]);
+    part("method").textContent = button.textContent;
+    part("path").textContent = button.textContent === "POST" ? "/orders" : "/orders/1";
+    if (body) part("body").textContent = JSON.stringify(body).replaceAll(":", ": ").replaceAll(",", ", ");
+    else kit.say(part("body"), "без body", "no body");
+    const [ru, en] = act(body) || ["404: заказа 1 нет. PUT вернёт его", "404: no order 1. PUT brings it back"];
+    const same = before === JSON.stringify([first, others]) && ["PUT", "PATCH"].includes(button.textContent);
+    if (same && first) kit.say(note, "200: повтор ничего не изменил", "200: the repeat changed nothing");
+    else kit.say(note, ru, en);
+    draw();
+  });
+}
+draw();
+'''

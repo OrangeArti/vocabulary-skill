@@ -1,0 +1,135 @@
+term = "Throughput"
+level = "base"
+kind = "standard"
+sources = [
+  "https://sre.google/sre-book/service-level-objectives/",
+  "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+]
+
+[what]
+ru = "Сколько работы система успевает за единицу времени. Чаще всего считают запросы в секунду."
+en = "How much work a system gets done in a given time. It is most often counted in requests per second."
+
+[search]
+ru = ["сколько запросов в секунду выдержит сервер", "пропускная способность", "сколько людей обслужит одновременно", "RPS"]
+en = ["how many requests per second", "how many users the server can handle", "capacity of the server"]
+
+[[parts]]
+name = "throughput"
+ru = "Сколько запросов готово за секунду, если работы хватает всем."
+en = "How many requests are done per second when everyone has work to do."
+
+[[parts]]
+name = "worker"
+ru = "Исполнитель: берёт один запрос, доделывает и берёт следующий. Каждая полоса — один такой."
+en = "A worker takes one request, finishes it and takes the next. Each bar is one of them."
+
+[[options]]
+name = "RPS"
+ru = "Requests per second, запросы в секунду. Для базы говорят QPS, queries per second."
+en = "Requests per second. For databases people say QPS, queries per second."
+
+[[options]]
+name = "peak"
+ru = "Самая высокая нагрузка, например в распродажу. Запас считают по ней, а не по среднему дню."
+en = "The highest load, during a sale for example. Plan for it and not for an average day."
+
+[[options]]
+name = "bottleneck"
+ru = "Самое узкое место. Пока его не расширили, остальное ускорять бесполезно."
+en = "The narrowest place. Until it is widened, speeding up the rest does not help."
+
+[[options]]
+name = "load test"
+ru = "Проверка искусственной нагрузкой: сколько запросов система выдержит до первых ошибок."
+en = "A test with artificial load: how many requests the system takes before errors start."
+
+[[options]]
+name = "concurrency"
+ru = "Сколько запросов в работе одновременно. Равно throughput, умноженному на время одного запроса."
+en = "How many requests are in progress at once. It equals throughput times the duration of one request."
+
+[[knobs]]
+id = "workers"
+ru = "Исполнителей"
+en = "Workers"
+value = 2
+min = 1
+max = 6
+
+[[knobs]]
+id = "time"
+ru = "Один запрос"
+en = "One request"
+unit = "ms"
+value = 800
+min = 200
+max = 2000
+step = 100
+
+[prompt]
+ru = "Подними throughput обработчика заказов. Сейчас исполнителей: {workers}, один запрос занимает {time} ms. Найди bottleneck, сократи время запроса, потом добавь исполнителей. Проверь load test и покажи RPS до и после."
+en = "Raise the throughput of the order handler. Right now there are {workers} workers and one request takes {time} ms. Find the bottleneck, shorten the request, then add workers. Run a load test and show RPS before and after."
+
+[[confused]]
+name = "latency"
+ru = "Сколько ждёт один запрос. Новые исполнители поднимают throughput, но один запрос быстрее не станет."
+en = "How long one request waits. More workers raise throughput, but a single request does not get faster."
+
+[[confused]]
+name = "bandwidth"
+ru = "Сколько данных линия может пропустить в лучшем случае. Throughput — сколько проходит на деле."
+en = "How much data a line could carry at best. Throughput is how much really gets through."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row head">
+    <p data-is="throughput"><b class="rate"></b> [[в секунду|per second]]</p>
+    <button type="button" class="btn ghost">[[Пустить поток|Start the flow]]</button>
+  </div>
+  <p class="note" role="status">[[Поток идёт 5 секунд|The flow runs for 5 seconds]]</p>
+  <div class="lanes"><span class="idle"></span><span class="lane" data-is="worker"><span class="fill"></span></span></div>
+</div>
+'''
+css = '''
+.head { justify-content: space-between; }
+.btn { padding: 0 10px; }
+.rate { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lanes { display: grid; gap: 6px; }
+.lane, .idle { display: block; height: 16px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.idle { border: 1px dashed #fff; }
+.fill { display: block; width: 0; height: 100%; background: #fff; }
+'''
+js = '''
+const box = demo.querySelector(".lanes");
+const [idle, lane] = box.children;
+const note = demo.querySelector(".note");
+let time = 0;
+kit.run(demo.querySelector("button"), async () => {
+  let done = 0;
+  const end = performance.now() + 5000;
+  const work = async (fill) => {
+    while (performance.now() + time < end + 50) {
+      fill.animate([{ width: "0" }, { width: "100%" }], time);
+      await kit.wait(time);
+      done++;
+      kit.say(note, "Готово запросов: " + done, "Requests done: " + done);
+    }
+  };
+  await Promise.all([...demo.querySelectorAll(".fill")].map(work));
+  kit.say(note, "За 5 секунд готово: " + done, "Done in 5 seconds: " + done);
+});
+return (knobs) => {
+  time = knobs.time;
+  const rate = String(Math.round(knobs.workers * 10000 / time) / 10);
+  kit.say(demo.querySelector(".rate"), rate.replace(".", ","), rate);
+  if (box.children.length === 6 && box.querySelectorAll(".lane").length === knobs.workers) return;
+  const others = Array.from({ length: 5 }, (_, index) => {
+    const copy = (index < 6 - knobs.workers ? idle : lane).cloneNode(true);
+    copy.removeAttribute("data-is");
+    return copy;
+  });
+  box.replaceChildren(...others, lane);
+};
+'''

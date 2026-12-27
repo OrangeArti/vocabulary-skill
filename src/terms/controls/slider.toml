@@ -1,0 +1,232 @@
+term = "Slider"
+level = "base"
+kind = "standard"
+aliases = ["range input", "input type=\"range\""]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+]
+
+[what]
+ru = "Элемент, которым выбирают значение из диапазона: точку двигают по дорожке. Например, громкость или цену."
+en = "A control for picking a value from a range by moving a dot along a line. Volume and price are typical uses."
+
+[search]
+ru = ["точка, которая двигает слайдер", "ползунок", "бегунок", "регулятор громкости"]
+en = ["dot you drag on a line", "volume control", "knob on a bar"]
+
+[[parts]]
+name = "value label"
+ru = "Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator."
+en = "A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator."
+
+[[parts]]
+name = "fill"
+side = "above"
+ru = "Закрашенная часть дорожки: от начала до текущего значения. В Radix её называют range, в Material Design — active track."
+en = "The colored part of the track, from the start to the current value. Radix calls it range, Material Design calls it active track."
+
+[[parts]]
+name = "thumb"
+ru = "Точка, которую двигают. В Material Design — handle."
+en = "The dot you drag. Material Design calls it handle."
+
+[[parts]]
+name = "track"
+ru = "Дорожка, по которой движется thumb. Её длина — весь диапазон."
+en = "The line the thumb moves along. Its length is the whole range."
+
+[[options]]
+name = "min, max"
+ru = "Границы диапазона. По умолчанию 0 и 100."
+en = "The ends of the range. 0 and 100 by default."
+
+[[options]]
+name = "step"
+ru = "На сколько меняется значение за один сдвиг. По умолчанию 1, бывает дробным: `0.5`."
+en = "How much the value changes in one move. 1 by default, fractions such as `0.5` work too."
+
+[[options]]
+name = "value"
+ru = "Значение при открытии. Если не указать, thumb встанет посередине."
+en = "The value at the start. If you leave it out, the thumb sits in the middle."
+
+[[options]]
+name = "track height"
+ru = "Толщина дорожки в px, например от 4 до 8."
+en = "Thickness of the track in px, for example 4 to 8."
+
+[[options]]
+name = "thumb size"
+ru = "Диаметр точки в px. В мелкую трудно попасть: WCAG 2.2 просит область нажатия не меньше 24 × 24."
+en = "Diameter of the dot in px. Small ones are hard to hit: WCAG 2.2 asks for a target of at least 24 × 24."
+
+[[options]]
+name = "two-thumb slider"
+ru = "Вариант с двумя точками: выбирают отрезок, например цену от и до. Часто его называют range slider."
+en = "A variant with two dots for picking a span, such as a price from and to. It is often called a range slider."
+
+[[options]]
+name = "tick marks"
+ru = "Деления на дорожке. Помогают, когда шагов немного."
+en = "Marks along the track. Helpful when there are only a few steps."
+
+[[knobs]]
+id = "thumb"
+ru = "Размер thumb"
+en = "Thumb size"
+unit = "px"
+value = 32
+min = 12
+max = 48
+
+[[knobs]]
+id = "step"
+ru = "Шаг"
+en = "Step"
+value = 5
+min = 1
+max = 50
+
+[[knobs]]
+id = "track"
+ru = "Толщина track"
+en = "Track height"
+unit = "px"
+value = 8
+min = 2
+max = 24
+
+[[knobs]]
+id = "min"
+ru = "Минимум"
+en = "Minimum"
+value = 0
+min = 0
+max = 50
+
+[[knobs]]
+id = "max"
+ru = "Максимум"
+en = "Maximum"
+value = 100
+min = 60
+max = 1000
+step = 10
+
+[prompt]
+ru = "Добавь слайдер от {min} до {max} с шагом {step}. Track толщиной {track} px, thumb {thumb} px, fill цветом акцента, текущее значение в value label над thumb."
+en = "Add a slider from {min} to {max} in steps of {step}. Track {track} px thick, thumb {thumb} px, fill in the accent color, current value in a value label above the thumb."
+
+[[confused]]
+name = "carousel"
+ru = "Листает картинки или карточки. По-русски его тоже часто называют слайдером."
+en = "Flips through images or cards. People often call it a slider too."
+
+[[confused]]
+name = "progress bar"
+ru = "Показывает, сколько уже сделано. Подвинуть его нельзя."
+en = "Shows how much is done. You cannot move it."
+
+[[confused]]
+name = "switch"
+ru = "Тоже точка на дорожке, но положений только два: включено и выключено."
+en = "Also a dot on a track, but with only two positions: on and off."
+
+[demo]
+html = '''
+<div class="rail">
+  <label class="hidden" for="slider-input">[[Пример слайдера|Slider example]]</label>
+  <span class="bubble" data-is="value label" aria-hidden="true"></span>
+  <input type="range" id="slider-input" value="60">
+  <span class="spot" data-is="fill"></span>
+  <span class="spot" data-is="thumb"></span>
+  <span class="spot" data-is="track"></span>
+</div>
+'''
+css = '''
+--track-c: #9db1f5;
+--fill-c: #fff;
+--thumb-c: #fff;
+.rail:has(.hot[data-is="track"]) { --track-c: var(--point); }
+.rail:has(.hot[data-is="fill"]) { --fill-c: var(--point); }
+.rail:has(.hot[data-is="thumb"]) { --thumb-c: var(--point); }
+
+.rail {
+  --at: calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb)));
+  position: relative;
+  height: 88px;
+}
+input {
+  appearance: none;
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+}
+input:active { cursor: grabbing; }
+input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--fill-c) var(--at), var(--track-c) 0);
+}
+input::-moz-range-track { height: var(--track); border-radius: 99px; background: var(--track-c); }
+input::-moz-range-progress { height: var(--track); border-radius: 99px; background: var(--fill-c); }
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: var(--thumb-c);
+  box-shadow: 0 0 0 4px var(--plate);
+}
+input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--thumb-c);
+  box-shadow: 0 0 0 4px var(--plate);
+}
+.bubble {
+  position: absolute;
+  top: 0;
+  left: clamp(28px, var(--at), 100% - 28px);
+  translate: -50%;
+  min-width: 48px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.spot { position: absolute; top: 60px; translate: 0 -50%; height: var(--track); pointer-events: none; }
+.spot.hot { outline: none; }
+[data-is="fill"] { left: 0; width: var(--at); }
+[data-is="track"] { right: 0; width: max(90px, 100% - var(--at)); }
+[data-is="thumb"] { left: var(--at); width: var(--thumb); height: var(--thumb); translate: -50% -50%; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const bubble = demo.querySelector(".bubble");
+const draw = () => {
+  bubble.textContent = input.value;
+  demo.style.setProperty("--p", (input.value - input.min) / (input.max - input.min));
+};
+input.addEventListener("input", draw);
+return (knobs) => {
+  input.min = knobs.min;
+  input.max = knobs.max;
+  input.step = knobs.step;
+  demo.style.setProperty("--track", knobs.track + "px");
+  demo.style.setProperty("--thumb", knobs.thumb + "px");
+  draw();
+};
+'''

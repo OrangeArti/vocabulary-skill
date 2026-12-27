@@ -1,0 +1,97 @@
+term = "Optical size"
+level = "advanced"
+kind = "heuristic"
+sources = [
+  "https://bjango.com/articles/opticaladjustments/",
+  "https://m1.material.io/style/icons.html",
+]
+
+[what]
+ru = "Размер, каким фигура кажется, а не каким она измерена. Круг 48 px рядом с квадратом 48 px выглядит меньше, поэтому его увеличивают."
+en = "The size a shape appears to be, not the size it measures. A 48 px circle looks smaller next to a 48 px square, so it is made larger."
+
+[search]
+ru = ["круглая иконка кажется меньше квадратной", "иконки разного размера в ряду", "сделать значки одинаковыми на вид", "круг увеличить, чтобы был как квадрат"]
+en = ["round icon looks smaller", "icons look uneven in a row", "make a circle match a square"]
+
+[[parts]]
+name = "square"
+side = "above"
+ru = "Занимает весь свой прямоугольник, поэтому кажется крупным."
+en = "Fills its whole box, so it looks large."
+
+[[parts]]
+name = "circle"
+side = "above"
+ru = "Не достаёт до углов прямоугольника. При том же размере закрашенного места меньше."
+en = "Does not reach the corners of its box. At the same size it covers less area."
+
+[[options]]
+name = "113%"
+ru = "Если увеличить круг в 1.128 раза, площадь круга и квадрата станет одинаковой."
+en = "Scale the circle by 1.128 and its area equals that of the square."
+
+[[options]]
+name = "20 : 18"
+ru = "Сетка иконок Material Design: в поле 24 dp круг диаметром 20, квадрат со стороной 18."
+en = "The Material Design icon grid: inside 24 dp the circle is 20 across and the square is 18."
+
+[[options]]
+name = "20 × 16"
+ru = "Там же для вытянутых значков: длинная сторона больше квадрата, короткая меньше."
+en = "The same grid for long icons: the long side is larger than the square, the short one smaller."
+
+[[options]]
+name = "same frame"
+ru = "Пустое поле вокруг у всех иконок одно, например 24 × 24. Меняют только рисунок внутри."
+en = "Every icon keeps the same frame, for example 24 × 24. Only the drawing inside changes."
+
+[[knobs]]
+id = "scale"
+ru = "Круг"
+en = "Circle"
+unit = "%"
+value = 113
+min = 100
+max = 125
+
+[prompt]
+ru = "Иконки в ряду выглядят разными по размеру. Оставь всем рамку 24 × 24, а круглые рисунки увеличь до {scale}% от стороны квадратных, чтобы они казались одинаковыми."
+en = "The icons in the row look uneven. Keep the 24 × 24 frame for all of them and scale round drawings to {scale}% of the side of the square ones so they look equal."
+
+[[confused]]
+name = "opsz"
+ru = "Ось вариативного шрифта с тем же названием: меняет рисунок букв под размер текста."
+en = "A variable font axis with the same name: it adapts letter shapes to the text size."
+
+[[confused]]
+name = "overshoot"
+ru = "Та же поправка для букв внутри шрифта."
+en = "The same correction for letters inside a font."
+
+[demo]
+html = '''
+<div class="pair">
+  <div>
+    <div class="shapes"><i class="square" data-is="square"></i><i class="round"></i></div>
+    <p>[[Один размер|Same size]]</p>
+  </div>
+  <div>
+    <div class="shapes"><i class="square"></i><i class="round big" data-is="circle"></i></div>
+    <p>[[Круг|Circle]] <b></b>%</p>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: flex; justify-content: center; gap: 24px; text-align: center; }
+.shapes { display: flex; align-items: center; gap: 6px; height: 64px; }
+.square, .round { flex: none; width: 48px; height: 48px; background: #fff; }
+.round { border-radius: 50%; }
+.big { width: calc(48px * var(--scale)); height: calc(48px * var(--scale)); }
+'''
+js = '''
+return ({ scale }) => {
+  demo.style.setProperty("--scale", scale / 100);
+  demo.querySelector("b").textContent = scale;
+};
+'''

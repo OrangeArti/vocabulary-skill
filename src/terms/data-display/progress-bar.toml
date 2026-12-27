@@ -1,0 +1,155 @@
+term = "Progress bar"
+level = "base"
+kind = "standard"
+aliases = ["linear progress indicator"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress",
+  "https://www.radix-ui.com/primitives/docs/components/progress",
+  "https://www.nngroup.com/articles/progress-indicators/",
+]
+
+[what]
+ru = "Полоса, которая заполняется по мере работы. Видно, сколько сделано и сколько ещё ждать."
+en = "A bar that fills as work goes on. It shows how much is done and how much is left."
+
+[search]
+ru = ["полоска загрузки", "сколько процентов загрузилось", "полоса заполняется"]
+en = ["loading bar", "percent complete", "bar that fills up"]
+
+[[parts]]
+name = "label"
+ru = "Что именно происходит."
+en = "What is happening."
+
+[[parts]]
+name = "value"
+ru = "Сколько сделано: процент или «3 из 10»."
+en = "How much is done: a percentage or “3 of 10”."
+
+[[parts]]
+name = "indicator"
+side = "below"
+ru = "Заполненная часть. Ещё её называют fill или bar."
+en = "The filled part. Also called the fill or the bar."
+
+[[parts]]
+name = "track"
+side = "below"
+ru = "Вся дорожка: её длина — вся работа."
+en = "The whole rail: its length is all of the work."
+
+[[options]]
+name = "determinate"
+ru = "Известно, сколько осталось: полоса заполняется."
+en = "It is known how much is left: the bar fills up."
+
+[[options]]
+name = "indeterminate"
+ru = "Неизвестно, сколько ждать: полоска бежит без остановки."
+en = "It is unknown how long to wait: a strip keeps running."
+
+[[options]]
+name = "value, max"
+ru = "Сделано и всего. В теге `<progress>` по умолчанию max равен `1`."
+en = "Done and total. In the `<progress>` tag max is `1` by default."
+
+[[options]]
+name = "height"
+ru = "Толщина в px, часто от 4 до 12."
+en = "Thickness in px, often 4 to 12."
+
+[[options]]
+name = "10 seconds"
+ru = "Nielsen Norman Group советует показывать проценты, если ждать от 10 секунд."
+en = "Nielsen Norman Group advises showing a percentage when the wait is 10 seconds or more."
+
+[[knobs]]
+id = "value"
+ru = "Готово"
+en = "Done"
+unit = "%"
+value = 40
+min = 5
+max = 100
+
+[[knobs]]
+id = "mode"
+ru = "Режим"
+en = "Mode"
+choices = ["determinate", "indeterminate"]
+
+[[knobs]]
+id = "height"
+ru = "Толщина"
+en = "Height"
+unit = "px"
+value = 12
+min = 4
+max = 24
+
+[prompt]
+ru = "Добавь progress bar для загрузки файлов, режим {mode}, толщина {height} px. Над полосой label и value ({value}%). Обновляй по настоящему прогрессу. Не давай полосе идти назад."
+en = "Add a progress bar for file uploads, {mode} mode, {height} px thick. Put a label and a value ({value}%) above it. Update it from real progress and never let it move backwards."
+
+[[confused]]
+name = "spinner"
+ru = "Крутится, но не говорит, сколько осталось."
+en = "Spins but does not say how much is left."
+
+[[confused]]
+name = "slider"
+ru = "Выглядит похоже, но его двигает человек."
+en = "Looks alike, but a person moves it."
+
+[[confused]]
+name = "meter"
+ru = "Показывает уровень, а не ход работы: место на диске, заряд."
+en = "Shows a level and not work in progress: disk space, battery."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="ends">
+    <b id="progress-bar-label" data-is="label">[[Загружаем фото|Uploading photos]]</b>
+    <span class="value" data-is="value"></span>
+  </div>
+  <div class="track" role="progressbar" aria-labelledby="progress-bar-label" data-is="track"><span class="fill" data-is="indicator"></span></div>
+  <button type="button" class="btn ghost">[[Загрузить|Upload]]</button>
+</div>
+'''
+css = '''
+.ends { display: flex; justify-content: space-between; }
+.value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: var(--height); border-radius: 99px; background: #7f95e6; overflow: clip; overflow-clip-margin: 6px; }
+.fill { display: block; width: calc(var(--value) * 1%); height: 100%; border-radius: 99px; background: #fff; }
+.running .fill { width: 40%; }
+.btn { justify-self: end; margin-top: 8px; }
+'''
+js = '''
+const track = demo.querySelector(".track");
+const fill = demo.querySelector(".fill");
+const value = demo.querySelector(".value");
+const button = demo.querySelector("button");
+let endless = false, motion;
+const show = (percent) => {
+  demo.style.setProperty("--value", percent);
+  value.textContent = endless ? "" : percent + "%";
+  if (endless) track.removeAttribute("aria-valuenow");
+  else track.ariaValueNow = percent;
+};
+kit.run(button, async () => {
+  for (let percent = 0; percent <= 100; percent += kit.calm.matches ? 25 : 2) {
+    show(percent);
+    await kit.wait(kit.calm.matches ? 300 : 24);
+  }
+});
+return (knobs) => {
+  endless = knobs.mode === "indeterminate";
+  track.classList.toggle("running", endless);
+  button.style.visibility = endless ? "hidden" : "";
+  motion?.cancel();
+  if (endless && !kit.calm.matches) motion = fill.animate([{ translate: "-100%" }, { translate: "250%" }], { duration: 1400, iterations: Infinity });
+  demo.style.setProperty("--height", knobs.height + "px");
+  show(knobs.value);
+};
+'''

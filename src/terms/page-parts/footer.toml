@@ -1,0 +1,119 @@
+term = "Footer"
+level = "base"
+kind = "standard"
+aliases = ["site footer", "page footer"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+  "https://www.nngroup.com/articles/footers/",
+]
+
+[what]
+ru = "Нижний блок сайта: ссылки, контакты, условия, соцсети. По-русски его называют подвалом."
+en = "The block at the bottom of a site: links, contacts, terms, social networks."
+
+[search]
+ru = ["подвал сайта", "нижняя часть страницы со ссылками", "подвал висит посреди экрана, а не внизу"]
+en = ["bottom of the site with links", "block at the end of the page", "footer floats in the middle of the screen"]
+
+[[parts]]
+name = "link groups"
+side = "below"
+ru = "Ссылки, собранные по темам. Сюда идут, когда не нашли нужное выше."
+en = "Links sorted by topic. People come here when they did not find something above."
+
+[[parts]]
+name = "legal"
+side = "below"
+ru = "Год и владелец, условия, политика конфиденциальности."
+en = "The year and the owner, the terms, the privacy policy."
+
+[[parts]]
+name = "social links"
+side = "below"
+ru = "Значки соцсетей. Каждому нужно название для программ чтения с экрана."
+en = "Social network icons. Each needs a name for screen readers."
+
+[[options]]
+name = "simple footer"
+ru = "Одна строка: владелец и пара ссылок. Хватает небольшому сайту."
+en = "One line: the owner and a couple of links. Enough for a small site."
+
+[[options]]
+name = "fat footer"
+ru = "Несколько колонок ссылок, почти карта сайта. Для больших сайтов."
+en = "Several columns of links, almost a site map. For large sites."
+
+[[options]]
+name = "pinned to bottom"
+ru = "Если текста мало, footer остаётся у нижнего края окна. Делают так: у страницы `min-height: 100vh` и flex в столбик, у footer `margin-top: auto`."
+en = "On a short page the footer stays at the bottom edge of the window: `min-height: 100vh` and a flex column on the page, `margin-top: auto` on the footer."
+
+[[options]]
+name = "newsletter form"
+ru = "Поле для подписки на рассылку. Его часто ставят именно сюда."
+en = "A field to sign up for emails. It is often placed here."
+
+[[knobs]]
+id = "columns"
+ru = "Колонок ссылок"
+en = "Link columns"
+value = 3
+min = 1
+max = 3
+
+[prompt]
+ru = "Сделай footer. Число колонок со ссылками: {columns}, под ними строка: legal слева, соцсети справа. Если страница короткая, footer остаётся у нижнего края окна. На телефоне колонки складываются в одну."
+en = "Build a footer. Number of link columns: {columns}, with a line below: legal on the left, social links on the right. On a short page the footer stays at the bottom edge of the window. On phones the columns stack into one."
+
+[[confused]]
+name = "page header"
+ru = "Полоса вверху страницы с логотипом и меню."
+en = "The strip at the top of the page with the logo and menu."
+
+[[confused]]
+name = "bottom navigation"
+ru = "Панель с 3–5 кнопками внизу экрана приложения. Всегда на виду, а до footer надо докрутить."
+en = "A bar with 3 to 5 buttons at the bottom of an app screen. It is always visible, while you scroll to reach a footer."
+
+[demo]
+html = '''
+<label class="pin"><input type="checkbox" checked> [[Прижать к низу окна|Pin to the window bottom]]</label>
+<div class="site">
+  <div class="text"><b>[[Короткая страница|A short page]]</b><span class="line"></span></div>
+  <div class="foot">
+    <div class="groups" data-is="link groups">
+      <p><b>[[Магазин|Shop]]</b><br>[[Лампы|Lamps]]<br>[[Столы|Desks]]</p>
+      <p><b>[[Помощь|Help]]</b><br>[[Доставка|Delivery]]<br>[[Возврат|Returns]]</p>
+      <p><b>[[О нас|About]]</b><br>[[Команда|Team]]<br>[[Адреса|Stores]]</p>
+    </div>
+    <div class="last">
+      <span data-is="legal">© Luma</span>
+      <span class="icons" data-is="social links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM10 9v6l5-3z"/></svg>
+      </span>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.site { display: flex; flex-direction: column; height: 196px; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.4; }
+.text { display: grid; gap: 6px; padding: 10px 12px; }
+.foot { padding: 10px 12px; background: var(--ink); color: #fff; }
+.pinned .foot { margin-top: auto; }
+.groups { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 4px; }
+.last { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+.icons { display: flex; gap: 8px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.pin { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 600; }
+.pin input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const site = demo.querySelector(".site");
+const pin = demo.querySelector("input");
+const groups = [...demo.querySelectorAll(".groups p")];
+const draw = () => site.classList.toggle("pinned", pin.checked);
+pin.addEventListener("change", draw);
+draw();
+return (knobs) => groups.forEach((group, index) => { group.hidden = index >= knobs.columns; });
+'''

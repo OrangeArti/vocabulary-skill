@@ -1,0 +1,132 @@
+term = "Padding and margin"
+level = "base"
+kind = "standard"
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"]
+
+[what]
+ru = "Два отступа: padding внутри элемента, от рамки до содержимого, и margin снаружи, от рамки до соседей."
+en = "Two kinds of space: padding inside an element, between border and content, and margin outside, between border and neighbors."
+
+[search]
+ru = ["отступ внутри кнопки", "отступ снаружи", "поля вокруг текста", "чем отличаются отступы"]
+en = ["space inside a button", "space around an element", "box model"]
+
+[[parts]]
+name = "margin"
+side = "above"
+ru = "Место снаружи. Отодвигает соседей, фон элемента сюда не заходит."
+en = "Space outside. It pushes neighbors away, and the background does not reach it."
+
+[[parts]]
+name = "border"
+side = "below"
+ru = "Рамка между padding и margin."
+en = "The line between padding and margin."
+
+[[parts]]
+name = "padding"
+side = "above"
+ru = "Место внутри. Закрашено фоном элемента и тоже нажимается."
+en = "Space inside. It has the element’s background and is clickable too."
+
+[[parts]]
+name = "content"
+side = "below"
+ru = "Содержимое: текст, значок, картинка."
+en = "The content: text, an icon, an image."
+
+[[options]]
+name = "8px 16px"
+ru = "Сверху и снизу 8, слева и справа 16. Так часто пишут padding у кнопок."
+en = "8 on top and bottom, 16 on the left and right. A common way to pad buttons."
+
+[[options]]
+name = "inline, block"
+ru = "Стороны по направлению текста: `padding-inline` — слева и справа, `padding-block` — сверху и снизу."
+en = "Sides that follow the text direction: `padding-inline` is left and right, `padding-block` is top and bottom."
+
+[[options]]
+name = "margin: auto"
+ru = "Забирает свободное место. Так блок ставят по центру."
+en = "Takes the free space. This is how a block gets centered."
+
+[[options]]
+name = "box-sizing: border-box"
+ru = "Padding и рамка входят в заданную ширину, а не прибавляются к ней."
+en = "Padding and border are part of the width you set instead of being added to it."
+
+[[options]]
+name = "margin collapse"
+ru = "Вертикальные margin соседних блоков не складываются: остаётся больший. Во flexbox и grid такого нет."
+en = "Vertical margins of neighboring blocks do not add up: the larger one wins. This does not happen in flexbox or grid."
+
+[[knobs]]
+id = "padding"
+ru = "Padding"
+en = "Padding"
+unit = "px"
+value = 20
+min = 4
+max = 32
+
+[[knobs]]
+id = "margin"
+ru = "Margin"
+en = "Margin"
+unit = "px"
+value = 20
+min = 4
+max = 32
+
+[[knobs]]
+id = "border"
+ru = "Рамка"
+en = "Border"
+unit = "px"
+value = 4
+min = 1
+max = 8
+
+[prompt]
+ru = "Сделай у элемента padding {padding} px, border {border} px и margin {margin} px. Поставь box-sizing: border-box, чтобы ширина не выросла."
+en = "Give the element {padding} px padding, a {border} px border and {margin} px margin. Use box-sizing: border-box so the width does not grow."
+
+[[confused]]
+name = "gap"
+ru = "Промежуток между элементами одной группы. Его задаёт родитель."
+en = "The space between items in one group. The parent sets it."
+
+[[confused]]
+name = "outline"
+ru = "Обводка снаружи рамки. Места не занимает и соседей не двигает."
+en = "A line outside the border. It takes no space and moves nothing."
+
+[demo]
+html = '''
+<div class="scene">
+  <span class="near"><span class="strip outer" data-is="margin"></span></span>
+  <div class="margin" data-is="margin">
+    <span class="strip" data-is="border"></span>
+    <div class="edge" data-is="border">
+      <div class="pad" data-is="padding"><span class="text" data-is="content">[[Кнопка|Button]]</span></div>
+    </div>
+  </div>
+  <span class="near"></span>
+</div>
+'''
+css = '''
+.scene { display: flex; }
+.near { position: relative; flex: 1; border-radius: 4px; background: #9db1f5; }
+.strip { position: absolute; inset: var(--margin) auto var(--margin) var(--margin); width: var(--border); }
+.outer { inset: 0 auto 0 100%; width: var(--margin); }
+.strip.hot { outline: none; }
+.margin { position: relative; padding: var(--margin); background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.6) 0 2px, transparent 2px 8px); }
+.edge { padding: var(--border); border-radius: 8px; background: var(--ink); }
+.pad { padding: var(--padding); border-radius: 5px; background: #c9d4fb; }
+.text { display: block; background: #fff; color: var(--ink); font-weight: 700; }
+'''
+js = '''
+return (knobs) => {
+  for (const [name, value] of Object.entries(knobs)) demo.style.setProperty("--" + name, value + "px");
+};
+'''

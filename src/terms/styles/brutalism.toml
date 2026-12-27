@@ -1,0 +1,114 @@
+term = "Brutalism"
+level = "advanced"
+kind = "trend"
+aliases = ["web brutalism", "brutalist design"]
+sources = ["https://www.nngroup.com/articles/brutalism-antidesign/", "https://brutalistwebsites.com/"]
+
+[what]
+ru = "Нарочно голый и грубый сайт: стандартные шрифты и ссылки, видимые рамки, никаких украшений."
+en = "A site left raw on purpose: default fonts and links, visible frames, no decoration."
+
+[search]
+ru = ["сайт как будто без дизайна", "грубый сайт из 90-х", "голый HTML", "синие ссылки и таблицы"]
+en = ["site that looks undesigned", "raw 90s website", "plain HTML look"]
+
+[[parts]]
+name = "raw type"
+ru = "Шрифт браузера по умолчанию: Times или моноширинный. Размер бывает огромным."
+en = "The browser’s default font: Times or a monospace one. The size can be huge."
+
+[[parts]]
+name = "visible frame"
+ru = "Рамки таблицы не прячут: устройство страницы на виду."
+en = "Table borders are not hidden: the structure of the page is in plain sight."
+
+[[parts]]
+name = "default link"
+ru = "Ссылка как в чистом HTML: синяя и подчёркнутая, после перехода фиолетовая."
+en = "A link as in plain HTML: blue and underlined, purple once visited."
+
+[[options]]
+name = "raw"
+ru = "Почти чистый HTML. Образцом служат сайты 1990-х и Craigslist, который с тех пор почти не менялся."
+en = "Almost plain HTML. The models are 1990s sites and Craigslist, which has hardly changed since then."
+
+[[options]]
+name = "antidesign"
+ru = "Крайний вариант: нарочно некрасиво и запутанно, против гладких шаблонов."
+en = "The extreme version: ugly and confusing on purpose, against polished templates."
+
+[[options]]
+name = "system-ui, monospace"
+ru = "Шрифты, которые уже есть на устройстве. Страница открывается быстро."
+en = "Fonts already on the device. The page opens fast."
+
+[[options]]
+name = "best for"
+ru = "Портфолио художников, журналы, музыка, моды: там, где ждут вызова."
+en = "Artist portfolios, magazines, music, fashion: places where people expect a provocation."
+
+[[options]]
+name = "risk"
+ru = "Обычному покупателю кажется, что сайт сломан."
+en = "An ordinary shopper may think the site is broken."
+
+[prompt]
+ru = "Сделай страницу со списком работ в стиле brutalism: шрифт Times по умолчанию, огромный заголовок, таблица с видимыми рамками, синие подчёркнутые ссылки. Без скруглений, теней и анимации. Сортировка по клику на заголовок столбца."
+en = "Make a list of works in a brutalist style: default Times, a huge headline, a table with visible borders, blue underlined links. No rounded corners, shadows or animation. Sort by clicking a column header."
+
+[[confused]]
+name = "neubrutalism"
+ru = "Яркая и аккуратная версия: толстые рамки, цветные заливки, чёткие тени."
+en = "A bright, tidy version: thick borders, color fills, hard shadows."
+
+[[confused]]
+name = "minimalism"
+ru = "Тоже без украшений, но гладкий и спокойный. Брутализм грубый намеренно."
+en = "Also undecorated, but smooth and calm. Brutalism is rough on purpose."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="raw">
+  <p class="huge" data-is="raw type">[[РАБОТЫ|WORKS]]</p>
+  <table data-is="visible frame">
+    <thead><tr><th scope="col"><button type="button" data-sort="0">[[Название|Title]]</button></th><th scope="col"><button type="button" data-sort="1">[[Год|Year]]</button></th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="link">[[Мост|Bridge]]</button></td><td>2024</td></tr>
+      <tr><td><button type="button" class="link">[[Архив|Archive]]</button></td><td>2026</td></tr>
+      <tr><td><button type="button" class="link" data-is="default link">[[Склад № 9|Unit 9]]</button></td><td>2021</td></tr>
+    </tbody>
+  </table>
+</div>
+'''
+css = '''
+.raw { padding: 8px; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; }
+.huge { font-size: clamp(3rem, 21cqi, 7rem); line-height: 0.85; letter-spacing: -0.06em; }
+table { width: 100%; margin-top: 10px; border: 1px solid #000; border-collapse: collapse; }
+th, td { padding: 1px 4px; border: 1px solid #000; text-align: left; }
+button { min-height: 26px; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; }
+th button { width: 100%; font-weight: 700; text-align: left; }
+th button:hover { background: #000; color: #fff; }
+th [aria-pressed="true"]::after { content: " ↓"; }
+.link { color: #0000ee; text-decoration: underline; }
+.link.seen { color: #551a8b; }
+.link:hover { background: #0000ee; color: #fff; }
+container-type: inline-size;
+'''
+js = '''
+const body = demo.querySelector("tbody");
+const heads = [...demo.querySelectorAll("[data-sort]")];
+// Сортируем по тому языку, который сейчас виден
+const seen = (row, index) => row.cells[index].innerText;
+for (const head of heads) {
+  head.addEventListener("click", () => {
+    for (const other of heads) other.ariaPressed = other === head;
+    const rows = [...body.rows].sort((a, b) => seen(a, head.dataset.sort).localeCompare(seen(b, head.dataset.sort)));
+    body.append(...rows);
+    // Подпись держим у нижней ссылки, чтобы выноска не шла по остальным
+    for (const row of rows) delete row.querySelector(".link").dataset.is;
+    rows.at(-1).querySelector(".link").dataset.is = "default link";
+  });
+}
+for (const link of demo.querySelectorAll(".link")) link.addEventListener("click", () => link.classList.add("seen"));
+'''

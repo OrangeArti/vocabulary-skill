@@ -1,0 +1,127 @@
+term = "Apple HIG"
+level = "base"
+kind = "standard"
+aliases = ["Human Interface Guidelines", "iOS style"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/",
+  "https://developer.apple.com/design/human-interface-guidelines/materials",
+  "https://developer.apple.com/design/human-interface-guidelines/buttons",
+]
+
+[what]
+ru = "Рекомендации Apple для приложений на iPhone, iPad, Mac и других её устройствах. По ним приложение выглядит «родным»."
+en = "Apple’s design guidance for apps on iPhone, iPad, Mac and its other devices. Following them makes an app feel native."
+
+[search]
+ru = ["как в айфоне", "стиль iOS", "приложение выглядит чужим на айфоне", "стеклянная панель внизу"]
+en = ["look like an iPhone app", "iOS style", "app does not feel native", "glass bar at the bottom"]
+
+[[parts]]
+name = "large title"
+side = "above"
+ru = "Крупный заголовок экрана: 34 pt. При прокрутке уменьшается и уходит в панель."
+en = "The big screen title: 34 pt. It shrinks into the bar as you scroll."
+
+[[parts]]
+name = "switch"
+side = "above"
+ru = "Переключатель. Действует сразу, кнопка «Сохранить» не нужна. В HIG называется toggle."
+en = "A switch. It works at once, no Save button needed. HIG calls it a toggle."
+
+[[parts]]
+name = "tab bar"
+side = "below"
+ru = "Панель разделов. Парит над содержимым, и оно просвечивает снизу."
+en = "The bar with sections. It floats over the content, which shows through."
+
+[[options]]
+name = "pt"
+ru = "Единица Apple. На iPhone одна точка — это 2 или 3 пикселя экрана."
+en = "Apple’s unit. On an iPhone one point is 2 or 3 screen pixels."
+
+[[options]]
+name = "44 × 44 pt"
+ru = "Область нажатия кнопки: столько или больше."
+en = "The hit area of a button: this size or larger."
+
+[[options]]
+name = "San Francisco"
+ru = "Системный шрифт. Основной текст на iPhone — 17 pt."
+en = "The system font. Body text on iPhone is 17 pt."
+
+[[options]]
+name = "Dynamic Type"
+ru = "Человек сам выбирает размер текста, а приложение подстраивается."
+en = "People choose the text size and the app adapts."
+
+[[options]]
+name = "Liquid Glass"
+ru = "Полупрозрачный материал панелей и кнопок. Для самого содержимого его не используют."
+en = "The translucent material of bars and buttons. It is not used for the content itself."
+
+[[options]]
+name = "safe area"
+ru = "Часть экрана, которую не закрывают вырез, панели и скругления."
+en = "The part of the screen not covered by the cutout, bars or rounded corners."
+
+[prompt]
+ru = "Сделай экран настроек по Apple HIG: large title, сгруппированный список со строками от 44 pt, toggle без кнопки «Сохранить», tab bar внизу. Используй системный шрифт и Dynamic Type, учитывай safe area. Бери стандартные компоненты SwiftUI."
+en = "Build the settings screen following Apple HIG: a large title, a grouped list with rows of at least 44 pt, toggles with no Save button and a tab bar at the bottom. Use the system font and Dynamic Type and respect the safe area. Use standard SwiftUI components."
+
+[[confused]]
+name = "Material Design"
+ru = "Система Google. Там есть FAB и волна при нажатии, в iOS они смотрятся чужими."
+en = "Google’s system. It has a FAB and a ripple on tap, and both feel foreign on iOS."
+
+[[confused]]
+name = "App Review Guidelines"
+ru = "Правила приёма в App Store. За их нарушение приложение не пропустят, а HIG — советы по дизайну."
+en = "The rules for getting into the App Store. Breaking them gets an app rejected, while HIG is design advice."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="phone">
+  <div class="scroll">
+    <p class="big"><span data-is="large title">[[Настройки|Settings]]</span></p>
+    <div class="set">
+      <div class="cell"><i style="--c: #007aff"></i><span id="apple-hig-wifi">Wi-Fi</span><button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="apple-hig-wifi" data-is="switch"></button></div>
+      <div class="cell"><i style="--c: #ff9500"></i><span id="apple-hig-data">[[Сотовая связь|Cellular]]</span><button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="apple-hig-data"></button></div>
+      <div class="cell"><i style="--c: #ff3b30"></i><span>[[Уведомления|Notifications]]</span></div>
+      <div class="cell"><i style="--c: #5856d6"></i><span>[[Фокусирование|Focus]]</span></div>
+      <div class="cell"><i style="--c: #34c759"></i><span>[[Аккумулятор|Battery]]</span></div>
+    </div>
+  </div>
+  <div class="tabs" data-is="tab bar">
+    <button type="button" aria-pressed="false">[[Дом|Home]]</button>
+    <button type="button" aria-pressed="false">[[Поиск|Search]]</button>
+    <button type="button" aria-pressed="true">[[Ещё|More]]</button>
+  </div>
+</div>
+'''
+css = '''
+.phone { position: relative; overflow: hidden; border-radius: 24px; background: #f2f2f7; color: #000; font-family: -apple-system, system-ui, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
+.scroll { height: 232px; padding: 12px 12px 64px; overflow-y: auto; }
+.big { margin-bottom: 8px; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.set { border-radius: 16px; background: #fff; }
+.cell { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; }
+.cell + .cell { border-top: 1px solid #e3e3e8; }
+i { flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--c); }
+.toggle { position: relative; flex: none; width: 51px; height: 31px; margin-left: auto; padding: 0; border: 0; border-radius: 99px; background: #8e8e93; }
+.toggle::before { content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+.toggle[aria-checked="true"] { background: #34c759; }
+.toggle[aria-checked="true"]::before { translate: 20px; }
+.tabs { position: absolute; left: 12px; right: 12px; bottom: 10px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 99px; background: rgb(255 255 255 / 0.55); backdrop-filter: blur(6px) saturate(1.8); box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); }
+.tabs button { min-height: 40px; padding: 0; border: 0; border-radius: 99px; background: none; font-size: 0.875rem; font-weight: 600; }
+.tabs [aria-pressed="true"] { background: rgb(0 0 0 / 0.09); color: #0040dd; }
+@media (prefers-reduced-motion: no-preference) { .toggle, .toggle::before { transition: 0.25s; } }
+'''
+js = '''
+for (const toggle of demo.querySelectorAll(".toggle")) toggle.addEventListener("click", () => {
+  toggle.setAttribute("aria-checked", toggle.getAttribute("aria-checked") !== "true");
+});
+const tabs = [...demo.querySelectorAll(".tabs button")];
+for (const tab of tabs) tab.addEventListener("click", () => {
+  for (const other of tabs) other.setAttribute("aria-pressed", other === tab);
+});
+'''

@@ -1,0 +1,103 @@
+term = "XSS"
+level = "base"
+kind = "standard"
+aliases = ["cross-site scripting"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Дыра, при которой чужой текст на вашем сайте браузер принимает за код страницы и выполняет."
+en = "A hole where the browser takes someone else’s text on your site for page code and runs it."
+
+[search]
+ru = ["чужой код в комментарии", "вставили скрипт на сайт", "теги в тексте пользователя", "безопасно показать комментарий"]
+en = ["code inside a comment", "someone injected a script", "show user text safely"]
+
+[[parts]]
+name = "untrusted input"
+ru = "Текст от посторонних: комментарий, имя, часть адреса страницы."
+en = "Text from outsiders: a comment, a name, a piece of the page address."
+
+[[parts]]
+name = "output"
+ru = "Место, где этот текст показывают другим. Здесь его и нужно обезвредить."
+en = "The place where others see that text. This is where it must be made harmless."
+
+[[options]]
+name = "output encoding"
+ru = "Знаки разметки превращают в обычный текст: `<` становится `&lt;`. Другое название — escaping."
+en = "Markup characters become plain text: `<` turns into `&lt;`. Also called escaping."
+
+[[options]]
+name = "sanitization"
+ru = "Из текста убирают опасные теги и оставляют безопасные. Нужно, если людям разрешено форматирование."
+en = "Dangerous tags are removed and safe ones stay. Needed when people may format their text."
+
+[[options]]
+name = "textContent"
+ru = "Свойство, которое вставляет строку как текст. `innerHTML` вставляет её как разметку HTML."
+en = "A property that inserts a string as text. `innerHTML` inserts it as HTML markup."
+
+[[options]]
+name = "CSP"
+ru = "Content Security Policy: список того, что странице можно загружать и запускать. Запасная защита, а не единственная."
+en = "Content Security Policy: a list of what the page may load and run. A backup defense, not the only one."
+
+[prompt]
+ru = "Проверь все места, где показываем текст пользователей, на XSS. Выводи его как текст, без innerHTML. Там, где разрешено форматирование, пропускай через DOMPurify. Добавь Content Security Policy."
+en = "Check every place that shows user text for XSS. Output it as text, without innerHTML. Where formatting is allowed, run it through DOMPurify. Add a Content Security Policy."
+
+[[confused]]
+name = "CSRF"
+ru = "Чужой сайт отправляет запрос от вашего имени. При XSS чужой код работает прямо на вашей странице."
+en = "Another site sends a request in your name. With XSS the foreign code runs right on your page."
+
+[[confused]]
+name = "SQL injection"
+ru = "Та же ошибка, но чужой текст выполняет база данных, а не браузер."
+en = "The same mistake, but the database runs the foreign text, not the browser."
+
+[demo]
+html = '''
+<div class="panel col">
+  <label data-is="untrusted input">[[Чужой комментарий|A stranger’s comment]]<textarea class="field" rows="2" maxlength="80" spellcheck="false">Hi! &lt;button onclick="steal()"&gt;Log in&lt;/button&gt;</textarea></label>
+  <label class="safe"><input type="checkbox"> [[Показывать как текст|Show as text]]</label>
+  <p class="note" role="status"></p>
+  <div class="seen" data-is="output"></div>
+</div>
+'''
+css = '''
+textarea { display: block; padding: 6px 12px; line-height: 1.4; resize: none; field-sizing: content; }
+.safe { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.safe input { width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+.seen { min-height: 64px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.seen button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #a8271c; color: #fff; font-weight: 600; }
+'''
+js = '''
+const text = demo.querySelector("textarea");
+const safe = demo.querySelector(".safe input");
+const seen = demo.querySelector(".seen");
+const note = demo.querySelector(".note");
+const draw = () => {
+  // Настоящий innerHTML здесь не нужен: понимаем только b и button, остальное остаётся текстом
+  const pieces = safe.checked ? [text.value] : text.value.split(/(<b>.*?<\/b>|<button[^>]*>.*?<\/button>)/s);
+  seen.replaceChildren(...pieces.map((piece) => {
+    const match = piece.match(/^<(b|button)[^>]*>(.*)<\/\1>$/s);
+    if (!match || safe.checked) return piece;
+    const element = document.createElement(match[1]);
+    if (match[1] === "button") element.type = "button";
+    element.textContent = match[2];
+    const code = piece.match(/onclick="(.+?)"/)?.[1];
+    if (code) element.addEventListener("click", () => kit.say(note, "Сработал чужой код: " + code, "Foreign code ran: " + code));
+    return element;
+  }));
+  const fake = seen.querySelector("button");
+  if (fake) kit.say(note, "На сайте чужая кнопка, нажмите", "A foreign button, click it");
+  else kit.say(note, "Это просто текст", "It is just text");
+};
+text.addEventListener("input", draw);
+safe.addEventListener("change", draw);
+draw();
+'''

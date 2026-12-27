@@ -1,0 +1,174 @@
+term = "Progress steps"
+level = "base"
+kind = "standard"
+aliases = ["stepper", "step indicator", "wizard steps"]
+sources = [
+  "https://designsystem.digital.gov/components/step-indicator/",
+  "https://mui.com/material-ui/react-stepper/",
+]
+
+[what]
+ru = "Ряд шагов, который показывает, что уже сделано, где вы сейчас и сколько осталось. Например, при оформлении заказа."
+en = "A row of steps that shows what is done, where you are and how much is left. Checkout is a typical place."
+
+[search]
+ru = ["шаги оформления заказа", "кружки с номерами шагов", "шаг 2 из 4", "полоска с этапами"]
+en = ["checkout steps", "numbered circles with a line", "step 2 of 4"]
+
+[[parts]]
+name = "completed"
+ru = "Пройденный шаг, часто с галочкой. К нему обычно можно вернуться."
+en = "A finished step, often with a check mark. You can usually go back to it."
+
+[[parts]]
+name = "connector"
+side = "above"
+ru = "Линия между шагами. На пройденной части она закрашена."
+en = "The line between steps. The finished part is filled in."
+
+[[parts]]
+name = "current"
+side = "below"
+ru = "Шаг, на котором вы сейчас."
+en = "The step you are on now."
+
+[[parts]]
+name = "upcoming"
+side = "above"
+ru = "Шаг впереди. Обычно бледнее остальных."
+en = "A step ahead. Usually paler than the others."
+
+[[options]]
+name = "horizontal"
+ru = "Шаги в ряд. Подходит, когда их немного."
+en = "Steps in a row. Good when there are only a few."
+
+[[options]]
+name = "vertical"
+ru = "Шаги столбиком. Хватает места на описание каждого."
+en = "Steps in a column. There is room to describe each one."
+
+[[options]]
+name = "linear"
+ru = "Следующий шаг открывается только после текущего."
+en = "The next step opens only after the current one."
+
+[[options]]
+name = "non-linear"
+ru = "Шаги можно проходить в любом порядке."
+en = "Steps can be done in any order."
+
+[[options]]
+name = "optional step"
+ru = "Шаг, который разрешено пропустить. Его подписывают."
+en = "A step you may skip. It is labeled as such."
+
+[[knobs]]
+id = "steps"
+ru = "Шагов"
+en = "Steps"
+value = 4
+min = 3
+max = 6
+
+[prompt]
+ru = "Добавь над формой progress steps, шагов {steps}: пройденные с галочкой, текущий выделен, впереди бледные, между ними connector. Рядом текст «Шаг 2 из {steps}». Вернуться назад можно без потери введённого."
+en = "Add progress steps with {steps} steps above the form: completed ones with a check mark, the current one highlighted, upcoming ones pale, connectors in between. Show “Step 2 of {steps}” next to it. Going back must keep what was typed."
+
+[[confused]]
+name = "progress bar"
+ru = "Сплошная полоса с долей готового. Отдельных шагов с названиями на ней нет."
+en = "A solid bar with the share done. It has no separate named steps."
+
+[[confused]]
+name = "breadcrumbs"
+ru = "Показывают место страницы на сайте, а не ход дела."
+en = "They show where a page sits on the site, not how far you have got."
+
+[[confused]]
+name = "number stepper"
+ru = "Кнопки «минус» и «плюс» у числа. Её тоже называют stepper."
+en = "Minus and plus buttons next to a number. It is also called a stepper."
+
+[demo]
+html = '''
+<div class="panel">
+  <ol><li><span data-is="completed"></span><span data-is="connector"></span></li><li data-is="current"></li><li data-is="upcoming"></li></ol>
+  <p class="hidden now" role="status"></p>
+  <div class="buttons">
+    <button type="button" class="btn ghost"><span class="hidden">[[Назад|Back]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg></button>
+    <button type="button" class="btn"><span class="hidden">[[Дальше|Next]]</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg></button>
+  </div>
+</div>
+'''
+css = '''
+.panel { display: grid; gap: 12px; }
+ol { display: flex; height: 60px; margin: 0; padding: 0; list-style: none; }
+li { display: flex; flex: 1; }
+li:last-child { flex: none; }
+.dot { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--border); border-radius: 50%; color: var(--muted); font-weight: 700; }
+.completed .dot { border-color: var(--visual); background: var(--visual); color: #fff; }
+.current .dot { border-color: var(--visual); color: var(--visual); box-shadow: 0 0 0 4px #c9d3f7; }
+.step { flex: none; display: grid; justify-content: center; align-content: start; gap: 4px; width: 32px; }
+.dot { justify-self: center; }
+li:first-child .step { justify-content: start; }
+li:first-child .dot { justify-self: start; }
+li:last-child .step { justify-content: end; }
+li:last-child .dot { justify-self: end; }
+.word { font-weight: 600; white-space: nowrap; }
+.rail { flex: 1; min-width: 6px; height: 4px; margin-top: 14px; background: #c6cedd; }
+.rail.done { background: var(--visual); }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; }
+.buttons { display: flex; justify-content: space-between; }
+.btn { display: grid; place-items: center; padding: 0 8px; }
+'''
+js = '''
+const NAMES = [["корзина", "cart"], ["адрес", "address"], ["доставка", "delivery"], ["оплата", "payment"], ["проверка", "review"]];
+const list = demo.querySelector("ol");
+const [back, next] = demo.querySelectorAll("button");
+let step = 2, steps = 4;
+const draw = () => {
+  const [ru, en] = step === steps ? ["готово", "done"] : NAMES[step - 1];
+  list.replaceChildren(...Array.from({ length: steps }, (_, index) => {
+    const number = index + 1;
+    const item = document.createElement("li");
+    const box = document.createElement("span");
+    const dot = document.createElement("span");
+    const state = number < step ? "completed" : number === step ? "current" : "upcoming";
+    box.className = "step " + state;
+    if (state !== "upcoming" || number === steps) box.dataset.is = state;
+    dot.className = "dot";
+    box.append(dot);
+    item.append(box);
+    if (number < step) dot.innerHTML = '<svg viewBox="0 0 16 16" role="img" aria-label="✓"><path d="M2 8l4 4 8-9"/></svg>';
+    else dot.textContent = number;
+    if (number === step) {
+      const word = document.createElement("span");
+      word.className = "word";
+      kit.say(word, ru, en);
+      box.append(word);
+      item.setAttribute("aria-current", "step");
+    }
+    if (number < steps) {
+      const rail = document.createElement("span");
+      rail.className = number < step ? "rail done" : "rail";
+      if (number === Math.min(step, steps - 1)) rail.dataset.is = "connector";
+      item.append(rail);
+    }
+    return item;
+  }));
+  kit.say(demo.querySelector(".now"), "Шаг " + step + " из " + steps + ": " + ru, "Step " + step + " of " + steps + ": " + en);
+};
+const go = (to) => {
+  step = Math.max(1, Math.min(steps, to));
+  draw();
+  // На краях одной из кнопок нет: фокус уходит на соседнюю
+  if (step === 1 && document.activeElement === back) next.focus();
+  if (step === steps && document.activeElement === next) back.focus();
+  back.style.visibility = step === 1 ? "hidden" : "";
+  next.style.visibility = step === steps ? "hidden" : "";
+};
+back.addEventListener("click", () => go(step - 1));
+next.addEventListener("click", () => go(step + 1));
+return (knobs) => { steps = knobs.steps; go(step); };
+'''

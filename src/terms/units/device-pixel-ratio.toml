@@ -1,0 +1,115 @@
+term = "Device pixel ratio"
+level = "advanced"
+kind = "standard"
+aliases = ["DPR", "pixel ratio"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio",
+  "https://developer.mozilla.org/en-US/docs/Glossary/CSS_pixel",
+]
+
+[what]
+ru = "Сколько точек экрана укладывается в один px по ширине. Чем больше, тем чётче буквы и картинки."
+en = "How many dots of the display fit across one px. The higher it is, the sharper the letters and images."
+
+[search]
+ru = ["картинка мутная на айфоне", "чёткий экран", "retina", "размытый логотип"]
+en = ["image looks blurry on iPhone", "sharp screen"]
+
+[[parts]]
+name = "CSS pixel"
+side = "above"
+ru = "Один px в коде. Его размер на странице не зависит от чёткости экрана."
+en = "One px in code. Its size on the page does not depend on how sharp the screen is."
+
+[[parts]]
+name = "device pixel"
+side = "above"
+ru = "Одна настоящая точка экрана."
+en = "One real dot of the display."
+
+[[options]]
+name = "1"
+ru = "Обычный монитор: одна точка на px."
+en = "A regular monitor: one dot per px."
+
+[[options]]
+name = "2"
+ru = "Retina-экраны Mac: 2 × 2 точки на px."
+en = "Mac Retina displays: 2 × 2 dots per px."
+
+[[options]]
+name = "3"
+ru = "Многие телефоны: 3 × 3 точки на px."
+en = "Many phones: 3 × 3 dots per px."
+
+[[options]]
+name = "@2x, @3x"
+ru = "Картинки вдвое и втрое больше, чтобы на таких экранах не было мутно."
+en = "Images two and three times larger, so they do not look blurry on such screens."
+
+[[options]]
+name = "srcset"
+ru = "Атрибут `img`: браузер сам берёт картинку под свой экран."
+en = "An `img` attribute: the browser picks the image that suits its screen."
+
+[[options]]
+name = "window.devicePixelRatio"
+ru = "Значение в коде. Меняется и от масштаба страницы."
+en = "The value in code. Page zoom changes it too."
+
+[[knobs]]
+id = "ratio"
+ru = "DPR"
+en = "DPR"
+value = 2
+min = 1
+max = 3
+
+[prompt]
+ru = "Картинки выглядят мутно на экране с device pixel ratio {ratio}. Добавь srcset с вариантами 1x, 2x и 3x, а логотип и значки переведи в SVG."
+en = "Images look blurry on a screen with a device pixel ratio of {ratio}. Add srcset with 1x, 2x and 3x versions, and turn the logo and icons into SVG."
+
+[[confused]]
+name = "resolution"
+ru = "Сколько всего точек на экране, например 1920 × 1080."
+en = "How many dots the display has in total, for example 1920 × 1080."
+
+[[confused]]
+name = "PPI"
+ru = "Точек на дюйм: физическая плотность экрана."
+en = "Dots per inch: the physical density of the display."
+
+[demo]
+html = '''
+<div class="zoom">
+  <canvas aria-hidden="true"></canvas>
+  <span class="cell css" data-is="CSS pixel"></span>
+  <span class="cell dot" data-is="device pixel"></span>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.zoom { position: relative; max-width: 320px; margin: 0 auto; aspect-ratio: 16 / 10; border-radius: 4px; background: #fff; overflow: hidden; }
+canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+.cell { position: absolute; top: 0; outline: 2px solid var(--visual); outline-offset: -1px; }
+.css { left: 6.25%; width: 6.25%; height: 10%; background: #9db1f5; }
+.dot { right: 6.25%; width: calc(6.25% / var(--ratio)); height: calc(10% / var(--ratio)); background: var(--visual); }
+.note { margin-top: 12px; text-align: center; }
+'''
+js = '''
+const canvas = demo.querySelector("canvas");
+const note = demo.querySelector(".note");
+return ({ ratio }) => {
+  demo.style.setProperty("--ratio", ratio);
+  canvas.width = 16 * ratio;
+  canvas.height = 10 * ratio;
+  const pen = canvas.getContext("2d");
+  pen.scale(ratio, ratio);
+  pen.fillStyle = "#16203a";
+  pen.font = "700 10px system-ui, sans-serif";
+  pen.textAlign = "center";
+  pen.fillText("Ag", 8, 8);
+  const own = Math.round(devicePixelRatio * 100) / 100;
+  kit.say(note, "В одном px точек: " + ratio + " × " + ratio + ". DPR вашего экрана: " + own, "Dots in one px: " + ratio + " × " + ratio + ". Your screen has DPR " + own);
+};
+'''

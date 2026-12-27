@@ -1,0 +1,125 @@
+term = "Alignment"
+level = "base"
+kind = "standard"
+aliases = ["align"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment/Overview"]
+
+[what]
+ru = "К какому краю или линии прижаты элементы: к началу, к центру или к концу, по горизонтали и по вертикали."
+en = "Which edge or line items stick to: the start, the center or the end, horizontally and vertically."
+
+[search]
+ru = ["поставить по центру", "прижать к правому краю", "выровнять по вертикали", "элементы стоят криво"]
+en = ["center something", "push to the right edge", "line things up"]
+
+[[parts]]
+name = "container"
+side = "above"
+ru = "Место, внутри которого выравнивают. Если оно ровно по размеру элемента, двигать некуда."
+en = "The space you align within. If it is exactly the size of the item, there is nowhere to move."
+
+[[parts]]
+name = "item"
+side = "above"
+ru = "То, что выравнивают."
+en = "The thing being aligned."
+
+[[parts]]
+name = "alignment line"
+side = "above"
+ru = "Воображаемая линия, по которой встал элемент. В Figma похожие линии видны при перетаскивании."
+en = "An imaginary line the item sits on. Figma shows similar lines while you drag."
+
+[[options]]
+name = "start, center, end"
+ru = "Начало, середина, конец. В русском и английском тексте start — это слева."
+en = "The start, the middle, the end. In English text, start means left."
+
+[[options]]
+name = "justify-content"
+ru = "В flexbox двигает вдоль главной оси. В обычном ряду — по горизонтали."
+en = "In flexbox it moves items along the main axis. In a plain row that is horizontal."
+
+[[options]]
+name = "align-items"
+ru = "В flexbox двигает поперёк главной оси. В обычном ряду — по вертикали."
+en = "In flexbox it moves items across the main axis. In a plain row that is vertical."
+
+[[options]]
+name = "baseline"
+ru = "По нижней линии букв. Нужно, когда рядом стоят тексты разного размера."
+en = "Along the bottom line of the letters. Useful when texts of different sizes sit side by side."
+
+[[options]]
+name = "stretch"
+ru = "Растянуть на всю доступную высоту или ширину."
+en = "Fill all the available height or width."
+
+[[options]]
+name = "text-align"
+ru = "Выравнивает строки текста внутри блока: `start`, `center`, `end`."
+en = "Aligns lines of text inside a block: `start`, `center`, `end`."
+
+[prompt]
+ru = "Выровняй содержимое блока по центру по обеим осям: display: flex, justify-content: center, align-items: center. Задай блоку высоту, иначе по вертикали ничего не сдвинется."
+en = "Center the content of the block on both axes: display: flex, justify-content: center, align-items: center. Give the block a height, or nothing will move vertically."
+
+[[confused]]
+name = "justify"
+ru = "В тексте justify — выравнивание по обоим краям, а в flexbox justify-content двигает элементы вдоль ряда."
+en = "In text, justify means straight edges on both sides. In flexbox, justify-content moves items along the row."
+
+[[confused]]
+name = "position"
+ru = "Ставит элемент в точные координаты. Alignment подстраивается под размер контейнера."
+en = "Puts an element at exact coordinates. Alignment adapts to the size of the container."
+
+[demo]
+html = '''
+<div class="frame" data-is="container">
+  <span class="pin start" data-is="container"></span>
+  <span class="pin end" data-is="alignment line"></span>
+  <span class="guide" data-is="alignment line"></span>
+  <span class="guide flat" data-is="alignment line"></span>
+  <div class="spots"></div>
+  <span class="item" data-is="item"></span>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.frame { position: relative; display: grid; height: 160px; border-radius: 8px; box-shadow: 0 0 0 2px #fff; }
+.spots { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.spots button { padding: 0; border: 0; background: radial-gradient(circle, #fff 4px, transparent 5px); }
+.spots button:hover { background-color: rgb(255 255 255 / 0.15); }
+.item { width: 72px; height: 44px; border-radius: 6px; background: #fff; place-self: var(--down) var(--across); pointer-events: none; }
+.guide { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; translate: -50%; background: repeating-linear-gradient(#fff 0 6px, transparent 6px 10px); }
+.flat { inset: var(--y) 0 auto; width: auto; height: 2px; translate: 0 -50%; background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px); }
+.pin { position: absolute; width: 2px; height: 2px; pointer-events: none; }
+.pin.hot { outline: none; }
+.start { left: 6%; top: 0; }
+.end { left: 94%; top: var(--y); }
+.note { margin-top: 12px; text-align: center; }
+'''
+js = '''
+const spots = demo.querySelector(".spots");
+const note = demo.querySelector(".note");
+const LINES = [["start", "0%"], ["center", "50%"], ["end", "100%"]];
+const NAMES = [[["Сверху", "Top"], ["Посередине", "Middle"], ["Снизу", "Bottom"]], [["слева", "left"], ["по центру", "center"], ["справа", "right"]]];
+LINES.forEach(([down, y], row) => LINES.forEach(([across, x], column) => {
+  const button = document.createElement("button");
+  const name = document.createElement("span");
+  name.className = "hidden";
+  const [first, second] = [NAMES[0][row], NAMES[1][column]];
+  kit.say(name, first[0] + " " + second[0], first[1] + " " + second[1]);
+  button.type = "button";
+  button.append(name);
+  button.addEventListener("click", () => {
+    for (const other of spots.children) other.setAttribute("aria-pressed", other === button);
+    const values = { "--down": down, "--across": across, "--x": x, "--y": y };
+    for (const [key, value] of Object.entries(values)) demo.style.setProperty(key, value);
+    kit.say(note, "justify: " + across + ", align: " + down);
+  });
+  spots.append(button);
+}));
+spots.children[4].click();
+'''

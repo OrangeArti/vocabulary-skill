@@ -1,0 +1,119 @@
+term = "SQL and NoSQL"
+level = "base"
+kind = "standard"
+aliases = ["relational and non-relational databases", "SQL vs NoSQL"]
+sources = [
+  "https://www.postgresql.org/docs/current/ddl-basics.html",
+  "https://www.mongodb.com/docs/manual/data-modeling/",
+  "https://www.mongodb.com/docs/manual/core/document/",
+  "https://www.postgresql.org/docs/current/datatype-json.html",
+  "https://redis.io/docs/latest/develop/use-cases/",
+]
+
+[what]
+ru = "Два вида баз: SQL хранит данные в таблицах с общими столбцами, NoSQL часто — в документах свободной формы."
+en = "Two kinds of databases: SQL keeps data in tables with shared columns, NoSQL often in free-form documents."
+
+[search]
+ru = ["какую базу данных выбрать", "PostgreSQL или MongoDB", "база без таблиц", "хранить данные в свободной форме"]
+en = ["which database to choose", "PostgreSQL or MongoDB", "database without tables"]
+
+[[parts]]
+name = "table"
+side = "above"
+ru = "SQL: набор столбцов один для всех строк."
+en = "SQL: all rows share one set of columns."
+
+[[parts]]
+name = "column"
+side = "above"
+ru = "Новое свойство добавляют всей таблице. Где его нет, будет `NULL`."
+en = "A new property is added to the whole table. Rows without it get `NULL`."
+
+[[parts]]
+name = "document"
+ru = "NoSQL: запись целиком, похожа на JSON. Поля могут отличаться от соседних."
+en = "NoSQL: a whole record that looks like JSON. Its fields may differ from its neighbours."
+
+[[options]]
+name = "relational"
+ru = "Базы SQL: PostgreSQL, MySQL, SQLite. Хороши, когда данные связаны: клиенты, заказы, оплаты."
+en = "SQL databases: PostgreSQL, MySQL, SQLite. Good when data is linked: customers, orders, payments."
+
+[[options]]
+name = "document"
+ru = "Документы, как в MongoDB. Удобны, когда у записей разный набор полей."
+en = "Documents, as in MongoDB. Handy when records have different sets of fields."
+
+[[options]]
+name = "key-value"
+ru = "Пары «ключ — значение», как в Redis. Часто берут для cache и сессий."
+en = "Pairs of key and value, as in Redis. Often used for caches and sessions."
+
+[[options]]
+name = "JSON column"
+ru = "Середина: столбец с JSON внутри обычной таблицы. В PostgreSQL обычно берут тип `jsonb`."
+en = "The middle way: a JSON column inside a normal table. In PostgreSQL the usual type is `jsonb`."
+
+[prompt]
+ru = "Возьми PostgreSQL: у нас клиенты, заказы и оплаты, они связаны между собой. Характеристики товаров, которые у всех разные, храни в столбце типа jsonb. Если видишь причину взять NoSQL, сначала объясни её."
+en = "Use PostgreSQL: we have customers, orders and payments that are linked. Keep product attributes that differ from item to item in a jsonb column. If you see a reason to use NoSQL, explain it first."
+
+[[confused]]
+name = "SQL"
+ru = "Само слово — это язык запросов: `SELECT * FROM products`. Базами SQL называют те, что на нём говорят."
+en = "The word itself is a query language: `SELECT * FROM products`. SQL databases are the ones that speak it."
+
+[[confused]]
+name = "no schema"
+ru = "NoSQL не значит «без правил». О полях всё равно договариваются, но следит за этим чаще ваш код."
+en = "NoSQL does not mean no rules. You still agree on fields, but it is more often your code that checks them."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel" data-is="table">
+    <table>
+      <thead><tr><th>name</th><th data-is="column">price</th><th class="extra" hidden>size</th></tr></thead>
+      <tbody>
+        <tr><td>Lamp</td><td>40</td><td class="extra" hidden>NULL</td></tr>
+        <tr><td>Shirt</td><td>25</td><td class="extra" hidden>M</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="btn ghost">[[Добавить рубашке размер|Add a size to the shirt]]</button>
+  <p class="note" role="status">[[Сверху SQL, снизу NoSQL|SQL above, NoSQL below]]</p>
+  <div class="pair">
+    <div class="panel">{ "name": "Lamp",<br>"price": 40 }</div>
+    <div class="panel" data-is="document">{ "name": "Shirt",<br>"price": 25<span class="extra" hidden>,<br><b>"size": "M"</b></span> }</div>
+  </div>
+</div>
+'''
+css = '''
+.panel { padding: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2px 8px; border: 1px solid #c6cedd; text-align: left; }
+th { background: var(--surface); }
+.hot:is(th, td) { background: var(--point); outline: 0; }
+th { width: 33%; }
+.extra:is(th, td) { background: #cfe8df; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.875rem; }
+.btn { justify-self: start; }
+.note { min-height: 48px; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+let added = false;
+button.addEventListener("click", () => {
+  added = !added;
+  for (const element of demo.querySelectorAll(".extra")) element.hidden = !added;
+  if (added) {
+    kit.say(button, "Убрать размер", "Remove the size");
+    kit.say(note, "Сверху столбец у всех, снизу поле только у рубашки", "Above, every row got it. Below, only the shirt did");
+  } else {
+    kit.say(button, "Добавить рубашке размер", "Add a size to the shirt");
+    kit.say(note, "Сверху SQL, снизу NoSQL", "SQL above, NoSQL below");
+  }
+});
+'''

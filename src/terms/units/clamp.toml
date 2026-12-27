@@ -1,0 +1,161 @@
+term = "Clamp"
+level = "base"
+kind = "standard"
+aliases = ["clamp()", "fluid size"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"]
+
+[what]
+ru = "Функция CSS. Размер плавно меняется вместе с экраном, но не выходит за две границы, нижнюю и верхнюю."
+en = "A CSS function. The size changes smoothly with the screen but stays between two limits, lower and upper."
+
+[search]
+ru = ["заголовок уменьшается на телефоне", "плавный размер шрифта", "не меньше и не больше"]
+en = ["font that scales with the screen", "minimum and maximum size"]
+
+[[parts]]
+name = "max"
+side = "above"
+ru = "Верхняя граница. Больше размер не станет."
+en = "The upper limit. The size never goes above it."
+
+[[parts]]
+name = "preferred"
+side = "above"
+ru = "Желаемое значение. Работает, пока не упрётся в границу."
+en = "The preferred value. It applies until it hits a limit."
+
+[[parts]]
+name = "min"
+side = "above"
+ru = "Нижняя граница. Меньше размер не станет."
+en = "The lower limit. The size never goes below it."
+
+[[parts]]
+name = "result"
+side = "below"
+ru = "Размер на текущей ширине экрана."
+en = "The size at the current screen width."
+
+[[options]]
+name = "clamp(min, val, max)"
+ru = "Три значения: наименьшее, желаемое, наибольшее."
+en = "Three values: the smallest, the preferred, the largest."
+
+[[options]]
+name = "4vw"
+ru = "Желаемое значение часто пишут в vw: оно растёт с шириной окна."
+en = "The preferred value is often in vw, so it grows with the window."
+
+[[options]]
+name = "1rem + 2vw"
+ru = "Лучше добавить rem. Тогда текст реагирует и на масштаб страницы."
+en = "Adding rem is better: the text then responds to page zoom too."
+
+[[options]]
+name = "min(), max()"
+ru = "Одна граница вместо двух: `min(100%, 600px)` — не шире 600."
+en = "One limit instead of two: `min(100%, 600px)` means no wider than 600."
+
+[[knobs]]
+id = "screen"
+ru = "Экран"
+en = "Screen"
+unit = "px"
+value = 900
+min = 320
+max = 1600
+step = 20
+
+[[knobs]]
+id = "speed"
+ru = "Preferred"
+en = "Preferred"
+unit = "vw"
+value = 4
+min = 2
+max = 6
+step = 0.5
+
+[[knobs]]
+id = "low"
+ru = "Min"
+en = "Min"
+unit = "px"
+value = 22
+min = 14
+max = 28
+
+[[knobs]]
+id = "high"
+ru = "Max"
+en = "Max"
+unit = "px"
+value = 48
+min = 32
+max = 56
+
+[prompt]
+ru = "Задай заголовку font-size: clamp({low}px, {speed}vw, {high}px), только переведи px в rem. Проверь на ширине 320, {screen} и 1600 px."
+en = "Give the heading font-size: clamp({low}px, {speed}vw, {high}px), but convert px to rem. Check it at 320, {screen} and 1600 px wide."
+
+[[confused]]
+name = "media query"
+ru = "Меняет размер скачком на заданной ширине. Clamp делает это плавно."
+en = "Changes the size in a jump at a set width. Clamp does it smoothly."
+
+[[confused]]
+name = "line clamp"
+ru = "Обрезает текст после нескольких строк и ставит многоточие."
+en = "Cuts text after a few lines and adds an ellipsis."
+
+[demo]
+html = '''
+<div class="chart">
+  <span class="pin high" data-is="max"></span><span class="limit high" data-is="max"></span>
+  <span class="pin low" data-is="min"></span><span class="limit low" data-is="min"></span>
+  <span class="pin mid" data-is="preferred"></span>
+  <svg viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path class="whole"/><path class="slope" data-is="preferred"/></svg>
+  <span class="dot"></span>
+</div>
+<p class="note" role="status"></p>
+<div class="sample"><span data-is="result">[[Текст|Title]]</span></div>
+'''
+css = '''
+.chart { position: relative; height: 96px; margin: 0 8px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+path { fill: none; stroke: #fff; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.limit { position: absolute; left: 0; width: 100%; height: 2px; background: repeating-linear-gradient(90deg, #9db1f5 0 6px, transparent 6px 10px); }
+.high { bottom: calc(var(--high) / 60 * 100%); }
+.low { bottom: calc(var(--low) / 60 * 100%); }
+.pin { position: absolute; width: 2px; height: 2px; left: var(--near); pointer-events: none; }
+.pin.hot { outline: none; }
+.pin.high { left: var(--far); }
+.pin.mid { left: var(--mid); bottom: calc(var(--wanted) / 60 * 100%); }
+.dot { position: absolute; left: var(--left); bottom: calc(var(--size) / 60 * 100%); width: 16px; height: 16px; border: 3px solid var(--plate); border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #fff; translate: -50% 50%; }
+.sample { height: 64px; font-size: calc(var(--size) * 1px); font-weight: 800; line-height: 64px; text-align: center; }
+.sample span { display: inline-block; line-height: 1; }
+.note { margin-top: 12px; text-align: center; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+const [whole, slope] = demo.querySelectorAll("path");
+const point = (screen, size) => screen - 320 + " " + (60 - size);
+return ({ screen, speed, low, high }) => {
+  const fit = (width) => Math.min(high, Math.max(low, (width * speed) / 100));
+  // Ширины, на которых желаемое значение упирается в границы
+  const [from, to] = [low, high].map((size) => Math.min(1600, Math.max(320, (size * 100) / speed)));
+  slope.setAttribute("d", "M" + point(from, fit(from)) + "L" + point(to, fit(to)));
+  whole.setAttribute("d", "M" + point(320, fit(320)) + "L" + point(from, fit(from)) + "L" + point(to, fit(to)) + "L" + point(1600, fit(1600)));
+  const size = Math.round(fit(screen) * 10) / 10;
+  // Выноска к наклонному участку стоит ближе к середине, выноски к границам её обходят
+  const edge = (to - from) / 10;
+  const mid = Math.min(to - edge, Math.max(from + edge, 960));
+  const near = mid < 740 ? "60%" : "5%", far = mid > 1180 ? "40%" : "95%";
+  const values = { near, far, size, low, high, left: (screen - 320) / 12.8 + "%", mid: (mid - 320) / 12.8 + "%", wanted: fit(mid) };
+  for (const [name, value] of Object.entries(values)) demo.style.setProperty("--" + name, value);
+  const vw = Math.round(screen * speed) / 100;
+  if (vw < low) kit.say(note, vw + " px мало, берём " + size, vw + " px is too small, using " + size);
+  else if (vw > high) kit.say(note, vw + " px много, берём " + size, vw + " px is too large, using " + size);
+  else kit.say(note, speed + "% от " + screen + " = " + size + " px", speed + "% of " + screen + " = " + size + " px");
+};
+'''

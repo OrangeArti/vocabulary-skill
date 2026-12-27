@@ -1,0 +1,108 @@
+term = "OAuth"
+level = "base"
+kind = "standard"
+aliases = ["OAuth 2.0"]
+sources = ["https://www.rfc-editor.org/rfc/rfc6749.html", "https://www.rfc-editor.org/rfc/rfc9700.html"]
+
+[what]
+ru = "Способ дать приложению доступ к части вашего аккаунта в другом сервисе, не сообщая ему пароль."
+en = "A way to give an app access to part of your account in another service without telling it your password."
+
+[search]
+ru = ["приложение просит доступ к аккаунту", "разрешить доступ к календарю", "подключить чужой сервис", "войти через Google"]
+en = ["app asks for access to my account", "allow access to calendar", "connect another service"]
+
+[[parts]]
+name = "client"
+side = "above"
+ru = "Приложение, которое просит доступ."
+en = "The app that asks for access."
+
+[[parts]]
+name = "scope"
+ru = "Что именно разрешают. Чем меньше просят, тем лучше."
+en = "What exactly is allowed. The less an app asks for, the better."
+
+[[parts]]
+name = "access token"
+ru = "Временный ключ с разрешёнными правами. Пароля в нём нет."
+en = "A temporary key that carries the allowed rights. It holds no password."
+
+[[options]]
+name = "consent screen"
+ru = "Страница, где человек видит, что просят, и соглашается или нет."
+en = "The page where a person sees what is asked and agrees or not."
+
+[[options]]
+name = "redirect URI"
+ru = "Адрес, куда человека вернут после согласия. Его указывают заранее."
+en = "The address the person returns to after agreeing. It is registered in advance."
+
+[[options]]
+name = "authorization code"
+ru = "Одноразовый код, который сервер приложения меняет на токен. Обычный способ для сайтов."
+en = "A one-time code that the app’s server swaps for a token. The usual way for websites."
+
+[[options]]
+name = "PKCE"
+ru = "Защита, при которой украденный код бесполезен без второй половины."
+en = "A protection that makes a stolen code useless without its other half."
+
+[prompt]
+ru = "Подключи календарь через OAuth 2.0: authorization code с PKCE. Проси только scope на чтение событий. Токены храни на сервере и сделай кнопку «Отключить», которая их отзывает."
+en = "Connect the calendar through OAuth 2.0: authorization code with PKCE. Ask only for the scope that reads events. Keep tokens on the server and add a Disconnect button that revokes them."
+
+[[confused]]
+name = "OpenID Connect"
+ru = "Надстройка над OAuth для входа: сообщает, кто вы. Кнопка «Войти через…» обычно использует её."
+en = "A layer on top of OAuth for signing in: it says who you are. “Sign in with…” buttons usually use it."
+
+[[confused]]
+name = "API key"
+ru = "Ключ самого приложения. Он не связан с согласием конкретного человека."
+en = "A key of the app itself. It is not tied to one person’s consent."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel col ask">
+    <div class="wish">
+      <p><b class="app" data-is="client">Planner</b><br>[[просит ваш календарь|wants your calendar]]</p>
+      <div data-is="scope">
+        <label><input type="checkbox" value="read" checked> [[Читать|Read]]</label>
+        <label><input type="checkbox" value="write"> [[Менять|Change]]</label>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn allow">[[Разрешить|Allow]]</button>
+      <button type="button" class="btn ghost deny">[[Отказать|Deny]]</button>
+    </div>
+  </div>
+  <p class="result" data-is="access token" role="status">[[Токена пока нет|No token yet]]</p>
+</div>
+'''
+css = '''
+.ask { padding: 12px 16px; }
+.app { padding: 2px 8px; border-radius: 6px; background: var(--surface); }
+.wish { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; line-height: 1.3; }
+label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+.btn { padding: 0 8px; }
+.result { padding: 6px 12px; border: 2px dashed #fff; border-radius: 8px; font-weight: 600; }
+.result.given { border-style: solid; background: #fff; color: var(--ink); }
+'''
+js = '''
+const result = demo.querySelector(".result");
+const boxes = [...demo.querySelectorAll("input")];
+const finish = (scopes) => {
+  result.classList.toggle("given", scopes.length > 0);
+  if (scopes.length) kit.say(result, "Токен: " + scopes.join(", "), "Token: " + scopes.join(", "));
+  else kit.say(result, "Доступа нет", "No access");
+};
+kit.run(demo.querySelector(".allow"), async () => {
+  const scopes = boxes.filter((box) => box.checked).map((box) => box.value);
+  if (scopes.length) await kit.send(demo.querySelector(".allow"), result, "token");
+  finish(scopes);
+});
+demo.querySelector(".deny").addEventListener("click", () => finish([]));
+'''

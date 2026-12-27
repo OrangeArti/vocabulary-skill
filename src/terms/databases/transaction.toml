@@ -1,0 +1,140 @@
+term = "Transaction"
+level = "base"
+kind = "standard"
+aliases = ["database transaction"]
+sources = [
+  "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+  "https://www.postgresql.org/docs/current/transaction-iso.html",
+]
+
+[what]
+ru = "Несколько изменений в базе как одно целое: либо сохраняются все, либо ни одного."
+en = "Several changes to a database treated as one: either all of them are saved or none."
+
+[search]
+ru = ["деньги списались, но не пришли", "всё или ничего", "отменить, если что-то пошло не так", "данные сохранились наполовину"]
+en = ["atomic operation", "money was taken but never arrived", "all or nothing", "undo if something fails", "data saved only halfway"]
+
+[[parts]]
+name = "begin"
+ru = "Начало. Всё после него пока черновик, другим его не видно."
+en = "The start. Everything after it is a draft that others cannot see."
+
+[[parts]]
+name = "commit"
+ru = "Сохранить всё сразу. Если случился сбой, вместо него будет ROLLBACK: отменить всё."
+en = "Save everything at once. After a failure it becomes ROLLBACK: undo everything."
+
+[[options]]
+name = "ROLLBACK"
+ru = "Отмена всех изменений с начала transaction."
+en = "Undoes every change since the start of the transaction."
+
+[[options]]
+name = "ACID"
+ru = "Четыре обещания базы: всё или ничего, правила не нарушены, одновременные операции не мешают друг другу, сохранённое не пропадёт."
+en = "Four promises of a database: all or nothing, rules hold, parallel work does not interfere, saved data is not lost."
+
+[[options]]
+name = "isolation level"
+ru = "Насколько transaction отделена от соседних. В PostgreSQL по умолчанию `Read Committed`, самый строгий — `Serializable`."
+en = "How well a transaction is shielded from others. PostgreSQL defaults to `Read Committed`, the strictest is `Serializable`."
+
+[[options]]
+name = "savepoint"
+ru = "Отметка внутри transaction. Можно вернуться к ней, а не к самому началу."
+en = "A mark inside a transaction. You can go back to it instead of the very start."
+
+[prompt]
+ru = "Списание и зачисление денег выполняй в одной transaction: при любой ошибке ROLLBACK. Письмо клиенту отправляй только после COMMIT. Добавь тест со сбоем между двумя шагами."
+en = "Run the debit and the credit in one transaction and ROLLBACK on any error. Send the customer email only after COMMIT. Add a test with a failure between the two steps."
+
+[[confused]]
+name = "payment"
+ru = "Оплату тоже зовут транзакцией. В базе данных это любая группа изменений, не только про деньги."
+en = "A payment is also called a transaction. In a database it is any group of changes, not only about money."
+
+[[confused]]
+name = "batch"
+ru = "Много операций одним пакетом ради скорости. Сам по себе он не обещает «всё или ничего»."
+en = "Many operations sent together for speed. On its own it does not promise all or nothing."
+
+[demo]
+html = '''
+<div class="col">
+  <ol>
+    <li data-is="begin">BEGIN</li><li>− 100</li><li>+ 100</li><li data-is="commit">COMMIT</li>
+  </ol>
+  <div class="net">
+    <div class="node">[[Анна|Anna]]<b></b></div>
+    <div class="node">[[Олег|Oleg]]<b></b></div>
+    <div class="node all">[[Всего|Total]]<b></b></div>
+  </div>
+  <label><input type="checkbox" checked> [[Внутри transaction|Inside a transaction]]</label>
+  <label><input type="checkbox"> [[Сбой посередине|Failure halfway]]</label>
+  <button type="button" class="btn ghost">[[Перевести 100|Transfer 100]]</button>
+  <p class="note" role="status">[[Включите сбой и сравните|Turn on the failure and compare]]</p>
+</div>
+'''
+css = '''
+ol { display: grid; grid-template-columns: 4fr 3fr 3fr 6fr; gap: 4px; margin: 0; padding: 0; list-style: none; }
+li { padding: 4px 0; border: 2px solid #fff; border-radius: 6px; font-size: 0.8125rem; font-weight: 700; text-align: center; }
+.skip { border-style: dashed; text-decoration: line-through; }
+.done { background: #fff; color: var(--ink); }
+.bad { border-color: #ffb4a8; background: #ffb4a8; color: var(--ink); }
+.net { gap: 8px; }
+.node { flex: 1; min-width: 0; padding: 8px 4px; }
+.node b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.all { border: 2px solid #fff; background: none; color: #fff; }
+.lost { background: #ffb4a8; color: var(--ink); }
+label { display: flex; align-items: center; gap: 8px; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.btn { justify-self: start; }
+.note { min-height: 48px; }
+'''
+js = '''
+const steps = [...demo.querySelectorAll("li")];
+const sums = demo.querySelectorAll(".node b");
+const [safe, failure] = demo.querySelectorAll("input");
+const note = demo.querySelector(".note");
+let money = [500, 500];
+const draw = () => {
+  [...money, money[0] + money[1]].forEach((sum, index) => { sums[index].textContent = sum; });
+  demo.querySelector(".all").classList.toggle("lost", money[0] + money[1] < 1000);
+};
+const clean = () => {
+  for (const step of steps) step.className = "";
+  steps[3].textContent = "COMMIT";
+  for (const step of [steps[0], steps[3]]) step.classList.toggle("skip", !safe.checked);
+};
+const mark = (step, look = "done") => {
+  steps[step].classList.add(look);
+  return kit.wait(500);
+};
+safe.addEventListener("input", clean);
+kit.run(demo.querySelector("button"), async () => {
+  if (money[0] < 100 || money[0] + money[1] < 1000) money = [500, 500];
+  const inside = safe.checked, breaks = failure.checked, before = [...money];
+  clean();
+  draw();
+  if (inside) await mark(0);
+  money[0] -= 100;
+  draw();
+  await mark(1);
+  if (breaks) {
+    await mark(2, "bad");
+    if (!inside) return kit.say(note, "Сбой: 100 списались и пропали", "Failure: 100 was taken and vanished");
+    steps[3].textContent = "ROLLBACK";
+    money = before;
+    draw();
+    await mark(3, "bad");
+    return kit.say(note, "Сбой, но всё вернулось как было", "Failure, but everything is back as it was");
+  }
+  money[1] += 100;
+  draw();
+  await mark(2);
+  if (inside) await mark(3);
+  kit.say(note, "Оба изменения сохранены", "Both changes are saved");
+});
+draw();
+'''

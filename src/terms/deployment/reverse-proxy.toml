@@ -1,0 +1,139 @@
+term = "Reverse proxy"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502",
+]
+
+[what]
+ru = "Посредник перед вашими программами. Снаружи виден один адрес, а он решает, кому передать запрос."
+en = "A go-between in front of your programs. Outside there is one address, and it decides who gets each request."
+
+[search]
+ru = ["один адрес для сайта и API", "ошибка 502", "nginx перед приложением", "распределить запросы по разным программам"]
+en = ["one address for site and API", "502 bad gateway", "nginx in front of the app"]
+
+[[parts]]
+name = "client"
+ru = "Браузер. Он знает только адрес посредника."
+en = "The browser. It only knows the go-between’s address."
+
+[[parts]]
+name = "reverse proxy"
+ru = "Принимает все запросы и по пути решает, куда их передать. Например, nginx или Caddy."
+en = "Takes every request and uses the path to decide where to pass it. For example, nginx or Caddy."
+
+[[parts]]
+name = "upstream"
+ru = "Программа, которой передают запрос. Напрямую из интернета её не видно."
+en = "The program that gets the request. It is not visible from the internet directly."
+
+[[options]]
+name = "proxy_pass"
+ru = "Строка настройки nginx: куда передавать запросы с этим путём."
+en = "The nginx setting that says where requests with this path go."
+
+[[options]]
+name = "TLS termination"
+ru = "HTTPS заканчивается на посреднике. Сертификат нужен только ему."
+en = "HTTPS ends at the go-between. Only it needs a certificate."
+
+[[options]]
+name = "load balancing"
+ru = "Раздаёт запросы нескольким копиям одной программы."
+en = "Spreads requests across several copies of one program."
+
+[[options]]
+name = "X-Forwarded-For"
+ru = "Заголовок с IP-адресом посетителя. Без него программа видит только адрес посредника."
+en = "A header with the visitor’s IP address. Without it the program sees only the go-between’s address."
+
+[[options]]
+name = "502 Bad Gateway"
+ru = "Посредник работает, а программа за ним не ответила или ответила непонятно."
+en = "The go-between works, but the program behind it gave no answer or a broken one."
+
+[[options]]
+name = "504 Gateway Timeout"
+ru = "Программа за посредником не успела ответить вовремя."
+en = "The program behind the go-between did not answer in time."
+
+[prompt]
+ru = "Поставь nginx как reverse proxy для shop.example: путь `/api` передавай на порт 4000, всё остальное на 3000. HTTPS принимай на proxy, порты приложений наружу не открывай. Передавай заголовки Host, X-Forwarded-For и X-Forwarded-Proto."
+en = "Set up nginx as a reverse proxy for shop.example: pass `/api` to port 4000 and everything else to 3000. Handle HTTPS at the proxy and do not expose the app ports. Pass the Host, X-Forwarded-For and X-Forwarded-Proto headers."
+
+[[confused]]
+name = "forward proxy"
+ru = "Стоит на стороне посетителей и ходит в интернет от их имени. Reverse proxy стоит на стороне сервера."
+en = "Sits on the visitors’ side and goes online on their behalf. A reverse proxy sits on the server side."
+
+[[confused]]
+name = "load balancer"
+ru = "Делит запросы между одинаковыми копиями. Reverse proxy часто умеет и это."
+en = "Splits requests between identical copies. A reverse proxy can often do this too."
+
+[[confused]]
+name = "API gateway"
+ru = "Reverse proxy для API, который ещё проверяет ключи и считает лимиты."
+en = "A reverse proxy for APIs that also checks keys and counts limits."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="map">
+    <div class="node" data-is="client">[[Браузер|Browser]]</div>
+    <div class="node proxy" data-is="reverse proxy">Proxy<small>shop.example</small></div>
+    <div class="col">
+      <div class="node" data-is="upstream">[[Сайт|Site]]<small>:3000</small></div>
+      <div class="node">API<small>:4000</small></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" data-to="0">/cart</button>
+    <button type="button" class="btn ghost" data-to="1">/api/orders</button>
+  </div>
+  <label><input type="checkbox"> [[API не работает|The API is down]]</label>
+  <p class="note" role="status">[[Откройте один из путей|Open one of the paths]]</p>
+</div>
+'''
+css = '''
+.map { display: grid; grid-template-columns: auto 1.4fr 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+.map .col { gap: 16px; }
+.node { min-width: 0; padding: 12px 2px; border: 3px solid #fff; font-size: 0.875rem; }
+.node small { display: block; font-size: 0.75rem; font-weight: 400; }
+.proxy { padding: 32px 2px; }
+.node.down { background: #ffb4a8; border-color: #ffb4a8; text-decoration: line-through; }
+.node.picked { border-color: var(--point); }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const [client, proxy, ...programs] = demo.querySelectorAll(".node");
+const down = demo.querySelector("input");
+const note = demo.querySelector(".note");
+let busy = false;
+down.addEventListener("input", () => programs[1].classList.toggle("down", down.checked));
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+    const index = Number(button.dataset.to);
+    const program = programs[index];
+    const port = [":3000", ":4000"][index];
+    for (const one of programs) one.classList.remove("picked");
+    kit.say(note, "Браузер обращается к shop.example", "The browser calls shop.example");
+    await kit.send(client, proxy, button.textContent);
+    program.classList.add("picked");
+    kit.say(note, "Proxy передаёт запрос на " + port, "The proxy passes it to " + port);
+    await kit.send(proxy, program, port);
+    const broken = index === 1 && down.checked;
+    if (!broken) await kit.send(program, proxy, "200");
+    await kit.send(proxy, client, broken ? "502" : "200", undefined, broken ? "bad" : "");
+    if (broken) kit.say(note, "API молчит, proxy вернул 502", "The API is silent, the proxy returned 502");
+    else kit.say(note, "Ответил " + port + ", но браузер видит один адрес", port + " answered, yet the browser sees one address");
+    busy = false;
+  });
+}
+'''

@@ -1,0 +1,128 @@
+term = "Border"
+level = "base"
+kind = "standard"
+aliases = ["border line"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing",
+]
+
+[what]
+ru = "Рамка: линия по краю элемента. У неё есть толщина, вид и цвет."
+en = "The line around the edge of an element. It has a width, a style and a color."
+
+[search]
+ru = ["рамка вокруг кнопки", "обводка карточки", "линия по краю", "пунктирная рамка"]
+en = ["line around a box", "frame around a card", "dashed edge"]
+
+[[parts]]
+name = "border"
+ru = "Сама рамка. Стоит между внешним отступом margin и внутренним padding."
+en = "The frame itself. It sits between the margin outside and the padding inside."
+
+[[parts]]
+name = "padding"
+side = "above"
+ru = "Отступ от рамки до содержимого. Без него текст прилипает к краю."
+en = "The space from the border to the content. Without it the text sticks to the edge."
+
+[[parts]]
+name = "content"
+side = "above"
+ru = "То, что внутри: текст, картинка, кнопки."
+en = "What is inside: text, a picture, buttons."
+
+[[options]]
+name = "width"
+ru = "Толщина в px. Для карточек и полей часто хватает `1px`."
+en = "Thickness in px. For cards and fields `1px` is often enough."
+
+[[options]]
+name = "style"
+ru = "Вид линии: `solid` сплошная, `dashed` штрихами, `dotted` точками, `double` двойная. Без него рамки не будет."
+en = "The look of the line: `solid`, `dashed`, `dotted`, `double`. Without a style there is no border."
+
+[[options]]
+name = "color"
+ru = "Цвет линии. Если не указать, возьмётся цвет текста."
+en = "The color of the line. If you leave it out, the text color is used."
+
+[[options]]
+name = "one side"
+ru = "Рамку можно оставить с одной стороны: `border-bottom` часто делает линию под вкладкой."
+en = "A border can stay on one side only: `border-bottom` often draws the line under a tab."
+
+[[options]]
+name = "box-sizing"
+ru = "С `border-box` рамка входит в заданную ширину. По умолчанию она прибавляется снаружи."
+en = "With `border-box` the border counts as part of the width you set. By default it is added on top."
+
+[[knobs]]
+id = "width"
+ru = "Толщина"
+en = "Width"
+unit = "px"
+value = 4
+min = 0
+max = 16
+
+[[knobs]]
+id = "style"
+ru = "Вид линии"
+en = "Line style"
+choices = ["solid", "dashed", "dotted", "double"]
+
+[prompt]
+ru = "Добавь карточке border: {width} px, {style}, цвет из токена рамок. Поставь box-sizing: border-box, чтобы размер карточки не изменился. При наведении меняй только цвет рамки, не толщину."
+en = "Give the card a border: {width} px, {style}, color from the border token. Set box-sizing: border-box so the card size does not change. On hover change only the border color, not the width."
+
+[[confused]]
+name = "outline"
+ru = "Обводка снаружи элемента. Не занимает места и ничего не сдвигает. Обычно показывает фокус."
+en = "A line outside the element. It takes no space and moves nothing. It usually shows focus."
+
+[[confused]]
+name = "divider"
+ru = "Линия между двумя блоками, а не вокруг одного."
+en = "A line between two blocks, not around one."
+
+[[confused]]
+name = "stroke"
+ru = "Обводка фигуры в SVG и Figma. В CSS для блоков то же самое называется border."
+en = "The outline of a shape in SVG and Figma. For boxes in CSS the word is border."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="box" data-is="border">
+  <div class="pad" data-is="padding"><p data-is="content">[[Карточка|Card]]</p></div>
+</div>
+<div class="sides">
+  <button type="button" class="btn" aria-pressed="true">top</button>
+  <button type="button" class="btn" aria-pressed="true">right</button>
+  <button type="button" class="btn" aria-pressed="true">bottom</button>
+  <button type="button" class="btn" aria-pressed="true">left</button>
+</div>
+'''
+css = '''
+.box { height: 132px; border: var(--width) var(--style) var(--visual); background: #fff; }
+.pad { height: 100%; padding: 16px; background: repeating-linear-gradient(135deg, #dfe5f3 0 4px, #fff 4px 10px); }
+.pad p { display: grid; place-items: center; height: 100%; background: #fff; font-weight: 600; }
+.sides { display: grid; grid-template-columns: 2fr 3fr 4fr 2fr; gap: 6px; margin-top: 12px; }
+.btn { min-height: 32px; padding: 0; font-size: 0.875rem; }
+.btn[aria-pressed="false"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const box = demo.querySelector(".box");
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") === "false";
+    button.setAttribute("aria-pressed", on);
+    box.style.setProperty("border-" + button.textContent + "-width", on ? "" : "0");
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--width", knobs.width + "px");
+  demo.style.setProperty("--style", knobs.style);
+};
+'''

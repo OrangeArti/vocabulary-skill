@@ -1,0 +1,129 @@
+term = "Swiss style"
+level = "advanced"
+kind = "standard"
+aliases = ["International Typographic Style"]
+sources = [
+  "https://en.wikipedia.org/wiki/International_Typographic_Style",
+  "https://www.smashingmagazine.com/2009/07/lessons-from-swiss-style-graphic-design/",
+]
+
+[what]
+ru = "Стиль, где всё держится на сетке и крупном шрифте без засечек. Текст прижат влево, композиция несимметрична."
+en = "A style held together by a grid and large sans serif type. Text is aligned left and the layout is asymmetric."
+
+[search]
+ru = ["строгий плакат с крупными буквами", "дизайн по сетке", "швейцарский стиль", "красный плакат с Helvetica"]
+en = ["Helvetica poster", "strict grid layout", "big bold letters aligned left"]
+
+[[parts]]
+name = "grid"
+ru = "Невидимые колонки, по которым расставлено всё: текст, цифры, картинки."
+en = "Invisible columns that everything lines up with: text, numbers, pictures."
+
+[[parts]]
+name = "grotesque"
+ru = "Шрифт без засечек и украшений: Helvetica, Akzidenz-Grotesk, Univers."
+en = "A plain typeface without serifs: Helvetica, Akzidenz-Grotesk, Univers."
+
+[[parts]]
+name = "flush left"
+ru = "Текст ровный слева и неровный справа. Полное название: flush left, ragged right."
+en = "Text is even on the left and uneven on the right. In full: flush left, ragged right."
+
+[[options]]
+name = "columns"
+ru = "Число колонок. В вебе часто берут 12: делится на 2, 3, 4 и 6."
+en = "The number of columns. Web pages often use 12 because it divides by 2, 3, 4 and 6."
+
+[[options]]
+name = "asymmetry"
+ru = "Блоки смещены от центра. Равновесие держит пустое место."
+en = "Blocks sit off center, and empty space keeps the balance."
+
+[[options]]
+name = "scale contrast"
+ru = "Резкая разница размеров: огромный заголовок рядом с мелким текстом."
+en = "A sharp difference in size: a huge headline next to small text."
+
+[[options]]
+name = "photography"
+ru = "Фотография вместо рисунка."
+en = "Photos in place of drawings."
+
+[[options]]
+name = "best for"
+ru = "Портфолио, музеи, архитектура, отчёты, страницы с расписанием и цифрами."
+en = "Portfolios, museums, architecture, reports, pages with schedules and figures."
+
+[[knobs]]
+id = "cols"
+ru = "Колонок в сетке"
+en = "Grid columns"
+value = 6
+min = 3
+max = 12
+
+[prompt]
+ru = "Свёрстай афишу в Swiss style: сетка из {cols} колонок, крупный grotesque вроде Helvetica, текст flush left, асимметричная композиция, один яркий цвет. Без теней, рамок и центрирования."
+en = "Lay out the event page in Swiss style: a {cols}-column grid, a large grotesque such as Helvetica, flush left text, an asymmetric layout, one bright color. No shadows, borders or centering."
+
+[[confused]]
+name = "minimalism"
+ru = "Убирает лишнее. Швейцарский стиль может быть плотным, главное — порядок по сетке."
+en = "Removes extras. Swiss style can be dense: what matters is order along the grid."
+
+[[confused]]
+name = "brutalism"
+ru = "Тоже крупный шрифт, но порядок нарушают нарочно."
+en = "Also uses big type, but breaks order on purpose."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="poster">
+  <div class="cols" aria-hidden="true"><span data-is="grid"></span></div>
+  <p class="huge" data-is="grotesque">[[Форма|Form]]</p>
+  <p class="date">24.09</p>
+  <p class="small" data-is="flush left">[[Выставка плаката. Вход свободный. Каждый день с 10 до 19|Poster exhibition. Free entry. Daily, 10 am to 7 pm]]</p>
+</div>
+<button type="button" class="btn ghost toggle" aria-pressed="true">[[Скрыть сетку|Hide the grid]]</button>
+'''
+css = '''
+.poster {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: end;
+  min-height: 176px;
+  padding: 10px 0;
+  background: #cf1b12;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.cols span { border-left: 1px solid rgb(255 255 255 / 0.6); }
+.cols span:nth-child(odd) { background: rgb(255 255 255 / 0.12); }
+.bare .cols { visibility: hidden; }
+.poster p { position: relative; padding: 0 5px; }
+.huge { grid-column: 1 / -1; align-self: start; font-size: clamp(3.25rem, 22cqi, 8rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; }
+.date { grid-column: 1 / var(--at); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.small { grid-column: var(--at) / -1; font-size: 0.8125rem; line-height: 1.3; }
+.toggle { margin-top: 12px; }
+container-type: inline-size;
+'''
+js = '''
+const cols = demo.querySelector(".cols");
+const toggle = demo.querySelector(".toggle");
+toggle.addEventListener("click", () => {
+  const bare = demo.querySelector(".poster").classList.toggle("bare");
+  toggle.ariaPressed = !bare;
+  if (bare) kit.say(toggle, "Показать сетку", "Show the grid");
+  else kit.say(toggle, "Скрыть сетку", "Hide the grid");
+});
+return (knobs) => {
+  const lines = Array.from({ length: knobs.cols - 1 }, () => document.createElement("span"));
+  cols.replaceChildren(cols.firstElementChild, ...lines);
+  demo.style.setProperty("--cols", knobs.cols);
+  demo.style.setProperty("--at", Math.floor(knobs.cols / 3) + 1);
+};
+'''

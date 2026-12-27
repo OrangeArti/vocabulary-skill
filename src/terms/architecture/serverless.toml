@@ -1,0 +1,145 @@
+term = "Serverless"
+level = "base"
+kind = "standard"
+sources = [
+  "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+  "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+  "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+]
+
+[what]
+ru = "Вы пишете функцию, а облако запускает её по запросу и выключает без дела. Серверы есть, но следите за ними не вы."
+en = "You write a function; the cloud runs it on request and stops it when idle. Servers exist, but you do not look after them."
+
+[search]
+ru = ["запускать код без своего сервера", "функция в облаке", "платить только за запросы", "первый запрос долго думает"]
+en = ["run code without my own server", "cloud function", "pay only for requests", "first request is slow"]
+
+[[parts]]
+name = "instance"
+ru = "Запущенная копия функции. Появляется под запрос, а без дела исчезает."
+en = "A running copy of the function. It appears for a request and disappears when idle."
+
+[[parts]]
+name = "cold start"
+ru = "Запуск с нуля: облако готовит новую копию, и запрос ждёт дольше."
+en = "A start from zero: the cloud prepares a new copy and the request waits longer."
+
+[[parts]]
+name = "warm start"
+ru = "Копия ещё не выключилась и отвечает сразу."
+en = "The copy has not been stopped yet and answers at once."
+
+[[options]]
+name = "FaaS"
+ru = "Functions as a service: облако запускает отдельные функции. Например, AWS Lambda."
+en = "Functions as a service: the cloud runs single functions. AWS Lambda is an example."
+
+[[options]]
+name = "timeout"
+ru = "Сколько функция может работать. В AWS Lambda по умолчанию 3 секунды. Для долгих задач лучше очередь."
+en = "How long a function may run. 3 seconds by default in AWS Lambda. Long jobs are better sent to a queue."
+
+[[options]]
+name = "concurrency"
+ru = "Сколько копий работает одновременно. В AWS Lambda по умолчанию до 1000 на регион."
+en = "How many copies run at once. Up to 1,000 per region by default in AWS Lambda."
+
+[[options]]
+name = "provisioned"
+ru = "Копии, которые держат готовыми заранее. Cold start почти пропадает, но за них платят и без запросов."
+en = "Copies kept ready in advance. Cold starts almost vanish, but you pay for them even with no requests."
+
+[[options]]
+name = "stateless"
+ru = "Копия может исчезнуть в любой момент. Файлы и данные храните в базе или облачном хранилище."
+en = "A copy can vanish at any time. Keep files and data in a database or cloud storage."
+
+[[knobs]]
+id = "ready"
+ru = "Держать готовыми"
+en = "Keep ready"
+value = 0
+min = 0
+max = 3
+
+[prompt]
+ru = "Сделай отправку писем serverless-функцией: один HTTP-запрос запускает одну функцию. Держи готовыми копий: {ready}. Ничего не храни в памяти между запросами, timeout поставь 10 секунд, подключения к базе открывай через общий connection pool."
+en = "Make email sending a serverless function: one HTTP request starts one function. Copies to keep ready: {ready}. Store nothing in memory between requests, set the timeout to 10 seconds and reach the database through a shared connection pool."
+
+[[confused]]
+name = "Docker container"
+ru = "Упаковка приложения со всем нужным. Где и когда его запускать, решаете вы."
+en = "A package with the app and everything it needs. You decide where and when it runs."
+
+[[confused]]
+name = "static hosting"
+ru = "Раздаёт готовые файлы и ничего не вычисляет."
+en = "Hands out ready files and computes nothing."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="cloud">
+    <span class="slot" data-is="instance"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="row">
+    <button type="button" class="btn ghost" data-count="1">[[1 запрос|1 request]]</button>
+    <button type="button" class="btn ghost" data-count="6">[[Сразу 6|6 at once]]</button>
+  </div>
+  <div class="counts">
+    <p data-is="cold start"><b class="cold">0</b> × 1200 ms</p>
+    <p data-is="warm start"><b class="warm">0</b> × 100 ms</p>
+  </div>
+</div>
+'''
+css = '''
+.cloud { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.slot { display: grid; place-items: center; height: 48px; border: 2px dashed #fff; border-radius: 10px; font-size: 1.25rem; font-weight: 700; }
+.slot:is(.idle, .busy) { border-style: solid; background: #fff; color: var(--ink); }
+.slot:is(.starting, .busy) { border-color: var(--point); }
+.slot.busy { background: var(--point); }
+.note { min-height: 48px; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; white-space: nowrap; }
+.counts b { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const SIGNS = { off: "", starting: "…", busy: "ƒ", idle: "ƒ" };
+const slots = [...demo.querySelectorAll(".slot")].map((node) => ({ node, state: "off" }));
+const note = demo.querySelector(".note");
+const count = (name) => demo.querySelector("." + name).textContent++;
+let ready = 0;
+const set = (slot, state) => {
+  clearTimeout(slot.timer);
+  if (state === "idle" && slots.indexOf(slot) >= ready) slot.timer = setTimeout(() => set(slot, "off"), 6000);
+  slot.state = state;
+  slot.node.className = "slot " + state;
+  slot.node.textContent = SIGNS[state];
+  const running = slots.filter((other) => other.state !== "off").length;
+  if (running) kit.say(note, "Запущено копий: " + running, "Copies running: " + running);
+  else kit.say(note, "Ничего не запущено, платить не за что", "Nothing is running, nothing to pay for");
+};
+const serve = async () => {
+  let slot = slots.find((other) => other.state === "idle");
+  count(slot ? "warm" : "cold");
+  if (!slot) {
+    slot = slots.find((other) => other.state === "off");
+    set(slot, "starting");
+    await kit.wait(1200);
+  }
+  set(slot, "busy");
+  await kit.wait(500);
+  set(slot, "idle");
+};
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => {
+  const free = slots.filter((slot) => ["off", "idle"].includes(slot.state)).length;
+  for (let i = 0; i < Math.min(button.dataset.count, free); i++) serve();
+});
+return (knobs) => {
+  ready = knobs.ready;
+  slots.forEach((slot, index) => {
+    if (slot.state === "idle" || slot.state === "off") set(slot, index < ready ? "idle" : slot.state);
+  });
+};
+'''

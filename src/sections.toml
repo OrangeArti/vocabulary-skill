@@ -1,0 +1,64 @@
+# Порядок здесь — порядок в меню. Папка в src/terms называется так же, как id подраздела.
+
+[[sections]]
+id = "visual"
+ru = "Фронтенд: видимое"
+en = "Frontend: visible"
+groups = [
+  { id = "layout", ru = "Раскладка", en = "Layout" },
+  { id = "page-parts", ru = "Части страницы", en = "Page parts" },
+  { id = "surface", ru = "Форма и поверхность", en = "Shape and surface" },
+  { id = "controls", ru = "Элементы управления", en = "Controls" },
+  { id = "navigation", ru = "Навигация", en = "Navigation" },
+  { id = "layers", ru = "Слои поверх страницы", en = "Layers over the page" },
+  { id = "data-display", ru = "Показ данных", en = "Showing data" },
+  { id = "states", ru = "Состояния", en = "States" },
+  { id = "text", ru = "Текст", en = "Text" },
+  { id = "motion", ru = "Движение", en = "Motion" },
+  { id = "units", ru = "Единицы измерения", en = "Units" },
+]
+
+[[sections]]
+id = "logic"
+ru = "Фронтенд: невидимое"
+en = "Frontend: behind the scenes"
+groups = [
+  { id = "rendering", ru = "Как браузер рисует страницу", en = "How the browser draws a page" },
+  { id = "page-assembly", ru = "Где собирается страница", en = "Where a page is built" },
+  { id = "state-and-data", ru = "Состояние и данные", en = "State and data" },
+  { id = "network", ru = "Связь с сервером", en = "Talking to the server" },
+  { id = "web-performance", ru = "Скорость", en = "Speed" },
+  { id = "browser-storage", ru = "Хранение в браузере", en = "Storage in the browser" },
+  { id = "accessibility", ru = "Доступность", en = "Accessibility" },
+  { id = "dev-tools", ru = "Инструменты разработки", en = "Development tools" },
+]
+
+[[sections]]
+id = "backend"
+ru = "Бэкенд"
+en = "Backend"
+groups = [
+  { id = "api-basics", ru = "Как программы общаются: API", en = "How programs talk: API" },
+  { id = "databases", ru = "Где хранятся данные: базы", en = "Where data lives: databases" },
+  { id = "access", ru = "Кто это и что ему можно: вход и права", en = "Who is it and what is allowed: access" },
+  { id = "security", ru = "Как не взломают: безопасность", en = "How to stay safe: security" },
+  { id = "background-jobs", ru = "Что делать потом: фоновые задачи", en = "What to do later: background jobs" },
+  { id = "scaling-load", ru = "Как выдержать нагрузку", en = "How to handle load" },
+  { id = "architecture", ru = "Из чего состоит система: архитектура", en = "What the system is made of: architecture" },
+  { id = "deployment", ru = "Где это работает: запуск", en = "Where it runs: deployment" },
+  { id = "monitoring", ru = "Как узнать, что сломалось: наблюдение", en = "How to know it broke: monitoring" },
+]
+
+[[sections]]
+id = "design"
+ru = "Дизайн"
+en = "Design"
+groups = [
+  { id = "color", ru = "Цвет", en = "Color" },
+  { id = "proportions", ru = "Пропорции и отступы", en = "Proportions and spacing" },
+  { id = "typography", ru = "Типографика", en = "Typography" },
+  { id = "optics", ru = "Оптические поправки", en = "Optical corrections" },
+  { id = "perception", ru = "Восприятие и UX", en = "Perception and UX" },
+  { id = "design-systems", ru = "Дизайн-системы", en = "Design systems" },
+  { id = "styles", ru = "Стили", en = "Styles" },
+]

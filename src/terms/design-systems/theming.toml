@@ -1,0 +1,122 @@
+term = "Theming"
+level = "base"
+kind = "standard"
+aliases = ["themes"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark",
+]
+
+[what]
+ru = "Возможность сменить весь вид сразу: светлый, тёмный, под бренд клиента. Меняются значения, а разметка остаётся."
+en = "Switching the whole look at once: light, dark or a client’s brand. The values change, the markup stays."
+
+[search]
+ru = ["тёмная тема", "переключатель темы", "ночной режим", "перекрасить сайт под другой бренд"]
+en = ["dark mode", "theme switcher", "night mode", "restyle the app for another brand"]
+
+[[parts]]
+name = "surface"
+side = "above"
+ru = "Цвет поверхности. В тёмной теме это чаще тёмно-серый или синий, а не чистый чёрный."
+en = "The surface color. In a dark theme it is more often dark gray or blue than pure black."
+
+[[parts]]
+name = "accent"
+side = "above"
+ru = "Акцент. На тёмном фоне его обычно делают светлее, иначе он теряется."
+en = "The accent. On a dark background it is usually made lighter, or it gets lost."
+
+[[parts]]
+name = "theme switch"
+side = "below"
+ru = "Переключатель. Выбор запоминают, чтобы не спрашивать снова."
+en = "The switch. The choice is remembered so nobody has to pick again."
+
+[[options]]
+name = "system"
+ru = "Следует настройке устройства. В CSS её читает `prefers-color-scheme`."
+en = "Follows the device setting. CSS reads it with `prefers-color-scheme`."
+
+[[options]]
+name = "data-theme"
+ru = "Атрибут на `<html>`, который включает нужный набор переменных. Имя — привычка, а не стандарт."
+en = "An attribute on `<html>` that turns on the right set of variables. The name is a habit, not a standard."
+
+[[options]]
+name = "color-scheme"
+ru = "Свойство CSS. Сообщает браузеру тему, чтобы полосы прокрутки и поля тоже стали тёмными."
+en = "A CSS property. Tells the browser the theme so scrollbars and fields turn dark too."
+
+[[options]]
+name = "light-dark()"
+ru = "Функция CSS: два цвета сразу, браузер берёт нужный."
+en = "A CSS function: two colors at once, the browser takes the right one."
+
+[[options]]
+name = "brand theme"
+ru = "Те же компоненты в цветах другого бренда. Нужна, когда продукт продают под чужим именем."
+en = "The same components in another brand’s colors. Needed when a product is sold under other names."
+
+[prompt]
+ru = "Добавь темы light, dark и system. Цвета держи в CSS-переменных, тему — в data-theme на html, выбор сохраняй. Поставь color-scheme и примени тему до первой отрисовки, чтобы страница не мигала. Проверь контраст в обеих темах."
+en = "Add light, dark and system themes. Keep colors in CSS variables, the theme in data-theme on html, and save the choice. Set color-scheme and apply the theme before the first paint so the page does not flash. Check contrast in both themes."
+
+[[confused]]
+name = "color inversion"
+ru = "Простая замена цветов на обратные. Портит фотографии, тени и акценты."
+en = "Simply flipping the colors. It ruins photos, shadows and accents."
+
+[[confused]]
+name = "template"
+ru = "Готовый макет сайта. В WordPress слово theme значит именно это."
+en = "A ready-made site layout. In WordPress that is what the word theme means."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="app" data-is="surface">
+    <div>
+      <b>[[Доброе утро|Good morning]]</b>
+      <p>[[3 новых письма|3 new emails]]</p>
+      <code></code>
+    </div>
+    <span class="go" data-is="accent">[[Читать|Read]]</span>
+  </div>
+  <div class="switch" data-is="theme switch">
+    <button type="button" value="light">[[День|Light]]</button>
+    <button type="button" value="dark">[[Ночь|Dark]]</button>
+    <button type="button" value="system">[[Система|System]]</button>
+  </div>
+</div>
+'''
+css = '''
+.app { --bg: #ffffff; --fg: #16203a; --main: #1d3fbb; --on-main: #ffffff; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 20px 16px; border-radius: 12px; background: var(--bg); color: var(--fg); }
+.app.dark { --bg: #141b2d; --fg: #eef2ff; --main: #9db8ff; --on-main: #101626; }
+.app b { font-size: 1.125rem; }
+code { display: inline-block; margin-top: 12px; background: none; font-size: 0.875rem; }
+.go { flex: none; padding: 8px 12px; border-radius: 8px; background: var(--main); color: var(--on-main); font-weight: 600; }
+.switch { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 10px; background: #fff; }
+.switch button { min-height: 32px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--ink); font-weight: 600; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .app, .go { transition: background 0.25s, color 0.25s; } }
+'''
+js = '''
+const app = demo.querySelector(".app");
+const buttons = [...demo.querySelectorAll("button")];
+const night = matchMedia("(prefers-color-scheme: dark)");
+let theme = "light";
+function draw() {
+  const dark = theme === "dark" || (theme === "system" && night.matches);
+  app.classList.toggle("dark", dark);
+  app.querySelector("code").textContent = dark ? "--surface: #141b2d" : "--surface: #ffffff";
+  for (const button of buttons) button.setAttribute("aria-pressed", button.value === theme);
+}
+for (const button of buttons) button.addEventListener("click", () => {
+  theme = button.value;
+  draw();
+});
+night.addEventListener("change", draw);
+draw();
+'''

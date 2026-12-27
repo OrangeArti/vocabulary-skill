@@ -1,0 +1,137 @@
+term = "Claymorphism"
+level = "advanced"
+kind = "trend"
+aliases = ["clay UI"]
+sources = [
+  "https://www.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend/",
+  "https://hype4.academy/articles/design/claymorphism-in-user-interfaces",
+]
+
+[what]
+ru = "Стиль, где кнопки и карточки пухлые, как из пластилина: круглые, пастельные, с тенями внутри."
+en = "A style where buttons and cards look puffy, like modeling clay: round, pastel, with shadows on the inside."
+
+[search]
+ru = ["кнопки как из пластилина", "пухлые надутые карточки", "мягкий детский 3D стиль"]
+en = ["puffy buttons", "looks like clay", "inflated soft 3D shapes"]
+
+[[parts]]
+name = "puffy shape"
+ru = "Сильно скруглённая фигура любого цвета. С фоном совпадать не должна."
+en = "A heavily rounded shape in any color. It does not have to match the background."
+
+[[parts]]
+name = "inner shadows"
+ru = "Две тени внутри: светлая сверху слева, тёмная снизу справа. Они и дают объём."
+en = "Two shadows inside: light at the top left, dark at the bottom right. They create the volume."
+
+[[parts]]
+name = "outer shadow"
+ru = "Одна большая мягкая тень снаружи. Фигура парит над фоном."
+en = "One large soft shadow outside. The shape floats above the background."
+
+[[options]]
+name = "inner depth"
+ru = "Сдвиг внутренних теней в px. Чем больше, тем пухлее."
+en = "How far the inner shadows move, in px. More means puffier."
+
+[[options]]
+name = "radius"
+ru = "Скругление, часто от `24px` до `50px`."
+en = "Rounding, often `24px` to `50px`."
+
+[[options]]
+name = "squish"
+ru = "При нажатии фигура чуть сплющивается, как мягкая."
+en = "On press the shape flattens a little, as if soft."
+
+[[options]]
+name = "best for"
+ru = "Детские и учебные приложения, игры, заметные кнопки на спокойной странице."
+en = "Apps for children and learning, games, standout buttons on a calm page."
+
+[[options]]
+name = "risk"
+ru = "Выглядит по-детски. Автор термина советует спокойный шрифт и хороший контраст."
+en = "It looks childish. The person who coined the term advises simple type and good contrast."
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Radius"
+unit = "px"
+value = 30
+min = 4
+max = 44
+
+[[knobs]]
+id = "depth"
+ru = "Внутренняя тень"
+en = "Inner shadow"
+unit = "px"
+value = 8
+min = 0
+max = 16
+
+[prompt]
+ru = "Сделай карточку выбора настроения в стиле claymorphism: радиус {radius} px, две inner shadows по {depth} px, светлая сверху слева и тёмная снизу справа, одна мягкая внешняя тень, пастельные цвета. При нажатии кнопка слегка сплющивается."
+en = "Make a mood picker card in a claymorphism style: radius {radius} px, two inner shadows of {depth} px, light at the top left and dark at the bottom right, one soft outer shadow, pastel colors. A pressed button squishes slightly."
+
+[[confused]]
+name = "neumorphism"
+ru = "Фигуры одного цвета с фоном, тени снаружи. У clay цвет любой, а тени внутри."
+en = "Shapes share the background color and shadows sit outside. Clay can be any color with shadows inside."
+
+[[confused]]
+name = "3D illustration"
+ru = "Готовая объёмная картинка. Clay делают обычным CSS, тенями."
+en = "A ready-made 3D picture. Clay is done in plain CSS with shadows."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sky">
+  <div class="clay" data-is="puffy shape">
+    <p class="big" role="status">[[Как настроение?|How do you feel?]]</p>
+    <div class="faces">
+      <button type="button" class="clay" data-is="inner shadows" style="--c: #ffd37a; --s: 190 110 0" data-ru="Отлично!" data-en="Great!"><span class="hidden">[[Отлично|Great]]</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14v4M27 14v4M11 24q9 10 18 0"/></svg></button>
+      <button type="button" class="clay" style="--c: #a9e5c3; --s: 20 120 70" data-ru="Нормально" data-en="All right"><span class="hidden">[[Нормально|All right]]</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14v4M27 14v4M12 27h16"/></svg></button>
+      <button type="button" class="clay" style="--c: #ffb3c1; --s: 180 40 70" data-ru="Так себе" data-en="So-so"><span class="hidden">[[Так себе|So-so]]</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14v4M27 14v4M11 29q9-9 18 0"/></svg></button>
+    </div>
+    <span class="below" data-is="outer shadow"></span>
+  </div>
+</div>
+'''
+css = '''
+.sky { padding: 20px 20px 36px; border-radius: 20px; background: #dcd6ff; color: #2d2356; }
+.clay {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--c, #f3efff);
+  box-shadow:
+    inset var(--depth) var(--depth) calc(var(--depth) * 1.5) rgb(255 255 255 / 0.75),
+    inset calc(-1 * var(--depth)) calc(-1 * var(--depth)) calc(var(--depth) * 1.5) rgb(var(--s, 90 60 200) / 0.3),
+    0 14px 22px rgb(60 40 140 / 0.3);
+}
+.sky > .clay { padding: 20px; text-align: center; }
+.big { margin-bottom: 12px; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.faces { display: flex; justify-content: center; gap: 14px; }
+button { flex: 0 1 60px; aspect-ratio: 1; padding: 0; box-shadow: inset calc(var(--depth) * 0.6) calc(var(--depth) * 0.6) var(--depth) rgb(255 255 255 / 0.8), inset calc(var(--depth) * -0.6) calc(var(--depth) * -0.6) var(--depth) rgb(var(--s) / 0.35), 0 6px 10px rgb(60 40 140 / 0.25); }
+button:active { scale: 1.08 0.88; }
+svg { display: block; width: 40px; max-width: 100%; margin: auto; fill: none; stroke: #2d2356; stroke-width: 3.5; stroke-linecap: round; }
+.below { position: absolute; left: 20%; right: 20%; bottom: -16px; height: 14px; pointer-events: none; }
+'''
+js = '''
+const text = demo.querySelector(".big");
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    kit.say(text, button.dataset.ru, button.dataset.en);
+    if (!kit.calm.matches) button.animate([{ scale: "1.12 0.84" }, { scale: "0.95 1.07" }, { scale: "1 1" }], 350);
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--radius", knobs.radius + "px");
+  demo.style.setProperty("--depth", knobs.depth + "px");
+};
+'''

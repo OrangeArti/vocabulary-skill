@@ -1,0 +1,124 @@
+term = "ARIA"
+level = "advanced"
+kind = "standard"
+aliases = ["WAI-ARIA", "ARIA attributes"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
+  "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
+]
+
+[what]
+ru = "Атрибуты в HTML, которые объясняют скринридеру то, что видно только глазами: как называется иконка, открыто ли меню."
+en = "HTML attributes that tell a screen reader what only the eyes can see: what an icon is called, whether a menu is open."
+
+[search]
+ru = ["подписать кнопку без текста", "скринридер не понимает иконку", "невидимое название для кнопки", "атрибуты доступности"]
+en = ["name a button that has no text", "screen reader does not understand the icon", "accessibility attributes"]
+
+[[parts]]
+name = "aria-label"
+ru = "Название для скринридера. Нужно, когда на кнопке только иконка."
+en = "A name for the screen reader. Needed when a button has only an icon."
+
+[[parts]]
+name = "aria-expanded"
+side = "above"
+ru = "Состояние: `true` — раскрыто, `false` — свёрнуто. Меняет его ваш скрипт."
+en = "A state: `true` means open, `false` means closed. Your script has to update it."
+
+[[parts]]
+name = "announcement"
+ru = "Что услышит человек со скринридером."
+en = "What a person with a screen reader hears."
+
+[[options]]
+name = "role"
+ru = "Чем является элемент: `role=\"tab\"`, `role=\"dialog\"`. Поведение придётся написать самим."
+en = "What the element is: `role=\"tab\"`, `role=\"dialog\"`. The behavior is up to you to write."
+
+[[options]]
+name = "aria-hidden"
+ru = "`true` прячет элемент от скринридера. Подходит для украшений."
+en = "`true` hides an element from screen readers. Good for decoration."
+
+[[options]]
+name = "aria-live"
+ru = "Скринридер сам прочтёт новый текст. `polite` — когда освободится, `assertive` — сразу."
+en = "The screen reader reads new text on its own. `polite` waits for a pause, `assertive` interrupts."
+
+[[options]]
+name = "aria-describedby"
+ru = "Связывает поле с пояснением или текстом ошибки по id."
+en = "Links a field to its hint or error text by id."
+
+[[options]]
+name = "aria-current"
+ru = "Отмечает текущий пункт: `aria-current=\"page\"` в меню."
+en = "Marks the current item: `aria-current=\"page\"` in a menu."
+
+[prompt]
+ru = "Добавь кнопкам-иконкам aria-label, а кнопке меню — aria-expanded, и меняй его при открытии. Там, где есть подходящий HTML-тег, используй его вместо role."
+en = "Add aria-label to icon buttons and aria-expanded to the menu button, and update it when the menu opens. Where a suitable HTML tag exists, use it instead of role."
+[[confused]]
+name = "semantic HTML"
+ru = "Обычные теги со смыслом. Первое правило ARIA: если есть готовый тег, берите его."
+en = "Regular tags with meaning. The first rule of ARIA: if a native tag exists, use it."
+
+[[confused]]
+name = "alt"
+ru = "Описание картинки. Это обычный атрибут `<img>`, не ARIA."
+en = "The description of an image. It is a plain `<img>` attribute, not ARIA."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel code">
+    <span class="attr" data-is="aria-label">aria-label="[[Меню|Menu]]"</span>
+    <span class="attr" data-is="aria-expanded">aria-expanded="<b>false</b>"</span>
+  </div>
+  <div class="row bar">
+    <button type="button" class="btn ghost icon" aria-expanded="false">
+      <span class="hidden own">[[Меню|Menu]]</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <span class="items">[[Главная, цены|Home, prices]]</span>
+    <label><input type="checkbox" checked> aria-label</label>
+  </div>
+  <div class="panel voice" data-is="announcement">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13.5 7a4 4 0 0 1 0 6M16 4.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <p role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.icon { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; }
+.items { flex: 1; font-weight: 600; line-height: 1.2; visibility: hidden; }
+.open .items { visibility: visible; }
+.code { display: grid; gap: 2px; padding: 8px 16px; }
+.attr { justify-self: start; border-radius: 4px; }
+.attr + .attr { justify-self: end; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.off { color: var(--muted); text-decoration: line-through; }
+.voice { display: flex; align-items: center; gap: 12px; padding: 8px 16px; font-weight: 700; }
+.voice svg { flex: none; }
+'''
+js = '''
+const icon = demo.querySelector(".icon");
+const hidden = demo.querySelector(".own");
+const named = demo.querySelector("input");
+const voice = demo.querySelector("[role=status]");
+let open = false;
+const draw = () => {
+  hidden.hidden = !named.checked;
+  demo.querySelector(".attr").classList.toggle("off", !named.checked);
+  demo.querySelector(".bar").classList.toggle("open", open);
+  icon.setAttribute("aria-expanded", open);
+  demo.querySelector(".attr b").textContent = open;
+  const [ru, en] = named.checked ? ["Меню, кнопка", "Menu, button"] : ["Кнопка", "Button"];
+  kit.say(voice, "«" + ru + (open ? ", развёрнуто»" : ", свёрнуто»"), "“" + en + (open ? ", expanded”" : ", collapsed”"));
+};
+icon.addEventListener("click", () => { open = !open; draw(); });
+named.addEventListener("input", draw);
+draw();
+'''

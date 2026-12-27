@@ -1,0 +1,137 @@
+term = "Fitts’s law"
+level = "base"
+kind = "standard"
+aliases = ["Fitts' law"]
+sources = [
+  "https://www.nngroup.com/articles/fitts-law/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+  "https://developer.apple.com/design/human-interface-guidelines/buttons",
+]
+
+[what]
+ru = "Чем крупнее цель и чем она ближе, тем быстрее в неё попасть. Поэтому главные кнопки делают большими и ставят под рукой."
+en = "The larger and closer a target is, the faster you hit it. That is why main buttons are large and near at hand."
+
+[search]
+ru = ["трудно попасть в кнопку", "слишком мелкая кнопка", "кнопка далеко, неудобно тянуться", "на большую кнопку легче нажать", "закон Фиттса"]
+en = ["button is hard to hit", "tiny tap target", "button too far away"]
+
+[[parts]]
+name = "distance"
+side = "above"
+ru = "Расстояние до цели. Дальше — дольше, но не прямо пропорционально: вдвое дальше не значит вдвое дольше."
+en = "The distance to the target. Farther takes longer, but not in proportion: twice as far is not twice as long."
+
+[[parts]]
+name = "target"
+ru = "Цель. Важен её размер вдоль движения руки."
+en = "The target. What matters is its size along the movement."
+
+[[parts]]
+name = "difficulty"
+side = "below"
+ru = "Насколько трудно попасть. Считают по расстоянию и размеру: `log2(2D / W)`."
+en = "How hard it is to hit. Calculated from distance and size: `log2(2D / W)`."
+
+[[options]]
+name = "24 × 24 px"
+ru = "Наименьшая цель по WCAG 2.2, уровень AA. Меньше можно, если вокруг достаточно места."
+en = "The smallest target in WCAG 2.2, level AA. Smaller is allowed with enough space around."
+
+[[options]]
+name = "44 × 44 pt"
+ru = "Область нажатия, которую Apple советует для кнопок."
+en = "The hit area Apple recommends for buttons."
+
+[[options]]
+name = "48 × 48 dp"
+ru = "Рекомендация Google для Android."
+en = "Google’s recommendation for Android."
+
+[[options]]
+name = "screen edge"
+ru = "Край экрана останавливает курсор, промахнуться дальше нельзя. С мышью такие цели — одни из самых быстрых."
+en = "The edge stops the cursor, so you cannot overshoot. With a mouse these targets are among the fastest."
+
+[[options]]
+name = "hit area"
+ru = "Нажиматься может больше, чем видно: к значку 16 px добавляют padding."
+en = "More can react than you see: a 16 px icon gets extra padding."
+
+[[knobs]]
+id = "size"
+ru = "Размер цели"
+en = "Target size"
+unit = "px"
+value = 44
+min = 10
+max = 72
+
+[[knobs]]
+id = "distance"
+ru = "Расстояние"
+en = "Distance"
+unit = "px"
+value = 90
+min = 8
+max = 110
+
+[prompt]
+ru = "Кнопку сохранения сделай не меньше {size} px в высоту и поставь не дальше {distance} px от последнего поля. Опасное действие, например удаление, отодвинь от неё."
+en = "Make the save button at least {size} px tall and place it within {distance} px of the last field. Keep dangerous actions such as delete away from it."
+
+[[confused]]
+name = "Hick’s law"
+ru = "Про время на выбор, а не на движение руки."
+en = "About the time to choose, not the time to move."
+
+[[confused]]
+name = "touch target"
+ru = "Сама область нажатия. Закон Фиттса объясняет, почему её размер важен."
+en = "The tappable area itself. Fitts’s law explains why its size matters."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="track">
+    <button type="button" class="btn ghost start">[[Старт|Start]]</button>
+    <span class="path" data-is="distance"></span>
+    <button type="button" class="target" data-is="target"><span class="hidden">[[Цель|Target]]</span></button>
+  </div>
+  <p class="note" role="status">[[Нажмите «Старт», потом цель|Press Start, then the target]]</p>
+  <span class="bar" data-is="difficulty"><span></span></span>
+</div>
+'''
+css = '''
+.track { display: flex; align-items: center; justify-content: center; height: 84px; }
+.start { width: 58px; min-height: 44px; padding: 0; font-size: 0.875rem; }
+.path { flex: none; width: var(--distance); height: 12px; background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat; }
+.target { flex: none; width: var(--size); height: var(--size); padding: 0; border: 0; border-radius: 50%; background: #fff; }
+.go .target { background: var(--point); }
+.bar { height: 12px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.bar span { display: block; width: var(--hard); height: 100%; background: #fff; }
+.note { text-align: center; }
+'''
+js = '''
+const track = demo.querySelector(".track");
+const note = demo.querySelector(".note");
+let started = 0;
+demo.querySelector(".start").addEventListener("click", () => {
+  started = performance.now();
+  track.classList.add("go");
+  kit.say(note, "Теперь цель", "Now the target");
+});
+demo.querySelector(".target").addEventListener("click", () => {
+  if (!started) return kit.say(note, "Сначала «Старт»", "Press Start first");
+  const time = Math.round(performance.now() - started);
+  started = 0;
+  track.classList.remove("go");
+  kit.say(note, `Вы попали за ${time} мс`, `You hit it in ${time} ms`);
+});
+return ({ size, distance }) => {
+  demo.style.setProperty("--size", size + "px");
+  demo.style.setProperty("--distance", distance + "px");
+  const bits = Math.log2((2 * (29 + distance + size / 2)) / size);
+  demo.style.setProperty("--hard", (bits / 5) * 100 + "%");
+};
+'''

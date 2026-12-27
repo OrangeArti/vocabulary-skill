@@ -1,0 +1,100 @@
+term = "ORM"
+level = "base"
+kind = "standard"
+aliases = ["object-relational mapping", "object-relational mapper"]
+sources = [
+  "https://docs.djangoproject.com/en/stable/topics/db/queries/",
+  "https://guides.rubyonrails.org/active_record_basics.html",
+]
+
+[what]
+ru = "Библиотека-переводчик: вы пишете обычный код, а она составляет запрос к базе и возвращает готовые объекты."
+en = "A translator library: you write ordinary code, it builds the database query and gives back ready objects."
+
+[search]
+ru = ["работать с базой без SQL", "Prisma", "Django модели", "код вместо запросов к базе"]
+en = ["use a database without writing SQL", "Prisma", "Django models", "code instead of queries"]
+
+[[parts]]
+name = "model"
+ru = "Описание таблицы в коде. `Order` — таблица заказов, один объект — одна её строка."
+en = "A table described in code. `Order` is the orders table, and one object is one of its rows."
+
+[[parts]]
+name = "generated SQL"
+ru = "Запрос, который ORM составила и отправила базе."
+en = "The query the ORM built and sent to the database."
+
+[[options]]
+name = "relation"
+ru = "Связь между models: `order.customer` сразу даёт клиента."
+en = "A link between models: `order.customer` gives you the customer."
+
+[[options]]
+name = "lazy loading"
+ru = "Связанные данные загружаются, только когда к ним обратились. Удобно, но легко получить N+1."
+en = "Linked data loads only when you touch it. Convenient, but it easily leads to N+1."
+
+[[options]]
+name = "eager loading"
+ru = "Связанные данные загружаются заранее вместе с основными."
+en = "Linked data is loaded in advance with the main records."
+
+[[options]]
+name = "raw SQL"
+ru = "Запрос, написанный руками, когда нужный через ORM не выразить."
+en = "A query written by hand when the ORM cannot express what you need."
+
+[[options]]
+name = "query log"
+ru = "Список запросов, которые ушли в базу. По нему видно, что ORM делает на самом деле."
+en = "A list of queries sent to the database. It shows what the ORM really does."
+
+[prompt]
+ru = "Опиши таблицы `orders` и `customers` моделями ORM, которая уже есть в проекте. Покажи SQL, который получается для списка заказов, и проверь, что в нём есть LIMIT. Raw SQL — только с параметрами, без склейки строк."
+en = "Describe the `orders` and `customers` tables as models of the ORM the project already uses. Show the SQL generated for the order list and check that it has a LIMIT. Raw SQL only with parameters, never by joining strings."
+
+[[confused]]
+name = "database driver"
+ru = "Просто передаёт базе готовый SQL. ORM работает поверх него и пишет SQL за вас."
+en = "Just passes ready SQL to the database. An ORM works on top of it and writes the SQL for you."
+
+[[confused]]
+name = "query builder"
+ru = "Тоже собирает SQL из кода, но возвращает строки таблицы как есть, а не объекты models."
+en = "Also builds SQL from code, but returns plain rows rather than model objects."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel code"><b data-is="model">Order</b><span class="chain"></span></div>
+  <label><input type="checkbox" checked> [[Только оплаченные|Paid only]]</label>
+  <label><input type="checkbox"> [[Сначала новые|Newest first]]</label>
+  <label><input type="checkbox" checked> [[Не больше 10|No more than 10]]</label>
+  <div class="panel" data-is="generated SQL" role="status"></div>
+</div>
+'''
+css = '''
+.panel { padding: 8px 12px; }
+.code { min-height: 88px; }
+[data-is="model"] { display: inline-block; padding-top: 5px; }
+.chain span { display: block; margin-left: 16px; }
+[data-is="generated SQL"] { min-height: 64px; }
+label { display: flex; align-items: center; gap: 8px; width: fit-content; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const pieces = [
+  [".where(paid: true)", " WHERE paid = true"],
+  [".order(date: :desc)", " ORDER BY date DESC"],
+  [".limit(10)", " LIMIT 10"],
+];
+const boxes = [...demo.querySelectorAll("input")];
+const draw = () => {
+  const chosen = pieces.filter((_, index) => boxes[index].checked);
+  demo.querySelector(".chain").replaceChildren(...(chosen.length ? chosen : [[".all"]]).map(([code]) => Object.assign(document.createElement("span"), { textContent: code })));
+  demo.querySelector('[data-is="generated SQL"]').textContent = "SELECT * FROM orders" + chosen.map(([, sql]) => sql).join("");
+};
+for (const box of boxes) box.addEventListener("input", draw);
+draw();
+'''

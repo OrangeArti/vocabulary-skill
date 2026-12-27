@@ -1,0 +1,147 @@
+term = "Sidebar"
+level = "base"
+kind = "standard"
+aliases = ["side navigation", "side nav", "side menu"]
+sources = [
+  "https://ui.shadcn.com/docs/components/sidebar",
+  "https://designsystem.digital.gov/components/side-navigation/",
+]
+
+[what]
+ru = "Столбец сбоку, обычно с меню разделов. Остаётся на месте, пока рядом меняется содержимое."
+en = "A column on the side, usually with a menu of sections. It stays put while the content next to it changes."
+
+[search]
+ru = ["боковое меню", "меню слева", "боковая панель", "свернуть меню до иконок"]
+en = ["menu on the left", "side panel with sections", "collapse menu to icons"]
+
+[[parts]]
+name = "toggle"
+ru = "Кнопка, которая сворачивает и разворачивает панель."
+en = "The button that collapses and expands the panel."
+
+[[parts]]
+name = "active item"
+side = "below"
+ru = "Открытый сейчас раздел."
+en = "The section that is open now."
+
+[[parts]]
+name = "nav item"
+ru = "Пункт меню: иконка и название раздела."
+en = "A menu entry: an icon and the section name."
+
+[[parts]]
+name = "content"
+side = "above"
+ru = "Основная часть экрана. Меняется, когда выбирают другой пункт."
+en = "The main part of the screen. It changes when another item is picked."
+
+[[options]]
+name = "width"
+ru = "Ширина в развёрнутом виде. Часто от 240 до 280 px, в shadcn/ui — `16rem`, то есть 256 px."
+en = "Expanded width. Often 240 to 280 px; shadcn/ui uses `16rem`, which is 256 px."
+
+[[options]]
+name = "icon rail"
+ru = "Свёрнутый вид: узкая полоска, где остались только иконки."
+en = "The collapsed look: a narrow strip with icons only."
+
+[[options]]
+name = "offcanvas"
+ru = "Панель полностью уезжает за край. Так обычно делают на телефоне."
+en = "The panel slides fully off the edge. Common on phones."
+
+[[options]]
+name = "sections"
+ru = "Группы пунктов с заголовками, когда меню длинное."
+en = "Groups of items with headings, for long menus."
+
+[[options]]
+name = "nested items"
+ru = "Вложенные пункты. Дизайн-система США советует не больше трёх уровней."
+en = "Items inside items. The US design system advises three levels at most."
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "px"
+value = 256
+min = 200
+max = 320
+step = 8
+
+[prompt]
+ru = "Добавь слева sidebar шириной {width} px с разделами: иконка и название. Активный пункт выдели. Кнопка toggle сворачивает его до icon rail, выбор запоминается. На телефоне sidebar открывается как drawer."
+en = "Add a {width} px sidebar on the left with sections: an icon and a name. Highlight the active item. A toggle button collapses it to an icon rail and the choice is remembered. On phones the sidebar opens as a drawer."
+
+[[confused]]
+name = "drawer"
+ru = "Выезжает поверх страницы и закрывается. Sidebar стоит рядом с содержимым постоянно."
+en = "Slides over the page and closes. A sidebar stays next to the content all the time."
+
+[[confused]]
+name = "navbar"
+ru = "Меню полосой сверху. Туда помещается меньше разделов."
+en = "A menu in a strip at the top. Fewer sections fit there."
+
+[demo]
+html = '''
+<div class="app">
+  <div class="side" role="navigation" aria-label="Sidebar">
+    <button type="button" class="item go" data-is="nav item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>
+      <span class="word">[[Чаты|Chats]]</span>
+    </button>
+    <button type="button" class="item go" data-is="nav item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>
+      <span class="word">[[Файлы|Files]]</span>
+    </button>
+    <button type="button" class="item go" data-is="active item" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 6L20 6"/></svg>
+      <span class="word">[[Задачи|Tasks]]</span>
+    </button>
+  </div>
+  <div class="body" data-is="content">
+    <button type="button" class="item toggle" data-is="toggle" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      <span class="hidden">[[Меню|Menu]]</span>
+    </button>
+    <b class="now" role="status">[[Задачи|Tasks]]</b>
+    <span class="line"></span><span class="line"></span><span class="pic"></span>
+  </div>
+</div>
+'''
+css = '''
+.app { display: flex; height: 184px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.side { flex: none; display: grid; align-content: start; gap: 4px; width: var(--w); padding: 8px; background: var(--surface); border-right: 1px solid var(--border); transition: width 0.2s; }
+.side.small { width: 52px; }
+.item { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: none; overflow: hidden; }
+.toggle { width: 36px; margin: -4px 0 -8px -8px; }
+.item[aria-current] { background: var(--visual); color: #fff; font-weight: 600; }
+.small .word { opacity: 0; }
+svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.body { flex: 1; min-width: 0; display: grid; align-content: start; gap: 12px; padding: 16px; }
+.pic { height: 52px; }
+@media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+'''
+js = '''
+const side = demo.querySelector(".side");
+const toggle = demo.querySelector(".toggle");
+const items = [...demo.querySelectorAll(".go")];
+toggle.addEventListener("click", () => {
+  toggle.setAttribute("aria-expanded", !side.classList.toggle("small"));
+});
+for (const item of items) item.addEventListener("click", () => {
+  for (const other of items) {
+    other.removeAttribute("aria-current");
+    other.dataset.is = "nav item";
+  }
+  item.setAttribute("aria-current", "page");
+  item.dataset.is = "active item";
+  demo.querySelector(".now").replaceChildren(...item.querySelector(".word").cloneNode(true).childNodes);
+});
+// Окно в примере уменьшено вдвое
+return (knobs) => demo.style.setProperty("--w", knobs.width / 2 + "px");
+'''

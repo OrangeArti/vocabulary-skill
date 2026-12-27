@@ -1,0 +1,147 @@
+term = "Column grid"
+level = "base"
+kind = "standard"
+aliases = ["layout grid", "12-column grid"]
+sources = [
+  "https://www.nngroup.com/articles/using-grids-in-interface-designs/",
+  "https://designsystem.digital.gov/utilities/layout-grid/",
+  "https://m2.material.io/design/layout/responsive-layout-grid.html",
+]
+
+[what]
+ru = "Невидимые вертикальные колонки, по которым ровняют всё на странице. Блоки занимают целое число колонок."
+en = "Invisible vertical columns that everything on the page lines up with. Blocks take a whole number of columns."
+
+[search]
+ru = ["сетка из 12 колонок", "выровнять блоки по колонкам", "разметка страницы по колонкам", "блоки стоят неровно"]
+en = ["12 column layout", "line up blocks on a page", "page columns"]
+
+[[parts]]
+name = "column"
+side = "above"
+ru = "Колонка. Её ширина подстраивается под экран."
+en = "A column. Its width adapts to the screen."
+
+[[parts]]
+name = "gutter"
+side = "above"
+ru = "Промежуток между колонками. В нём ничего не ставят."
+en = "The space between columns. Nothing is placed there."
+
+[[parts]]
+name = "margin"
+side = "above"
+ru = "Поле от края экрана до первой и последней колонки."
+en = "The space from the screen edge to the first and last column."
+
+[[options]]
+name = "12 columns"
+ru = "Самый частый выбор для широких экранов: 12 делится на 2, 3, 4 и 6."
+en = "The most common choice for wide screens: 12 divides by 2, 3, 4 and 6."
+
+[[options]]
+name = "8 and 4"
+ru = "На планшете и телефоне колонок меньше, например 8 и 4."
+en = "Tablets and phones use fewer columns, for example 8 and 4."
+
+[[options]]
+name = "span"
+ru = "Сколько колонок занимает блок. Три карточки в ряд это span 4 из 12."
+en = "How many columns a block takes. Three cards in a row means a span of 4 out of 12."
+
+[[options]]
+name = "gutter 16–32 px"
+ru = "Обычные значения, на телефоне меньше."
+en = "Typical values, smaller on phones."
+
+[[options]]
+name = "container"
+ru = "Самая большая ширина сетки, например 1200 px. На широком экране сетка стоит по центру."
+en = "The maximum width of the grid, for example 1200 px. On wide screens the grid is centered."
+
+[[knobs]]
+id = "columns"
+ru = "Колонок"
+en = "Columns"
+value = 12
+min = 4
+max = 12
+step = 4
+
+[[knobs]]
+id = "span"
+ru = "Карточка занимает"
+en = "Card span"
+value = 4
+min = 1
+max = 12
+
+[[knobs]]
+id = "gutter"
+ru = "Gutter"
+en = "Gutter"
+unit = "px"
+value = 32
+min = 8
+max = 64
+step = 8
+
+[[knobs]]
+id = "margin"
+ru = "Margin"
+en = "Margin"
+unit = "px"
+value = 64
+min = 16
+max = 160
+step = 8
+
+[prompt]
+ru = "Сделай сетку страницы: колонок {columns}, gutter {gutter} px, margin {margin} px, контейнер не шире 1200 px. Карточка на широком экране занимает колонок: {span}. На телефоне карточки идут одна под другой."
+en = "Build the page grid: {columns} columns, gutter {gutter} px, margin {margin} px, container up to 1200 px wide. On wide screens a card spans {span} columns. On phones cards stack one under another."
+
+[[confused]]
+name = "CSS Grid"
+ru = "Инструмент браузера, которым такую сетку удобно сделать. Колонок в нём может быть сколько угодно."
+en = "A browser tool that makes such a layout easy to build. It can have any number of columns."
+
+[[confused]]
+name = "8-point grid"
+ru = "Про шаг размеров и отступов, а не про колонки."
+en = "About the step of sizes and spacing, not about columns."
+
+[demo]
+html = '''
+<div class="view">
+  <div class="page">
+    <div class="cols" aria-hidden="true"></div>
+    <div class="blocks"><span class="bar"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+    <span class="mark" data-is="column"></span>
+    <span class="mark" data-is="gutter"></span>
+    <span class="mark" data-is="margin"></span>
+  </div>
+</div>
+<p class="note">[[Экран 1200 px в уменьшении|A 1200 px screen, scaled down]]</p>
+'''
+css = '''
+.view { container-type: inline-size; height: 176px; border-radius: 8px; overflow: hidden; background: #fff; }
+.page { --k: calc(100cqw / 1200); --g: calc(var(--gutter) * var(--k)); --m: calc(var(--margin) * var(--k)); --w: calc((100cqw - 2 * var(--m) - (var(--n) - 1) * var(--g)) / var(--n)); position: relative; height: 100%; }
+.cols, .blocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }
+.cols span { background: #f6cfca; }
+.blocks { grid-template-rows: 20px; grid-auto-rows: 52px; align-content: start; row-gap: 12px; padding-top: 16px; }
+.bar { grid-column: 1 / -1; border-radius: 4px; background: var(--ink); }
+.box { grid-column: span var(--span); border-radius: 4px; background: #56658c; }
+.mark { position: absolute; top: 0; height: 100%; }
+[data-is="column"] { left: var(--m); width: var(--w); }
+[data-is="gutter"] { left: calc(var(--m) + var(--n) / 2 * (var(--w) + var(--g)) - var(--g)); width: var(--g); }
+[data-is="margin"] { right: 0; width: var(--m); }
+.note { margin-top: 8px; text-align: center; }
+'''
+js = '''
+const cols = demo.querySelector(".cols");
+return ({ columns, span, gutter, margin }) => {
+  cols.replaceChildren(...Array.from({ length: columns }, () => document.createElement("span")));
+  const values = { n: columns, span: Math.min(span, columns), gutter, margin };
+  for (const [name, value] of Object.entries(values)) demo.style.setProperty("--" + name, value);
+};
+'''

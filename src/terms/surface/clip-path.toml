@@ -1,0 +1,126 @@
+term = "Clip-path"
+level = "advanced"
+kind = "standard"
+aliases = ["clipping", "shape cutout"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon",
+]
+
+[what]
+ru = "Вырезает из элемента фигуру, как ножницы: внутри контура видно, снаружи нет."
+en = "Cuts a shape out of an element, like scissors: inside the outline it is visible, outside it is not."
+
+[search]
+ru = ["косой край секции", "обрезать картинку по форме", "вырезать треугольник или круг из фото"]
+en = ["slanted edge of a section", "crop an image into a shape", "cut a triangle out of a photo"]
+
+[[parts]]
+name = "visible area"
+side = "above"
+ru = "То, что внутри контура. Остаётся на экране."
+en = "What is inside the outline. It stays on the screen."
+
+[[parts]]
+name = "point"
+ru = "Вершина контура. Две координаты в процентах: сколько слева и сколько сверху."
+en = "A corner of the outline. Two numbers in percent: how far from the left and from the top."
+
+[[parts]]
+name = "hidden area"
+side = "below"
+ru = "То, что отрезано. Его не видно, но место на странице остаётся занятым."
+en = "What is cut off. You cannot see it, but its place on the page stays taken."
+
+[[options]]
+name = "polygon()"
+ru = "Многоугольник по точкам: `polygon(0% 0%, 100% 0%, 50% 100%)` — треугольник."
+en = "A shape made of points: `polygon(0% 0%, 100% 0%, 50% 100%)` is a triangle."
+
+[[options]]
+name = "circle()"
+ru = "Круг: радиус и центр. `circle(40% at 50% 50%)`."
+en = "A circle: the radius and the center. `circle(40% at 50% 50%)`."
+
+[[options]]
+name = "inset()"
+ru = "Прямоугольник: сколько отрезать с каждой стороны. Удобен для анимации «шторка»."
+en = "A rectangle: how much to cut from each side. Handy for a curtain-like reveal."
+
+[[options]]
+name = "path()"
+ru = "Любая кривая, записанная как в SVG."
+en = "Any curve, written the way SVG does it."
+
+[prompt]
+ru = "Сделай нижний край секции косым через clip-path: polygon(0% 0%, 100% 0%, 100% 60%, 0% 100%). Следующую секцию подтяни вверх, чтобы не было пустого треугольника. Текст не должен попадать в отрезанную часть."
+en = "Give the section a slanted bottom edge with clip-path: polygon(0% 0%, 100% 0%, 100% 60%, 0% 100%). Pull the next section up so no empty triangle is left. Keep text out of the part that is cut off."
+
+[[confused]]
+name = "mask"
+ru = "Тоже прячет часть элемента, но по картинке, и край может быть мягким. У clip-path край всегда резкий."
+en = "Also hides part of an element, but by an image, so the edge can be soft. A clip-path edge is always sharp."
+
+[[confused]]
+name = "overflow: hidden"
+ru = "Отрезает то, что вылезло за рамку блока. Форму не меняет."
+en = "Cuts whatever sticks out of the box. It does not change the shape."
+
+[[confused]]
+name = "border-radius"
+ru = "Только скругляет углы. Рамка и тень скругляются вместе с ними, а clip-path их срежет."
+en = "Only rounds the corners. The border and shadow follow along, while clip-path cuts them off."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="photo ghost" data-is="hidden area"></div>
+  <div class="photo cut" data-is="visible area"></div>
+  <button type="button" class="dot" data-is="point"><span class="hidden">[[Точка 1|Point 1]]</span></button>
+  <button type="button" class="dot"><span class="hidden">[[Точка 2|Point 2]]</span></button>
+  <button type="button" class="dot"><span class="hidden">[[Точка 3|Point 3]]</span></button>
+  <button type="button" class="dot"><span class="hidden">[[Точка 4|Point 4]]</span></button>
+</div>
+<p class="hint">[[Двигайте жёлтые точки|Move the yellow dots]]</p>
+<code></code>
+'''
+css = '''
+padding-top: 14px;
+.scene { position: relative; height: 144px; margin: 0 14px 14px; }
+.photo { position: absolute; inset: 0; background: radial-gradient(circle at 72% 34%, #ffd23f 0 20px, transparent 21px), linear-gradient(170deg, transparent 62%, #2f8f5b 62.5%), linear-gradient(#ffb38a, #ffe9c9); }
+.ghost { opacity: 0.25; }
+.dot { position: absolute; width: 28px; height: 28px; padding: 0; translate: -50% -50%; border: 3px solid var(--ink); border-radius: 50%; background: var(--point); cursor: grab; touch-action: none; }
+.dot:active { cursor: grabbing; }
+.hint { font-weight: 600; }
+code { display: block; width: fit-content; max-width: 70%; margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+const points = [[0, 0], [100, 0], [100, 55], [0, 100]];
+const dots = [...demo.querySelectorAll(".dot")];
+const draw = () => {
+  const shape = "polygon(" + points.map(([x, y]) => x + "% " + y + "%").join(", ") + ")";
+  demo.querySelector(".cut").style.clipPath = shape;
+  demo.querySelector("code").textContent = shape;
+  dots.forEach((dot, index) => Object.assign(dot.style, { left: points[index][0] + "%", top: points[index][1] + "%" }));
+};
+const move = (index, ...place) => {
+  points[index] = place.map((value) => Math.round(Math.max(0, Math.min(100, value))));
+  draw();
+};
+dots.forEach((dot, index) => {
+  dot.addEventListener("pointerdown", (event) => dot.setPointerCapture(event.pointerId));
+  dot.addEventListener("pointermove", (event) => {
+    if (!dot.hasPointerCapture(event.pointerId)) return;
+    const box = scene.getBoundingClientRect();
+    move(index, ((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100);
+  });
+  dot.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    move(index, points[index][0] + step[0], points[index][1] + step[1]);
+  });
+});
+draw();
+'''

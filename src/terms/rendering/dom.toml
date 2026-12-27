@@ -1,0 +1,138 @@
+term = "DOM"
+level = "base"
+kind = "standard"
+aliases = ["Document Object Model"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model", "https://dom.spec.whatwg.org/"]
+
+[what]
+ru = "Страница в памяти браузера: дерево, где каждый тег и каждый текст стали узлом. Скрипт меняет дерево — меняется страница."
+en = "The page in the browser’s memory: a tree where every tag and every text is a node. A script changes the tree, and the page changes."
+
+[search]
+ru = ["дерево элементов страницы", "структура html в браузере", "найти элемент на странице скриптом", "добавить элемент без перезагрузки"]
+en = ["tree of page elements", "find an element with a script", "add an element without a reload"]
+
+[[parts]]
+name = "parent"
+ru = "Родитель: узел, внутри которого лежат другие."
+en = "A node that holds other nodes inside."
+
+[[parts]]
+name = "child"
+side = "below"
+ru = "Ребёнок: узел внутри другого. Дети одного родителя — siblings."
+en = "A node inside another one. Children of the same parent are siblings."
+
+[[parts]]
+name = "text node"
+ru = "Текст — тоже узел дерева, отдельный от тега."
+en = "Text is a node of the tree too, separate from its tag."
+
+[[options]]
+name = "querySelector()"
+ru = "Находит первый элемент по CSS-селектору: `document.querySelector(\".price\")`."
+en = "Finds the first element by a CSS selector: `document.querySelector(\".price\")`."
+
+[[options]]
+name = "append(), remove()"
+ru = "Добавить узел в конец родителя, удалить узел."
+en = "Add a node at the end of its parent, remove a node."
+
+[[options]]
+name = "textContent"
+ru = "Текст внутри узла. Теги в нём не срабатывают, поэтому сюда безопасно класть то, что ввёл человек."
+en = "The text inside a node. Tags in it do nothing, so it is safe for what a person typed."
+
+[[options]]
+name = "innerHTML"
+ru = "Содержимое узла как HTML. С чужим текстом опасно: в нём может оказаться скрипт."
+en = "The content of a node as HTML. Risky with text from strangers: it may carry a script."
+
+[prompt]
+ru = "Когда товар добавлен, вставь новый `li` в конец списка через `append()` и не пересобирай остальные узлы DOM. Название товара клади в `textContent`, а не в `innerHTML`."
+en = "When an item is added, put a new `li` at the end of the list with `append()` and leave the other DOM nodes alone. Set the item name with `textContent`, not `innerHTML`."
+
+[[confused]]
+name = "HTML"
+ru = "Текст, который пришёл с сервера. Браузер строит из него DOM. Дальше скрипты меняют DOM, а сам файл остаётся прежним."
+en = "The text that came from the server. The browser builds the DOM from it. After that, scripts change the DOM while the file stays the same."
+
+[[confused]]
+name = "virtual DOM"
+ru = "Копия дерева внутри библиотеки, например React. Нужна, чтобы найти, что поменять в настоящем DOM."
+en = "A copy of the tree inside a library such as React. It helps find what to change in the real DOM."
+
+[demo]
+html = '''
+<div>
+  <div class="split">
+    <div class="panel">
+      <span class="el" data-is="parent">ul</span>
+      <ul class="kids"><li><span class="el" data-is="child">li</span><span class="text" data-is="text node"></span></li></ul>
+    </div>
+    <div class="col">
+      <div class="win"><ul class="real"></ul></div>
+      <div class="row">
+        <button type="button" class="btn ghost" aria-label="append li">+ li</button>
+        <button type="button" class="btn ghost" aria-label="remove li">− li</button>
+      </div>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: 5fr 4fr; gap: 8px; }
+.split .col { grid-template-rows: 1fr auto; }
+.split .row { flex-wrap: nowrap; }
+.btn { flex: 1; padding: 0; }
+.panel { min-height: 172px; padding: 12px; }
+.el, .text { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--plate); color: #fff; font-weight: 600; line-height: 24px; }
+.text { background: var(--surface); color: var(--ink); }
+.kids { margin-left: 12px; }
+.kids li { display: flex; gap: 6px; align-items: center; padding-top: 4px; border-left: 2px solid var(--border); }
+.kids li::before { content: ""; width: 8px; height: 2px; background: var(--border); }
+.win { border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.real { padding: 0 8px; }
+.real li { padding: 0 6px; border-bottom: 1px solid #c6cedd; }
+.lit { background: var(--point); color: var(--ink); }
+button:disabled { opacity: 0.6; cursor: default; }
+'''
+js = '''
+const goods = [["Чай", "Tea"], ["Сок", "Juice"], ["Вода", "Water"], ["Кофе", "Coffee"]];
+const real = demo.querySelector(".real");
+const kids = demo.querySelector(".kids");
+const sample = kids.firstElementChild;
+const [add, remove] = demo.querySelectorAll("button");
+const append = () => {
+  const item = document.createElement("li");
+  kit.say(item, ...goods[real.children.length]);
+  real.append(item);
+};
+// Дерево слева строится по настоящему списку справа
+const draw = () => {
+  kids.replaceChildren(...[...real.children].map((item) => {
+    const row = sample.cloneNode(true);
+    // Подписан последний пункт: выноска снизу не перечёркивает соседей
+    if (item.nextSibling) row.firstElementChild.removeAttribute("data-is");
+    const [ru, en] = [...item.children].map((lang) => '"' + lang.textContent + '"');
+    kit.say(row.lastElementChild, ru, en);
+    if (item.previousSibling) row.lastElementChild.removeAttribute("data-is");
+    row.addEventListener("pointerenter", () => item.classList.add("lit"));
+    row.addEventListener("pointerleave", () => item.classList.remove("lit"));
+    return row;
+  }));
+  add.disabled = real.children.length === goods.length;
+  remove.disabled = real.children.length === 1;
+};
+add.addEventListener("click", () => {
+  for (const item of real.children) item.classList.remove("lit");
+  append();
+  real.lastElementChild.classList.add("lit");
+  draw();
+});
+remove.addEventListener("click", () => { real.lastElementChild.remove(); draw(); });
+append();
+append();
+draw();
+'''

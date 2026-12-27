@@ -1,0 +1,125 @@
+term = "State"
+level = "base"
+kind = "standard"
+aliases = ["component state"]
+sources = ["https://react.dev/learn/state-a-components-memory"]
+
+[what]
+ru = "Данные, которые интерфейс помнит прямо сейчас: сколько товаров, открыто ли меню. Меняется state — обновляется экран."
+en = "Data the interface remembers right now: how many items, is the menu open. When state changes, the screen updates."
+
+[search]
+ru = ["страница запоминает, что выбрано", "текущее значение счётчика", "данные поменялись, а экран нет", "память страницы"]
+en = ["remember what is selected", "current value of a counter", "data changed but the screen did not"]
+
+[[parts]]
+name = "setState"
+side = "below"
+ru = "Функция, которая меняет state. Только так экран узнает о перемене. Здесь она называется `setCount`."
+en = "The function that changes state. Only this way does the screen learn about the change. Here it is called `setCount`."
+
+[[parts]]
+name = "state"
+ru = "Само значение. Хранится в памяти страницы, а не в тексте на экране."
+en = "The value itself. It is kept in the page’s memory, not in the text on the screen."
+
+[[parts]]
+name = "render"
+side = "below"
+ru = "Перерисовка: экран собирается заново из нового state."
+en = "Drawing again: the screen is rebuilt from the new state."
+
+[[options]]
+name = "initial state"
+ru = "Значение при первом показе: `useState(3)`."
+en = "The value on the first draw: `useState(3)`."
+
+[[options]]
+name = "local state"
+ru = "Нужен одному компоненту. Пропадает, когда компонент убирают с экрана."
+en = "Needed by one component. It is gone once the component leaves the screen."
+
+[[options]]
+name = "global state"
+ru = "Нужен многим частям страницы. Его держат в store."
+en = "Needed by many parts of the page. It is kept in a store."
+
+[[options]]
+name = "status"
+ru = "State для загрузки данных. Часто это `loading`, `error`, `empty`, `success`."
+en = "State for loading data. Often `loading`, `error`, `empty`, `success`."
+
+[[options]]
+name = "persisted state"
+ru = "Записан в браузер и переживает перезагрузку страницы. Обычный state после неё начинается заново."
+en = "Saved in the browser, so it survives a page reload. Plain state starts over."
+
+[prompt]
+ru = "Храни количество товара в state компонента: начальное значение 1, от 0 до 8. Кнопки меняют только state, а число и сумма на экране берутся из него."
+en = "Keep the item quantity in component state: starts at 1, from 0 to 8. The buttons change only the state; the number and the total on screen come from it."
+
+[[confused]]
+name = "props"
+ru = "Приходят снаружи, от родителя. State компонент хранит и меняет сам."
+en = "Come from outside, from the parent. State is kept and changed by the component itself."
+
+[[confused]]
+name = "variable"
+ru = "Обычную переменную тоже можно поменять, но экран об этом не узнает."
+en = "You can change a plain variable too, but the screen will not know."
+
+[[confused]]
+name = "hover, focus, disabled"
+ru = "Вид элемента в разных ситуациях. По-русски это тоже «состояние», по-английски states."
+en = "How an element looks in different situations. These are called states too."
+
+[demo]
+html = '''
+<div class="panel screen">
+  <button type="button" class="btn"><span aria-hidden="true">−</span><span class="hidden">[[Меньше|Less]]</span></button>
+  <span class="cups"></span>
+  <button type="button" class="btn"><span aria-hidden="true">+</span><span class="hidden">[[Больше|More]]</span></button>
+</div>
+<div class="steps">
+  <span class="step" data-is="setState"><span class="call">setCount(3)</span> ↓</span>
+  <span class="step" data-is="render">render ↑</span>
+</div>
+<div class="panel memory" data-is="state" role="status">count = <b class="value">3</b></div>
+'''
+css = '''
+.screen { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cup { width: 18px; height: 18px; border-radius: 50%; background: var(--plate); }
+.steps { display: flex; justify-content: space-between; margin: 12px 0; }
+.step { padding: 4px 10px; border: 2px solid #fff; border-radius: 99px; font-weight: 600; }
+.step.on { border-color: var(--point); background: var(--point); color: var(--ink); }
+.memory { width: fit-content; margin: 0 auto; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const [less, more] = demo.querySelectorAll("button");
+const cups = demo.querySelector(".cups");
+const [set, render] = demo.querySelectorAll(".step");
+let count = 3;
+const draw = () => cups.replaceChildren(...Array.from({ length: count }, () => {
+  const cup = document.createElement("span");
+  cup.className = "cup";
+  return cup;
+}));
+const flash = async (step) => {
+  step.classList.add("on");
+  await kit.wait(300);
+  step.classList.remove("on");
+};
+const change = (by) => async () => {
+  const next = Math.min(8, Math.max(0, count + by));
+  if (next === count) return;
+  demo.querySelector(".call").textContent = `setCount(${next})`;
+  await flash(set);
+  demo.querySelector(".value").textContent = count = next;
+  await flash(render);
+  draw();
+};
+kit.run(less, change(-1));
+kit.run(more, change(1));
+draw();
+'''

@@ -1,0 +1,141 @@
+term = "Pagination"
+level = "base"
+kind = "standard"
+aliases = ["pager", "page numbers"]
+sources = ["https://design-system.service.gov.uk/components/pagination/"]
+
+[what]
+ru = "Длинный список делят на страницы и ставят под ним номера. Можно листать по одной или сразу перейти на нужную."
+en = "A long list is split into pages with numbers under it. You can go one by one or jump straight to the page you need."
+
+[search]
+ru = ["номера страниц внизу списка", "переключение страниц", "страницы 1 2 3", "разбить список на страницы"]
+en = ["page numbers under a list", "next page buttons", "split a long list into pages"]
+
+[[parts]]
+name = "previous"
+side = "above"
+ru = "На страницу назад. На первой странице её отключают или прячут."
+en = "One page back. Disabled or hidden on the first page."
+
+[[parts]]
+name = "ellipsis"
+side = "above"
+ru = "Многоточие на месте пропущенных страниц."
+en = "Three dots in place of the skipped pages."
+
+[[parts]]
+name = "current page"
+side = "below"
+ru = "Открытая страница."
+en = "The page that is open."
+
+[[parts]]
+name = "page number"
+side = "below"
+ru = "Номер страницы. Нажатие открывает её."
+en = "A page number. Clicking it opens the page."
+
+[[parts]]
+name = "next"
+side = "above"
+ru = "На страницу вперёд."
+en = "One page forward."
+
+[[options]]
+name = "page size"
+ru = "Сколько записей на странице, например 10, 20 или 50."
+en = "How many items one page holds, for example 10, 20 or 50."
+
+[[options]]
+name = "numbered"
+ru = "С номерами. Можно перейти сразу на любую страницу."
+en = "With numbers. You can jump to any page."
+
+[[options]]
+name = "previous / next"
+ru = "Только «Назад» и «Вперёд». Хватает для статей и небольших списков."
+en = "Only “Previous” and “Next”. Enough for articles and short lists."
+
+[[options]]
+name = "?page=4"
+ru = "Номер страницы в адресе. Тогда ссылку можно отправить другому."
+en = "The page number in the URL. Then the link can be shared."
+
+[[knobs]]
+id = "pages"
+ru = "Страниц всего"
+en = "Total pages"
+value = 10
+min = 7
+max = 50
+
+[prompt]
+ru = "Добавь под списком pagination: previous, номера, ellipsis, next. Страниц всего {pages}. Всегда показывай первую, последнюю и текущую страницу. Номер храни в адресе: ?page=4. При смене фильтра возвращай на первую."
+en = "Add pagination for {pages} pages under the list: previous, numbers, ellipsis, next. Always show the first, last and current page. Keep the number in the URL: ?page=4. Go back to page one when a filter changes."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Новые записи появляются сами, когда доходишь до конца. Номеров нет, и вернуться на то же место труднее."
+en = "New items load by themselves near the end. There are no numbers, so it is harder to get back to the same place."
+
+[[confused]]
+name = "load more"
+ru = "Кнопка добавляет следующую порцию под уже показанной."
+en = "A button that adds the next batch below what is already shown."
+
+[[confused]]
+name = "pagination dots"
+ru = "Точки под carousel. Показывают номер картинки, а не страницу списка."
+en = "Dots under a carousel. They show the slide, not a page of a list."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="goods"><span class="pic"></span><span class="pic"></span><span class="pic"></span></div>
+  <div class="strip" role="navigation" aria-label="Pagination">
+    <button type="button" data-is="previous"><span class="hidden">[[Назад|Previous]]</span><span aria-hidden="true">‹</span></button>
+    <span class="slots"><span data-is="page number">1</span><span data-is="ellipsis">…</span><span data-is="current page">5</span></span>
+    <button type="button" data-is="next"><span class="hidden">[[Вперёд|Next]]</span><span aria-hidden="true">›</span></button>
+  </div>
+</div>
+'''
+css = '''
+.panel { padding: 12px; }
+.goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.pic { display: grid; place-items: center; font-size: 1.25rem; font-weight: 700; }
+.strip, .slots { display: flex; justify-content: center; }
+.slots { flex: 0 1 240px; }
+.strip > button, .slots > * { flex: 0 1 40px; min-width: 28px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; font-weight: 600; text-align: center; line-height: 36px; }
+.strip button:hover { background: var(--surface); }
+.strip button[aria-current] { background: var(--visual); color: #fff; }
+.strip button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+'''
+js = '''
+const slots = demo.querySelector(".slots");
+const back = demo.querySelector("[data-is=previous]");
+const next = demo.querySelector("[data-is=next]");
+let page = 5, pages = 10;
+const go = (to) => {
+  page = Math.max(1, Math.min(pages, to));
+  const list = page < 4 ? [1, 2, 3, "…", pages] : page > pages - 3 ? [1, "…", pages - 2, pages - 1, pages] : [1, "…", page, "…", pages];
+  const focused = slots.contains(document.activeElement);
+  slots.replaceChildren(...list.map((label) => {
+    const item = document.createElement(label === "…" ? "span" : "button");
+    item.textContent = label;
+    item.dataset.is = label === "…" ? "ellipsis" : label === page ? "current page" : "page number";
+    if (label === "…") return item;
+    item.type = "button";
+    if (label === page) item.setAttribute("aria-current", "page");
+    item.addEventListener("click", () => go(label));
+    return item;
+  }));
+  if (focused) slots.querySelector("[aria-current]").focus();
+  back.setAttribute("aria-disabled", page === 1);
+  next.setAttribute("aria-disabled", page === pages);
+  demo.querySelectorAll(".pic").forEach((item, index) => { item.textContent = page * 3 - 2 + index; });
+};
+back.addEventListener("click", () => go(page - 1));
+next.addEventListener("click", () => go(page + 1));
+return (knobs) => { pages = knobs.pages; go(page); };
+'''

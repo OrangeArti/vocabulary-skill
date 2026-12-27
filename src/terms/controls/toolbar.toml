@@ -1,0 +1,167 @@
+term = "Toolbar"
+level = "base"
+kind = "standard"
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/toolbar_role",
+]
+
+[what]
+ru = "Полоса с инструментами, которые меняют то, что открыто: повернуть, увеличить, покрасить."
+en = "A strip of tools that change what is open: rotate, enlarge, color."
+
+[search]
+ru = ["панель инструментов", "полоска с иконками сверху", "три точки с остальными кнопками", "вертикальная чёрточка между кнопками"]
+en = ["strip of icons", "bar with tools", "three dots with more buttons", "thin line between buttons"]
+
+[[parts]]
+name = "tool"
+side = "above"
+ru = "Один инструмент. Обычно icon button с подсказкой."
+en = "One tool. Usually an icon button with a tooltip."
+
+[[parts]]
+name = "separator"
+ru = "Чёрточка между группами инструментов."
+en = "A thin line between groups of tools."
+
+[[parts]]
+name = "overflow button"
+ru = "Три точки. Открывает то, что не поместилось."
+en = "Three dots. It opens whatever did not fit."
+
+[[parts]]
+name = "overflow menu"
+side = "below"
+ru = "Меню с остальными инструментами, уже с названиями."
+en = "A menu with the remaining tools, now with names."
+
+[[options]]
+name = "groups"
+ru = "Похожие инструменты стоят рядом: сначала поворот и размер, потом цвет."
+en = "Similar tools sit together: rotation and size first, then color."
+
+[[options]]
+name = "overflow"
+ru = "На узком экране лишние кнопки уходят в меню, а не переносятся на вторую строку."
+en = "On a narrow screen extra buttons move to a menu instead of wrapping."
+
+[[options]]
+name = "sticky"
+ru = "Панель остаётся на виду, когда страницу прокручивают."
+en = "The bar stays in view while the page scrolls."
+
+[[options]]
+name = "floating toolbar"
+ru = "Маленькая панель появляется рядом с выделенным."
+en = "A small bar that appears next to the selection."
+
+[[options]]
+name = "arrow keys"
+ru = "Tab заходит на панель один раз, дальше между кнопками ходят стрелками."
+en = "Tab enters the bar once, then arrow keys move between the buttons."
+
+[[options]]
+name = 'role="toolbar"'
+ru = "Подходит, если инструментов три и больше."
+en = "Use it when there are three or more controls."
+
+[[knobs]]
+id = "visible"
+ru = "Кнопок помещается"
+en = "Buttons that fit"
+value = 3
+min = 2
+max = 5
+
+[prompt]
+ru = "Добавь toolbar над холстом: группы инструментов с separator между ними, у каждой кнопки tooltip и aria-label. Если помещается только {visible}, остальные убери в overflow menu под кнопкой с тремя точками. Стрелки двигают фокус внутри панели."
+en = "Add a toolbar above the canvas: tool groups with a separator between them, a tooltip and an aria-label on every button. If only {visible} fit, move the rest to an overflow menu behind a three-dot button. Arrow keys move focus inside the bar."
+
+[[confused]]
+name = "navbar"
+ru = "Ведёт на другие страницы. Toolbar меняет то, что на этой."
+en = "Takes you to other pages. A toolbar changes what is on this one."
+
+[[confused]]
+name = "button group"
+ru = "Две-три кнопки об одном. Toolbar часто собран из нескольких таких групп."
+en = "Two or three buttons about one thing. A toolbar is often made of several such groups."
+
+[[confused]]
+name = "menu bar"
+ru = "Строка меню со словами: «Файл», «Правка», «Вид»."
+en = "A row of word menus: “File”, “Edit”, “View”."
+
+[demo]
+html = '''
+<span class="hidden" id="toolbar-name">[[Инструменты|Tools]]</span>
+<div class="bar" role="toolbar" aria-labelledby="toolbar-name">
+  <button type="button" class="tool" data-do="turn" data-is="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-5M17 3v4.5h-4.5"/></svg><span>[[Повернуть|Rotate]]</span></button>
+  <button type="button" class="tool" data-do="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>[[Больше|Larger]]</span></button>
+  <span class="cut" data-is="separator"></span>
+  <button type="button" class="tool" data-do="less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>[[Меньше|Smaller]]</span></button>
+  <button type="button" class="tool" data-do="paint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4s6 6.500 6 10a6 6 0 0 1-12 0c0-3.500 6-10 6-10z"/></svg><span>[[Цвет|Color]]</span></button>
+  <button type="button" class="tool" data-do="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6a8 8 0 0 1 8-8h6"/></svg><span>[[Скруглить|Round]]</span></button>
+  <button type="button" class="tool" data-do="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>[[Сбросить|Reset]]</span></button>
+  <button type="button" class="dots" aria-expanded="true" aria-controls="toolbar-menu" data-is="overflow button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span class="hidden">[[Ещё|More]]</span></button>
+</div>
+<div class="work">
+  <div class="canvas"><span class="shape"></span></div>
+  <div class="menu open" id="toolbar-menu" data-is="overflow menu"></div>
+</div>
+'''
+css = '''
+.bar { display: flex; align-items: center; gap: 2px; width: fit-content; min-width: 100%; padding: 4px; border-radius: 10px; background: #fff; color: var(--ink); }
+button { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font-weight: 600; }
+button:hover { background: #dfe5f3; }
+svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dots { margin-left: auto; }
+.dots svg { stroke-width: 4; }
+.bar .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cut { width: 2px; height: 24px; margin: 0 4px; background: #9aa3b8; }
+.work { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
+.canvas { display: grid; place-items: center; min-width: 88px; min-height: 120px; }
+.shape { width: 48px; height: 48px; background: #fff; transition: rotate 0.2s, scale 0.2s, border-radius 0.2s; }
+.menu { align-self: start; min-width: 128px; padding: 4px; border-radius: 10px; outline: 1px dashed #fff; }
+.menu.open { background: #fff; color: var(--ink); outline: 0; }
+.menu:not(.open) button { visibility: hidden; }
+.menu button { width: 100%; height: 32px; }
+@media (prefers-reduced-motion: reduce) { .shape { transition: none; } }
+'''
+js = '''
+const bar = demo.querySelector(".bar");
+const menu = demo.querySelector(".menu");
+const dots = demo.querySelector(".dots");
+const shape = demo.querySelector(".shape");
+const tools = [...demo.querySelectorAll(".tool")];
+let turn = 0, size = 1, round = false, color = 0;
+const actions = {
+  turn: () => { turn += 15; },
+  more: () => { size = Math.min(1.4, size + 0.2); },
+  less: () => { size = Math.max(0.4, size - 0.2); },
+  paint: () => { color = (color + 1) % 3; },
+  round: () => { round = !round; },
+  reset: () => { turn = 0; size = 1; round = false; color = 0; },
+};
+for (const tool of tools) tool.addEventListener("click", () => {
+  actions[tool.dataset.do]();
+  Object.assign(shape.style, { rotate: turn + "deg", scale: size, borderRadius: round ? "16px" : "0", background: ["#fff", "#ffd23f", "#ffb4a8"][color] });
+});
+dots.addEventListener("click", () => dots.setAttribute("aria-expanded", menu.classList.toggle("open")));
+// На панель попадают одним Tab, дальше ходят стрелками
+bar.addEventListener("keydown", (event) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  const buttons = [...bar.querySelectorAll("button")];
+  const next = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length];
+  for (const button of buttons) button.tabIndex = button === next ? 0 : -1;
+  next.focus();
+});
+return (knobs) => {
+  for (const tool of tools.slice(0, knobs.visible)) dots.before(tool);
+  tools[1].after(demo.querySelector(".cut"));
+  menu.append(...tools.slice(knobs.visible));
+  for (const button of [...tools, dots]) button.tabIndex = button === tools[0] || menu.contains(button) ? 0 : -1;
+};
+'''

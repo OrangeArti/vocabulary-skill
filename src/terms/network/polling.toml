@@ -1,0 +1,138 @@
+term = "Polling"
+level = "base"
+kind = "standard"
+aliases = ["short polling"]
+sources = ["https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"]
+
+[what]
+ru = "Страница снова и снова спрашивает сервер: «Готово?» Просто сделать, но большинство ответов — «ещё нет»."
+en = "The page keeps asking the server: “Is it ready?” Easy to build, but most answers are “not yet”."
+
+[search]
+ru = ["проверять статус каждые несколько секунд", "обновлять данные без перезагрузки", "узнать, готов ли заказ", "спрашивать сервер по кругу"]
+en = ["check the status every few seconds", "keep asking the server", "refresh data automatically"]
+
+[[parts]]
+name = "client"
+ru = "Страница. Спрашивает всегда она, сервер сам не напишет."
+en = "The page. It always asks first; the server never writes on its own."
+
+[[parts]]
+name = "server"
+ru = "Отвечает тем, что есть на эту секунду."
+en = "Answers with whatever it has at that moment."
+
+[[parts]]
+name = "interval"
+side = "below"
+ru = "Пауза между вопросами. Короче — новости быстрее, но запросов больше."
+en = "The pause between questions. Shorter means faster news but more requests."
+
+[[options]]
+name = "interval"
+ru = "Для статуса заказа часто хватает нескольких секунд, для сводки за день — минут."
+en = "A few seconds is often enough for an order status, minutes for a daily summary."
+
+[[options]]
+name = "stop condition"
+ru = "Когда перестать: статус готов, ошибка, вышло время, вкладка скрыта."
+en = "When to stop: it is ready, it failed, time ran out, the tab is hidden."
+
+[[options]]
+name = "backoff"
+ru = "Каждый раз спрашивать реже: через 2, 4, 8 секунд. Бережёт сервер."
+en = "Ask less often each time: after 2, 4, 8 seconds. It spares the server."
+
+[[options]]
+name = "Retry-After"
+ru = "Заголовок, которым сервер сам подсказывает, когда спросить снова."
+en = "A header the server uses to say when to ask again."
+
+[[options]]
+name = "long polling"
+ru = "Сервер не отвечает сразу, а держит запрос, пока не появится новость."
+en = "The server does not answer at once but holds the request until there is news."
+
+[[knobs]]
+id = "interval"
+ru = "Пауза"
+en = "Interval"
+unit = "s"
+value = 2
+min = 1
+max = 10
+
+[prompt]
+ru = "Проверяй статус заказа через polling раз в {interval} s, следующий запрос — только после ответа на прошлый. Остановись, когда статус done или failed, и не спрашивай, пока вкладка скрыта."
+en = "Check the order status with polling every {interval} s, and send the next request only after the last one is answered. Stop when the status is done or failed, and do not ask while the tab is hidden."
+
+[[confused]]
+name = "webhook"
+ru = "Наоборот: сервис сам сообщает вашему серверу о событии."
+en = "The other way round: the service tells your server about the event."
+
+[[confused]]
+name = "WebSocket"
+ru = "Постоянное соединение. Сервер пишет странице сам и сразу."
+en = "A connection that stays open. The server writes to the page on its own, right away."
+
+[demo]
+html = '''
+<div class="net">
+  <div class="node" data-is="client">[[Страница|Page]]</div>
+  <div class="node cook" data-is="server">[[Кофе|Coffee]]:<br><span class="status">[[варим|brewing]]</span></div>
+</div>
+<div class="row controls">
+  <button type="button" class="btn ghost start">[[Спрашивать|Start asking]]</button>
+  <button type="button" class="btn ready">[[Кофе готов|Coffee is ready]]</button>
+</div>
+<p class="note" role="status">[[Пустых ответов|Empty answers]]: <b class="empty">0</b></p>
+<div class="wait" data-is="interval"><span class="fill"></span></div>
+'''
+css = '''
+.controls { margin: 16px 0 8px; }
+.controls .btn { flex: 1; padding: 0 8px; white-space: nowrap; }
+.cook.done { background: var(--point); }
+.wait { height: 12px; margin-top: 8px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.fill { display: block; width: 0; height: 100%; background: #fff; }
+'''
+js = '''
+const [client, server] = demo.querySelectorAll(".node");
+const start = demo.querySelector(".start");
+const status = demo.querySelector(".status");
+const empty = demo.querySelector(".empty");
+let interval = 0, on = false, busy = false, ready = false;
+const cook = (done) => {
+  ready = done;
+  server.classList.toggle("done", done);
+  if (done) kit.say(status, "готов", "ready");
+  else kit.say(status, "варим", "brewing");
+};
+const turn = (next) => {
+  on = next;
+  if (on) kit.say(start, "Хватит", "Stop");
+  else kit.say(start, "Спрашивать", "Start asking");
+};
+start.addEventListener("click", async () => {
+  turn(!on);
+  if (!on || busy) return;
+  busy = true;
+  empty.textContent = 0;
+  while (on && demo.isConnected) {
+    await kit.send(client, server, "готов?", "ready?");
+    const answer = ready;
+    await kit.send(server, client, answer ? "да!" : "нет", answer ? "yes!" : "no");
+    if (answer) {
+      cook(false);
+      break;
+    }
+    empty.textContent = Number(empty.textContent) + 1;
+    demo.querySelector(".fill").animate([{ width: "0" }, { width: "100%" }], interval);
+    await kit.wait(interval);
+  }
+  busy = false;
+  turn(false);
+});
+demo.querySelector(".ready").addEventListener("click", () => cook(true));
+return (knobs) => { interval = knobs.interval * 1000; };
+'''

@@ -1,0 +1,124 @@
+term = "Feature section"
+level = "base"
+kind = "standard"
+aliases = ["features", "feature grid", "benefits section"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/examples/features/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
+]
+
+[what]
+ru = "Блок, который перечисляет, что умеет продукт: несколько одинаковых карточек с иконкой, заголовком и парой слов."
+en = "A section that lists what a product can do: several matching cards with an icon, a title and a few words."
+
+[search]
+ru = ["блок с преимуществами", "три карточки с иконками на лендинге", "что умеет продукт"]
+en = ["three cards with icons", "why choose us block", "list of product benefits"]
+
+[[parts]]
+name = "heading"
+ru = "Заголовок блока. Одна мысль, которую доказывают карточки."
+en = "The section title. One idea that the cards support."
+
+[[parts]]
+name = "icon"
+side = "above"
+ru = "Иконка или маленькая картинка. Все в одном стиле и одного размера."
+en = "An icon or a small picture. All in one style and one size."
+
+[[parts]]
+name = "feature card"
+ru = "Одно преимущество: название и короткое пояснение."
+en = "One benefit: a name and a short explanation."
+
+[[options]]
+name = "grid"
+ru = "Ровная сетка, часто из трёх колонок. Все пункты одинаково важны."
+en = "An even grid, often three columns. Every item matters equally."
+
+[[options]]
+name = "zigzag"
+ru = "Картинка и текст меняются сторонами от строки к строке. Удобно, когда о каждом пункте есть что рассказать."
+en = "Picture and text swap sides from row to row. Good when each item needs more words."
+
+[[options]]
+name = "bento"
+ru = "Плитки разного размера, как отделения в коробке с обедом. Крупная плитка — главное."
+en = "Tiles of different sizes, like compartments in a lunch box. The large tile is the main one."
+
+[[options]]
+name = "columns"
+ru = "На телефоне сетку складывают в одну колонку."
+en = "On a phone the grid folds into one column."
+
+[[knobs]]
+id = "layout"
+ru = "Раскладка"
+en = "Layout"
+choices = ["grid", "zigzag", "bento"]
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 8
+min = 2
+max = 24
+
+[prompt]
+ru = "Сделай feature section, раскладка {layout}, промежуток {gap} px: заголовок и три пункта, у каждого иконка, название и одна строка о пользе для человека. На телефоне одна колонка."
+en = "Build a feature section with a {layout} layout and a {gap} px gap: a heading and three items, each with an icon, a name and one line about what the person gains. One column on phones."
+
+[[confused]]
+name = "card"
+ru = "Одна карточка. Feature section — весь блок с заголовком и карточками."
+en = "A single card. A feature section is the whole block with the heading and the cards."
+
+[[confused]]
+name = "hero"
+ru = "Первый блок страницы с одним обещанием. Feature section идёт ниже и раскрывает детали."
+en = "The first section, with one promise. The feature section comes later and gives the details."
+
+[demo]
+html = '''
+<div class="panel">
+  <p class="lead"><b data-is="heading">[[Почта Luma|Luma Mail]]</b></p>
+  <ul>
+    <li data-is="feature card">
+      <span class="sign"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>
+      <p>[[Быстро|Fast]]</p>
+    </li>
+    <li>
+      <span class="sign" data-is="icon"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <p>[[Защита|Secure]]</p>
+    </li>
+    <li>
+      <span class="sign"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></span>
+      <p>[[Везде|Synced]]</p>
+    </li>
+  </ul>
+</div>
+'''
+css = '''
+.panel { padding: 12px; }
+.lead { margin-bottom: 8px; font-size: 1.125rem; line-height: 1.25; }
+ul { display: grid; gap: var(--gap); }
+li { display: grid; align-content: center; justify-items: center; gap: 6px; min-width: 0; padding: 8px 4px; border-radius: 8px; background: var(--surface); font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+.sign { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--plate); color: #fff; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-layout="grid"] { grid-template-columns: repeat(3, 1fr); min-height: 116px; }
+[data-layout="zigzag"] li { grid-template-columns: 1fr 1fr; justify-items: stretch; align-items: center; padding: 0; text-align: center; }
+[data-layout="zigzag"] .sign { width: 100%; }
+[data-layout="zigzag"] li:nth-child(even) .sign { order: 1; }
+[data-layout="bento"] { grid-template: 1fr 1fr / 3fr 2fr; min-height: 148px; }
+[data-layout="bento"] li:first-child { grid-row: span 2; font-size: 1.125rem; font-weight: 800; }
+[data-layout="bento"] li:first-child .sign { width: 64px; height: 64px; }
+'''
+js = '''
+const list = demo.querySelector("ul");
+return (knobs) => {
+  list.dataset.layout = knobs.layout;
+  demo.style.setProperty("--gap", knobs.gap + "px");
+};
+'''

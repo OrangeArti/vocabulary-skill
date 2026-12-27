@@ -1,0 +1,136 @@
+term = "Optimistic update"
+level = "advanced"
+kind = "standard"
+aliases = ["optimistic UI"]
+sources = [
+  "https://react.dev/reference/react/useOptimistic",
+  "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+]
+
+[what]
+ru = "Показать результат сразу, не дожидаясь сервера. Если сервер ответил ошибкой, вернуть как было."
+en = "Show the result right away, without waiting for the server. If the server answers with an error, put things back."
+
+[search]
+ru = ["лайк срабатывает с задержкой", "сразу показать, а потом отправить", "интерфейс без ожидания сервера", "вернуть как было при ошибке"]
+en = ["like button feels slow", "show it before the server answers", "undo the change on error"]
+
+[[parts]]
+name = "optimistic value"
+ru = "Новое значение, которое уже видно, хотя сервер ещё не ответил."
+en = "The new value that is already visible though the server has not answered yet."
+
+[[parts]]
+name = "pending"
+side = "below"
+ru = "Запрос в пути. Значение на экране пока не подтверждено."
+en = "The request is on its way. The value on screen is not confirmed yet."
+
+[[parts]]
+name = "rollback"
+side = "below"
+ru = "Возврат к прежнему значению, если сервер ответил ошибкой."
+en = "Going back to the old value if the server answers with an error."
+
+[[options]]
+name = "good fit"
+ru = "Частые действия, которые почти всегда удаются: лайк, галочка в списке дел, порядок карточек."
+en = "Frequent actions that almost always succeed: a like, a to-do checkbox, the order of cards."
+
+[[options]]
+name = "bad fit"
+ru = "Оплата и всё, что трудно отменить. Там лучше честно подождать ответа."
+en = "Payments and anything hard to undo. There it is better to wait for the answer."
+
+[[options]]
+name = "error message"
+ru = "После rollback объясните, что случилось. Иначе лайк просто исчезнет."
+en = "After a rollback, say what happened. Otherwise the like just disappears."
+
+[[options]]
+name = "useOptimistic"
+ru = "Готовый hook для этого в React."
+en = "The ready-made React hook for this."
+
+[[knobs]]
+id = "delay"
+ru = "Сервер думает"
+en = "Server takes"
+unit = "ms"
+value = 800
+min = 0
+max = 3000
+step = 100
+
+[prompt]
+ru = "Сделай лайк с optimistic update: сердечко и число меняются сразу, запрос уходит в фоне. При ошибке сделай rollback и покажи сообщение. Проверь с ответом сервера через {delay} ms."
+en = "Make the like button use an optimistic update: the heart and the count change at once, the request goes out in the background. On error, roll back and show a message. Test it with a {delay} ms server response."
+
+[[confused]]
+name = "loading state"
+ru = "Наоборот: человек видит ожидание, а результат появляется после ответа."
+en = "The opposite: the user sees a wait, and the result appears after the answer."
+
+[[confused]]
+name = "client cache"
+ru = "Показывает прошлый ответ сервера. Optimistic update показывает то, чего сервер ещё не подтвердил."
+en = "Shows the server’s previous answer. An optimistic update shows something the server has not confirmed yet."
+
+[demo]
+html = '''
+<div class="net">
+  <button type="button" class="node like" aria-pressed="false" data-is="optimistic value">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13Z"/></svg>
+    <span class="hidden">[[Нравится|Like]]</span> <b class="count">24</b>
+  </button>
+  <div class="node server">[[Сервер|Server]]</div>
+</div>
+<label class="fail"><input type="checkbox"> [[Сервер ответит ошибкой|Server will answer with an error]]</label>
+<div class="phases">
+  <span class="phase" data-is="pending">[[ждём|waiting]]</span>
+  <span class="phase">[[принято|saved]]</span>
+  <span class="phase" data-is="rollback">[[вернули|undone]]</span>
+</div>
+<p class="hidden" role="status"></p>
+'''
+css = '''
+.like { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 96px; border: 0; font-size: 1.25rem; }
+path { fill: none; stroke: currentcolor; stroke-width: 2; }
+.like[aria-pressed="true"] path { fill: #d3263b; stroke: #d3263b; }
+.fail { display: flex; align-items: center; gap: 8px; margin: 16px 0; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--point); }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.phase { padding: 4px 0; border: 2px solid #fff; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-align: center; }
+.phase.on { background: #fff; color: var(--ink); }
+'''
+js = '''
+const like = demo.querySelector(".like");
+const server = demo.querySelector(".server");
+const fail = demo.querySelector("input");
+const phases = demo.querySelectorAll(".phase");
+let delay = 0;
+const show = (liked) => {
+  like.setAttribute("aria-pressed", liked);
+  demo.querySelector(".count").textContent = liked ? 25 : 24;
+};
+const enter = (index) => {
+  phases.forEach((phase, at) => phase.classList.toggle("on", at === index));
+  demo.querySelector("[role=status]").replaceChildren(...phases[index].cloneNode(true).childNodes);
+};
+kit.run(like, async () => {
+  const before = like.getAttribute("aria-pressed") === "true";
+  show(!before);
+  enter(0);
+  await kit.send(like, server, "лайк", "like");
+  await kit.wait(delay);
+  if (fail.checked) {
+    await kit.send(server, like, "ошибка", "error", "bad");
+    show(before);
+    enter(2);
+  } else {
+    await kit.send(server, like, "OK");
+    enter(1);
+  }
+});
+return (knobs) => { delay = knobs.delay; };
+'''

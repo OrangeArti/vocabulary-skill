@@ -1,0 +1,124 @@
+term = "Preload"
+level = "advanced"
+kind = "standard"
+aliases = ["rel=preload", "resource preloading"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload",
+  "https://web.dev/articles/preload-critical-assets",
+]
+
+[what]
+ru = "Указание браузеру: этот файл скоро понадобится, начни качать сейчас. Иначе он узнает о файле слишком поздно."
+en = "An instruction to the browser: this file will be needed soon, start downloading now. Otherwise it finds out about the file too late."
+
+[search]
+ru = ["шрифт появляется с опозданием", "текст мигает при загрузке", "загрузить файл заранее", "скачать картинку раньше"]
+en = ["font shows up late", "text flashes while loading", "download a file in advance"]
+
+[[parts]]
+name = "preload"
+ru = "Строка в `<head>` страницы. Браузер видит её сразу, ещё до того, как прочитает CSS."
+en = "A line in the page’s `<head>`. The browser sees it right away, before it has read the CSS."
+
+[[parts]]
+name = "font"
+side = "below"
+ru = "Файл шрифта. Без preload браузер найдёт его, только когда прочитает CSS. Пунктир показывает это позднее время."
+en = "The font file. Without preload the browser finds it only after reading the CSS. The dashed line shows that later time."
+
+[[parts]]
+name = "ready"
+side = "below"
+ru = "Момент, когда всё скачано и текст показан своим шрифтом."
+en = "The moment everything is downloaded and the text shows in its own font."
+
+[[options]]
+name = "as"
+ru = "Что это за файл: `font`, `image`, `style`, `script`, `fetch`. Указывать обязательно."
+en = "What kind of file it is: `font`, `image`, `style`, `script`, `fetch`. You have to set it."
+
+[[options]]
+name = "crossorigin"
+ru = "Нужен для шрифтов и `fetch`, даже если файл лежит на вашем же сайте. Иначе шрифт скачается дважды."
+en = "Needed for fonts and `fetch`, even on your own site. Without it a font downloads twice."
+
+[[options]]
+name = "prefetch"
+ru = "Файл для следующей страницы. Браузер скачает его, когда освободится."
+en = "A file for the next page. The browser downloads it when it has spare time."
+
+[[options]]
+name = "preconnect"
+ru = "Только заранее соединиться с чужим сервером, ничего не скачивая."
+en = "Only connect to another server in advance, without downloading anything."
+
+[[options]]
+name = "how many"
+ru = "Только несколько самых важных файлов. Если торопить всё, не ускорится ничего."
+en = "Only a few of the most important files. If everything is urgent, nothing gets faster."
+
+[prompt]
+ru = "Основной шрифт загружается поздно, потому что браузер находит его только в CSS. Добавь в head link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin только для этого файла и сравни waterfall до и после."
+en = "The main font loads late because the browser only finds it in the CSS. Add link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin to the head for this file only, and compare the waterfall before and after."
+
+[[confused]]
+name = "preloader"
+ru = "Заставка или крутилка на время загрузки. Она ничего не ускоряет."
+en = "A splash screen or spinner shown while loading. It speeds nothing up."
+
+[[confused]]
+name = "lazy loading"
+ru = "Наоборот: скачать как можно позже."
+en = "The opposite: download as late as possible."
+
+[demo]
+html = '''
+<label class="hint" data-is="preload"><input type="checkbox" checked> <span>&lt;link rel="preload"&gt;</span></label>
+<div class="row">
+  <button type="button" class="btn ghost">[[Загрузить|Load]]</button>
+  <p class="note" role="status"></p>
+</div>
+<div class="falls">
+  <span>HTML</span><div class="lane"><i class="bar html"></i></div>
+  <span>CSS</span><div class="lane"><i class="bar css"></i></div>
+  <span>font</span><div class="lane"><i class="late"></i><i class="bar font" data-is="font"></i><i class="finish" data-is="ready"></i></div>
+</div>
+'''
+css = '''
+.hint { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 0 auto 12px; padding: 6px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--plate); }
+.row { margin-bottom: 12px; }
+.btn { padding: 0 12px; }
+.falls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 10px; font-weight: 600; }
+.lane { position: relative; height: 24px; border-radius: 4px; background: rgb(255 255 255 / 0.16); }
+.lane i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.bar { background: #fff; }
+.html { left: 0; width: 20%; }
+.css { left: 20%; width: 30%; }
+.font { left: var(--from); width: 40%; background: var(--point); }
+.late { left: 50%; width: 40%; border: 2px dashed #fff; }
+.lane .finish { top: -62px; bottom: -4px; left: calc(var(--from) + 40%); width: 4px; margin-left: 2px; border-radius: 2px; background: var(--point); }
+'''
+js = '''
+const preload = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const bars = demo.querySelectorAll(".bar");
+const spans = () => [[0, 20], [20, 30], [preload.checked ? 20 : 50, 40]];
+const total = () => (preload.checked ? 600 : 900);
+const draw = () => {
+  demo.style.setProperty("--from", spans()[2][0] + "%");
+  kit.say(note, `Готово за ${total()} ms`, `Ready in ${total()} ms`);
+};
+kit.run(demo.querySelector("button"), async () => {
+  const time = total() * 2;
+  if (!kit.calm.matches) spans().forEach(([from, length], at) => bars[at].animate(
+    [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+    { delay: from * 20, duration: length * 20, fill: "backwards" },
+  ));
+  kit.say(note, "качаем…", "loading…");
+  await kit.wait(time);
+  draw();
+});
+preload.addEventListener("change", draw);
+draw();
+'''

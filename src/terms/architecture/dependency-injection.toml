@@ -1,0 +1,115 @@
+term = "Dependency injection"
+level = "advanced"
+kind = "standard"
+aliases = ["DI"]
+sources = [
+  "https://martinfowler.com/articles/injection.html",
+  "https://angular.dev/guide/di",
+  "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes",
+]
+
+[what]
+ru = "Класс не создаёт нужную ему деталь сам, а получает готовую снаружи. Поэтому её легко заменить, например в тесте."
+en = "A class does not create the piece it needs, it is handed one from outside. So the piece is easy to swap, in a test for example."
+
+[search]
+ru = ["подменить оплату в тестах", "передавать сервис снаружи", "не создавать зависимость внутри класса", "внедрение зависимостей"]
+en = ["swap a service in tests", "pass a service from outside", "do not create it inside the class"]
+
+[[parts]]
+name = "class"
+ru = "Тот, кому нужна деталь. Знает, что она умеет, но не знает, какая именно пришла."
+en = "The one that needs the piece. It knows what the piece can do, but not which one it got."
+
+[[parts]]
+name = "dependency"
+ru = "Деталь, без которой класс не работает. Например, способ оплаты."
+en = "The piece the class cannot work without. For example, a way to pay."
+
+[[parts]]
+name = "injector"
+ru = "Место, где деталь создают и передают внутрь: фреймворк или пара строк при запуске."
+en = "The place where the piece is created and handed over: a framework or a couple of lines at startup."
+
+[[options]]
+name = "constructor injection"
+ru = "Деталь передают при создании объекта. Самый частый способ."
+en = "The piece is passed when the object is created. The most common way."
+
+[[options]]
+name = "setter injection"
+ru = "Деталь передают после создания, отдельным методом."
+en = "The piece is passed after creation, through a separate method."
+
+[[options]]
+name = "container"
+ru = "Инструмент, который сам создаёт и раздаёт детали. Встроен в Angular, .NET и Spring."
+en = "A tool that creates and hands out the pieces for you. Built into Angular, .NET and Spring."
+
+[[options]]
+name = "lifetime"
+ru = "Сколько живёт деталь. В .NET: singleton — одна на всё приложение, scoped — одна на веб-запрос, transient — каждый раз новая."
+en = "How long a piece lives. In .NET: singleton is one for the whole app, scoped is one per web request, transient is new every time."
+
+[[options]]
+name = "fake"
+ru = "Простая замена для тестов: отвечает как настоящая, но денег не списывает."
+en = "A simple stand-in for tests: it answers like the real one but takes no money."
+
+[prompt]
+ru = "Используй dependency injection: OrderService получает сервис оплаты через конструктор и не создаёт его сам. Опиши оплату интерфейсом с методом pay. В приложении передавай Stripe, в тестах — FakePayments."
+en = "Use dependency injection: OrderService receives the payment service through its constructor and does not create it. Describe payments as an interface with a pay method. Pass Stripe in the app and FakePayments in tests."
+
+[[confused]]
+name = "dependency (package)"
+ru = "Чужая библиотека, которую ставят через npm или pip. Слово то же, смысл другой."
+en = "Someone else’s library installed with npm or pip. Same word, different meaning."
+
+[[confused]]
+name = "service locator"
+ru = "Класс сам идёт в общий список и берёт деталь. При injection ему её приносят."
+en = "The class goes to a shared list and takes the piece itself. With injection the piece is brought to it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="owner" data-is="class"><b>OrderService</b><span class="socket"><span class="plug" data-is="dependency">Stripe</span></span></div>
+  <div class="row" role="group" aria-labelledby="dependency-injection-pick">
+    <span id="dependency-injection-pick">[[Деталь:|Piece:]]</span>
+    <button type="button" class="btn ghost pick" aria-pressed="true">Stripe</button>
+    <button type="button" class="btn ghost pick" aria-pressed="false">PayPal</button>
+    <button type="button" class="btn ghost pick" aria-pressed="false">Fake</button>
+  </div>
+  <div class="row test">
+    <button type="button" class="btn pay">[[Оплатить|Pay]]</button>
+    <p class="note" role="status">[[Код класса не меняется|The class code stays the same]]</p>
+  </div>
+  <code class="code" data-is="injector">new OrderService(<wbr>new <span class="made">Stripe</span>())</code>
+</div>
+'''
+css = '''
+.owner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border-radius: 10px; background: #fff; color: var(--ink); }
+.socket { min-width: 96px; padding: 6px; border: 2px dashed var(--ink); border-radius: 8px; }
+.plug { display: block; padding: 4px 8px; border-radius: 4px; background: var(--plate); color: #fff; font-weight: 700; text-align: center; }
+.pick { padding: 0 8px; }
+.pick[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: 0 0 0 2px #fff; }
+.test { flex-wrap: nowrap; }
+.note { min-height: 48px; display: grid; align-items: center; line-height: 1.3; }
+.code { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+'''
+js = '''
+const plug = demo.querySelector(".plug");
+const note = demo.querySelector(".note");
+const picks = [...demo.querySelectorAll(".pick")];
+for (const pick of picks) pick.addEventListener("click", () => {
+  if (pick.textContent === plug.textContent) return;
+  for (const other of picks) other.setAttribute("aria-pressed", other === pick);
+  plug.textContent = demo.querySelector(".made").textContent = pick.textContent;
+  if (!kit.calm.matches) plug.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], 250);
+  kit.say(note, "Деталь другая, класс тот же", "A different piece, the same class");
+});
+demo.querySelector(".pay").addEventListener("click", () => {
+  if (plug.textContent === "Fake") kit.say(note, "Тест прошёл, деньги не тронуты", "The test passed, no money was touched");
+  else kit.say(note, "Списано $10 через " + plug.textContent, "Charged $10 through " + plug.textContent);
+});
+'''

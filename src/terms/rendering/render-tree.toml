@@ -1,0 +1,102 @@
+term = "Render tree"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://web.dev/articles/critical-rendering-path/render-tree-construction",
+  "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+]
+
+[what]
+ru = "Дерево из того, что надо нарисовать. Браузер берёт DOM, добавляет стили и выбрасывает узлы, которых не должно быть на экране."
+en = "A tree of what has to be drawn. The browser takes the DOM, adds the styles and drops the nodes that should not be on the screen."
+
+[search]
+ru = ["почему элемент есть в коде, но его не видно", "скрыть элемент, чтобы не занимал место", "что браузер рисует на экране"]
+en = ["element is in the code but not visible", "hide an element without leaving a gap"]
+
+[[parts]]
+name = "CSSOM"
+ru = "Все правила CSS, собранные браузером в своё дерево. Отсюда узлы получают стили."
+en = "All CSS rules, collected by the browser into a tree of their own. Nodes get their styles from here."
+
+[[parts]]
+name = "DOM"
+ru = "Все узлы страницы, даже невидимые, например `head`."
+en = "Every node of the page, even invisible ones such as `head`."
+
+[[parts]]
+name = "render tree"
+ru = "Только узлы, которые участвуют в отрисовке, уже со стилями."
+en = "Only the nodes that take part in drawing, with their styles."
+
+[[options]]
+name = "display: none"
+ru = "Узла нет в render tree. Не виден и не занимает места."
+en = "The node is not in the render tree. Not visible, takes no space."
+
+[[options]]
+name = "visibility: hidden"
+ru = "Узел остаётся пустой коробкой: не виден, но место занято."
+en = "The node stays as an empty box: not visible, but its space is taken."
+
+[[options]]
+name = "opacity: 0"
+ru = "Узел остаётся, просто прозрачный. Место занято, и на него можно нажать."
+en = "The node stays, only transparent. It takes space and can still be clicked."
+
+[[knobs]]
+id = "css"
+ru = "Правило для p"
+en = "Rule for p"
+choices = ["display: none", "visibility: hidden", "opacity: 0"]
+
+[prompt]
+ru = "Скрой подсказку через `{css}`. Проверь, не осталось ли на её месте пустоты и нельзя ли случайно нажать на невидимое."
+en = "Hide the hint with `{css}`. Check that it leaves no gap and that nobody can click the invisible element by accident."
+
+[[confused]]
+name = "DOM"
+ru = "Полное дерево страницы. Узел с `display: none` в DOM есть, а в render tree его нет."
+en = "The full tree of the page. A node with `display: none` is in the DOM but not in the render tree."
+
+[[confused]]
+name = "accessibility tree"
+ru = "Дерево для программ чтения с экрана: роли и названия, а не картинка."
+en = "A tree for screen readers: roles and names, not looks."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="split">
+    <ul class="panel" data-is="DOM"><li>head</li><li>h1</li><li>p</li><li>button</li></ul>
+    <b aria-hidden="true">+</b>
+    <p class="panel rule" data-is="CSSOM">p { <span></span> }</p>
+    <b aria-hidden="true">=</b>
+    <ul class="panel" data-is="render tree"><li class="none">head</li><li>h1</li><li class="p">p</li><li>button</li></ul>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.split { display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr; align-items: center; }
+.split > b { text-align: center; }
+.panel { display: grid; align-content: center; gap: 4px; height: 128px; padding: 5px; font-size: 14px; }
+.rule { font-weight: 600; line-height: 1.4; }
+li { padding: 0 2px; border: 2px solid var(--plate); border-radius: 6px; background: var(--plate); color: #fff; font-weight: 600; line-height: 22px; text-align: center; }
+.none { visibility: hidden; }
+.empty { border-style: dashed; background: #fff; color: var(--ink); }
+.note { min-height: 48px; }
+'''
+js = '''
+const node = demo.querySelector(".p");
+const texts = {
+  "display: none": ["p нет: не виден и не занимает места", "p is gone: not visible, takes no space"],
+  "visibility: hidden": ["p остался пустой коробкой: место занято", "p stays as an empty box: the space is taken"],
+  "opacity: 0": ["p остался, но прозрачный: на него можно нажать", "p stays but transparent: it can be clicked"],
+};
+return (knobs) => {
+  demo.querySelector(".rule span").textContent = knobs.css;
+  node.className = "p " + (knobs.css === "display: none" ? "none" : "empty");
+  kit.say(demo.querySelector(".note"), ...texts[knobs.css]);
+};
+'''

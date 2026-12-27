@@ -1,0 +1,153 @@
+term = "Client cache"
+level = "advanced"
+kind = "standard"
+aliases = ["query cache"]
+sources = [
+  "https://tanstack.com/query/latest/docs/framework/react/guides/caching",
+  "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults",
+]
+
+[what]
+ru = "Ответы сервера, которые страница запомнила. Вернулись на вкладку — данные видны сразу, без нового ожидания."
+en = "Server answers the page has remembered. Come back to a tab and the data is there at once, with no new wait."
+
+[search]
+ru = ["каждый раз заново грузится", "запомнить данные с сервера", "спиннер при возврате на страницу", "данные устарели"]
+en = ["it reloads every time", "remember data from the server", "spinner when I go back", "data is out of date"]
+
+[[parts]]
+name = "cache"
+side = "below"
+ru = "Запомненные ответы. У каждого запроса своя ячейка с ключом."
+en = "The remembered answers. Each request has its own slot with a key."
+
+[[parts]]
+name = "requests"
+ru = "Сколько раз действительно спросили сервер. Свежие данные берут без запроса."
+en = "How many times the server was really asked. Fresh data needs no request."
+
+[[options]]
+name = "staleTime"
+ru = "Сколько данные считаются свежими. В TanStack Query по умолчанию 0: показать из cache и сразу обновить."
+en = "How long data counts as fresh. In TanStack Query it is 0 by default: show from cache and refresh at once."
+
+[[options]]
+name = "fresh"
+ru = "Свежие. Показываем из cache, сервер не трогаем."
+en = "Fresh. Shown from cache, the server is left alone."
+
+[[options]]
+name = "stale"
+ru = "Устаревшие. Показываем сразу, а новые подгружаем в фоне. Приём называют stale-while-revalidate."
+en = "Out of date. Shown at once while new data loads in the background. This is called stale-while-revalidate."
+
+[[options]]
+name = "gcTime"
+ru = "Когда удалить ненужные данные из памяти. В TanStack Query по умолчанию через 5 минут."
+en = "When to drop unused data from memory. 5 minutes by default in TanStack Query."
+
+[[options]]
+name = "invalidate"
+ru = "Пометить данные устаревшими вручную. Например, список заказов после нового заказа."
+en = "Mark data as out of date by hand. The order list after a new order, for example."
+
+[[knobs]]
+id = "stale"
+ru = "staleTime"
+en = "staleTime"
+unit = "s"
+value = 6
+min = 1
+max = 20
+
+[prompt]
+ru = "Подключи TanStack Query для профиля и заказов. Поставь staleTime {stale} s, устаревшие данные показывай сразу и обновляй в фоне. После создания заказа сделай invalidate списка."
+en = "Use TanStack Query for the profile and orders. Set staleTime to {stale} s, show stale data at once and refresh it in the background. After an order is created, invalidate the list."
+
+[[confused]]
+name = "HTTP cache"
+ru = "Встроен в браузер, управляется заголовком `Cache-Control`. Client cache живёт в коде страницы."
+en = "Built into the browser and controlled by the `Cache-Control` header. A client cache lives in the page’s code."
+
+[[confused]]
+name = "localStorage"
+ru = "Хранилище, которое переживает перезагрузку. Client cache обычно в памяти и при перезагрузке пропадает."
+en = "Storage that survives a reload. A client cache is usually in memory and is lost on reload."
+
+[[confused]]
+name = "store"
+ru = "Хранит state самой страницы. Client cache хранит копию того, что лежит на сервере."
+en = "Keeps the page’s own state. A client cache keeps a copy of what the server has."
+
+[demo]
+html = '''
+<p class="asked" data-is="requests">[[Запросов к серверу|Requests to the server]]: <b class="total">1</b></p>
+<div class="tabs">
+  <button type="button" class="btn ghost" aria-pressed="true">[[Профиль|Profile]]</button>
+  <button type="button" class="btn ghost" aria-pressed="false">[[Заказы|Orders]]</button>
+</div>
+<div class="panel view">
+  <p class="data">[[Анна, скидка 5%|Anna, 5% off]]</p>
+  <p class="data" hidden>[[Чай, кофе, какао|Tea, coffee, cocoa]]</p>
+  <p class="blank" hidden><span class="line"></span></p>
+  <p class="note" role="status">[[открыто раньше|opened earlier]]</p>
+</div>
+<div class="shelf" data-is="cache">
+  <div class="slot"><span>profile</span><b>stale</b><span class="life"></span></div>
+  <div class="slot"><span>orders</span><b>—</b><span class="life"></span></div>
+</div>
+'''
+css = '''
+.asked { width: fit-content; margin: 0 auto 8px; padding: 6px 4px 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.tabs .btn { padding: 0; border-radius: 8px 8px 0 0; border-color: #fff; }
+.tabs [aria-pressed="false"] { background: none; color: #fff; }
+.view { padding: 12px 16px; border-radius: 0 0 10px 10px; }
+.data { font-weight: 700; }
+.blank { padding: 8px 0; }
+.view .note { font-weight: 400; }
+.shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; border-radius: 8px; }
+.slot { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 6px 10px; border: 2px dashed #fff; border-radius: 8px; }
+.life { width: 100%; height: 4px; border-radius: 4px; background: linear-gradient(var(--point) 0 0) no-repeat 0 / 0; }
+'''
+js = '''
+const tabs = [...demo.querySelectorAll(".tabs button")];
+const data = demo.querySelectorAll(".data");
+const total = demo.querySelector(".total");
+const note = demo.querySelector(".note");
+const slots = [...demo.querySelectorAll(".slot")].map((slot, at) => ({
+  word: slot.querySelector("b"),
+  life: slot.querySelector(".life"),
+  status: at ? "—" : "stale",
+}));
+let staleTime = 0, open = 0;
+const draw = (ru, en) => {
+  tabs.forEach((tab, at) => tab.setAttribute("aria-pressed", at === open));
+  const empty = slots[open].status === "—";
+  data.forEach((text, at) => { text.hidden = at !== open || empty; });
+  demo.querySelector(".blank").hidden = !empty;
+  kit.say(note, ru, en);
+};
+const mark = (slot, status) => { slot.word.textContent = slot.status = status; };
+const load = async (at) => {
+  const slot = slots[at];
+  if (slot.loading) return;
+  slot.loading = true;
+  total.textContent = Number(total.textContent) + 1;
+  await kit.wait(1200);
+  slot.loading = false;
+  mark(slot, "fresh");
+  slot.life.animate([{ backgroundSize: "100% 100%" }, { backgroundSize: "0 100%" }], staleTime);
+  setTimeout(() => mark(slot, "stale"), staleTime);
+  if (at === open) draw("пришли свежие данные", "fresh data arrived");
+};
+tabs.forEach((tab, at) => tab.addEventListener("click", () => {
+  open = at;
+  const { status } = slots[at];
+  if (status === "fresh") return draw("из cache, без запроса", "from cache, no request");
+  if (status === "stale") draw("из cache, обновляем в фоне", "from cache, refreshing");
+  else draw("в cache пусто, ждём сервер", "cache is empty, waiting");
+  load(at);
+}));
+return (knobs) => { staleTime = knobs.stale * 1000; };
+'''

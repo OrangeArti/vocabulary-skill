@@ -1,0 +1,130 @@
+term = "LCP"
+level = "base"
+kind = "standard"
+aliases = ["Largest Contentful Paint"]
+sources = ["https://web.dev/articles/lcp", "https://web.dev/articles/optimize-lcp", "https://web.dev/articles/defining-core-web-vitals-thresholds"]
+
+[what]
+ru = "Через сколько секунд после открытия появился самый крупный блок на экране. Хорошо — 2,5 s или меньше."
+en = "The time from opening a page until the largest block on screen appears. Good is 2.5 s or less."
+
+[search]
+ru = ["главная картинка долго появляется", "страница долго грузится", "время загрузки в Lighthouse", "медленный первый экран"]
+en = ["main image shows up late", "page loads slowly", "slow first screen"]
+
+[[parts]]
+name = "FCP"
+ru = "First Contentful Paint: появилось хоть что-то, например заголовок."
+en = "First Contentful Paint: anything at all appears, a heading for example."
+
+[[parts]]
+name = "LCP element"
+ru = "Самый крупный блок первого экрана. Обычно это картинка или большой текст."
+en = "The largest block of the first screen. Usually an image or a big piece of text."
+
+[[parts]]
+name = "LCP"
+side = "below"
+ru = "Момент, когда этот блок стал виден."
+en = "The moment that block became visible."
+
+[[options]]
+name = "good"
+ru = "2,5 s или меньше. Такой результат нужен хотя бы в 75% открытий страницы."
+en = "2.5 s or less. At least 75% of page visits should get there."
+
+[[options]]
+name = "poor"
+ru = "Больше 4 s. Между 2,5 и 4 — «нужно улучшить»."
+en = "More than 4 s. Between 2.5 and 4 is “needs improvement”."
+
+[[options]]
+name = "fetchpriority"
+ru = "`fetchpriority=\"high\"` просит браузер скачать главную картинку раньше остальных."
+en = "`fetchpriority=\"high\"` asks the browser to download the main image before the others."
+
+[[options]]
+name = "image format"
+ru = "AVIF и WebP обычно легче JPEG, поэтому картинка приходит быстрее."
+en = "AVIF and WebP are usually lighter than JPEG, so the image arrives sooner."
+
+[[knobs]]
+id = "image"
+ru = "Картинка видна через"
+en = "Image appears after"
+unit = "s"
+value = 3
+min = 1
+max = 6
+step = 0.5
+
+[prompt]
+ru = "Главная картинка появляется через {image} s. Доведи LCP до 2,5 s или меньше: сохрани её в AVIF или WebP, убери с неё loading=\"lazy\", добавь fetchpriority=\"high\". Замерь LCP в Lighthouse до и после."
+en = "The main image appears after {image} s. Bring LCP down to 2.5 s or less: save it as AVIF or WebP, remove loading=\"lazy\" from it, add fetchpriority=\"high\". Measure LCP in Lighthouse before and after."
+
+[[confused]]
+name = "FCP"
+ru = "Момент, когда появилось хоть что-то. LCP ждёт самого крупного блока."
+en = "The moment anything at all appears. LCP waits for the largest block."
+
+[[confused]]
+name = "load event"
+ru = "Момент, когда скачалось всё, кроме lazy loading, даже то, чего не видно. LCP ближе к тому, что чувствует человек."
+en = "The moment everything except lazy loading has downloaded, even what you cannot see. LCP is closer to what people feel."
+
+[demo]
+html = '''
+<div class="shot">
+  <span class="heading" data-is="FCP"></span>
+  <span class="hero" data-is="LCP element"><span class="pic"></span></span>
+</div>
+<div class="row">
+  <button type="button" class="btn ghost">[[Загрузить|Load]]</button>
+  <p class="note" role="status"></p>
+</div>
+<div class="gauge"><span>≤ 2.5 s</span><span>≤ 4 s</span><span>&gt; 4 s</span><i class="mark" data-is="LCP"></i></div>
+'''
+css = '''
+padding-bottom: 14px;
+.shot { display: grid; gap: 8px; padding: 12px; border-radius: 10px; background: #fff; }
+.heading { width: 45%; height: 14px; border-radius: 4px; background: var(--ink); }
+.hero { height: 72px; border-radius: 6px; background: var(--surface); }
+.blank .heading, .waiting .pic { opacity: 0; }
+.row { margin: 12px 0; }
+.btn { padding: 0 12px; }
+.gauge { position: relative; display: grid; grid-template-columns: 5fr 3fr 4fr; border-radius: 6px; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 28px; text-align: center; }
+.gauge span:nth-child(1) { border-radius: 6px 0 0 6px; background: #fff; }
+.gauge span:nth-child(2) { background: #c6cedd; }
+.gauge span:nth-child(3) { border-radius: 0 6px 6px 0; background: #ffb4a8; }
+.mark { position: absolute; top: calc(100% + 2px); left: clamp(0px, var(--at) - 8px, 100% - 16px); width: 16px; height: 10px; }
+.mark::before { content: ""; position: absolute; inset: 0; background: var(--point); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+'''
+js = '''
+const SPAN = 6;
+const shot = demo.querySelector(".shot");
+const mark = demo.querySelector(".mark");
+const note = demo.querySelector(".note");
+let image = 0;
+const grade = () => {
+  if (image <= 2.5) kit.say(note, `${image} s: хорошо`, `${image} s: good`);
+  else if (image <= 4) kit.say(note, `${image} s: улучшить`, `${image} s: improve`);
+  else kit.say(note, `${image} s: плохо`, `${image} s: poor`);
+};
+kit.run(demo.querySelector("button"), async () => {
+  const time = image * 1000;
+  shot.classList.add("blank", "waiting");
+  kit.say(note, "ждём…", "waiting…");
+  // Едет только стрелка: сама метка LCP стоит на месте
+  if (!kit.calm.matches) mark.animate([{ translate: -mark.offsetLeft - 8 + "px" }, { translate: "0px" }], { duration: time, pseudoElement: "::before" });
+  await kit.wait(500);
+  shot.classList.remove("blank");
+  await kit.wait(time - 500);
+  shot.classList.remove("waiting");
+  grade();
+});
+return (knobs) => {
+  image = knobs.image;
+  demo.style.setProperty("--at", (image / SPAN) * 100 + "%");
+  grade();
+};
+'''

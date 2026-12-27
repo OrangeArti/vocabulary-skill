@@ -1,0 +1,123 @@
+term = "Sticky"
+level = "base"
+kind = "standard"
+aliases = ["position: sticky", "sticky position"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"]
+
+[what]
+ru = "Элемент едет вместе со страницей, а дойдя до края экрана, прилипает и остаётся на виду."
+en = "An element that scrolls with the page until it reaches the edge of the screen, then sticks and stays in view."
+
+[search]
+ru = ["шапка остаётся сверху при прокрутке", "прилипает при скролле", "закрепить заголовок таблицы"]
+en = ["header stays on top while scrolling", "freeze the table header"]
+
+[[parts]]
+name = "sticky element"
+side = "above"
+ru = "То, что прилипает: шапка, заголовок раздела, строка таблицы."
+en = "The thing that sticks: a page header, a section heading, a table row."
+
+[[parts]]
+name = "parent"
+side = "above"
+ru = "Родитель. Когда он заканчивается, sticky уезжает вместе с ним."
+en = "The parent. When it ends, the sticky element leaves with it."
+
+[[parts]]
+name = "scroll container"
+side = "below"
+ru = "Ближайший родитель с прокруткой. Элемент прилипает к его краю."
+en = "The nearest scrolling parent. The element sticks to its edge."
+
+[[options]]
+name = "top: 0"
+ru = "На каком расстоянии от края прилипнуть. Без `top`, `bottom`, `left` или `right` sticky не работает."
+en = "How far from the edge to stick. Without `top`, `bottom`, `left` or `right`, sticky does nothing."
+
+[[options]]
+name = "bottom: 0"
+ru = "Прилипает к нижнему краю. Например, панель с кнопкой «Сохранить»."
+en = "Sticks to the bottom edge. For example, a bar with a Save button."
+
+[[options]]
+name = "z-index"
+ru = "Нужен, если содержимое при прокрутке оказывается поверх заголовка."
+en = "Needed when scrolling content ends up on top of the heading."
+
+[[options]]
+name = "overflow"
+ru = "Родитель с `overflow: hidden` или `auto` становится местом прокрутки. Частая причина, почему sticky не прилипает."
+en = "A parent with `overflow: hidden` or `auto` becomes the scroll container. A common reason sticky does not stick."
+
+[[knobs]]
+id = "top"
+ru = "Top"
+en = "Top"
+unit = "px"
+value = 0
+min = 0
+max = 32
+
+[prompt]
+ru = "Сделай заголовок прилипающим: position: sticky, top: {top} px, непрозрачный фон и z-index выше содержимого. Проверь, что ни у одного родителя нет лишнего overflow: hidden."
+en = "Make the heading sticky: position: sticky, top: {top} px, a solid background and a z-index above the content. Check that no parent has a stray overflow: hidden."
+
+[[confused]]
+name = "fixed"
+ru = "`position: fixed` закреплён на экране всегда, с первой секунды, и места в странице не занимает."
+en = "`position: fixed` is pinned to the screen from the very start and takes no space in the page."
+
+[[confused]]
+name = "absolute"
+ru = "Стоит в точных координатах внутри родителя с position и уезжает вместе с ним."
+en = "Sits at exact coordinates inside a parent that has position, and scrolls away with it."
+
+[demo]
+html = '''
+<span class="pin" data-is="scroll container"></span>
+<div class="box" tabindex="0" role="region" aria-labelledby="sticky-name" data-is="scroll container">
+  <p class="hidden" id="sticky-name">[[Список с прокруткой|Scrolling list]]</p>
+  <div class="group" data-is="parent">
+    <p class="bar" data-is="sticky element">[[Сегодня|Today]]</p>
+    <span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  </div>
+  <div class="group">
+    <p class="bar">[[Вчера|Yesterday]]</p>
+    <span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  </div>
+  <div class="group">
+    <p class="bar">[[Раньше|Earlier]]</p>
+    <span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span>
+  </div>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.box { position: relative; height: 176px; padding: 0 8px; border-radius: 8px; background: #fff; overflow-y: auto; }
+.group { display: grid; gap: 16px; margin-bottom: 8px; padding-bottom: 16px; border: 2px solid #9db1f5; border-radius: 6px; }
+.bar { position: sticky; top: var(--top); padding: 4px 12px; background: var(--ink); color: #fff; font-weight: 700; }
+.line { width: auto; margin: 0 12px; }
+.pin { position: absolute; left: 90%; top: 174px; width: 2px; height: 2px; pointer-events: none; }
+.pin.hot { outline: none; }
+.note { max-width: 80%; margin-top: 12px; }
+'''
+js = '''
+const box = demo.querySelector(".box");
+const bars = [...demo.querySelectorAll(".bar")];
+const note = demo.querySelector(".note");
+let top = 0, shown = null;
+const watch = () => {
+  const stuck = bars.some((bar) => bar.offsetTop > bar.parentElement.offsetTop + 2 && bar.offsetTop <= box.scrollTop + top + 1);
+  if (stuck === shown) return;
+  shown = stuck;
+  if (stuck) kit.say(note, "Заголовок прилип", "The heading is stuck");
+  else kit.say(note, "Прокрутите список", "Scroll the list");
+};
+box.addEventListener("scroll", watch);
+return (knobs) => {
+  top = knobs.top;
+  demo.style.setProperty("--top", top + "px");
+  watch();
+};
+'''

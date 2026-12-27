@@ -1,0 +1,144 @@
+term = "Uptime"
+level = "advanced"
+kind = "standard"
+aliases = ["availability"]
+sources = [
+  "https://sre.google/sre-book/availability-table/",
+  "https://sre.google/sre-book/service-level-objectives/",
+]
+
+[what]
+ru = "Какую долю времени сервис работал. 99.9% звучит почти как всегда, но это около 43 минут простоя в месяц."
+en = "The share of time a service was working. 99.9% sounds like always, yet it allows about 43 minutes of downtime a month."
+
+[search]
+ru = ["сколько времени сайт не работал", "три девятки", "процент доступности", "страница статуса"]
+en = ["how long was the site down", "three nines", "percentage of time online", "status page"]
+
+[[parts]]
+name = "uptime"
+ru = "Доля рабочего времени за период."
+en = "The share of working time over a period."
+
+[[parts]]
+name = "error budget"
+ru = "Сколько простоя ещё можно позволить, не нарушив цель."
+en = "How much more downtime you can afford without missing the target."
+
+[[parts]]
+name = "downtime"
+side = "below"
+ru = "Время, когда сервис не работал. За период складывают все сбои."
+en = "Time when the service was down. All outages in the period are added up."
+
+[[options]]
+name = "99%"
+ru = "7.2 часа простоя за 30 дней."
+en = "7.2 hours of downtime in 30 days."
+
+[[options]]
+name = "99.9%"
+ru = "43.2 минуты за 30 дней."
+en = "43.2 minutes in 30 days."
+
+[[options]]
+name = "99.99%"
+ru = "4.32 минуты за 30 дней. Вручную за это время не починить."
+en = "4.32 minutes in 30 days. Too short to fix things by hand."
+
+[[options]]
+name = "99.999%"
+ru = "25.9 секунды за 30 дней."
+en = "25.9 seconds in 30 days."
+
+[[options]]
+name = "SLO"
+ru = "Цель, которую команда ставит себе сама."
+en = "The target a team sets for itself."
+
+[[options]]
+name = "SLA"
+ru = "Обещание клиентам в договоре. За нарушение обычно что-то возвращают."
+en = "A promise to customers in a contract. Breaking it usually costs something."
+
+[[knobs]]
+id = "target"
+ru = "Цель"
+en = "Target"
+choices = ["99.9%", "99%", "99.5%", "99.95%", "99.99%"]
+
+[prompt]
+ru = "Настрой проверку сайта снаружи раз в минуту и страницу статуса с uptime за 30 дней. Цель — {target}. Предупреди меня, когда израсходована половина допустимого простоя."
+en = "Set up an outside check of the site every minute and a status page with uptime for 30 days. The target is {target}. Warn me when half of the allowed downtime is used up."
+
+[[confused]]
+name = "latency"
+ru = "Время ответа. Сайт может работать без перерывов и всё равно быть медленным."
+en = "Response time. A site can be up all the time and still be slow."
+
+[[confused]]
+name = "health check"
+ru = "Внутренняя проверка одной программы. Uptime считают снаружи, глазами посетителя."
+en = "An inside check of one program. Uptime is best measured from outside, as a visitor sees it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="sums">
+    <div class="sum" data-is="uptime"><b class="share"></b><span>uptime</span></div>
+    <div class="sum" data-is="error budget"><b class="left"></b><span>[[мин в запасе|min left]]</span></div>
+  </div>
+  <p class="note" role="status"></p>
+  <div class="days"></div>
+  <span class="mark" data-is="downtime"></span>
+</div>
+'''
+css = '''
+.sums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sum { display: grid; justify-items: center; padding: 8px 4px; border-radius: 10px; background: #fff; color: var(--ink); line-height: 1.3; }
+.sum b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.over .sum:nth-child(2) { background: #ffb4a8; }
+.days { display: grid; grid-template-columns: repeat(10, 1fr); }
+.day { height: 34px; padding: 0; border: 2px solid var(--plate); border-radius: 6px; background: #9fd8b8; }
+.day[aria-pressed="true"] { background: #ff8f7d; }
+.mark { position: absolute; width: 10%; height: 34px; pointer-events: none; }
+'''
+js = '''
+const MONTH = 30 * 24 * 60;
+const box = demo.querySelector(".col");
+const note = demo.querySelector(".note");
+const mark = demo.querySelector(".mark");
+let target = 0;
+const days = Array.from({ length: 30 }, (_, index) => {
+  const day = document.createElement("button");
+  const name = document.createElement("span");
+  name.className = "hidden";
+  kit.say(name, "Сбой в день " + (index + 1), "Outage on day " + (index + 1));
+  day.type = "button";
+  day.className = "day";
+  day.append(name);
+  day.setAttribute("aria-pressed", index === 26);
+  day.addEventListener("click", () => {
+    day.setAttribute("aria-pressed", day.getAttribute("aria-pressed") === "false");
+    draw();
+  });
+  return day;
+});
+demo.querySelector(".days").append(...days);
+function draw() {
+  const bad = days.flatMap((day, index) => day.getAttribute("aria-pressed") === "true" ? index : []);
+  const down = bad.length * 15;
+  // Метка downtime стоит у последнего дня со сбоем
+  const last = bad.at(-1);
+  mark.hidden = last === undefined;
+  mark.style.left = (last % 10) * 10 + "%";
+  mark.style.bottom = (2 - Math.floor(last / 10)) * 34 + "px";
+  const left = Math.floor(MONTH * (1 - target / 100) + 0.001) - down;
+  demo.querySelector(".share").textContent = (Math.floor((1 - down / MONTH) * 10000) / 100).toFixed(2) + "%";
+  demo.querySelector(".left").textContent = left;
+  box.classList.toggle("over", left < 0);
+  if (left < 0) kit.say(note, "Простой " + down + " мин, цель сорвана", "Down for " + down + " min, target missed");
+  else kit.say(note, "Простой " + down + " мин. Нажмите на день", "Down for " + down + " min. Press a day");
+}
+return (knobs) => { target = parseFloat(knobs.target); draw(); };
+'''

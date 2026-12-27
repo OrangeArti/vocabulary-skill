@@ -1,0 +1,131 @@
+term = "Index"
+level = "base"
+kind = "standard"
+aliases = ["database index", "DB index"]
+sources = [
+  "https://www.postgresql.org/docs/current/indexes-intro.html",
+  "https://www.postgresql.org/docs/current/indexes-types.html",
+  "https://www.postgresql.org/docs/current/indexes-unique.html",
+  "https://www.postgresql.org/docs/current/using-explain.html",
+]
+
+[what]
+ru = "Как указатель в конце книги: база сразу видит, где лежит нужная строка, и не читает всю таблицу подряд."
+en = "Like the index at the back of a book: the database sees where the row is and does not read the whole table."
+
+[search]
+ru = ["запрос к базе очень медленный", "ускорить поиск в таблице", "страница со списком долго открывается"]
+en = ["database query is slow", "speed up search in a table", "list page takes long to open"]
+
+[[parts]]
+name = "index"
+ru = "Упорядоченный список значений. У каждого записано, где искать строку."
+en = "A sorted list of values. Each one notes where to find its row."
+
+[[parts]]
+name = "row"
+ru = "Строка таблицы. Строки лежат не по порядку, поэтому без index их читают все подряд."
+en = "A row of the table. Rows are in no order, so without an index they are read one after another."
+
+[[options]]
+name = "B-tree"
+ru = "Обычный вид, PostgreSQL берёт его по умолчанию. Подходит для точного поиска, диапазонов и сортировки."
+en = "The usual kind and the PostgreSQL default. Good for exact search, ranges and sorting."
+
+[[options]]
+name = "unique index"
+ru = "Заодно запрещает повторы, например два одинаковых email."
+en = "Also forbids repeats, such as two identical emails."
+
+[[options]]
+name = "composite index"
+ru = "По нескольким столбцам сразу. Порядок столбцов важен."
+en = "Covers several columns at once. The order of columns matters."
+
+[[options]]
+name = "write overhead"
+ru = "Цена: при каждой записи базе надо обновить и index. Поэтому лишние убирают."
+en = "The price: every write has to update the index too. That is why unused ones are removed."
+
+[[options]]
+name = "EXPLAIN"
+ru = "Команда, которая показывает, как база будет искать: `Seq Scan` — подряд, `Index Scan` и `Bitmap Heap Scan` — через index."
+en = "A command that shows how the database will search: `Seq Scan` reads everything, `Index Scan` and `Bitmap Heap Scan` use an index."
+
+[prompt]
+ru = "Поиск заказов по email медленный. Посмотри запрос через EXPLAIN ANALYZE. Если там Seq Scan, добавь index на `orders.email` в новой migration через CREATE INDEX CONCURRENTLY, чтобы не остановить запись в таблицу. Покажи время до и после."
+en = "Searching orders by email is slow. Check the query with EXPLAIN ANALYZE. If you see a Seq Scan, add an index on `orders.email` in a new migration with CREATE INDEX CONCURRENTLY, so writes to the table do not stop. Show the time before and after."
+
+[[confused]]
+name = "primary key"
+ru = "Правило «номер не повторяется». PostgreSQL сам создаёт index для primary key и UNIQUE. Для остальных столбцов его добавляют отдельно."
+en = "The rule that a number never repeats. PostgreSQL creates an index for a primary key and for UNIQUE. Other columns need one added."
+
+[[confused]]
+name = "cache"
+ru = "Хранит готовый ответ, который может устареть. Index ищет в самих данных, и ответ всегда свежий."
+en = "Keeps a ready answer that can go stale. An index searches the data itself, so the answer is always fresh."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="shelf">
+    <div class="index" data-is="index"><span>1–6</span><span>7–12</span><span>13–18</span><span>19–24</span><span>25–30</span></div>
+    <div class="rows"><span data-is="row"></span></div>
+  </div>
+  <form class="row">
+    <label>[[Найти|Find]] <input class="field" type="number" min="1" max="30" value="25"></label>
+    <label><input type="checkbox" checked> index</label>
+    <button type="button" class="btn ghost">[[Искать|Search]]</button>
+  </form>
+  <p class="note" role="status">[[Сравните с index и без него|Compare with and without the index]]</p>
+</div>
+'''
+css = '''
+.shelf { display: grid; grid-template-columns: 60px 1fr; gap: 12px; font-size: 0.875rem; font-weight: 600; line-height: 26px; text-align: center; }
+.index, .rows { display: grid; gap: 4px; }
+.rows { grid-template-columns: repeat(6, 1fr); }
+.shelf span { border-radius: 4px; background: #fff; color: var(--ink); }
+.off span { background: none; color: #fff; text-decoration: line-through; }
+.shelf .read { background: #9fd3c3; }
+.shelf .found { background: var(--point); }
+label { display: flex; align-items: center; gap: 8px; }
+[type="number"] { width: 64px; padding: 0 4px 0 8px; }
+[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.btn { padding: 0 12px; }
+'''
+js = '''
+const order = [17, 4, 29, 11, 23, 8, 2, 26, 14, 30, 6, 19, 21, 1, 12, 28, 9, 15, 24, 3, 27, 10, 18, 5, 13, 22, 7, 25, 16, 20];
+const [wanted, withIndex] = demo.querySelectorAll("input");
+const index = demo.querySelector(".index");
+const rows = demo.querySelector(".rows");
+const note = demo.querySelector(".note");
+order.forEach((number, at) => {
+  const cell = at ? rows.appendChild(document.createElement("span")) : rows.firstElementChild;
+  cell.textContent = number;
+});
+const step = (cell, look) => {
+  cell.classList.add(look);
+  return kit.calm.matches ? null : kit.wait(look === "read" ? 45 : 0);
+};
+withIndex.addEventListener("input", () => index.classList.toggle("off", !withIndex.checked));
+demo.querySelector("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  demo.querySelector("button").click();
+});
+kit.run(demo.querySelector("button"), async () => {
+  const number = Math.min(30, Math.max(1, Math.round(wanted.value) || 1));
+  wanted.value = number;
+  for (const cell of [...index.children, ...rows.children]) cell.classList.remove("read", "found");
+  const at = order.indexOf(number);
+  const target = rows.children[at];
+  if (withIndex.checked) {
+    await step(index.children[Math.ceil(number / 6) - 1], "found");
+    if (!kit.calm.matches) await kit.wait(500);
+    await step(target, "found");
+    return kit.say(note, "Прочитана 1 строка из 30", "1 row of 30 read");
+  }
+  for (const cell of rows.children) await step(cell, cell === target ? "found" : "read");
+  kit.say(note, "Прочитаны все 30 строк: вдруг подходит не одна", "All 30 rows read: more than one might match");
+});
+'''

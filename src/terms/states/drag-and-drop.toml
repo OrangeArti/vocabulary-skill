@@ -1,0 +1,157 @@
+term = "Drag and drop"
+level = "base"
+kind = "standard"
+aliases = ["DnD", "drag & drop"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Предмет берут, тащат и отпускают в другом месте. Так двигают задачи по доске, меняют порядок и загружают файлы."
+en = "You grab a thing, drag it and let go somewhere else. Used to move tasks on a board, change the order and upload files."
+
+[search]
+ru = ["перетащить мышкой", "перетаскивать карточки между колонками", "закинуть файл в окно"]
+en = ["move cards with the mouse", "drop a file into the page"]
+
+[[parts]]
+name = "draggable"
+side = "above"
+ru = "Предмет, который можно тащить. Пока его несут, он приподнят или полупрозрачен."
+en = "The thing you can drag. While it is carried it is lifted or see-through."
+
+[[parts]]
+name = "drag handle"
+side = "above"
+ru = "Точки, за которые берут. Показывают, что предмет двигается."
+en = "The dots you grab. They show that the thing moves."
+
+[[parts]]
+name = "drop zone"
+side = "below"
+ru = "Место, куда можно отпустить. Подсвечивается, когда предмет над ним. Ещё говорят drop target."
+en = "The place where you can let go. It lights up when the thing is over it. Also called a drop target."
+
+[[options]]
+name = "drag preview"
+ru = "Копия предмета, которая летит за курсором."
+en = "A copy of the thing that follows the cursor."
+
+[[options]]
+name = "drop indicator"
+ru = "Линия или пустое место там, куда предмет встанет."
+en = "A line or an empty slot where the thing will land."
+
+[[options]]
+name = "sortable list"
+ru = "Перетаскивание меняет порядок строк."
+en = "Dragging changes the order of rows."
+
+[[options]]
+name = "threshold"
+ru = "Сдвиг в px, после которого щелчок считается перетаскиванием. Например, 5."
+en = "The move in px after which a click counts as a drag. For example, 5."
+
+[[options]]
+name = "dragover, drop"
+ru = "События браузера. Нужны, чтобы принять файл с компьютера."
+en = "Browser events. You need them to accept a file from the computer."
+
+[[options]]
+name = "WCAG 2.5.7"
+ru = "Уровень AA: то же самое должно получаться и без перетаскивания, простым нажатием."
+en = "Level AA: the same must be possible without dragging, with a simple press."
+
+[prompt]
+ru = "Добавь drag and drop задач между колонками: берут за drag handle, drop zone подсвечивается, на месте вставки drop indicator. Работает пальцем и мышью. Для клавиатуры и простого нажатия сделай меню «Переместить в…». Порядок сохраняй сразу."
+en = "Add drag and drop for tasks between columns: grab by the drag handle, the drop zone lights up, a drop indicator marks the landing spot. It works with a finger and a mouse. For the keyboard and plain clicks add a “Move to…” menu. Save the order right away."
+
+[[confused]]
+name = "swipe"
+ru = "Быстрый взмах пальцем в сторону. Предмет никуда не кладут."
+en = "A quick flick of a finger. Nothing is put anywhere."
+
+[[confused]]
+name = "resize"
+ru = "Тянут за край, чтобы изменить размер, а не место."
+en = "You pull an edge to change the size, not the place."
+
+[[confused]]
+name = "upload button"
+ru = "Файл выбирают в окне системы. Часто стоит рядом с drop zone."
+en = "You pick a file in a system window. It often sits next to a drop zone."
+
+[demo]
+html = '''
+<div class="board">
+  <div class="zone">
+    <p>[[В работе|Doing]]</p>
+    <button type="button"><span class="dots" data-is="drag handle"><svg class="grip" viewBox="0 0 8 16" width="10" height="20" fill="currentColor" aria-hidden="true"><circle cx="2" cy="3" r="1.3"/><circle cx="6" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="2" cy="13" r="1.3"/><circle cx="6" cy="13" r="1.3"/></svg></span>[[Макет|Mockup]]</button>
+    <button type="button"><span class="dots"><svg class="grip" viewBox="0 0 8 16" width="10" height="20" fill="currentColor" aria-hidden="true"><circle cx="2" cy="3" r="1.3"/><circle cx="6" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="2" cy="13" r="1.3"/><circle cx="6" cy="13" r="1.3"/></svg></span>[[Текст|Text]]</button>
+  </div>
+  <div class="zone" data-is="drop zone">
+    <p>[[Готово|Done]]</p>
+    <button type="button" data-is="draggable"><span class="dots"><svg class="grip" viewBox="0 0 8 16" width="10" height="20" fill="currentColor" aria-hidden="true"><circle cx="2" cy="3" r="1.3"/><circle cx="6" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="2" cy="13" r="1.3"/><circle cx="6" cy="13" r="1.3"/></svg></span>[[Логотип|Logo]]</button>
+  </div>
+</div>
+<p class="note" role="status">[[Тащите или нажмите|Drag or just press]]</p>
+'''
+css = '''
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.zone { display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 172px; padding: 8px; border: 2px dashed #9db1f5; border-radius: 10px; }
+.zone p { font-size: 0.875rem; font-weight: 700; text-align: center; }
+.over { border: 2px solid var(--point); background: rgb(255 255 255 / 0.16); }
+button { display: flex; align-items: center; gap: 6px; min-width: 0; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; cursor: grab; touch-action: none; user-select: none; }
+.dots { flex: none; padding: 6px 0; color: var(--muted); }
+.grip { display: block; }
+.lifted { position: relative; z-index: 1; rotate: 3deg; box-shadow: 0 8px 20px rgb(0 0 0 / 0.4); cursor: grabbing; }
+.note { margin-top: 8px; }
+'''
+js = '''
+const zones = [...demo.querySelectorAll(".zone")];
+let start = null, dragged = false;
+const under = (event) => zones.find((zone) => {
+  const { left, right, top, bottom } = zone.getBoundingClientRect();
+  return event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+});
+const drop = (item, zone) => {
+  zone.append(item);
+  item.focus();
+  const done = zones[1].querySelectorAll("button").length;
+  kit.say(demo.querySelector(".note"), "Готово: " + done + " из 3", "Done: " + done + " of 3");
+};
+for (const item of demo.querySelectorAll("button")) {
+  const land = () => {
+    start = null;
+    item.classList.remove("lifted");
+    item.style.translate = "";
+    for (const zone of zones) zone.classList.remove("over");
+  };
+  item.addEventListener("pointerdown", (event) => {
+    if (event.button) return;
+    item.setPointerCapture(event.pointerId);
+    start = { x: event.clientX, y: event.clientY };
+    dragged = false;
+  });
+  item.addEventListener("pointermove", (event) => {
+    if (!start) return;
+    const [x, y] = [event.clientX - start.x, event.clientY - start.y];
+    if (!dragged && Math.hypot(x, y) < 5) return;
+    dragged = true;
+    item.classList.add("lifted");
+    item.style.translate = x + "px " + y + "px";
+    for (const zone of zones) zone.classList.toggle("over", zone === under(event));
+  });
+  item.addEventListener("pointerup", (event) => {
+    if (start && dragged && under(event)) drop(item, under(event));
+    land();
+  });
+  item.addEventListener("pointercancel", land);
+  item.addEventListener("click", (event) => {
+    // После перетаскивания браузер тоже присылает click. У клавиатуры detail равен 0
+    if (dragged && event.detail) return;
+    drop(item, zones.find((zone) => !zone.contains(item)));
+  });
+}
+'''

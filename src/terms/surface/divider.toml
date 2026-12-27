@@ -1,0 +1,126 @@
+term = "Divider"
+level = "base"
+kind = "standard"
+aliases = ["separator", "horizontal rule"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr",
+  "https://material-web.dev/components/divider/",
+]
+
+[what]
+ru = "Тонкая линия между пунктами или блоками. Показывает, где кончается одно и начинается другое."
+en = "A thin line between items or blocks. It shows where one thing ends and the next begins."
+
+[search]
+ru = ["линия между пунктами меню", "разделитель", "полоска между блоками"]
+en = ["line between list items", "thin line between sections", "separate two blocks"]
+
+[[parts]]
+name = "inset"
+ru = "Отступ слева. Линия начинается там же, где текст, и не режет иконки."
+en = "The gap on the left. The line starts where the text does and does not cut under the icons."
+
+[[parts]]
+name = "divider"
+ru = "Сама линия. Обычно 1 px и светлее текста, чтобы не отвлекать."
+en = "The line itself. Usually 1 px and lighter than the text, so it does not distract."
+
+[[options]]
+name = "full-width"
+ru = "Линия во всю ширину. Для границы между крупными блоками."
+en = "A line across the full width. For the border between large blocks."
+
+[[options]]
+name = "inset"
+ru = "Линия с отступом. Для пунктов одного списка: видно, что они вместе."
+en = "A line with a gap at the start. For items of one list: you see they belong together."
+
+[[options]]
+name = "vertical"
+ru = "Вертикальная линия, например между группами кнопок в панели."
+en = "A vertical line, for example between groups of buttons in a toolbar."
+
+[[options]]
+name = "<hr>"
+ru = "Тег для смены темы в тексте. Если линия только для красоты, хватит border."
+en = "The tag for a change of topic in a text. If the line is only decoration, a border is enough."
+
+[[options]]
+name = "no line"
+ru = "Часто линия не нужна: пункты и так разделяет пустое место."
+en = "Often no line is needed: empty space already separates the items."
+
+[[knobs]]
+id = "inset"
+ru = "Inset"
+en = "Inset"
+unit = "px"
+value = 40
+min = 0
+max = 80
+step = 4
+
+[[knobs]]
+id = "thickness"
+ru = "Толщина"
+en = "Thickness"
+unit = "px"
+value = 1
+min = 1
+max = 6
+
+[[knobs]]
+id = "gap"
+ru = "Место вокруг"
+en = "Space around"
+unit = "px"
+value = 8
+min = 0
+max = 20
+
+[prompt]
+ru = "Раздели пункты списка линией divider: {thickness} px, цвет из токена рамок, inset {inset} px, чтобы линия начиналась под текстом. Сверху и снизу по {gap} px. После последнего пункта линии нет."
+en = "Separate the list items with a divider: {thickness} px, color from the border token, inset {inset} px so the line starts under the text. Leave {gap} px above and below. No line after the last item."
+
+[[confused]]
+name = "border"
+ru = "Рамка принадлежит одному элементу. Divider стоит между двумя."
+en = "A border belongs to one element. A divider stands between two."
+
+[[confused]]
+name = "splitter"
+ru = "Тоже линия между областями, но её можно тянуть и менять их размер."
+en = "Also a line between two areas, but you can drag it to resize them."
+
+[demo]
+html = '''
+<div class="panel">
+  <p><i></i>[[Профиль|Profile]]</p>
+  <div class="cut"><span class="indent" data-is="inset"></span><span class="rule" data-is="divider"></span></div>
+  <p><i></i>[[Настройки|Settings]]</p>
+  <div class="cut"><span class="rule"></span></div>
+  <p><i></i>[[Помощь|Help]]</p>
+</div>
+<button type="button" class="btn ghost" aria-pressed="false">[[Без линий|No lines]]</button>
+'''
+css = '''
+.panel { padding: 12px 16px; }
+.panel p { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.panel i { width: 28px; height: 28px; border-radius: 50%; background: #b9c5e6; }
+.cut { position: relative; padding: var(--gap) 0 var(--gap) var(--inset); }
+.rule { display: block; height: var(--thickness); background: var(--border); }
+.indent { position: absolute; left: 0; top: calc(50% - 5px); width: max(4px, var(--inset)); height: 10px; border: solid var(--plate); border-width: 0 2px; background: linear-gradient(transparent 4px, var(--plate) 4px 6px, transparent 6px); }
+.bare .rule { background: none; }
+.btn { margin-top: 12px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const bare = demo.querySelector(".panel").classList.toggle("bare");
+  button.setAttribute("aria-pressed", bare);
+});
+return (knobs) => {
+  for (const name of ["inset", "thickness", "gap"]) demo.style.setProperty("--" + name, knobs[name] + "px");
+};
+'''

@@ -1,0 +1,148 @@
+term = "Y2K"
+level = "advanced"
+kind = "trend"
+aliases = ["Y2K aesthetic", "2000s style"]
+sources = ["https://en.wikipedia.org/wiki/Y2K_aesthetic", "https://cari.institute/aesthetics/y2k-aesthetic"]
+
+[what]
+ru = "Стиль рубежа 1990-х и 2000-х: хром, глянцевые «желейные» кнопки, прозрачный цветной пластик и блёстки."
+en = "The look of the late 1990s and early 2000s: chrome, glossy jelly buttons, clear colored plastic and sparkles."
+
+[search]
+ru = ["стиль нулевых", "глянцевые кнопки как желе", "хромированные буквы", "ретро сайт 2000-х"]
+en = ["early 2000s look", "glossy jelly buttons", "chrome letters"]
+
+[[parts]]
+name = "chrome text"
+ru = "Буквы как из полированного металла: светлое небо сверху, тёмная линия посередине."
+en = "Letters like polished metal: light sky on top, a dark line in the middle."
+
+[[parts]]
+name = "sparkle"
+ru = "Четырёхконечная звёздочка-блик."
+en = "A four-pointed star of light."
+
+[[parts]]
+name = "gel button"
+ru = "Глянцевая округлая кнопка с белым бликом на верхней половине."
+en = "A glossy rounded button with a white shine on its upper half."
+
+[[options]]
+name = "blobject"
+ru = "Округлые предметы без углов из цветного пластика, как iMac G3."
+en = "Rounded objects without corners in colored plastic, like the iMac G3."
+
+[[options]]
+name = "colors"
+ru = "Серебро и белый плюс яркие: лайм, оранжевый, розовый, голубой."
+en = "Silver and white plus bright colors: lime, orange, hot pink, sky blue."
+
+[[options]]
+name = "gloss"
+ru = "Сила блика. Без него gel button превращается в обычную плоскую."
+en = "How strong the shine is. Without it a gel button becomes an ordinary flat one."
+
+[[options]]
+name = "best for"
+ru = "Музыка, мода, вечеринки, игры, проекты для тех, кто скучает по нулевым."
+en = "Music, fashion, parties, games, projects for people who miss the 2000s."
+
+[[options]]
+name = "risk"
+ru = "Много блеска мешает читать. Оставьте его заголовку и одной кнопке."
+en = "Too much shine hurts reading. Keep it to the headline and one button."
+
+[[knobs]]
+id = "gloss"
+ru = "Глянец"
+en = "Gloss"
+unit = "%"
+value = 85
+min = 0
+max = 100
+step = 5
+
+[prompt]
+ru = "Сделай афишу вечеринки в стиле Y2K: заголовок chrome text, одна gel button с бликом силой {gloss}%, фон с холодным серебристым градиентом, пара sparkle. Основной текст обычным тёмным шрифтом без эффектов."
+en = "Make a party page in a Y2K style: a chrome text headline, one gel button with shine at {gloss}%, a cold silver gradient background, a couple of sparkles. Body text in a plain dark font with no effects."
+
+[[confused]]
+name = "Frutiger Aero"
+ru = "Следующая мода, с середины 2000-х: стекло, вода, трава и небо, как в Windows Vista."
+en = "The next fashion, from the mid-2000s: glass, water, grass and sky, as in Windows Vista."
+
+[[confused]]
+name = "vaporwave"
+ru = "Ирония над 1980-ми и 1990-ми: розово-фиолетовые закаты, бюсты, старые окна."
+en = "Irony about the 1980s and 1990s: pink and purple sunsets, busts, old windows."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="disc">
+  <svg class="star" data-is="sparkle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0q2 18 20 20-18 2-20 20-2-18-20-20 18-2 20-20z"/></svg>
+  <svg class="star small" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0q2 18 20 20-18 2-20 20-2-18-20-20 18-2 20-20z"/></svg>
+  <p class="chrome"><span data-is="chrome text">CYBER</span></p>
+  <button type="button" class="gel" data-is="gel button">[[Включить музыку|Play music]]</button>
+  <div class="row swatches">
+    <button type="button" style="--c: #8edb00" aria-pressed="true"><span class="hidden">[[Лайм|Lime]]</span></button>
+    <button type="button" style="--c: #ff9a3d" aria-pressed="false"><span class="hidden">[[Оранжевый|Orange]]</span></button>
+    <button type="button" style="--c: #ff86c8" aria-pressed="false"><span class="hidden">[[Розовый|Pink]]</span></button>
+    <button type="button" style="--c: #5fc9ff" aria-pressed="false"><span class="hidden">[[Голубой|Sky blue]]</span></button>
+  </div>
+</div>
+'''
+css = '''
+--gel: #8edb00;
+.disc { position: relative; padding: 14px 16px 16px; border-radius: 28px; background: radial-gradient(120% 90% at 50% 0, #fff, #d5e0ec 55%, #8fa6bf); color: #10203a; text-align: center; overflow: hidden; }
+.chrome { font-size: clamp(3rem, 21cqi, 6rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; font-style: italic; }
+.chrome span {
+  display: inline-block;
+  padding: 0 0.08em;
+  color: #1d3354;
+  background: linear-gradient(#fff 8%, #b9d2ea 38%, #6b8fb5 49%, #14263f 52%, #48678c 62%, #e6f1fb 84%, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #1d3354;
+}
+.star { position: absolute; right: 18px; top: 8px; width: 34px; fill: #fff; filter: drop-shadow(0 0 3px #2f6fd0) drop-shadow(0 0 1px #2f6fd0); }
+.star.small { right: auto; left: 16px; top: 76px; width: 20px; }
+.gel {
+  position: relative;
+  min-width: 200px;
+  min-height: 48px;
+  margin: 8px 0 12px;
+  padding: 0 28px;
+  border: 1px solid rgb(0 0 0 / 0.45);
+  border-radius: 99px;
+  background: radial-gradient(90% 90% at 50% 110%, rgb(255 255 255 / calc(var(--gloss) * 0.85)), transparent 70%), var(--gel);
+  box-shadow: 0 5px 10px rgb(0 0 0 / calc(var(--gloss) * 0.4)), inset 0 -1px 4px rgb(0 0 0 / calc(var(--gloss) * 0.4));
+  font-weight: 700;
+}
+.gel::before { content: ""; position: absolute; left: 5%; right: 5%; top: 2px; height: 42%; border-radius: 99px; background: linear-gradient(#fff, rgb(255 255 255 / 0.25)); opacity: var(--gloss); }
+.gel:active { filter: brightness(0.9); }
+.swatches { justify-content: center; }
+.swatches button { width: 28px; height: 28px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff, var(--c) 55%); box-shadow: 0 0 0 1px #10203a; }
+.swatches [aria-pressed="true"] { box-shadow: 0 0 0 3px #10203a; }
+container-type: inline-size;
+'''
+js = '''
+const gel = demo.querySelector(".gel");
+const stars = demo.querySelectorAll(".star");
+let playing = false;
+gel.addEventListener("click", () => {
+  playing = !playing;
+  if (playing) kit.say(gel, "Стоп", "Stop");
+  else kit.say(gel, "Включить музыку", "Play music");
+  if (!kit.calm.matches) for (const star of stars) star.animate([{ rotate: "0deg", scale: 1 }, { rotate: "90deg", scale: 1.5 }, { rotate: "180deg", scale: 1 }], 700);
+});
+const swatches = [...demo.querySelectorAll(".swatches button")];
+for (const swatch of swatches) {
+  swatch.addEventListener("click", () => {
+    demo.style.setProperty("--gel", swatch.style.getPropertyValue("--c"));
+    for (const other of swatches) other.ariaPressed = other === swatch;
+  });
+}
+return (knobs) => demo.style.setProperty("--gloss", knobs.gloss / 100);
+'''

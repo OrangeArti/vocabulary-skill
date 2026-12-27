@@ -1,0 +1,116 @@
+term = "White space"
+level = "base"
+kind = "standard"
+aliases = ["negative space", "whitespace"]
+sources = [
+  "https://www.nngroup.com/articles/form-design-white-space/",
+  "https://www.nngroup.com/articles/gestalt-proximity/",
+]
+
+[what]
+ru = "Пустое место вокруг и между элементами. Оно не лишнее: отделяет группы и даёт главному выделиться."
+en = "Empty space around and between elements. It is not wasted: it separates groups and lets the main thing stand out."
+
+[search]
+ru = ["всё слишком тесно", "добавить воздуха", "пустое место на странице", "элементы слиплись"]
+en = ["too crowded", "add breathing room", "empty space on a page"]
+
+[[parts]]
+name = "macro space"
+ru = "Крупная пустота: поля вокруг карточки, расстояние между разделами."
+en = "Large empty areas: margins around a card, distance between sections."
+
+[[parts]]
+name = "micro space"
+ru = "Мелкая пустота: между строками, подписью и полем, значком и текстом."
+en = "Small empty areas: between lines, a label and its field, an icon and text."
+
+[[options]]
+name = "padding, margin, gap"
+ru = "Свойства CSS, которыми задают пустоту: внутри, снаружи и между элементами."
+en = "CSS properties that create the space: inside, outside and between elements."
+
+[[options]]
+name = "proximity"
+ru = "Близкое кажется связанным. Поэтому внутри группы отступ меньше, чем между группами."
+en = "Things that are close look related. So the gap inside a group is smaller than between groups."
+
+[[options]]
+name = "any color"
+ru = "Пустота не обязана быть белой. Это любой фон без содержимого."
+en = "The space does not have to be white. It is any background without content."
+
+[[options]]
+name = "too much"
+ru = "Если пустоты слишком много, связанные вещи распадаются, а список приходится долго листать."
+en = "With too much of it, related things fall apart and lists take long to scroll."
+
+[[knobs]]
+id = "macro"
+ru = "Вокруг"
+en = "Around"
+unit = "px"
+value = 28
+min = 4
+max = 48
+
+[[knobs]]
+id = "micro"
+ru = "Между строками"
+en = "Between lines"
+unit = "px"
+value = 12
+min = 2
+max = 28
+
+[prompt]
+ru = "Добавь white space: внутри карточки {macro} px от краёв, между строками одной группы {micro} px. Между разными группами отступ заметно больше, чем внутри группы. Рамки и линии вместо воздуха не добавляй."
+en = "Add white space: {macro} px from the card edges, {micro} px between lines of one group. The gap between groups must be clearly larger than inside a group. Do not use borders or lines instead of space."
+
+[[confused]]
+name = "whitespace in code"
+ru = "Пробелы, табы и переносы строк в тексте программы."
+en = "Spaces, tabs and line breaks in program text."
+
+[[confused]]
+name = "density"
+ru = "Насколько плотно устроен весь интерфейс, например строки таблицы."
+en = "How tightly the whole interface is packed, for example table rows."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="sheet shaded">
+    <span class="air macro" data-is="macro space"></span>
+    <div class="inner">
+      <b>[[Чай|Tea]]</b>
+      <span class="air" data-is="micro space"></span>
+      <span>[[Мята и лимон|Mint and lemon]]</span>
+      <span class="air"></span>
+      <span class="cta">[[Заказать|Order]]</span>
+    </div>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="true">[[Закрасить пустоту|Shade the space]]</button>
+</div>
+'''
+css = '''
+--shade: #ffc9c2;
+.sheet { position: relative; padding: var(--macro); border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.shaded { background: var(--shade); }
+.inner { display: grid; background: #fff; line-height: 1.25; }
+.inner b { font-size: 1.5rem; font-weight: 800; }
+.air { height: var(--micro); }
+.shaded .air { background: var(--shade); }
+.macro { position: absolute; left: 0; right: 0; top: 0; height: var(--macro); }
+.cta { padding: 6px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; text-align: center; }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  button.setAttribute("aria-pressed", demo.querySelector(".sheet").classList.toggle("shaded"));
+});
+return ({ macro, micro }) => {
+  demo.style.setProperty("--macro", macro + "px");
+  demo.style.setProperty("--micro", micro + "px");
+};
+'''

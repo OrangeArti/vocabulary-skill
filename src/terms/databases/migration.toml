@@ -1,0 +1,125 @@
+term = "Migration"
+level = "base"
+kind = "standard"
+aliases = ["database migration", "schema migration"]
+sources = [
+  "https://guides.rubyonrails.org/active_record_migrations.html",
+  "https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/mental-model",
+]
+
+[what]
+ru = "Изменение структуры базы, записанное файлом. Его применяют по порядку на каждом компьютере и на сервере."
+en = "A change to the database structure written as a file. It is applied in order on every computer and on the server."
+
+[search]
+ru = ["добавить поле в базу", "изменить таблицу на рабочем сайте", "поменять структуру базы без потери данных", "у меня в базе есть столбец, а на сервере нет"]
+en = ["add a field to the database", "change a table on a live site", "column exists on my machine but not on the server"]
+
+[[parts]]
+name = "migration"
+ru = "Файл с одним изменением. Номер или дата в названии задают порядок."
+en = "A file with one change. The number or date in its name sets the order."
+
+[[parts]]
+name = "history"
+ru = "База помнит, какие файлы уже применены, и не выполняет их второй раз."
+en = "The database remembers which files were applied and does not run them twice."
+
+[[parts]]
+name = "schema"
+ru = "Структура, которая получилась: таблицы и столбцы."
+en = "The resulting structure: tables and columns."
+
+[[options]]
+name = "up, down"
+ru = "Up применяет изменение, down отменяет его."
+en = "Up applies the change, down undoes it."
+
+[[options]]
+name = "rollback"
+ru = "Отмена последней migration. Если она добавила столбец, он исчезнет вместе с данными."
+en = "Undoing the last migration. If it added a column, the column goes away with its data."
+
+[[options]]
+name = "pending"
+ru = "Файл есть, но к этой базе ещё не применён."
+en = "The file exists but has not been applied to this database yet."
+
+[[options]]
+name = "backfill"
+ru = "Заполнение нового столбца для старых строк."
+en = "Filling a new column for the old rows."
+
+[prompt]
+ru = "Добавь столбец `phone` в `users` новой migration, уже применённые файлы не меняй. Столбец сделай nullable, чтобы не сломать старые строки. Напиши down и проверь откат на копии базы."
+en = "Add a `phone` column to `users` in a new migration and do not touch files that were already applied. Make it nullable so old rows do not break. Write the down step and test the rollback on a copy of the database."
+
+[[confused]]
+name = "data migration"
+ru = "Перенос или изменение самих данных. Обычная migration меняет структуру."
+en = "Moving or changing the data itself. A usual migration changes the structure."
+
+[[confused]]
+name = "backup"
+ru = "Копия данных на случай беды. Откат migration удалённые данные не вернёт, а backup вернёт."
+en = "A copy of the data for bad days. Rolling back a migration does not return deleted data, a backup does."
+
+[demo]
+html = '''
+<div class="col">
+  <ol class="panel">
+    <li><span data-is="migration">001_create_users</span><b data-is="history">applied</b></li>
+    <li><span>002_add_email</span><b>pending</b></li>
+    <li><span>003_add_phone</span><b>pending</b></li>
+  </ol>
+  <div class="row">
+    <button type="button" class="btn ghost up">[[Применить|Apply]]</button>
+    <button type="button" class="btn ghost down">[[Откатить|Roll back]]</button>
+  </div>
+  <p class="note" role="status">[[Примените следующую|Apply the next one]]</p>
+  <div class="panel schema" data-is="schema"></div>
+</div>
+'''
+css = '''
+ol { margin: 0; list-style: none; }
+.panel { padding: 8px; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 4px; }
+li b { font-weight: 600; }
+li [data-is] { padding-top: 5px; }
+li:not(.done) { color: var(--muted); }
+.done b { color: var(--plate); }
+.note { min-height: 48px; }
+.schema { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; }
+.schema i { padding: 0 8px; border-radius: 6px; background: var(--surface); font-style: normal; }
+'''
+js = '''
+const steps = [...demo.querySelectorAll("li")];
+const note = demo.querySelector(".note");
+const schema = demo.querySelector(".schema");
+const columns = [["id", "name"], ["email"], ["phone"]];
+let applied = 1;
+const draw = () => {
+  steps.forEach((step, index) => {
+    step.classList.toggle("done", index < applied);
+    step.lastElementChild.textContent = index < applied ? "applied" : "pending";
+  });
+  if (!applied) return kit.say(schema, "Таблиц нет", "No tables");
+  schema.textContent = "users:";
+  for (const name of columns.slice(0, applied).flat()) schema.append(Object.assign(document.createElement("i"), { textContent: name }));
+};
+demo.querySelector(".up").addEventListener("click", () => {
+  if (applied === 3) return kit.say(note, "Всё уже применено, второй раз не выполнится", "All applied already, nothing runs twice");
+  applied++;
+  if (applied === 1) kit.say(note, "Появилась таблица users", "The users table appeared");
+  else kit.say(note, "Появился столбец " + columns[applied - 1], "The " + columns[applied - 1] + " column appeared");
+  draw();
+});
+demo.querySelector(".down").addEventListener("click", () => {
+  if (!applied) return kit.say(note, "Откатывать нечего", "Nothing to roll back");
+  applied--;
+  if (applied) kit.say(note, "Столбец " + columns[applied] + " удалён вместе с данными", "The " + columns[applied] + " column is gone with its data");
+  else kit.say(note, "Таблица users удалена вместе с данными", "The users table is gone with its data");
+  draw();
+});
+draw();
+'''

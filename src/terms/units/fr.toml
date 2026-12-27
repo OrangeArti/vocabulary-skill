@@ -1,0 +1,125 @@
+term = "Fr"
+level = "base"
+kind = "standard"
+aliases = ["fraction", "flex value"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/flex_value",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts",
+]
+
+[what]
+ru = "Доля свободного места в сетке. `2fr` получает вдвое больше, чем `1fr`, а промежутки и px вычитаются заранее."
+en = "A share of the free space in a grid. `2fr` gets twice as much as `1fr`; gaps and px are subtracted first."
+
+[search]
+ru = ["поделить ширину поровну", "одна колонка вдвое шире другой", "колонка на всё оставшееся место"]
+en = ["split the width equally", "one column twice as wide"]
+
+[[parts]]
+name = "free space"
+side = "above"
+ru = "Всё, что осталось после колонок в px и промежутков. Это и делят на доли."
+en = "What is left after the px columns and gaps. This is what gets shared."
+
+[[parts]]
+name = "fr column"
+side = "above"
+ru = "Колонка в долях. Тянется вместе с сеткой."
+en = "A column in shares. It stretches with the grid."
+
+[[parts]]
+name = "px column"
+side = "above"
+ru = "Колонка с точной шириной. Своё место забирает первой."
+en = "A column with an exact width. It takes its space first."
+
+[[options]]
+name = "1fr 1fr"
+ru = "Две равные колонки."
+en = "Two equal columns."
+
+[[options]]
+name = "200px 1fr"
+ru = "Боковая панель 200 px, остальное — содержимое."
+en = "A 200 px sidebar and content in the rest."
+
+[[options]]
+name = "repeat(3, 1fr)"
+ru = "Три равные колонки."
+en = "Three equal columns."
+
+[[options]]
+name = "minmax(0, 1fr)"
+ru = "Не даёт длинному слову или картинке растянуть колонку: `1fr` сам по себе не сжимается меньше содержимого."
+en = "Stops a long word or an image from stretching the column: plain `1fr` will not shrink below its content."
+
+[[knobs]]
+id = "first"
+ru = "Первая"
+en = "First"
+unit = "fr"
+value = 2
+min = 1
+max = 4
+
+[[knobs]]
+id = "second"
+ru = "Вторая"
+en = "Second"
+unit = "fr"
+value = 1
+min = 1
+max = 4
+
+[prompt]
+ru = "Сделай grid с тремя колонками: grid-template-columns: {first}fr {second}fr 56px. Для долей используй minmax(0, …), чтобы длинный текст не ломал ширину."
+en = "Make a grid with three columns: grid-template-columns: {first}fr {second}fr 56px. Use minmax(0, …) for the shares so long text does not break the widths."
+
+[[confused]]
+name = "percent"
+ru = "Доля всей ширины вместе с промежутками. Поэтому 50% + 50% + gap не помещается."
+en = "A share of the whole width, gaps included. That is why 50% + 50% + gap does not fit."
+
+[[confused]]
+name = "flex-grow"
+ru = "Похожая доля, но во flexbox: делит то, что осталось после исходной ширины элементов."
+en = "A similar share in flexbox: it splits what is left after the starting widths of the items."
+
+[demo]
+html = '''
+<div class="grid">
+  <span class="free" data-is="free space"></span>
+  <div class="cell" data-is="fr column"><b></b><span></span></div>
+  <div class="cell"><b></b><span></span></div>
+  <div class="cell fixed" data-is="px column"><b>56px</b></div>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.grid { display: grid; grid-template: 12px 96px / minmax(0, var(--first)) minmax(0, var(--second)) 56px; gap: 8px; }
+.free { grid-column: 1 / 3; border: solid #fff; border-width: 2px 2px 0; }
+.cell { display: grid; place-content: center; border-radius: 6px; background: #fff; color: var(--ink); text-align: center; line-height: 1.3; }
+.cell:nth-child(2) { grid-column: 1; }
+.fixed { background: #9db1f5; }
+.note { margin-top: 12px; text-align: center; }
+'''
+js = '''
+const [first, second] = demo.querySelectorAll(".cell");
+const free = demo.querySelector(".free");
+const note = demo.querySelector(".note");
+let shares = 3;
+const tell = () => {
+  for (const cell of [first, second]) kit.say(cell.lastChild, cell.offsetWidth + " px");
+  const space = free.offsetWidth - 8;
+  kit.say(note, "1fr = " + space + " / " + shares + " = " + Math.round(space / shares) + " px");
+};
+new ResizeObserver(tell).observe(demo);
+return (knobs) => {
+  shares = knobs.first + knobs.second;
+  for (const [cell, name] of [[first, "first"], [second, "second"]]) {
+    demo.style.setProperty("--" + name, knobs[name] + "fr");
+    cell.firstChild.textContent = knobs[name] + "fr";
+  }
+  tell();
+};
+'''

@@ -1,0 +1,119 @@
+term = "Type checking"
+level = "base"
+kind = "standard"
+aliases = ["static type checking", "typecheck"]
+sources = [
+  "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+  "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+]
+
+[what]
+ru = "Проверка до запуска: туда, где ждут число, не попадёт строка или пустота. В JavaScript для этого берут TypeScript."
+en = "A check before the code runs: a string or nothing cannot land where a number is expected. JavaScript projects use TypeScript for it."
+
+[search]
+ru = ["вместо числа пришла строка", "undefined is not a function", "проверка типов", "зачем нужен typescript"]
+en = ["string instead of a number", "undefined is not a function", "why use typescript"]
+
+[[parts]]
+name = "type"
+ru = "Обещание, что здесь будет: `number`, `string`, `boolean` или свой набор полей."
+en = "A promise of what will be here: `number`, `string`, `boolean` or your own set of fields."
+
+[[parts]]
+name = "checker output"
+ru = "Ответ проверки. Он появляется сразу в редакторе, до запуска."
+en = "What the checker says. It shows up in the editor before anything runs."
+
+[[parts]]
+name = "runtime"
+ru = "Что получится, если запустить без проверки. JavaScript промолчит и выдаст странное."
+en = "What you get by running without the check. JavaScript stays silent and returns something odd."
+
+[[options]]
+name = "strict"
+ru = "Строгий режим TypeScript: включает набор самых полезных проверок разом."
+en = "The strict mode of TypeScript: turns on a set of the most useful checks at once."
+
+[[options]]
+name = "any"
+ru = "Тип «что угодно». Отключает проверку, поэтому его избегают."
+en = "The “anything” type. It switches checking off, so people avoid it."
+
+[[options]]
+name = "string | null"
+ru = "Или строка, или пусто. Проверка заставит разобрать оба случая."
+en = "Either a string or nothing. The checker makes you handle both."
+
+[[options]]
+name = "tsc --noEmit"
+ru = "Команда, которая только проверяет типы и не создаёт файлов."
+en = "A command that only checks types and writes no files."
+
+[prompt]
+ru = "Включи strict в TypeScript и исправь все ошибки типов. Не затыкай их через any и as: опиши настоящие типы. Добавь tsc --noEmit в проверку перед слиянием."
+en = "Turn on strict in TypeScript and fix every type error. Do not silence them with any or as: describe the real types. Add tsc --noEmit to the checks before merging."
+
+[[confused]]
+name = "linter"
+ru = "Ищет опечатки и опасные привычки, а не следит, какие данные куда попадают."
+en = "Looks for typos and risky habits, not for which data goes where."
+[[confused]]
+name = "runtime validation"
+ru = "Проверяет настоящие данные во время работы, например ответ сервера. Типы к тому моменту уже стёрты."
+en = "Checks real data while the app runs, such as a server response. Types are erased by then."
+
+[demo]
+html = '''
+<div class="col">
+  <p class="panel code">function add1(n: <mark data-is="type">number</mark>) {<br>&nbsp; return n + 1;<br>}</p>
+  <div class="call"><b>add1(</b>
+    <div class="seg">
+      <button type="button" aria-pressed="false">5</button>
+      <button type="button" aria-pressed="true">"5"</button>
+      <button type="button" aria-pressed="false">undefined</button>
+    </div>
+  <b>)</b></div>
+  <div class="two" role="status">
+    <p class="panel" data-is="checker output"><b class="cap">[[Проверка|Check]]</b><span class="verdict"></span></p>
+    <p class="panel" data-is="runtime"><b class="cap">[[Без неё|Without it]]</b><span class="result"></span></p>
+  </div>
+</div>
+'''
+css = '''
+.seg { display: flex; }
+.seg button { flex: 1; min-height: 36px; padding: 0 8px; border: 2px solid #fff; background: none; color: #fff; font-weight: 600; line-height: 1.2; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { border-left: 0; }
+.seg [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.code { padding: 8px 12px; font-weight: 600; }
+mark { padding: 0 4px; border-radius: 4px; background: #e3c8ea; color: var(--ink); }
+.call { display: flex; align-items: center; gap: 4px; }
+.seg { flex: 1; }
+.seg button { flex: 1 1 auto; padding: 0 4px; }
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+.two .panel { padding: 8px 12px; line-height: 1.3; }
+.cap { display: block; }
+.bad { color: #a8271c; font-weight: 700; }
+.good { color: #0a5a46; font-weight: 700; }
+'''
+js = '''
+const values = [5, "5", undefined];
+const buttons = [...demo.querySelectorAll(".seg button")];
+const verdict = demo.querySelector(".verdict");
+const result = demo.querySelector(".result");
+const call = (index) => {
+  const value = values[index];
+  const fits = typeof value === "number";
+  buttons.forEach((button, place) => button.setAttribute("aria-pressed", place === index));
+  verdict.classList.toggle("good", fits);
+  for (const text of [verdict, result]) text.classList.toggle("bad", !fits);
+  if (fits) kit.say(verdict, "Ошибок нет", "No errors");
+  else kit.say(verdict, "Ждали number, пришло " + typeof value, "Expected number, got " + typeof value);
+  const answer = value + 1;
+  result.textContent = typeof answer === "string" ? '"' + answer + '"' : answer;
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => call(index)));
+call(1);
+'''

@@ -1,0 +1,115 @@
+term = "Tree shaking"
+level = "advanced"
+kind = "standard"
+aliases = ["dead code elimination"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking",
+  "https://webpack.js.org/guides/tree-shaking/",
+]
+
+[what]
+ru = "Сборщик выбрасывает код, который никто не использует. Из большой библиотеки в сайт попадает только нужное."
+en = "The bundler throws away code nobody uses. Only the parts you need from a big library end up in the site."
+
+[search]
+ru = ["убрать неиспользуемый код", "взял одну функцию, а скачалась вся библиотека", "уменьшить размер сборки"]
+en = ["remove unused code", "one function pulls in the whole library", "make the build smaller"]
+
+[[parts]]
+name = "import"
+ru = "Функция, которую вы используете. Она остаётся."
+en = "A function you use. It stays."
+
+[[parts]]
+name = "dead code"
+ru = "Функция, которую никто не использует. Её выбросят."
+en = "A function nobody uses. It gets thrown away."
+
+[[parts]]
+name = "bundle"
+side = "below"
+ru = "Готовый файл, который скачает посетитель."
+en = "The finished file the visitor downloads."
+
+[[options]]
+name = "named import"
+ru = "Берём только нужное: `import { format } from \"utils\"`."
+en = "Take only what you need: `import { format } from \"utils\"`."
+
+[[options]]
+name = "ES modules"
+ru = "Опирается на `import` и `export`. Со старым `require` сборщику трудно понять, что лишнее."
+en = "It relies on `import` and `export`. With the older `require` the bundler can hardly tell what is extra."
+
+[[options]]
+name = "sideEffects"
+ru = "`\"sideEffects\": false` в package.json говорит webpack, что неиспользуемые файлы можно смело выбросить."
+en = "`\"sideEffects\": false` in package.json tells webpack that unused files are safe to drop."
+
+[[options]]
+name = "production mode"
+ru = "Лишний код убирают в сборке для посетителей. При разработке он может оставаться."
+en = "Extra code is removed in the build for visitors. It may stay during development."
+
+[prompt]
+ru = "Из библиотеки дат нам нужны две функции, а в bundle попадает она вся. Проверь tree shaking: именованные import, версия с ES modules, sideEffects в package.json. Покажи размер bundle до и после."
+en = "We need two functions from the date library, but all of it lands in the bundle. Check tree shaking: named imports, an ES modules version, sideEffects in package.json. Show the bundle size before and after."
+
+[[confused]]
+name = "code splitting"
+ru = "Откладывает код на потом. Tree shaking убирает его совсем."
+en = "Leaves code for later. Tree shaking removes it for good."
+
+[[confused]]
+name = "minification"
+ru = "Сжимает запись кода: пробелы, имена. Tree shaking убирает целые функции."
+en = "Shortens how code is written: spaces, names. Tree shaking removes whole functions."
+
+[demo]
+html = '''
+<div class="leaves" role="group" aria-labelledby="tree-shaking-hint">
+  <label class="leaf" data-is="import"><input type="checkbox" checked> format<b>6 KB</b></label>
+  <label class="leaf" data-is="dead code"><input type="checkbox"> chart<b>40 KB</b></label>
+  <label class="leaf"><input type="checkbox"> parse<b>12 KB</b></label>
+  <label class="leaf"><input type="checkbox" checked> add<b>2 KB</b></label>
+</div>
+<p id="tree-shaking-hint">[[Отметьте, что нужно сайту|Tick what the site needs]]</p>
+<label class="switch"><input type="checkbox" checked> Tree shaking</label>
+<div class="bundle" data-is="bundle"><span class="fill"></span><b class="size" role="status"></b></div>
+'''
+css = '''
+.leaves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.leaf { flex-wrap: wrap; padding: 6px 8px; border: 2px solid #fff; border-radius: 8px 20px 8px 20px; background: #fff; color: var(--ink); }
+.leaf b { width: 100%; font-weight: 400; line-height: 1.2; }
+.leaf.gone { border-style: dashed; background: none; color: #fff; text-decoration: line-through; }
+input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--plate); }
+.gone input, .switch input { accent-color: var(--point); }
+#tree-shaking-hint { margin: 8px 0; }
+.bundle { position: relative; height: 36px; margin-top: 8px; border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; width: var(--size); background: var(--point); }
+.size { position: absolute; inset: 4px 4px 4px auto; padding: 0 8px; border-radius: 4px; background: #fff; color: var(--ink); line-height: 24px; }
+'''
+js = '''
+const SIZES = [6, 40, 12, 2];
+const leaves = [...demo.querySelectorAll(".leaf")];
+const shaking = demo.querySelector(".switch input");
+const draw = () => {
+  let size = 0;
+  leaves.forEach((leaf, at) => {
+    const used = leaf.querySelector("input").checked;
+    const gone = shaking.checked && !used;
+    if (gone && !leaf.classList.contains("gone") && !kit.calm.matches) {
+      leaf.animate([{}, { translate: "0 28px", rotate: "10deg", opacity: 0 }], { duration: 500, easing: "ease-in" });
+    }
+    leaf.classList.toggle("gone", gone);
+    leaf.dataset.is = used ? "import" : "dead code";
+    if (!gone) size += SIZES[at];
+  });
+  demo.style.setProperty("--size", (size / 60) * 100 + "%");
+  demo.querySelector(".size").textContent = size + " KB";
+};
+for (const leaf of leaves) if (!leaf.querySelector("input").checked) leaf.classList.add("gone");
+demo.addEventListener("change", draw);
+draw();
+'''

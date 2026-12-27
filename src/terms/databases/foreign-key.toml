@@ -1,0 +1,145 @@
+term = "Foreign key"
+level = "base"
+kind = "standard"
+aliases = ["FK", "foreign key constraint"]
+sources = ["https://www.postgresql.org/docs/current/ddl-constraints.html"]
+
+[what]
+ru = "Столбец-ссылка на строку другой таблицы. База следит, чтобы такая строка существовала."
+en = "A column that points to a row in another table. The database makes sure that row exists."
+
+[search]
+ru = ["связать две таблицы", "заказ принадлежит клиенту", "что будет с заказами, если удалить клиента"]
+en = ["link two tables", "references another table", "order belongs to a customer", "what happens to orders when a customer is deleted"]
+
+[[parts]]
+name = "primary key"
+ru = "Номер строки, на которую ссылаются."
+en = "The number of the row being pointed to."
+
+[[parts]]
+name = "foreign key"
+ru = "Номер клиента внутри заказа. Может повторяться: у клиента бывает много заказов."
+en = "The customer’s number inside an order. It may repeat: a customer can have many orders."
+
+[[options]]
+name = "RESTRICT"
+ru = "Не давать удалить клиента, пока у него есть заказы. Вариант по умолчанию, `NO ACTION`, работает почти так же."
+en = "Do not let a customer be deleted while they have orders. The default, `NO ACTION`, works almost the same."
+
+[[options]]
+name = "CASCADE"
+ru = "Удалить клиента вместе со всеми его заказами. Удобно, но данные пропадают молча."
+en = "Delete the customer with all their orders. Handy, but data goes silently."
+
+[[options]]
+name = "SET NULL"
+ru = "Удалить клиента, а заказы оставить без ссылки."
+en = "Delete the customer and leave the orders without a link."
+
+[[options]]
+name = "one-to-many"
+ru = "Частый вид связи: один клиент, много заказов."
+en = "A common kind of link: one customer, many orders."
+
+[[options]]
+name = "many-to-many"
+ru = "Ученики и курсы: нужна третья таблица с двумя foreign key."
+en = "Students and courses: this needs a third table with two foreign keys."
+
+[[knobs]]
+id = "action"
+ru = "ON DELETE"
+en = "ON DELETE"
+choices = ["RESTRICT", "CASCADE", "SET NULL"]
+
+[prompt]
+ru = "Свяжи `orders.customer_id` с `customers.id` через foreign key, ON DELETE {action}. Добавь index на `customer_id`: PostgreSQL сам его не создаёт."
+en = "Link `orders.customer_id` to `customers.id` with a foreign key, ON DELETE {action}. Add an index on `customer_id`: PostgreSQL does not create one for you."
+
+[[confused]]
+name = "primary key"
+ru = "Номер самой строки. Foreign key — чужой номер, записанный рядом."
+en = "The row’s own number. A foreign key is another row’s number written next to it."
+
+[[confused]]
+name = "join"
+ru = "Соединяет таблицы при чтении. Foreign key хранит связь и не даёт ей сломаться."
+en = "Combines tables when reading. A foreign key stores the link and keeps it from breaking."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <div class="panel">
+      <table>
+        <caption>customers</caption>
+        <thead><tr><th data-is="primary key">id</th><th>name</th></tr></thead>
+        <tbody>
+          <tr class="customer"><td data-is="primary key">1</td><td>[[Анна|Anna]]</td></tr>
+          <tr><td data-is="primary key">2</td><td>[[Олег|Oleg]]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <table>
+        <caption>orders</caption>
+        <thead><tr><th>id</th><th data-is="foreign key">customer_id</th></tr></thead>
+        <tbody>
+          <tr class="mine"><td>71</td><td data-is="foreign key">1</td></tr>
+          <tr><td>72</td><td data-is="foreign key">2</td></tr>
+          <tr class="mine"><td>73</td><td data-is="foreign key">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <button type="button" class="btn ghost"></button>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: 8px; }
+.panel { padding: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2px 8px; border: 1px solid #c6cedd; text-align: left; }
+th { background: var(--surface); }
+.hot:is(th, td) { background: var(--point); outline: 0; }
+th, td { padding: 2px 4px; font-size: 0.875rem; }
+caption { caption-side: bottom; padding-top: 4px; color: var(--muted); font-size: 0.875rem; }
+.gone > td { background: #ffd9d2; text-decoration: line-through 2px; }
+.stop > td { background: #ffd9d2; }
+.btn { justify-self: start; }
+.note { min-height: 48px; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+const customer = demo.querySelector(".customer");
+const orders = [...demo.querySelectorAll(".mine")];
+let action, done;
+const reset = () => {
+  done = false;
+  for (const row of [customer, ...orders]) row.classList.remove("gone", "stop");
+  for (const row of orders) row.lastElementChild.textContent = "1";
+  kit.say(button, "Удалить клиента 1", "Delete customer 1");
+  kit.say(note, "У клиента 1 два заказа", "Customer 1 has two orders");
+};
+button.addEventListener("click", () => {
+  if (done) return reset();
+  if (action === "RESTRICT") {
+    for (const row of orders) row.classList.add("stop");
+    return kit.say(note, "База отказала: на клиента ссылаются заказы", "The database refused: orders point to this customer");
+  }
+  done = true;
+  customer.classList.add("gone");
+  if (action === "CASCADE") for (const row of orders) row.classList.add("gone");
+  else for (const row of orders) row.lastElementChild.textContent = "NULL";
+  if (action === "CASCADE") kit.say(note, "Вместе с клиентом исчезли оба заказа", "Both orders are gone with the customer");
+  else kit.say(note, "Заказы остались, но чьи они, уже не узнать", "The orders stay, but nobody knows whose they are");
+  kit.say(button, "Вернуть", "Bring back");
+});
+return (knobs) => {
+  action = knobs.action;
+  reset();
+};
+'''

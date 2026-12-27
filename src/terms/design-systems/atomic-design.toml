@@ -1,0 +1,127 @@
+term = "Atomic design"
+level = "advanced"
+kind = "heuristic"
+aliases = ["atoms, molecules, organisms"]
+sources = [
+  "https://atomicdesign.bradfrost.com/chapter-2/",
+  "https://bradfrost.com/blog/post/atomic-web-design/",
+]
+
+[what]
+ru = "Способ собирать интерфейс от мелкого к крупному: кнопка, форма поиска, шапка, страница. Придумал Брэд Фрост."
+en = "A way to build an interface from small to large: a button, a search form, a header, a page. Created by Brad Frost."
+
+[search]
+ru = ["собирать страницу из кирпичиков", "как разложить компоненты по папкам", "атомы, молекулы, организмы", "структура компонентов"]
+en = ["build pages from small pieces", "how to organize component folders", "atoms molecules organisms"]
+
+[[parts]]
+name = "atom"
+side = "above"
+ru = "Самая мелкая деталь: кнопка, поле, подпись. Дальше делить нет смысла."
+en = "The smallest piece: a button, a field, a label. Splitting it further makes no sense."
+
+[[parts]]
+name = "molecule"
+side = "above"
+ru = "Несколько атомов с одной задачей. Подпись, поле и кнопка вместе ищут."
+en = "A few atoms with one job. Together the label, field and button do a search."
+
+[[parts]]
+name = "organism"
+side = "above"
+ru = "Крупный самостоятельный блок: шапка с логотипом и поиском."
+en = "A large block of its own: a header with a logo and search."
+
+[[parts]]
+name = "page"
+side = "below"
+ru = "Готовая страница с настоящим текстом и картинками."
+en = "The finished page with real text and images."
+
+[[options]]
+name = "atoms"
+ru = "Кнопка, поле, подпись, значок."
+en = "A button, a field, a label, an icon."
+
+[[options]]
+name = "molecules"
+ru = "Форма поиска, поле с подписью и ошибкой."
+en = "A search form, a field with its label and error."
+
+[[options]]
+name = "organisms"
+ru = "Шапка, сетка товаров, комментарии."
+en = "A header, a product grid, comments."
+
+[[options]]
+name = "templates"
+ru = "Раскладка страницы без настоящего содержимого."
+en = "The page layout without real content."
+
+[[options]]
+name = "pages"
+ru = "Шаблон с настоящими данными. Здесь видно, что ломается: длинное имя, пустой список."
+en = "A template with real data. This is where you see what breaks: a long name, an empty list."
+
+[[knobs]]
+id = "level"
+ru = "Уровень"
+en = "Level"
+choices = ["atoms", "molecules", "organisms", "templates", "pages"]
+
+[prompt]
+ru = "Разложи компоненты проекта по atomic design: atoms, molecules, organisms, templates, pages. Начни с уровня {level}. Мелкие уровни не должны ничего знать о крупных. Если границу провести трудно, спроси меня."
+en = "Sort the project’s components by atomic design: atoms, molecules, organisms, templates, pages. Start with {level}. Smaller levels must know nothing about larger ones. If a boundary is hard to draw, ask me."
+
+[[confused]]
+name = "atomic CSS"
+ru = "Способ писать стили мелкими классами, как в Tailwind: `p-4`, `flex`. К уровням компонентов не относится."
+en = "A way to write styles as tiny classes, as in Tailwind: `p-4`, `flex`. It is not about component levels."
+
+[[confused]]
+name = "design system"
+ru = "Всё вместе: правила, токены, компоненты. Atomic design отвечает только за то, как их разложить."
+en = "The whole thing: rules, tokens, components. Atomic design only covers how to arrange them."
+
+[demo]
+html = '''
+<div class="site" data-is="page">
+  <div class="roof" data-is="organism">
+    <b class="logo">[[Чай|Tea]]</b>
+    <div class="find" data-is="molecule">
+      <label for="atomic-design-search">[[Поиск|Search]]</label>
+      <input class="field" id="atomic-design-search" autocomplete="off">
+      <button type="button" class="btn" data-is="atom">[[Найти|Find]]</button>
+    </div>
+  </div>
+  <div class="goods">
+    <div><span class="pic one"></span><p>[[Улун|Oolong]]</p><span class="line"></span></div>
+    <div><span class="pic two"></span><p>[[Пуэр|Pu-erh]]</p><span class="line"></span></div>
+    <div><span class="pic three"></span><p>[[Мате|Mate]]</p><span class="line"></span></div>
+  </div>
+</div>
+'''
+css = '''
+.site { padding: 10px; border-radius: 10px; background: #fff; color: var(--ink); }
+.roof { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 8px; }
+.logo { font-size: 1.125rem; }
+.find { display: grid; flex: 1; grid-template-columns: 1fr auto; gap: 2px 6px; padding: 6px; border-radius: 6px; }
+.find label { grid-column: 1 / -1; justify-self: start; padding: 0 4px; border-radius: 4px; font-size: 0.8125rem; line-height: 18px; }
+.field { min-width: 0; min-height: 32px; }
+.btn { min-height: 32px; padding: 0 10px; font-size: 0.875rem; }
+.goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 6px; border-radius: 8px; text-align: center; }
+.goods .pic { height: 48px; background: #dde3ee; }
+.goods p { display: none; line-height: 20px; }
+.goods .line { margin: 6px 0; }
+.pages .one { background: #c98a3d; }
+.pages .two { background: #6b3a24; }
+.pages .three { background: #6f8f3f; }
+.pages .goods p { display: block; }
+.pages .goods .line { display: none; }
+.atoms :is(label, input, .btn, .logo), .molecules .find, .organisms .roof, .organisms .goods, .templates.site, .pages.site { box-shadow: 0 0 0 3px var(--point); }
+.atoms .logo { border-radius: 4px; }
+'''
+js = '''
+return ({ level }) => { demo.firstElementChild.className = "site " + level; };
+'''

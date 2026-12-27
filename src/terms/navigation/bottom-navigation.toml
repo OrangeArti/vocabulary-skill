@@ -1,0 +1,139 @@
+term = "Bottom navigation"
+level = "base"
+kind = "standard"
+aliases = ["tab bar", "bottom nav", "bottom bar"]
+sources = [
+  "https://developer.android.com/develop/ui/compose/components/navigation-bar",
+  "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+]
+
+[what]
+ru = "Полоса внизу экрана телефона с главными разделами приложения. Она всегда на виду, до неё легко дотянуться."
+en = "A bar at the bottom of a phone screen with the main sections of the app. It is always visible and easy to reach."
+
+[search]
+ru = ["нижнее меню в приложении", "иконки внизу экрана", "панель вкладок снизу", "меню внизу как в айфоне"]
+en = ["icons at the bottom of the app", "menu at the bottom of the phone"]
+
+[[parts]]
+name = "icon"
+side = "above"
+ru = "Иконка раздела."
+en = "The icon of a section."
+
+[[parts]]
+name = "badge"
+side = "above"
+ru = "Кружок с числом: там появилось что-то новое."
+en = "A small circle with a number: something new is there."
+
+[[parts]]
+name = "active item"
+side = "below"
+ru = "Раздел, который открыт. Выделен цветом."
+en = "The section that is open. Marked with color."
+
+[[parts]]
+name = "label"
+side = "below"
+ru = "Подпись в одно слово. С ней не нужно угадывать, что значит иконка."
+en = "A one-word caption. Nobody has to guess what the icon means."
+
+[[options]]
+name = "items"
+ru = "Сколько разделов. Material Design советует от 3 до 5."
+en = "How many sections. Material Design advises 3 to 5."
+
+[[options]]
+name = "height"
+ru = "Высота полосы, например от 56 до 80 px."
+en = "The height of the bar, for example 56 to 80 px."
+
+[[options]]
+name = "safe area"
+ru = "Отступ снизу, чтобы кнопки не попали под системную черту iPhone: `env(safe-area-inset-bottom)`."
+en = "Bottom padding that keeps buttons clear of the iPhone home indicator: `env(safe-area-inset-bottom)`."
+
+[[options]]
+name = "hide on scroll"
+ru = "Полоса прячется при прокрутке вниз и возвращается при прокрутке вверх."
+en = "The bar hides while scrolling down and returns while scrolling up."
+
+[[knobs]]
+id = "items"
+ru = "Разделов"
+en = "Items"
+value = 4
+min = 3
+max = 5
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 64
+min = 56
+max = 80
+
+[prompt]
+ru = "Сделай на телефоне bottom navigation: разделов {items}, высота {height} px, у каждого иконка и label. Активный раздел выдели цветом, на корзине покажи badge с числом. Учти safe area снизу."
+en = "On phones add a bottom navigation with {items} items, {height} px tall, each with an icon and a label. Mark the active item with color and show a badge with a number on the cart. Respect the safe area at the bottom."
+
+[[confused]]
+name = "tabs"
+ru = "Переключают содержимое внутри одного экрана, а не разделы приложения."
+en = "They switch content inside one screen, not sections of the app."
+
+[[confused]]
+name = "toolbar"
+ru = "Полоса с действиями для текущего экрана: удалить, поделиться."
+en = "A bar with actions for the current screen: delete, share."
+
+[demo]
+html = '''
+<div class="phone">
+  <div class="body"><b class="now" role="status"></b><span class="line"></span><span class="line short"></span></div>
+  <div class="bar" role="navigation" aria-label="Bottom navigation">
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>[[Дом|Home]]</span></button>
+    <button type="button" data-is="active item" aria-current="page"><svg data-is="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>[[Поиск|Search]]</span></button>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><b class="count" data-is="badge">2</b><span data-is="label">[[Заказ|Cart]]</span></button>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></svg><span>[[Моё|Saved]]</span></button>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>[[Я|Me]]</span></button>
+  </div>
+</div>
+'''
+css = '''
+.phone { display: flex; flex-direction: column; width: min(100%, 296px); height: 192px; margin: 0 auto; border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); }
+.body { flex: 1; display: grid; align-content: start; gap: 12px; padding: 16px; }
+.now { font-size: 1rem; }
+.short { width: 60%; }
+.bar { display: flex; height: var(--h); border-top: 1px solid var(--border); }
+button { position: relative; flex: 1; min-width: 0; display: grid; align-content: center; justify-items: center; gap: 2px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 0.8125rem; line-height: 1.2; }
+button[aria-current] { color: var(--visual); font-weight: 700; }
+button[aria-current] svg { fill: #c9d3f7; }
+svg { width: 24px; height: 24px; border-radius: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.count { position: absolute; left: calc(50% + 4px); top: calc(50% - 26px); min-width: 18px; border-radius: 99px; background: #a8271c; color: #fff; font-size: 0.75rem; line-height: 18px; }
+'''
+js = '''
+const items = [...demo.querySelectorAll("button")];
+const pick = (picked) => {
+  for (const item of items) {
+    item.removeAttribute("aria-current");
+    delete item.dataset.is;
+    delete item.querySelector("span").dataset.is;
+  }
+  picked.setAttribute("aria-current", "page");
+  picked.dataset.is = "active item";
+  // Подпись показываем у другого раздела, чтобы метки не встали друг на друга
+  items[picked === items[2] ? 0 : 2].querySelector("span").dataset.is = "label";
+  demo.querySelector(".now").replaceChildren(...picked.querySelector("span").cloneNode(true).childNodes);
+};
+for (const item of items) item.addEventListener("click", () => item.hidden || pick(item));
+pick(items[1]);
+return (knobs) => {
+  items.forEach((item, index) => { item.hidden = index >= knobs.items; });
+  if (demo.querySelector("[aria-current]").hidden) pick(items[1]);
+  demo.style.setProperty("--h", knobs.height + "px");
+};
+'''

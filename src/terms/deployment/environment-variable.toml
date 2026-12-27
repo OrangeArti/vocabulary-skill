@@ -1,0 +1,121 @@
+term = "Environment variable"
+level = "base"
+kind = "standard"
+aliases = ["env var", "env"]
+sources = [
+  "https://12factor.net/config",
+  "https://nodejs.org/api/environment_variables.html",
+  "https://vite.dev/guide/env-and-mode",
+]
+
+[what]
+ru = "Настройка, которую программа берёт снаружи, а не из кода. Код один, а на компьютере и на сервере значения разные."
+en = "A setting the program reads from outside its code. The code is the same, the values on your computer and the server differ."
+
+[search]
+ru = ["куда положить секретный ключ", "файл .env", "спрятать пароль из кода", "разные настройки на компьютере и сервере"]
+en = ["where to put an API key", ".env file", "keep the password out of code", "different settings on the server"]
+
+[[parts]]
+name = "name"
+ru = "Имя. Обычно заглавными буквами через подчёркивание."
+en = "The name. Usually capital letters with underscores."
+
+[[parts]]
+name = "value"
+ru = "Значение. Его меняют без правки кода. Для программы это всегда текст."
+en = "The value. You change it without touching the code. The program always gets it as text."
+
+[[parts]]
+name = "code"
+side = "below"
+ru = "Код знает только имя. Само значение в репозиторий не попадает."
+en = "The code knows only the name. The value itself never gets into the repository."
+
+[[options]]
+name = ".env"
+ru = "Файл со значениями для своего компьютера. Его добавляют в `.gitignore`."
+en = "A file with values for your own computer. It is listed in `.gitignore`."
+
+[[options]]
+name = ".env.example"
+ru = "Список нужных имён без настоящих значений. Его как раз хранят в Git."
+en = "The list of required names without real values. This one does go into Git."
+
+[[options]]
+name = "secret"
+ru = "Значение, которое нельзя показывать: пароль, ключ API. На сервере его хранят в настройках площадки."
+en = "A value nobody should see: a password, an API key. On a server it is kept in the platform settings."
+
+[[options]]
+name = "VITE_, NEXT_PUBLIC_"
+ru = "Переменные с таким началом попадают в код страницы, их увидит любой. Секретам там не место."
+en = "Variables with these prefixes end up in the page code where anyone can see them. Not a place for secrets."
+
+[[options]]
+name = "restart"
+ru = "Программа обычно читает переменные при запуске. Поменяли значение — перезапустите."
+en = "A program usually reads variables when it starts. Changed a value? Restart it."
+
+[prompt]
+ru = "Вынеси ключи и адрес базы в переменные окружения. Локально читай их из `.env`, добавь его в `.gitignore` и положи рядом `.env.example` без настоящих значений. Если переменной нет, останови запуск с понятной ошибкой."
+en = "Move the keys and the database address to environment variables. Read them from `.env` locally, add it to `.gitignore` and put `.env.example` without real values next to it. If a variable is missing, stop at startup with a clear error."
+
+[[confused]]
+name = "environment"
+ru = "Вся среда целиком: staging или production. Переменная — одна её настройка."
+en = "The whole environment: staging or production. A variable is one of its settings."
+
+[[confused]]
+name = "constant"
+ru = "Постоянное значение внутри кода. Чтобы его поменять, нужен новый выпуск."
+en = "A fixed value inside the code. Changing it takes a new release."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="file">
+    <label for="environment-variable-input" data-is="name">DATABASE</label> =
+    <input class="field" id="environment-variable-input" data-is="value" value="test" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="places">
+    <button type="button" class="btn ghost" aria-pressed="true">[[Мой компьютер|My computer]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Сервер|Server]]</button>
+  </div>
+  <div class="result" role="status"></div>
+  <div class="source" data-is="code">open(env.DATABASE)</div>
+</div>
+'''
+css = '''
+.places { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+.places .btn { padding: 0 4px; border-color: #fff; background: none; color: #fff; }
+.places .btn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.file { display: flex; align-items: center; gap: 8px; }
+.file label { font-weight: 700; }
+.file .field { flex: 1; min-width: 0; font-weight: 600; }
+.result { min-height: 72px; padding: 12px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; }
+.source { padding: 6px 12px; border: 2px solid #fff; border-radius: 8px; font-weight: 600; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const places = [...demo.querySelectorAll("button")];
+const result = demo.querySelector(".result");
+const values = ["test", "prod"];
+let at = 0;
+const draw = () => {
+  const value = input.value.trim();
+  values[at] = input.value;
+  if (!value) kit.say(result, "Ошибка: значения нет, открывать нечего", "Error: no value, nothing to open");
+  else if (value === "test") kit.say(result, "Открыта учебная база: 3 выдуманных заказа", "Practice database is open: 3 made-up orders");
+  else if (value === "prod") kit.say(result, "Открыта настоящая база: 8412 заказов", "The real database is open: 8412 orders");
+  else kit.say(result, "Ошибка: базы «" + value + "» нет", "Error: there is no database “" + value + "”");
+};
+input.addEventListener("input", draw);
+places.forEach((place, index) => place.addEventListener("click", () => {
+  at = index;
+  input.value = values[at];
+  for (const other of places) other.setAttribute("aria-pressed", other === place);
+  draw();
+}));
+draw();
+'''

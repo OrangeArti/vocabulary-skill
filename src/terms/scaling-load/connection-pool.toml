@@ -1,0 +1,155 @@
+term = "Connection pool"
+level = "advanced"
+kind = "standard"
+aliases = ["connection pooling", "database pool"]
+sources = [
+  "https://node-postgres.com/apis/pool",
+  "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+  "https://www.pgbouncer.org/config.html",
+]
+
+[what]
+ru = "Набор уже открытых соединений с базой. Запрос берёт свободное и потом возвращает, а не открывает новое."
+en = "A set of connections to the database that are already open. A request borrows a free one and gives it back."
+
+[search]
+ru = ["слишком много подключений к базе", "ошибка too many connections", "запросы ждут базу в очереди", "пул соединений"]
+en = ["too many connections to the database", "requests wait for the database", "reuse database connections"]
+
+[[parts]]
+name = "queue"
+ru = "Запросы, которым не хватило соединения. Ждут, пока кто-нибудь вернёт своё."
+en = "Requests that did not get a connection. They wait until someone returns one."
+
+[[parts]]
+name = "pool"
+side = "above"
+ru = "Все открытые соединения вместе. Их число заранее ограничено."
+en = "All the open connections together. Their number is limited in advance."
+
+[[parts]]
+name = "connection"
+side = "above"
+ru = "Одно соединение с базой. Закрашено — занято, пустое — свободно. Обслуживает один запрос за раз."
+en = "One connection to the database. Filled means busy, empty means free. It serves one request at a time."
+
+[[options]]
+name = "max"
+ru = "Размер: сколько соединений держать самое большее. В node-postgres по умолчанию 10."
+en = "The size: the most connections to keep. 10 by default in node-postgres."
+
+[[options]]
+name = "connection timeout"
+ru = "Сколько ждать свободное соединение, потом ошибка. В node-postgres по умолчанию ждут без ограничения."
+en = "How long to wait for a free connection before an error. By default node-postgres waits forever."
+
+[[options]]
+name = "idle timeout"
+ru = "Через сколько закрыть соединение, которым никто не пользуется. В node-postgres 10 секунд."
+en = "When to close a connection nobody uses. 10 seconds in node-postgres."
+
+[[options]]
+name = "max_connections"
+ru = "Предел самой базы. В PostgreSQL обычно 100 на всех, поэтому пулы всех копий сервера вместе должны в него влезть."
+en = "The limit of the database itself. Usually 100 in PostgreSQL, so the pools of all server copies must fit into it together."
+
+[[options]]
+name = "PgBouncer"
+ru = "Отдельная программа с общим пулом для PostgreSQL. Помогает, когда копий сервера много."
+en = "A separate program with one shared pool for PostgreSQL. Helps when there are many server copies."
+
+[[knobs]]
+id = "size"
+ru = "Размер пула"
+en = "Pool size"
+value = 3
+min = 1
+max = 10
+
+[[knobs]]
+id = "wait"
+ru = "Ждать не дольше"
+en = "Wait at most"
+unit = "s"
+value = 3
+min = 1
+max = 10
+
+[prompt]
+ru = "Подключайся к PostgreSQL через connection pool: не больше {size} соединений, ждать свободное не дольше {wait} s, потом возвращать ошибку. Всегда возвращай соединение в пул, даже если запрос упал."
+en = "Connect to PostgreSQL through a connection pool: {size} connections at most, wait for a free one no longer than {wait} s, then return an error. Always give the connection back to the pool, even when a query fails."
+
+[[confused]]
+name = "rate limit"
+ru = "Ограничивает, сколько запросов может прислать клиент. Пул ограничивает, сколько из них одновременно работают с базой."
+en = "Limits how many requests a client may send. A pool limits how many of them use the database at once."
+
+[[confused]]
+name = "worker pool"
+ru = "Набор исполнителей, которые делают работу. Здесь же набор каналов к базе."
+en = "A set of workers that do the job. Here it is a set of lines to the database."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="flow">
+    <div class="area" data-is="queue"><b class="waiting">0</b></div>
+    <div class="area" data-is="pool"><span class="slot" data-is="connection"></span></div>
+    <div class="node">[[База|DB]]</div>
+  </div>
+  <p class="note" role="status">[[Каждый запрос идёт 1,5 секунды|Each request takes 1.5 seconds]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost" data-count="1">[[1 запрос|1 request]]</button>
+    <button type="button" class="btn ghost" data-count="10">[[Сразу 10|10 at once]]</button>
+  </div>
+</div>
+'''
+css = '''
+.flow { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px; }
+.area { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; min-width: 0; min-height: 112px; padding: 8px; border: 2px solid #fff; border-radius: 10px; }
+.waiting { width: 100%; font-size: 1.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--point); }
+.slot { width: 24px; height: 18px; border: 2px solid #fff; border-radius: 5px; }
+.slot.busy { background: var(--point); }
+.node { display: grid; place-items: center; min-width: 56px; }
+.note { min-height: 48px; }
+'''
+js = '''
+const [queueArea, poolArea] = demo.querySelectorAll(".area");
+const waiting = demo.querySelector(".waiting");
+const slot = demo.querySelector(".slot");
+const queue = [];
+let size = 0, limit = 0, busy = 0, done = 0, failed = 0;
+const draw = () => {
+  waiting.textContent = queue.length;
+  queueArea.replaceChildren(waiting, ...queue.slice(0, 12).map(() => Object.assign(document.createElement("span"), { className: "dot" })));
+  poolArea.replaceChildren(...Array.from({ length: size }, (_, index) => {
+    const copy = slot.cloneNode();
+    copy.classList.toggle("busy", index < busy);
+    return copy;
+  }));
+  if (done + failed) kit.say(demo.querySelector(".note"), "Готово: " + done + ". Не дождались: " + failed, "Done: " + done + ". Gave up waiting: " + failed);
+};
+const next = () => {
+  while (busy < size && queue.length) {
+    clearTimeout(queue.shift().timer);
+    busy++;
+    setTimeout(() => { busy--; done++; next(); }, 1500);
+  }
+  draw();
+};
+const ask = () => {
+  const request = {};
+  request.timer = setTimeout(() => { queue.splice(queue.indexOf(request), 1); failed++; draw(); }, limit);
+  queue.push(request);
+};
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => {
+  for (let i = 0; i < button.dataset.count; i++) ask();
+  next();
+});
+return (knobs) => {
+  size = knobs.size;
+  limit = knobs.wait * 1000;
+  next();
+};
+'''

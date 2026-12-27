@@ -1,0 +1,156 @@
+term = "Material style"
+level = "base"
+kind = "standard"
+sources = [
+  "https://m3.material.io/",
+  "https://material-web.dev/components/elevation/",
+  "https://material-web.dev/components/ripple/",
+]
+
+[what]
+ru = "Вид интерфейсов по Material Design, системе Google: листы лежат на разной высоте, а нажатие отзывается волной."
+en = "The look of Material Design, Google’s system: sheets lie at different heights, and a press answers with a ripple."
+
+[search]
+ru = ["дизайн как в Android", "гугловский стиль", "круглая кнопка с плюсом внизу", "волна при нажатии"]
+en = ["Google style", "Android look", "ripple when you press", "round plus button in the corner"]
+
+[[parts]]
+name = "elevation"
+ru = "Высота листа над фоном. Чем выше лист, тем заметнее тень. В M3 высоту чаще показывают оттенком."
+en = "How high a sheet sits above the background. The higher it is, the stronger the shadow. M3 shows height more by tint."
+
+[[parts]]
+name = "filled button"
+ru = "Кнопка с заливкой, для главного действия. Есть и тише: tonal, outlined, text."
+en = "A button with a solid fill for the main action. Quieter types are tonal, outlined and text."
+
+[[parts]]
+name = "FAB"
+ru = "Floating action button: плавающая кнопка самого частого действия на экране."
+en = "Floating action button: it hovers over the screen and holds the most frequent action."
+
+[[options]]
+name = "elevation level"
+ru = "Шесть уровней, от 0 до 5. Уровень 0 лежит на фоне без тени."
+en = "Six levels, 0 to 5. Level 0 lies flat on the background with no shadow."
+
+[[options]]
+name = "ripple"
+ru = "Волна от точки нажатия. Это state layer: полупрозрачный слой, который показывает состояние элемента."
+en = "A wave from the point you press. It is a state layer: a see-through layer that shows the state of an element."
+
+[[options]]
+name = "seed color"
+ru = "Один исходный цвет. Из него система выводит всю палитру с готовыми парами фон и текст."
+en = "One starting color. The system derives the whole palette from it, with matching background and text pairs."
+
+[[options]]
+name = "M2, M3"
+ru = "Версии системы. Уточняйте номер: у M3 крупнее скругления и цвета строятся от seed color."
+en = "Versions of the system. Name the one you want: M3 has rounder corners and builds colors from a seed color."
+
+[[options]]
+name = "best for"
+ru = "Приложения для Android и рабочие интерфейсы, где важны готовые правила и компоненты."
+en = "Android apps and work tools where ready-made rules and components matter."
+
+[[knobs]]
+id = "level"
+ru = "Уровень elevation"
+en = "Elevation level"
+value = 2
+min = 0
+max = 5
+
+[[knobs]]
+id = "hue"
+ru = "Оттенок seed color"
+en = "Seed color hue"
+unit = "°"
+value = 290
+min = 0
+max = 360
+
+[prompt]
+ru = "Сделай экран по Material Design 3: карточка с elevation level {level}, filled button для главного действия, FAB внизу справа, ripple при нажатии. Палитру построй от seed color с оттенком {hue}°."
+en = "Build the screen with Material Design 3: a card at elevation level {level}, a filled button for the main action, a FAB at the bottom right, a ripple on press. Derive the palette from a seed color with hue {hue}°."
+
+[[confused]]
+name = "flat design"
+ru = "Обычно обходится без теней. В Material тень говорит, какой лист выше."
+en = "Usually does without shadows. In Material a shadow tells you which sheet is higher."
+
+[[confused]]
+name = "Human Interface Guidelines"
+ru = "Рекомендации Apple для iOS и macOS. Там другие кнопки, меню и жесты."
+en = "Apple’s guidelines for iOS and macOS, with different buttons, menus and gestures."
+
+[[confused]]
+name = "Material Design"
+ru = "Вся система: правила, цвета, размеры, компоненты. Здесь только её узнаваемый вид."
+en = "The whole system: rules, colors, sizes, components. This card is only about its look."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="screen">
+  <div class="surf" data-is="elevation">
+    <p class="big">[[Заметки|Notes]]</p>
+    <p role="status">[[Всего: |Total: ]]<span class="count">3</span></p>
+    <button type="button" class="wave filled" data-is="filled button">[[Сохранить|Save]]</button>
+  </div>
+  <button type="button" class="wave fab" data-is="FAB"><span class="hidden">[[Добавить заметку|Add a note]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg></button>
+</div>
+'''
+css = '''
+.screen {
+  --main: oklch(0.47 0.13 var(--hue));
+  --tone: oklch(0.89 0.06 var(--hue));
+  position: relative;
+  padding: 16px 16px 40px;
+  border-radius: 20px;
+  background: oklch(0.985 0.008 var(--hue));
+}
+.surf { padding: 16px; border-radius: 12px; background: oklch(0.955 0.018 var(--hue)); box-shadow: var(--shadow); transition: box-shadow 0.2s; }
+.big { font-size: 1.375rem; line-height: 1.3; }
+.wave { position: relative; overflow: hidden; border: 0; }
+.filled { height: 40px; margin-top: 12px; padding: 0 24px; border-radius: 99px; background: var(--main); color: #fff; font-weight: 500; }
+.fab {
+  position: absolute;
+  right: 28px;
+  bottom: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--tone);
+  color: oklch(0.3 0.1 var(--hue));
+  box-shadow: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+.fab svg { display: block; width: 24px; margin: auto; fill: currentColor; }
+.drop { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
+'''
+js = '''
+const count = demo.querySelector(".count");
+for (const button of demo.querySelectorAll(".wave")) {
+  button.addEventListener("click", (event) => {
+    if (button.matches(".fab")) count.textContent = Number(count.textContent) + 1;
+    if (kit.calm.matches) return;
+    const box = button.getBoundingClientRect();
+    const drop = document.createElement("span");
+    drop.className = "drop";
+    // С клавиатуры координат нет: волна идёт из середины
+    drop.style.left = (event.detail ? event.clientX - box.left : box.width / 2) + "px";
+    drop.style.top = (event.detail ? event.clientY - box.top : box.height / 2) + "px";
+    button.append(drop);
+    drop.animate([{ scale: 0, opacity: 0.35 }, { scale: 16, opacity: 0 }], 600).onfinish = () => drop.remove();
+  });
+}
+// Тени уровней 0–5 из компонента md-elevation
+const ambient = ["0 0 0 0", "0 1px 3px 1px", "0 2px 6px 2px", "0 4px 8px 3px", "0 6px 10px 4px", "0 8px 12px 6px"];
+const key = ["0 0 0", "0 1px 2px", "0 1px 2px", "0 1px 3px", "0 2px 3px", "0 4px 4px"];
+return (knobs) => {
+  demo.style.setProperty("--hue", knobs.hue);
+  demo.style.setProperty("--shadow", key[knobs.level] + " rgb(0 0 0 / 0.3), " + ambient[knobs.level] + " rgb(0 0 0 / 0.15)");
+};
+'''

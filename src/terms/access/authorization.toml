@@ -1,0 +1,99 @@
+term = "Authorization"
+level = "base"
+kind = "standard"
+aliases = ["authz", "access control"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+  "https://www.rfc-editor.org/rfc/rfc9110.html",
+]
+
+[what]
+ru = "Проверка, что человеку разрешено. Кто он, уже известно; теперь сервер решает, можно ли ему это действие."
+en = "Checking what a person may do. Who they are is already known; now the server decides if this action is allowed."
+
+[search]
+ru = ["права доступа", "запретить удалять чужое", "кому что можно", "доступ только для своих"]
+en = ["who can do what", "stop users from deleting", "access rights"]
+
+[[parts]]
+name = "permission"
+ru = "Право на одно действие: читать, править, удалять."
+en = "The right to do one action: read, edit, delete."
+
+[[parts]]
+name = "action"
+ru = "То, что человек пытается сделать."
+en = "What the person is trying to do."
+
+[[parts]]
+name = "decision"
+ru = "Ответ сервера: можно или нельзя. Его принимают на каждый запрос."
+en = "The server’s answer: yes or no. It is made for every request."
+
+[[options]]
+name = "403 Forbidden"
+ru = "Код ответа «понял запрос, но не разрешаю»."
+en = "The status code for “I understood, but I refuse”."
+
+[[options]]
+name = "RBAC"
+ru = "Права выдают ролям, а роли — людям: `editor`, `admin`."
+en = "Permissions go to roles, and roles go to people: `editor`, `admin`."
+
+[[options]]
+name = "ownership check"
+ru = "Проверка, что запись принадлежит этому человеку. Без неё можно открыть чужой заказ, поменяв номер в адресе."
+en = "A check that the record belongs to this person. Without it, changing a number in the address opens someone else’s order."
+
+[[options]]
+name = "deny by default"
+ru = "Запрещено всё, что не разрешено явно."
+en = "Everything is forbidden unless it is explicitly allowed."
+
+[[options]]
+name = "least privilege"
+ru = "Каждому — только те права, без которых не обойтись."
+en = "Everyone gets only the permissions they cannot work without."
+
+[prompt]
+ru = "Добавь authorization на сервере: на каждый запрос проверяй право на действие и то, что запись принадлежит этому пользователю. Нет права — отвечай 403. По умолчанию всё запрещено."
+en = "Add authorization on the server: for every request check the permission and that the record belongs to this user. If not allowed, answer 403. Deny by default."
+
+[[confused]]
+name = "authentication"
+ru = "Шаг раньше: кто это. Можно успешно войти и всё равно не иметь права удалять."
+en = "The step before: who this is. You can log in fine and still have no right to delete."
+
+[[confused]]
+name = "hidden button"
+ru = "Спрятать кнопку в интерфейсе — не защита. Запрос можно отправить и без неё, поэтому проверяет сервер."
+en = "Hiding a button is not protection. A request can be sent without it, so the server has to check."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="rule"><label data-is="permission"><input type="checkbox" checked> [[Читать|Read]]</label><button type="button" class="btn ghost" data-is="action">[[Открыть|Open]]</button></div>
+  <div class="rule"><label><input type="checkbox" checked> [[Править|Edit]]</label><button type="button" class="btn ghost">[[Сохранить|Save]]</button></div>
+  <div class="rule"><label><input type="checkbox"> [[Удалять|Delete]]</label><button type="button" class="btn ghost">[[Удалить|Delete]]</button></div>
+  <p class="answer" data-is="decision" role="status">[[Что можно Анне?|What may Anna do?]]</p>
+</div>
+'''
+css = '''
+.rule { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; }
+label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+input { width: 18px; height: 18px; margin: 0; accent-color: var(--plate); }
+.btn { padding: 0 4px; }
+.answer { padding: 4px 12px; border-radius: 8px; background: var(--surface); font-weight: 600; }
+.answer.no { background: #ffd9d3; }
+'''
+js = '''
+const answer = demo.querySelector(".answer");
+for (const rule of demo.querySelectorAll(".rule")) {
+  const box = rule.querySelector("input");
+  rule.querySelector("button").addEventListener("click", () => {
+    answer.classList.toggle("no", !box.checked);
+    if (box.checked) kit.say(answer, "200: можно", "200: allowed");
+    else kit.say(answer, "403: нет права", "403: no permission");
+  });
+}
+'''

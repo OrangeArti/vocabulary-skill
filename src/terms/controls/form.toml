@@ -1,0 +1,132 @@
+term = "Form"
+level = "base"
+kind = "standard"
+aliases = ["web form"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+  "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+]
+
+[what]
+ru = "Группа полей, которую заполняют и отправляют одной кнопкой: вход, заявка, оплата."
+en = "A group of fields you fill in and send with one button: sign in, request, payment."
+
+[search]
+ru = ["анкета", "окошки для имени и почты", "красный текст под полем", "форма заявки"]
+en = ["fields to fill in and send", "red text under a field", "contact form", "sign up page"]
+
+[[parts]]
+name = "label"
+ru = "Название поля. Стоит над полем или слева от него."
+en = "The name of a field. It sits above the field or to its left."
+
+[[parts]]
+name = "required mark"
+ru = "Звёздочка: поле обязательно. Если обязательны все, проще отметить необязательные."
+en = "An asterisk: the field is required. If all are, it is simpler to mark the optional ones."
+
+[[parts]]
+name = "error message"
+side = "below"
+ru = "Что не так и как исправить. Стоит рядом с полем."
+en = "What is wrong and how to fix it. It sits next to the field."
+
+[[parts]]
+name = "submit button"
+side = "below"
+ru = "Проверяет поля и отправляет форму. Enter в поле делает то же самое."
+en = "Checks the fields and sends the form. Enter in a field does the same."
+
+[[options]]
+name = "validation"
+ru = "Проверка полей. В браузере она удобна человеку, на сервере обязательна."
+en = "Checking the fields. In the browser it helps people, on the server it is a must."
+
+[[options]]
+name = "on blur"
+ru = "Проверка, когда человек вышел из поля. Не ругает, пока он печатает."
+en = "Check when the person leaves the field. No complaints while typing."
+
+[[options]]
+name = "required, pattern, minlength"
+ru = "Готовые проверки HTML: обязательно, по образцу, не короче."
+en = "Built-in HTML checks: required, matching a pattern, not shorter than."
+
+[[options]]
+name = "error summary"
+ru = "Список всех ошибок сверху. Полезен в длинной форме."
+en = "A list of all errors at the top. Useful in a long form."
+
+[[options]]
+name = "fieldset"
+ru = "Группа связанных полей с общим заголовком, например «Адрес»."
+en = "A group of related fields with one heading, “Address” for example."
+
+[[options]]
+name = "multi-step form"
+ru = "Длинная форма, разбитая на шаги."
+en = "A long form split into steps."
+
+[prompt]
+ru = "Сделай форму «Имя и почта»: label над полем, обязательные отмечены. Проверяй поле, когда из него вышли, ошибку пиши под ним и убирай, как только исправлено. При отправке с ошибкой ставь фокус в первое неверное поле, введённое не стирай. Данные проверь и на сервере."
+en = "Create a “Name and email” form: label above each field, required ones marked. Validate a field on blur, show the error below it and clear it as soon as it is fixed. If submit fails, focus the first invalid field and keep what was typed. Validate on the server too."
+
+[[confused]]
+name = "text input"
+ru = "Одно поле. Форма собирает несколько и отправляет вместе."
+en = "A single field. A form collects several and sends them together."
+
+[[confused]]
+name = "modal"
+ru = "Окно поверх страницы. Форма может быть внутри, а может и нет."
+en = "A window over the page. A form may or may not be inside it."
+
+[demo]
+html = '''
+<form class="panel" novalidate>
+  <label for="form-name"><span data-is="label">[[Ваше имя|Your name]]</span> <span class="star" data-is="required mark">*</span></label>
+  <input class="field" id="form-name" value="Anna" required autocomplete="off">
+  <label for="form-email">[[Почта|Email]] <span class="star">*</span></label>
+  <input class="field" id="form-email" type="email" value="anna@" required autocomplete="off" aria-describedby="form-error">
+  <p class="error" id="form-error" data-is="error message"></p>
+  <button type="submit" class="btn" data-is="submit button">[[Отправить|Send]]</button>
+  <span class="sent" role="status"></span>
+</form>
+'''
+css = '''
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+.star { display: inline-block; min-width: 12px; color: #b3261e; text-align: center; }
+.field + label { margin-top: 12px; }
+[aria-invalid="true"] { border: 2px solid #b3261e; padding: 0 11px; }
+.error { width: fit-content; min-height: 24px; margin: 4px 0 8px; color: #b3261e; font-size: 0.9375rem; font-weight: 600; }
+.sent { margin-left: 8px; font-weight: 600; }
+'''
+js = '''
+const form = demo.querySelector("form");
+const [name, email] = demo.querySelectorAll("input");
+const error = demo.querySelector(".error");
+const sent = demo.querySelector(".sent");
+const check = () => {
+  const noName = !name.value.trim();
+  const noEmail = !/^\S+@\S+\.\S+$/.test(email.value);
+  name.setAttribute("aria-invalid", noName);
+  email.setAttribute("aria-invalid", noEmail);
+  if (noName) kit.say(error, "Напишите имя", "Enter your name");
+  else if (noEmail) kit.say(error, "Допишите адрес после @", "Finish the address after @");
+  else error.replaceChildren();
+  return noName ? name : noEmail ? email : null;
+};
+form.addEventListener("change", check);
+form.addEventListener("input", () => {
+  sent.replaceChildren();
+  if (error.childNodes.length) check();
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const wrong = check();
+  if (wrong) wrong.focus();
+  else kit.say(sent, "Отправлено", "Sent");
+});
+check();
+'''

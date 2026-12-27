@@ -1,0 +1,107 @@
+term = "Similarity"
+level = "base"
+kind = "heuristic"
+aliases = ["law of similarity", "similarity principle"]
+sources = ["https://www.nngroup.com/articles/gestalt-similarity/", "https://lawsofux.com/law-of-similarity/"]
+
+[what]
+ru = "Похожее кажется связанным. Одинаковый цвет, форма или размер говорят: у этих элементов одна роль."
+en = "Things that look alike seem related. The same color, shape or size says these items play the same role."
+
+[search]
+ru = ["одинаковые элементы читаются как группа", "сделать кнопки одного вида", "непонятно, что тут ссылка", "закон сходства"]
+en = ["make related items look the same", "same color for same role", "cannot tell what is a link"]
+
+[[parts]]
+name = "group"
+ru = "Похожие элементы. Глаз собирает их вместе, хотя расстояния везде равны."
+en = "Items that look alike. The eye joins them even though all gaps are equal."
+
+[[parts]]
+name = "difference"
+side = "below"
+ru = "Элементы, которые отличаются одним признаком. Его хватает, чтобы они стали другой группой."
+en = "Items that differ in one trait. That is enough to make them another group."
+
+[[options]]
+name = "color"
+ru = "Самый заметный признак. Одного цвета мало: его различают не все, добавьте форму или подпись."
+en = "The most noticeable trait. Do not rely on color alone: not everyone can tell colors apart, so add a shape or a label."
+
+[[options]]
+name = "shape"
+ru = "Например, все кнопки скруглённые, а все метки прямоугольные."
+en = "For example, all buttons are rounded and all tags have square corners."
+
+[[options]]
+name = "size"
+ru = "Одинаковый размер говорит об одинаковой важности. Так работают заголовки одного уровня."
+en = "The same size means the same importance. Headings of one level work this way."
+
+[[options]]
+name = "odd one out"
+ru = "Один непохожий элемент притягивает взгляд. Так выделяют главную кнопку."
+en = "A single different item draws the eye. This is how the main button stands out."
+
+[[knobs]]
+id = "by"
+ru = "Признак"
+en = "Trait"
+choices = ["color", "shape", "size"]
+
+[prompt]
+ru = "Сделай элементы с одной ролью одинаковыми на вид. Вторую группу отличи одним признаком: {by}. Расстояния между элементами оставь равными."
+en = "Make items with the same role look the same. Set the second group apart by one trait: {by}. Keep the gaps between items equal."
+
+[[confused]]
+name = "proximity"
+ru = "Объединяет расстоянием: что рядом, то вместе. Вид может быть разным."
+en = "Groups by distance: what is close belongs together. The look can differ."
+
+[[confused]]
+name = "consistency"
+ru = "Правило для всего продукта: одинаковые вещи везде выглядят и работают одинаково."
+en = "A rule for the whole product: the same things look and work the same everywhere."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel grid">
+    <span class="mark" data-is="group"></span>
+    <span class="mark last" data-is="difference"></span>
+  </div>
+  <button type="button" class="btn ghost">[[Повернуть|Rotate]]</button>
+</div>
+'''
+css = '''
+.grid { display: grid; grid-template: repeat(4, 24px) / repeat(4, 24px); gap: 12px; justify-content: center; }
+.dot { width: 24px; height: 24px; border-radius: 50%; background: var(--plate); }
+.dot.odd[data-by="color"] { background: #8fa3d1; }
+.dot.odd[data-by="shape"] { border-radius: 0; }
+.dot.odd[data-by="size"] { scale: 0.45; }
+.mark { grid-area: 1 / 1 / -1 / 2; margin: -4px; border-radius: 8px; }
+.mark.last { grid-area: 1 / 4 / -1 / 5; }
+.rows .mark { grid-area: 1 / 1 / 2 / -1; }
+.rows .mark.last { grid-area: 4 / 1 / 5 / -1; }
+.btn { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) { .dot { transition: 0.25s; } }
+'''
+js = '''
+const grid = demo.querySelector(".grid");
+const dots = Array.from({ length: 16 }, (_, index) => {
+  const dot = document.createElement("span");
+  dot.style.gridArea = `${(index >> 2) + 1} / ${(index % 4) + 1}`;
+  return dot;
+});
+grid.append(...dots);
+const draw = () => dots.forEach((dot, index) => {
+  const line = grid.classList.contains("rows") ? index >> 2 : index % 4;
+  dot.className = line % 2 ? "dot odd" : "dot";
+});
+demo.querySelector("button").addEventListener("click", () => {
+  grid.classList.toggle("rows");
+  draw();
+});
+draw();
+return ({ by }) => dots.forEach((dot) => { dot.dataset.by = by; });
+'''

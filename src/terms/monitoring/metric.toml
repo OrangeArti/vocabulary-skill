@@ -1,0 +1,146 @@
+term = "Metric"
+level = "base"
+kind = "standard"
+aliases = ["metrics"]
+sources = [
+  "https://opentelemetry.io/docs/concepts/signals/metrics/",
+  "https://prometheus.io/docs/concepts/metric_types/",
+  "https://prometheus.io/docs/practices/histograms/",
+  "https://sre.google/sre-book/monitoring-distributed-systems/",
+]
+
+[what]
+ru = "Число, которое измеряют снова и снова: запросы, ошибки, время ответа. На графике видно, когда стало хуже."
+en = "A number measured again and again: requests, errors, response time. The chart shows when things got worse."
+
+[search]
+ru = ["график нагрузки", "сколько запросов в минуту", "цифры о работе сервера", "когда сайт начал тормозить"]
+en = ["load chart", "requests per minute", "numbers about my server", "when did the site get slow"]
+
+[[parts]]
+name = "name"
+ru = "Что измеряем. Имя обычно сразу говорит и единицу."
+en = "What is measured. The name usually includes the unit."
+
+[[parts]]
+name = "value"
+ru = "Значение в выбранный момент."
+en = "The value at the chosen moment."
+
+[[parts]]
+name = "time series"
+side = "below"
+ru = "Все значения по порядку времени. Одно число мало что говорит, важно, как оно менялось."
+en = "All values in time order. One number says little, what matters is how it changed."
+
+[[options]]
+name = "counter"
+ru = "Только растёт: всего запросов, всего ошибок. По нему считают скорость."
+en = "Only goes up: total requests, total errors. Rates are calculated from it."
+
+[[options]]
+name = "gauge"
+ru = "Растёт и падает: занятая память, число людей на сайте."
+en = "Goes up and down: memory in use, people on the site."
+
+[[options]]
+name = "histogram"
+ru = "Раскладывает измерения по диапазонам. Нужен для времени ответа."
+en = "Sorts measurements into ranges. Used for response time."
+
+[[options]]
+name = "p95"
+ru = "Время, в которое уложились 95% запросов. Показывает медленные случаи, которые среднее прячет."
+en = "The time that 95% of requests fit into. It reveals slow cases that an average hides."
+
+[[options]]
+name = "label"
+ru = "Метка для разреза: страница, регион, код ответа."
+en = "A tag for slicing: page, region, response code."
+
+[[options]]
+name = "golden signals"
+ru = "Четыре главные метрики по Google: время ответа, нагрузка, ошибки, загруженность."
+en = "Google’s four main metrics: latency, traffic, errors, saturation."
+
+[prompt]
+ru = "Собирай метрики для каждого endpoint: число запросов в минуту, доля ошибок и p95 времени ответа. Выведи их на одну панель за последние 24 часа. ID пользователей в labels не добавляй."
+en = "Collect metrics for each endpoint: requests per minute, error rate and p95 response time. Show them on one dashboard for the last 24 hours. Do not put user IDs in labels."
+
+[[confused]]
+name = "log"
+ru = "Рассказывает о каждом событии отдельно. Метрика — одно число на все события за минуту."
+en = "Describes each event. A metric is one number for all events in a minute."
+
+[[confused]]
+name = "analytics"
+ru = "Про поведение людей: что смотрят и покупают. Метрики — про здоровье программы."
+en = "About people: what they view and buy. Metrics are about the health of the program."
+
+[[confused]]
+name = "KPI"
+ru = "Показатель бизнеса, например выручка за месяц, а не состояние программы."
+en = "A business number, such as monthly revenue, not the state of a program."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="head"><span data-is="name" class="what-is"></span><b data-is="value" class="value"></b></div>
+  <div class="tabs">
+    <button type="button" class="btn ghost" aria-pressed="false">[[Запросы|Requests]]</button>
+    <button type="button" class="btn ghost" aria-pressed="true">[[Ошибки|Errors]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Время|Time]]</button>
+  </div>
+  <p class="note" role="status"></p>
+  <div data-is="time series">
+    <div class="bars" aria-hidden="true"></div>
+    <label class="hidden" for="metric-time">[[Минута|Minute]]</label>
+    <input type="range" id="metric-time" min="0" max="11" value="8">
+  </div>
+</div>
+'''
+css = '''
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.875rem; }
+.what-is { align-self: stretch; align-content: center; }
+.value { font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tabs { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; }
+.tabs .btn { padding: 0 4px; border-color: #fff; background: none; color: #fff; font-size: 0.875rem; }
+.tabs .btn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 4px; height: 80px; }
+.bars span { height: var(--h); border-radius: 3px 3px 0 0; background: #8fb8ab; }
+.bars .now { background: #fff; }
+input { display: block; width: 100%; height: 28px; margin: 0; accent-color: #fff; cursor: grab; }
+'''
+js = '''
+const METRICS = [
+  { name: "requests_per_minute", unit: "", top: 200, values: [118, 124, 121, 130, 127, 133, 129, 126, 95, 88, 119, 128] },
+  { name: "error_rate_percent", unit: "%", top: 10, values: [0.4, 0.3, 0.5, 0.4, 0.6, 0.4, 0.5, 2.1, 8.7, 9.2, 1.8, 0.5] },
+  { name: "response_p95_ms", unit: " ms", top: 2000, values: [210, 220, 205, 230, 215, 240, 260, 900, 1850, 1700, 480, 230] },
+];
+const time = demo.querySelector("input");
+const tabs = [...demo.querySelectorAll("button")];
+const bars = demo.querySelector(".bars");
+bars.append(...METRICS[0].values.map(() => document.createElement("span")));
+let shown = 1;
+const draw = () => {
+  const { name, unit, top, values } = METRICS[shown];
+  const at = Number(time.value);
+  demo.querySelector(".what-is").textContent = name;
+  demo.querySelector(".value").textContent = values[at] + unit;
+  [...bars.children].forEach((bar, index) => {
+    bar.style.setProperty("--h", (values[index] / top) * 100 + "%");
+    bar.classList.toggle("now", index === at);
+  });
+  const minute = "14:" + String(at).padStart(2, "0");
+  if (at > 6 && at < 11) kit.say(note, minute + " — тут что-то сломалось", minute + " — something broke here");
+  else kit.say(note, minute + " — всё как обычно", minute + " — business as usual");
+};
+const note = demo.querySelector(".note");
+time.addEventListener("input", draw);
+tabs.forEach((tab, index) => tab.addEventListener("click", () => {
+  shown = index;
+  for (const other of tabs) other.setAttribute("aria-pressed", other === tab);
+  draw();
+}));
+draw();
+'''

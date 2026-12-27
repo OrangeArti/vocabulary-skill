@@ -1,0 +1,114 @@
+term = "SQL injection"
+level = "base"
+kind = "standard"
+aliases = ["SQLi"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+  "https://developer.mozilla.org/en-US/docs/Glossary/SQL_Injection",
+]
+
+[what]
+ru = "Дыра, при которой текст из поля ввода становится частью команды для базы данных. Лечится параметрами."
+en = "A hole where text from an input field becomes part of a database command. The cure is parameters."
+
+[search]
+ru = ["взлом через поле ввода", "кавычка в имени ломает запрос", "защитить базу от взлома", "опасный запрос к базе"]
+en = ["hack through an input field", "quote in a name breaks the query", "protect the database"]
+
+[[parts]]
+name = "user input"
+ru = "Что ввёл человек. Даже обычная фамилия с апострофом может сломать запрос."
+en = "What a person typed. Even an ordinary surname with an apostrophe can break the query."
+
+[[parts]]
+name = "query"
+ru = "Команда для базы на языке SQL."
+en = "The command for the database, written in SQL."
+
+[[parts]]
+name = "value"
+ru = "Что база считает данными. Всё остальное она выполняет как команду."
+en = "What the database treats as data. It runs everything else as a command."
+
+[[options]]
+name = "parameterized query"
+ru = "Главная защита: команда отдельно, данные отдельно. Другое название — prepared statement."
+en = "The main defense: the command and the data travel separately. Also called a prepared statement."
+
+[[options]]
+name = "ORM"
+ru = "Библиотека, которая сама строит запросы с параметрами. Склеивать строки руками опасно и в ней."
+en = "A library that builds parameterized queries for you. Gluing strings by hand is still dangerous there."
+
+[[options]]
+name = "allowlist"
+ru = "Список разрешённых значений для того, что нельзя сделать параметром: имени столбца, порядка сортировки."
+en = "A list of allowed values for things that cannot be parameters: a column name, a sort order."
+
+[[options]]
+name = "least privilege"
+ru = "Доступ к базе только с нужными правами. Ошибка тогда обойдётся дешевле."
+en = "Database access with only the rights it needs. A mistake then costs less."
+
+[prompt]
+ru = "Проверь все запросы к базе на SQL injection. Нигде не склеивай SQL со строками от пользователя, только parameterized queries. Имена столбцов для сортировки бери из allowlist."
+en = "Check every database query for SQL injection. Never glue user text into SQL, use parameterized queries only. Take column names for sorting from an allowlist."
+
+[[confused]]
+name = "XSS"
+ru = "Чужой текст выполняет браузер другого посетителя, а не база данных."
+en = "The foreign text is run by another visitor’s browser, not by the database."
+
+[[confused]]
+name = "input validation"
+ru = "Проверяет, похоже ли значение на правду. Полезно, но параметры не заменяет: O'Brien — верная фамилия."
+en = "Checks that a value makes sense. Useful, but no substitute for parameters: O'Brien is a valid surname."
+
+[demo]
+html = '''
+<div class="panel col">
+  <label class="ask" data-is="user input">[[Фамилия|Surname]] <input class="field" value="O'Brien" maxlength="20" autocomplete="off" spellcheck="false"></label>
+  <div class="ways" role="group">
+    <button type="button" class="btn">[[Склеить|Glue]]</button>
+    <button type="button" class="btn">[[Параметр|Parameter]]</button>
+  </div>
+  <p class="note" role="status"></p>
+  <code class="sql"><span data-is="query">SELECT *<br>FROM users<br>WHERE name =</span><span class="given"><span class="before"></span><mark data-is="value"></mark><span class="after"></span><span class="leak"></span></span></code>
+</div>
+'''
+css = '''
+.ask { display: flex; align-items: center; gap: 8px; }
+.ask input { min-width: 0; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { padding: 0 4px; }
+.note { line-height: 1.3; }
+.sql { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 3px; padding: 6px 4px; border-radius: 8px; font-size: 0.875rem; line-height: 1.8; overflow-wrap: anywhere; }
+mark { padding: 2px 3px; border-radius: 4px; background: #c9ecdf; color: var(--ink); }
+.leak:not(:empty) { margin-left: 2px; padding: 2px 4px; border-radius: 4px; background: #a8271c; color: #fff; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const note = demo.querySelector(".note");
+const [glue, parameter] = demo.querySelectorAll("button");
+let glued = true;
+const put = (selector, text) => { demo.querySelector(selector).textContent = text; };
+const draw = () => {
+  const quote = glued ? input.value.indexOf("'") : -1;
+  put(".before", glued ? "'" : "$1 ← ");
+  put("mark", quote < 0 ? input.value || " " : input.value.slice(0, quote) || " ");
+  put(".after", glued ? "'" : "");
+  put(".leak", quote < 0 ? "" : input.value.slice(quote + 1) + "'");
+  if (quote >= 0) kit.say(note, "Остаток стал командой", "The rest became a command");
+  else if (glued) kit.say(note, "Повезло: кавычки нет", "Lucky: no quote this time");
+  else kit.say(note, "Весь ввод остался данными", "All the input stayed data");
+  for (const button of [glue, parameter]) {
+    const on = (button === glue) === glued;
+    button.classList.toggle("ghost", !on);
+    button.setAttribute("aria-pressed", on);
+  }
+};
+input.addEventListener("input", draw);
+glue.addEventListener("click", () => { glued = true; draw(); });
+parameter.addEventListener("click", () => { glued = false; draw(); });
+draw();
+'''

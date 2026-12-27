@@ -1,0 +1,140 @@
+term = "Hover"
+level = "base"
+kind = "standard"
+aliases = ["hover state", "mouseover"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://m3.material.io/foundations/interaction/states/state-layers",
+]
+
+[what]
+ru = "Как элемент меняется, когда на него навели курсор, но ещё не нажали. Это подсказка: сюда можно нажать."
+en = "How an element changes when the cursor is over it but has not clicked yet. It hints that you can click here."
+
+[search]
+ru = ["подсвечивается при наведении", "меняет цвет, когда навожу мышку", "эффект под курсором"]
+en = ["changes when I point at it", "highlight under the mouse"]
+
+[[parts]]
+name = "hover state"
+ru = "Вид под курсором: чуть темнее, светлее или с тенью."
+en = "The look under the cursor: slightly darker, lighter or with a shadow."
+
+[[parts]]
+name = "pointer"
+ru = "Курсор. Над кнопками и ссылками часто становится рукой: `cursor: pointer`."
+en = "The cursor. Over buttons and links it often turns into a hand: `cursor: pointer`."
+
+[[parts]]
+name = "default state"
+side = "below"
+ru = "Обычный вид, когда курсора рядом нет."
+en = "The normal look with no cursor nearby."
+
+[[options]]
+name = ":hover"
+ru = "Так это состояние пишут в CSS."
+en = "This is how the state is written in CSS."
+
+[[options]]
+name = "transition"
+ru = "Как быстро меняется вид. Часто от 100 до 200 ms."
+en = "How fast the look changes. Often 100 to 200 ms."
+
+[[options]]
+name = "state layer"
+ru = "Полупрозрачный слой цвета поверх элемента. В Material Design для hover берут 8%."
+en = "A see-through layer of color over the element. Material Design uses 8% for hover."
+
+[[options]]
+name = "lift"
+ru = "Элемент приподнимается: сдвиг вверх и тень."
+en = "The element rises: it moves up and gets a shadow."
+
+[[options]]
+name = "@media (hover: hover)"
+ru = "Включает эффект только там, где основное устройство умеет наводить: мышь или тачпад."
+en = "Turns the effect on only where the main input can hover: a mouse or a trackpad."
+
+[[options]]
+name = "touch"
+ru = "На телефоне hover может не сработать или залипнуть. Не прячьте за ним важное."
+en = "On a phone hover may never fire or may get stuck. Do not hide anything important behind it."
+
+[[knobs]]
+id = "tint"
+ru = "Затемнение"
+en = "Tint"
+unit = "%"
+value = 20
+min = 4
+max = 60
+
+[[knobs]]
+id = "time"
+ru = "Переход"
+en = "Transition"
+unit = "ms"
+value = 150
+min = 0
+max = 1000
+step = 50
+
+[prompt]
+ru = "Добавь строкам списка hover: фон — цвет акцента с прозрачностью {tint}%, transition {time} ms, cursor: pointer. Оберни в @media (hover: hover), чтобы на телефоне не залипало. То же состояние покажи и для :focus-visible."
+en = "Add a hover state to the list rows: background is the accent color at {tint}% opacity, transition {time} ms, cursor: pointer. Wrap it in @media (hover: hover) so it does not stick on phones. Show the same state for :focus-visible."
+
+[[confused]]
+name = "focus"
+ru = "Элемент выбран клавиатурой. Курсор мыши тут ни при чём."
+en = "The element is picked with the keyboard. The mouse cursor has nothing to do with it."
+
+[[confused]]
+name = "pressed"
+ru = "Кнопку мыши уже держат нажатой."
+en = "The mouse button is already held down."
+
+[[confused]]
+name = "tooltip"
+ru = "Подсказка, которая появляется при hover. Это отдельный элемент, а не вид самой кнопки."
+en = "A hint that appears on hover. It is a separate element, not the look of the button itself."
+
+[demo]
+html = '''
+<div class="panel">
+  <button type="button" data-is="hover state">[[Открыть|Open]]</button>
+  <button type="button">[[Переименовать|Rename]]</button>
+  <button type="button" data-is="default state">[[Удалить|Delete]]</button>
+  <svg class="pointer" data-is="pointer" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M3 1l10 8-4.500.600 2.500 4.600-2 1-2.500-4.700L3 13.500z" fill="#16203a" stroke="#fff" stroke-width="1.200"/></svg>
+</div>
+'''
+css = '''
+.panel { display: grid; position: relative; gap: 4px; max-width: 340px; margin: 0 auto; padding: 8px; }
+button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; font-weight: 600; text-align: left; transition: background var(--time); }
+.on { background: rgb(29 63 187 / var(--tint)); }
+.pointer { position: absolute; right: 28px; top: 28px; pointer-events: none; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const pointer = demo.querySelector(".pointer");
+// Пока настоящего курсора нет, первую строку подсвечивает нарисованный
+const show = (hovered) => {
+  const on = hovered ?? buttons[0];
+  const off = buttons.findLast((button) => button !== on);
+  pointer.style.visibility = hovered ? "hidden" : "";
+  for (const button of buttons) {
+    button.classList.toggle("on", button === on);
+    button.dataset.is = button === on ? "hover state" : button === off ? "default state" : "";
+  }
+};
+for (const button of buttons) {
+  for (const event of ["pointerenter", "focus"]) button.addEventListener(event, () => show(button));
+  for (const event of ["pointerleave", "blur"]) button.addEventListener(event, () => show());
+}
+show();
+return (knobs) => {
+  demo.style.setProperty("--tint", knobs.tint + "%");
+  demo.style.setProperty("--time", knobs.time + "ms");
+};
+'''

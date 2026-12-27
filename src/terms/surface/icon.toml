@@ -1,0 +1,138 @@
+term = "Icon"
+level = "base"
+kind = "standard"
+aliases = ["glyph", "pictogram"]
+sources = [
+  "https://developers.google.com/fonts/docs/material_symbols",
+  "https://lucide.dev/guide/react/basics/stroke-width",
+  "https://www.nngroup.com/articles/icon-usability/",
+]
+
+[what]
+ru = "Маленький простой рисунок, который обозначает действие или предмет: корзина, лупа, закладка."
+en = "A small simple drawing that stands for an action or a thing: a bin, a magnifier, a bookmark."
+
+[search]
+ru = ["значок на кнопке", "картинка корзины или лупы", "иконки разной толщины"]
+en = ["small picture on a button", "trash can symbol", "icons look too thin"]
+
+[[parts]]
+name = "viewBox"
+ru = "Квадрат, в котором нарисована иконка. Часто 24 × 24 клетки. Рисунок не доходит до краёв."
+en = "The square an icon is drawn in. Often 24 × 24 units. The drawing stops short of the edges."
+
+[[parts]]
+name = "stroke"
+side = "above"
+ru = "Линия рисунка. У иконок одного набора она обычно одинаковой толщины."
+en = "The line of the drawing. Icons in one set usually share the same line width."
+
+[[parts]]
+name = "label"
+side = "below"
+ru = "Подпись. Мало какие иконки понятны без слов, поэтому слово рядом надёжнее."
+en = "The text next to it. Few icons are clear without words, so a word nearby is safer."
+
+[[options]]
+name = "size"
+ru = "Сторона квадрата в px. Обычные размеры: 16, 20, 24."
+en = "The side of the square in px. Common sizes are 16, 20 and 24."
+
+[[options]]
+name = "stroke width"
+ru = "Толщина линии. В наборе Lucide это 2 px при размере 24. Если увеличить иконку вдвое, линия тоже станет вдвое толще."
+en = "The line width. In the Lucide set it is 2 px at size 24. Make the icon twice as large and the line doubles too."
+
+[[options]]
+name = "outlined, filled"
+ru = "Контурная и залитая. Часто залитая значит «выбрано»."
+en = "Line only and solid. Solid often means “selected”."
+
+[[options]]
+name = "icon set"
+ru = "Готовый набор в одном стиле: Lucide, Material Symbols, SF Symbols. Не смешивайте два набора."
+en = "A ready-made family in one style: Lucide, Material Symbols, SF Symbols. Do not mix two sets."
+
+[[options]]
+name = "aria-label"
+ru = "Название для программ чтения с экрана. Нужно, если на кнопке только иконка."
+en = "A name for screen readers. A button needs it when there is only an icon on it."
+
+[[knobs]]
+id = "size"
+ru = "Размер"
+en = "Size"
+unit = "px"
+value = 24
+min = 12
+max = 48
+step = 4
+
+[[knobs]]
+id = "stroke"
+ru = "Stroke"
+en = "Stroke"
+value = 2
+min = 1
+max = 3
+step = 0.5
+
+[prompt]
+ru = "Добавь на кнопку «Сохранить» иконку-закладку из набора Lucide: размер {size} px, strokeWidth {stroke}, цвет как у текста, между иконкой и подписью 8 px. Когда сохранено, иконка залита. Не используй эмодзи вместо иконок."
+en = "Add a bookmark icon from the Lucide set to the Save button: size {size} px, strokeWidth {stroke}, same color as the text, 8 px between the icon and the label. When saved, the icon is filled. Do not use emoji as icons."
+
+[[confused]]
+name = "logo"
+ru = "Знак компании. Иконка обозначает действие, а не бренд."
+en = "A company’s mark. An icon stands for an action, not a brand."
+
+[[confused]]
+name = "favicon"
+ru = "Маленький значок сайта на вкладке браузера."
+en = "The small site symbol on a browser tab."
+
+[[confused]]
+name = "emoji"
+ru = "Символ шрифта. На каждом устройстве выглядит по-своему, цвет и толщину не поменять."
+en = "A character in a font. It looks different on every device, and you cannot change its color or line width."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="canvas" data-is="viewBox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+    <span class="edge" data-is="stroke"></span>
+  </div>
+  <button type="button" class="btn ghost" aria-pressed="false">
+    <svg class="small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+    <span data-is="label">[[Сохранить|Save]]</span>
+  </button>
+</div>
+'''
+css = '''
+.pair { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 16px; }
+.canvas {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #9db1f5;
+  border-width: 0 1px 1px 0;
+  background: repeating-linear-gradient(#9db1f5 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, #9db1f5 0 1px, #fff 1px 5px);
+}
+svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; }
+.small { flex: none; width: var(--size); height: var(--size); }
+.edge { position: absolute; top: 30%; left: calc(25% - var(--stroke) * 2.5px); width: calc(var(--stroke) * 5px); height: 40%; }
+.btn { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 0.875rem; }
+:has([aria-pressed="true"]) svg { fill: var(--ink); }
+'''
+js = '''
+const button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const saved = button.getAttribute("aria-pressed") === "false";
+  button.setAttribute("aria-pressed", saved);
+});
+return (knobs) => {
+  demo.style.setProperty("--size", knobs.size + "px");
+  demo.style.setProperty("--stroke", knobs.stroke);
+};
+'''

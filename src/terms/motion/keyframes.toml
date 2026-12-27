@@ -1,0 +1,130 @@
+term = "Keyframes"
+level = "base"
+kind = "standard"
+aliases = ["@keyframes", "key frames"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes"]
+
+[what]
+ru = "Главные точки анимации: как элемент выглядит в начале, в середине и в конце. Всё между ними дорисует браузер."
+en = "The main points of an animation: how an element looks at the start, middle and end. The browser fills in the rest."
+
+[search]
+ru = ["анимация из нескольких шагов", "ключевые кадры", "сложная анимация", "точки анимации"]
+en = ["animation with several steps", "points of an animation"]
+
+[[parts]]
+name = "keyframe"
+side = "above"
+ru = "Ключевой кадр: место и вид, которые вы задали сами."
+en = "A key frame: a place and look that you set yourself."
+
+[[parts]]
+name = "in-between"
+side = "above"
+ru = "Промежуточный кадр. Его никто не задавал, браузер вычислил сам."
+en = "A frame in between. Nobody set it, the browser worked it out."
+
+[[parts]]
+name = "timeline"
+side = "below"
+ru = "Шкала времени: 0% — начало, 100% — конец. Её можно перемотать."
+en = "The time scale: 0% is the start, 100% is the end. You can drag it."
+
+[[options]]
+name = "0%, 100%"
+ru = "Начало и конец. Можно писать `from` и `to`."
+en = "The start and the end. You can also write `from` and `to`."
+
+[[options]]
+name = "50%"
+ru = "Любая точка между ними. Их может быть сколько угодно."
+en = "Any point in between. There can be as many as you like."
+
+[[options]]
+name = "iteration count"
+ru = "Сколько раз повторить: `3` или `infinite` — без конца."
+en = "How many times to repeat: `3`, or `infinite` for no end."
+
+[[options]]
+name = "fill mode"
+ru = "Каким остаться после конца. `forwards` сохраняет последний кадр, иначе элемент вернётся к обычному виду."
+en = "How to look after the end. `forwards` keeps the last frame, otherwise the element returns to normal."
+
+[[knobs]]
+id = "middle"
+ru = "Второй кадр"
+en = "Second frame"
+unit = "%"
+value = 50
+min = 15
+max = 85
+step = 5
+
+[prompt]
+ru = "Сделай анимацию через @keyframes с тремя кадрами: на 0% элемент слева внизу, на {middle}% вверху и повёрнут на 45 градусов, на 100% справа внизу. Анимируй только transform."
+en = "Build the animation with @keyframes and three frames: at 0% bottom left, at {middle}% at the top and rotated 45 degrees, at 100% bottom right. Animate only transform."
+
+[[confused]]
+name = "transition"
+ru = "Знает только начало и конец. Для пути через третью точку нужны keyframes."
+en = "Knows only the start and the end. A path through a third point needs keyframes."
+
+[[confused]]
+name = "easing"
+ru = "Скорость между двумя кадрами, а не сами кадры."
+en = "The speed between two frames, not the frames themselves."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="scene">
+    <span class="frame mid" data-is="keyframe"><b class="when"></b></span>
+    <span class="frame first" data-is="keyframe"><b>0%</b></span>
+    <span class="frame last" data-is="keyframe"><b>100%</b></span>
+    <span class="ball" data-is="in-between"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Запустить|Play]]</button>
+    <label class="hidden" for="keyframes-time">[[Перемотать анимацию|Scrub the animation]]</label>
+    <input type="range" id="keyframes-time" value="25" data-is="timeline">
+  </div>
+</div>
+'''
+css = '''
+.scene { position: relative; height: 128px; }
+.frame { position: absolute; bottom: 0; display: grid; place-items: center; width: 52px; height: 52px; border: 2px dashed #fff; border-radius: 8px; font-size: 0.875rem; }
+.mid { left: calc(50% - 26px); bottom: 70px; rotate: 45deg; }
+.mid b { rotate: -45deg; }
+.last { right: 0; }
+.ball { position: absolute; left: 0; bottom: 0; width: 52px; height: 52px; border-radius: 8px; background: rgb(255 180 168 / 0.85); }
+input { flex: 1; min-width: 80px; accent-color: #ffb4a8; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+const input = demo.querySelector("input");
+let animation;
+const show = () => { animation.currentTime = input.value * 16; scene.dataset.time = input.value; };
+input.addEventListener("input", () => { animation.pause(); show(); });
+const follow = () => {
+  input.value = animation.currentTime / 16;
+  scene.dataset.time = input.value;
+  if (animation.playState === "running") requestAnimationFrame(follow);
+};
+demo.querySelector("button").addEventListener("click", () => {
+  if (kit.calm.matches) { input.value = 100; return show(); }
+  animation.currentTime = 0;
+  animation.play();
+  follow();
+});
+return ({ middle }) => {
+  demo.querySelector(".when").textContent = middle + "%";
+  animation?.cancel();
+  animation = demo.querySelector(".ball").animate([
+    { left: "0px", bottom: "0px", rotate: "0deg" },
+    { left: "calc(50% - 26px)", bottom: "70px", rotate: "45deg", offset: middle / 100 },
+    { left: "calc(100% - 52px)", bottom: "0px", rotate: "0deg" },
+  ], { duration: 1600, fill: "both" });
+  animation.pause();
+  show();
+};
+'''

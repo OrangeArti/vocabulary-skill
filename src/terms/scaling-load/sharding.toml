@@ -1,0 +1,153 @@
+term = "Sharding"
+level = "advanced"
+kind = "standard"
+aliases = ["database sharding"]
+sources = [
+  "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+  "https://www.mongodb.com/docs/manual/sharding/",
+]
+
+[what]
+ru = "Одну большую базу делят на части и держат их на разных серверах. Каждая запись живёт только в одной части."
+en = "One big database is split into parts on different servers. Each record lives in only one part."
+
+[search]
+ru = ["база не помещается на один сервер", "разделить базу на части", "разнести пользователей по разным базам", "шардирование"]
+en = ["database is too big for one server", "split the database into parts", "spread users across databases"]
+
+[[parts]]
+name = "shard key"
+ru = "Поле, по которому решают, в какую часть попадёт запись. Поменять его потом трудно: записи придётся перевозить."
+en = "The field that decides which part a record goes to. Changing it later is hard: the records have to move."
+
+[[parts]]
+name = "shard"
+ru = "Одна часть данных на своём сервере."
+en = "One part of the data on its own server."
+
+[[options]]
+name = "hash"
+ru = "Из ключа считают число, по нему выбирают шард. Записи обычно ложатся ровно."
+en = "The key is turned into a number and the number picks the shard. Records usually spread evenly."
+
+[[options]]
+name = "range"
+ru = "Шард отвечает за отрезок: id от 1 до 1000, от 1001 до 2000. Удобно искать подряд, но все новые id летят в последний."
+en = "A shard owns a span: ids 1 to 1000, 1001 to 2000. Handy for reading in order, but all new ids land in the last one."
+
+[[options]]
+name = "lookup"
+ru = "Отдельная таблица помнит, где лежит каждая запись. Гибко, но это ещё один запрос."
+en = "A separate table remembers where each record is. Flexible, but it adds a request."
+
+[[options]]
+name = "hot shard"
+ru = "Шард, которому досталось слишком много работы. Обычно виноват неудачный shard key."
+en = "A shard that gets far too much of the work. A poor shard key is the usual cause."
+
+[[options]]
+name = "resharding"
+ru = "Переезд записей, когда меняется число шардов или ключ."
+en = "Moving records when the number of shards or the key changes."
+
+[[options]]
+name = "broadcast query"
+ru = "Запрос без shard key. Его приходится отправлять во все шарды, поэтому он медленный."
+en = "A query without the shard key. It has to go to every shard, so it is slow."
+
+[[knobs]]
+id = "strategy"
+ru = "Как делить"
+en = "How to split"
+choices = ["hash", "range"]
+
+[[knobs]]
+id = "count"
+ru = "Шардов"
+en = "Shards"
+value = 3
+min = 2
+max = 4
+
+[prompt]
+ru = "Раздели таблицу заказов на шарды. Количество: {count}, shard key: user_id, стратегия: {strategy}. Заказы одного человека должны лежать в одном шарде. Перечисли запросы, которым придётся обходить все шарды."
+en = "Split the orders table into shards. Count: {count}, shard key: user_id, strategy: {strategy}. All orders of one person must be in one shard. List the queries that will have to visit every shard."
+
+[[confused]]
+name = "replication"
+ru = "Полные копии одних и тех же данных. В шардах данные разные."
+en = "Full copies of the same data. Shards hold different data."
+
+[[confused]]
+name = "partitioning"
+ru = "Таблицу делят на части внутри одной базы. Шарды стоят на разных серверах."
+en = "A table is split into parts inside one database. Shards sit on different servers."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <span class="key" data-is="shard key">id <b class="next"></b></span>
+    <button type="button" class="btn ghost add">[[Добавить|Add]]</button>
+    <button type="button" class="btn ghost one">[[Найти id 7|Find id 7]]</button>
+    <button type="button" class="btn ghost all">[[Посчитать всех|Count everyone]]</button>
+  </div>
+  <p class="note" role="status">[[Добавьте несколько человек|Add a few people]]</p>
+  <div class="shards"><div class="shard" data-is="shard"></div></div>
+</div>
+'''
+css = '''
+.key { min-width: 64px; padding: 6px 12px; border-radius: 99px; background: var(--point); color: var(--ink); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.btn { padding: 0 10px; }
+.note { min-height: 48px; }
+.shards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.shard { display: flex; flex-wrap: wrap; align-content: start; gap: 4px; min-height: 96px; padding: 6px; border-radius: 10px; background: #fff; color: var(--ink); }
+.shard.asked { background: var(--point); }
+.shard strong { width: 100%; font-size: 0.875rem; }
+.id { min-width: 22px; border-radius: 5px; background: var(--surface); font-size: 0.875rem; text-align: center; }
+'''
+js = '''
+const note = demo.querySelector(".note");
+const box = demo.querySelector(".shards");
+const sample = box.firstElementChild;
+let strategy = "", count = 0, last = 9;
+const home = (id) => strategy === "hash" ? Math.floor((id * 0.618) % 1 * count) : Math.min(count - 1, Math.ceil(id / 3) - 1);
+const title = (index) => {
+  if (strategy === "hash") return "hash " + index;
+  return "id " + (index * 3 + 1) + (index === count - 1 ? "+" : "–" + (index * 3 + 3));
+};
+const make = (tag, text, className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
+const draw = (asked = []) => {
+  demo.querySelector(".next").textContent = last + 1;
+  box.replaceChildren(...Array.from({ length: count }, (_, index) => {
+    const shard = sample.cloneNode();
+    shard.classList.toggle("asked", asked.includes(index));
+    const ids = Array.from({ length: last }, (_, i) => i + 1).filter((id) => home(id) === index);
+    shard.append(make("strong", title(index)), ...ids.map((id) => make("span", id, "id")));
+    return shard;
+  }));
+};
+demo.querySelector(".add").addEventListener("click", () => {
+  last = last === 24 ? 10 : last + 1;
+  draw([home(last)]);
+  if (strategy === "hash") kit.say(note, "Новые записи ложатся ровно", "New records spread evenly");
+  else kit.say(note, "Всё новое попадает в последний: это hot shard", "Everything new lands in the last one: a hot shard");
+});
+demo.querySelector(".one").addEventListener("click", () => {
+  draw([home(7)]);
+  kit.say(note, "Shard key известен: спросили один шард", "The shard key is known: one shard was asked");
+});
+demo.querySelector(".all").addEventListener("click", () => {
+  draw([...Array(count).keys()]);
+  kit.say(note, "Пришлось спросить все шарды", "Every shard had to be asked");
+});
+return (knobs) => {
+  const ids = Array.from({ length: last }, (_, i) => i + 1);
+  const before = ids.map(home);
+  const known = count;
+  ({ strategy, count } = knobs);
+  draw();
+  const moved = ids.filter((id, i) => home(id) !== before[i]).length;
+  if (known && moved) kit.say(note, "Переехало записей: " + moved, "Records moved: " + moved);
+};
+'''

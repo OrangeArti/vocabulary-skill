@@ -1,0 +1,126 @@
+term = "CTA"
+level = "base"
+kind = "standard"
+aliases = ["call to action", "CTA button"]
+sources = [
+  "https://www.nngroup.com/articles/get-started/",
+  "https://design-system.service.gov.uk/components/button/",
+]
+
+[what]
+ru = "Призыв к действию: кнопка или ссылка с главным шагом, которого вы ждёте от человека."
+en = "Call to action: the button or link for the main step you want a person to take."
+
+[search]
+ru = ["кнопка призыва к действию", "главная кнопка на странице", "сделать кнопку «Купить» заметнее"]
+en = ["main button on the page", "make the buy button stand out", "button that asks people to act"]
+
+[[parts]]
+name = "primary CTA"
+side = "above"
+ru = "Главное действие. Самая заметная кнопка в блоке, лучше одна."
+en = "The main action. The most visible button in the section, best kept to one."
+
+[[parts]]
+name = "secondary CTA"
+ru = "Запасное действие для тех, кто ещё не решил. Выглядит спокойнее."
+en = "A backup action for people who have not decided yet. It looks quieter."
+
+[[parts]]
+name = "microcopy"
+side = "below"
+ru = "Короткая строка рядом с кнопкой. Снимает сомнение: сколько стоит, можно ли отменить."
+en = "A short line next to the button. It removes a doubt: the price, or whether you can cancel."
+
+[[options]]
+name = "label"
+ru = "Надпись говорит, что произойдёт: «Получить смету». Общие слова вроде «Начать» сбивают с толку."
+en = "The label says what happens next: “Get a quote”. Generic words such as “Get started” mislead people."
+
+[[options]]
+name = "filled"
+ru = "Сплошная заливка. Самый заметный вид, для primary."
+en = "Solid color. The most visible look, for the primary one."
+
+[[options]]
+name = "outline"
+ru = "Только рамка. Для secondary."
+en = "Just a border. For the secondary one."
+
+[[options]]
+name = "text"
+ru = "Кнопка без рамки и фона, похожа на ссылку. Самая тихая."
+en = "A button with no border or background, like a link. The quietest one."
+
+[[options]]
+name = "height"
+ru = "Высота в px. Часто от 40 до 56: такую легко нажать пальцем."
+en = "Height in px. Often 40 to 56, easy to hit with a finger."
+
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 44
+min = 28
+max = 64
+step = 4
+
+[[knobs]]
+id = "second"
+ru = "Вид secondary"
+en = "Secondary look"
+choices = ["outline", "text", "filled"]
+
+[prompt]
+ru = "Поставь в блок один primary CTA высотой {height} px с заливкой цветом акцента и рядом secondary CTA в виде {second}. На кнопках напиши, что произойдёт после нажатия. Под ними строка microcopy."
+en = "Add one primary CTA to the section, {height} px high and filled with the accent color, and a {second} secondary CTA next to it. Labels must say what happens after the click. Put a line of microcopy below."
+
+[[confused]]
+name = "button"
+ru = "Любая кнопка. CTA — только та, ради которой сделан блок."
+en = "Any button. A CTA is only the one the section exists for."
+
+[[confused]]
+name = "link"
+ru = "Ведёт на другую страницу. CTA может быть и ссылкой, но выглядит заметнее."
+en = "Leads to another page. A CTA can be a link too, but it stands out more."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="offer"><span class="pic"></span><b>[[Курс: сайт за неделю|Course: a site in a week]]</b></div>
+  <div class="row">
+    <button type="button" class="btn first" data-is="primary CTA">[[Записаться|Join now]]</button>
+    <button type="button" class="btn second" data-is="secondary CTA">[[Программа|Syllabus]]</button>
+  </div>
+  <p class="micro"><span data-is="microcopy">[[Бесплатно, без карты|Free, no card needed]]</span></p>
+</div>
+'''
+css = '''
+.panel { padding: 12px; }
+.row { gap: 6px; }
+.offer { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 12px; margin-bottom: 12px; line-height: 1.25; }
+.pic { height: 56px; }
+.btn { min-height: var(--height); padding: 0 8px; font-size: 0.875rem; }
+.first, .second[data-look="filled"] { border-color: var(--plate); background: var(--plate); color: #fff; }
+.second { background: #fff; color: var(--ink); }
+.second[data-look="text"] { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.micro span { display: inline-block; }
+.micro { margin-top: 8px; color: var(--muted); font-size: 0.875rem; }
+'''
+js = '''
+const second = demo.querySelector(".second");
+const reply = (button, done, usual) => kit.run(button, async () => {
+  kit.say(button, ...done);
+  await kit.wait(1200);
+  kit.say(button, ...usual);
+});
+reply(demo.querySelector(".first"), ["Вы в списке", "You are in"], ["Записаться", "Join now"]);
+reply(second, ["Открыта", "Opened"], ["Программа", "Syllabus"]);
+return (knobs) => {
+  demo.style.setProperty("--height", knobs.height + "px");
+  second.dataset.look = knobs.second;
+};
+'''

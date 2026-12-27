@@ -1,0 +1,136 @@
+term = "Event-driven architecture"
+level = "advanced"
+kind = "standard"
+aliases = ["EDA", "event-driven"]
+sources = [
+  "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+  "https://martinfowler.com/articles/201701-event-driven.html",
+]
+
+[what]
+ru = "Части системы не вызывают друг друга. Одна сообщает «заказ оплачен», остальные сами решают, что с этим делать."
+en = "Parts of a system do not call each other. One announces “order paid” and the others decide what to do about it."
+
+[search]
+ru = ["после оплаты запустить сразу несколько действий", "части системы реагируют на события", "сообщить всем, что что-то случилось", "событийная архитектура"]
+en = ["run several actions after a payment", "parts react to events", "tell everyone something happened"]
+
+[[parts]]
+name = "producer"
+ru = "Тот, у кого что-то случилось. Объявляет событие и не знает, кто его слушает."
+en = "The one where something happened. It announces the event and does not know who listens."
+
+[[parts]]
+name = "broker"
+ru = "Посредник: принимает события и раздаёт подписчикам. Часто хранит то, что ещё не забрали."
+en = "The go-between: takes events and passes them to subscribers. Often keeps what has not been picked up yet."
+
+[[parts]]
+name = "consumer"
+ru = "Подписчик: получает событие и делает свою работу. Можно добавить нового, не меняя producer."
+en = "A subscriber: gets the event and does its own job. You can add one without changing the producer."
+
+[[parts]]
+name = "event"
+ru = "Факт: что-то уже произошло. Обычно называют в прошедшем времени: `order.paid`."
+en = "A fact: something has already happened. Usually named in the past tense: `order.paid`."
+
+[[options]]
+name = "publish/subscribe"
+ru = "Событие получает каждый подписчик. Кто подписался позже, прошлых событий не увидит."
+en = "Every subscriber gets the event. Whoever subscribes later does not see past events."
+
+[[options]]
+name = "event streaming"
+ru = "События пишутся в журнал, и его можно перечитать. Так устроена Kafka. Порядок она держит внутри одной partition."
+en = "Events are written to a log, and the log can be read again. Kafka works this way. It keeps the order within one partition."
+
+[[options]]
+name = "idempotency"
+ru = "Одно событие может прийти дважды. Обработчик должен это выдержать и не списать деньги второй раз."
+en = "One event can arrive twice. The handler must cope with it and not charge the money again."
+
+[[options]]
+name = "eventual consistency"
+ru = "Склад узнает о заказе чуть позже оплаты. Экран не должен обещать, что всё уже готово."
+en = "The warehouse learns about the order a bit after the payment. The screen should not promise that all is done."
+
+[prompt]
+ru = "После оплаты публикуй событие `order.paid` в брокер. Письмо, склад и аналитика подписываются на него независимо друг от друга. Если подписчик недоступен, событие должно его дождаться. Повторное событие обрабатывай один раз."
+en = "After a payment publish an `order.paid` event to the broker. Email, warehouse and analytics subscribe to it independently. If a subscriber is down, the event must wait for it. Handle a repeated event only once."
+
+[[confused]]
+name = "message queue"
+ru = "Обычно задание для одного исполнителя: кто взял, тот и сделал. Событие получают все подписчики."
+en = "Usually a job for one worker: whoever takes it does it. An event goes to every subscriber."
+
+[[confused]]
+name = "webhook"
+ru = "Тоже сообщение о событии, но обычно между разными сервисами в интернете и прямо по HTTP, без брокера."
+en = "Also a message about an event, but usually between separate services on the internet, straight over HTTP, with no broker."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="flow">
+    <div class="node" data-is="producer">[[Заказы|Orders]]</div>
+    <div class="node" data-is="broker">[[Брокер|Broker]]<b class="held">0</b></div>
+    <button type="button" class="node user" aria-pressed="false" data-is="consumer">[[Письмо|Email]] <b>0</b></button>
+    <button type="button" class="node user" aria-pressed="false">[[Склад|Stock]] <b>0</b></button>
+    <button type="button" class="node user" aria-pressed="false">[[Отчёт|Report]] <b>0</b></button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost pay">[[Оплатить|Pay]]</button>
+    <p class="note" role="status">[[Нажмите на подписчика, и он отключится|Click a subscriber to switch it off]]</p>
+  </div>
+  <code class="data" data-is="event">{ "event": "order.paid", "id": <span class="order">17</span> }</code>
+</div>
+'''
+css = '''
+.flow { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 8px; }
+.node { min-width: 0; padding: 12px 4px; font-size: 0.875rem; }
+.flow > div { grid-row: 1 / span 3; }
+[data-is="broker"] { align-self: stretch; display: grid; place-content: center; }
+.user { grid-column: 3; padding: 9px 8px; border: 2px solid #fff; white-space: nowrap; }
+.user.off { border-style: dashed; background: none; color: #fff; }
+.held { font-size: 1.5rem; }
+b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.row { flex-wrap: nowrap; }
+.btn { padding: 0 12px; }
+.note { min-height: 72px; display: grid; align-items: center; line-height: 1.3; }
+.data { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; }
+'''
+js = '''
+const [producer, broker] = demo.querySelectorAll(".flow > div");
+const note = demo.querySelector(".note");
+const users = [...demo.querySelectorAll(".user")].map((node) => ({ node, held: 0, done: 0 }));
+const deliver = async (user) => {
+  if (user.node.classList.contains("off") || !user.held) return;
+  const count = user.held;
+  user.held = 0;
+  draw();
+  await kit.send(broker, user.node, "paid");
+  user.done += count;
+  draw();
+};
+const draw = () => {
+  demo.querySelector(".held").textContent = users.reduce((sum, user) => sum + user.held, 0);
+  for (const user of users) user.node.querySelector("b").textContent = user.done;
+};
+let order = 17;
+kit.run(demo.querySelector(".pay"), async () => {
+  demo.querySelector(".order").textContent = order++;
+  await kit.send(producer, broker, "paid");
+  for (const user of users) user.held++;
+  await Promise.all(users.map(deliver));
+  if (users.some((user) => user.held)) kit.say(note, "Кто отключён, получит событие позже", "Whoever is off will get the event later");
+  else kit.say(note, "Одно событие, у каждого своя работа", "One event, everyone does their own job");
+});
+for (const user of users) user.node.addEventListener("click", () => {
+  const off = user.node.classList.toggle("off");
+  user.node.setAttribute("aria-pressed", off);
+  if (off) kit.say(note, "Подписчик отключён, брокер копит для него события", "The subscriber is off, the broker keeps events for it");
+  else kit.say(note, "Подписчик вернулся и забирает своё", "The subscriber is back and picks up its events");
+  deliver(user);
+});
+'''

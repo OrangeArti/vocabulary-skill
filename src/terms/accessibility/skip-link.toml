@@ -1,0 +1,115 @@
+term = "Skip link"
+level = "advanced"
+kind = "standard"
+aliases = ["skip to content", "skip navigation"]
+sources = [
+  "https://www.w3.org/WAI/WCAG22/Techniques/general/G1",
+  "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+]
+
+[what]
+ru = "Первая ссылка на странице: сразу переносит к основному тексту мимо меню. Нужна тем, кто ходит по сайту клавишей Tab."
+en = "The first link on a page: it jumps past the menu to the main text. Made for people who move through a site with Tab."
+
+[search]
+ru = ["ссылка перейти к содержимому", "пропустить меню", "появляется при нажатии tab вверху страницы"]
+en = ["jump over the menu", "link that appears when I press tab", "go straight to the content"]
+
+[[parts]]
+name = "skip link"
+ru = "Сама ссылка. Часто скрыта и появляется, когда до неё дошёл Tab."
+en = "The link itself. Often hidden until Tab reaches it."
+
+[[parts]]
+name = "repeated links"
+ru = "Меню, которое повторяется на каждой странице."
+en = "The menu that repeats on every page."
+
+[[parts]]
+name = "main content"
+ru = "Куда ведёт ссылка: начало основного содержимого."
+en = "Where the link goes: the start of the main content."
+
+[[options]]
+name = "href=\"#main\""
+ru = "Ссылка на id основного блока: `<main id=\"main\">`."
+en = "The link points to the id of the main block: `<main id=\"main\">`."
+
+[[options]]
+name = "tabindex=\"-1\""
+ru = "Ставят на `<main>`, чтобы фокус надёжно перешёл туда вместе с прокруткой."
+en = "Put on `<main>` so that focus reliably moves there along with the scroll."
+
+[[options]]
+name = "visible on focus"
+ru = "Ссылку прячут за край экрана и возвращают при `:focus`. Через `display: none` нельзя: Tab её не найдёт."
+en = "The link is moved off screen and brought back on `:focus`. Do not use `display: none`: Tab will not find it."
+
+[[options]]
+name = "always visible"
+ru = "Тоже хороший вариант: ссылку видят все, кому она может пригодиться."
+en = "A good choice too: everyone who may need the link can see it."
+
+[prompt]
+ru = "Добавь первой на страницу ссылку «К содержимому» с href=\"#main\". Она скрыта, пока не получит фокус, и ведёт на <main id=\"main\" tabindex=\"-1\">. Проверь с клавиатуры, что следующий Tab попадает уже в основной текст."
+en = "Add a “Skip to content” link as the first thing on the page with href=\"#main\". Hide it until it gets focus and point it to <main id=\"main\" tabindex=\"-1\">. Check by keyboard that the next Tab lands inside the main text."
+
+[[confused]]
+name = "anchor link"
+ru = "Любая ссылка на место внутри страницы. Skip link — её частный случай, всегда первая."
+en = "Any link to a place on the same page. A skip link is one special case and always comes first."
+[[confused]]
+name = "back to top"
+ru = "Кнопка, которая возвращает наверх. Skip link ведёт вниз, мимо меню."
+en = "A button that returns you to the top. A skip link takes you down, past the menu."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel screen">
+    <span class="stop skip at" data-is="skip link">[[К тексту|Skip to content]]</span>
+    <div class="links" data-is="repeated links">
+      <span class="stop">[[Кофе|Coffee]]</span><span class="stop">[[Чай|Tea]]</span><span class="stop">[[Еда|Food]]</span>
+      <span class="stop">[[Акции|Deals]]</span><span class="stop">[[О нас|About]]</span><span class="stop">[[Вход|Log in]]</span>
+    </div>
+    <div class="stop main" data-is="main content">[[Как варить эспрессо|How to make espresso]]</div>
+  </div>
+  <div class="race">
+    <button type="button" class="btn ghost">[[Идти по меню|Go through the menu]]</button>
+    <p role="status">[[Нажатий|Presses]]: <b>0</b></p>
+    <button type="button" class="btn ghost">[[Через skip link|Use the skip link]]</button>
+    <p role="status">[[Нажатий|Presses]]: <b>0</b></p>
+  </div>
+</div>
+'''
+css = '''
+.screen { display: grid; gap: 8px; padding: 12px; }
+.stop { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.skip { justify-self: start; border: 2px solid var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 6px; border-radius: 6px; }
+.links .stop { background: var(--surface); }
+.main { padding: 8px; background: #dfe5f3; font-weight: 700; }
+.at { box-shadow: 0 0 0 3px var(--visual); }
+.race { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px 16px; }
+.race .btn { padding: 0 8px; line-height: 1.2; }
+.race p, .race b { font-weight: 700; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const stops = [...demo.querySelectorAll(".stop")];
+const last = stops.length - 1;
+const [menu, skip] = demo.querySelectorAll("button");
+const [menuCount, skipCount] = demo.querySelectorAll(".race b");
+let busy = false;
+const walk = async (path, count) => {
+  if (busy) return;
+  busy = true;
+  for (const [presses, index] of path.entries()) {
+    stops.forEach((stop, place) => stop.classList.toggle("at", place === index));
+    count.textContent = presses + 1;
+    await kit.wait(350);
+  }
+  busy = false;
+};
+menu.addEventListener("click", () => walk(stops.map((stop, index) => index), menuCount));
+skip.addEventListener("click", () => walk([0, last], skipCount));
+'''

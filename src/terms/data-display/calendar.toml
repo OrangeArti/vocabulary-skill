@@ -1,0 +1,157 @@
+term = "Calendar"
+level = "base"
+kind = "standard"
+sources = [
+  "https://react-aria.adobe.com/Calendar",
+  "https://daypicker.dev/",
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getWeekInfo",
+]
+
+[what]
+ru = "Сетка дней месяца, где выбирают дату или смотрят, что на неё назначено."
+en = "A grid of the days in a month, used to pick a date or see what is planned."
+
+[search]
+ru = ["сетка с числами месяца", "выбрать день", "листать месяцы стрелками"]
+en = ["month grid", "pick a day", "flip between months"]
+
+[[parts]]
+name = "month switcher"
+ru = "Название месяца и стрелки, которые его листают."
+en = "The name of the month and the arrows that flip it."
+
+[[parts]]
+name = "weekdays"
+ru = "Строка с днями недели. С какого дня она начинается, зависит от страны."
+en = "The row of weekday names. The day it starts with depends on the country."
+
+[[parts]]
+name = "selected day"
+ru = "Выбранный день. Самый заметный в сетке."
+en = "The chosen day. The most visible one in the grid."
+
+[[parts]]
+name = "today"
+ru = "Сегодня. Отмечено, но слабее, чем выбранный день."
+en = "Today. Marked, but more quietly than the chosen day."
+
+[[options]]
+name = "single"
+ru = "Выбирают один день."
+en = "One day is picked."
+
+[[options]]
+name = "range"
+ru = "Выбирают отрезок: первый и последний день."
+en = "A span is picked: the first and the last day."
+
+[[options]]
+name = "multiple"
+ru = "Выбирают несколько отдельных дней."
+en = "Several separate days are picked."
+
+[[options]]
+name = "first day of week"
+ru = "Понедельник или воскресенье. В России неделя начинается с понедельника, в США с воскресенья."
+en = "Monday or Sunday. The week starts on Sunday in the US and on Monday in Russia."
+
+[[options]]
+name = "disabled dates"
+ru = "Дни, которые нельзя выбрать: прошедшие или занятые."
+en = "Days that cannot be picked: past or taken."
+
+[[options]]
+name = "outside days"
+ru = "Дни соседних месяцев в пустых клетках."
+en = "Days of the neighboring months in the empty cells."
+
+[[knobs]]
+id = "start"
+ru = "Начало недели"
+en = "Week starts on"
+choices = ["Monday", "Sunday"]
+
+[prompt]
+ru = "Сделай calendar на один месяц: начало недели — {start}, стрелки листают месяцы, сегодня обведено, выбранный день залит. Прошедшие дни disabled. Дни переключаются стрелками на клавиатуре."
+en = "Build a one-month calendar: the week starts on {start}, arrows flip the months, today is outlined, the selected day is filled. Past days are disabled. Arrow keys move between days."
+
+[[confused]]
+name = "date picker"
+ru = "Поле ввода, которое открывает calendar. Сам calendar — только сетка."
+en = "An input field that opens a calendar. The calendar is only the grid."
+
+[[confused]]
+name = "scheduler"
+ru = "Дни по часам с событиями, как в Google Calendar."
+en = "Days split into hours with events, like Google Calendar."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="bar" data-is="month switcher">
+    <b class="month" role="status"></b>
+    <button type="button" class="turn"><span class="hidden">[[Прошлый месяц|Previous month]]</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button type="button" class="turn"><span class="hidden">[[Следующий месяц|Next month]]</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div class="grid week" data-is="weekdays"></div>
+  <!-- Дни рисует скрипт, метки остаются на тех же названиях -->
+  <div class="grid days"><span data-is="selected day"></span><span data-is="today"></span></div>
+</div>
+'''
+css = '''
+.panel { max-width: 340px; margin: 0 auto; padding: 8px 12px 12px; }
+.bar { display: flex; align-items: center; }
+.month { margin-right: auto; padding-left: 8px; }
+.month::first-letter { text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.week { color: var(--muted); font-size: 0.875rem; }
+button { display: grid; place-items: center; min-width: 0; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; font-variant-numeric: tabular-nums; }
+.turn { width: 24px; height: 32px; }
+button:not([aria-pressed="true"]):hover { background: var(--surface); }
+[aria-current] { box-shadow: inset 0 0 0 2px var(--plate); font-weight: 700; }
+[aria-pressed="true"] { background: var(--plate); color: #fff; font-weight: 700; }
+'''
+js = '''
+const days = demo.querySelector(".days");
+const today = new Date();
+const month = new Date(today.getFullYear(), today.getMonth());
+let picked = new Date(today.getFullYear(), today.getMonth(), today.getDate() === 28 ? 27 : 28).toDateString();
+let first = 1;
+const say = (element, date, options) => kit.say(element, ...["ru", "en"].map((lang) => date.toLocaleDateString(lang, options).replace(" г.", "")));
+const draw = () => {
+  say(demo.querySelector(".month"), month, { month: "long", year: "numeric" });
+  demo.querySelector(".week").replaceChildren(...Array.from({ length: 7 }, (_, index) => {
+    const name = document.createElement("span");
+    say(name, new Date(2026, 1, 1 + first + index), { weekday: "short" });
+    return name;
+  }));
+  const length = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  days.replaceChildren(...Array.from({ length }, (_, index) => {
+    const date = new Date(month.getFullYear(), month.getMonth(), index + 1).toDateString();
+    const day = document.createElement("button");
+    day.type = "button";
+    day.textContent = index + 1;
+    day.ariaPressed = date === picked;
+    if (date === today.toDateString()) {
+      day.setAttribute("aria-current", "date");
+      day.dataset.is = "today";
+    }
+    if (date === picked) day.dataset.is = "selected day";
+    day.addEventListener("click", () => {
+      picked = date;
+      draw();
+      days.querySelector("[aria-pressed=true]")?.focus();
+    });
+    return day;
+  }));
+  days.firstElementChild.style.gridColumnStart = ((month.getDay() - first + 7) % 7) + 1;
+};
+demo.querySelectorAll(".turn").forEach((button, index) => button.addEventListener("click", () => {
+  month.setMonth(month.getMonth() + (index ? 1 : -1));
+  draw();
+}));
+return (knobs) => {
+  first = knobs.start === "Monday" ? 1 : 0;
+  draw();
+};
+'''

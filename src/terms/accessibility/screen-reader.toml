@@ -1,0 +1,149 @@
+term = "Screen reader"
+level = "base"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Screen_reader",
+  "https://www.w3.org/WAI/people-use-web/tools-techniques/",
+  "https://support.apple.com/guide/voiceover/turn-voiceover-on-or-off-vo2682/mac",
+  "https://www.nvaccess.org/about-nvda/",
+]
+
+[what]
+ru = "Программа, которая читает экран вслух. Незрячий человек идёт по странице с клавиатуры или жестами и слышит, что под курсором."
+en = "A program that reads the screen aloud. A blind person moves through the page by keyboard or gestures and hears each element."
+
+[search]
+ru = ["программа для незрячих", "читает страницу вслух", "озвучка экрана", "как сайтом пользуются слепые"]
+en = ["reads the page aloud", "app for blind people", "how blind people use websites"]
+
+[[parts]]
+name = "reader cursor"
+ru = "Рамка на элементе, который сейчас читается. Она есть и у текста, и у картинок, а не только у кнопок."
+en = "The frame on the element being read. It stops at text and images too, not only at buttons."
+
+[[parts]]
+name = "name"
+side = "below"
+ru = "Название элемента. Берётся из текста, `alt`, `<label>` или `aria-label`."
+en = "What the element is called. It comes from its text, `alt`, `<label>` or `aria-label`."
+
+[[parts]]
+name = "role"
+side = "below"
+ru = "Что это: кнопка, ссылка, заголовок. Берётся из тега или атрибута `role`."
+en = "What it is: button, link, heading. It comes from the tag or the `role` attribute."
+
+[[options]]
+name = "VoiceOver"
+ru = "Встроен в macOS и iOS. На Mac включается клавишами ⌘ F5 или так: держать ⌘ и трижды нажать Touch ID."
+en = "Built into macOS and iOS. On a Mac press ⌘ F5, or hold ⌘ and press Touch ID three times."
+
+[[options]]
+name = "TalkBack"
+ru = "Скринридер для Android."
+en = "The screen reader for Android."
+
+[[options]]
+name = "NVDA, JAWS"
+ru = "Скринридеры для Windows. NVDA бесплатный, JAWS платный."
+en = "Screen readers for Windows. NVDA is free, JAWS is paid."
+
+[[options]]
+name = "headings"
+ru = "По заголовкам страницу просматривают быстро, перескакивая с одного на другой."
+en = "People skim a page by jumping from heading to heading."
+
+[[options]]
+name = "visually hidden"
+ru = "Текст, который не виден на экране, но читается вслух. Класс часто называют `sr-only`."
+en = "Text that is not seen on screen but is read aloud. The class is often called `sr-only`."
+
+[prompt]
+ru = "Проверь страницу для скринридера: у каждой кнопки, ссылки и поля есть понятное название и роль, заголовки идут по порядку, у картинок есть alt. Покажи список проблем и исправь их."
+en = "Check the page for screen readers: every button, link and field has a clear name and role, headings go in order, images have alt. List the problems and fix them."
+
+[[confused]]
+name = "text to speech"
+ru = "Просто озвучивает текст. Скринридер ещё говорит, что это за элемент, и позволяет им управлять."
+en = "Only speaks text. A screen reader also says what the element is and lets you use it."
+
+[[confused]]
+name = "screen magnifier"
+ru = "Увеличивает часть экрана для тех, кто плохо видит. Чтение вслух — не его задача."
+en = "Enlarges part of the screen for people with low vision. Reading aloud is not its job."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel screen">
+    <p class="item headline" data-is="reader cursor">[[Концерт в парке|Concert in the park]]</p>
+    <span class="item"><span class="pic"></span></span>
+    <span class="item link">[[Правила|Rules]]</span>
+    <span class="item buy">[[Купить билет|Buy a ticket]]</span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Дальше|Next]]</button>
+    <button type="button" class="btn ghost">[[Назад|Back]]</button>
+    <label><input type="checkbox"> [[Вслух|Aloud]]</label>
+  </div>
+  <div class="panel voice">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13.5 7a4 4 0 0 1 0 6M16 4.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <p role="status"><span data-is="name"></span> <span class="role" data-is="role"></span></p>
+  </div>
+</div>
+'''
+css = '''
+.screen { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 12px; }
+.item { justify-self: start; border-radius: 4px; }
+.headline { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.item:has(.pic) { grid-row: span 2; justify-self: stretch; }
+.pic { height: 68px; }
+.link { text-decoration: underline; }
+.buy { padding: 4px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
+.item[data-is] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--visual); }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.voice { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.voice svg { flex: none; }
+.voice p { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-weight: 700; line-height: 1.3; }
+.voice span[data-is] { padding-bottom: 6px; }
+.role { color: var(--logic); }
+'''
+js = '''
+const items = [...demo.querySelectorAll(".item")];
+const texts = [
+  [["Концерт в парке", "заголовок, уровень 1"], ["Concert in the park", "heading level 1"]],
+  [["Сцена под деревьями", "изображение"], ["A stage under the trees", "image"]],
+  [["Правила", "ссылка"], ["Rules", "link"]],
+  [["Купить билет", "кнопка"], ["Buy a ticket", "button"]],
+];
+const [name, role] = demo.querySelectorAll(".voice [data-is]");
+const [next, back] = demo.querySelectorAll("button");
+const aloud = demo.querySelector("input");
+let at = 0;
+const draw = () => {
+  items.forEach((item, index) => {
+    if (index === at) item.dataset.is = "reader cursor";
+    else item.removeAttribute("data-is");
+  });
+  const [ru, en] = texts[at];
+  kit.say(name, ru[0], en[0]);
+  kit.say(role, ru[1], en[1]);
+};
+const speak = () => {
+  speechSynthesis.cancel();
+  const lang = demo.closest("[lang]").lang;
+  // Только голоса с самого устройства: остальные ходят в сеть
+  const voice = speechSynthesis.getVoices().find((one) => one.localService && one.lang.startsWith(lang));
+  if (!aloud.checked || !voice) return;
+  const line = new SpeechSynthesisUtterance(texts[at][lang === "ru" ? 0 : 1].join(", "));
+  line.voice = voice;
+  line.lang = voice.lang;
+  speechSynthesis.speak(line);
+};
+const move = (by) => { at = (at + by + items.length) % items.length; draw(); speak(); };
+next.addEventListener("click", () => move(1));
+back.addEventListener("click", () => move(-1));
+aloud.addEventListener("input", speak);
+draw();
+'''

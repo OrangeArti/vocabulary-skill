@@ -1,0 +1,128 @@
+term = "N+1 queries"
+level = "advanced"
+kind = "standard"
+aliases = ["N+1 problem", "N+1 query problem"]
+sources = [
+  "https://guides.rubyonrails.org/active_record_querying.html",
+  "https://docs.djangoproject.com/en/stable/ref/models/querysets/",
+]
+
+[what]
+ru = "Ошибка, из-за которой страница тормозит: один запрос за списком и ещё по запросу на каждую его строку."
+en = "A mistake that makes a page slow: one query for the list and then one more for every row in it."
+
+[search]
+ru = ["слишком много запросов к базе", "чем длиннее список, тем медленнее страница", "запрос к базе в цикле"]
+en = ["too many database queries", "page gets slower as the list grows", "database query inside a loop"]
+
+[[parts]]
+name = "first query"
+ru = "Один запрос: получить список заказов."
+en = "One query: get the list of orders."
+
+[[parts]]
+name = "N queries"
+ru = "Потом по запросу на клиента каждого заказа. Сколько строк, столько и запросов."
+en = "Then one query for the customer of each order. As many queries as there are rows."
+
+[[options]]
+name = "eager loading"
+ru = "Обычное лечение: попросить ORM загрузить связанное заранее. Обычно запросов станет 2, а через JOIN — 1, сколько бы строк ни было."
+en = "The usual cure: ask the ORM to load linked data in advance. You usually get 2 queries, or 1 through a JOIN, however many rows there are."
+
+[[options]]
+name = "IN"
+ru = "Все клиенты одним запросом: `WHERE id IN (1, 2, 3)`."
+en = "All customers in one query: `WHERE id IN (1, 2, 3)`."
+
+[[options]]
+name = "join"
+ru = "Другой путь: сразу взять заказы и клиентов одним запросом."
+en = "Another way: take orders and customers in one query from the start."
+
+[[options]]
+name = "query log"
+ru = "Где это увидеть: в журнале десятки одинаковых запросов, отличается только id."
+en = "Where to spot it: dozens of identical queries in the log that differ only by id."
+
+[[knobs]]
+id = "n"
+ru = "Заказов в списке"
+en = "Orders in the list"
+value = 10
+min = 2
+max = 40
+
+[prompt]
+ru = "Список из {n} заказов загружает клиента отдельным запросом для каждой строки. Убери N+1 через eager loading и добавь тест, который проверяет, что запросов не больше 2 и их число не растёт вместе со списком."
+en = "A list of {n} orders loads the customer with a separate query for each row. Remove the N+1 with eager loading and add a test that there are at most 2 queries and the number does not grow with the list."
+
+[[confused]]
+name = "slow query"
+ru = "Один тяжёлый запрос, ему помогает index. При N+1 каждый запрос быстрый, но их слишком много."
+en = "One heavy query, and an index helps it. With N+1 every query is fast, but there are too many."
+
+[[confused]]
+name = "pagination"
+ru = "Уменьшает N, но сама ошибка остаётся."
+en = "Makes N smaller, but the mistake stays."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="log">
+    <span class="query" data-is="first query"></span>
+    <div class="many" data-is="N queries"><span class="query"></span></div>
+  </div>
+  <p>[[Запросов к базе:|Database queries:]] <b class="count"></b></p>
+  <div class="panel sql"></div>
+  <label><input type="checkbox"> eager loading</label>
+  <button type="button" class="btn ghost">[[Загрузить список|Load the list]]</button>
+</div>
+'''
+css = '''
+.log { display: grid; grid-template-columns: 28px 1fr; gap: 24px; min-height: 56px; align-items: start; }
+.many { display: flex; flex-wrap: wrap; gap: 4px; justify-self: start; min-width: 28px; }
+.query { width: 16px; height: 16px; border: 2px solid #fff; border-radius: 4px; }
+.log > .query { width: 28px; height: 28px; }
+.log.eager .many .query { width: 28px; height: 28px; }
+.sent { border-color: var(--point); background: var(--point); }
+.count { font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.panel { min-height: 56px; padding: 8px; font-size: 0.875rem; line-height: 1.4; }
+label { display: flex; align-items: center; gap: 8px; width: fit-content; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.btn { justify-self: start; }
+'''
+js = '''
+const log = demo.querySelector(".log");
+const many = demo.querySelector(".many");
+const sql = demo.querySelector(".sql");
+const eager = demo.querySelector("input");
+let n = 10;
+const draw = () => {
+  const queries = eager.checked ? 1 : n;
+  log.classList.toggle("eager", eager.checked);
+  log.firstElementChild.classList.remove("sent");
+  many.replaceChildren(...Array.from({ length: queries }, () => Object.assign(document.createElement("span"), { className: "query" })));
+  demo.querySelector(".count").textContent = 1 + queries;
+  sql.textContent = "SELECT * FROM orders LIMIT " + n;
+};
+eager.addEventListener("input", draw);
+kit.run(demo.querySelector("button"), async () => {
+  draw();
+  const pause = kit.calm.matches ? 0 : 120;
+  const queries = [...many.children];
+  await kit.wait(pause);
+  log.firstElementChild.classList.add("sent");
+  await kit.wait(pause * 3);
+  for (const [index, query] of queries.entries()) {
+    sql.textContent = "SELECT * FROM customers WHERE id " + (eager.checked ? "IN (1, 2, … " + n + ")" : "= " + (index + 1));
+    query.classList.add("sent");
+    await kit.wait(pause);
+  }
+});
+return (knobs) => {
+  n = knobs.n;
+  draw();
+};
+'''

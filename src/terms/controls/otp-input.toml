@@ -1,0 +1,156 @@
+term = "OTP input"
+level = "base"
+kind = "standard"
+aliases = ["one-time code input", "PIN input", "verification code input"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+  "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+  "https://ui.shadcn.com/docs/components/input-otp",
+]
+
+[what]
+ru = "Поле для одноразового кода из СМС или приложения: по клетке на каждую цифру."
+en = "A field for a one-time code from a text message or an app: one box per digit."
+
+[search]
+ru = ["ввод кода из СМС", "клеточки для цифр", "код подтверждения", "двухфакторный вход"]
+en = ["code from a text message", "boxes for each digit", "confirm phone number", "two-factor code"]
+
+[[parts]]
+name = "slot"
+side = "below"
+ru = "Клетка для одной цифры. Курсор сам переходит в следующую."
+en = "A box for one digit. The cursor moves to the next one by itself."
+
+[[parts]]
+name = "separator"
+side = "above"
+ru = "Чёрточка посередине, чтобы код легче читался. Есть не всегда."
+en = "A dash in the middle that makes the code easier to read. Not always there."
+
+[[parts]]
+name = "active slot"
+side = "below"
+ru = "Клетка, в которую попадёт следующая цифра."
+en = "The box where the next digit goes."
+
+[[options]]
+name = "length"
+ru = "Сколько цифр. Часто 6, бывает 4 или 8."
+en = "How many digits. Often 6, sometimes 4 or 8."
+
+[[options]]
+name = 'autocomplete="one-time-code"'
+ru = "Телефон предлагает код из СМС прямо над клавиатурой."
+en = "The phone offers the code from the message right above the keyboard."
+
+[[options]]
+name = 'inputmode="numeric"'
+ru = "На телефоне открывается цифровая клавиатура."
+en = "Opens the digit keyboard on a phone."
+
+[[options]]
+name = "paste"
+ru = "Код вставляется целиком. Запрещать вставку нельзя: по WCAG 2.2 человек не должен быть вынужден переписывать код вручную."
+en = "The whole code can be pasted. Do not block it: under WCAG 2.2 people must not be forced to retype a code by hand."
+
+[[options]]
+name = "auto-submit"
+ru = "Форма уходит сама, когда введена последняя цифра."
+en = "The form is sent as soon as the last digit is in."
+
+[[options]]
+name = "resend"
+ru = "Кнопка «Отправить ещё раз». Обычно включается через время, например через 30 секунд."
+en = "A “Send again” button. Usually available after a while, 30 seconds for example."
+
+[[knobs]]
+id = "length"
+ru = "Цифр в коде"
+en = "Digits in the code"
+value = 6
+min = 4
+max = 8
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Corner radius"
+unit = "px"
+value = 8
+min = 0
+max = 20
+
+[prompt]
+ru = 'Добавь OTP input на {length} цифр: один настоящий input под клетками, inputmode="numeric", autocomplete="one-time-code", border-radius клеток {radius} px. Код можно вставить целиком, Backspace стирает назад, после последней цифры форма отправляется сама. При ошибке подсвети все клетки и напиши причину.'
+en = 'Add an OTP input for {length} digits: one real input under the boxes, inputmode="numeric", autocomplete="one-time-code", {radius} px box corners. Allow pasting the whole code, Backspace goes back, and the form submits after the last digit. On an error highlight all boxes and say why.'
+
+[[confused]]
+name = "password field"
+ru = "Свой постоянный пароль, скрытый точками. Одноразовый код каждый раз новый и виден."
+en = "Your own lasting password hidden with dots. A one-time code is new every time and visible."
+
+[[confused]]
+name = "number input"
+ru = "Для количества, с кнопками плюс и минус. Код — это просто цифры, даже если начинается с нуля."
+en = "For amounts, with plus and minus. A code is just digits, even if it starts with zero."
+
+[demo]
+html = '''
+<div class="head-row">
+  <div><label for="otp-input-field">[[Код из СМС|Code]]</label><p role="status"></p></div>
+  <button type="button" class="btn ghost">[[Вставить|Paste]]</button>
+</div>
+<div class="code">
+  <div class="slots" aria-hidden="true"><span class="slot" data-is="slot"></span><span class="dash" data-is="separator"></span><span class="slot" data-is="active slot"></span></div>
+  <input id="otp-input-field" inputmode="numeric" autocomplete="one-time-code" value="42">
+</div>
+'''
+css = '''
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+label { font-weight: 700; }
+.code { position: relative; }
+.slots { display: flex; align-items: center; gap: 4px; }
+.slot { display: grid; place-items: center; flex: 1; min-width: 0; height: 52px; border-radius: var(--r); background: #fff; color: var(--ink); font-size: 1.5rem; font-weight: 700; }
+.dash { flex: none; width: 8px; height: 3px; border-radius: 2px; background: #fff; }
+.next { box-shadow: inset 0 0 0 3px #3f6bff; }
+.next:empty::before { content: ""; width: 2px; height: 24px; background: var(--ink); }
+input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: text; }
+.code:has(:focus-visible) { outline: 3px solid var(--point); outline-offset: 4px; border-radius: 4px; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const slots = demo.querySelector(".slots");
+const [slot, dash] = slots.children;
+const note = demo.querySelector("[role=status]");
+let length = 6;
+const draw = () => {
+  input.value = input.value.replace(/\D/g, "").slice(0, length);
+  const typed = input.value;
+  const boxes = Array.from({ length }, (_, index) => {
+    const box = slot.cloneNode();
+    box.textContent = typed[index] ?? "";
+    const next = index === Math.min(typed.length, length - 1);
+    box.classList.toggle("next", next);
+    box.dataset.is = next ? "active slot" : "slot";
+    return box;
+  });
+  boxes.splice(Math.ceil(length / 2), 0, dash);
+  slots.replaceChildren(...boxes);
+  const left = length - typed.length;
+  if (left) kit.say(note, "Ещё цифр: " + left, "Digits left: " + left);
+  else kit.say(note, "Код отправлен", "Code sent");
+};
+input.addEventListener("input", draw);
+// Курсор всегда в конце: клетки заполняются по порядку
+input.addEventListener("focus", () => setTimeout(() => input.setSelectionRange(length, length)));
+demo.querySelector("button").addEventListener("click", () => {
+  input.value = "42731958";
+  draw();
+});
+return (knobs) => {
+  length = knobs.length;
+  demo.style.setProperty("--r", knobs.radius + "px");
+  draw();
+};
+'''

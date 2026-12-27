@@ -1,0 +1,125 @@
+term = "Memphis"
+level = "advanced"
+kind = "trend"
+aliases = ["Memphis design"]
+sources = ["https://en.wikipedia.org/wiki/Memphis_Group"]
+
+[what]
+ru = "Весёлый стиль 1980-х: рассыпанные фигуры, волнистые линии, точки и полоски в кричащих цветах."
+en = "A playful 1980s style: scattered shapes, wavy lines, dots and stripes in loud colors."
+
+[search]
+ru = ["фигуры и загогулины на фоне", "стиль 80-х с треугольниками", "яркий фон с зигзагами и точками"]
+en = ["80s shapes and squiggles", "triangles, dots and zigzags background", "Saved by the Bell style"]
+
+[[parts]]
+name = "squiggle"
+ru = "Короткая волнистая линия, самый узнаваемый знак стиля."
+en = "A short wavy line, the best-known mark of the style."
+
+[[parts]]
+name = "dot pattern"
+ru = "Узор: точки, полоски, клетка. Чаще чёрный на белом."
+en = "A pattern: dots, stripes, checks. Often black on white."
+
+[[parts]]
+name = "geometric shape"
+ru = "Простая фигура: треугольник, круг, полукруг."
+en = "A simple shape: a triangle, a circle, a half circle."
+
+[[options]]
+name = "colors"
+ru = "Розовый, бирюзовый, жёлтый и почти всегда чёрный. Соседние цвета спорят друг с другом."
+en = "Pink, turquoise, yellow and almost always black. Colors next to each other clash."
+
+[[options]]
+name = "scatter"
+ru = "Фигуры лежат как попало, под разными углами, но с промежутками."
+en = "Shapes lie at random angles, but with gaps between them."
+
+[[options]]
+name = "drop shadow"
+ru = "Сплошная чёрная тень сбоку у фигуры или букв, без размытия."
+en = "A solid black shadow to the side of a shape or letters, with no blur."
+
+[[options]]
+name = "origin"
+ru = "Назван по группе дизайнеров Memphis из Италии. Её собрал Этторе Соттсасс в декабре 1980 года."
+en = "Named after Memphis, an Italian design group started by Ettore Sottsass in December 1980."
+
+[[options]]
+name = "best for"
+ru = "Праздники, детские проекты, афиши, упаковка, обложки."
+en = "Parties, projects for children, posters, packaging, covers."
+
+[[knobs]]
+id = "count"
+ru = "Фигур"
+en = "Shapes"
+value = 10
+min = 3
+max = 16
+
+[prompt]
+ru = "Нарисуй фон для афиши в стиле Memphis: {count} фигур вразброс — squiggle, треугольники, полукруги и один dot pattern. Цвета: розовый, бирюзовый, жёлтый и чёрный. Под текстом оставь ровную белую плашку. Всё в SVG."
+en = "Draw a poster background in a Memphis style: {count} scattered shapes, with squiggles, triangles, half circles and one dot pattern. Colors: pink, turquoise, yellow and black. Leave a plain white block under the text. All in SVG."
+
+[[confused]]
+name = "Corporate Memphis"
+ru = "Плоские человечки с длинными руками из рекламы IT-компаний. Общее почти только имя."
+en = "Flat long-armed people from tech company ads. Little more than the name in common."
+
+[[confused]]
+name = "maximalism"
+ru = "Любое изобилие. Memphis узнаётся по фигурам и узорам 1980-х."
+en = "Any kind of abundance. Memphis is known for its 1980s shapes and patterns."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="board">
+  <svg class="fig" data-is="squiggle" style="--x: 17%; --y: 24%; --r: -12deg; --w: 92px" viewBox="0 0 90 30" aria-hidden="true"><path d="M5 20q10-20 20 0t20 0 20 0 20 0" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/></svg>
+  <svg class="fig" data-is="dot pattern" style="--x: 50%; --y: 80%; --r: 8deg; --w: 84px" viewBox="0 0 84 48" aria-hidden="true"><defs><pattern id="memphis-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#111"/></pattern></defs><path d="M0 0h84v48H0z" fill="#fff"/><path d="M0 0h84v48H0z" fill="url(#memphis-dots)"/></svg>
+  <svg class="fig" data-is="geometric shape" style="--x: 83%; --y: 25%; --r: 14deg; --w: 62px" viewBox="0 0 70 66" aria-hidden="true"><path d="M38 8l28 52H10z" fill="#111"/><path d="M32 4l28 52H4z" fill="#ff4f9a"/></svg>
+  <div class="more"></div>
+  <p class="text">[[Танцы до утра|Dance all night]]</p>
+</div>
+<button type="button" class="btn ghost shuffle">[[Перемешать|Shuffle]]</button>
+'''
+css = '''
+.board { position: relative; height: 190px; border-radius: 10px; background: #ffe45e; overflow: hidden; }
+.fig { position: absolute; left: var(--x); top: var(--y); width: var(--w); translate: -50% -50%; rotate: var(--r); overflow: visible; }
+.text { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 4px 12px; background: #fff; color: #111; font-size: 1.25rem; font-weight: 900; white-space: nowrap; box-shadow: 5px 5px 0 #111; }
+.shuffle { display: block; margin: 12px 0 0 auto; }
+@media (prefers-reduced-motion: no-preference) { .fig { transition: left 0.6s, top 0.6s, rotate 0.6s; } }
+'''
+js = '''
+const board = demo.querySelector(".board");
+const more = demo.querySelector(".more");
+const main = [...board.querySelectorAll(".fig")];
+const drawings = [
+  '<path d="M0 20a20 20 0 0 1 40 0z" fill="#00b8a9"/>',
+  '<circle cx="20" cy="20" r="14" fill="none" stroke="#2d5bff" stroke-width="8"/>',
+  '<path d="M2 28l9-14 9 14 9-14 9 14" fill="none" stroke="#ff4f9a" stroke-width="6"/>',
+  '<path d="M15 4h10v11h11v10H25v11H15V25H4V15h11z" fill="#111"/>',
+  '<path d="M4 6h32M4 16h32M4 26h32M4 36h32" stroke="#ff6b35" stroke-width="5"/>',
+];
+// Места по краям, чтобы текст в середине оставался открытым
+const places = [[6, 62], [30, 12], [94, 66], [66, 14], [20, 88], [80, 90], [8, 90], [50, 9], [95, 8], [31, 72], [69, 72], [4, 8], [94, 92]];
+more.innerHTML = places.map((place, index) =>
+  '<svg class="fig" viewBox="0 0 40 40" aria-hidden="true" style="--w: ' + (26 + (index % 3) * 6) + 'px">' + drawings[index % drawings.length] + "</svg>").join("");
+const extra = [...more.children];
+let order = places;
+const lay = () => extra.forEach((fig, index) => {
+  fig.style.setProperty("--x", order[index][0] + "%");
+  fig.style.setProperty("--y", order[index][1] + "%");
+  fig.style.setProperty("--r", (index * 47 + order[index][0]) % 90 - 45 + "deg");
+});
+lay();
+demo.querySelector(".shuffle").addEventListener("click", () => {
+  order = places.map((place) => [Math.random(), place]).sort((a, b) => a[0] - b[0]).map(([, place]) => place);
+  for (const fig of main) fig.style.setProperty("--r", Math.random() * 60 - 30 + "deg");
+  lay();
+});
+return (knobs) => extra.forEach((fig, index) => { fig.style.display = index < knobs.count - 3 ? "" : "none"; });
+'''

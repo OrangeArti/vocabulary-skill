@@ -1,0 +1,150 @@
+term = "Scroll reveal"
+level = "base"
+kind = "trend"
+aliases = ["reveal on scroll", "animate on scroll"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/view",
+]
+
+[what]
+ru = "Блоки появляются, когда до них докрутили страницу. До этого они скрыты."
+en = "Blocks appear once the page is scrolled down to them. Until then they are hidden."
+
+[search]
+ru = ["появляется при прокрутке", "блоки выезжают при скролле", "анимация при прокрутке страницы"]
+en = ["appears while scrolling", "elements slide in on scroll"]
+
+[[parts]]
+name = "viewport"
+ru = "Видимая часть страницы. Всё, что ниже, человек ещё не видел."
+en = "The visible part of the page. Anything below it has not been seen yet."
+
+[[parts]]
+name = "threshold"
+ru = "Черта, до которой должен дойти верх блока. Перешёл — блок появился."
+en = "The line the top of a block has to reach. Once it crosses, the block appears."
+
+[[options]]
+name = "threshold"
+ru = "Какая часть блока должна быть видна: `0` — хотя бы краешек, `1` — весь целиком."
+en = "How much of the block must be visible: `0` means just the edge, `1` means all of it."
+
+[[options]]
+name = "distance"
+ru = "На сколько блок сдвигается при появлении. Часто от 16 до 32 px."
+en = "How far the block moves as it appears. Often 16 to 32 px."
+
+[[options]]
+name = "once"
+ru = "Показать один раз и больше не прятать. Так меньше раздражает."
+en = "Show once and never hide again. This is less annoying."
+
+[[options]]
+name = "IntersectionObserver"
+ru = "Способ браузера сообщить скрипту, что блок стал виден."
+en = "The browser’s way to tell a script that a block became visible."
+
+[[options]]
+name = "view()"
+ru = "Новый способ на одном CSS: `animation-timeline: view()`. В старых браузерах не работает."
+en = "A newer way in pure CSS: `animation-timeline: view()`. Older browsers do not support it."
+
+[[knobs]]
+id = "threshold"
+ru = "Видимая часть"
+en = "Visible part"
+unit = "%"
+value = 70
+min = 0
+max = 100
+step = 10
+
+[[knobs]]
+id = "distance"
+ru = "Сдвиг"
+en = "Distance"
+unit = "px"
+value = 24
+min = 0
+max = 40
+step = 4
+
+[prompt]
+ru = "Добавь scroll reveal через IntersectionObserver: блок появляется один раз, когда видно {threshold}% его высоты, со сдвигом {distance} px и opacity. Без JavaScript и при prefers-reduced-motion всё видно сразу."
+en = "Add scroll reveal with IntersectionObserver: a block appears once when {threshold}% of its height is visible, with a {distance} px shift and opacity. Without JavaScript and under prefers-reduced-motion show everything at once."
+
+[[confused]]
+name = "lazy loading"
+ru = "Откладывает загрузку картинки, пока до неё не докрутят. Анимации может не быть."
+en = "Delays loading an image until you scroll near it. There may be no animation."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Подгружает новые записи в конце списка."
+en = "Loads new items at the end of the list."
+
+[[confused]]
+name = "parallax"
+ru = "Слои движутся с разной скоростью всё время прокрутки."
+en = "Layers move at different speeds the whole time you scroll."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="window" data-is="viewport">
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="scroll-reveal-hint">
+      <div class="slot"><span class="block"></span></div><div class="slot"><span class="block"></span></div>
+      <div class="slot"><span class="block"></span></div><div class="slot"><span class="block"></span></div>
+      <div class="slot"><span class="block"></span></div><div class="slot"><span class="block"></span></div>
+      <div class="slot"><span class="block"></span></div>
+    </div>
+    <span class="edge"><span class="end" data-is="threshold"></span></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Сначала|Start over]]</button>
+    <p class="note" id="scroll-reveal-hint">[[Прокрутите список|Scroll the list]]</p>
+  </div>
+</div>
+'''
+css = '''
+.window { position: relative; }
+.scroller { display: grid; gap: 12px; height: 176px; padding: 12px; border-radius: 10px; overflow: hidden auto; background: #fff; }
+.slot { height: 56px; border: 1px dashed var(--border); border-radius: 8px; }
+.block { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #8fa5f0 56px, #d5defa 0); opacity: 0; translate: 0 var(--distance); }
+.seen .block { opacity: 1; translate: 0 0; }
+.moving .seen .block { transition: opacity 0.5s, translate 0.5s; }
+.edge { position: absolute; left: 0; right: 0; bottom: calc(var(--part) * 56px); height: 3px; background: #c0291a; pointer-events: none; }
+.end { position: absolute; right: 0; top: 0; width: 24px; height: 3px; }
+@media (prefers-reduced-motion: reduce) { .moving .seen .block { transition: none; } }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const slots = scroller.querySelectorAll(".slot");
+let observer;
+const watch = (threshold) => {
+  observer?.disconnect();
+  observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting && entry.intersectionRatio >= threshold) entry.target.classList.add("seen");
+  }, { root: scroller, threshold });
+  for (const slot of slots) observer.observe(slot);
+};
+let part = 0;
+const restart = () => {
+  scroller.scrollTop = 0;
+  for (const slot of slots) slot.classList.remove("seen");
+  watch(part);
+};
+scroller.addEventListener("scroll", () => scroller.classList.add("moving"));
+demo.querySelector("button").addEventListener("click", () => {
+  scroller.classList.add("moving");
+  restart();
+});
+return (knobs) => {
+  // Чуть меньше единицы: из-за дробных пикселей блок не всегда виден ровно на 100%
+  part = Math.min(knobs.threshold / 100, 0.99);
+  demo.style.setProperty("--part", part);
+  demo.style.setProperty("--distance", knobs.distance + "px");
+  restart();
+};
+'''

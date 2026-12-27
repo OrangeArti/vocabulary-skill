@@ -1,0 +1,113 @@
+term = "SPA"
+level = "base"
+kind = "standard"
+aliases = ["single-page application"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/SPA",
+  "https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+]
+
+[what]
+ru = "Сайт, который загружается один раз. При переходе скрипт меняет только содержимое, без белого экрана и перезагрузки."
+en = "A site that loads once. When you move around, a script swaps only the content, with no white flash and no reload."
+
+[search]
+ru = ["переходы без перезагрузки страницы", "сайт как приложение", "музыка не прерывается при переходе", "страница мигает при каждом переходе"]
+en = ["move between pages without a reload", "site that feels like an app", "page flashes on every click"]
+
+[[parts]]
+name = "app shell"
+ru = "То, что остаётся на месте при любом переходе: шапка, меню, плеер. Введённый текст не пропадает."
+en = "What stays in place wherever you go: header, menu, player. Typed text is not lost."
+
+[[parts]]
+name = "view"
+ru = "Сменная часть. JavaScript подставляет сюда нужный раздел."
+en = "The part that changes. JavaScript puts the right section here."
+
+[[options]]
+name = "MPA"
+ru = "Обычный сайт из многих страниц: каждый переход загружает новую целиком."
+en = "A regular site of many pages: every move loads a new one in full."
+
+[[options]]
+name = "client-side routing"
+ru = "Меняет адрес и view без перезагрузки. Без него «Назад» уводит с сайта."
+en = "Changes the address and the view without a reload. Without it, Back leaves the site."
+
+[[options]]
+name = "lazy routes"
+ru = "Код раздела загружается, когда в него зашли. Иначе первая загрузка слишком тяжёлая."
+en = "A section’s code loads when someone enters it. Otherwise the first load gets too heavy."
+
+[prompt]
+ru = "Сделай SPA: шапка и плеер не перезагружаются при переходах, меняется только view. У каждого раздела свой адрес, работают «Назад» и обновление страницы, фокус после перехода встаёт на заголовок раздела."
+en = "Make it an SPA: the header and player do not reload when moving around, only the view changes. Each section has its own address, Back and page refresh work, and focus moves to the section heading after a change."
+
+[[confused]]
+name = "CSR"
+ru = "Про то, где собирается HTML: в браузере. SPA — про переходы без перезагрузки."
+en = "It is about where the HTML is built: in the browser. SPA is about moving around without a reload."
+
+[[confused]]
+name = "one-page site"
+ru = "Одна длинная страница, меню прокручивает к нужному месту. Разделов-экранов в ней нет."
+en = "One long page where the menu scrolls to a spot. It has no separate screens."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="win">
+    <div class="shell" data-is="app shell">
+      <label>[[Поиск|Search]] <input class="field" id="spa-field" value="Earl Grey" autocomplete="off"></label>
+      <div class="tabs">
+        <button type="button">[[Чай|Tea]]</button><button type="button">[[Кофе|Coffee]]</button><button type="button">[[Сок|Juice]]</button>
+      </div>
+    </div>
+    <div class="view" data-is="view"><b></b><span class="line"></span><span class="line"></span></div>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" checked> SPA</label>
+    <p role="status">[[Загрузок|Loads]]: <b class="loads">1</b></p>
+  </div>
+</div>
+'''
+css = '''
+.win { min-width: 0; border-radius: 10px; background: #fff; color: var(--ink); }
+.win::before { content: ""; display: block; width: 36px; height: 16px; margin-left: 4px; background: radial-gradient(circle, var(--border) 3px, #0000 3.5px) 0 0 / 12px 16px; }
+.shell { display: grid; gap: 8px; padding: 0 12px 8px; }
+.shell label { display: flex; align-items: center; gap: 8px; }
+.tabs { display: flex; gap: 4px; }
+.tabs button { flex: 1; min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: var(--surface); font-weight: 600; }
+.tabs [aria-current] { background: var(--plate); color: #fff; }
+.view { display: grid; gap: 8px; padding: 8px 12px 16px; border-radius: 0 0 10px 10px; background: var(--surface); }
+.reload .shell, .reload .view { visibility: hidden; }
+.row { justify-content: space-between; }
+.row label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.row input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const win = demo.querySelector(".win");
+const field = demo.querySelector(".field");
+const spa = demo.querySelector(".row input");
+const loads = demo.querySelector(".loads");
+const tabs = [...demo.querySelectorAll(".tabs button")];
+const show = (tab) => {
+  for (const other of tabs) other.toggleAttribute("aria-current", other === tab);
+  demo.querySelector(".view b").replaceChildren(...tab.cloneNode(true).childNodes);
+};
+for (const tab of tabs) {
+  kit.run(tab, async () => {
+    if (!spa.checked) {
+      // Обычный сайт: страница загружается заново, введённое пропадает
+      win.classList.add("reload");
+      await kit.wait(500);
+      win.classList.remove("reload");
+      field.value = "";
+      loads.textContent = Number(loads.textContent) + 1;
+    }
+    show(tab);
+  });
+}
+show(tabs[0]);
+'''

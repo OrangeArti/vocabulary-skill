@@ -1,0 +1,123 @@
+term = "Outline"
+level = "advanced"
+kind = "standard"
+aliases = ["focus ring", "focus outline"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline-offset",
+]
+
+[what]
+ru = "Линия вокруг элемента, которая не занимает места. Чаще всего показывает, где сейчас фокус клавиатуры."
+en = "A line around an element that takes up no space. Most often it shows where the keyboard focus is."
+
+[search]
+ru = ["обводка при нажатии Tab", "синяя рамка вокруг кнопки", "рамка, которая не сдвигает соседей"]
+en = ["blue ring around a button", "highlight when I press Tab", "frame that does not move the layout"]
+
+[[parts]]
+name = "outline"
+ru = "Обводка. Рисуется поверх соседей и ничего не двигает."
+en = "The line. It is drawn over its neighbors and moves nothing."
+
+[[parts]]
+name = "offset"
+ru = "Просвет между элементом и обводкой. С ним обводку видно на любом фоне."
+en = "The gap between the element and the line. It keeps the line visible on any background."
+
+[[parts]]
+name = "border"
+side = "below"
+ru = "Для сравнения: обычная рамка. Входит в размер элемента и раздвигает соседей."
+en = "For comparison: a normal border. It is part of the element’s size and pushes the neighbors away."
+
+[[options]]
+name = "outline-width"
+ru = "Толщина. Для фокуса часто берут 2–3 px."
+en = "Thickness. Focus rings often use 2 to 3 px."
+
+[[options]]
+name = "outline-offset"
+ru = "Просвет в px. При отрицательном числе обводка уходит внутрь элемента."
+en = "The gap in px. A negative number puts the line inside the element."
+
+[[options]]
+name = ":focus-visible"
+ru = "Показывает обводку, только когда она нужна: например, при переходе клавишей Tab, но не при клике мышью."
+en = "Shows the line only when it helps: when moving with the Tab key, for example, but not on a mouse click."
+
+[[options]]
+name = "outline: none"
+ru = "Убирает обводку браузера. Без своей замены человек с клавиатурой не поймёт, где он."
+en = "Removes the browser’s own ring. Without a replacement, keyboard users cannot tell where they are."
+
+[[knobs]]
+id = "width"
+ru = "Толщина"
+en = "Width"
+unit = "px"
+value = 3
+min = 1
+max = 10
+
+[[knobs]]
+id = "offset"
+ru = "Offset"
+en = "Offset"
+unit = "px"
+value = 4
+min = -6
+max = 10
+
+[prompt]
+ru = "Сделай видимый фокус для кнопок, ссылок и полей: outline {width} px цветом акцента, outline-offset {offset} px, только для :focus-visible. Не используй border, чтобы соседи не сдвигались."
+en = "Add a visible focus state to buttons, links and fields: a {width} px outline in the accent color, outline-offset {offset} px, only on :focus-visible. Do not use a border, so nothing shifts."
+
+[[confused]]
+name = "border"
+ru = "Рамка внутри размеров элемента. Меняешь толщину — меняется раскладка."
+en = "A line that is part of the element’s box. Change its width and the layout changes."
+
+[[confused]]
+name = "outline button"
+ru = "Вид кнопки: рамка без заливки. К свойству outline отношения не имеет, рамка там обычно border."
+en = "A button look: a frame with no fill. It has nothing to do with the outline property; the frame is usually a border."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="rows">
+  <div class="trio">
+    <span class="near"></span>
+    <button type="button" class="ring" aria-pressed="true">outline<i class="line-spot" data-is="outline"></i><i class="gap-spot" data-is="offset"></i></button>
+    <span class="near"></span>
+  </div>
+  <p class="note">[[Нажмите на кнопки: обводка исчезнет|Press the buttons to remove the line]]</p>
+  <div class="trio">
+    <span class="near"></span>
+    <button type="button" class="frame" aria-pressed="true" data-is="border">border</button>
+    <span class="near"></span>
+  </div>
+</div>
+'''
+css = '''
+.rows { display: grid; gap: 20px; padding: 20px 0; }
+.trio { display: flex; justify-content: center; align-items: center; gap: 12px; height: 40px; }
+.near { flex: none; width: 40px; height: 40px; border-radius: 6px; background: #c6cedd; }
+button { position: relative; box-sizing: content-box; width: 84px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; }
+.ring[aria-pressed="true"] { outline: var(--width) solid var(--visual); outline-offset: var(--offset); }
+.frame[aria-pressed="true"] { border: var(--width) solid var(--visual); }
+i { position: absolute; pointer-events: none; }
+.line-spot { inset: calc(-1 * (var(--offset) + var(--width))); }
+.gap-spot { left: 100%; top: 20%; width: max(4px, var(--offset)); height: 60%; }
+.note { text-align: center; line-height: 1.3; }
+'''
+js = '''
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "false"));
+}
+return (knobs) => {
+  demo.style.setProperty("--width", knobs.width + "px");
+  demo.style.setProperty("--offset", knobs.offset + "px");
+};
+'''

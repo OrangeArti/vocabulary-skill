@@ -1,0 +1,150 @@
+term = "List virtualization"
+level = "advanced"
+kind = "standard"
+aliases = ["virtual scrolling", "windowing", "virtual list"]
+sources = [
+  "https://web.dev/articles/virtualize-long-lists-react-window",
+  "https://tanstack.com/virtual/latest/docs/api/virtualizer",
+]
+
+[what]
+ru = "В странице держат только видимые строки длинного списка. Остальные создаются при прокрутке, поэтому длина списка почти не влияет на скорость."
+en = "Only the visible rows of a long list are kept in the page. The rest are created as you scroll, so list length barely affects speed."
+
+[search]
+ru = ["длинный список тормозит", "таблица на тысячи строк", "страница зависает от большого списка"]
+en = ["long list is slow", "table with thousands of rows", "page freezes on a big list"]
+
+[[parts]]
+name = "viewport"
+ru = "Окно, через которое видно список. Прокрутка обычная, как будто строки есть все."
+en = "The window you see the list through. It scrolls as if every row were there."
+
+[[parts]]
+name = "rendered rows"
+ru = "Строки, которые есть в странице прямо сейчас."
+en = "The rows that exist in the page right now."
+
+[[parts]]
+name = "overscan"
+side = "below"
+ru = "Несколько строк про запас за краем окна. С ними при быстрой прокрутке меньше пустых мест."
+en = "A few spare rows beyond the edge. They leave fewer blank gaps when scrolling fast."
+
+[[options]]
+name = "row height"
+ru = "Проще всего, когда все строки одной высоты, например 32 px. Разную высоту приходится измерять."
+en = "Easiest when all rows share one height, 32 px for example. Different heights have to be measured."
+
+[[options]]
+name = "overscan"
+ru = "Сколько строк держать про запас с каждой стороны. В TanStack Virtual по умолчанию 1."
+en = "How many spare rows to keep on each side. 1 by default in TanStack Virtual."
+
+[[options]]
+name = "library"
+ru = "Например, TanStack Virtual или react-window."
+en = "For example, TanStack Virtual or react-window."
+
+[[options]]
+name = "find in page"
+ru = "Поиск браузера (Ctrl+F) не найдёт строки, которых сейчас нет в странице. Сделайте свой поиск."
+en = "Browser search (Ctrl+F) will not find rows that are not in the page. Add your own search."
+
+[[knobs]]
+id = "rows"
+ru = "Строк"
+en = "Rows"
+value = 10000
+min = 100
+max = 10000
+step = 100
+
+[[knobs]]
+id = "overscan"
+ru = "Overscan"
+en = "Overscan"
+value = 3
+min = 1
+max = 10
+
+[prompt]
+ru = "В таблице {rows} строк, и она тормозит. Добавь list virtualization через TanStack Virtual: высота строки 32 px, overscan {overscan}. Сохрани прокрутку с клавиатуры и сделай свой поиск по строкам."
+en = "The table has {rows} rows and is slow. Add list virtualization with TanStack Virtual: row height 32 px, overscan {overscan}. Keep keyboard scrolling working and add our own search over the rows."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Догружает данные с сервера. Старые строки обычно остаются в странице, и она тяжелеет."
+en = "Loads more data from the server. Old rows usually stay in the page and make it heavier."
+
+[[confused]]
+name = "pagination"
+ru = "Делит список на страницы с номерами. Тоже показывает мало строк сразу."
+en = "Splits the list into numbered pages. It also shows only a few rows at a time."
+
+[demo]
+html = '''
+<div class="two">
+  <div class="scroller" tabindex="0" role="group" aria-labelledby="list-virtualization-count" data-is="viewport"><div class="tall"><ul></ul></div></div>
+  <div class="dom" aria-hidden="true">
+    <div class="spare after" data-is="overscan"></div>
+    <div class="spare" data-is="overscan"></div>
+    <div class="seen" data-is="rendered rows"></div>
+  </div>
+</div>
+<p class="note" id="list-virtualization-count"></p>
+'''
+css = '''
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 24px; height: 160px; }
+.scroller { height: 160px; border-radius: 10px; background: #fff; color: var(--ink); overflow-y: scroll; }
+ul { position: sticky; top: 0; height: 160px; }
+li { height: 32px; padding: 0 8px; white-space: nowrap; border-bottom: 1px solid #c6cedd; line-height: 32px; font-variant-numeric: tabular-nums; }
+.dom { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 0; }
+.dom div { display: grid; gap: 2px; min-height: 0; }
+.dom div:empty { display: none; }
+.after { order: 1; }
+.dom i { height: 5px; border-radius: 2px; background: #fff; }
+.seen { padding: 4px; border: 2px solid var(--point); border-radius: 6px; }
+.spare i { margin: 0 6px; background: rgb(255 255 255 / 0.5); }
+.note { margin-top: 8px; }
+'''
+js = '''
+const HEIGHT = 32;
+const scroller = demo.querySelector(".scroller");
+const list = demo.querySelector("ul");
+// after стоит в разметке первым, чтобы выноска overscan шла к нижнему ряду
+const [after, before, seen] = demo.querySelectorAll(".dom div");
+let rows = 0, overscan = 0;
+const fill = (place, count) => {
+  if (place.children.length === count) return;
+  place.replaceChildren(...Array.from({ length: count }, () => document.createElement("i")));
+};
+const draw = () => {
+  const top = Math.floor(scroller.scrollTop / HEIGHT);
+  const bottom = Math.min(rows, Math.ceil((scroller.scrollTop + 160) / HEIGHT));
+  const first = Math.max(0, top - overscan);
+  const last = Math.min(rows, bottom + overscan);
+  demo.querySelector(".tall").style.height = rows * HEIGHT + "px";
+  list.style.transform = `translateY(${first * HEIGHT - scroller.scrollTop}px)`;
+  list.replaceChildren(...Array.from({ length: last - first }, (_, step) => {
+    const row = document.createElement("li");
+    const number = first + step + 1;
+    row.ariaPosInSet = number;
+    row.ariaSetSize = rows;
+    kit.say(row, "Строка " + number, "Row " + number);
+    return row;
+  }));
+  fill(before, top - first);
+  fill(seen, bottom - top);
+  fill(after, last - bottom);
+  kit.say(demo.querySelector(".note"), `В странице ${last - first} из ${rows}`, `${last - first} of ${rows} in the page`);
+};
+scroller.addEventListener("scroll", draw);
+// Когда карточку открывают, прокрутка сбрасывается без события scroll
+new ResizeObserver(draw).observe(scroller);
+return (knobs) => {
+  rows = knobs.rows;
+  overscan = knobs.overscan;
+  draw();
+};
+'''

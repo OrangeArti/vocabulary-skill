@@ -1,0 +1,137 @@
+term = "Hamburger menu"
+level = "base"
+kind = "standard"
+aliases = ["burger menu", "hamburger button", "menu toggle"]
+sources = [
+  "https://www.nngroup.com/articles/hamburger-menus/",
+  "https://getbootstrap.com/docs/5.3/components/navbar/",
+]
+
+[what]
+ru = "Кнопка с тремя полосками, за которой спрятано меню сайта. Экономит место, поэтому чаще всего встречается на телефоне."
+en = "A button with three lines that hides the site menu. It saves space, so it is most common on phones."
+
+[search]
+ru = ["три полоски", "бургер", "кнопка меню на телефоне", "спрятать меню за иконку"]
+en = ["three lines icon", "menu icon on mobile", "hide the menu behind a button"]
+
+[[parts]]
+name = "hamburger icon"
+ru = "Три полоски. Нажатие открывает и закрывает меню. В Bootstrap — toggler."
+en = "Three lines. A tap opens and closes the menu. Bootstrap calls it toggler."
+
+[[parts]]
+name = "menu"
+side = "below"
+ru = "Панель с теми же ссылками, что на широком экране стоят в navbar."
+en = "A panel with the same links that sit in the navbar on a wide screen."
+
+[[parts]]
+name = "nav link"
+side = "below"
+ru = "Ссылка на раздел. Для пальца строку часто делают высотой около 44 px."
+en = "A link to a section. For fingers, rows are often about 44 px tall."
+
+[[options]]
+name = "breakpoint"
+ru = "Ширина экрана, ниже которой ссылки прячутся за иконку. Например, 768 px."
+en = "The screen width below which the links hide behind the icon. For example, 768 px."
+
+[[options]]
+name = "dropdown"
+ru = "Меню открывается вниз из-под шапки."
+en = "The menu opens downwards from the header."
+
+[[options]]
+name = "drawer"
+ru = "Меню выезжает сбоку поверх страницы."
+en = "The menu slides in from the side over the page."
+
+[[options]]
+name = "full screen"
+ru = "Меню занимает весь экран."
+en = "The menu takes the whole screen."
+
+[[options]]
+name = "label"
+ru = "Слово «Меню» рядом с иконкой: так её легче заметить и понять."
+en = "The word “Menu” next to the icon makes it easier to notice and understand."
+
+[[knobs]]
+id = "icon"
+ru = "Иконка, когда открыто"
+en = "Icon when open"
+choices = ["☰", "✕"]
+
+[prompt]
+ru = "На экранах уже 768 px спрячь ссылки navbar в hamburger menu. Меню открывается вниз из-под шапки, иконка в открытом виде — {icon}. Закрывается по Escape и после выбора раздела. У кнопки есть подпись и aria-expanded."
+en = "On screens narrower than 768 px hide the navbar links in a hamburger menu. It opens downwards from the header, the icon when open is {icon}. Escape and picking a section close it. The button has a label and aria-expanded."
+
+[[confused]]
+name = "kebab menu"
+ru = "Три точки столбиком. Там действия с объектом, а не разделы сайта."
+en = "Three dots in a column. It holds actions for an object, not site sections."
+
+[[confused]]
+name = "drawer"
+ru = "Панель, которая выезжает сбоку. Hamburger — кнопка, которая может её открывать."
+en = "A panel that slides in from the side. The hamburger is a button that can open it."
+
+[[confused]]
+name = "bottom navigation"
+ru = "Разделы всегда видны внизу экрана. Ими пользуются чаще, чем спрятанными."
+en = "Sections are always visible at the bottom. People use them more than hidden ones."
+
+[demo]
+html = '''
+<div class="phone">
+  <div class="body"><b class="now" role="status">[[Главная|Home]]</b><span class="pic"></span><span class="line"></span></div>
+  <div class="menu" role="navigation" aria-label="Hamburger menu" id="hamburger-menu-links" data-is="menu">
+    <a href="#hamburger-menu">[[Каталог|Catalog]]</a>
+    <a href="#hamburger-menu">[[Доставка|Delivery]]</a>
+    <a href="#hamburger-menu" data-is="nav link">[[Контакты|Contacts]]</a>
+    <button type="button" class="btn enter">[[Войти|Log in]]</button>
+  </div>
+  <div class="bar">
+    <span class="logo" aria-hidden="true"></span>
+    <button type="button" class="burger" data-is="hamburger icon" aria-expanded="true" aria-controls="hamburger-menu-links"><span class="hidden">[[Меню|Menu]]</span><i></i><i></i><i></i></button>
+  </div>
+</div>
+'''
+css = '''
+/* Кнопка стоит в разметке последней, а на экране сверху */
+.phone { display: flex; flex-direction: column-reverse; justify-content: flex-end; reading-flow: flex-visual; width: min(100%, 296px); height: 200px; margin: 0 auto; border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); }
+.bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--border); }
+.logo { width: 56px; height: 16px; border-radius: 4px; background: var(--visual); }
+.burger { display: grid; align-content: center; justify-items: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; }
+i { width: 24px; height: 3px; border-radius: 2px; background: var(--ink); transition: transform 0.2s; }
+&[data-icon="✕"] [aria-expanded="true"] i:nth-of-type(1) { transform: translateY(8px) rotate(45deg); }
+&[data-icon="✕"] [aria-expanded="true"] i:nth-of-type(2) { transform: scaleX(0); }
+&[data-icon="✕"] [aria-expanded="true"] i:nth-of-type(3) { transform: translateY(-8px) rotate(-45deg); }
+.menu { flex: none; display: grid; grid-template-columns: 1fr auto; padding: 0 16px 8px; background: var(--surface); }
+a { display: grid; align-items: center; min-height: 40px; font-weight: 600; text-decoration: none; }
+.enter { grid-area: 1 / 2 / 4; align-self: center; }
+.body { display: grid; gap: 12px; padding: 16px; }
+@media (prefers-reduced-motion: reduce) { i { transition: none; } }
+'''
+js = '''
+const menu = demo.querySelector(".menu");
+const burger = demo.querySelector(".burger");
+const show = (open) => {
+  menu.hidden = !open;
+  burger.setAttribute("aria-expanded", open);
+};
+burger.addEventListener("click", () => show(menu.hidden));
+for (const item of menu.children) item.addEventListener("click", (event) => {
+  event.preventDefault();
+  demo.querySelector(".now").replaceChildren(...item.cloneNode(true).childNodes);
+  show(false);
+  burger.focus();
+});
+demo.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menu.hidden) return;
+  show(false);
+  burger.focus();
+});
+return (knobs) => { demo.dataset.icon = knobs.icon; };
+'''

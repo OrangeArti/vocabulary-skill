@@ -1,0 +1,135 @@
+term = "Spacing scale"
+level = "base"
+kind = "standard"
+aliases = ["modular spacing", "spacing system", "spacing tokens"]
+sources = [
+  "https://atlassian.design/foundations/spacing",
+  "https://design-system.service.gov.uk/styles/spacing/",
+  "https://www.nngroup.com/articles/form-design-white-space/",
+]
+
+[what]
+ru = "Короткий ряд готовых отступов с именами: xs, sm, md, lg. Других не берут. Чем слабее связь между элементами, тем больше отступ."
+en = "A short row of ready-made gaps with names: xs, sm, md, lg. Pick only from it: the looser the link, the larger the gap."
+
+[search]
+ru = ["какой отступ поставить", "набор отступов", "размеры отступов xs sm md lg", "одинаковые промежутки на всём сайте"]
+en = ["which gap to use", "xs sm md lg spacing", "consistent spacing across the site"]
+
+[[parts]]
+name = "step"
+ru = "Одна ступень шкалы: имя и число. В коде это переменная, например `--space-md`."
+en = "One step of the scale: a name and a number. In code it is a variable such as `--space-md`."
+
+[[parts]]
+name = "inner gap"
+side = "above"
+ru = "Маленький отступ между тем, что связано: подпись и её поле."
+en = "A small gap between things that belong together: a label and its field."
+
+[[parts]]
+name = "outer gap"
+ru = "Отступ побольше между разными группами. Он показывает, где кончается одна и начинается другая."
+en = "A larger gap between separate groups. It shows where one ends and the next begins."
+
+[[options]]
+name = "base"
+ru = "Первое число ряда, часто 4 или 8 px."
+en = "The first number of the row, often 4 or 8 px."
+
+[[options]]
+name = "ratio"
+ru = "Во сколько раз растёт каждая ступень. С `1.5` из 8 выходит 8, 12, 18, 27."
+en = "How many times each step grows. With `1.5`, 8 becomes 8, 12, 18, 27."
+
+[[options]]
+name = "4, 8, 12, 16, 24, 32"
+ru = "Ряд без формулы, выбранный вручную. Так делают многие дизайн-системы: числа ровнее."
+en = "A row picked by hand, without a formula. Many design systems do this because the numbers are neater."
+
+[[options]]
+name = "5–8 steps"
+ru = "Обычно хватает. Если ступеней много, выбирать снова приходится на глаз."
+en = "Usually enough. With too many steps you are back to guessing."
+
+[[knobs]]
+id = "base"
+ru = "Первая ступень"
+en = "First step"
+unit = "px"
+value = 8
+min = 4
+max = 12
+
+[[knobs]]
+id = "ratio"
+ru = "Рост"
+en = "Ratio"
+unit = "×"
+value = 1.5
+min = 1.25
+max = 2
+step = 0.25
+
+[prompt]
+ru = "Заведи spacing scale в CSS-переменных: xs = {base} px, каждая следующая ступень в {ratio} раза больше, округляй до целых. Внутри группы бери xs, между группами lg. Отступов вне шкалы не добавляй."
+en = "Create a spacing scale as CSS variables: xs = {base} px, each next step is {ratio} times larger, rounded to whole numbers. Use xs inside a group and lg between groups. Add no spacing outside the scale."
+
+[[confused]]
+name = "8-point grid"
+ru = "Правило про кратность 8. Шкала это конкретный список, она может и не быть кратной 8."
+en = "A rule about multiples of 8. A scale is a concrete list and may not follow it."
+
+[[confused]]
+name = "type scale"
+ru = "Такая же лестница, но для размеров шрифта."
+en = "The same kind of ladder, but for font sizes."
+
+[demo]
+html = '''
+<div class="col">
+  <ol class="scale">
+    <li data-is="step"><b>xs</b><i></i><span></span></li>
+    <li><b>sm</b><i></i><span></span></li>
+    <li><b>md</b><i></i><span></span></li>
+    <li><b>lg</b><i></i><span></span></li>
+  </ol>
+  <div class="panel">
+    <b>[[Имя|Name]]</b>
+    <span class="gap xs" data-is="inner gap"></span>
+    <span class="box"></span>
+    <span class="gap lg" data-is="outer gap"></span>
+    <b>[[Почта|Email]]</b>
+    <span class="gap xs"></span>
+    <span class="box"></span>
+  </div>
+</div>
+'''
+css = '''
+--xs: #8fc3ff;
+--lg: #ffc05c;
+.scale { display: grid; gap: 2px; margin: 0 0 8px; padding: 0; list-style: none; }
+.scale li { display: grid; grid-template-columns: 24px 24px 1fr; align-items: center; gap: 8px; border-radius: 4px; line-height: 1.4; }
+.scale li:first-child { justify-self: start; }
+.scale i { order: 3; width: var(--size); height: 12px; background: #fff; }
+.scale li:first-child i { background: var(--xs); }
+.scale li:last-child i { background: var(--lg); }
+.scale span { font-variant-numeric: tabular-nums; text-align: right; }
+.panel { padding: 12px 16px; line-height: 1.2; }
+.panel > * { display: block; }
+.box { height: 28px; border: 1px solid var(--border); border-radius: 6px; }
+.gap.xs { height: var(--first); background: var(--xs); }
+.gap.lg { height: var(--last); background: var(--lg); }
+'''
+js = '''
+const steps = [...demo.querySelectorAll("li")];
+return ({ base, ratio }) => {
+  const sizes = steps.map((_, index) => Math.round(base * ratio ** index));
+  steps.forEach((step, index) => {
+    step.style.setProperty("--size", sizes[index] + "px");
+    step.querySelector("span").textContent = sizes[index];
+  });
+  demo.style.setProperty("--first", sizes[0] + "px");
+  demo.style.setProperty("--last", sizes[3] + "px");
+};
+'''

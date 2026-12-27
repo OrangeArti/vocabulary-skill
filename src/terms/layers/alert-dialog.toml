@@ -1,0 +1,136 @@
+term = "Alert dialog"
+level = "base"
+kind = "standard"
+aliases = ["confirmation dialog", "confirm dialog"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/",
+  "https://www.nngroup.com/articles/confirmation-dialog/",
+]
+
+[what]
+ru = "Окно с вопросом перед важным действием: «Удалить проект?». Продолжить можно, только ответив."
+en = "A window with a question before an important action: “Delete the project?” You have to answer to go on."
+
+[search]
+ru = ["вы уверены", "подтверждение удаления", "окно с вопросом да или нет", "переспросить перед удалением"]
+en = ["are you sure window", "confirm before deleting", "yes or no popup"]
+
+[[parts]]
+name = "title"
+side = "above"
+ru = "Вопрос с названием действия и объекта, а не просто «Вы уверены?»."
+en = "A question that names the action and the object, not just “Are you sure?”"
+
+[[parts]]
+name = "description"
+side = "below"
+ru = "Что произойдёт и можно ли это отменить."
+en = "What will happen and whether it can be undone."
+
+[[parts]]
+name = "cancel"
+side = "below"
+ru = "Безопасный выход. Обычно фокус при открытии ставят сюда."
+en = "The safe way out. Focus usually starts here when the window opens."
+
+[[parts]]
+name = "action"
+side = "below"
+ru = "Само действие. Подпись — глагол: «Удалить», а не «Да» или «ОК»."
+en = "The action itself. Label it with a verb: “Delete”, not “Yes” or “OK”."
+
+[[options]]
+name = "destructive"
+ru = "Действие, которое нельзя вернуть. Кнопку часто красят красным."
+en = "An action that cannot be undone. The button is often red."
+
+[[options]]
+name = "backdrop click"
+ru = "Нажатие мимо обычно не закрывает окно, чтобы ответ не вышел случайным."
+en = "A click outside usually does not close the window, so no answer happens by accident."
+
+[[options]]
+name = "type to confirm"
+ru = "Просит ввести название. Подходит для самых опасных действий."
+en = "Asks you to type the name. Fits the most dangerous actions."
+
+[[options]]
+name = "role=\"alertdialog\""
+ru = "Роль, по которой программа чтения с экрана понимает, что сообщение важное."
+en = "The role that tells a screen reader the message is important."
+
+[prompt]
+ru = "Перед удалением проекта показывай alert dialog: в title — название проекта, в description — что вернуть его нельзя. Кнопки «Отмена» и красная «Удалить», фокус на «Отмена». Нажатие на backdrop не закрывает. Для мелких действий вместо вопроса дай отмену в toast."
+en = "Before deleting a project show an alert dialog: the project name in the title, a description that it cannot be undone. Buttons “Cancel” and a red “Delete”, focus on “Cancel”. A backdrop click does not close it. For small actions offer undo in a toast instead of asking."
+
+[[confused]]
+name = "modal"
+ru = "Любое окно с блокировкой страницы: форма, настройки. Часто закрывается и нажатием мимо."
+en = "Any window that blocks the page: a form, settings. A click outside often closes it too."
+
+[[confused]]
+name = "toast"
+ru = "Сообщает о том, что уже случилось, и пропадает само. Ответа не ждёт."
+en = "Reports what has already happened and goes away. It does not wait for an answer."
+
+[[confused]]
+name = "alert"
+ru = "Сообщение прямо на странице, без вопроса и без окна."
+en = "A message right on the page, with no question and no window."
+
+[demo]
+html = '''
+<div class="app">
+  <dialog open role="alertdialog" aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-text">
+    <b class="ask" id="alert-dialog-title" data-is="title">[[Удалить «Сайт»?|Delete “Website”?]]</b>
+    <p id="alert-dialog-text" data-is="description">[[Вернуть проект будет нельзя.|You cannot get it back.]]</p>
+    <div class="answers">
+      <button type="button" class="btn ghost no" data-is="cancel">[[Отмена|Cancel]]</button>
+      <button type="button" class="btn yes" data-is="action">[[Удалить|Delete]]</button>
+    </div>
+  </dialog>
+  <span class="shade"></span>
+  <div class="base" inert>
+    <div class="project"><p class="note" role="status">[[«Сайт»|“Website”]]</p><button type="button" class="btn ghost opener">[[Удалить|Delete]]</button></div>
+    <span class="line"></span><span class="line"></span><span class="pic"></span>
+  </div>
+</div>
+'''
+css = '''
+isolation: isolate;
+.app { position: relative; height: 220px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.base { display: grid; gap: 12px; padding: 12px; }
+.project { display: flex; align-items: center; justify-content: space-between; }
+.opener { padding: 0 10px; }
+.shade { position: absolute; inset: 0; z-index: 1; background: rgb(22 32 58 / 0.6); }
+dialog:not([open]) + .shade { display: none; }
+dialog { inset: 0; z-index: 2; width: 264px; max-width: calc(100% - 24px); margin: auto auto 12px; padding: 12px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); }
+.ask { font-size: 1.125rem; }
+.answers { display: flex; justify-content: space-between; margin-top: 16px; }
+.answers .btn { padding: 0 10px; }
+.yes { border-color: #a8271c; background: #a8271c; }
+'''
+js = '''
+const box = demo.querySelector("dialog");
+const base = demo.querySelector(".base");
+const opener = demo.querySelector(".opener");
+const close = (ru, en) => {
+  if (!box.open) return;
+  base.inert = false;
+  box.close();
+  kit.say(demo.querySelector(".note"), ru, en);
+  opener.focus();
+};
+demo.querySelector(".no").addEventListener("click", () => close("Проект на месте", "Project is safe"));
+demo.querySelector(".yes").addEventListener("click", () => close("Проект удалён", "Project deleted"));
+opener.addEventListener("click", () => {
+  box.show();
+  base.inert = true;
+  demo.querySelector(".no").focus();
+});
+// Мимо окна нажимать бесполезно: оно только вздрагивает
+demo.querySelector(".shade").addEventListener("click", () => {
+  if (!kit.calm.matches) box.animate([{ translate: "0" }, { translate: "-6px" }, { translate: "6px" }, { translate: "0" }], 200);
+});
+demo.addEventListener("keydown", (event) => event.key === "Escape" && close("Проект на месте", "Project is safe"));
+'''

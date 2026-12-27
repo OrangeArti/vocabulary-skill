@@ -1,0 +1,105 @@
+term = "Monolith"
+level = "base"
+kind = "standard"
+aliases = ["monolithic architecture"]
+sources = [
+  "https://microservices.io/patterns/monolithic.html",
+  "https://martinfowler.com/bliki/MonolithFirst.html",
+]
+
+[what]
+ru = "Приложение, где всё собрано вместе: одна программа и одна база. Запускают и обновляют его целиком."
+en = "An app where everything is built together: one program and one database. It is started and updated as a whole."
+
+[search]
+ru = ["всё приложение одним куском", "один сервер и одна база на всё", "простая структура для начала", "не делить на микросервисы"]
+en = ["whole app in one piece", "one server and one database for everything", "simple structure to start with"]
+
+[[parts]]
+name = "application"
+ru = "Одна программа. Все части запускаются и останавливаются вместе."
+en = "One program. All its parts start and stop together."
+
+[[parts]]
+name = "module"
+ru = "Часть кода со своей задачей. Вызывает соседей напрямую, без сети."
+en = "A piece of code with its own job. It calls its neighbors directly, with no network."
+
+[[parts]]
+name = "database"
+ru = "Одна общая база на все модули."
+en = "One database shared by all modules."
+
+[[options]]
+name = "modular monolith"
+ru = "Одна программа, но внутри чёткие границы между модулями. Потом проще вынести часть отдельно."
+en = "One program with clear borders between modules inside. Easier to move a part out later."
+
+[[options]]
+name = "monolith first"
+ru = "Совет Мартина Фаулера: начинать с монолита, а делить, когда он стал слишком большим."
+en = "Martin Fowler’s advice: start with a monolith and split it once it gets too big."
+
+[[options]]
+name = "single deploy"
+ru = "Обновление всегда целиком. Просто, но мелкая правка перезапускает всё."
+en = "An update always covers everything. Simple, but a small fix restarts the whole app."
+
+[prompt]
+ru = "Сделай приложение монолитом: один сервер, одна база, один деплой. Внутри раздели код на модули catalog, orders и payments. Модули вызывают друг друга через публичные функции и не лезут в чужие таблицы."
+en = "Build the app as a monolith: one server, one database, one deploy. Split the code inside into modules: catalog, orders and payments. Modules call each other through public functions and stay out of each other’s tables."
+
+[[confused]]
+name = "microservices"
+ru = "Те же части, но каждая — отдельная программа со своей базой."
+en = "The same parts, but each is a separate program with its own database."
+
+[[confused]]
+name = "monorepo"
+ru = "Один репозиторий для кода. В нём могут лежать и двадцать отдельных сервисов."
+en = "One repository for the code. It can hold twenty separate services too."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="whole">
+    <div class="app" data-is="application">
+      <button type="button" class="node" data-is="module">[[Каталог|Catalog]]</button>
+      <button type="button" class="node">[[Заказы|Orders]]</button>
+      <button type="button" class="node">[[Оплата|Payments]]</button>
+      <p class="state">[[версия|version]] <span class="version">1</span></p>
+    </div>
+    <div class="node base" data-is="database">[[Общая база|Shared data]]</div>
+  </div>
+  <p class="note" role="status">[[Нажмите на модуль, и он упадёт|Click a module to crash it]]</p>
+  <button type="button" class="btn ghost deploy">[[Обновить оплату|Update payments]]</button>
+</div>
+'''
+css = '''
+.whole { display: grid; grid-template-columns: 1fr 88px; align-items: center; gap: 16px; }
+.app { display: grid; gap: 6px; padding: 14px 12px 8px; border: 3px solid #fff; border-radius: 14px; }
+.app .node { padding: 8px; border: 0; }
+.state { font-weight: 600; text-align: center; }
+.base { padding: 28px 6px; border-radius: 44px / 14px; }
+.down { border-style: dashed; border-color: #ffb4a8; }
+.down .node { background: #ffb4a8; text-decoration: line-through; }
+.note { min-height: 48px; }
+.deploy { justify-self: start; }
+'''
+js = '''
+const app = demo.querySelector(".app");
+const note = demo.querySelector(".note");
+let version = 1;
+for (const module of app.querySelectorAll("button")) module.addEventListener("click", () => {
+  app.classList.add("down");
+  kit.say(note, "Упал один модуль, а остановилось всё", "One module crashed and everything stopped");
+});
+kit.run(demo.querySelector(".deploy"), async () => {
+  app.classList.add("down");
+  kit.say(note, "Перезапускаем всё приложение", "Restarting the whole app");
+  await kit.wait(1200);
+  app.classList.remove("down");
+  demo.querySelector(".version").textContent = ++version;
+  kit.say(note, "Меняли оплату, обновилось всё", "Only payments changed, but everything was updated");
+});
+'''

@@ -1,0 +1,142 @@
+term = "Focus state"
+level = "base"
+kind = "standard"
+aliases = ["focus", "focus indicator"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+  "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+]
+
+[what]
+ru = "Показывает, какой элемент сейчас слушает клавиатуру. Клавиша Tab переносит focus дальше, Enter нажимает."
+en = "Shows which element the keyboard is talking to right now. Tab moves focus on, Enter presses."
+
+[search]
+ru = ["рамка вокруг кнопки при нажатии tab", "обводка выбранного поля", "где я сейчас на клавиатуре"]
+en = ["outline when I press tab", "ring around the active field"]
+
+[[parts]]
+name = "focus ring"
+ru = "Обводка вокруг элемента с focus. Без неё с клавиатуры не понять, где ты."
+en = "The outline around the focused element. Without it keyboard users cannot tell where they are."
+
+[[parts]]
+name = "offset"
+side = "below"
+ru = "Зазор между элементом и обводкой."
+en = "The gap between the element and the ring."
+
+[[options]]
+name = ":focus-visible"
+ru = "Обводка, когда она нужна: при работе с клавиатуры, но обычно не при щелчке мышью по кнопке."
+en = "A ring when it is needed: for keyboard use, but usually not when a button is clicked with a mouse."
+
+[[options]]
+name = "outline"
+ru = "Свойство CSS для обводки. Не сдвигает соседей, в отличие от border."
+en = "The CSS property for the ring. Unlike border it does not push neighbors."
+
+[[options]]
+name = "outline-offset"
+ru = "Зазор в px. Часто 2."
+en = "The gap in px. Often 2."
+
+[[options]]
+name = "tab order"
+ru = "Порядок, в котором Tab обходит элементы. Обычно совпадает с порядком в HTML."
+en = "The order in which Tab visits elements. Usually the same as in the HTML."
+
+[[options]]
+name = "WCAG 2.4.7"
+ru = "Уровень AA: focus с клавиатуры должен быть виден."
+en = "Level AA: keyboard focus must be visible."
+
+[[options]]
+name = "WCAG 2.4.13"
+ru = "Уровень AAA: площадь обводки не меньше, чем у линии 2 px вокруг элемента, контраст с видом без focus 3:1."
+en = "Level AAA: the ring covers at least the area of a 2 px line around the element, with 3:1 contrast to the unfocused look."
+
+[[knobs]]
+id = "width"
+ru = "Толщина"
+en = "Width"
+unit = "px"
+value = 4
+min = 1
+max = 6
+
+[[knobs]]
+id = "offset"
+ru = "Зазор"
+en = "Offset"
+unit = "px"
+value = 4
+min = 0
+max = 8
+
+[prompt]
+ru = "Добавь всем кнопкам, ссылкам и полям focus ring через :focus-visible: outline {width} px цвета акцента, outline-offset {offset} px. Не убирай outline без замены. Проверь порядок обхода клавишей Tab."
+en = "Give all buttons, links and fields a focus ring with :focus-visible: a {width} px outline in the accent color, outline-offset {offset} px. Never remove the outline without a replacement. Check the Tab order."
+
+[[confused]]
+name = "hover"
+ru = "Наведён курсор. Focus остаётся, даже если мышь убрать."
+en = "The cursor is over it. Focus stays even when the mouse is gone."
+
+[[confused]]
+name = "selected"
+ru = "Выбор, который запоминается. Focus уходит вместе с Tab."
+en = "A choice that is kept. Focus leaves with the next Tab."
+
+[[confused]]
+name = "border"
+ru = "Постоянная рамка элемента, есть всегда."
+en = "A permanent line around an element. It is always there."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <button type="button" class="btn ghost">[[Назад|Back]]</button>
+    <button type="button" class="btn">[[Готово|Done]]</button>
+    <span class="ring" data-is="focus ring"></span>
+    <span class="ring gap" data-is="offset"></span>
+  </div>
+  <button type="button" class="btn ghost tab">Tab <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h9M8 5l3 3-3 3M14 4v8"/></svg></button>
+</div>
+'''
+css = '''
+.panel { display: flex; position: relative; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 32px 24px; }
+.panel .btn { padding: 0 10px; border-radius: 6px; outline: none; }
+.ring { position: absolute; border: var(--width) solid var(--plate); border-radius: calc(6px + var(--offset) + var(--width)); pointer-events: none; }
+.gap { border: 0; border-radius: 0; }
+.tab { display: flex; align-items: center; justify-self: center; gap: 8px; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll(".panel button")];
+const [ring, gap] = demo.querySelectorAll(".ring");
+let current = 1, width = 3, offset = 2;
+const box = (element, left, top, wide, tall) => {
+  for (const [name, size] of Object.entries({ left, top, width: wide, height: tall })) element.style[name] = size + "px";
+};
+const draw = () => {
+  const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = buttons[current];
+  const around = offset + width;
+  box(ring, offsetLeft - around, offsetTop - around, offsetWidth + 2 * around, offsetHeight + 2 * around);
+  box(gap, offsetLeft, offsetTop + offsetHeight, offsetWidth, Math.max(1, offset));
+};
+buttons.forEach((button, index) => button.addEventListener("focus", () => { current = index; draw(); }));
+demo.querySelector(".tab").addEventListener("click", () => {
+  current = (current + 1) % buttons.length;
+  draw();
+});
+new ResizeObserver(draw).observe(buttons[0].parentElement);
+for (const button of buttons) new ResizeObserver(draw).observe(button);
+return (knobs) => {
+  ({ width, offset } = knobs);
+  demo.style.setProperty("--width", width + "px");
+  demo.style.setProperty("--offset", offset + "px");
+  draw();
+};
+'''

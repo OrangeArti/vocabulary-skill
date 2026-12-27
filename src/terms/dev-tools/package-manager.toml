@@ -1,0 +1,105 @@
+term = "Package manager"
+level = "base"
+kind = "standard"
+aliases = ["dependency manager"]
+sources = [
+  "https://docs.npmjs.com/about-packages-and-modules/",
+  "https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/",
+  "https://docs.npmjs.com/about-semantic-versioning/",
+]
+
+[what]
+ru = "Скачивает в проект готовые библиотеки и следит за их версиями. В JavaScript это npm, pnpm или Yarn."
+en = "Downloads ready-made libraries into a project and keeps track of their versions. In JavaScript it is npm, pnpm or Yarn."
+
+[search]
+ru = ["установить библиотеку", "что такое npm install", "обновить зависимости", "папка node_modules"]
+en = ["install a library", "what is npm install", "update dependencies"]
+
+[[parts]]
+name = "registry"
+ru = "Общий склад библиотек в интернете, откуда всё скачивается."
+en = "The shared online store of libraries where everything is downloaded from."
+
+[[parts]]
+name = "package.json"
+ru = "Список того, что нужно проекту, с допустимыми версиями."
+en = "The list of what the project needs, with allowed versions."
+
+[[parts]]
+name = "lockfile"
+ru = "Точные версии всего, что установлено. С ним у всех одинаковый набор."
+en = "The exact versions of everything installed. With it, everyone gets the same set."
+
+[[options]]
+name = "^4.1.0"
+ru = "Можно новее, пока первое число то же: 4.2.0 подойдёт, 5.0.0 нет."
+en = "Newer is fine while the first number stays: 4.2.0 fits, 5.0.0 does not."
+
+[[options]]
+name = "~4.1.0"
+ru = "Только мелкие исправления: 4.1.5 подойдёт, 4.2.0 нет."
+en = "Small fixes only: 4.1.5 fits, 4.2.0 does not."
+
+[[options]]
+name = "devDependencies"
+ru = "Нужны только для разработки: тесты, сборка, проверки."
+en = "Needed only for development: tests, build, checks."
+
+[[options]]
+name = "npm ci"
+ru = "Ставит ровно то, что записано в lockfile. Подходит для сервера и CI."
+en = "Installs exactly what the lockfile says. Good for servers and CI."
+
+[[options]]
+name = "node_modules"
+ru = "Папка, куда всё скачано. В git её не кладут."
+en = "The folder with everything downloaded. It does not go into git."
+
+[prompt]
+ru = "Установи библиотеку через тот package manager, чей lockfile уже есть в проекте. Перед этим проверь, что нужного нет в уже установленных. Закоммить package.json вместе с lockfile."
+en = "Install the library with the package manager whose lockfile is already in the project. First check that nothing installed already does the job. Commit package.json together with the lockfile."
+
+[[confused]]
+name = "bundler"
+ru = "Собирает код и библиотеки в файлы для браузера. Скачивать он ничего не умеет."
+en = "Packs code and libraries into files for the browser. It does not download anything."
+
+[[confused]]
+name = "CDN"
+ru = "Отдаёт готовые файлы сразу в браузер посетителя, минуя проект."
+en = "Serves finished files straight to the visitor’s browser, bypassing the project."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="node store" data-is="registry">npm registry</div>
+  <button type="button" class="btn ghost">npm install zod</button>
+  <p class="note" role="status">[[Установите библиотеку zod|Install the zod library]]</p>
+  <div class="two">
+    <div class="panel" data-is="package.json"><b>[[Нужно|Wanted]]</b><p>react ^1.0.0</p><p class="new" hidden>zod ^1.2.3</p></div>
+    <div class="panel" data-is="lockfile"><b>[[Точно|Exact]]</b><p>react 1.4.2</p><p class="new" hidden>zod 1.2.3</p></div>
+  </div>
+</div>
+'''
+css = '''
+.store { justify-self: center; padding: 8px 24px; border: 2px dashed #fff; background: none; color: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two .panel { min-height: 88px; padding: 8px 12px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.new { color: var(--logic); font-weight: 700; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+const lines = demo.querySelectorAll(".new");
+const store = demo.querySelector(".store");
+let installed = false;
+kit.run(button, async () => {
+  if (!installed) await Promise.all([...demo.querySelectorAll(".two .panel")].map((panel) => kit.send(store, panel, "zod")));
+  installed = !installed;
+  for (const line of lines) line.hidden = !installed;
+  button.textContent = installed ? "npm uninstall zod" : "npm install zod";
+  if (installed) kit.say(note, "Записано в оба файла", "Written to both files");
+  else kit.say(note, "Удалено из обоих файлов", "Removed from both files");
+});
+'''

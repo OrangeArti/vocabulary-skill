@@ -1,0 +1,146 @@
+term = "Viewport units"
+level = "base"
+kind = "standard"
+aliases = ["viewport-percentage lengths"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
+  "https://web.dev/blog/viewport-units",
+]
+
+[what]
+ru = "Размер в долях окна браузера: `1vw` — сотая часть ширины, `1vh` — сотая часть высоты."
+en = "Sizes as shares of the browser window: `1vw` is one hundredth of the width, `1vh` of the height."
+
+[search]
+ru = ["блок на весь экран", "высота экрана телефона", "кнопка прячется под панелью браузера", "ширина окна"]
+en = ["full screen section", "button hidden behind the browser bar on a phone"]
+
+[[parts]]
+name = "address bar"
+side = "above"
+ru = "Панель браузера. При прокрутке сжимается, и места для страницы становится больше."
+en = "The browser bar. It shrinks on scroll and leaves more room for the page."
+
+[[parts]]
+name = "viewport"
+side = "above"
+ru = "Видимая часть страницы прямо сейчас."
+en = "The part of the page you can see right now."
+
+[[parts]]
+name = "section"
+side = "below"
+ru = "Блок, высоту которого вы задали."
+en = "The block whose height you set."
+
+[[options]]
+name = "vw"
+ru = "1% ширины окна. `100vw` может включать полосу прокрутки и давать лишний сдвиг вбок."
+en = "1% of the window width. `100vw` can include the scrollbar and cause sideways scrolling."
+
+[[options]]
+name = "vh"
+ru = "1% высоты окна, когда панель браузера свёрнута. На телефоне низ блока может спрятаться."
+en = "1% of the window height with the browser bar retracted. On a phone the bottom of a block may be hidden."
+
+[[options]]
+name = "svh"
+ru = "От самой маленькой видимой высоты: панель развёрнута. Блок всегда помещается."
+en = "From the smallest visible height, with the bar expanded. The block always fits."
+
+[[options]]
+name = "lvh"
+ru = "От самой большой высоты: панель свёрнута. Сейчас браузеры считают `vh` так же."
+en = "From the largest height, with the bar retracted. Browsers currently treat `vh` the same way."
+
+[[options]]
+name = "dvh"
+ru = "От высоты прямо сейчас. Меняется, когда панель сворачивается."
+en = "From the height right now. It changes as the bar retracts."
+
+[[knobs]]
+id = "unit"
+ru = "Единица"
+en = "Unit"
+choices = ["vh", "dvh", "svh"]
+
+[[knobs]]
+id = "size"
+ru = "Высота"
+en = "Height"
+value = 100
+min = 50
+max = 100
+step = 10
+
+[prompt]
+ru = "Сделай первый экран высотой {size}{unit}. Проверь на телефоне с открытой адресной строкой: кнопка внизу должна быть видна целиком. Если она прячется, возьми dvh или svh."
+en = "Make the first screen {size}{unit} tall. Test on a phone with the address bar showing: the button at the bottom must be fully visible. If it is hidden, use dvh or svh."
+
+[[confused]]
+name = "percent"
+ru = "Считается от родителя, а не от окна."
+en = "Counted from the parent, not the window."
+
+[[confused]]
+name = "breakpoint"
+ru = "Граница, где меняется раскладка. Viewport units меняют размер плавно."
+en = "A border where the layout switches. Viewport units change size smoothly."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="phone">
+    <span class="pin bar" data-is="address bar"></span>
+    <span class="pin seen-end" data-is="viewport"></span>
+    <span class="address" data-is="address bar"></span>
+    <span class="seen" data-is="viewport"></span>
+    <div class="section" data-is="section"><span class="line"></span><span class="line"></span><span class="buy">[[Купить|Buy]]</span></div>
+    <span class="lost"></span>
+  </div>
+  <div class="side">
+    <button type="button" class="btn ghost"></button>
+    <p class="note" role="status"></p>
+  </div>
+</div>
+'''
+css = '''
+.scene { display: grid; grid-template-columns: 128px 1fr; gap: 12px; height: 212px; }
+.pin { position: absolute; width: 2px; height: 2px; pointer-events: none; }
+.pin.hot { outline: none; }
+.bar { left: 12px; top: 0; }
+.seen-end { left: 122px; top: var(--bar); }
+.phone { position: relative; height: 184px; border-radius: 10px; box-shadow: 0 0 0 4px var(--ink); }
+.phone::after { content: ""; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 0 0 4px var(--ink); }
+.address { position: absolute; inset: 0 0 auto; height: var(--bar); border-radius: 10px 10px 0 0; background: #9db1f5; }
+.seen { position: absolute; inset: var(--bar) 0 0; }
+.section { position: absolute; inset: var(--bar) 0 auto; display: grid; align-content: start; gap: 8px; height: var(--height); padding: 12px 8px 36px; background: #fff; overflow: hidden; }
+.buy { position: absolute; inset: auto 8px 6px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; text-align: center; }
+.lost { position: absolute; inset: 100% 0 -28px; background: var(--plate); opacity: 0.6; }
+.side { align-self: center; }
+.btn { width: 100%; margin-bottom: 12px; padding: 4px; font-size: 0.875rem; line-height: 1.3; }
+.address, .seen, .section { transition: 0.3s; }
+@media (prefers-reduced-motion: reduce) { .address, .seen, .section { transition: none; } }
+'''
+js = '''
+const button = demo.querySelector("button");
+const note = demo.querySelector(".note");
+const LARGE = 176, SMALL = 152;
+let open = true, unit = "vh", size = 100;
+const draw = () => {
+  const seen = open ? SMALL : LARGE;
+  const height = Math.round((size / 100) * { vh: LARGE, svh: SMALL, dvh: seen }[unit]);
+  demo.style.setProperty("--bar", 184 - seen + "px");
+  demo.style.setProperty("--height", height + "px");
+  if (open) kit.say(button, "Свернуть панель", "Shrink the bar");
+  else kit.say(button, "Развернуть панель", "Expand the bar");
+  if (height > seen) kit.say(note, "Низ блока спрятан", "The bottom is hidden");
+  else if (height === seen) kit.say(note, "Ровно на весь экран", "Fills the screen exactly");
+  else kit.say(note, "Снизу осталось место", "Some space is left below");
+};
+button.addEventListener("click", () => { open = !open; draw(); });
+return (knobs) => {
+  ({ unit, size } = knobs);
+  draw();
+};
+'''

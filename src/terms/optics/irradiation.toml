@@ -1,0 +1,106 @@
+term = "Irradiation"
+level = "advanced"
+kind = "heuristic"
+aliases = ["irradiation illusion"]
+sources = [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939872/",
+  "https://developers.google.com/fonts/docs/material_symbols",
+]
+
+[what]
+ru = "Светлое на тёмном кажется больше и толще, чем такое же тёмное на светлом. Поэтому в тёмной теме буквы делают чуть тоньше."
+en = "Light on dark looks larger and thicker than the same dark on light. That is why letters are made slightly thinner in dark mode."
+
+[search]
+ru = ["белый текст кажется жирнее", "текст в тёмной теме толще", "светлое на тёмном выглядит больше", "буквы расплываются на чёрном"]
+en = ["white text looks bolder", "text too thick in dark mode", "light shape looks bigger"]
+
+[[parts]]
+name = "dark on light"
+side = "above"
+ru = "Тёмный квадрат и текст на светлом фоне. Кажутся меньше."
+en = "A dark square and text on a light background. They look smaller."
+
+[[parts]]
+name = "light on dark"
+side = "above"
+ru = "Квадрат точно такого же размера. Светлое словно расплывается на тёмном."
+en = "A square of exactly the same size. Light seems to spill over the dark."
+
+[[options]]
+name = "font-weight"
+ru = "С вариативным шрифтом толщину уменьшают немного: например, 560 вместо 600."
+en = "With a variable font take a little weight off: for example 560 instead of 600."
+
+[[options]]
+name = "GRAD"
+ru = "Ось некоторых шрифтов: меняет толщину, но не ширину, поэтому строки не переносятся иначе."
+en = "An axis in some fonts: it changes thickness but not width, so lines do not rewrap."
+
+[[options]]
+name = "grade -25"
+ru = "Такое значение Google советует для светлых иконок Material Symbols на тёмном фоне."
+en = "The value Google suggests for light Material Symbols icons on a dark background."
+
+[[options]]
+name = "softer white"
+ru = "Другой приём: взять не чисто белый текст, а чуть серее. Контраст проверьте отдельно."
+en = "Another way: use slightly gray text instead of pure white. Check the contrast separately."
+
+[[knobs]]
+id = "light"
+ru = "На светлом"
+en = "On light"
+value = 600
+min = 400
+max = 900
+step = 20
+
+[[knobs]]
+id = "dark"
+ru = "На тёмном"
+en = "On dark"
+value = 560
+min = 400
+max = 900
+step = 20
+
+[prompt]
+ru = "В тёмной теме текст кажется жирнее. Поставь там font-weight {dark} вместо {light} через переменную CSS и сравни обе темы рядом: толщина должна казаться одинаковой."
+en = "Text looks bolder in dark mode. Set font-weight {dark} there instead of {light} through a CSS variable and compare both themes side by side: the thickness should look the same."
+
+[[confused]]
+name = "contrast ratio"
+ru = "Измеримая разница яркости текста и фона. Irradiation — то, что добавляет глаз."
+en = "The measured difference in brightness between text and background. Irradiation is what the eye adds."
+
+[[confused]]
+name = "font smoothing"
+ru = "Как система сглаживает края букв. Тоже меняет толщину на вид, но зависит от устройства."
+en = "How the system smooths letter edges. It also changes apparent weight, but depends on the device."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="tile" data-is="dark on light"><i></i><b>[[Текст|Text]]</b><span></span></div>
+  <div class="tile night" data-is="light on dark"><i></i><b>[[Текст|Text]]</b><span></span></div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 10px; }
+.tile { display: grid; justify-items: center; padding: 20px 8px 12px; background: #fff; color: #000; }
+.night { background: #000; color: #fff; }
+i { width: 56px; height: 56px; background: currentColor; }
+b { margin-top: 8px; font-size: 2rem; font-weight: var(--light); line-height: 1.3; }
+.night b { font-weight: var(--dark); }
+.tile span { font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const [light, dark] = demo.querySelectorAll(".tile > span");
+return (knobs) => {
+  demo.style.setProperty("--light", knobs.light);
+  demo.style.setProperty("--dark", knobs.dark);
+  light.textContent = knobs.light;
+  dark.textContent = knobs.dark;
+};
+'''

@@ -1,0 +1,100 @@
+term = "Optical center"
+level = "base"
+kind = "heuristic"
+aliases = ["optical centering"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/icons",
+  "https://bjango.com/articles/opticaladjustments/",
+]
+
+[what]
+ru = "Место, где фигура кажется стоящей по центру. У треугольника play оно не там, где показывает линейка, поэтому его сдвигают вправо."
+en = "The spot where a shape looks centered. For a play triangle it is not where the ruler says, so the triangle is moved to the right."
+
+[search]
+ru = ["треугольник play не по центру", "иконка в круге смещена", "значок стоит криво в кнопке", "отцентровать на глаз"]
+en = ["play icon looks off center", "icon not centered in circle", "center it by eye"]
+
+[[parts]]
+name = "bounding box"
+side = "above"
+ru = "Наименьший прямоугольник вокруг фигуры. По нему центрируют программы и CSS."
+en = "The smallest rectangle around a shape. Software and CSS center by it."
+
+[[parts]]
+name = "centroid"
+side = "above"
+ru = "Центр тяжести фигуры. Если поставить его в центр круга, треугольник выглядит ровно."
+en = "The center of mass. Put it at the center of the circle and the triangle looks right."
+
+[[options]]
+name = "1/6"
+ru = "Равносторонний треугольник сдвигают в сторону острия на шестую часть его длины. Тогда центр тяжести попадает в центр круга."
+en = "An equilateral triangle moves toward its tip by one sixth of its length. That puts the center of mass at the center of the circle."
+
+[[options]]
+name = "padding in the file"
+ru = "Сдвиг закладывают в саму иконку пустым полем. Тогда в коде поправка не нужна."
+en = "The shift goes into the icon itself as empty padding. Then the code needs no correction."
+
+[[options]]
+name = "a bit above the middle"
+ru = "Короткий текст или окно на пустом экране часто ставят чуть выше середины: точно в центре они кажутся низко."
+en = "A short text or a window on an empty screen often sits a little above the middle: in the exact center it looks low."
+
+[[knobs]]
+id = "shift"
+ru = "Сдвиг вправо"
+en = "Shift right"
+unit = "px"
+value = 8
+min = 0
+max = 16
+
+[prompt]
+ru = "Иконка play в круглой кнопке кажется сдвинутой влево. Сдвинь треугольник вправо на {shift} px, чтобы его центр тяжести совпал с центром круга. Саму кнопку не двигай."
+en = "The play icon in the round button looks shifted to the left. Move the triangle right by {shift} px so its center of mass matches the center of the circle. Do not move the button itself."
+
+[[confused]]
+name = "center alignment"
+ru = "Центр по числам: одинаковые отступы от краёв прямоугольника вокруг фигуры."
+en = "Center by numbers: equal distances from the edges of the rectangle around the shape."
+
+[[confused]]
+name = "optical alignment"
+ru = "Более общий приём: любые поправки положения на глаз, не только по центру."
+en = "The wider technique: any correction of position by eye, not only centering."
+
+[demo]
+html = '''
+<div class="pair">
+  <div>
+    <svg viewBox="0 0 104 104" aria-hidden="true">
+      <circle cx="52" cy="52" r="52"/><path class="cross" d="M52 0V104M0 52H104"/>
+      <polygon points="28,24.3 76,52 28,79.7"/><rect x="28" y="24.3" width="48" height="55.4" data-is="bounding box"/>
+      <circle class="dot" cx="44" cy="52" r="4"/>
+    </svg>
+    <p>[[По числам|By numbers]]</p>
+  </div>
+  <div>
+    <svg viewBox="0 0 104 104" aria-hidden="true">
+      <circle cx="52" cy="52" r="52"/><path class="cross" d="M52 0V104M0 52H104"/>
+      <g><polygon points="28,24.3 76,52 28,79.7"/><circle class="dot" cx="44" cy="52" r="4" data-is="centroid"/></g>
+    </svg>
+    <p>[[На глаз|By eye]]</p>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: flex; justify-content: center; gap: 32px; text-align: center; }
+svg { display: block; width: 104px; height: 104px; margin-bottom: 4px; }
+circle { fill: #fff; }
+polygon { fill: var(--ink); }
+rect { fill: none; stroke: var(--plate); stroke-width: 2; stroke-dasharray: 5 4; }
+.cross { stroke: #b4bdd0; }
+.dot { fill: var(--point); }
+g { transform: translateX(var(--shift)); }
+'''
+js = '''
+return (knobs) => demo.style.setProperty("--shift", knobs.shift + "px");
+'''

@@ -1,0 +1,90 @@
+term = "Ligature"
+level = "advanced"
+kind = "standard"
+aliases = ["ligatures", "font-variant-ligatures"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures",
+  "https://practicaltypography.com/ligatures.html",
+]
+
+[what]
+ru = "Две или три буквы, нарисованные одним слитным знаком. Так f и i не сталкиваются, а в коде => превращается в стрелку."
+en = "Two or three letters drawn as one joined shape. It keeps f and i from colliding, and in code it turns => into an arrow."
+
+[search]
+ru = ["слитные буквы fi", "буквы слиплись", "стрелки в коде вместо знаков", "соединённые буквы в шрифте"]
+en = ["letters joined together", "fi looks like one letter", "arrows in code font"]
+
+[[parts]]
+name = "separate letters"
+side = "above"
+ru = "Буквы стоят сами по себе: верх f упирается в точку над i."
+en = "Letters stand on their own: the top of the f runs into the dot of the i."
+
+[[parts]]
+name = "ligature"
+side = "above"
+ru = "Один общий знак вместо нескольких. Поиск и копирование видят обычные буквы."
+en = "One shared shape instead of several. Search and copy still see the plain letters."
+
+[[options]]
+name = "common-ligatures"
+ru = "Обычные: fi, fl, ffi. Включены сами, если есть в шрифте."
+en = "The usual ones: fi, fl, ffi. On by default if the font has them."
+
+[[options]]
+name = "discretionary-ligatures"
+ru = "Декоративные, например ct и st. Включают отдельно."
+en = "Decorative ones such as ct and st. You turn them on yourself."
+
+[[options]]
+name = "none"
+ru = "Выключить все: `font-variant-ligatures: none`. Нужно, когда важен каждый знак."
+en = "Turn all of them off: `font-variant-ligatures: none`. Useful when every character matters."
+
+[[options]]
+name = "code ligatures"
+ru = "Шрифты для кода, например Fira Code, рисуют =>, != и >= одним знаком. Нравится не всем."
+en = "Code fonts such as Fira Code draw =>, != and >= as one shape. Not everyone likes it."
+
+[prompt]
+ru = "В заголовках оставь обычные лигатуры (common-ligatures), декоративные не включай. В блоках кода и там, где показаны ключи и пароли, отключи все: font-variant-ligatures: none."
+en = "Keep common-ligatures in headings and leave decorative ones off. In code blocks and wherever keys or passwords are shown, turn them all off with font-variant-ligatures: none."
+
+[[confused]]
+name = "kerning"
+ru = "Сдвигает буквы ближе, но не сливает их."
+en = "Moves letters closer without joining them."
+
+[[confused]]
+name = "letter-spacing"
+ru = "Промежуток между всеми буквами. Если он не нулевой, браузер обычно отключает лигатуры."
+en = "The space between all letters. When it is not zero, browsers usually turn ligatures off."
+
+[demo]
+html = '''
+<div class="pair">
+  <p class="off" data-is="separate letters"><span></span></p>
+  <p class="on" data-is="ligature"><span></span></p>
+</div>
+<label class="hidden" for="ligatures-input">[[Слово латиницей|Word in Latin letters]]</label>
+<input class="field" id="ligatures-input" value="fig" maxlength="8" autocomplete="off">
+'''
+css = '''
+text-align: center;
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair p { container-type: inline-size; height: 112px; border-radius: 8px; background: #fff; color: var(--ink); line-height: 104px; }
+.pair span { font-family: "Hoefler Text", "Palatino Linotype", Cambria, "Noto Serif", "DejaVu Serif", serif; font-size: min(5.5rem, 160cqw / var(--letters)); white-space: pre; }
+.off { font-variant-ligatures: none; }
+.on { font-variant-ligatures: common-ligatures; }
+.field { max-width: 200px; margin-top: 12px; text-align: center; }
+'''
+js = '''
+const input = demo.querySelector("input");
+const draw = () => {
+  demo.style.setProperty("--letters", Math.max(3, input.value.length));
+  for (const word of demo.querySelectorAll(".pair span")) word.textContent = input.value;
+};
+input.addEventListener("input", draw);
+draw();
+'''

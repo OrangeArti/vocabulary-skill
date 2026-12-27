@@ -1,0 +1,119 @@
+term = "MFA"
+level = "base"
+kind = "standard"
+aliases = ["multi-factor authentication", "2FA", "two-factor authentication"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+  "https://csrc.nist.gov/glossary/term/multi_factor_authentication",
+  "https://www.rfc-editor.org/rfc/rfc6238.html",
+]
+
+[what]
+ru = "Вход, где нужны два или больше доказательств разного вида: например, пароль и код из телефона. Украденного пароля уже мало."
+en = "Signing in with two or more different kinds of proof, such as a password and a code from your phone. A stolen password is not enough."
+
+[search]
+ru = ["код из телефона при входе", "двухфакторка", "двойная проверка при входе", "подтверждение по SMS"]
+en = ["code from my phone when logging in", "extra step at login", "confirm login by text message"]
+
+[[parts]]
+name = "first factor"
+ru = "Первое доказательство. Обычно то, что вы знаете: пароль или PIN."
+en = "The first proof. Usually something you know: a password or a PIN."
+
+[[parts]]
+name = "one-time code"
+side = "below"
+ru = "Код, который действует один раз и недолго. Его создаёт приложение в телефоне."
+en = "A code that works once and not for long. An app on the phone creates it."
+
+[[parts]]
+name = "second factor"
+ru = "Доказательство другого вида: то, что у вас есть, или то, какой вы. Два пароля — это не MFA."
+en = "A different kind of proof: something you have or something you are. Two passwords are not MFA."
+
+[[options]]
+name = "TOTP"
+ru = "Код из приложения, который зависит от времени. По стандарту обычно меняется каждые 30 секунд."
+en = "A time-based code from an app. The standard’s default is a new code every 30 seconds."
+
+[[options]]
+name = "SMS code"
+ru = "Код в сообщении. Удобно, но слабее: номер могут перехватить или увести."
+en = "A code in a text message. Easy but weaker: a phone number can be hijacked."
+
+[[options]]
+name = "passkey, security key"
+ru = "Ключ в телефоне или на брелоке. Не сработает на поддельном сайте."
+en = "A key in a phone or on a small device. It will not work on a fake site."
+
+[[options]]
+name = "biometrics"
+ru = "Отпечаток или лицо: то, какой вы."
+en = "A fingerprint or a face: something you are."
+
+[[options]]
+name = "recovery codes"
+ru = "Запасные одноразовые коды на случай, если телефон потерян."
+en = "Spare one-time codes in case the phone is lost."
+
+[prompt]
+ru = "Добавь MFA: после пароля проси TOTP из приложения. При включении покажи QR-код и дай recovery codes. Ограничь число попыток ввода и не принимай один код дважды."
+en = "Add MFA: after the password ask for a TOTP code from an app. During setup show a QR code and give recovery codes. Limit attempts and never accept the same code twice."
+
+[[confused]]
+name = "two-step login"
+ru = "Два шага не всегда два фактора. Пароль и секретный вопрос — это дважды «то, что вы знаете»."
+en = "Two steps are not always two factors. A password and a secret question are both “something you know”."
+
+[[confused]]
+name = "CAPTCHA"
+ru = "Проверяет, что вы не робот, а не кто вы."
+en = "Checks that you are not a robot, not who you are."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel pair">
+    <label data-is="first factor">[[Пароль|Password]]<input class="field" value="•••••• ✓" readonly></label>
+    <label data-is="second factor">[[Код|Code]]<input class="field code" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+  </div>
+  <div class="row act">
+    <button type="button" class="btn ghost enter">[[Войти|Log in]]</button>
+    <p class="note" role="status">[[Пароль верный|Password is correct]]</p>
+  </div>
+  <div class="phone" data-is="one-time code">
+    <span>[[Телефон|Phone]]</span>
+    <b class="now">482913</b>
+    <button type="button" class="btn ghost new">[[Новый|New]]</button>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px; }
+.act { flex-wrap: nowrap; }
+.act .btn { flex: none; }
+.note { line-height: 1.25; }
+.phone { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 8px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); }
+.now { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.new { min-height: 32px; padding: 0 8px; }
+'''
+js = '''
+const input = demo.querySelector(".code");
+const now = demo.querySelector(".now");
+const note = demo.querySelector(".note");
+const renew = () => { now.textContent = String(Math.floor(100000 + Math.random() * 900000)); };
+const enter = () => {
+  if (!input.value) return kit.say(note, "Одного пароля мало", "A password is not enough");
+  if (input.value !== now.textContent) return kit.say(note, "Код не подошёл", "Wrong code");
+  kit.say(note, "Вход открыт", "You are in");
+  input.value = "";
+  renew();
+};
+demo.querySelector(".enter").addEventListener("click", enter);
+input.addEventListener("keydown", (event) => event.key === "Enter" && enter());
+demo.querySelector(".new").addEventListener("click", () => {
+  renew();
+  kit.say(note, "Старый код больше не действует", "The old code no longer works");
+});
+'''

@@ -1,0 +1,133 @@
+term = "Memoization"
+level = "advanced"
+kind = "standard"
+aliases = ["memoizing"]
+sources = ["https://react.dev/reference/react/useMemo", "https://react.dev/reference/react/memo"]
+
+[what]
+ru = "Запомнить результат расчёта и не считать заново, если входные данные те же. Второй раз ответ приходит сразу."
+en = "Remember the result of a calculation and skip the work when the input is the same. The second time the answer is instant."
+
+[search]
+ru = ["не считать одно и то же дважды", "таблица тормозит при каждом нажатии", "запомнить результат функции"]
+en = ["do not calculate the same thing twice", "table is slow on every click", "remember a function result"]
+
+[[parts]]
+name = "input"
+ru = "Входные данные. По ним решают, считать или взять готовое."
+en = "The input. It decides whether to calculate or take the ready answer."
+
+[[parts]]
+name = "cache"
+side = "below"
+ru = "Запомненные ответы, по одному на каждое входное значение."
+en = "Remembered answers, one for each input value."
+
+[[options]]
+name = "useMemo"
+ru = "Помнит результат расчёта между перерисовками в React."
+en = "Remembers the result of a calculation between redraws in React."
+
+[[options]]
+name = "memo"
+ru = "Не перерисовывает компонент, если его props не изменились."
+en = "Does not redraw a component if its props have not changed."
+
+[[options]]
+name = "dependencies"
+ru = "Список входных данных: `[rows, filter]`. Забыли одно — получите старый ответ."
+en = "The list of inputs: `[rows, filter]`. Miss one and you get an old answer."
+
+[[options]]
+name = "cache size"
+ru = "Сколько ответов помнить. `useMemo` помнит только последний."
+en = "How many answers to remember. `useMemo` keeps only the last one."
+
+[[options]]
+name = "React Compiler"
+ru = "Инструмент, который расставляет memoization сам. С ним писать `useMemo` вручную нужно реже."
+en = "A tool that adds memoization for you. With it you write `useMemo` by hand less often."
+
+[[knobs]]
+id = "time"
+ru = "Расчёт занимает"
+en = "Calculation takes"
+unit = "ms"
+value = 1200
+min = 200
+max = 3000
+step = 100
+
+[prompt]
+ru = "Фильтрация таблицы занимает {time} ms и повторяется при каждой перерисовке. Запомни результат через useMemo с зависимостями rows и filter. Замерь время до и после."
+en = "Filtering the table takes {time} ms and runs on every redraw. Memoize the result with useMemo that depends on rows and filter. Measure the time before and after."
+
+[[confused]]
+name = "client cache"
+ru = "Хранит ответы сервера. Memoization хранит результаты расчётов самой программы."
+en = "Stores answers from the server. Memoization stores results the program worked out itself."
+
+[[confused]]
+name = "debounce"
+ru = "Откладывает действие до паузы. Memoization не откладывает, а убирает повторную работу."
+en = "Delays an action until a pause. Memoization delays nothing, it removes repeated work."
+
+[demo]
+html = '''
+<div class="grid" data-is="input">
+  <button type="button" class="btn ghost">7²</button>
+  <button type="button" class="btn ghost">12²</button>
+  <button type="button" class="btn ghost">25²</button>
+</div>
+<div class="foot">
+  <p class="note" role="status">[[7² уже посчитано|7² is already done]]</p>
+  <button type="button" class="btn ghost clear">[[Забыть|Forget]]</button>
+</div>
+<div class="grid" data-is="cache">
+  <span class="slot"><span class="fill"></span><b>49</b></span>
+  <span class="slot"><span class="fill"></span><b></b></span>
+  <span class="slot"><span class="fill"></span><b></b></span>
+</div>
+'''
+css = '''
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-radius: 8px; }
+.slot { position: relative; display: grid; place-items: center; height: 48px; border: 2px dashed #fff; border-radius: 8px; overflow: hidden; }
+.slot.full { border-style: solid; background: #fff; color: var(--ink); font-size: 1.25rem; }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgb(255 255 255 / 0.5); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin: 8px 0; }
+.clear { flex: none; padding: 0 12px; }
+'''
+js = '''
+const slots = [...demo.querySelectorAll(".slot")];
+const note = demo.querySelector(".note");
+const cache = new Map([[7, 49]]);
+let time = 0;
+const draw = () => slots.forEach((slot, at) => {
+  const answer = cache.get([7, 12, 25][at]);
+  slot.classList.toggle("full", answer !== undefined);
+  slot.querySelector("b").textContent = answer ?? "";
+});
+slots.forEach((slot, at) => {
+  const number = [7, 12, 25][at];
+  kit.run(demo.querySelectorAll(".grid button")[at], async () => {
+    if (cache.has(number)) {
+      kit.say(note, `${number}²: из cache, 0 ms`, `${number}²: from cache, 0 ms`);
+      return;
+    }
+    kit.say(note, `${number}²: считаем…`, `${number}²: calculating…`);
+    const took = time;
+    slot.querySelector(".fill").animate([{ width: "0" }, { width: "100%" }], took);
+    await kit.wait(took);
+    cache.set(number, number * number);
+    kit.say(note, `${number}²: посчитали, ${took} ms`, `${number}²: calculated, ${took} ms`);
+    draw();
+  });
+});
+demo.querySelector(".clear").addEventListener("click", () => {
+  cache.clear();
+  kit.say(note, "Cache пуст", "Cache is empty");
+  draw();
+});
+draw();
+return (knobs) => { time = knobs.time; };
+'''

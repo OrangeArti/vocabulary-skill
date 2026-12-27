@@ -1,0 +1,131 @@
+term = "Hick’s law"
+level = "base"
+kind = "heuristic"
+aliases = ["Hick-Hyman law"]
+sources = ["https://lawsofux.com/hicks-law/", "https://www.nngroup.com/videos/hicks-law-long-menus/", "https://en.wikipedia.org/wiki/Hick%27s_law"]
+
+[what]
+ru = "Чем больше вариантов и чем они сложнее, тем дольше человек выбирает. Лишнее убирают или прячут."
+en = "The more options there are and the more complex they are, the longer it takes to choose. Extra ones are removed or tucked away."
+
+[search]
+ru = ["слишком много кнопок", "человек теряется в меню", "сократить выбор", "закон Хика"]
+en = ["too many buttons", "people get lost in the menu", "reduce choices"]
+
+[[parts]]
+name = "choices"
+ru = "Варианты. Каждый новый добавляет время, даже если он не нужен."
+en = "The options. Each new one adds time, even when nobody needs it."
+
+[[parts]]
+name = "decision time"
+side = "below"
+ru = "Сколько человек читал и выбирал, прежде чем нажать."
+en = "How long the person read and compared before pressing."
+
+[[options]]
+name = "log2(n + 1)"
+ru = "Время растёт медленнее, чем число вариантов: добавить третий пункт дороже, чем двадцатый."
+en = "Time grows more slowly than the number of options: adding a third costs more than adding a twentieth."
+
+[[options]]
+name = "order"
+ru = "Закон работает, когда список знакомый или упорядоченный, например по алфавиту. Вразброс его читают подряд, и время растёт вместе с длиной."
+en = "The law holds when the list is familiar or sorted, say alphabetically. A jumbled one is read item by item, so time grows with its length."
+
+[[options]]
+name = "categories"
+ru = "Длинный список делят на группы с понятными названиями."
+en = "A long list is split into groups with clear names."
+
+[[options]]
+name = "default option"
+ru = "Один вариант выделен или уже выбран. Решать приходится реже."
+en = "One option is highlighted or already picked, so there is less to decide."
+
+[[options]]
+name = "steps"
+ru = "Сложный выбор делят на несколько экранов, по одному вопросу на каждом."
+en = "A complex choice is split into screens with one question on each."
+
+[[knobs]]
+id = "count"
+ru = "Вариантов"
+en = "Options"
+value = 12
+min = 2
+max = 15
+
+[prompt]
+ru = "Сейчас действий на этом экране: {count}, это много. Оставь на виду самые нужные, одно выдели как главное, остальные убери в меню «Ещё»."
+en = "This screen shows {count} actions, which is too many. Keep only the most needed ones in view, highlight one as the main action and move the rest to a “More” menu."
+
+[[confused]]
+name = "Fitts’s law"
+ru = "Про время, чтобы дотянуться до кнопки. Закон Хика — про время, чтобы решить, какую нажать."
+en = "About the time to reach a button. Hick’s law is about deciding which one to press."
+
+[[confused]]
+name = "Miller’s law"
+ru = "Про то, сколько помещается в памяти. Пункты меню видны, помнить их не нужно."
+en = "About how much fits in memory. Menu items are visible, so there is nothing to remember."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="menu" data-is="choices"></div>
+  <div class="row line-up">
+    <button type="button" class="btn">[[Старт|Start]]</button>
+    <p class="note" data-is="decision time" role="status">[[Нажмите и найдите слово|Press and find the word]]</p>
+  </div>
+</div>
+'''
+css = '''
+.line-up { flex-wrap: nowrap; }
+.note { flex: 1; border-radius: 6px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 6px; }
+.menu button { min-height: 28px; padding: 0 2px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1; }
+'''
+js = '''
+const words = [
+  ["Печать", "Print"], ["Поиск", "Search"], ["Правка", "Edit"], ["Папка", "Folder"], ["Почта", "Mail"],
+  ["Копия", "Copy"], ["Экспорт", "Export"], ["Импорт", "Import"], ["Шрифт", "Font"], ["Ссылка", "Link"],
+  ["Таблица", "Table"], ["Вид", "View"], ["Справка", "Help"], ["Архив", "Archive"], ["Доступ", "Access"],
+];
+const menu = demo.querySelector(".menu");
+const note = demo.querySelector(".note");
+const shuffled = (list) => list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+let count = 0, goal = null, started = 0;
+// По алфавиту на каждом языке: в списке вразброс закон Хика не действует
+function sorted(list) {
+  const [ru, en] = [0, 1].map((lang) => list.map((word) => word[lang]).sort((a, b) => a.localeCompare(b)));
+  return ru.map((word, index) => [word, en[index]]);
+}
+function draw(list) {
+  menu.replaceChildren(...list.map((word) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    kit.say(button, ...word);
+    button.addEventListener("click", () => {
+      if (!goal) return kit.say(note, "Сначала «Старт»", "Press Start first");
+      if (word !== goal) return kit.say(note, "Не то. Найдите: " + goal[0], "Not that one. Find: " + goal[1]);
+      const spent = ((performance.now() - started) / 1000).toFixed(1);
+      goal = null;
+      kit.say(note, `${spent.replace(".", ",")} с, вариантов: ${count}`, `${spent} s with ${count} options`);
+    });
+    return button;
+  }));
+}
+demo.querySelector(".btn").addEventListener("click", () => {
+  const list = sorted(shuffled(words).slice(0, count));
+  goal = list[Math.floor(Math.random() * count)];
+  draw(list);
+  kit.say(note, "Найдите: " + goal[0], "Find: " + goal[1]);
+  started = performance.now();
+});
+return (knobs) => {
+  count = knobs.count;
+  goal = null;
+  draw(sorted(words.slice(0, count)));
+};
+'''

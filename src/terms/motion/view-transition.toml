@@ -1,0 +1,119 @@
+term = "View transition"
+level = "advanced"
+kind = "standard"
+aliases = ["shared element transition"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name",
+]
+
+[what]
+ru = "Плавный переход между двумя экранами. Общий элемент не исчезает, а перелетает на новое место."
+en = "A smooth move between two screens. A shared element does not vanish, it flies to its new place."
+
+[search]
+ru = ["картинка увеличивается и открывается страница", "плавный переход между страницами", "элемент перелетает на новый экран"]
+en = ["image grows into a new page", "smooth change between pages"]
+
+[[parts]]
+name = "shared element"
+side = "above"
+ru = "Общий элемент: есть и на старом экране, и на новом. Он связывает их для глаза."
+en = "The shared element: it is on both the old and the new screen. It links them for the eye."
+
+[[parts]]
+name = "view"
+side = "above"
+ru = "Экран целиком. Всё, кроме общего элемента, просто растворяется и сменяется новым."
+en = "The whole screen. Everything except the shared element simply fades into the new one."
+
+[[options]]
+name = "view-transition-name"
+ru = "Имя общего элемента. На каждом экране с таким именем должен быть только один."
+en = "The name of the shared element. Only one element per screen may have it."
+
+[[options]]
+name = "startViewTransition()"
+ru = "Запуск внутри одной страницы: `document.startViewTransition()`."
+en = "The start within one page: `document.startViewTransition()`."
+
+[[options]]
+name = "@view-transition"
+ru = "Включает переход между разными страницами сайта. Нужен на обеих."
+en = "Turns on the transition between separate pages of a site. Both need it."
+
+[[options]]
+name = "cross-fade"
+ru = "Что будет, если ничего не настраивать: старый экран плавно растворится в новом."
+en = "What you get with no setup: the old screen softly fades into the new one."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 400
+min = 100
+max = 1500
+step = 50
+
+[prompt]
+ru = "Сделай переход из списка в карточку через View Transition API: у картинки общий view-transition-name, длительность {duration} ms. Где API не поддерживается или включён prefers-reduced-motion, меняй экран сразу."
+en = "Animate the move from the list to the detail page with the View Transition API: give the image a shared view-transition-name, duration {duration} ms. Where the API is missing or prefers-reduced-motion is on, switch at once."
+
+[[confused]]
+name = "transition"
+ru = "Меняет вид одного элемента. View transition связывает два разных экрана."
+en = "Changes the look of one element. A view transition links two different screens."
+
+[[confused]]
+name = "modal"
+ru = "Окно поверх страницы. Старый экран остаётся под ним."
+en = "A window on top of the page. The old screen stays below it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="screen" data-is="view">
+    <span class="hero" data-is="shared element"></span>
+    <div class="list">
+      <p><b>[[Озеро|Lake]]</b><span class="line"></span></p>
+      <p><span class="pic"></span><b>[[Лес|Forest]]</b><span class="line"></span></p>
+      <p><span class="pic"></span><b>[[Поле|Field]]</b><span class="line"></span></p>
+    </div>
+    <div class="detail"><b>[[Озеро|Lake]]</b><span class="line"></span><span class="line"></span></div>
+  </div>
+  <button type="button" class="btn ghost">[[Открыть «Озеро»|Open Lake]]</button>
+</div>
+'''
+css = '''
+.screen { position: relative; height: 176px; border-radius: 10px; background: #fff; color: var(--ink); overflow: hidden; }
+.hero { position: absolute; left: 12px; top: 12px; z-index: 1; width: 44px; height: 44px; border-radius: 6px; background: linear-gradient(#ffb4a8 50%, var(--visual) 0); }
+.open .hero { left: 0; top: 0; width: 100%; height: 100px; border-radius: 0; }
+.list { display: grid; gap: 10px; padding: 12px; }
+.list p { position: relative; height: 44px; padding-left: 56px; }
+.list .pic { position: absolute; left: 0; top: 0; width: 44px; height: 44px; }
+.list .line { width: 70%; margin-top: 4px; }
+.detail { position: absolute; left: 12px; right: 12px; top: 108px; display: grid; gap: 8px; }
+.detail b { font-size: 1.25rem; line-height: 1.2; }
+.screen:not(.open) .detail, .open .list { visibility: hidden; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const screen = demo.querySelector(".screen");
+const hero = demo.querySelector(".hero");
+let duration = 400;
+const look = () => ({ left: hero.offsetLeft + "px", top: hero.offsetTop + "px", width: hero.offsetWidth + "px", height: hero.offsetHeight + "px" });
+button.addEventListener("click", () => {
+  const before = look();
+  const open = screen.classList.toggle("open");
+  if (open) kit.say(button, "Назад к списку", "Back to the list");
+  else kit.say(button, "Открыть «Озеро»", "Open Lake");
+  if (kit.calm.matches) return;
+  hero.animate([before, look()], { duration, easing: "ease-in-out" });
+  const [shown, gone] = [".detail", ".list"].map((part) => demo.querySelector(part)).sort(() => (open ? 0 : -1));
+  shown.animate({ opacity: [0, 1] }, { duration });
+  gone.animate({ opacity: [1, 0], visibility: ["visible", "visible"] }, { duration });
+});
+return (knobs) => { duration = knobs.duration; };
+'''

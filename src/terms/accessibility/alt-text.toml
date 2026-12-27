@@ -1,0 +1,131 @@
+term = "Alt text"
+level = "base"
+kind = "standard"
+aliases = ["alt attribute", "alternative text"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+  "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+]
+
+[what]
+ru = "Текст, который заменяет картинку: его читает скринридер, и он виден, если картинка не загрузилась."
+en = "Text that stands in for an image: a screen reader reads it, and it shows up if the image fails to load."
+
+[search]
+ru = ["описание картинки для незрячих", "текст вместо картинки", "подпись, если картинка не загрузилась"]
+en = ["description of an image for blind people", "text instead of a picture", "text when the image does not load"]
+
+[[parts]]
+name = "image"
+ru = "Сама картинка. Или пустое место, если она не загрузилась."
+en = "The image itself. Or an empty spot if it failed to load."
+
+[[parts]]
+name = "announcement"
+ru = "Что услышит человек со скринридером."
+en = "What a person with a screen reader hears."
+
+[[parts]]
+name = "alt"
+side = "below"
+ru = "Атрибут `alt` у тега `<img>`. На странице не виден, пока картинка на месте."
+en = "The `alt` attribute of the `<img>` tag. Not visible on the page while the image is there."
+
+[[options]]
+name = "alt=\"…\""
+ru = "Коротко о том, что важно на картинке. Слова «картинка» и «фото» не нужны."
+en = "Briefly, what matters in the image. No need for “image of” or “photo of”."
+
+[[options]]
+name = "alt=\"\""
+ru = "Пустой alt для украшений. Скринридер пропустит картинку молча."
+en = "An empty alt for decoration. The screen reader skips the image silently."
+
+[[options]]
+name = "no alt"
+ru = "Ошибка. Некоторые скринридеры прочтут имя файла."
+en = "A mistake. Some screen readers will read out the file name."
+
+[[options]]
+name = "image as a link"
+ru = "Если картинка — ссылка или кнопка, в alt пишут, что произойдёт: `alt=\"На главную\"`."
+en = "If the image is a link or a button, alt says what it does: `alt=\"Home page\"`."
+
+[prompt]
+ru = "Проставь alt всем картинкам. Содержательным — короткое описание того, что на них важно, декоративным — пустой alt=\"\", картинкам-ссылкам — куда они ведут."
+en = "Add alt to every image. Meaningful ones get a short description of what matters in them, decorative ones an empty alt=\"\", linked ones say where they lead."
+
+[[confused]]
+name = "caption"
+ru = "Видимая подпись под картинкой, для неё есть тег `<figcaption>`. Её читают все."
+en = "The visible text under an image, with its own tag `<figcaption>`. Everyone reads it."
+
+[[confused]]
+name = "title"
+ru = "Всплывающая подсказка при наведении. Alt она не заменяет."
+en = "The tooltip shown on hover. It does not replace alt."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <div class="frame" data-is="image">
+      <svg class="photo" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#bfe0ff" d="M0 0h120v80H0z"/><circle cx="86" cy="22" r="11" fill="#ffd23f"/><path fill="#5b7fb5" d="M0 80 34 30l22 30 16-18 48 38z"/><path fill="#fff" d="m34 30 9 12-6 3-5-4-7 3z"/></svg>
+      <span class="broken" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h9l5 5v3l-4-2-3 3-3-2-4 3zM3 15l4-3 3 2 3-3 4 2v4H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="seen"></span></span>
+    </div>
+    <div class="panel voice" data-is="announcement">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13.5 7a4 4 0 0 1 0 6M16 4.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p role="status"></p>
+    </div>
+  </div>
+  <label><input type="checkbox"> [[Картинка не загрузилась|The image failed to load]]</label>
+  <div class="seg">
+    <button type="button" aria-pressed="true">[[Описание|Described]]</button>
+    <button type="button" aria-pressed="false">[[Пустой|Empty]]</button>
+    <button type="button" aria-pressed="false">[[Без alt|No alt]]</button>
+  </div>
+  <p class="code">&lt;img src="IMG_204.jpg" <span class="alt" data-is="alt"></span>&gt;</p>
+</div>
+'''
+css = '''
+.seg { display: flex; }
+.seg button { flex: 1 1 auto; min-height: 36px; padding: 0 4px; border: 2px solid #fff; background: none; color: #fff; font-weight: 600; line-height: 1.2; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { border-left: 0; }
+.seg [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; min-height: 104px; }
+.frame { position: relative; overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.broken { display: block; padding: 8px; line-height: 1.3; }
+.voice { display: grid; align-content: start; gap: 4px; padding: 8px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+label { font-weight: 600; }
+input { width: 20px; height: 20px; margin: 0; vertical-align: -4px; accent-color: var(--ink); }
+.code { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+.alt { padding-bottom: 6px; font-weight: 700; }
+'''
+js = '''
+const variants = [
+  { alt: ["Солнце над горами", "Sun over mountains"], heard: ["Солнце над горами, изображение", "Sun over mountains, image"] },
+  { alt: ["", ""], heard: ["Тишина: картинка пропущена", "Silence: the image is skipped"] },
+  { alt: null, heard: ["IMG_204.jpg, изображение", "IMG_204.jpg, image"] },
+];
+const buttons = [...demo.querySelectorAll(".seg button")];
+const failed = demo.querySelector("input");
+const alt = demo.querySelector(".alt");
+let at = 0;
+const draw = () => {
+  const { alt: value, heard } = variants[at];
+  buttons.forEach((button, index) => button.setAttribute("aria-pressed", index === at));
+  kit.say(demo.querySelector("[role=status]"), ...heard);
+  if (value) kit.say(alt, 'alt="' + value[0] + '"', 'alt="' + value[1] + '"');
+  else kit.say(alt, "(alt забыли)", "(alt is missing)");
+  kit.say(demo.querySelector(".seen"), ...(value ?? ["", ""]));
+  demo.querySelector(".photo").toggleAttribute("hidden", failed.checked);
+  // С пустым alt браузер не показывает и значок поломки
+  demo.querySelector(".broken").hidden = !failed.checked || at === 1;
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => { at = index; draw(); }));
+failed.addEventListener("input", draw);
+draw();
+'''

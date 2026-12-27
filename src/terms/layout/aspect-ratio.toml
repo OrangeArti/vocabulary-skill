@@ -1,0 +1,125 @@
+term = "Aspect ratio"
+level = "base"
+kind = "standard"
+aliases = ["aspect-ratio", "proportions"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit",
+]
+
+[what]
+ru = "Отношение ширины к высоте. Меняется ширина — высота подстраивается сама, и форма остаётся прежней."
+en = "The ratio of width to height. When the width changes, the height follows and the shape stays the same."
+
+[search]
+ru = ["соотношение сторон", "картинка сплющилась", "квадратные картинки", "пропорции видео"]
+en = ["image looks squashed", "keep the shape of a video"]
+
+[[parts]]
+name = "frame"
+side = "above"
+ru = "Рамка с заданным отношением сторон."
+en = "A frame with a set ratio of sides."
+
+[[parts]]
+name = "width"
+side = "below"
+ru = "Ширина. Её задаёт раскладка."
+en = "The width. The layout decides it."
+
+[[parts]]
+name = "height"
+side = "above"
+ru = "Высота. Браузер считает её сам."
+en = "The height. The browser works it out."
+
+[[options]]
+name = "16 / 9"
+ru = "Обычное видео."
+en = "Regular video."
+
+[[options]]
+name = "4 / 3"
+ru = "Фото с телефона, старые экраны."
+en = "Phone photos, older screens."
+
+[[options]]
+name = "1 / 1"
+ru = "Квадрат: аватары, товары в каталоге."
+en = "A square: avatars, products in a catalog."
+
+[[options]]
+name = "9 / 16"
+ru = "Вертикальное видео: истории, короткие ролики."
+en = "Vertical video: stories and short clips."
+
+[[options]]
+name = "object-fit: cover"
+ru = "Картинка заполняет рамку, лишнее обрезается. Без этого она растянется."
+en = "The image fills the frame and the excess is cropped. Without this it stretches."
+
+[[options]]
+name = "object-fit: contain"
+ru = "Картинка видна целиком, по краям остаются пустые полосы."
+en = "The whole image is visible, with empty bars at the edges."
+
+[[knobs]]
+id = "ratio"
+ru = "Соотношение"
+en = "Ratio"
+choices = ["4 / 3", "16 / 9", "1 / 1", "3 / 4"]
+
+[[knobs]]
+id = "width"
+ru = "Ширина"
+en = "Width"
+unit = "px"
+value = 150
+min = 60
+max = 150
+
+[prompt]
+ru = "Задай картинкам aspect-ratio: {ratio} и object-fit: cover. Ширина {width} px, высоту не указывай: она посчитается сама. Место под картинку останется и до её загрузки."
+en = "Give the images aspect-ratio: {ratio} and object-fit: cover. Width {width} px, no height: it is worked out automatically. The space is reserved before the image loads."
+
+[[confused]]
+name = "resolution"
+ru = "Сколько в картинке пикселей: 1920 × 1080. У разных разрешений может быть одно соотношение сторон."
+en = "How many pixels the image has: 1920 × 1080. Different resolutions can share one ratio."
+
+[[confused]]
+name = "scale"
+ru = "Масштаб: всё больше или меньше, форма та же."
+en = "Makes the whole thing larger or smaller while the shape stays."
+
+[demo]
+html = '''
+<div class="place">
+  <div class="frame" data-is="frame">
+    <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#c9d4fb" d="M0 0h200v200H0z"/><circle cx="118" cy="78" r="24" fill="#fff"/>
+      <path fill="#9db1f5" d="M0 150 60 88l58 62z"/><path fill="#4c5672" d="M50 200v-24l74-62 76 60v26z"/><path fill="#4c5672" d="M0 146l66 54H0z"/>
+    </svg>
+  </div>
+  <div class="tall"><span data-is="height"></span><b></b></div>
+  <span class="wide" data-is="width"></span>
+</div>
+'''
+css = '''
+.place { display: grid; grid-template-columns: auto auto; place-content: center; gap: 8px; height: calc(150px / (var(--ratio)) + 34px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.frame { width: var(--width); aspect-ratio: var(--ratio); border-radius: 4px; overflow: hidden; }
+svg { display: block; width: 100%; height: 100%; }
+.tall { display: flex; align-items: center; gap: 8px; }
+.tall span { align-self: stretch; width: 2px; background: #fff; }
+.wide { border-top: 2px solid #fff; text-align: center; white-space: nowrap; }
+'''
+js = '''
+const [tall, wide] = [demo.querySelector(".tall b"), demo.querySelector(".wide")];
+return ({ ratio, width }) => {
+  const [across, down] = ratio.split(" / ").map(Number);
+  demo.style.setProperty("--ratio", ratio);
+  demo.style.setProperty("--width", width + "px");
+  wide.textContent = width + " px";
+  tall.textContent = Math.round((width * down) / across) + " px";
+};
+'''

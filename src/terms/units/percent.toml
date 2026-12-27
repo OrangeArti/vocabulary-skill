@@ -1,0 +1,123 @@
+term = "Percent"
+level = "base"
+kind = "standard"
+aliases = ["%", "percentage"]
+sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage"]
+
+[what]
+ru = "Доля от размера родителя. Родитель стал шире — элемент вырос вместе с ним."
+en = "A share of the parent’s size. When the parent gets wider, the element grows with it."
+
+[search]
+ru = ["половина ширины блока", "размер относительно родителя", "занять всю ширину"]
+en = ["half the width of the block", "size relative to the parent"]
+
+[[parts]]
+name = "parent"
+side = "above"
+ru = "Родитель. Его ширина — это 100%."
+en = "The parent. Its width is 100%."
+
+[[parts]]
+name = "child"
+side = "above"
+ru = "Элемент, ширина которого задана в процентах."
+en = "The element whose width is set in percent."
+
+[[options]]
+name = "100%"
+ru = "Вся ширина родителя."
+en = "The full width of the parent."
+
+[[options]]
+name = "50%"
+ru = "Половина. Два таких элемента встанут рядом, только если между ними нет промежутка."
+en = "Half. Two of these fit side by side only when there is no gap between them."
+
+[[options]]
+name = "height: 100%"
+ru = "Обычно ничего не меняет, пока у родителя не задана высота."
+en = "Usually does nothing until the parent has a set height."
+
+[[options]]
+name = "padding: 10%"
+ru = "Процент всегда считается от ширины родителя, даже сверху и снизу."
+en = "The percent is always taken from the parent’s width, even at the top and bottom."
+
+[[options]]
+name = "translate: -50%"
+ru = "Здесь процент считается от размера самого элемента."
+en = "Here the percent is taken from the element’s own size."
+
+[[knobs]]
+id = "child"
+ru = "Элемент"
+en = "Child"
+unit = "%"
+value = 60
+min = 10
+max = 100
+step = 5
+
+[[knobs]]
+id = "parent"
+ru = "Родитель"
+en = "Parent"
+unit = "%"
+value = 100
+min = 40
+max = 100
+step = 5
+
+[prompt]
+ru = "Сделай ширину элемента {child}% от родителя, а самого родителя — {parent}% от страницы. Добавь max-width, чтобы на большом экране элемент не стал слишком широким."
+en = "Make the element {child}% of its parent’s width and the parent {parent}% of the page. Add a max-width so the element does not get too wide on a large screen."
+
+[[confused]]
+name = "vw"
+ru = "Считается от ширины окна, а не родителя."
+en = "Counted from the window, not the parent."
+
+[[confused]]
+name = "fr"
+ru = "Доля свободного места в grid. Промежутки уже вычтены, поэтому ничего не вылезает."
+en = "A share of free space in a grid. Gaps are already subtracted, so nothing spills out."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="parent" data-is="parent">
+    <div class="child" data-is="child"></div>
+  </div>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.parent {
+  width: var(--parent);
+  height: 104px;
+  padding: 24px 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #fff;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.5) 1px, transparent 1px) 0 0 / 10% 100%;
+}
+.child { width: var(--child); height: 100%; border-radius: 0 4px 4px 0; background: #fff; }
+.note { margin-top: 12px; }
+'''
+js = '''
+const parent = demo.querySelector(".parent");
+const child = demo.querySelector(".child");
+const note = demo.querySelector(".note");
+let share = 60;
+const tell = () => {
+  const [whole, part] = [parent, child].map((element) => Math.round(element.offsetWidth));
+  kit.say(note, share + "% от " + whole + " px = " + part + " px", share + "% of " + whole + " px = " + part + " px");
+};
+new ResizeObserver(tell).observe(demo);
+return (knobs) => {
+  share = knobs.child;
+  demo.style.setProperty("--parent", knobs.parent + "%");
+  demo.style.setProperty("--child", knobs.child + "%");
+  tell();
+};
+'''

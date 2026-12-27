@@ -1,0 +1,106 @@
+term = "Endpoint"
+level = "base"
+kind = "standard"
+aliases = ["API endpoint", "API route"]
+sources = [
+  "https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api",
+  "https://spec.openapis.org/oas/latest.html",
+]
+
+[what]
+ru = "Адрес на сервере для одного конкретного дела: показать заказы, создать заказ, удалить заказ."
+en = "An address on a server for one specific job: list the orders, create an order, delete an order."
+
+[search]
+ru = ["адрес, куда отправлять запрос", "ссылка на API", "ручка API", "куда обращается приложение за данными"]
+en = ["address to send a request to", "API link", "where the app gets its data"]
+
+[[parts]]
+name = "method"
+ru = "Что сделать: `GET` читает, `POST` создаёт, `DELETE` удаляет."
+en = "What to do: `GET` reads, `POST` creates, `DELETE` deletes."
+
+[[parts]]
+name = "base URL"
+ru = "Начало адреса, общее для всех endpoint этого API."
+en = "The start of the address, the same for every endpoint of this API."
+
+[[parts]]
+name = "path"
+ru = "С чем работаем. Один path с разными методами — это разные endpoint."
+en = "What to work with. One path with different methods makes different endpoints."
+
+[[options]]
+name = "path parameter"
+ru = "Меняющаяся часть адреса. В описании её часто пишут в скобках: `/orders/{id}`, в запросе — `/orders/17`."
+en = "The part of the address that changes. Docs often show it in braces: `/orders/{id}`, a request has `/orders/17`."
+
+[[options]]
+name = "query parameter"
+ru = "Уточнение после знака вопроса: `/orders?status=paid`."
+en = "A detail after the question mark: `/orders?status=paid`."
+
+[[options]]
+name = "request body"
+ru = "Данные, которые отправляют вместе с запросом, например состав нового заказа."
+en = "Data sent along with the request, such as the contents of a new order."
+
+[[options]]
+name = "public, protected"
+ru = "Открыт всем или только тем, кто вошёл. Об этом стоит сказать для каждого endpoint."
+en = "Open to anyone or only to signed-in users. Worth stating for every endpoint."
+
+[prompt]
+ru = "Добавь endpoint `GET /orders/:id`: возвращает один заказ в JSON. Доступен только владельцу заказа. Если заказа нет, ответь 404."
+en = "Add an endpoint `GET /orders/:id` that returns one order as JSON. Only the owner of the order may read it. Answer 404 if there is no such order."
+
+[[confused]]
+name = "API"
+ru = "Весь набор endpoint и правил. Endpoint — один адрес из этого набора."
+en = "The whole set of endpoints and rules. An endpoint is one address from that set."
+
+[[confused]]
+name = "URL"
+ru = "Любой адрес в интернете. У endpoint к адресу добавляется метод."
+en = "Any address on the web. An endpoint is an address plus a method."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <b data-is="method">GET</b>
+    <span class="url"><span data-is="base URL">shop.example/api</span><span data-is="path">/orders</span></span>
+  </div>
+  <div class="wishes">
+    <button type="button" class="btn ghost" aria-pressed="true">[[Все заказы|All orders]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Заказ 17|Order 17]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Новый заказ|New order]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Удалить 17|Delete 17]]</button>
+  </div>
+  <p class="note" role="status">[[Ответ: список заказов|Answer: a list of orders]]</p>
+</div>
+'''
+css = '''
+.panel { padding: 4px 12px 12px; font-size: 0.875rem; }
+.panel [data-is] { display: inline-block; padding-top: 8px; }
+.url { display: inline-block; }
+.wishes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { padding: 0 8px; }
+[aria-pressed="true"] { background: var(--point); }
+'''
+js = '''
+const endpoints = [
+  ["GET", "/orders", "Ответ: список заказов", "Answer: a list of orders"],
+  ["GET", "/orders/17", "Ответ: один заказ", "Answer: one order"],
+  ["POST", "/orders", "Ответ: заказ создан", "Answer: the order is created"],
+  ["DELETE", "/orders/17", "Ответ: заказ удалён", "Answer: the order is deleted"],
+];
+const buttons = [...demo.querySelectorAll("button")];
+buttons.forEach((button, index) => button.addEventListener("click", () => {
+  const [method, path, ru, en] = endpoints[index];
+  demo.querySelector('[data-is="method"]').textContent = method;
+  demo.querySelector('[data-is="path"]').textContent = path;
+  kit.say(demo.querySelector(".note"), ru, en);
+  for (const other of buttons) other.setAttribute("aria-pressed", other === button);
+}));
+'''

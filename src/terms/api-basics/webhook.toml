@@ -1,0 +1,93 @@
+term = "Webhook"
+level = "base"
+kind = "standard"
+aliases = ["HTTP callback"]
+sources = [
+  "https://docs.github.com/en/webhooks/about-webhooks",
+  "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+  "https://docs.stripe.com/webhooks",
+]
+
+[what]
+ru = "Способ одной программы самой сообщить другой о событии. Не нужно спрашивать «уже оплатили?» каждую минуту."
+en = "A way for one program to tell another about an event on its own. No need to ask “is it paid yet?” every minute."
+
+[search]
+ru = ["сервис сам сообщает о событии", "уведомление об оплате на мой сервер", "узнать, что что-то произошло в другом сервисе"]
+en = ["service notifies my server", "get told when a payment happens"]
+
+[[parts]]
+name = "sender"
+ru = "Сервис, где случилось событие. Например, платёжная система."
+en = "The service where the event happened. A payment provider, for example."
+
+[[parts]]
+name = "receiver"
+ru = "Ваш сервер. Ждёт сообщений по заранее указанному адресу."
+en = "Your server. It waits for messages at an address you gave in advance."
+
+[[parts]]
+name = "payload"
+side = "above"
+ru = "Данные о событии, обычно в формате JSON."
+en = "Data about the event, usually in JSON."
+
+[[options]]
+name = "endpoint URL"
+ru = "Адрес на вашем сервере, куда придёт сообщение: `/webhooks/payments`."
+en = "The address on your server where the message arrives: `/webhooks/payments`."
+
+[[options]]
+name = "signature"
+ru = "Подпись сообщения. По ней проверяют, что его прислал настоящий сервис, а не чужой."
+en = "A signature on the message. It proves the real service sent it and not a stranger."
+
+[[options]]
+name = "retry"
+ru = "Повторная отправка, если ваш сервер не ответил. Поэтому одно событие может прийти дважды. Повторяют не все: Stripe да, GitHub сам нет."
+en = "Sending again if your server did not answer. This is why one event can arrive twice. Not everyone does it: Stripe does, GitHub does not on its own."
+
+[prompt]
+ru = "Сделай endpoint для webhook от платёжной системы. Проверь signature, сразу ответь кодом 200, а заказ обработай в фоне. Одно событие, пришедшее дважды, обрабатывай один раз."
+en = "Create an endpoint for the payment provider’s webhook. Verify the signature, answer 200 right away and process the order in the background. Handle an event that arrives twice only once."
+
+[[confused]]
+name = "polling"
+ru = "Наоборот: ваша программа сама спрашивает сервис снова и снова."
+en = "The other way round: your program keeps asking the service."
+
+[[confused]]
+name = "WebSocket"
+ru = "Постоянное соединение в обе стороны, обычно между браузером и сервером."
+en = "A connection that stays open both ways, usually between a browser and a server."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node" data-is="sender">[[Оплата|Payments]]</div>
+    <div class="node" data-is="receiver">[[Ваш сервер|Your server]]</div>
+  </div>
+  <code class="data" data-is="payload">{ "event": "paid", "order": <span class="order">17</span> }</code>
+  <div class="row">
+    <button type="button" class="btn ghost">[[Оплатить заказ|Pay for the order]]</button>
+    <p class="note" role="status">[[Сервер ждёт|The server is waiting]]</p>
+  </div>
+</div>
+'''
+css = '''
+.net { margin-bottom: 16px; }
+.data { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; }
+'''
+js = '''
+const [sender, receiver] = demo.querySelectorAll(".node");
+const note = demo.querySelector(".note");
+let order = 17;
+kit.run(demo.querySelector("button"), async () => {
+  demo.querySelector(".order").textContent = order++;
+  kit.say(note, "Событие отправлено", "Event sent");
+  await kit.send(sender, receiver, "paid");
+  kit.say(note, "Сервер узнал сам", "The server knows");
+  await kit.send(receiver, sender, "200 OK");
+});
+'''

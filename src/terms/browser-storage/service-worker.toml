@@ -1,0 +1,145 @@
+term = "Service worker"
+level = "advanced"
+kind = "standard"
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+  "https://web.dev/learn/pwa/service-workers",
+]
+
+[what]
+ru = "Скрипт-посредник между страницей и сетью. Перехватывает запросы и отвечает из сохранённого, когда интернета нет."
+en = "A script between the page and the network. It catches requests and answers from saved copies when there is no internet."
+
+[search]
+ru = ["сайт работает без интернета", "открыть страницу офлайн", "пуш-уведомления с сайта", "сайт показывает старую версию после обновления"]
+en = ["offline mode", "site works without internet", "open a page offline", "push notifications from a site", "site shows an old version after an update"]
+
+[[parts]]
+name = "page"
+ru = "Страница просит файл как обычно и о посреднике не думает."
+en = "The page asks for a file as usual and does not think about the middleman."
+
+[[parts]]
+name = "service worker"
+ru = "Решает, откуда взять ответ: из сети или из cache. Работает отдельно от страницы и не видит DOM."
+en = "Decides where the answer comes from: the network or the cache. It runs apart from the page and has no access to the DOM."
+
+[[parts]]
+name = "network"
+ru = "Сервер в интернете. Может не ответить."
+en = "The server on the internet. It may not answer."
+
+[[parts]]
+name = "cache"
+side = "below"
+ru = "Сохранённые копии файлов на устройстве."
+en = "Saved copies of files on the device."
+
+[[options]]
+name = "cache first"
+ru = "Сначала копия, сеть только если копии нет. Быстро. Для шрифтов, картинок, файлов с версией в имени."
+en = "The copy first, the network only if there is none. Fast. For fonts, images and files with a version in the name."
+
+[[options]]
+name = "network first"
+ru = "Сначала сеть, копия — если сеть не ответила. Для новостей и цен."
+en = "The network first, the copy if it does not answer. For news and prices."
+
+[[options]]
+name = "stale-while-revalidate"
+ru = "Сразу показать копию, а в фоне скачать свежую на следующий раз."
+en = "Show the copy at once and download a fresh one in the background for next time."
+
+[[options]]
+name = "HTTPS"
+ru = "Обязателен. Для разработки подходит и `http://localhost`."
+en = "Required. `http://localhost` is fine for development."
+
+[[options]]
+name = "skipWaiting()"
+ru = "Новая версия включается сразу. Без этого она ждёт, пока закроют все открытые страницы сайта."
+en = "The new version takes over at once. Without it, it waits until all open pages of the site are closed."
+
+[prompt]
+ru = "Добавь service worker: страницы — network first, картинки и шрифты — cache first. Без интернета показывай сохранённую страницу или понятный экран «Нет сети». После выхода новой версии удаляй старый cache и предлагай обновить страницу."
+en = "Add a service worker: network first for pages, cache first for images and fonts. Offline, show the saved page or a clear “No connection” screen. After a new release, delete the old cache and offer to refresh the page."
+
+[[confused]]
+name = "Web Worker"
+ru = "Тоже отдельный поток, но для тяжёлых расчётов. Запросы не перехватывает."
+en = "Also a separate thread, but for heavy calculations. It does not catch requests."
+
+[[confused]]
+name = "HTTP cache"
+ru = "Встроен в браузер и управляется заголовками сервера. Service worker решает своим кодом."
+en = "Built into the browser and controlled by server headers. A service worker decides with its own code."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="net">
+    <div class="node page-node" data-is="page">[[Страница|Page]]<small role="status">[[закрыта|closed]]</small></div>
+    <div class="node" data-is="service worker">Service worker</div>
+    <div class="node" data-is="network">[[Сеть|Network]]<small></small></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost open">[[Открыть|Open]]</button>
+    <label><input type="checkbox"> [[Есть сеть|Online]]</label>
+  </div>
+  <div class="row">
+    <div class="cache" data-is="cache"><b></b></div>
+    <button type="button" class="btn ghost wipe">[[Очистить|Clear]]<span class="hidden"> cache</span></button>
+  </div>
+</div>
+'''
+css = '''
+.net { gap: 8px; align-items: stretch; }
+.node { flex: 1; min-width: 0; padding: 8px 2px; border: 2px solid #fff; font-size: 14px; }
+.node small { display: block; min-height: 17px; font-size: 14px; font-weight: 400; }
+.node.down { border-style: dashed; background: none; color: #fff; }
+.node.good { border-color: var(--point); background: var(--point); }
+.cache { flex: 1; padding: 4px 8px; border: 2px dashed #fff; border-radius: 10px; text-align: center; }
+.row { justify-content: space-between; }
+.row label { display: flex; align-items: center; gap: 8px; }
+.row input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+.wipe { padding: 0 10px; }
+'''
+js = '''
+const [page, worker, network] = demo.querySelectorAll(".node");
+const cache = demo.querySelector(".cache b");
+const online = demo.querySelector("input");
+const result = page.querySelector("small");
+let saved;
+const keep = (value) => {
+  saved = value;
+  if (saved) cache.textContent = "index.html";
+  else kit.say(cache, "пусто", "empty");
+};
+const link = () => {
+  network.classList.toggle("down", !online.checked);
+  if (online.checked) kit.say(network.querySelector("small"), "есть", "on");
+  else kit.say(network.querySelector("small"), "нет", "off");
+};
+online.addEventListener("change", link);
+demo.querySelector(".wipe").addEventListener("click", () => keep(false));
+kit.run(demo.querySelector(".open"), async () => {
+  page.classList.remove("good");
+  kit.say(result, "ждёт", "waiting");
+  await kit.send(page, worker, "запрос", "request");
+  const fresh = online.checked;
+  if (fresh) {
+    await kit.send(worker, network, "запрос", "request");
+    await kit.send(network, worker, "200 OK");
+    keep(true);
+  } else if (saved) await kit.send(cache, worker, "копия", "copy");
+  const ok = fresh || saved;
+  await kit.send(worker, page, ok ? "ответ" : "ошибка", ok ? "reply" : "error", ok ? "" : "bad");
+  page.classList.toggle("good", ok);
+  if (!ok) kit.say(result, "ошибка", "error");
+  else if (fresh) kit.say(result, "из сети", "network");
+  else kit.say(result, "из cache", "cache");
+});
+keep(true);
+link();
+'''

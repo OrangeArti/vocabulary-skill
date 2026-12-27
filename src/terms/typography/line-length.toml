@@ -1,0 +1,124 @@
+term = "Line length"
+level = "base"
+kind = "heuristic"
+aliases = ["measure"]
+sources = [
+  "https://webtypography.net/2.1.2",
+  "https://practicaltypography.com/line-length.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
+]
+
+[what]
+ru = "Сколько знаков помещается в строке. Если их слишком много, глаз с трудом находит начало следующей строки."
+en = "How many characters fit on a line. With too many, the eye struggles to find the start of the next one."
+
+[search]
+ru = ["текст слишком широкий", "сколько букв в строке", "ширина колонки с текстом", "строки на весь экран трудно читать"]
+en = ["text is too wide to read", "characters per line", "width of a text column"]
+
+[[parts]]
+name = "measure"
+side = "above"
+ru = "Длина строки в знаках вместе с пробелами. Так её называют типографы."
+en = "The length of a line in characters, spaces included. This is what typographers call it."
+
+[[parts]]
+name = "good range"
+side = "below"
+ru = "От 45 до 75 знаков: удобная длина для книжного текста в одну колонку."
+en = "45 to 75 characters: a comfortable length for running text in one column."
+
+[[parts]]
+name = "return sweep"
+side = "above"
+ru = "Путь глаза от конца строки к началу следующей. Чем он длиннее, тем легче промахнуться."
+en = "The path of the eye from the end of a line to the start of the next. The longer it is, the easier it is to miss."
+
+[[options]]
+name = "45 – 75"
+ru = "Принятый ориентир для текста в одну колонку. Часто советуют примерно 66."
+en = "The common target for a single column. About 66 is often recommended."
+
+[[options]]
+name = "40 – 50"
+ru = "Для нескольких узких колонок рядом."
+en = "For several narrow columns side by side."
+
+[[options]]
+name = "80"
+ru = "Верхний предел в WCAG, уровень AAA. Для китайского, японского и корейского — 40."
+en = "The upper limit in WCAG, level AAA. For Chinese, Japanese and Korean it is 40."
+
+[[options]]
+name = "ch"
+ru = "Единица CSS, равная ширине нуля: `max-width: 60ch`. Буквы в среднем уже нуля, поэтому знаков поместится больше 60."
+en = "A CSS unit equal to the width of a zero: `max-width: 60ch`. Letters are narrower on average, so more than 60 characters fit."
+
+[[knobs]]
+id = "measure"
+ru = "Знаков в строке"
+en = "Characters per line"
+value = 66
+min = 25
+max = 100
+
+[prompt]
+ru = "Ограничь ширину абзацев, чтобы в строке было около {measure} знаков: задай max-width в ch и проверь на настоящем тексте. На телефоне пусть текст занимает всю ширину с полями."
+en = "Limit paragraph width to about {measure} characters per line: set max-width in ch and check it with real text. On phones let the text fill the width with side margins."
+
+[[confused]]
+name = "line height"
+ru = "Расстояние между строками. Чем длиннее строка, тем больше оно нужно."
+en = "The distance between lines. Longer lines need more of it."
+
+[[confused]]
+name = "container width"
+ru = "Ширина всего блока страницы. Текст внутри него может быть уже."
+en = "The width of the whole page block. The text inside it can be narrower."
+
+[demo]
+html = '''
+<div class="measure" data-is="measure"></div>
+<div class="sheet">
+  <span class="zone" data-is="good range"></span>
+  <div class="text"></div>
+  <svg aria-hidden="true"><line x1="0" y1="26" x2="0" y2="14" data-is="return sweep"/></svg>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.measure { height: 12px; margin-bottom: 8px; border: solid; border-width: 0 2px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.sheet { position: relative; height: 140px; overflow: hidden; }
+.zone { position: absolute; inset: 0 25% 0 45%; background: rgb(255 255 255 / 0.22); }
+.text { position: relative; }
+.text p { display: flex; gap: 1%; height: 20px; align-items: center; }
+.text span { flex: none; height: 7px; border-radius: 3px; background: #fff; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+line { stroke: var(--point); stroke-width: 2; stroke-dasharray: 5 4; }
+.note { margin-top: 8px; }
+'''
+js = '''
+const text = demo.querySelector(".text");
+// Длины слов настоящего абзаца: каждый знак занимает 1% ширины поля
+const words = [6, 9, 3, 7, 11, 2, 8, 5, 6, 10, 1, 7, 4, 9, 3, 12, 6, 5, 8, 2, 7, 10, 4, 6, 9, 5, 3, 8, 11, 6, 2, 7, 5, 9, 4, 8];
+return ({ measure }) => {
+  const lines = [[]];
+  let used = 0;
+  for (const word of [...words, ...words, ...words]) {
+    if (used + word > measure) {
+      lines.push([]);
+      used = 0;
+    }
+    lines.at(-1).push(word);
+    used += word + 1;
+  }
+  const bar = (word) => '<span style="width: ' + word + '%"></span>';
+  text.innerHTML = lines.slice(0, 7).map((line) => "<p>" + line.map(bar).join("") + "</p>").join("");
+  demo.querySelector(".measure").style.width = measure + "%";
+  demo.querySelector("line").setAttribute("x2", lines[0].reduce((sum, word) => sum + word + 1, -1) + "%");
+  const note = demo.querySelector(".note");
+  if (measure < 45) kit.say(note, "Коротко: глаз часто прыгает", "Short: the eye jumps too often");
+  else if (measure <= 75) kit.say(note, "Удобно читать", "Comfortable to read");
+  else kit.say(note, "Длинно: легко потерять строку", "Long: easy to lose your place");
+};
+'''

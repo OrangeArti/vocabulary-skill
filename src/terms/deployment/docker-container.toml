@@ -1,0 +1,132 @@
+term = "Docker container"
+level = "base"
+kind = "standard"
+aliases = ["container", "containerization"]
+sources = [
+  "https://docs.docker.com/learn/content/what-is-a-container/",
+  "https://docs.docker.com/reference/dockerfile/",
+]
+
+[what]
+ru = "Программа, запущенная вместе со всем, что ей нужно. Поэтому работает одинаково на любом компьютере с Docker."
+en = "A program that runs packed with everything it needs, so it works the same on any computer with Docker."
+
+[search]
+ru = ["у меня работает, а на сервере нет", "упаковать программу со всем нужным", "докер", "запустить на любом компьютере"]
+en = ["works on my machine but not on the server", "pack the app with everything it needs", "docker"]
+
+[[parts]]
+name = "host"
+ru = "Компьютер, на котором запущен контейнер. Что на нём установлено, уже не так важно."
+en = "The computer that runs the container. What is installed on it matters much less."
+
+[[parts]]
+name = "container"
+side = "above"
+ru = "Отдельная коробка: программа видит только то, что лежит внутри."
+en = "A separate box: the program sees only what is inside."
+
+[[parts]]
+name = "dependencies"
+side = "above"
+ru = "То, без чего программа не запустится: язык нужной версии, библиотеки."
+en = "What the program cannot start without: the right language version, libraries."
+
+[[options]]
+name = "image"
+ru = "Готовый образ, из которого запускают контейнеры. Из одного образа можно запустить сколько угодно копий."
+en = "The ready package containers start from. One image can start any number of copies."
+
+[[options]]
+name = "Dockerfile"
+ru = "Текстовый файл с шагами сборки образа."
+en = "A text file with the steps for building an image."
+
+[[options]]
+name = "registry"
+ru = "Хранилище образов, откуда их скачивает сервер. Например, Docker Hub."
+en = "A store of images that servers download from. Docker Hub, for example."
+
+[[options]]
+name = "volume"
+ru = "Место для данных вне контейнера. Без него файлы пропадут вместе с контейнером."
+en = "A place for data outside the container. Without it, files disappear along with the container."
+
+[[options]]
+name = "port mapping"
+ru = "`-p 8080:3000`: порт 8080 компьютера ведёт на порт 3000 контейнера."
+en = "`-p 8080:3000`: port 8080 of the computer leads to port 3000 of the container."
+
+[[options]]
+name = "Docker Compose"
+ru = "Запускает несколько контейнеров одной командой: сайт, базу, кэш."
+en = "Starts several containers with one command: site, database, cache."
+
+[prompt]
+ru = "Упакуй приложение в контейнер: напиши Dockerfile с Python 3.13 и точными версиями библиотек. Секреты передавай переменными окружения и не клади в image. Данные базы храни в volume."
+en = "Pack the app into a container: write a Dockerfile with Python 3.13 and exact library versions. Pass secrets as environment variables and keep them out of the image. Store database data in a volume."
+
+[[confused]]
+name = "image"
+ru = "Образ лежит на диске и не меняется. Контейнер — запущенный из него экземпляр."
+en = "An image sits on disk and never changes. A container is a running copy made from it."
+
+[[confused]]
+name = "virtual machine"
+ru = "Целый компьютер внутри компьютера, со своей операционной системой. Запускается дольше и занимает больше места."
+en = "A whole computer inside a computer, with its own operating system. It starts slower and takes more space."
+
+[[confused]]
+name = "Kubernetes"
+ru = "Управляет множеством контейнеров на многих серверах."
+en = "Manages many containers across many servers."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="host"><div class="own" data-is="host"><b>[[Ноутбук|Laptop]]</b><small>Python 3.13</small></div></div>
+  <div class="host"><div class="own"><b>[[Сервер|Server]]</b><small>Python 3.9</small></div></div>
+  <div class="ship" data-is="container"><b>[[Сайт|Site]]</b><small data-is="dependencies">Python 3.13</small></div>
+  <label><input type="checkbox" checked> [[Упаковать в контейнер|Pack into a container]]</label>
+  <button type="button" class="btn ghost">[[Перенести на другой|Move to the other one]]</button>
+  <p class="note" role="status">[[Работает на ноутбуке|Works on the laptop]]</p>
+</div>
+'''
+css = '''
+.host { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 60px; padding: 6px; border-radius: 10px; background: #fff; color: var(--ink); }
+.own { align-self: stretch; align-content: center; line-height: 1.2; }
+small { display: block; font-size: 0.75rem; white-space: nowrap; }
+.ship { display: flex; align-items: center; gap: 6px; padding: 6px; border: 3px solid var(--plate); border-radius: 8px; background: #d5ebe3; }
+.ship b { padding: 4px 6px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.875rem; }
+.ship small { align-self: stretch; align-content: center; font-weight: 600; }
+.ship.bare { border-color: #0000; background: none; }
+.ship.bare small { visibility: hidden; }
+.ship.bad b { background: #a8271c; text-decoration: line-through; }
+label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--point); }
+'''
+js = '''
+const ship = demo.querySelector(".ship");
+const hosts = [...demo.querySelectorAll(".host")];
+const packed = demo.querySelector("input");
+const note = demo.querySelector(".note");
+let at = 0;
+hosts[0].append(ship);
+const draw = () => {
+  const works = packed.checked || at === 0;
+  ship.classList.toggle("bare", !packed.checked);
+  ship.classList.toggle("bad", !works);
+  if (!works) kit.say(note, "Не запустился: здесь другой Python", "Does not start: another Python here");
+  else if (at) kit.say(note, "Работает: свой Python внутри", "Works: its own Python is inside");
+  else kit.say(note, "Работает на ноутбуке", "Works on the laptop");
+};
+packed.addEventListener("input", draw);
+kit.run(demo.querySelector("button"), async () => {
+  const from = ship.getBoundingClientRect().top;
+  at = 1 - at;
+  hosts[at].append(ship);
+  const shift = from - ship.getBoundingClientRect().top;
+  await ship.animate([{ translate: "0 " + shift + "px" }, { translate: "0" }], kit.calm.matches ? 0 : 400).finished;
+  draw();
+});
+'''
