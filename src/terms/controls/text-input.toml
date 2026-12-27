@@ -112,7 +112,7 @@ html = '''
   <label for="text-input-field"><span data-is="label">[[Почта|Email]]</span></label>
   <div class="box">
     <input id="text-input-field" type="email" placeholder=" " autocomplete="off" aria-describedby="text-input-hint" data-is="field">
-    <span class="sample" aria-hidden="true"><span data-is="placeholder">anna@mail.com</span></span>
+    <span class="sample" aria-hidden="true"><span data-is="placeholder">anna@example.com</span></span>
   </div>
   <p id="text-input-hint" role="status"><span class="hint" data-is="helper text">[[Пришлём только чек|We only send the receipt]]</span></p>
 </div>
@@ -133,7 +133,7 @@ const hint = demo.querySelector(".hint");
 const show = (wrong) => {
   demo.classList.toggle("wrong", wrong);
   input.setAttribute("aria-invalid", wrong);
-  if (wrong) kit.say(hint, "Нужен адрес вида anna@mail.com", "Use a format like anna@mail.com");
+  if (wrong) kit.say(hint, "Нужен адрес вида anna@example.com", "Use a format like anna@example.com");
   else kit.say(hint, "Пришлём только чек", "We only send the receipt");
 };
 const bad = () => input.value !== "" && !/^\S+@\S+\.\S+$/.test(input.value);
