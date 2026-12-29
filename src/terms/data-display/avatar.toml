@@ -5,6 +5,7 @@ aliases = ["userpic", "profile picture"]
 sources = [
   "https://www.radix-ui.com/primitives/docs/components/avatar",
   "https://mui.com/material-ui/react-avatar/",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -83,6 +84,10 @@ id = "shape"
 ru = "Форма"
 en = "Shape"
 choices = ["circular", "rounded", "square"]
+
+[tip]
+ru = "Обведите фото тонкой линией в 1 px с прозрачностью около 10%: светлый снимок не растворится в светлом фоне."
+en = "Outline the photo with a 1 px line at about 10% opacity, so a light picture does not melt into a light background."
 
 [prompt]
 ru = "Сделай avatar {size} px, форма {shape}, фото с object-fit: cover. Если фото нет или оно не загрузилось, показывай fallback с инициалами. В группе до трёх человек внахлёст, остальных покажи числом: +3."

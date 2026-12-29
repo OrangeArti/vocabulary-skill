@@ -1,0 +1,162 @@
+term = "Key visual"
+level = "base"
+kind = "standard"
+aliases = ["KV", "campaign image", "master visual"]
+sources = [
+  "https://www.selfstorming.com/tools/libraries/wisdom/key-visual",
+  "https://blog.hubspot.de/marketing/key-visual",
+]
+
+[what]
+ru = "Главный образ кампании. Из него делают всё остальное: афишу, баннер, пост, упаковку. Узнаётся в любом размере."
+en = "The main image of a campaign. Everything else is made from it: the poster, banner, post, packaging. Recognizable at any size."
+
+[search]
+ru = ["главная картинка рекламной кампании", "один образ для всех баннеров", "кей-вижуал", "картинка, из которой делают все форматы"]
+en = ["main campaign picture", "one image for all banners", "master artwork for ads"]
+
+[[parts]]
+name = "master"
+side = "above"
+ru = "Мастер-макет: самый полный вариант, из которого режут форматы."
+en = "The master artwork: the fullest version, from which formats are cut."
+
+[[parts]]
+name = "safe area"
+side = "above"
+ru = "Безопасная зона: попадает во все форматы. Герой и главная мысль живут здесь."
+en = "The safe area: it survives in every format. The hero and the main idea live here."
+
+[[parts]]
+name = "brand asset"
+side = "above"
+ru = "Знак бренда внутри картинки: форма, цвет, узор. Узнаётся и без логотипа."
+en = "A brand sign inside the picture: a shape, color or pattern. Recognizable even without the logo."
+pro = { ru = "Закройте логотип пальцем. Если уже не понять, чья это реклама, впишите в сюжет цвет, форму или узор бренда.", en = "Cover the logo with a finger. If nobody can tell whose ad it is, work a brand color, shape or pattern into the scene." }
+
+[[parts]]
+name = "adaptations"
+side = "below"
+ru = "Адаптации: тот же образ в других форматах."
+en = "Adaptations: the same image in other formats."
+
+[[options]]
+name = "16:9"
+ru = "Сайт, экран, видео."
+en = "Website, screen, video."
+
+[[options]]
+name = "1:1"
+ru = "Пост в соцсети."
+en = "A social post."
+
+[[options]]
+name = "9:16"
+ru = "Истории и вертикальное видео."
+en = "Stories and vertical video."
+
+[[options]]
+name = "300 × 250"
+ru = "Небольшой рекламный баннер."
+en = "A small ad banner."
+
+[[options]]
+name = "one message"
+ru = "Одна мысль на образ. Вторая спорит с первой."
+en = "One idea per image. A second one competes with the first."
+
+[[knobs]]
+id = "shift"
+ru = "Герой от центра"
+en = "Hero off center"
+unit = "%"
+value = 0
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "До утверждения уменьшите образ до самого мелкого баннера. Не читается там — упрощайте, пока не останется одна мысль."
+en = "Before sign-off, shrink the image to the smallest banner. If it does not read there, simplify until one idea is left."
+
+[[practice]]
+ru = "Запишите мысль кампании одной фразой."
+en = "Write the idea of the campaign in one sentence."
+
+[[practice]]
+ru = "Впишите в сюжет цвет, форму или узор бренда."
+en = "Build a brand color, shape or pattern into the scene."
+
+[[practice]]
+ru = "Поставьте героя в зону, которая попадает во все форматы."
+en = "Put the hero in the zone that survives in every format."
+
+[[practice]]
+ru = "Нарежьте форматы и проверьте каждый, начиная с самого мелкого."
+en = "Cut the formats and check each, starting with the smallest."
+
+[[practice]]
+ru = "Наберите текст заново под каждый формат, а не режьте вместе с картинкой."
+en = "Set the text anew for each format instead of cropping it with the picture."
+
+[prompt]
+ru = "Сделай из одного key visual четыре баннера: 16:9, 1:1, 9:16 и 300 × 250. Пловец смещён от центра на {shift}%: проверь, что он целиком попадает в каждый формат, и если нет, сдвинь object-position. Заголовок ставь живым текстом отдельно для каждого формата, не режь его вместе с картинкой."
+en = "Make four banners from one key visual: 16:9, 1:1, 9:16 and 300 × 250. The diver is {shift}% off center: check that the whole figure fits each format, and if not, adjust object-position. Set the headline as real text for each format separately, do not crop it with the picture."
+
+[image]
+ru = "Главный образ кампании открытого бассейна: пловец вниз головой входит в воду точно на фоне огромного жёлтого круга солнца. Плоская графика, четыре цвета: коралловый, жёлтый, бирюзовый, тёмно-синий. Внизу вода ровными волнистыми полосами. Герой по центру, по бокам спокойное поле под обрезку. Формат 16:9."
+en = "The key visual of an open-air pool campaign: a diver, head down, enters the water right in front of a huge yellow sun disc. Flat graphics in four colors: coral, yellow, turquoise, dark blue. Below, water in even wavy stripes. The figure in the center, calm space on the sides for cropping. 16:9 format."
+
+[[confused]]
+name = "logo"
+ru = "Знак самого бренда на годы. Key visual живёт одну кампанию."
+en = "The sign of the brand itself, for years. A key visual lives for one campaign."
+
+[[confused]]
+name = "packshot"
+ru = "Точный снимок товара. Key visual передаёт мысль, товара на нём может не быть."
+en = "An exact shot of the product. A key visual carries an idea and may not show the product."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="master" data-is="master"><svg viewBox="0 0 320 180" role="img" aria-label="Key visual with a diver"></svg><i class="safe" data-is="safe area"></i><i class="asset" data-is="brand asset"></i></div>
+<p class="verdict" role="status"></p>
+<div class="crops" data-is="adaptations">
+  <figure><svg data-x="70" data-w="180" viewBox="70 0 180 180" aria-hidden="true"></svg><figcaption>1:1</figcaption></figure>
+  <figure><svg data-x="109.400" data-w="101.200" viewBox="109.400 0 101.200 180" aria-hidden="true"></svg><figcaption>9:16</figcaption></figure>
+  <figure><svg data-x="52" data-w="216" viewBox="52 0 216 180" aria-hidden="true"></svg><figcaption>300 × 250</figcaption></figure>
+</div>
+'''
+css = '''
+.master { position: relative; overflow: hidden; max-width: 460px; margin: 0 auto; border-radius: 8px; }
+.master svg { display: block; width: 100%; }
+.safe { position: absolute; left: 34.200%; width: 31.600%; top: 0; bottom: 0; border: solid #fff; border-width: 0 2px; border-image: repeating-linear-gradient(#fff 0 6px, transparent 6px 10px) 2; }
+.asset { position: absolute; left: 0; bottom: 0; width: 26%; height: 30%; }
+.crops { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-top: 8px; }
+figure { margin: 0; }
+.crops svg { display: block; height: 66px; border-radius: 3px; outline: 3px solid #0a7d4f; }
+.crops .cut { outline: 3px dashed #c1121f; }
+figcaption { margin-top: 5px; font-size: 0.75rem; font-weight: 700; text-align: center; }
+.verdict { min-height: 22px; margin: 6px 0 0; font-size: 0.8125rem; font-weight: 600; text-align: center; }
+'''
+js = '''
+const pictures = [...demo.querySelectorAll("svg")], crops = pictures.slice(1), verdict = demo.querySelector(".verdict");
+const wave = (y) => { let d = "M-20 " + y; for (let i = 0; i < 9; i++) d += "q10-9 20 0t20 0"; return d; };
+const back = `<rect width="320" height="180" fill="#f2604b"/><path d="M0 128h320v52H0z" fill="#12b5b0"/>`;
+const front = `<path d="${wave(128)}V180H-20z" fill="#12b5b0"/><path d="${wave(141)}M0 0${wave(154)}M0 0${wave(167)}M0 0${wave(180)}" fill="none" stroke="#14284b" stroke-width="5"/>`;
+// Пловец вниз головой: ноги сверху, руки сомкнуты у воды
+const diver = `<circle cx="160" cy="84" r="62" fill="#ffd23f"/><g transform="rotate(8 160 74)"><path d="M155 8q-4 26 0 46h12q5-24 0-46l-3-3h-6z" fill="#14284b"/><path d="M161 12v40" stroke="#ffd23f" stroke-width="1.800"/><path d="M152 6l6-5 2 8zM170 6l-6-5-2 8z" fill="#14284b"/><path d="M153 50h16l5 34q-1 7-6 8h-14q-5-1-6-8z" fill="#14284b"/><path d="M152 62h18M151 72h20" stroke="#fff" stroke-width="3.500"/><circle cx="161" cy="99" r="8" fill="#14284b"/><path d="M153.500 101q7.500 12 15 0z" fill="#fff"/><path d="M151 84q-6 20 8 44M171 84q6 20-8 44" fill="none" stroke="#14284b" stroke-width="6.500" stroke-linecap="round"/></g>`;
+const splash = `<path d="M146 128q-8-6-9-15M174 128q8-6 9-15M138 130q-10-3-15-9M182 130q10-3 15-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+return (knobs) => {
+  const move = knobs.shift * 1.1;
+  for (const svg of pictures) svg.innerHTML = `${back}<g transform="translate(${move})">${diver}</g>${front}<g transform="translate(${move})">${splash}</g>`;
+  let whole = 0;
+  for (const svg of crops) {
+    const right = Number(svg.dataset.x) + Number(svg.dataset.w), fits = 180 + move <= right;
+    svg.classList.toggle("cut", !fits);
+    whole += fits;
+  }
+  kit.say(verdict, ...(whole === 3 ? ["Пловец цел в 3 форматах из 3", "The diver is whole in every format"] : ["Пловец цел в форматах: " + whole + " из 3", `The diver is whole in only ${whole} of 3 formats`]));
+};
+'''

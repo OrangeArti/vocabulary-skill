@@ -1,0 +1,134 @@
+term = "Outlined text"
+level = "base"
+kind = "trend"
+aliases = ["text stroke", "hollow letters", "outline type"]
+sources = [
+  "https://css-tricks.com/adding-stroke-to-web-text/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-stroke",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/paint-order",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/text/transparent-text-with-solid-outline",
+]
+
+[what]
+ru = "У букв нарисован только контур, внутри пусто. Крупное слово занимает место, но не перекрикивает соседнее залитое."
+en = "Only the contour of the letters is drawn and the inside is empty. A huge word takes space without shouting over a filled one."
+
+[search]
+ru = ["буквы контуром", "пустые буквы без заливки", "обводка текста", "надпись только линией"]
+en = ["hollow letters", "text with only a border", "stroke around text"]
+
+[[parts]]
+name = "contour"
+ru = "Линия по краю буквы. Толщина у неё одна на всё слово."
+en = "The line along the edge of a letter. Its thickness is the same for the whole word."
+pro = { ru = "Линия ложится пополам: внутрь и наружу. Закрасьте буквы цветом фона и задайте `paint-order: stroke fill`, тогда видна только наружная часть.", en = "The line sits half inside, half outside. Fill the letters with the background color and set `paint-order: stroke fill` to show only the outer half." }
+
+[[parts]]
+name = "filled word"
+ru = "Залитое слово. Рядом с контурными читается первым."
+en = "A filled word. Next to hollow ones it is read first."
+
+[[options]]
+name = "normal"
+ru = "Обводка поверх заливки. Толстая линия съедает буквы изнутри."
+en = "The stroke goes over the fill. A thick line eats the letters from inside."
+
+[[options]]
+name = "stroke fill"
+ru = "Сначала обводка, потом заливка. Форма букв остаётся целой, линия выходит наружу."
+en = "The stroke first, then the fill. Letter shapes stay intact and the line grows outward."
+
+[[options]]
+name = "echo"
+ru = "Одно слово повторено несколько раз контуром и один раз заливкой. Частый приём афиш."
+en = "One word repeated several times in outline and once filled. A common poster device."
+
+[[options]]
+name = "pair"
+ru = "Два слова: контурное готовит, залитое бьёт."
+en = "Two words: the hollow one sets up, the filled one lands."
+
+[[knobs]]
+id = "stroke"
+ru = "Толщина линии"
+en = "Line thickness"
+unit = "px"
+value = 3
+min = 1
+max = 8
+
+[[knobs]]
+id = "order"
+ru = "Что рисуется первым"
+en = "Painting order"
+choices = ["stroke fill", "normal"]
+
+[tip]
+ru = "Берите самое жирное начертание и крупный размер. Контуром пишите второстепенное, главное слово заливайте."
+en = "Use the heaviest weight at a large size. Outline the supporting words and fill the one that matters."
+
+[[practice]]
+ru = "Наберите фразу из 2–3 коротких слов самым жирным начертанием."
+en = "Set a phrase of 2–3 short words in the heaviest weight."
+
+[[practice]]
+ru = "Решите, какое слово главное, и залейте только его."
+en = "Decide which word matters most and fill only that one."
+
+[[practice]]
+ru = "Остальным дайте обводку и уберите её внутреннюю половину через `paint-order`."
+en = "Give the others a stroke and hide its inner half with `paint-order`."
+
+[[practice]]
+ru = "Посмотрите на телефоне: в мелком слове контуры слипаются, там залейте буквы."
+en = "Look at it on a phone: in a small word the contours merge, so fill the letters there."
+
+[prompt]
+ru = "Сделай крупный заголовок афиши из коротких слов: второстепенные слова контуром, главное залито. Обводка -webkit-text-stroke {stroke} px, заливка контурных слов цветом фона, paint-order: {order}, начертание 900. Контраст линии с фоном не ниже 3:1. На узком экране уменьши буквы, а не толщину линии."
+en = "Make a large poster heading of short words: supporting words outlined, the main one filled. Use -webkit-text-stroke {stroke} px, fill the outlined words with the background color, paint-order: {order}, weight 900. The line needs at least 3:1 contrast with the background. On a narrow screen shrink the letters, not the line."
+
+[[confused]]
+name = "outline"
+ru = "Рамка вокруг элемента, чаще всего кольцо фокуса. Букв она не касается."
+en = "A frame around an element, most often the focus ring. It does not touch the letters."
+
+[[confused]]
+name = "knockout text"
+ru = "Внутри букв видна картинка. Здесь внутри пусто."
+en = "A picture shows inside the letters. Here the inside is empty."
+
+[[confused]]
+name = "ghost button"
+ru = "Пустая внутри кнопка с рамкой: обведён прямоугольник, а не буквы."
+en = "A hollow button with a border: a rectangle is outlined, not the letters."
+
+[demo]
+html = '''
+<div class="poster">
+  <p class="club"><span>[[Клуб «Ладья»|Rook Chess Club]]</span><span>[[8 марта|8 March]]</span></p>
+  <button type="button" class="word" aria-pressed="false" data-is="contour">[[ШАХ|CHECK]]</button>
+  <button type="button" class="word" aria-pressed="false">[[ШАХ|CHECK]]</button>
+  <button type="button" class="word" aria-pressed="true" data-is="filled word">[[МАТ|MATE]]</button>
+  <svg class="rook" viewBox="0 0 60 80" aria-hidden="true"><path d="M8 4h10v8h7V4h10v8h7V4h10v20l-8 7 3 29 7 6v10H6V66l7-6 3-29-8-7z"/></svg>
+</div>
+<p class="ask">[[Нажмите на слово|Press a word]]</p>
+'''
+css = '''
+.poster { --bg: #174a38; --fg: #fff3d6; position: relative; display: grid; justify-items: start; padding: 14px 16px 12px; background: var(--bg); color: var(--fg); overflow: hidden; container-type: inline-size; }
+.club { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; }
+.word { position: relative; z-index: 1; padding: 0 0.06em; border: 0; background: none; color: var(--fg); font-size: clamp(3rem, 22cqi, 6rem); font-weight: 900; line-height: 0.98; letter-spacing: 0.01em; -webkit-text-stroke: var(--stroke) var(--fg); -webkit-text-fill-color: var(--bg); paint-order: var(--order); }
+.word[aria-pressed="true"] { -webkit-text-fill-color: var(--fg); -webkit-text-stroke-color: #0000; }
+.rook { position: absolute; right: 14px; bottom: 14px; height: 24cqi; fill: #e4572e; }
+.ask { width: fit-content; margin: 10px 0 0 auto; font-size: 0.9375rem; font-weight: 600; }
+'''
+js = '''
+const words = [...demo.querySelectorAll(".word")];
+for (const word of words) word.addEventListener("click", () => {
+  word.ariaPressed = word.ariaPressed !== "true";
+  const hollow = words.find((one) => one.ariaPressed === "false"), filled = words.findLast((one) => one.ariaPressed === "true");
+  for (const one of words) delete one.dataset.is;
+  if (hollow) hollow.dataset.is = "contour";
+  if (filled) filled.dataset.is = "filled word";
+});
+return (knobs) => { demo.style.setProperty("--stroke", knobs.stroke + "px"); demo.style.setProperty("--order", knobs.order === "normal" ? "normal" : "stroke fill"); };
+'''

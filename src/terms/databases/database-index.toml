@@ -52,6 +52,26 @@ name = "EXPLAIN"
 ru = "Команда, которая показывает, как база будет искать: `Seq Scan` — подряд, `Index Scan` и `Bitmap Heap Scan` — через index."
 en = "A command that shows how the database will search: `Seq Scan` reads everything, `Index Scan` and `Bitmap Heap Scan` use an index."
 
+[tip]
+ru = "Проверяйте index на объёме данных, близком к настоящему: на крошечной таблице база выбирает другой путь, и выводы не переносятся."
+en = "Test an index on a realistic amount of data: on a tiny table the database picks a different plan, so the results do not carry over."
+
+[[practice]]
+ru = "Найдите медленный запрос в журнале."
+en = "Find the slow query in the logs."
+
+[[practice]]
+ru = "Запустите для него `EXPLAIN ANALYZE`."
+en = "Run `EXPLAIN ANALYZE` on it."
+
+[[practice]]
+ru = "Добавьте index под его условие и сортировку."
+en = "Add an index that matches its filter and sort order."
+
+[[practice]]
+ru = "Сравните план и время до и после."
+en = "Compare the plan and timing before and after."
+
 [prompt]
 ru = "Поиск заказов по email медленный. Посмотри запрос через EXPLAIN ANALYZE. Если там Seq Scan, добавь index на `orders.email` в новой migration через CREATE INDEX CONCURRENTLY, чтобы не остановить запись в таблицу. Покажи время до и после."
 en = "Searching orders by email is slow. Check the query with EXPLAIN ANALYZE. If you see a Seq Scan, add an index on `orders.email` in a new migration with CREATE INDEX CONCURRENTLY, so writes to the table do not stop. Show the time before and after."

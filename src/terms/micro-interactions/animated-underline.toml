@@ -1,0 +1,151 @@
+term = "Animated underline"
+level = "base"
+kind = "heuristic"
+aliases = ["underline hover", "sliding underline"]
+sources = [
+  "https://css-tricks.com/css-link-hover-effects/",
+  "https://atlassian.design/foundations/motion/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin",
+  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "При наведении линия под ссылкой не вспыхивает, а вырастает от края или из середины."
+en = "When you point at a link, the line under it does not blink on. It grows from an edge or from the middle."
+
+[search]
+ru = ["линия под ссылкой вырастает", "подчёркивание выезжает при наведении", "анимация подчёркивания", "полоска под пунктом меню"]
+en = ["underline grows on hover", "line slides under a link", "menu link underline animation"]
+
+[[parts]]
+name = "link"
+side = "above"
+ru = "Ссылка. Сам текст стоит на месте, растёт только линия."
+en = "The link. The text stays still and only the line grows."
+
+[[parts]]
+name = "underline"
+side = "below"
+ru = "Линия. У текущей страницы она видна всегда."
+en = "The line. It stays visible for the current page."
+pro = { ru = "Растягивайте линию через `scaleX` от 0 до 1. Менять `width` тяжелее для браузера.", en = "Stretch the line with `scaleX` from 0 to 1. Changing `width` is heavier for the browser." }
+
+[[options]]
+name = "left"
+ru = "Растёт слева направо и туда же, влево, уходит."
+en = "Grows from left to right and shrinks back to the left."
+
+[[options]]
+name = "center"
+ru = "Растёт из середины в обе стороны."
+en = "Grows from the middle both ways."
+
+[[options]]
+name = "through"
+ru = "Входит слева, а уходит вправо, будто проезжает под словом."
+en = "Comes in from the left and leaves to the right, as if passing under the word."
+
+[[options]]
+name = "transform-origin"
+ru = "Свойство CSS, которое задаёт, от какого края растёт линия."
+en = "The CSS property that sets which edge the line grows from."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 150
+min = 0
+max = 1000
+step = 50
+good = [50, 150]
+
+[[knobs]]
+id = "origin"
+ru = "Откуда растёт"
+en = "Grows from"
+choices = ["left", "center", "through"]
+
+[tip]
+ru = "Растите линию за 50–150 ms, это отклик на наведение. В тексте статьи подчёркивайте ссылки всегда, не только под курсором."
+en = "Grow the line in 50–150 ms: it is a hover response. Inside body text keep links underlined at all times."
+
+[[practice]]
+ru = "Нарисуйте линию псевдоэлементом `::after` под текстом и сожмите её до `scaleX(0)`."
+en = "Draw the line with an `::after` pseudo-element under the text and squeeze it to `scaleX(0)`."
+
+[[practice]]
+ru = "При наведении и при фокусе с клавиатуры верните `scaleX(1)`."
+en = "Bring back `scaleX(1)` on hover and on keyboard focus."
+
+[[practice]]
+ru = "Выберите сторону через `transform-origin`. Если до наведения она справа, а при наведении слева, линия проедет насквозь."
+en = "Pick the side with `transform-origin`. Right before hover and left on hover makes the line pass through."
+
+[[practice]]
+ru = "Отметьте текущую страницу постоянной линией и `aria-current`."
+en = "Mark the current page with a constant line and `aria-current`."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` показывайте линию сразу."
+en = "Under `prefers-reduced-motion` show the line at once."
+
+[prompt]
+ru = "Добавь ссылкам в меню animated underline: линия через scaleX вырастает при наведении и фокусе за {duration} ms, направление {origin}. У текущей страницы линия видна всегда. В тексте статей ссылки подчёркнуты постоянно. При prefers-reduced-motion без роста."
+en = "Add an animated underline to the menu links: the line grows with scaleX on hover and focus in {duration} ms, direction: {origin}. Keep the line visible for the current page. Links in body text stay underlined. No growth under prefers-reduced-motion."
+
+[[confused]]
+name = "sliding indicator"
+ru = "Одна линия на всё меню переезжает от пункта к пункту. Здесь у каждой ссылки своя."
+en = "One line for the whole menu travels between items. Here every link has its own."
+
+[[confused]]
+name = "text-decoration"
+ru = "Обычное подчёркивание в CSS. Растянуть его от края нельзя, поэтому линию рисуют отдельно."
+en = "The regular CSS underline. It cannot be stretched from an edge, so the line is drawn separately."
+
+[demo]
+html = '''
+<div class="panel page">
+  <div class="menu" role="group" aria-label="Animated underline">
+    <button type="button" aria-current="page"><span class="word" data-is="link">[[Цены|Pricing]]<span class="under" data-is="underline"></span></span></button>
+    <button type="button"><span class="word">[[Отзывы|Reviews]]<span class="under"></span></span></button>
+    <button type="button"><span class="word">[[Блог|Blog]]<span class="under"></span></span></button>
+  </div>
+</div>
+'''
+css = '''
+.page { padding: 20px 8px; max-width: 420px; margin: 0 auto; }
+.menu { display: flex; justify-content: space-around; }
+button { min-height: 48px; padding: 0 4px; border: 0; background: none; color: var(--ink); font-size: 1.125rem; font-weight: 600; }
+.word { position: relative; display: block; padding: 4px 0; }
+.under { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--movement); scale: 0 1; transform-origin: var(--leave); transition: scale var(--duration) ease-out; }
+button:focus-visible .under, button[aria-current] .under { scale: 1 1; transform-origin: var(--enter); }
+@media (hover: hover) { button:hover .under { scale: 1 1; transform-origin: var(--enter); } }
+@media (prefers-reduced-motion: reduce) { .under { transition: none; } }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+for (const button of buttons) button.addEventListener("click", () => {
+  for (const other of buttons) {
+    const active = other === button;
+    active ? other.setAttribute("aria-current", "page") : other.removeAttribute("aria-current");
+    const word = other.querySelector(".word");
+    const under = other.querySelector(".under");
+    delete word.dataset.is;
+    delete under.dataset.is;
+    if (active) {
+      word.dataset.is = "link";
+      under.dataset.is = "underline";
+    }
+  }
+});
+return ({ duration, origin }) => {
+  demo.style.setProperty("--duration", duration + "ms");
+  demo.style.setProperty("--enter", origin === "center" ? "center" : "left");
+  demo.style.setProperty("--leave", { left: "left", center: "center", through: "right" }[origin]);
+};
+'''

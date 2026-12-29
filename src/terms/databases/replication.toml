@@ -5,6 +5,7 @@ aliases = ["database replication"]
 sources = [
   "https://www.postgresql.org/docs/current/high-availability.html",
   "https://www.postgresql.org/docs/current/warm-standby.html",
+  "https://www.postgresql.org/docs/current/monitoring-stats.html",
 ]
 
 [what]
@@ -59,6 +60,10 @@ value = 1500
 min = 500
 max = 4000
 step = 500
+
+[tip]
+ru = "Следите за отставанием и поставьте на него оповещение. В PostgreSQL оно видно в `pg_stat_replication`, столбец `replay_lag`."
+en = "Monitor the lag and alert on it. PostgreSQL shows it in `pg_stat_replication`, column `replay_lag`."
 
 [prompt]
 ru = "Отчёты и списки читай из replica, а записывай в primary. Сразу после сохранения показывай человеку данные из primary. Если replication lag больше {lag} ms, пришли предупреждение."

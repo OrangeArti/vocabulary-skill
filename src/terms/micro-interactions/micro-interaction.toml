@@ -1,0 +1,144 @@
+term = "Micro-interaction"
+level = "base"
+kind = "standard"
+aliases = ["microinteraction"]
+sources = [
+  "https://www.nngroup.com/articles/microinteractions/",
+  "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
+]
+
+[what]
+ru = "Маленький отклик на одно действие: сердечко подпрыгнуло, галочка нарисовалась. Сразу понятно, что нажатие сработало."
+en = "A small response to one action: a heart pops, a tick appears. You know at once that the press worked."
+
+[search]
+ru = ["маленькая анимация при нажатии", "сердечко прыгает при лайке", "кнопка откликается", "приятные мелочи в интерфейсе"]
+en = ["small animation on click", "heart pops when liked", "button reacts to a press"]
+
+[[parts]]
+name = "trigger"
+ru = "То, что запускает отклик. Здесь это нажатие, но бывает и событие в системе."
+en = "What sets off the response. Here it is a press, but it can also be a system event."
+
+[[parts]]
+name = "feedback"
+ru = "Сам отклик: цвет, движение, новое число. Появляется рядом с местом нажатия."
+en = "The response itself: color, movement, a new number. It shows up right next to the press."
+
+[[parts]]
+name = "no feedback"
+side = "below"
+ru = "Кнопка без отклика. Нажалось или нет — непонятно."
+en = "A button with no response. You cannot tell whether it worked."
+
+[[options]]
+name = "trigger"
+ru = "Действие человека (нажал, потянул) или событие (пришло сообщение)."
+en = "A human action (press, drag) or an event (a message arrived)."
+
+[[options]]
+name = "feedback"
+ru = "Цвет, движение, звук или вибрация. Обычно достаточно одного или двух."
+en = "Color, movement, sound or vibration. One or two are usually enough."
+
+[[options]]
+name = "duration"
+ru = "Коротко: для простого отклика хватает примерно 100 ms, с прыжком чуть дольше."
+en = "Short: about 100 ms is enough for simple feedback, a little more with a pop."
+
+[[options]]
+name = "meaning"
+ru = "Отклик что-то сообщает: сохранено, ошибка, включено. Без смысла это просто украшение."
+en = "The response says something: saved, error, on. Without meaning it is only decoration."
+
+[[knobs]]
+id = "scale"
+ru = "Прыжок"
+en = "Pop"
+unit = "×"
+value = 1.5
+min = 1
+max = 2
+step = 0.1
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 100
+max = 1000
+step = 50
+good = [100, 300]
+
+[tip]
+ru = "Отвечайте уже на нажатие, не дожидаясь сервера. А если запрос не удался, верните всё как было и скажите об этом."
+en = "Respond on press without waiting for the server. If the request fails, roll back and say so."
+
+[[practice]]
+ru = "Выберите действие, после которого человек не уверен, что всё сработало."
+en = "Pick an action after which people aren’t sure it worked."
+
+[[practice]]
+ru = "Покажите отклик рядом с местом нажатия."
+en = "Show the response next to where they pressed."
+
+[[practice]]
+ru = "Уложите обычный отклик в 300 ms или меньше."
+en = "Keep a routine response at 300 ms or less."
+
+[[practice]]
+ru = "Проверьте с `prefers-reduced-motion`: смысл должен читаться без движения."
+en = "Test with `prefers-reduced-motion`: the meaning must come through without motion."
+
+[prompt]
+ru = "Добавь кнопке «Нравится» micro-interaction: сердечко сразу закрашивается, увеличивается до scale {scale} и возвращается за {duration} ms, счётчик меняется на 1. При prefers-reduced-motion меняй только цвет и число."
+en = "Add a micro-interaction to the like button: the heart fills at once, grows to scale {scale} and returns in {duration} ms, and the count changes by 1. Under prefers-reduced-motion change only the color and the number."
+
+[[confused]]
+name = "transition"
+ru = "Способ сделать изменение плавным. Micro-interaction — это целый отклик, в нём может быть transition."
+en = "A way to make a change smooth. A micro-interaction is the whole response and may use a transition."
+
+[[confused]]
+name = "toast"
+ru = "Отдельное сообщение у края экрана. Micro-interaction происходит там, где нажали."
+en = "A separate message at the edge of the screen. A micro-interaction happens where you pressed."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="post">
+    <button type="button" class="like" aria-pressed="false" data-is="trigger">[[Нравится|Like]]</button>
+    <span class="result" data-is="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg><b>12</b></span>
+  </div>
+  <div class="post">
+    <button type="button" class="like dull" data-is="no feedback">[[Нравится|Like]]</button>
+    <p class="hint" role="status">[[А эта сработает?|Will this one work?]]</p>
+  </div>
+</div>
+'''
+css = '''
+.panel { max-width: 340px; margin: 0 auto; gap: 16px; }
+.post { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; min-height: 48px; }
+.like { min-height: 40px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+.like[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.result { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+svg { width: 32px; height: 32px; fill: #fff; stroke: #c0291a; stroke-width: 2; }
+.liked svg { fill: #c0291a; }
+.hint { font-size: 0.875rem; line-height: 1.3; }
+'''
+js = '''
+const [like, dull] = demo.querySelectorAll("button");
+const result = demo.querySelector(".result");
+let set;
+like.addEventListener("click", () => {
+  const on = result.classList.toggle("liked");
+  like.setAttribute("aria-pressed", on);
+  result.querySelector("b").textContent = on ? 13 : 12;
+  if (on && !kit.calm.matches) result.querySelector("svg").animate({ scale: [1, set.scale, 1] }, { duration: set.duration, easing: "ease-out" });
+});
+dull.addEventListener("click", () => kit.say(demo.querySelector(".hint"), "Сработала, но по ней не видно", "It worked, but the button does not show it"));
+return (knobs) => { set = knobs; };
+'''

@@ -1,0 +1,202 @@
+term = "Inpainting"
+level = "base"
+kind = "standard"
+aliases = ["generative fill", "masked edit", "local edit"]
+sources = [
+  "https://developers.openai.com/api/docs/guides/image-generation",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+  "https://huggingface.co/docs/diffusers/using-diffusers/inpaint",
+  "https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/edit-images-with-generative-fill.html",
+]
+
+[what]
+ru = "Перерисовка одного места на готовой картинке. Закрашиваете область, пишете, что там должно быть, остальное сохраняется."
+en = "Redrawing one spot of a finished picture. You paint over an area and say what goes there; the rest stays."
+
+[search]
+ru = ["заменить предмет на фото", "дорисовать кусок картинки нейросетью", "закрасить и перегенерировать часть", "исправить только одно место на картинке"]
+en = ["replace an object in a photo", "fix one part of an AI image", "paint over and regenerate"]
+
+[[parts]]
+name = "mask"
+side = "above"
+ru = "Маска: место, которое можно перерисовать."
+en = "The mask: the spot that may be redrawn."
+pro = { ru = "Берите чуть шире предмета, вместе с его тенью. Иначе по краям останутся куски старого.", en = "Go a little wider than the object and include its shadow. Otherwise bits of the old one stay at the edges." }
+
+[[parts]]
+name = "feathered edge"
+side = "above"
+ru = "Мягкий край маски. Прячет шов между старым и новым."
+en = "The soft edge of the mask. It hides the seam between old and new."
+
+[[parts]]
+name = "preserved area"
+side = "above"
+ru = "Всё вне маски. Должно остаться прежним."
+en = "Everything outside the mask. It should stay as it was."
+pro = { ru = "Нужна точность до пикселя? Наложите новый кусок на исходник в редакторе.", en = "Need pixel accuracy? Lay the new piece over the original in an editor." }
+
+[[parts]]
+name = "prompt"
+side = "below"
+ru = "Что появится под маской."
+en = "What will appear under the mask."
+
+[[options]]
+name = "replace"
+ru = "Поставить на место одного предмета другой."
+en = "Put one object in place of another."
+
+[[options]]
+name = "remove"
+ru = "Оставить запрос пустым или попросить продолжить фон."
+en = "Leave the prompt empty or ask to continue the background."
+
+[[options]]
+name = "fix"
+ru = "Перерисовать неудачную руку, глаз, букву."
+en = "Redraw a failed hand, eye or letter."
+
+[[options]]
+name = "white and black"
+ru = "В Diffusers белое на маске перерисуют, чёрное сохранят."
+en = "In Diffusers, white in the mask is redrawn and black is kept."
+
+[[options]]
+name = "loose mask"
+ru = "GPT Image понимает маску как подсказку и может выйти за край."
+en = "GPT Image treats a mask as guidance and may go past its edge."
+
+[[knobs]]
+id = "mask"
+ru = "Размер маски"
+en = "Mask size"
+unit = "%"
+value = 100
+min = 50
+max = 160
+step = 5
+
+[[knobs]]
+id = "feather"
+ru = "Мягкость края"
+en = "Edge softness"
+unit = "px"
+value = 6
+min = 0
+max = 16
+
+[tip]
+ru = "Пишите двумя частями: «замени только цветок на кота» и «свет, окно и чашку не трогай»."
+en = "Write it in two halves: “replace only the plant with a cat” and “keep the light, the window and the cup as they are”."
+
+[[practice]]
+ru = "Закрасьте предмет с небольшим запасом, вместе с тенью и отражением."
+en = "Paint over the object with a small margin, including its shadow and reflection."
+
+[[practice]]
+ru = "Опишите, что появится под маской и как на это падает свет."
+en = "Describe what appears under the mask and how the light falls on it."
+
+[[practice]]
+ru = "Перечислите, что должно остаться: лицо, надпись, фон, ракурс."
+en = "List what must stay: the face, the lettering, the background, the angle."
+
+[[practice]]
+ru = "Приблизьте край и поищите шов: перепад цвета, обрезанную тень, двойной контур."
+en = "Zoom in on the edge and look for a seam: a color jump, a cut shadow, a double outline."
+
+[prompt]
+ru = "Добавь в редактор фото замену области: человек водит кистью по canvas, маска видна полупрозрачным цветом, рядом поле «Что здесь будет» и кнопка «Сгенерировать». Маску расширяй до {mask}% от обводки, край смягчай на {feather} px. Всё вне маски бери из исходника пиксель в пиксель. Добавь отмену и сравнение до и после."
+en = "Add area replacement to the photo editor: people paint on a canvas, the mask shows as a translucent color, next to it a “What goes here” field and a Generate button. Scale the mask to {mask}% of the outline and soften its edge by {feather} px. Take everything outside the mask from the original, pixel for pixel. Add undo and a before/after view."
+
+[image]
+ru = "Замени только увядший цветок в горшке на рыжего кота, который сидит на подоконнике боком к окну. Свет вечерний, из окна сзади, мягкая тень кота падает на подоконник к зрителю. Окно, крыши, чашку, книгу и ракурс оставь точно такими же."
+en = "Replace only the wilted potted plant with a ginger cat sitting on the windowsill side-on to the window. Evening light from the window behind, the soft shadow of the cat falls on the sill toward the viewer. Keep the window, rooftops, cup, book and camera angle exactly the same."
+
+[[confused]]
+name = "outpainting"
+ru = "Дорисовывает снаружи, за краем кадра. Inpainting работает внутри."
+en = "Adds picture outside the frame. Inpainting works inside it."
+
+[[confused]]
+name = "clone stamp"
+ru = "Копирует соседние куски того же фото. Inpainting рисует новое."
+en = "Copies nearby pieces of the same photo. Inpainting draws something new."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="photo">
+  <svg viewBox="0 0 320 176" role="img" aria-label="Windowsill">
+    <defs>
+      <linearGradient id="inpainting-sky" x2="0" y2="1"><stop stop-color="#3c4f86"/><stop offset=".55" stop-color="#e98d6b"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+      <filter id="inpainting-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <mask id="inpainting-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="176"><ellipse class="hole" cx="160" cy="100" rx="60" ry="70" fill="#fff" filter="url(#inpainting-blur)"/></mask>
+      <g id="inpainting-room">
+        <rect width="320" height="176" fill="#5b3a3f"/><rect x="26" y="0" width="268" height="138" fill="#f1e2cc"/><rect x="34" y="0" width="252" height="132" fill="url(#inpainting-sky)"/>
+        <path d="M34 132V96l22-16 22 16V84h10v20l18-12 24 18V92l26-20 26 20v14l20-14 18 14V82h9v14l20-14 15 11v39z" fill="#3a2b45"/>
+        <path d="M46 104h7v8h-7zM62 104h7v8h-7zM120 116h6v8h-6zM148 94h7v9h-7zM166 94h7v9h-7zM212 108h6v8h-6zM258 100h7v9h-7z" fill="#ffc95e"/>
+        <path d="M157 0h6v132h-6zM34 40h252v5H34z" fill="#f1e2cc"/>
+        <rect y="136" width="320" height="40" fill="#d9b48a"/><rect y="136" width="320" height="4" fill="#f3d9b4"/><path d="M0 172h320v4H0z" fill="#8f6444"/>
+      </g>
+    </defs>
+    <use href="#inpainting-room"/>
+    <g class="old">
+      <path d="M136 164l8-10h34l22 10z" fill="#7a5138" opacity=".5"/><path d="M140 118h40l-6 40h-28z" fill="#b5533c"/><path d="M137 114h46v9h-46z" fill="#cb6a4f"/>
+      <path d="M160 114q-2-34 6-52q8-14 22-6M159 114q-3-24-14-38q-10-10-20 0M161 114q8-20 24-22q10 0 12 12" fill="none" stroke="#7c7a3c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M186 54q12 0 10 22q-10-4-10-22zM128 74q-14 2-14 24q12-6 14-24zM196 102q6 8 0 18q-6-8 0-18zM150 84q-10 4-8 18q8-6 8-18zM168 60q-10-2-14 12q10 0 14-12z" fill="#9a8a3f"/>
+    </g>
+    <g class="side"><path d="M232 132h34v20q0 8-8 8h-18q-8 0-8-8z" fill="#2f6f73"/><path d="M266 138q12-1 11 8t-13 8" fill="none" stroke="#2f6f73" stroke-width="4"/><ellipse cx="249" cy="132" rx="17" ry="3.500" fill="#3b1f16"/><path d="M36 150l54-6 8 12-56 8z" fill="#e8dcc4"/><path d="M34 144l54-6 10 12-56 8z" fill="#23395b"/><path d="M50 146l26-3" stroke="#f3d9b4" stroke-width="2"/></g>
+    <g class="fresh" mask="url(#inpainting-mask)"></g>
+    <ellipse class="edge" data-is="mask" cx="160" cy="100" rx="60" ry="70"/>
+    <circle class="spot" data-is="feathered edge" cx="214" cy="69" r="4"/>
+    <rect class="keep" data-is="preserved area" x="40" y="8" width="44" height="28"/>
+  </svg>
+</div>
+<div class="bar"><p class="ask" data-is="prompt" role="status"></p><button type="button" class="go"></button></div>
+'''
+css = '''
+.photo { overflow: hidden; border-radius: 12px; }
+svg { display: block; width: 100%; }
+.edge { fill: rgb(255 0 110 / 0.42); stroke: #fff; stroke-width: 2; stroke-dasharray: 6 4; }
+.done .edge { fill: none; stroke-opacity: 0; }
+.spot { fill: #fff; stroke: #c4005a; stroke-width: 2; }
+.done .spot, .keep { fill: none; stroke: none; }
+.bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 6px 6px 14px; border-radius: 12px; background: #fff; color: var(--ink); }
+.ask { flex: 1; min-width: 0; margin: 0; font-size: 0.875rem; line-height: 1.3; }
+.go { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #b0124f; color: #fff; font-size: 0.875rem; font-weight: 700; }
+'''
+js = '''
+const svg = demo.querySelector("svg"), fresh = demo.querySelector(".fresh"), ask = demo.querySelector(".ask"), go = demo.querySelector(".go");
+const edge = demo.querySelector(".edge"), hole = demo.querySelector(".hole"), spot = demo.querySelector(".spot"), blur = demo.querySelector("feGaussianBlur");
+// Под большой маской соседи тоже перерисуются: чашка и книга станут другими
+const NEW_SIDE = `<path d="M228 126h38l-5 34h-28z" fill="#d7a22a"/><ellipse cx="247" cy="126" rx="19" ry="4" fill="#5a2a14"/><path d="M34 148l54-6 10 10-56 8z" fill="#8c2f39"/>`;
+const THINGS = [
+  { say: ["Замени цветок на рыжего кота", "Replace the plant with a ginger cat"], art: `<ellipse cx="164" cy="160" rx="42" ry="5" fill="#7a5138" opacity=".5"/><path d="M134 160q-8-40 14-62q2-6 0-20l12 8h12l12-8q3 14 0 24q16 26 8 58z" fill="#d9772b"/><path d="M190 156q24 2 22-20q-1-10-8-8" fill="none" stroke="#d9772b" stroke-width="8" stroke-linecap="round"/><path d="M150 118q10 5 20 0M146 130q14 6 28 0M144 142q16 6 34 0M160 88v8M166 88v8M172 88v8" fill="none" stroke="#a34e14" stroke-width="3.500" stroke-linecap="round"/><path d="M152 160q0-14 10-14t10 14z" fill="#fff1dc"/><ellipse cx="166" cy="110" rx="8" ry="5.500" fill="#fff1dc"/><path d="M155 101q3-3 6 0M171 101q3-3 6 0" fill="none" stroke="#2b1a12" stroke-width="2.200" stroke-linecap="round"/><path d="M163.500 107h5l-2.500 3z" fill="#7b2d26"/>` },
+  { say: ["Замени цветок на красный амариллис", "Replace the plant with a red amaryllis"], art: `<ellipse cx="164" cy="160" rx="34" ry="4" fill="#7a5138" opacity=".5"/><path d="M140 118h40l-6 42h-28z" fill="#e9e3d6"/><path d="M137 114h46v9h-46z" fill="#fffaf0"/><path d="M158 114V62M162 114q22-10 30-44M156 114q-20-8-28-38" stroke="#3f7d46" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#d3202f"><path d="M158 62q-34 6-40-14q18-6 40 14zM158 62q-22-16-14-36q16 8 14 36zM158 62q0-28 18-34q6 20-18 34zM158 62q24-18 40-8q-8 18-40 8zM158 62q18 4 20 20q-18 0-20-20z"/></g><path d="M158 62l-6-12M158 62l8-12M158 62l12-3" stroke="#ffd65c" stroke-width="2" stroke-linecap="round"/>` },
+  { say: ["Замени цветок на старое радио", "Replace the plant with an old radio"], art: `<ellipse cx="160" cy="161" rx="50" ry="4" fill="#7a5138" opacity=".5"/><path d="M150 104l34-50" stroke="#cfd6dc" stroke-width="2.500"/><circle cx="184" cy="54" r="3" fill="#cfd6dc"/><rect x="116" y="102" width="88" height="56" rx="10" fill="#2f8f83"/><rect x="122" y="108" width="46" height="44" rx="6" fill="#f4e6c8"/><path d="M128 116h34M128 123h34M128 130h34M128 137h34M128 144h34" stroke="#9b7b4c" stroke-width="2.500"/><rect x="174" y="110" width="24" height="12" rx="2" fill="#ffd98a"/><path d="M184 110v12" stroke="#c4005a" stroke-width="2"/><circle cx="186" cy="138" r="9" fill="#f4e6c8"/><path d="M186 138l5-6" stroke="#1f4f49" stroke-width="2.500"/>` },
+];
+let index = 0, done = false;
+function show() {
+  svg.classList.toggle("done", done);
+  fresh.innerHTML = done ? `<use href="#inpainting-room"/>${NEW_SIDE}<rect width="320" height="176" fill="#ff9a3c" opacity=".18"/>${THINGS[index].art}` : "";
+  kit.say(ask, ...THINGS[index].say);
+  kit.say(go, ...(done ? ["Ещё раз", "Again"] : ["Заменить", "Generate"]));
+}
+go.addEventListener("click", () => {
+  if (done) index = (index + 1) % THINGS.length;
+  done = !done;
+  show();
+  if (done && !kit.calm.matches) fresh.animate({ opacity: [0, 1] }, 500);
+});
+show();
+return (knobs) => {
+  const rx = 60 * knobs.mask / 100, ry = 70 * knobs.mask / 100;
+  for (const shape of [edge, hole]) { shape.setAttribute("rx", rx); shape.setAttribute("ry", ry); }
+  spot.setAttribute("cx", 160 + rx * 0.9);
+  spot.setAttribute("cy", 100 - ry * 0.436);
+  blur.setAttribute("stdDeviation", knobs.feather);
+};
+'''

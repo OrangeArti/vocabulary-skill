@@ -6,6 +6,7 @@ sources = [
   "https://www.w3.org/WAI/people-use-web/tools-techniques/",
   "https://support.apple.com/guide/voiceover/turn-voiceover-on-or-off-vo2682/mac",
   "https://www.nvaccess.org/about-nvda/",
+  "https://webaim.org/articles/voiceover/",
 ]
 
 [what]
@@ -57,6 +58,26 @@ en = "People skim a page by jumping from heading to heading."
 name = "visually hidden"
 ru = "Текст, который не виден на экране, но читается вслух. Класс часто называют `sr-only`."
 en = "Text that is not seen on screen but is read aloud. The class is often called `sr-only`."
+
+[tip]
+ru = "Послушайте свою страницу сами: автоматические проверки не скажут, понятно ли звучат названия кнопок и порядок чтения."
+en = "Listen to your page yourself: automated checks cannot tell whether button names and the reading order make sense."
+
+[[practice]]
+ru = "Включите VoiceOver на Mac: ⌘ F5."
+en = "Turn on VoiceOver on a Mac with ⌘ F5."
+
+[[practice]]
+ru = "Откройте rotor (VO + U) и просмотрите список заголовков."
+en = "Open the rotor (VO + U) and review the list of headings."
+
+[[practice]]
+ru = "Пройдите кнопки и поля клавишей Tab, слушая их названия."
+en = "Tab through buttons and fields, listening to their names."
+
+[[practice]]
+ru = "Выполните главное действие, не глядя на экран."
+en = "Complete the main task without looking at the screen."
 
 [prompt]
 ru = "Проверь страницу для скринридера: у каждой кнопки, ссылки и поля есть понятное название и роль, заголовки идут по порядку, у картинок есть alt. Покажи список проблем и исправь их."

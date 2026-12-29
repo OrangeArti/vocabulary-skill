@@ -1,0 +1,243 @@
+term = "Snap points"
+level = "advanced"
+kind = "heuristic"
+aliases = ["detents", "sheet stops"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/sheets",
+  "https://emilkowal.ski/ui/building-a-drawer-component",
+  "https://vaul.emilkowal.ski/snap-points",
+  "https://github.com/emilkowalski/vaul",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Заданные высоты, на которых шторка останавливается. Отпустили между ними — она сама доедет до ближайшей."
+en = "Fixed heights where a sheet comes to rest. Let go in between and it travels to the nearest one by itself."
+
+[search]
+ru = ["шторка останавливается на половине", "панель прилипает к высоте", "несколько положений шторки", "шторка как в картах"]
+en = ["sheet stops halfway", "panel sticks to certain heights", "map app bottom panel positions"]
+
+[[parts]]
+name = "snap point"
+side = "above"
+ru = "Высота, на которой шторка может остановиться. Здесь их три."
+en = "A height where the sheet can rest. There are three here."
+
+[[parts]]
+name = "handle"
+side = "above"
+ru = "Чёрточка, за которую тянут. Нажатие переключает высоту без перетаскивания."
+en = "The small bar you drag. A tap changes the height without dragging."
+pro = { ru = "Сделайте её настоящей кнопкой: WCAG 2.5.7 требует способ и без перетаскивания.", en = "Make it a real button: WCAG 2.5.7 asks for a way to do it without dragging." }
+
+[[parts]]
+name = "sheet"
+side = "below"
+ru = "Шторка с содержимым. Чем она выше, тем больше видно."
+en = "The sheet with the content. The higher it goes, the more you see."
+
+[[options]]
+name = "peek"
+ru = "Нижняя остановка: виден только заголовок, карта почти открыта."
+en = "The lowest stop: only the title shows and the map stays open."
+
+[[options]]
+name = "medium"
+ru = "В iOS это примерно половина полной высоты."
+en = "In iOS this is about half of the full height."
+
+[[options]]
+name = "large"
+ru = "Шторка раскрыта полностью."
+en = "The sheet is fully open."
+
+[[options]]
+name = "% / px"
+ru = "Высоту задают долей экрана или в px. В px удобно, когда должен целиком торчать заголовок или поле."
+en = "Set a height as a share of the screen or in px. Use px when a title or a field must stick out in full."
+
+[[options]]
+name = "velocity"
+ru = "Быстрый рывок ведёт к следующей остановке, даже если до неё далеко. В Vaul порог 0.4 px/ms."
+en = "A quick flick goes to the next stop even if it is far away. Vaul uses a 0.4 px/ms threshold."
+
+[[knobs]]
+id = "middle"
+ru = "Средняя остановка"
+en = "Middle stop"
+unit = "%"
+value = 50
+min = 40
+max = 70
+step = 5
+good = [50, 50]
+
+[[knobs]]
+id = "duration"
+ru = "Доводка"
+en = "Settle time"
+unit = "ms"
+value = 500
+min = 0
+max = 1000
+step = 50
+good = [300, 500]
+
+[tip]
+ru = "Учитывайте рывок: от быстрого движения шторка идёт к следующей остановке, а не возвращается к ближайшей."
+en = "Respect the flick: after a quick move the sheet goes on to the next stop instead of falling back to the nearest one."
+
+[[practice]]
+ru = "Задайте 2–3 остановки, на каждой должно быть что-то целое: заголовок, краткая сводка, всё содержимое."
+en = "Set 2–3 stops and make each show something complete: the title, a summary, everything."
+
+[[practice]]
+ru = "Пока тянут, ведите шторку точно за пальцем и без анимации."
+en = "While it is dragged, keep the sheet exactly under the finger with no animation."
+
+[[practice]]
+ru = "На отпускании проверьте скорость. Быстро — следующая остановка по ходу, медленно — ближайшая."
+en = "On release check the speed. Fast: the next stop in that direction. Slow: the nearest one."
+
+[[practice]]
+ru = "Доведите до остановки за 300–500 ms: быстрый старт, долгое мягкое торможение."
+en = "Settle in 300–500 ms with a fast start and a long, soft slowdown."
+
+[[practice]]
+ru = "Дайте менять высоту нажатием на handle и с клавиатуры."
+en = "Let people change the height with a tap on the handle and from the keyboard."
+
+[prompt]
+ru = "Сделай шторке три snap points: 20%, {middle}% и 90% высоты экрана. Тянется за handle, после отпускания доезжает до ближайшей за {duration} ms с cubic-bezier(0.32, 0.72, 0, 1), а при скорости выше 0.4 px/ms — до следующей по ходу. Нажатие на handle тоже меняет высоту. При prefers-reduced-motion без анимации."
+en = "Give the sheet three snap points: 20%, {middle}% and 90% of the screen height. Drag it by the handle; on release it settles at the nearest one in {duration} ms with cubic-bezier(0.32, 0.72, 0, 1), or at the next one in that direction above 0.4 px/ms. A tap on the handle changes the height too. No animation under prefers-reduced-motion."
+
+[[confused]]
+name = "bottom sheet"
+ru = "Сама шторка. Snap points — высоты, на которых она останавливается."
+en = "The sheet itself. Snap points are the heights where it rests."
+
+[[confused]]
+name = "scroll snap"
+ru = "То же прилипание, но для прокрутки: лента встаёт ровно по карточке. В CSS это `scroll-snap-type`."
+en = "The same idea for scrolling: a strip stops exactly at a card. In CSS it is `scroll-snap-type`."
+
+[[confused]]
+name = "breakpoint"
+ru = "Ширина экрана, на которой меняется раскладка. К жестам не относится."
+en = "A screen width where the layout changes. It has nothing to do with gestures."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="phone">
+    <svg class="map" viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 60L190 20M-10 150L190 95M50 -10L85 230M140 -10L120 230"/><circle cx="104" cy="42" r="8"/></svg>
+    <div class="sheet" data-is="sheet">
+      <button type="button" class="grip"><span class="hidden">[[Изменить высоту|Change the height]]</span><i data-is="handle"></i></button>
+      <div class="body"><b>[[Кофейня|Coffee shop]]</b><span class="line"></span><span class="line short"></span><span class="pic"></span><span class="line"></span></div>
+    </div>
+  </div>
+  <div class="rail" role="group" aria-label="Snap points">
+    <button type="button" data-is="snap point"></button>
+    <button type="button"></button>
+    <button type="button"></button>
+  </div>
+</div>
+'''
+css = '''
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 8px; max-width: 300px; margin: 0 auto; }
+.phone { position: relative; height: 220px; border-radius: 16px; overflow: hidden; background: #dff3ea; color: var(--ink); }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map path { fill: none; stroke: #fff; stroke-width: 10; }
+.map circle { fill: var(--movement); stroke: #fff; stroke-width: 3; }
+.sheet { position: absolute; inset: 10% 0 0; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 -2px 10px rgb(22 32 58 / 0.25); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sheet:active { cursor: grabbing; }
+.grip { display: grid; place-items: center; width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: inherit; }
+.grip:focus-visible { outline-color: var(--visual); outline-offset: -3px; }
+.grip i { width: 40px; height: 5px; border-radius: 99px; background: var(--border); }
+.body { display: grid; gap: 10px; padding: 0 14px; line-height: 1.3; }
+.short { width: 60%; }
+.rail { position: relative; }
+.rail button { position: absolute; left: 0; top: var(--top); width: 100%; height: 28px; margin-top: -14px; padding: 0 0 0 10px; border: 0; border-radius: 6px; background: none; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rail button::before { content: ""; position: absolute; left: -8px; top: 13px; width: 14px; height: 3px; background: currentColor; }
+.rail button[aria-pressed="true"] { background: var(--point); color: var(--ink); }
+.rail button[aria-pressed="true"]::before { background: var(--point); }
+'''
+js = '''
+const phone = demo.querySelector(".phone");
+const sheet = demo.querySelector(".sheet");
+const ticks = [...demo.querySelectorAll(".rail button")];
+const TOP = 90;
+let set, stops = [], now = 1, held = null, moved = false, trail = [];
+
+// Высота в процентах экрана и сдвиг вниз от полностью открытой шторки
+const down = (height) => ((TOP - height) / 100) * phone.clientHeight;
+const heightNow = () => TOP - ((parseFloat(getComputedStyle(sheet).translate.split(" ")[1]) || 0) / phone.clientHeight) * 100;
+const move = (height) => { sheet.style.translate = "0 " + down(height) + "px"; };
+const stopMotion = () => {
+  const height = heightNow();
+  for (const running of sheet.getAnimations()) running.cancel();
+  move(height);
+  return height;
+};
+const settle = (index) => {
+  const from = stopMotion();
+  now = index;
+  move(stops[index]);
+  ticks.forEach((tick, number) => tick.setAttribute("aria-pressed", number === index));
+  if (kit.calm.matches || !set.duration) return;
+  sheet.animate({ translate: ["0 " + down(from) + "px", "0 " + down(stops[index]) + "px"] }, { duration: set.duration, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+};
+const nearest = (height) => stops.reduce((best, stop, index) => (Math.abs(stop - height) < Math.abs(stops[best] - height) ? index : best), 0);
+
+sheet.addEventListener("pointerdown", (event) => {
+  if (event.button) return;
+  held = { y: event.clientY, height: stopMotion() };
+  moved = false;
+  trail = [[event.timeStamp, event.clientY]];
+});
+sheet.addEventListener("pointermove", (event) => {
+  if (!held) return;
+  if (!moved && Math.abs(event.clientY - held.y) < 4) return;
+  // Захват только после сдвига, иначе handle не получит обычное нажатие
+  if (!moved) sheet.setPointerCapture(event.pointerId);
+  moved = true;
+  trail.push([event.timeStamp, event.clientY]);
+  move(Math.max(stops[2], Math.min(TOP, held.height + ((held.y - event.clientY) / phone.clientHeight) * 100)));
+});
+sheet.addEventListener("pointerup", (event) => {
+  if (!held) return;
+  held = null;
+  const height = heightNow();
+  if (!moved) return settle(nearest(height));
+  const recent = trail.filter(([time]) => event.timeStamp - time < 100);
+  const speed = recent.length ? (recent[0][1] - event.clientY) / Math.max(1, event.timeStamp - recent[0][0]) : 0;
+  if (Math.abs(speed) < 0.4) return settle(nearest(height));
+  // Остановки идут сверху вниз: ближайшая выше или ближайшая ниже
+  const above = stops.findLastIndex((stop) => stop > height);
+  const below = stops.findIndex((stop) => stop < height);
+  settle(speed > 0 ? Math.max(0, above) : below < 0 ? 2 : below);
+});
+sheet.addEventListener("pointercancel", () => {
+  held = null;
+  settle(nearest(heightNow()));
+});
+demo.querySelector(".grip").addEventListener("click", (event) => {
+  if (!moved || !event.detail) settle(now ? now - 1 : 2);
+  moved = false;
+});
+ticks.forEach((tick, index) => tick.addEventListener("click", () => settle(index)));
+new ResizeObserver(() => held || settle(now)).observe(phone);
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  stops = [TOP, knobs.middle, 20];
+  ticks.forEach((tick, index) => {
+    tick.textContent = stops[index] + "%";
+    tick.style.setProperty("--top", 100 - stops[index] + "%");
+  });
+  if (first) move(stops[1]);
+  settle(now);
+};
+'''

@@ -1,0 +1,164 @@
+term = "Border beam"
+level = "advanced"
+kind = "trend"
+aliases = ["animated border", "moving border", "glowing border"]
+sources = [
+  "https://magicui.design/docs/components/border-beam",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+]
+
+[what]
+ru = "Светлый отрезок бежит по рамке карточки или поля. Взгляд сразу находит этот блок среди соседей."
+en = "A streak of light runs along the border of a card or a field. The eye finds that block among its neighbors at once."
+
+[search]
+ru = ["свет бежит по рамке", "светящаяся рамка", "огонёк по контуру карточки", "анимированная обводка"]
+en = ["light runs around the border", "glowing animated outline", "light moving along card edge"]
+
+[[parts]]
+name = "beam"
+side = "above"
+ru = "Луч: яркий впереди, сзади тает до прозрачного."
+en = "The beam: bright in front, fading to transparent behind."
+pro = { ru = "Луч нужен там, где идёт работа или главный выбор. На каждой карточке он превращается в шум.", en = "Use the beam where work is going on or on the main choice. On every card it turns into noise." }
+
+[[parts]]
+name = "border"
+side = "below"
+ru = "Обычная тихая рамка, по которой бежит луч. Видна всегда."
+en = "The plain quiet border the beam runs along. It is always visible."
+
+[[options]]
+name = "duration"
+ru = "Время круга. В библиотеке Magic UI по умолчанию 6 s."
+en = "Time for one lap. The Magic UI library uses 6 s by default."
+
+[[options]]
+name = "size"
+ru = "Длина луча. В Magic UI по умолчанию 50 px, в примерах до 400 px."
+en = "Length of the beam. Magic UI uses 50 px by default and up to 400 px in its examples."
+
+[[options]]
+name = "offset-path"
+ru = "Свойство CSS, которое задаёт путь. Для рамки: `rect(0 auto auto 0 round 14px)`."
+en = "The CSS property that sets the path. For a border: `rect(0 auto auto 0 round 14px)`."
+
+[[options]]
+name = "conic-gradient"
+ru = "Другой способ: под карточкой крутится круговой градиент. На вытянутых блоках скорость луча неровная."
+en = "Another way: a conic gradient turns behind the card. On long blocks the speed of the beam is uneven."
+
+[[knobs]]
+id = "time"
+ru = "Один круг"
+en = "One lap"
+unit = "s"
+value = 6
+min = 1
+max = 12
+good = [4, 8]
+
+[[knobs]]
+id = "width"
+ru = "Толщина рамки"
+en = "Border width"
+unit = "px"
+value = 2
+min = 1
+max = 8
+good = [1, 2]
+
+[tip]
+ru = "Рамка 1–2 px, круг за 4–8 s, один луч на экран. Быстрый и толстый луч похож на рекламный баннер."
+en = "A 1–2 px border, a lap in 4–8 s, one beam per screen. A fast, thick beam looks like a banner ad."
+
+[[practice]]
+ru = "Сначала нарисуйте обычную рамку. Без луча блок должен выглядеть законченным."
+en = "Draw a plain border first. The block should look finished without the beam."
+
+[[practice]]
+ru = "Положите луч под содержимое, чтобы он был виден только в полоске рамки и не мешал тексту."
+en = "Put the beam under the content, so it shows only in the border strip and stays off the text."
+
+[[practice]]
+ru = "Ведите его по `offset-path` с постоянной скоростью (`linear`). С замедлением на каждом круге виден стык."
+en = "Move it along `offset-path` at a constant speed (`linear`). With easing you see the seam on every lap."
+
+[[practice]]
+ru = "Привяжите луч к делу: включайте, пока идёт работа, и гасите, когда она закончилась."
+en = "Tie the beam to a job: turn it on while work is going on and off when it ends."
+
+[[practice]]
+ru = "Если луч бежит сам дольше 5 секунд, дайте его остановить. При `prefers-reduced-motion` оставьте обычную рамку."
+en = "If it runs by itself for over 5 seconds, let people stop it. Under `prefers-reduced-motion` keep the plain border."
+
+[prompt]
+ru = "Добавь карточке border beam, пока идёт работа: луч бежит по рамке толщиной {width} px, круг за {time} s, linear, хвост тает до прозрачного. Сделай через offset-path, луч под содержимым. Закончилась работа — убери. При prefers-reduced-motion обычная рамка."
+en = "Add a border beam to the card while work is going on: the beam runs along a {width} px border, one lap in {time} s, linear, with a tail that fades to transparent. Use offset-path and keep the beam under the content. Remove it when the work ends. Plain border under prefers-reduced-motion."
+
+[[confused]]
+name = "focus ring"
+ru = "Неподвижная обводка элемента, выбранного с клавиатуры. Border beam её не заменяет."
+en = "A still outline around the element selected with the keyboard. A border beam does not replace it."
+
+[[confused]]
+name = "shimmer"
+ru = "Блик идёт по всей заглушке, а не по рамке."
+en = "The glare crosses the whole placeholder, not the border."
+
+[[confused]]
+name = "glow"
+ru = "Свечение вокруг всего блока. Никуда не бежит."
+en = "Light around the whole block. It does not travel."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="card-box" data-is="border">
+    <div class="edge"><span class="beam"></span></div>
+    <div class="inside"><b>[[Отчёт за неделю|Weekly report]]</b><span role="status">[[Можно начинать|Ready to start]]</span></div>
+    <span class="mark" data-is="beam"></span>
+  </div>
+  <button type="button" class="btn">[[Собрать отчёт|Build the report]]</button>
+</div>
+'''
+css = '''
+.card-box { position: relative; width: min(100%, 320px); margin: 0 auto; padding: var(--width); border-radius: 16px; }
+.edge { position: absolute; inset: 0; border-radius: 16px; background: #56617f; overflow: clip; }
+.inside { position: relative; display: grid; align-content: center; justify-items: center; gap: 4px; min-height: 120px; padding: 16px; border-radius: calc(16px - var(--width)); background: var(--ink); color: #fff; text-align: center; }
+b { font-size: 1.125rem; }
+.beam { position: absolute; top: 0; left: 0; width: 90px; aspect-ratio: 1; background: linear-gradient(to left, #fff, var(--point) 25%, transparent); offset-path: rect(0 auto auto 0 round 16px); offset-distance: 28%; offset-anchor: 100% 50%; }
+.mark { position: absolute; top: 0; left: calc(56% - 13px); width: 90px; height: 8px; pointer-events: none; }
+.btn { justify-self: center; margin-top: 8px; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const status = demo.querySelector("[role=status]");
+const beam = demo.querySelector(".beam");
+let time = 6, moving = null;
+const stop = () => { moving?.cancel(); moving = null; };
+const start = () => {
+  stop();
+  moving = beam.animate({ offsetDistance: ["28%", "128%"] }, { duration: time * 1000, iterations: Infinity });
+};
+button.addEventListener("click", () => {
+  if (kit.calm.matches) return kit.say(status, "Движение отключено в системе", "Motion is off in your system");
+  if (moving) {
+    stop();
+    kit.say(button, "Собрать отчёт", "Build the report");
+    kit.say(status, "Можно начинать", "Ready to start");
+  } else {
+    start();
+    kit.say(button, "Остановить", "Stop");
+    kit.say(status, "Собираю данные…", "Collecting data…");
+  }
+});
+return (knobs) => {
+  demo.style.setProperty("--width", knobs.width + "px");
+  if (time !== knobs.time) {
+    time = knobs.time;
+    if (moving) start();
+  }
+};
+'''

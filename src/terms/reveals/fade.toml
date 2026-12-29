@@ -1,0 +1,139 @@
+term = "Fade"
+level = "base"
+kind = "heuristic"
+aliases = ["fade in", "fade out", "opacity transition"]
+sources = [
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Элемент не выскакивает рывком, а проступает из прозрачного. Уходит так же: постепенно растворяется."
+en = "The element does not pop in. It goes from transparent to solid, and leaves by dissolving the same way."
+
+[search]
+ru = ["плавно появляется", "элемент растворяется", "проявляется из прозрачного", "исчезает не резко"]
+en = ["appears smoothly", "element dissolves", "goes from transparent to visible"]
+
+[[parts]]
+name = "element"
+side = "above"
+ru = "То, что появляется и исчезает. Место и размер не меняются, меняется только прозрачность."
+en = "What appears and disappears. Its place and size stay the same, only the transparency changes."
+
+[[parts]]
+name = "opacity"
+side = "below"
+ru = "Непрозрачность: 0% не видно совсем, 100% видно полностью. Между ними и проходит вся анимация."
+en = "How solid the element is: 0% is invisible, 100% is fully visible. The whole animation runs between them."
+pro = { ru = "Не забудьте, что при `opacity: 0` кнопка внутри всё ещё нажимается. В конце добавьте `visibility: hidden`.", en = "Remember that at `opacity: 0` a button inside still works. Add `visibility: hidden` at the end." }
+
+[[options]]
+name = "fade in"
+ru = "Появление: `opacity` от 0 до 1."
+en = "Appearing: `opacity` from 0 to 1."
+
+[[options]]
+name = "fade out"
+ru = "Исчезновение: `opacity` от 1 до 0. Обычно чуть быстрее появления."
+en = "Leaving: `opacity` from 1 to 0. Usually a little faster than appearing."
+
+[[options]]
+name = "fade + scale"
+ru = "Вместе с лёгким ростом. Так часто открываются окна и меню."
+en = "Together with slight growth. Dialogs and menus often open this way."
+
+[[options]]
+name = "fade + slide"
+ru = "Вместе с небольшим сдвигом. Видно, с какой стороны пришёл элемент."
+en = "Together with a small shift. It shows which side the element came from."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 200
+min = 0
+max = 1000
+step = 50
+good = [150, 250]
+
+[tip]
+ru = "Проявляйте за 150–250 ms с ease-out, прячьте чуть быстрее. То, что открывают сто раз в день, показывайте сразу."
+en = "Fade in over 150–250 ms with ease-out and hide a little faster. Show things people open a hundred times a day at once."
+
+[[practice]]
+ru = "Задайте начальную прозрачность через `@starting-style`: без неё только что показанный элемент появится рывком."
+en = "Set the starting transparency in `@starting-style`: without it a newly shown element snaps into view."
+
+[[practice]]
+ru = "Проявляйте за 150–250 ms с ease-out: движение начинается сразу и мягко заканчивается."
+en = "Fade in over 150–250 ms with ease-out: it starts at once and settles softly."
+
+[[practice]]
+ru = "Если прячете через `display: none`, добавьте `allow-discrete`. Иначе элемент пропадёт раньше, чем растворится."
+en = "If you hide it with `display: none`, add `allow-discrete`. Otherwise it is gone before it can dissolve."
+
+[[practice]]
+ru = "Уберите спрятанное и от клавиатуры: `visibility: hidden` в конце. `opacity: 0` прячет только от глаз."
+en = "Hide it from the keyboard too: `visibility: hidden` at the end. `opacity: 0` hides it only from the eye."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` fade можно оставить: ничего не сдвигается. Им и заменяют сдвиг и рост."
+en = "Keep the fade under `prefers-reduced-motion`: nothing shifts. It is a common stand-in for slides and growth."
+
+[prompt]
+ru = "Показывай сообщение через fade: opacity от 0 до 1 за {duration} ms, ease-out. Прячь чуть быстрее, в конце ставь visibility: hidden. Анимацию можно прервать на середине."
+en = "Show the message with a fade: opacity from 0 to 1 in {duration} ms, ease-out. Hide it a little faster and end with visibility: hidden. The animation can be interrupted halfway."
+
+[[confused]]
+name = "crossfade"
+ru = "Два fade сразу: старое растворяется, а новое проступает на том же месте."
+en = "Two fades at once: the old one dissolves while the new one appears in the same place."
+
+[[confused]]
+name = "scale in"
+ru = "Кроме прозрачности меняется и размер."
+en = "The size changes too, not only the transparency."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel col">
+    <span class="line"></span><span class="line short"></span>
+    <div class="saved" data-is="element"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text">[[Файл сохранён|File saved]]</span></div>
+  </div>
+  <button type="button" class="btn">[[Спрятать|Hide]]</button>
+  <div class="strip" data-is="opacity">
+    <span><i style="opacity: 0"></i>0%</span><span><i style="opacity: 0.25"></i>25%</span><span><i style="opacity: 0.5"></i>50%</span><span><i style="opacity: 0.75"></i>75%</span><span><i></i>100%</span>
+  </div>
+</div>
+'''
+css = '''
+.panel { width: min(100%, 320px); margin: 0 auto; }
+.short { width: 60%; }
+.saved { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 8px; border-radius: 10px; background: var(--visual); color: #fff; font-weight: 600; }
+.btn { justify-self: center; min-width: 120px; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: min(100%, 320px); margin: 8px auto 0; font-size: 0.875rem; text-align: center; }
+.strip span { overflow: hidden; border-radius: 6px; background: #fff; color: var(--ink); }
+.strip i { display: block; height: 24px; background: var(--visual); }
+'''
+js = '''
+const saved = demo.querySelector(".saved");
+const button = demo.querySelector("button");
+let set;
+let shown = true;
+button.addEventListener("click", () => {
+  const from = getComputedStyle(saved).opacity;
+  shown = !shown;
+  for (const running of saved.getAnimations()) running.cancel();
+  saved.style.opacity = Number(shown);
+  saved.ariaHidden = String(!shown);
+  saved.animate({ opacity: [from, Number(shown)] }, { duration: set.duration * (shown ? 1 : 0.8), easing: "ease-out" });
+  kit.say(button, shown ? "Спрятать" : "Показать", shown ? "Hide" : "Show");
+});
+return (knobs) => { set = knobs; };
+'''

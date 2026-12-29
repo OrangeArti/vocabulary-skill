@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://mui.com/material-ui/react-badge/",
   "https://getbootstrap.com/docs/5.3/components/badge/",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -67,6 +68,10 @@ id = "max"
 ru = "Предел"
 en = "Limit"
 choices = ["99", "9"]
+
+[tip]
+ru = "Меняющемуся числу дайте `font-variant-numeric: tabular-nums`, чтобы метка не дёргалась при каждом обновлении."
+en = "Give a changing number `font-variant-numeric: tabular-nums` so the badge does not twitch on every update."
 
 [prompt]
 ru = "Добавь badge на иконку уведомлений: число непрочитанных в правом верхнем углу. Больше {max} показывай как {max}+, при нуле прячь. Число добавь и в доступное имя кнопки. Проверь вид при {count}."

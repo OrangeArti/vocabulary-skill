@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
   "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
   "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+  "https://www.w3.org/WAI/WCAG22/Techniques/css/C40",
 ]
 
 [what]
@@ -74,6 +75,10 @@ unit = "px"
 value = 4
 min = 0
 max = 8
+
+[tip]
+ru = "Если кнопки стоят на светлом и тёмном, делайте обводку двухцветной: светлая и тёмная полоса, хоть одна будет видна."
+en = "If controls sit on both light and dark areas, use a two-color ring, one light and one dark line, so one always shows."
 
 [prompt]
 ru = "Добавь всем кнопкам, ссылкам и полям focus ring через :focus-visible: outline {width} px цвета акцента, outline-offset {offset} px. Не убирай outline без замены. Проверь порядок обхода клавишей Tab."

@@ -5,6 +5,8 @@ aliases = ["call to action", "CTA button"]
 sources = [
   "https://www.nngroup.com/articles/get-started/",
   "https://design-system.service.gov.uk/components/button/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -25,6 +27,7 @@ en = "The main action. The most visible button in the section, best kept to one.
 name = "secondary CTA"
 ru = "Запасное действие для тех, кто ещё не решил. Выглядит спокойнее."
 en = "A backup action for people who have not decided yet. It looks quieter."
+pro = { ru = "Наведение оформляйте внутри `@media (hover: hover)`, иначе на телефоне оно «залипает» после тапа.", en = "Put hover styles inside `@media (hover: hover)`, or they stick after a tap on a phone." }
 
 [[parts]]
 name = "microcopy"
@@ -72,6 +75,10 @@ id = "second"
 ru = "Вид secondary"
 en = "Secondary look"
 choices = ["outline", "text", "filled"]
+
+[tip]
+ru = "Одно главное действие на экран. При нажатии кнопку часто чуть уменьшают, `scale(0.97)`, чтобы она ответила сразу."
+en = "One main action per screen. Buttons often shrink slightly on press, `scale(0.97)`, so they answer at once."
 
 [prompt]
 ru = "Поставь в блок один primary CTA высотой {height} px с заливкой цветом акцента и рядом secondary CTA в виде {second}. На кнопках напиши, что произойдёт после нажатия. Под ними строка microcopy."

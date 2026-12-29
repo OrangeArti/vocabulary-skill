@@ -1,0 +1,158 @@
+term = "Template chrome"
+level = "base"
+kind = "trend"
+aliases = ["decorative labels", "eyebrow on everything", "side-stripe cards"]
+sources = [
+  "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+  "https://gigazine.net/gsc_news/en/20260423-design-slop/",
+  "https://practicaltypography.com/all-caps.html",
+]
+
+[what]
+ru = "Мелкие украшения, которые кочуют с сайта на сайт: ярлычки, номера, цветные полоски. Выглядят солидно, но ничего не сообщают."
+en = "Small decorations that travel from site to site: labels, numbers, colored stripes. They look serious but tell you nothing."
+
+[search]
+ru = ["надпись капсом над заголовком", "номера 01 02 03 на сайте", "цветная полоска слева у карточки", "плашка над заголовком", "лишние украшения на странице"]
+en = ["small caps label above heading", "01 02 03 numbers on site", "colored line on card edge", "pill above the title", "useless badges and labels"]
+
+[[parts]]
+name = "stripe"
+side = "above"
+ru = "Цветная полоса у края. Полезна, когда отмечает состояние, например предупреждение."
+en = "A colored stripe at the edge. Useful when it marks a status such as a warning."
+
+[[parts]]
+name = "eyebrow"
+side = "above"
+ru = "Надпись капсом над заголовком. Часто повторяет то, что заголовок и так говорит."
+en = "An all-caps line above a heading. It often repeats what the heading already says."
+
+[[parts]]
+name = "pill badge"
+side = "above"
+ru = "Овальная плашка над первым заголовком: «Новинка», «Теперь с ИИ»."
+en = "A rounded pill above the main heading: “New”, “Now with AI”."
+
+[[parts]]
+name = "numbers"
+side = "below"
+ru = "01, 02, 03 у пунктов. Нужны, только если порядок важен."
+en = "01, 02, 03 next to items. Needed only when the order matters."
+
+[[options]]
+name = "how common"
+ru = "Из 500 проектов с Show HN: полоса у 13%, капс у 10,5%, плашка у 4,7%. Это частота, а не доказательство, что сайт делал ИИ."
+en = "Of 500 Show HN projects: stripe 13%, all caps 10.5%, pill 4.7%. That is frequency, not proof that AI made the site."
+
+[[options]]
+name = "arrow links"
+ru = "Стрелка после каждой ссылки. Если она везде, она ничего не выделяет."
+en = "An arrow after every link. When it is everywhere, it points out nothing."
+
+[[options]]
+name = "all caps"
+ru = "Капс читается труднее. Типограф Баттерик советует держать его короче одной строки."
+en = "All caps are harder to read. Typographer Butterick keeps them under one line."
+
+[[options]]
+name = "when to keep"
+ru = "Рубрика в журнале, шаги рецепта, статус рейса: метка сообщает новое."
+en = "A magazine section, recipe steps, a flight status: the label adds information."
+
+[tip]
+ru = "Закройте украшение пальцем. Читатель ничего не потерял — удаляйте. Номера оставляйте только шагам, полосу только статусу."
+en = "Cover the decoration with a finger. If the reader loses nothing, delete it. Keep numbers for steps and stripes for status."
+
+[[practice]]
+ru = "Обведите на снимке страницы все ярлычки, номера, полоски и стрелки."
+en = "On a screenshot, circle every label, number, stripe and arrow."
+
+[[practice]]
+ru = "Напишите рядом с каждым, что оно сообщает."
+en = "Next to each, write what it tells the reader."
+
+[[practice]]
+ru = "Удалите те, где написать нечего."
+en = "Delete those where you have nothing to write."
+
+[[practice]]
+ru = "Проверьте, что заголовки и отступы держат порядок без них."
+en = "Check that headings and spacing keep the order without them."
+
+[prompt]
+ru = "Убери украшения, которые ничего не сообщают: капс над каждым заголовком, плашку над первым экраном, номера 01/02/03 у пунктов без порядка, стрелки у всех ссылок. Цветную полосу слева оставь только предупреждению об объезде. Порядок держи размером заголовков и отступами."
+en = "Remove decorations that carry no information: all-caps labels above every heading, the pill above the hero, 01/02/03 on items without an order, arrows on every link. Keep the colored left stripe only for the detour warning. Hold the structure with heading sizes and spacing."
+
+[[confused]]
+name = "progress steps"
+ru = "Там номера нужны: шаги идут строго друг за другом."
+en = "There the numbers are needed: steps follow one another."
+
+[[confused]]
+name = "inline alert"
+ru = "Полоса у сообщения показывает его важность, это не украшение."
+en = "The stripe on a message shows how serious it is, so it is not decoration."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="notice">
+  <div class="labels">
+    <button type="button" class="deco brow" value="brow" data-is="eyebrow">[[О МАРШРУТЕ|THE ROUTE]]</button>
+    <button type="button" class="deco pill" value="pill" data-is="pill badge">[[Новинка|New]]</button>
+  </div>
+  <p class="route">[[Ночной автобус 7|Night bus 7]]</p>
+  <button type="button" class="alert" value="alert"><i data-is="stripe"></i>[[Мост закрыт, едем в объезд|Bridge closed, detour]]</button>
+  <div class="perks">
+    <button type="button" class="deco num" value="num" data-is="numbers">01<br>02<br>03</button>
+    <ul><li>[[Каждые 25 минут|Every 25 minutes]]</li><li>[[Можно с велосипедом|Bikes welcome]]</li><li>[[Оплата картой|Pay by card]]</li></ul>
+  </div>
+</div>
+<div class="after">
+  <p class="result" role="status">[[Нажмите на любое украшение|Press any decoration]]</p>
+  <button type="button" class="all">[[Убрать лишнее|Remove extras]]</button>
+</div>
+'''
+css = '''
+.notice { container-type: inline-size; display: grid; gap: 4px; padding: 8px 0 10px; background: #14213d; color: #fff; }
+.labels { display: flex; justify-content: space-between; align-items: center; min-height: 28px; padding: 0 14px; }
+.labels:not(:has(.deco:not([hidden]))) { display: none; }
+.deco { min-height: 28px; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.brow { color: #ffb3a7; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; }
+.pill { margin-left: auto; padding: 0 12px; border-radius: 99px; background: #4338ca; font-size: 0.8125rem; font-weight: 600; }
+.route { padding: 0 14px; font-size: clamp(1.25rem, 8cqi, 2.25rem); font-weight: 800; line-height: 1.15; }
+.alert { position: relative; min-height: 36px; padding: 4px 14px; border: 0; background: #33405f; color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: left; }
+.alert i { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: #ffd23f; }
+.perks { display: flex; gap: 12px; padding: 0 14px; font-size: 0.9375rem; line-height: 22px; }
+.num { min-width: 24px; color: #ffb3a7; font-weight: 700; line-height: 22px; font-variant-numeric: tabular-nums; }
+.deco:hover, .alert:hover { outline: 2px dashed #ffd23f; outline-offset: 1px; }
+.notice :focus-visible { outline-color: #ffd23f; }
+.after { display: grid; gap: 6px; margin: 8px 0 0 48px; }
+.result { min-height: 2.6em; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.all { justify-self: start; min-height: 36px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 600; }
+'''
+js = '''
+const extras = [...demo.querySelectorAll(".deco")], result = demo.querySelector(".result"), all = demo.querySelector(".all");
+const WHY = {
+  brow: ["Ничего не потеряли: заголовок говорит то же", "Nothing lost: the heading says the same"],
+  pill: ["Ничего не потеряли: слово ничего не объясняло", "Nothing lost: the word explained nothing"],
+  num: ["Ничего не потеряли: порядок здесь не важен", "Nothing lost: the order does not matter"],
+  alert: ["Оставляем: полоса отмечает предупреждение", "Keep it: the stripe marks a warning"],
+};
+const left = () => extras.filter((extra) => !extra.hidden);
+const label = () => kit.say(all, ...(left().length ? ["Убрать лишнее", "Remove extras"] : ["Вернуть как было", "Put them back"]));
+for (const extra of extras) extra.addEventListener("click", () => {
+  extra.hidden = true;
+  kit.say(result, ...WHY[extra.value]);
+  label();
+  (left()[0] ?? all).focus();
+});
+demo.querySelector(".alert").addEventListener("click", () => kit.say(result, ...WHY.alert));
+all.addEventListener("click", () => {
+  const clean = left().length > 0;
+  for (const extra of extras) extra.hidden = clean;
+  kit.say(result, ...(clean ? ["Осталось то, что сообщает новое", "Only what informs is left"] : ["Нажмите на любое украшение", "Press any decoration"]));
+  label();
+});
+'''

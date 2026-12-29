@@ -1,0 +1,182 @@
+term = "Autosave"
+level = "base"
+kind = "heuristic"
+aliases = ["automatic saving", "auto-save"]
+sources = [
+  "https://primer.style/product/ui-patterns/saving/",
+]
+
+[what]
+ru = "Правки сохраняются сами, без кнопки. Человек видит, что уже записано, а что ещё нет."
+en = "Changes save themselves, with no Save button. The person can see what is stored and what is not yet."
+
+[search]
+ru = ["сохраняется само", "автосохранение", "без кнопки сохранить", "не потерять текст", "черновик сохраняется"]
+en = ["saves by itself", "no save button", "do not lose my text", "draft saved automatically"]
+
+[[parts]]
+name = "status"
+side = "above"
+ru = "Состояние всего документа: сохраняем, сохранено, не получилось."
+en = "The state of the whole document: saving, saved, failed."
+pro = { ru = "Одно на документ. Зелёная галочка у отдельного поля читается как «заполнено верно».", en = "One per document. A green tick on a single field reads as “filled in correctly”." }
+
+[[parts]]
+name = "draft"
+ru = "Текст, который правит человек. При сбое он остаётся на месте."
+en = "The text being edited. It stays in place when saving fails."
+
+[[parts]]
+name = "saved copy"
+side = "below"
+ru = "То, что уже записано на сервере. Переживёт закрытую вкладку."
+en = "What the server already holds. It survives a closed tab."
+
+[[options]]
+name = "pause"
+ru = "Сколько ждать после последней буквы. Меньше пауза — чаще запросы. Этот приём называют debounce."
+en = "How long to wait after the last letter. A shorter pause means more requests. Also known as debounce."
+
+[[options]]
+name = "at once"
+ru = "Без паузы: для переключателей и галочек."
+en = "With no pause: for switches and checkboxes."
+
+[[options]]
+name = "explicit save"
+ru = "Кнопка «Сохранить». Нужна в формах: заказ, оплата, доступы."
+en = "A Save button. Right for forms: an order, a payment, access rights."
+
+[[options]]
+name = "retry"
+ru = "Повтор после сбоя: сам, когда вернулась сеть, и кнопкой."
+en = "Another try after a failure: by itself when the network is back, and with a button."
+
+[[options]]
+name = "version history"
+ru = "Прошлые версии. Без кнопки «Сохранить» только они спасают от случайной правки."
+en = "Earlier versions. With no Save button they are the way back from an accidental edit."
+
+[[knobs]]
+id = "pause"
+ru = "Пауза"
+en = "Pause"
+unit = "ms"
+value = 1000
+min = 200
+max = 3000
+step = 100
+
+[tip]
+ru = "Не ставьте автосохранение и кнопку «Сохранить» в одну форму: человек не поймёт, что уже записано. Выберите что-то одно."
+en = "Do not mix autosave and a Save button in one form: people cannot tell what is already stored. Pick one of the two."
+
+[[practice]]
+ru = "Решите, где это уместно: документы, заметки и переключатели — да, оплата и заказ — нет."
+en = "Decide where it fits: documents, notes and switches yes, payments and orders no."
+
+[[practice]]
+ru = "Сохраняйте после паузы в наборе, а не на каждой букве."
+en = "Save after a pause in typing, not on every letter."
+
+[[practice]]
+ru = "Показывайте одно состояние на весь документ, всегда в одном месте."
+en = "Show one state for the whole document, always in the same place."
+
+[[practice]]
+ru = "При сбое оставьте текст на месте, скажите об этом и повторите попытку."
+en = "On failure keep the text in place, say so and try again."
+
+[[practice]]
+ru = "Предупредите, если человек закрывает вкладку с несохранённым."
+en = "Warn the person if they close the tab with unsaved changes."
+
+[prompt]
+ru = "Сделай autosave для редактора рецепта: сохраняй через {pause} ms после последней правки. Одно состояние на документ: «Сохраняем», «Сохранено», «Не сохранилось» и кнопка «Повторить». При сбое текст остаётся на месте, попытка повторяется, когда вернулась сеть. Кнопки «Сохранить» нет. Старый ответ не должен затереть новую правку."
+en = "Add autosave to the recipe editor: save {pause} ms after the last edit. One state for the document: “Saving”, “Saved”, “Not saved” with a Retry button. On failure the text stays in place and the save is retried when the network returns. No Save button. An old response must not overwrite a newer edit."
+
+[[confused]]
+name = "optimistic update"
+ru = "Показывает итог до ответа сервера. Autosave решает, когда вообще отправлять."
+en = "Shows the result before the server replies. Autosave decides when to send at all."
+
+[[confused]]
+name = "undo"
+ru = "Возвращает назад. Autosave только записывает, в том числе и ошибки."
+en = "Takes you back. Autosave only records, mistakes included."
+
+[demo]
+html = '''
+<div class="recipe">
+  <div class="bar"><b>[[Ржаной хлеб|Rye bread]]</b><span class="state" role="status" data-is="status">[[Сохранено|Saved]]</span></div>
+  <label class="hidden" for="autosave-text">[[Рецепт|Recipe]]</label>
+  <textarea id="autosave-text" rows="3" spellcheck="false" data-is="draft"></textarea>
+</div>
+<div class="row acts">
+  <button type="button" class="btn ghost add">[[Дописать|Add a step]]</button>
+  <button type="button" class="btn ghost net4" aria-pressed="false">[[Отключить сеть|Go offline]]</button>
+</div>
+<div class="copy4" data-is="saved copy"><small>[[На сервере|On the server]]</small><p></p></div>
+'''
+css = '''
+.recipe { overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 12px; border-bottom: 1px solid #d9dfeb; }
+.state { font-size: 0.875rem; font-weight: 600; color: var(--muted); text-align: end; }
+.state.saved { color: #1b6e3c; }
+.state.failed { color: #b3261e; }
+textarea { display: block; width: 100%; height: 76px; padding: 8px 12px; border: 0; background: #fffbe9; line-height: 1.35; resize: none; }
+textarea:focus-visible { outline-offset: -3px; box-shadow: none; }
+.acts { flex-wrap: nowrap; margin: 8px 0; }
+.acts .btn { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 0.9375rem; }
+.acts .off { border-color: #b3261e; background: #b3261e; color: #fff; }
+.copy4 { padding: 6px 12px 8px; border: 2px dashed rgb(255 255 255 / 0.7); border-radius: 12px; }
+.copy4 small { font-size: 0.8125rem; font-weight: 700; }
+.copy4 p { height: 40px; overflow: hidden; font-size: 0.875rem; line-height: 20px; }
+textarea:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const text = demo.querySelector("textarea"), state = demo.querySelector(".state"), copy = demo.querySelector(".copy4 p");
+const add = demo.querySelector(".add"), net = demo.querySelector(".net4");
+const START = { ru: "Смешать муку и закваску.", en: "Mix the flour and starter." };
+const STEPS = { ru: [" Накрыть на ночь.", " Добавить соль.", " Печь 40 минут."], en: [" Cover overnight.", " Add salt.", " Bake for 40 minutes."] };
+const lang = () => document.documentElement.lang === "en" ? "en" : "ru";
+let pause = 1000, timer, online = true, saved, step = 0, own = false;
+const mood = (name, ru, en) => { state.className = "state " + name; kit.say(state, ru, en); };
+const keep = () => { saved = text.value; copy.textContent = saved; copy.scrollTop = copy.scrollHeight; };
+async function save() {
+  clearTimeout(timer);
+  if (text.value === saved) return mood("saved", "Сохранено", "Saved");
+  mood("", "Сохраняем…", "Saving…");
+  const sent = text.value;
+  await kit.wait(500);
+  if (sent !== text.value) return;
+  if (!online) return mood("failed", "Не сохранено", "Not saved");
+  keep();
+  mood("saved", "Сохранено", "Saved");
+}
+function changed() {
+  own = true;
+  clearTimeout(timer);
+  mood("", "Есть правки", "Edited");
+  timer = setTimeout(save, pause);
+}
+function begin() { if (!own) { text.value = START[lang()]; keep(); } }
+text.addEventListener("input", changed);
+add.addEventListener("click", () => {
+  if (step === 3) { step = 0; text.value = START[lang()]; }
+  else text.value += STEPS[lang()][step++];
+  text.scrollTop = text.scrollHeight;
+  changed();
+});
+net.addEventListener("click", () => {
+  online = !online;
+  net.ariaPressed = !online;
+  net.classList.toggle("off", !online);
+  kit.say(net, ...(online ? ["Отключить сеть", "Go offline"] : ["Вернуть сеть", "Go online"]));
+  if (online && text.value !== saved) save();
+});
+new MutationObserver(begin).observe(document.documentElement, { attributeFilter: ["lang"] });
+begin();
+mood("saved", "Сохранено", "Saved");
+return (knobs) => { pause = Number(knobs.pause); };
+'''

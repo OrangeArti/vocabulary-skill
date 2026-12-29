@@ -5,6 +5,7 @@ aliases = ["background blur", "backdrop blur", "frosted glass"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -64,6 +65,10 @@ value = 35
 min = 0
 max = 100
 step = 5
+
+[tip]
+ru = "Не увлекайтесь радиусом и площадью: большое размытие может тормозить. Проверяйте на слабом телефоне."
+en = "Go easy on radius and area: a large blur can be slow. Check it on a modest phone."
 
 [prompt]
 ru = "Сделай шапку как матовое стекло: backdrop-filter: blur({radius}px), белый фон с непрозрачностью {fill}%, тонкая светлая рамка. Текст поверх должен читаться на любом фоне, контраст не ниже 4.5:1."

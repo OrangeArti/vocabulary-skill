@@ -58,6 +58,26 @@ min = 200
 max = 3000
 step = 100
 
+[tip]
+ru = "Сначала замерьте: кешировать обычно есть смысл от 1 ms на расчёт. Мерьте в боевой сборке и с замедленным процессором."
+en = "Measure first: caching usually pays off from about 1 ms per calculation. Measure a production build with the CPU throttled."
+
+[[practice]]
+ru = "Замерьте расчёт через `console.time` и `console.timeEnd`."
+en = "Time the calculation with `console.time` and `console.timeEnd`."
+
+[[practice]]
+ru = "Включите замедление процессора в DevTools и соберите боевую версию."
+en = "Turn on CPU throttling in DevTools and use a production build."
+
+[[practice]]
+ru = "Добавьте `useMemo`, только если расчёт занимает 1 ms и больше."
+en = "Add `useMemo` only if the calculation takes 1 ms or more."
+
+[[practice]]
+ru = "Замерьте снова и уберите кеш, если разницы нет."
+en = "Measure again and remove the cache if nothing changed."
+
 [prompt]
 ru = "Фильтрация таблицы занимает {time} ms и повторяется при каждой перерисовке. Запомни результат через useMemo с зависимостями rows и filter. Замерь время до и после."
 en = "Filtering the table takes {time} ms and runs on every redraw. Memoize the result with useMemo that depends on rows and filter. Measure the time before and after."

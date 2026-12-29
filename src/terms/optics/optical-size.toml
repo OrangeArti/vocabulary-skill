@@ -55,6 +55,10 @@ value = 113
 min = 100
 max = 125
 
+[tip]
+ru = "Сравнивайте иконки все в один ряд и слегка прищурившись: та, что выпирает или теряется, и требует поправки."
+en = "Line all the icons up and squint a little: the one that sticks out or fades away is the one to adjust."
+
 [prompt]
 ru = "Иконки в ряду выглядят разными по размеру. Оставь всем рамку 24 × 24, а круглые рисунки увеличь до {scale}% от стороны квадратных, чтобы они казались одинаковыми."
 en = "The icons in the row look uneven. Keep the 24 × 24 frame for all of them and scale round drawings to {scale}% of the side of the square ones so they look equal."

@@ -5,6 +5,7 @@ aliases = ["database migration", "schema migration"]
 sources = [
   "https://guides.rubyonrails.org/active_record_migrations.html",
   "https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/mental-model",
+  "https://martinfowler.com/bliki/ParallelChange.html",
 ]
 
 [what]
@@ -49,6 +50,30 @@ en = "The file exists but has not been applied to this database yet."
 name = "backfill"
 ru = "Заполнение нового столбца для старых строк."
 en = "Filling a new column for the old rows."
+
+[tip]
+ru = "Опасную правку делайте в два выпуска: сначала добавьте новое рядом со старым, а старое удаляйте, когда его никто не читает."
+en = "Split a risky change across releases: first add the new thing beside the old, and remove the old once nothing reads it."
+
+[[practice]]
+ru = "Добавьте новый столбец, старый не трогайте."
+en = "Add the new column and leave the old one."
+
+[[practice]]
+ru = "Научите код писать в оба столбца."
+en = "Make the code write to both columns."
+
+[[practice]]
+ru = "Перенесите старые значения частями."
+en = "Copy old values over in batches."
+
+[[practice]]
+ru = "Переключите чтение на новый столбец."
+en = "Switch reads to the new column."
+
+[[practice]]
+ru = "Удалите старый столбец отдельной migration."
+en = "Drop the old column in a separate migration."
 
 [prompt]
 ru = "Добавь столбец `phone` в `users` новой migration, уже применённые файлы не меняй. Столбец сделай nullable, чтобы не сломать старые строки. Напиши down и проверь откат на копии базы."

@@ -1,0 +1,175 @@
+term = "Text in image"
+level = "base"
+kind = "heuristic"
+aliases = ["text rendering", "lettering in images"]
+sources = [
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+  "https://developers.openai.com/api/docs/guides/image-generation",
+  "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide",
+  "https://docs.bfl.ai/guides/prompting_guide_flux2.md",
+]
+
+[what]
+ru = "Надпись, которую генератор рисует внутри картинки: вывеска, этикетка, заголовок афиши. Чем длиннее текст, тем выше риск ошибок."
+en = "Words the generator draws inside the picture: a sign, a label, a poster headline. The longer the text, the higher the risk of errors."
+
+[search]
+ru = ["нейросеть пишет буквы с ошибками", "надпись на картинке", "каша из букв на афише", "как добавить текст в генерацию"]
+en = ["AI misspells words in images", "add a sign to a generated picture", "garbled letters on a poster"]
+
+[[parts]]
+name = "exact words"
+side = "above"
+ru = "Точные слова надписи. В запросе их берут в кавычки."
+en = "The exact wording. In the prompt it goes in quotes."
+pro = { ru = "Редкое имя продиктуйте по буквам, а потом сверьте каждую букву в результате.", en = "Spell a rare name letter by letter, then check every letter in the result." }
+
+[[parts]]
+name = "placement"
+side = "above"
+ru = "Где стоит надпись: слева вверху, на вывеске, на этикетке."
+en = "Where the words sit: top left, on the sign, on the label."
+
+[[parts]]
+name = "stray text"
+side = "below"
+ru = "Лишние буквы, которых никто не просил. Помогает просьба «без другого текста»."
+en = "Extra letters nobody asked for. Asking for “no other text” helps."
+
+[[options]]
+name = "drawn text"
+ru = "Буквы — часть рисунка: неон, мел, вышивка. Править и переводить нельзя."
+en = "Letters are part of the drawing: neon, chalk, stitching. Cannot be edited or translated."
+
+[[options]]
+name = "text layer"
+ru = "Картинка с пустым местом, а слова поверх в HTML или редакторе. Без ошибок, читает скринридер."
+en = "A picture with empty space and the words on top in HTML or an editor. No errors, and a screen reader can read it."
+
+[[options]]
+name = "25 characters"
+ru = "Предел на одну надпись, который Google советовал для Imagen 3."
+en = "The limit per text that Google advised for Imagen 3."
+
+[[options]]
+name = "3 phrases"
+ru = "Больше трёх отдельных надписей там же советуют не просить."
+en = "The same guide advises against asking for more than three separate phrases."
+
+[[knobs]]
+id = "chars"
+ru = "Знаков в надписи"
+en = "Characters"
+value = 25
+min = 5
+max = 62
+good = [5, 25]
+
+[tip]
+ru = "Надпись до 25 знаков берите в кавычки: «…» и «без другого текста». Всё длиннее ставьте живым текстом поверх картинки."
+en = "Keep it to 25 characters, in quotes, plus “no other text”. Set anything longer as real text on top of the picture."
+
+[[practice]]
+ru = "Решите, должна ли надпись быть частью рисунка. Дату, цену и кнопку ставьте живым текстом."
+en = "Decide whether the words must be part of the drawing. Set dates, prices and buttons as real text."
+
+[[practice]]
+ru = "Напишите точные слова в кавычках, место и вид букв."
+en = "Write the exact words in quotes, their place and the style of the letters."
+
+[[practice]]
+ru = "Добавьте: «надпись один раз, без другого текста»."
+en = "Add: “the text appears once, no other text”."
+
+[[practice]]
+ru = "Прочитайте результат по буквам, даже если он выглядит верным."
+en = "Read the result letter by letter, even if it looks right."
+
+[prompt]
+ru = "Сделай афишу катка на первый экран. Картинку возьми без букв, со спокойным местом слева вверху, а заголовок поставь поверх живым текстом в h1, до {chars} знаков, белым по тёмному с контрастом не ниже 4.5:1. Текст должен выделяться, переводиться и не налезать на рисунок от 320 px."
+en = "Build an ice rink poster for the first screen. Use a picture without letters and with a calm area at the top left, and set the headline on top as real text in an h1, up to {chars} characters, white on dark with contrast of at least 4.5:1. The text must be selectable, translatable and clear of the drawing from 320 px up."
+
+[image]
+ru = "Афиша катка в ночном парке, плоская графика, тёмно-синий, белый и красный. Справа крупный красный конёк, на льду белые следы лезвий, над деревьями гирлянда. Слева вверху надпись «Каток открыт до полуночи», один раз, жирный гротеск, белый. Без другого текста."
+en = "A poster for an ice rink in a night park, flat graphics in dark blue, white and red. A large red skate on the right, white blade tracks on the ice, a string of lights above the trees. At the top left the words “Rink open until midnight”, once, in a bold white sans-serif. No other text."
+
+[[confused]]
+name = "alt text"
+ru = "Описание картинки для тех, кто её не видит. Его нет на самой картинке."
+en = "A description for people who cannot see the picture. It is not in the picture itself."
+
+[[confused]]
+name = "copy space"
+ru = "Пустое место, которое оставляют под текст. Сам текст ставят потом."
+en = "Empty room left for text. The text itself comes later."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="poster" data-mode="drawn">
+  <svg viewBox="0 0 320 200" role="img" aria-label="Ice rink poster">
+    <rect width="320" height="200" fill="#12264a"/><circle cx="288" cy="22" r="12" fill="#fdf3d0"/><circle cx="282" cy="18" r="11" fill="#12264a"/>
+    <path d="M0 132V96l12-26 12 26 14-34 14 34 10-22 12 24 16-40 16 40 12-22 10 22 14-32 14 32 12-24 12 24 16-38 14 38 14-28 12 28 14-34 14 34 12-22 12 22 16-34 14 34v36z" fill="#0b1a35"/>
+    <path d="M0 84q50 26 104 6t108 2 108-10" fill="none" stroke="#47618f" stroke-width="1.500"/>
+    <g fill="#ffd257"><circle cx="16" cy="92" r="3"/><circle cx="44" cy="99" r="3"/><circle cx="74" cy="98" r="3"/><circle cx="104" cy="90" r="3"/><circle cx="134" cy="85" r="3"/><circle cx="166" cy="87" r="3"/><circle cx="196" cy="91" r="3"/></g>
+    <path d="M0 130h320v70H0z" fill="#dcebf5"/><path d="M0 130h320v5H0z" fill="#fff"/>
+    <path d="M-4 184q70-44 130-20t96-4M20 200q30-50 96-46t70 34M4 148q60 10 110 0" fill="none" stroke="#9dbdd6" stroke-width="2.200" stroke-linecap="round"/>
+    <g transform="translate(196 62) rotate(-6)"><path d="M14 104h96q10 0 12-10" fill="none" stroke="#5a6f86" stroke-width="5" stroke-linecap="round"/><path d="M30 86v16M84 86v16" stroke="#5a6f86" stroke-width="6"/><path d="M18 0h44l4 38q4 14 26 18q18 4 18 22v8H18q-6-40 0-86z" fill="#d42a3a"/><path d="M14-6h52v13H14z" fill="#fff"/><path d="M16 78h94v9H17z" fill="#7d1220"/><path d="M50 16h16M51 26h16M53 36h16M57 46h16" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M26 12q-3 30 0 60" fill="none" stroke="#f0707b" stroke-width="4" stroke-linecap="round"/></g>
+  </svg>
+  <i class="place" data-is="placement"></i>
+  <p class="words"><span data-is="exact words"><span class="ru" lang="ru"></span><span class="en" lang="en"></span></span></p>
+  <p class="small" data-is="stray text"></p>
+</div>
+<div class="ways" role="group" aria-label="How the words are made">
+  <button type="button" value="drawn" aria-pressed="true">[[Рисует генератор|Generator draws it]]</button>
+  <button type="button" value="layer" aria-pressed="false">[[Текст поверх|Text on top]]</button>
+</div>
+'''
+css = '''
+.poster { position: relative; container-type: inline-size; overflow: hidden; border-radius: 10px; background: #12264a; color: #fff; }
+svg { display: block; width: 100%; }
+.place { position: absolute; left: 3%; top: 4%; width: 61%; height: 50%; border: 1.500px dashed rgb(255 255 255 / 0.55); border-radius: 4px; }
+.words { position: absolute; left: 6%; top: 7%; width: 58%; margin: 0; font-size: 7.800cqi; font-weight: 900; line-height: 1.04; letter-spacing: -0.01em; text-shadow: 0 0 4px #12264a, 0 0 2px #12264a; }
+.words.long { font-size: 5.800cqi; }
+.words b { display: inline-block; font-weight: inherit; }
+.words .word { display: inline-block; margin-right: 0.26em; }
+.small { position: absolute; left: 50%; bottom: 5%; margin: 0; white-space: nowrap; translate: -50%; color: #12264a; font-size: max(4cqi, 0.75rem); font-weight: 800; line-height: 1.2; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+.ways button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.15; }
+.ways [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const poster = demo.querySelector(".poster"), words = demo.querySelector(".words"), small = demo.querySelector(".small");
+const ways = [...demo.querySelectorAll(".ways button")];
+const PHRASE = { ru: "Каток открыт до полуночи в парке у старой мельницы каждый день", en: "Rink open until midnight in the park by the old mill every day" };
+const TWIN = { а: "ɑ", о: "ʘ", е: "ɘ", к: "ʞ", т: "ͳ", р: "ҏ", п: "ϖ", в: "ʚ", и: "ͷ", у: "ӌ", н: "ӊ", л: "ʎ", с: "ҁ", м: "ϻ", д: "ƍ", й: "ҋ", ц: "ҷ", ы: "ƅı", ь: "Ƅ", ж: "ӝ", a: "ɐ", e: "ɘ", i: "ɨ", n: "ᴎ", r: "ɹ", t: "ʇ", h: "ɥ", l: "ʅ", d: "ƍ", k: "ʞ", y: "ʎ", p: "ҏ", b: "Ƅ", v: "ʌ", m: "ɯ", o: "ʘ" };
+let mode = "drawn", limit = 25;
+function lettering(text) {
+  let used = 0;
+  return text.split(" ").flatMap((word) => {
+    const start = used;
+    used += word.length + 1;
+    if (start + word.length > limit && start) return [];
+    const box = document.createElement("span");
+    box.className = "word";
+    [...word].forEach((sign, i) => {
+      const at = start + i, letter = document.createElement("b");
+      // Дальше 25-го знака буквы портятся всё чаще и сильнее
+      const bad = mode === "drawn" && at >= 25 && (at * 7) % 10 < 3 + (at - 25) / 5;
+      letter.textContent = bad ? TWIN[sign] ?? sign : sign;
+      if (bad) letter.style.transform = `rotate(${(at * 13) % 24 - 12}deg) skewX(${(at * 17) % 30 - 15}deg) scaleY(${0.85 + (at % 4) / 8})`;
+      box.append(letter);
+    });
+    return [box];
+  });
+}
+function show() {
+  poster.dataset.mode = mode;
+  words.classList.toggle("long", limit > 34);
+  for (const lang of ["ru", "en"]) words.querySelector("." + lang).replaceChildren(...lettering(PHRASE[lang]));
+  kit.say(small, ...(mode === "drawn" ? ["Вхʘд ͳoҏ 3ꓵ0 ꓤ", "Eɴtɹy ʇo ƍ3ꓵ"] : ["Вход 300 ₽", "Entry $5"]));
+  for (const button of ways) button.ariaPressed = button.value === mode;
+}
+for (const button of ways) button.addEventListener("click", () => { mode = button.value; show(); });
+return (knobs) => { limit = Number(knobs.chars); show(); };
+'''

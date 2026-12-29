@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event",
   "https://www.radix-ui.com/primitives/docs/components/context-menu",
   "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
 ]
 
 [what]
@@ -64,6 +65,10 @@ en = "The browser event. Call `preventDefault()` to show your own menu. Safari o
 name = "overflow menu"
 ru = "Видная кнопка «⋯» с теми же действиями. Нужна, потому что о скрытом меню могут не узнать."
 en = "A visible “⋯” button with the same actions. You need it because people may never find a hidden menu."
+
+[tip]
+ru = "Частые действия ставьте первыми, а недоступные в этом месте прячьте, а не показывайте бледными. Меню пусть растёт из точки нажатия."
+en = "Put frequent actions first and hide the ones unavailable here instead of dimming them. Let the menu grow from the point of the click."
 
 [prompt]
 ru = "Добавь context menu для файлов в списке: открыть, копировать, после separator — удалить. Открывается у курсора по правой кнопке и по долгому нажатию, не выходит за край экрана, закрывается по Escape. Те же действия продублируй в dropdown menu под кнопкой «⋯»."

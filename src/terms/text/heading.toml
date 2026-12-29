@@ -5,6 +5,7 @@ aliases = ["h1–h6", "heading level"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
   "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "Size and level are separate. Pick the level by meaning and change the look
 name = "screen reader"
 ru = "Программа чтения с экрана прыгает по заголовкам, как по оглавлению."
 en = "A screen reader jumps between headings like a table of contents."
+
+[tip]
+ru = "Под липкой шапкой задайте заголовкам `scroll-margin-top`, чтобы переход по ссылке не прятал их под неё."
+en = "Under a sticky header give headings `scroll-margin-top`, so a jump link does not hide them beneath it."
 
 [prompt]
 ru = "Проверь заголовки: на странице один h1, разделы — h2, подразделы — h3, уровни не пропущены. Размер меняй через CSS, а не выбором другого уровня."

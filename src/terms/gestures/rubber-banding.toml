@@ -1,0 +1,226 @@
+term = "Rubber banding"
+level = "advanced"
+kind = "heuristic"
+aliases = ["elastic overscroll", "bounce effect"]
+sources = [
+  "https://developer.apple.com/videos/play/wwdc2018/803/",
+  "https://emilkowal.ski/ui/building-a-drawer-component",
+  "https://atlassian.design/foundations/motion/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior",
+  "https://motion.dev/docs/react-drag",
+]
+
+[what]
+ru = "Содержимое дошло до края, но палец тянет дальше. Оно поддаётся всё туже, а когда отпустили, возвращается."
+en = "The content has reached its edge but the finger keeps pulling. It gives way less and less, then returns when you let go."
+
+[search]
+ru = ["список пружинит у края", "тянется как резинка", "отскок при прокрутке на айфоне", "прокрутка дальше конца"]
+en = ["list stretches past the end", "scroll bounces at the edge", "iphone scroll bounce"]
+
+[[parts]]
+name = "edge"
+side = "above"
+ru = "Край: дальше содержимого нет."
+en = "The edge: there is no more content past it."
+
+[[parts]]
+name = "finger"
+side = "below"
+ru = "Сколько прошёл палец."
+en = "How far the finger went."
+
+[[parts]]
+name = "content shift"
+side = "below"
+ru = "Сколько за это время прошёл список. Чем дальше тянут, тем сильнее он отстаёт."
+en = "How far the list went meanwhile. The longer the pull, the more it lags behind."
+pro = { ru = "Возвращайте без перелёта за край. Apple советует начинать настройку пружины именно так, со 100% damping.", en = "Bring it back without overshoot. Apple suggests starting there when you tune a spring: 100% damping." }
+
+[[options]]
+name = "hard stop"
+ru = "Без резинки: список встаёт как вкопанный. Непонятно, это конец или всё зависло."
+en = "No give at all: the list stops dead. You cannot tell whether it ended or froze."
+
+[[options]]
+name = "damping"
+ru = "Чем дальше тянут, тем меньше сдвиг. Это и создаёт ощущение резинки."
+en = "The further you pull, the smaller the shift. This is what feels like rubber."
+
+[[options]]
+name = "dragElastic"
+ru = "В библиотеке Motion: от 0, где элемент стоит на границе, до 1, где идёт за пальцем без сопротивления."
+en = "In the Motion library: from 0, where the element stays at the limit, to 1, where it follows the finger freely."
+
+[[options]]
+name = "overscroll-behavior"
+ru = "Обычная прокрутка в браузере на части устройств пружинит сама. `none` это отключает."
+en = "On some devices normal browser scrolling already bounces. `none` turns it off."
+
+[[knobs]]
+id = "limit"
+ru = "Предел сдвига"
+en = "Shift limit"
+unit = "px"
+value = 60
+min = 0
+max = 120
+step = 5
+
+[[knobs]]
+id = "back"
+ru = "Возврат"
+en = "Return"
+unit = "ms"
+value = 300
+min = 50
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Не ставьте глухой упор: у края дайте сдвинуться ещё немного, всё туже и туже. Так видно, что жест принят, но дальше пусто."
+en = "Avoid a dead stop. Let the content move a little past the edge, tighter and tighter: the pull is felt, but nothing is there."
+
+[[practice]]
+ru = "До края ведите содержимое точно за пальцем, один к одному."
+en = "Before the edge, move the content exactly with the finger, one to one."
+
+[[practice]]
+ru = "За краем уменьшайте сдвиг: `x * limit / (x + limit)`. Он растёт всё медленнее и никогда не превысит `limit`."
+en = "Past the edge, reduce the shift: `x * limit / (x + limit)`. It grows ever slower and never exceeds `limit`."
+
+[[practice]]
+ru = "Когда отпустили, верните к краю за 150–400 ms с ease-out, без отскока."
+en = "On release, return to the edge in 150–400 ms with ease-out and no bounce."
+
+[[practice]]
+ru = "Дайте схватить содержимое и во время возврата: движение должно продолжиться с того же места."
+en = "Let people catch the content while it returns, and continue from that same spot."
+
+[prompt]
+ru = "Добавь rubber banding у границ перетаскивания: за краем сдвиг считай как x * {limit} / (x + {limit}), то есть не дальше {limit} px. После отпускания верни за {back} ms с ease-out, без отскока. Возврат можно перехватить пальцем. При prefers-reduced-motion возвращай сразу."
+en = "Add rubber banding at the drag limits: past the edge compute the shift as x * {limit} / (x + {limit}), so it never exceeds {limit} px. On release return in {back} ms with ease-out and no bounce. The return can be caught mid-way. Under prefers-reduced-motion snap back at once."
+
+[[confused]]
+name = "momentum"
+ru = "Движение само продолжается после броска. Rubber banding сопротивляется, когда дальше уже некуда."
+en = "Motion that carries on after a throw. Rubber banding is the resistance when there is nowhere left to go."
+
+[[confused]]
+name = "pull to refresh"
+ru = "Тоже тянут за верхний край, но за этим следует действие: список обновится."
+en = "You also pull past the top, but it triggers something: the list reloads."
+
+[[confused]]
+name = "spring"
+ru = "Способ вернуть элемент на место. Rubber banding начинается раньше, пока палец ещё тянет."
+en = "A way to bring the element back. Rubber banding starts earlier, while the finger is still pulling."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="screen">
+    <div class="feed">
+      <div><i></i>[[Это начало списка|Top of the list]]</div>
+      <div><i></i><span class="line"></span></div>
+      <div><i></i><span class="line short"></span></div>
+    </div>
+    <span class="edge" data-is="edge"></span>
+    <span class="dot" aria-hidden="true"></span>
+  </div>
+  <div class="row"><span>[[Тяните список|Drag the list]]</span><button type="button" class="btn ghost">[[Потянуть|Pull]]</button></div>
+  <div class="gauges">
+    <div data-is="finger"><span class="bar"><i></i></span><span class="value"></span></div>
+    <div data-is="content shift"><span class="bar"><i></i></span><span class="value"></span></div>
+  </div>
+</div>
+'''
+css = '''
+.col { max-width: 320px; margin: 0 auto; }
+.screen { position: relative; height: 144px; border-radius: 12px; overflow: hidden; background: repeating-linear-gradient(135deg, #dfe5f3 0 8px, #c6cedd 8px 16px); color: var(--ink); }
+.feed { height: 100%; background: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.feed:active { cursor: grabbing; }
+.feed div { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; border-bottom: 1px solid #c6cedd; font-weight: 600; }
+.feed i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #b9c5e6; }
+.short { width: 60%; }
+.edge { position: absolute; inset: 0 0 auto; height: 4px; background: var(--point); }
+.dot { position: absolute; left: 50%; top: 10px; width: 28px; height: 28px; margin-left: -14px; border: 3px solid var(--ink); border-radius: 50%; background: var(--point); opacity: 0; pointer-events: none; }
+.row { justify-content: space-between; font-weight: 600; }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bar { display: block; height: 10px; border-radius: 5px; overflow: hidden; background: rgb(255 255 255 / 0.3); }
+.bar i { display: block; height: 100%; background: var(--point); transform-origin: 0 50%; }
+.value { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const list = demo.querySelector(".feed");
+const dot = demo.querySelector(".dot");
+const gauges = demo.querySelectorAll(".gauges > div");
+const FULL = 200;
+let set, held = null, turn = 0;
+
+const shiftOf = (pull) => (set.limit ? (pull * set.limit) / (Math.abs(pull) + set.limit) : 0);
+const pullOf = (shift) => (set.limit ? (shift * set.limit) / Math.max(1, set.limit - Math.abs(shift)) : 0);
+const measure = (pull) => [pull, shiftOf(pull)].forEach((value, index) => {
+  gauges[index].querySelector("i").style.scale = Math.min(1, Math.abs(value) / FULL) + " 1";
+  gauges[index].querySelector(".value").textContent = Math.round(Math.abs(value)) + " px";
+});
+const move = (shift) => { list.style.translate = "0 " + shift + "px"; };
+const grab = () => {
+  const at = parseFloat(getComputedStyle(list).translate.split(" ")[1]) || 0;
+  for (const element of [list, dot]) for (const running of element.getAnimations()) running.cancel();
+  dot.style.opacity = 0;
+  move(at);
+  turn++;
+  return at;
+};
+const release = () => {
+  const from = getComputedStyle(list).translate;
+  move(0);
+  if (!kit.calm.matches) list.animate({ translate: [from, "0 0px"] }, { duration: set.back, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+};
+
+list.addEventListener("pointerdown", (event) => {
+  if (event.button) return;
+  held = event.clientY - pullOf(grab());
+  list.setPointerCapture(event.pointerId);
+});
+list.addEventListener("pointermove", (event) => {
+  if (held === null) return;
+  measure(event.clientY - held);
+  move(shiftOf(event.clientY - held));
+});
+for (const type of ["pointerup", "pointercancel"]) list.addEventListener(type, () => {
+  if (held === null) return;
+  held = null;
+  release();
+});
+demo.querySelector("button").addEventListener("click", () => {
+  grab();
+  const mine = turn;
+  const length = 105;
+  if (kit.calm.matches) {
+    move(0);
+    return measure(length);
+  }
+  const begin = performance.now();
+  dot.style.opacity = 1;
+  const step = (now) => {
+    if (mine !== turn) return;
+    const time = Math.max(0, now - begin);
+    const part = Math.min(1, time / 700);
+    dot.style.translate = "0 " + length * part + "px";
+    measure(length * part);
+    move(shiftOf(length * part));
+    if (time < 950) return requestAnimationFrame(step);
+    dot.style.opacity = 0;
+    dot.animate({ opacity: [1, 0] }, 150);
+    release();
+  };
+  requestAnimationFrame(step);
+});
+return (knobs) => {
+  set = knobs;
+  measure(0);
+};
+'''

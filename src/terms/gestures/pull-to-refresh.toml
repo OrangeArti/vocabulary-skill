@@ -1,0 +1,236 @@
+term = "Pull to refresh"
+level = "base"
+kind = "heuristic"
+aliases = ["swipe to refresh", "refresh control"]
+sources = [
+  "https://developer.apple.com/documentation/uikit/uirefreshcontrol",
+  "https://developer.android.com/develop/ui/compose/components/pull-to-refresh",
+  "https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/pulltorefresh/PullToRefresh.kt",
+  "https://developer.chrome.com/blog/overscroll-behavior",
+  "https://vercel.com/design/guidelines",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Список тянут вниз за верхний край и отпускают: появляется индикатор, и подгружается свежее."
+en = "You pull the list down from its top and let go: an indicator appears and fresh items load."
+
+[search]
+ru = ["потянуть вниз чтобы обновить", "обновить ленту пальцем", "крутилка сверху списка", "обновление почты свайпом вниз"]
+en = ["pull down to update the list", "swipe down to reload", "spinner at the top of the feed"]
+
+[[parts]]
+name = "indicator"
+side = "above"
+ru = "Подсказка над списком: тяните, отпускайте, идёт загрузка. Обычно спрятана, пока список не потянули."
+en = "The hint above the list: pull, release, loading. It is usually hidden until you pull."
+pro = { ru = "Покажите, что порог пройден, ещё до отпускания: поверните стрелку или смените надпись.", en = "Show that the threshold is passed before the finger lifts: turn the arrow or change the label." }
+
+[[parts]]
+name = "refresh button"
+side = "above"
+ru = "Обычная кнопка с тем же действием. Нужна тем, кто не может или не умеет тянуть."
+en = "A regular button that does the same. It is there for people who cannot pull or do not know they can."
+
+[[parts]]
+name = "list"
+side = "below"
+ru = "Список, который тянут. Жест работает, только когда он прокручен до самого верха."
+en = "The list you pull. The gesture works only when it is scrolled to the very top."
+
+[[options]]
+name = "threshold"
+ru = "Насколько опустить список, чтобы обновление началось. В Jetpack Compose по умолчанию 80 dp."
+en = "How far the list must go down to start a refresh. Jetpack Compose defaults to 80 dp."
+
+[[options]]
+name = "resistance"
+ru = "Список идёт медленнее пальца. В Jetpack Compose вдвое."
+en = "The list moves slower than the finger. In Jetpack Compose it moves at half the speed."
+
+[[options]]
+name = "overscroll-behavior"
+ru = "В Chrome на Android такой жест уже есть и обновляет всю страницу. Делаете свой — отключите его: `overscroll-behavior-y: contain`."
+en = "Chrome on Android already has this gesture and reloads the whole page. If you build your own, turn it off: `overscroll-behavior-y: contain`."
+
+[[knobs]]
+id = "threshold"
+ru = "Порог"
+en = "Threshold"
+unit = "px"
+value = 50
+min = 20
+max = 80
+step = 5
+
+[[knobs]]
+id = "least"
+ru = "Индикатор виден минимум"
+en = "Indicator stays at least"
+unit = "ms"
+value = 500
+min = 0
+max = 1000
+step = 50
+good = [300, 500]
+
+[tip]
+ru = "Держите индикатор хотя бы 300–500 ms, даже если ответ пришёл сразу. Иначе он мигнёт, и непонятно, обновилось ли."
+en = "Keep the indicator up for at least 300–500 ms even if the reply is instant. Otherwise it blinks and nobody knows what happened."
+
+[[practice]]
+ru = "Начинайте жест, только если список прокручен до верха."
+en = "Start the gesture only when the list is scrolled to the top."
+
+[[practice]]
+ru = "Ведите список медленнее пальца, чтобы чувствовалось сопротивление."
+en = "Move the list slower than the finger so the resistance can be felt."
+
+[[practice]]
+ru = "Когда порог пройден, смените вид индикатора. Обновляйте, только когда палец отпустил."
+en = "When the threshold is passed, change the indicator. Refresh only after the finger lifts."
+
+[[practice]]
+ru = "Пока идёт загрузка, оставьте старый список на экране."
+en = "Keep the old list on screen while loading."
+
+[[practice]]
+ru = "Добавьте кнопку обновления: жест не виден, а WCAG 2.5.7 требует способ без перетаскивания."
+en = "Add a refresh button: the gesture is invisible, and WCAG 2.5.7 asks for a way without dragging."
+
+[prompt]
+ru = "Добавь списку pull to refresh: он идёт вдвое медленнее пальца, порог {threshold} px, после него стрелка переворачивается и надпись меняется на «Отпустите». Индикатор загрузки виден не меньше {least} ms, старые строки остаются на месте. Отключи встроенный жест браузера через overscroll-behavior-y: contain и добавь обычную кнопку обновления."
+en = "Add pull to refresh to the list: it moves at half the finger speed, the threshold is {threshold} px, and past it the arrow flips and the label says “Release”. The loading indicator stays for at least {least} ms and the old rows remain. Turn off the browser gesture with overscroll-behavior-y: contain and add a regular refresh button."
+
+[[confused]]
+name = "infinite scroll"
+ru = "Подгружает старое внизу списка. Pull to refresh приносит новое сверху."
+en = "Loads older items at the bottom. Pull to refresh brings new ones at the top."
+
+[[confused]]
+name = "rubber banding"
+ru = "Список тоже тянется за край, но просто возвращается и ничего не загружает."
+en = "The list also stretches past the edge, but it just returns and loads nothing."
+
+[demo]
+html = '''
+<div class="phone">
+  <div class="bar"><b>[[Почта|Inbox]]</b><button type="button" data-is="refresh button"><span class="hidden">[[Обновить|Refresh]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M16 2v4h-4"/></svg></button></div>
+  <div class="view">
+    <div class="slot"><div class="hint" data-is="indicator"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg><svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7"/></svg><span role="status">[[Потяните вниз|Pull down]]</span></div></div>
+    <div class="mails" data-is="list"></div>
+  </div>
+</div>
+'''
+css = '''
+.phone { max-width: 300px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #fff; color: var(--ink); }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 16px; border-bottom: 1px solid #c6cedd; }
+.bar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; }
+.bar button:focus-visible { outline-color: var(--visual); outline-offset: -4px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.view { position: relative; height: 176px; overflow: hidden; background: var(--surface); }
+.slot { position: absolute; inset: 0 0 auto; display: grid; place-items: center; height: 36px; }
+.hint { display: flex; align-items: center; justify-content: center; gap: 8px; width: 172px; height: 36px; font-weight: 600; }
+.arrow { transition: rotate 0.15s ease-out; }
+.ready .arrow { rotate: 180deg; }
+.spin, .loading .arrow { display: none; }
+.loading .spin { display: block; }
+.mails { position: absolute; inset: 36px 0 auto; background: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mails:active { cursor: grabbing; }
+.mail { display: flex; align-items: center; gap: 10px; height: 47px; padding: 0 16px; border-bottom: 1px solid #c6cedd; white-space: nowrap; }
+.mail::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #c6cedd; }
+.mail.new { font-weight: 700; }
+.mail.new::before { background: var(--movement); }
+@media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+'''
+js = '''
+const phone = demo.querySelector(".phone");
+const list = demo.querySelector(".mails");
+const slot = demo.querySelector(".slot");
+const status = demo.querySelector("[role=status]");
+const MAILS = [["Анна: смета готова", "Anna: quote is ready"], ["Банк: выписка", "Bank: statement"], ["Олег: фото с дачи", "Oleg: holiday photos"], ["Ира: встреча в 15:00", "Ira: meeting at 3 pm"], ["Доставка: в пути", "Delivery: on its way"]];
+let set, y = 0, held = null, loading = false, next = 3;
+
+const mail = (index, look = "") => {
+  const row = document.createElement("div");
+  row.className = "mail " + look;
+  kit.say(row, ...MAILS[index % MAILS.length]);
+  return row;
+};
+list.append(mail(0), mail(1), mail(2));
+
+const move = (to) => {
+  y = to;
+  list.style.translate = "0 " + to + "px";
+  slot.style.translate = "0 " + to / 2 + "px";
+};
+const grab = () => {
+  const at = parseFloat(getComputedStyle(list).translate.split(" ")[1]) || 0;
+  for (const element of [list, slot]) for (const running of element.getAnimations()) running.cancel();
+  move(at);
+};
+const settle = (to) => {
+  grab();
+  const from = y;
+  move(to);
+  if (kit.calm.matches || from === to) return;
+  const timing = { duration: 250, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
+  list.animate({ translate: ["0 " + from + "px", "0 " + to + "px"] }, timing);
+  slot.animate({ translate: ["0 " + from / 2 + "px", "0 " + to / 2 + "px"] }, timing);
+};
+const show = (ready) => {
+  if (phone.classList.contains("ready") === ready) return;
+  phone.classList.toggle("ready", ready);
+  if (ready) kit.say(status, "Отпустите", "Release");
+  else kit.say(status, "Потяните вниз", "Pull down");
+};
+const refresh = async () => {
+  if (loading) return;
+  loading = true;
+  held = null;
+  phone.classList.remove("ready");
+  phone.classList.add("loading");
+  kit.say(status, "Обновляем…", "Refreshing…");
+  settle(kit.calm.matches ? 0 : 16);
+  const spinning = kit.calm.matches ? null : demo.querySelector(".spin").animate({ rotate: ["0deg", "360deg"] }, { duration: 800, iterations: Infinity });
+  // Ответ сервера приходит за 100 ms, индикатор ждёт своего минимума
+  await Promise.all([kit.wait(100), kit.wait(set.least)]);
+  const fresh = mail(next++, "new");
+  list.querySelector(".new")?.classList.remove("new");
+  list.prepend(fresh);
+  list.lastElementChild.remove();
+  if (!kit.calm.matches) fresh.animate({ opacity: [0, 1] }, 250);
+  spinning?.cancel();
+  phone.classList.remove("loading");
+  kit.say(status, "Потяните вниз", "Pull down");
+  settle(0);
+  loading = false;
+};
+
+list.addEventListener("pointerdown", (event) => {
+  if (event.button || loading) return;
+  grab();
+  list.setPointerCapture(event.pointerId);
+  held = event.clientY - y * 2;
+});
+list.addEventListener("pointermove", (event) => {
+  if (held === null) return;
+  move(Math.max(0, Math.min(100, (event.clientY - held) / 2)));
+  show(y >= set.threshold);
+});
+list.addEventListener("pointerup", () => {
+  if (held === null) return;
+  held = null;
+  if (y >= set.threshold) return refresh();
+  show(false);
+  settle(0);
+});
+list.addEventListener("pointercancel", () => {
+  if (held === null) return;
+  held = null;
+  show(false);
+  settle(0);
+});
+demo.querySelector("button").addEventListener("click", refresh);
+return (knobs) => { set = knobs; };
+'''

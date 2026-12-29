@@ -1,0 +1,192 @@
+term = "Shot size"
+level = "base"
+kind = "standard"
+aliases = ["shot scale", "field size"]
+sources = [
+  "https://www.studiobinder.com/blog/types-of-camera-shots-sizes-in-film/",
+  "https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles.html",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+]
+
+[what]
+ru = "Крупность плана: сколько героя влезает в кадр. От одного глаза во весь экран до маленькой фигурки в пейзаже."
+en = "How much of the subject fits in the frame: from one eye filling the screen to a tiny figure in a landscape."
+
+[search]
+ru = ["крупный план", "общий план", "крупность кадра", "человек в полный рост в кадре", "нейросеть обрезает ноги"]
+en = ["close-up or wide shot", "full body in frame", "feet cut off in picture", "how close is the camera"]
+
+[[parts]]
+name = "subject"
+side = "above"
+ru = "Герой кадра. Крупность считают по тому, где его обрезает край."
+en = "The hero of the frame. The size is named by where the edge cuts the body."
+
+[[parts]]
+name = "crop frame"
+side = "below"
+ru = "Граница кадра на общей сцене. Герой стоит на месте, меняется только она."
+en = "The edge of the frame on the whole scene. The hero stands still, only the frame changes."
+
+[[options]]
+name = "extreme close-up"
+ru = "Одна деталь: глаз, пальцы, застёжка. Сильное чувство или фактура товара."
+en = "One detail: an eye, fingers, a clasp. Strong emotion, or the texture of a product."
+
+[[options]]
+name = "close-up"
+ru = "Лицо целиком. Зритель читает эмоцию. По грудь — уже medium close-up."
+en = "The whole face. The viewer reads the emotion. From the chest up it is a medium close-up."
+
+[[options]]
+name = "medium"
+ru = "По пояс. Видно и лицо, и жест, как в разговоре. По колено — medium wide."
+en = "Waist up. Both face and gesture are visible, as in a conversation. From the knees up it is a medium wide."
+
+[[options]]
+name = "full"
+ru = "С головы до ног. Одежда, поза, походка."
+en = "Head to toe. Clothes, posture, the way of walking."
+
+[[options]]
+name = "wide"
+ru = "Герой мал, вокруг много места. Показывает, где всё происходит."
+en = "The hero is small with a lot of space around. It shows where things happen."
+
+[[knobs]]
+id = "shot"
+ru = "Крупность"
+en = "Shot size"
+choices = ["medium", "extreme close-up", "close-up", "full", "wide"]
+
+[tip]
+ru = "Называйте и план, и границу тела: «общий план, видно целиком, вместе с обувью». Иначе ноги могут срезаться."
+en = "Name both the size and the body limit: “full shot, whole body visible, feet included”. Otherwise the legs may be cut off."
+
+[[practice]]
+ru = "Решите, что важнее: чувство или место. Для чувства берите ближе, для места шире."
+en = "Decide what matters more: the feeling or the place. Go closer for feeling, wider for place."
+
+[[practice]]
+ru = "Напишите план и где его граница: «по пояс», «до колен», «с обувью»."
+en = "Write the size and where it ends: “waist up”, “to the knees”, “feet included”."
+
+[[practice]]
+ru = "В серии чередуйте планы: общий, средний, деталь. Три одинаковых подряд скучны."
+en = "In a series, alternate sizes: wide, medium, detail. Three alike in a row are dull."
+
+[[practice]]
+ru = "Для маленькой картинки берите план крупнее: на телефоне фигурка вдали превратится в точку."
+en = "For a small image go closer: on a phone a distant figure turns into a dot."
+
+[prompt]
+ru = "На первом экране поставь снимок с крупностью {shot}. Подготовь две обрезки через picture: для широкого экрана как есть, для телефона на ступень крупнее, чтобы лицо осталось различимым. Точку обрезки задай через object-position по глазам героя."
+en = "Put a photo with a {shot} framing on the first screen. Prepare two crops with picture: as is for a wide screen, one step closer for a phone so the face stays readable. Set the crop point with object-position at the eyes of the subject."
+
+[image]
+ru = "План: {shot}. Девушка в жёлтом дождевике и шляпе с полями стоит на деревянном причале у озера, вечер, за ней тёмные ели и домик с горящим окном. Смотрит прямо в камеру, камера на уровне глаз. Холодные синие тени, жёлтый плащ — единственное яркое пятно."
+en = "Framing: {shot}. A young woman in a yellow raincoat and a brimmed hat stands on a wooden pier by a lake in the evening, dark firs and a cabin with a lit window behind her. She looks straight at the camera, the camera is at eye level. Cool blue shadows, the yellow coat is the only bright spot."
+
+[[confused]]
+name = "camera angle"
+ru = "Откуда смотрит камера: сверху, снизу. Крупность — сколько влезло в кадр."
+en = "Where the camera looks from: above, below. Shot size is how much fits in."
+
+[[confused]]
+name = "focal length"
+ru = "Какой объектив. Одну и ту же крупность можно снять любым, меняется вид фона."
+en = "Which lens. The same shot size can be taken with any, only the background changes."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shot">
+  <svg class="main" viewBox="-85 -16 270 180" aria-hidden="true">
+    <defs>
+      <linearGradient id="shot-size-sky" x2="0" y2="1"><stop offset="0" stop-color="#16264d"/><stop offset=".62" stop-color="#4b6a96"/><stop offset="1" stop-color="#f0b48c"/></linearGradient>
+      <clipPath id="shot-size-lid"><path d="M0-1.2Q4.6-5.6 10-.8 5.6 3.4 0-1.2z"/></clipPath>
+      <g id="shot-size-eye">
+        <path fill="#fdf6ee" d="M0-1.2Q4.6-5.6 10-.8 5.6 3.4 0-1.2z"/>
+        <g clip-path="url(#shot-size-lid)"><circle cx="5" cy="-1.3" r="2.7" fill="#2c5a52"/><circle cx="5" cy="-1.3" r="2" fill="#6fa58e"/><path stroke="#2c5a52" stroke-width=".22" d="M5-3.9v5.2M2.4-1.3h5.2M3.2-3.1l3.6 3.6M6.8-3.1L3.2.5"/><circle cx="5" cy="-1.3" r="1.1" fill="#0d1622"/><path fill="#fff" d="M5.5-2.8h1v1h-1z"/><circle cx="4" cy="-.3" r=".3" fill="#ffd98a"/><path fill="#0d1622" opacity=".25" d="M0-6h10v3Q5-5 0-1.2z"/></g>
+        <path fill="none" stroke="#3a211b" stroke-width=".8" stroke-linecap="round" d="M-.4-.9Q4.6-5.8 10.2-.9"/>
+        <path fill="none" stroke="#3a211b" stroke-width=".35" stroke-linecap="round" d="M9.6-1.6l1.6-1.1M8.6-2.5l1.2-1.6M7.3-3.2l.7-1.8M5.8-3.5l.2-1.9M4.2-3.5L4-5.3"/>
+        <path fill="none" stroke="#c98568" stroke-width=".3" d="M1-4Q5-7.4 9.4-3.8M1.6 1.3Q5 3 8.6 1.2"/>
+      </g>
+      <g id="shot-size-scene">
+        <path fill="url(#shot-size-sky)" d="M-900-800H1000V172H-900z"/>
+        <circle cx="360" cy="-330" r="52" fill="#fbeed2"/>
+        <path fill="#3d5580" d="M-900 172V20L-640-120-440 10-250-90-20 60 160-40 380-130 620 0 1000-90V172z"/>
+        <path fill="#1f3354" d="M-700 172l70-300 70 300zM-590 172l55-220 55 220zM-500 172l80-370 80 370zM-370 172l52-230 52 230zM330 172l62-280 62 280zM420 172l80-400 80 400zM540 172l60-260 60 260zM620 172l80-340 80 340z"/>
+        <path fill="#152542" d="M-290 172V70l64-52 64 52v102z"/><path fill="#ffcf6b" d="M-250 92h48v40h-48z"/><path stroke="#152542" stroke-width="4" d="M-226 92v40M-250 112h48"/>
+        <path fill="#5d7ca3" d="M-900 170H1000V900H-900z"/><path fill="#8ba6c4" d="M-900 170H1000v8H-900z"/><path fill="#ffcf6b" opacity=".7" d="M-252 186h52v5h-52zM-244 202h38v5h-38zM-250 220h50v5h-50z"/>
+        <path fill="#8a6246" d="M-34 176h168l130 724h-430z"/><path stroke="#5f3f2c" stroke-width="3" d="M-40 206h180M-48 240h196M-56 276h212M-66 316h232"/><path fill="#4a3226" d="M-52 158h14v90h-14zM138 158h14v90h-14z"/>
+      </g>
+      <g id="shot-size-hero">
+        <ellipse cx="50" cy="301" rx="46" ry="6" fill="#3c281d"/>
+        <path fill="#263a5e" d="M29 215h18v48H29zM53 215h18v48H53z"/><path fill="#b8382b" d="M27 252h21v46q0 4-4 4H24q-4 0-3-5l6-9zM52 252h21v36l6 9q1 5-3 5H56q-4 0-4-4z"/>
+        <path fill="#6b3b26" d="M29 40q-6 40 4 56h34q10-16 4-56z"/>
+        <path fill="#e2a71a" d="M28 98Q8 112 5 176l18 10 12-70zM72 98q20 14 23 78l-18 10-12-70z"/>
+        <path fill="#ffc52e" d="M32 90q18-8 36 0 12 6 14 26l8 108q-40 12-80 0l8-108q2-20 14-26z"/>
+        <path stroke="#c98c10" stroke-width="1.4" fill="none" d="M50 94v134M18 168l22-4M60 164l22 4"/><g fill="#7a4d0a"><circle cx="55" cy="112" r="2"/><circle cx="55" cy="136" r="2"/><circle cx="55" cy="160" r="2"/><circle cx="55" cy="184" r="2"/></g>
+        <path fill="#e9b08e" d="M42 70h16v18H42z"/><path fill="#1f7a74" d="M31 88q19-10 38 0 4 8-3 11-16 6-32 0-7-3-3-11z"/><path stroke="#5fb3a8" stroke-width="1.4" fill="none" d="M33 92q17 7 34 0"/>
+        <path fill="#f6c6a4" d="M31 46q0-16 19-16t19 16q0 20-10 28-9 7-18 0-10-8-10-28z"/>
+        <path fill="#6b3b26" d="M31 58q-4-14 2-24 14 4 17-2 3 6 17 2 6 10 2 24 0-14-6-17-13 2-13-3 0 5-13 3-6 3-6 17z"/>
+        <g fill="#ee9b80" opacity=".6"><ellipse cx="37" cy="61" rx="4.5" ry="3"/><ellipse cx="63" cy="61" rx="4.5" ry="3"/></g>
+        <use href="#shot-size-eye" transform="translate(46 53.4) scale(-1 1)"/><use href="#shot-size-eye" x="54" y="53.4"/>
+        <path fill="none" stroke="#5a2f1d" stroke-width="1.5" stroke-linecap="round" d="M36 46.5q5-3 9.5-.8M64 46.5q-5-3-9.5-.8"/>
+        <path fill="none" stroke="#c98568" stroke-width=".8" stroke-linecap="round" d="M50 54q-1.4 5-2.4 7 2 1.8 4.5.4"/>
+        <g fill="#c98060"><circle cx="40" cy="59" r=".45"/><circle cx="42.5" cy="60.5" r=".4"/><circle cx="38" cy="61.5" r=".4"/><circle cx="44.5" cy="58.7" r=".35"/><circle cx="57" cy="59" r=".45"/><circle cx="59.5" cy="60.8" r=".4"/><circle cx="62" cy="59" r=".4"/><circle cx="50" cy="57.5" r=".35"/></g>
+        <path fill="#c4574b" d="M44 67.5q3-1.6 6-.5 3-1.1 6 .5-6 5.5-12 0z"/><path stroke="#8e342c" stroke-width=".5" fill="none" d="M44 67.5q6 1.6 12 0"/>
+        <path fill="#e2a71a" d="M14 40q36-15 72 0 3 4-4 4-32-10-64 0-7 0-4-4z"/><path fill="#ffc52e" d="M28 36Q29 8 50 8t22 28q-22-9-44 0z"/><path stroke="#c98c10" stroke-width="1.2" fill="none" d="M29 31q21-8 42 0"/>
+      </g>
+    </defs>
+    <use href="#shot-size-scene"/><use href="#shot-size-hero"/>
+  </svg>
+  <i class="hero" data-is="subject"></i>
+</div>
+<div class="under">
+  <div class="map"><svg viewBox="-625 -560 1350 900" aria-hidden="true"><use href="#shot-size-scene"/><use href="#shot-size-hero"/><rect class="crop" data-is="crop frame" fill="none" stroke="#ffd23f" stroke-width="22"/></svg></div>
+  <p class="caption" role="status"></p>
+</div>
+'''
+css = '''
+.shot { position: relative; border-radius: 12px; overflow: hidden; }
+svg { display: block; width: 100%; }
+.hero { position: absolute; left: 35%; right: 35%; top: 12%; bottom: 20%; }
+.under { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.map { flex: none; width: 40%; border-radius: 6px; overflow: hidden; }
+.caption { font-weight: 600; line-height: 1.3; }
+'''
+js = '''
+// Рамка кадра на сцене: x, y, ширина. Высота всегда две трети ширины
+const FRAMES = {
+  "extreme close-up": [[31, 41, 38], "Один взгляд. Чувство или деталь.", "Just the eyes. Emotion or detail."],
+  "close-up": [[-16, -4, 132], "Лицо. Видно, что она чувствует.", "The face. You see what she feels."],
+  medium: [[-85, -16, 270], "По пояс. Как в разговоре.", "Waist up. Like a conversation."],
+  full: [[-202, -20, 504], "До обуви. Видно одежду и позу.", "Head to boots. Clothes and posture."],
+  wide: [[-625, -560, 1350], "Фигурка в пейзаже. Видно, где она.", "A figure in a landscape. You see where."],
+};
+const main = demo.querySelector(".main"), crop = demo.querySelector(".crop");
+let now = FRAMES.medium[0], timer;
+const show = (box) => {
+  now = box;
+  const [x, y, w] = box;
+  main.setAttribute("viewBox", [x, y, w, w / 1.5].join(" "));
+  const pad = Math.min(11, w / 8);
+  for (const [name, value] of Object.entries({ x: x + pad, y: y + pad, width: w - pad * 2, height: w / 1.5 - pad * 2 })) crop.setAttribute(name, value);
+};
+return ({ shot }) => {
+  const [to, ru, en] = FRAMES[shot], from = now, start = performance.now();
+  kit.say(demo.querySelector(".caption"), ru, en);
+  cancelAnimationFrame(timer);
+  if (kit.calm.matches || from === to) return show(to);
+  const step = (time) => {
+    const part = Math.min(1, Math.max(0, (time - start) / 600)), ease = 1 - (1 - part) ** 3;
+    // Ширину меняем в одинаковое число раз за шаг: так наезд выглядит ровным
+    const w = from[2] * (to[2] / from[2]) ** ease, mix = (w - from[2]) / (to[2] - from[2] || 1);
+    show(part < 1 ? [from[0] + (to[0] - from[0]) * mix, from[1] + (to[1] - from[1]) * mix, w] : to);
+    if (part < 1) timer = requestAnimationFrame(step);
+  };
+  timer = requestAnimationFrame(step);
+};
+'''

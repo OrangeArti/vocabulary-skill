@@ -1,0 +1,218 @@
+term = "Duotone"
+level = "base"
+kind = "standard"
+aliases = ["two-tone image", "duplex"]
+sources = [
+  "https://en.wikipedia.org/wiki/Duotone",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode",
+]
+
+[what]
+ru = "Снимок, сведённый к двум цветам: один отвечает за тени, другой за свет. В печати это две краски, наложенные друг на друга."
+en = "A photo reduced to two colors: one for the shadows, one for the light. In print it is two inks laid over each other."
+
+[search]
+ru = ["фото в двух цветах", "тонированная фотография", "картинка в фирменных цветах", "цветные тени и света", "дуотон"]
+en = ["photo in two colors", "tinted photo", "image in brand colors"]
+
+[[parts]]
+name = "shadow color"
+side = "above"
+ru = "Цвет теней. Им станет всё, что было чёрным."
+en = "Color of the shadows. Everything that was black takes it."
+pro = { ru = "Берите его почти чёрным, но с оттенком: на нём держится рисунок.", en = "Make it nearly black yet tinted: the drawing rests on it." }
+
+[[parts]]
+name = "highlight color"
+side = "above"
+ru = "Цвет света. Им станет всё, что было белым."
+en = "Color of the light. Everything that was white takes it."
+
+[[parts]]
+name = "midtones"
+side = "below"
+ru = "Серые места получают смесь двух цветов."
+en = "Gray areas get a mix of the two colors."
+
+[[options]]
+name = "gradient map"
+ru = "Похожий эффект в графических редакторах: шкала от чёрного до белого заменяется шкалой между двумя цветами."
+en = "A similar effect in graphic editors: the scale from black to white is replaced by a scale between two colors."
+
+[[options]]
+name = "in print"
+ru = "Два растра друг на друге. Обычно чёрный и ещё одна краска."
+en = "Two halftones on top of each other. Traditionally black plus one more ink."
+
+[[options]]
+name = "fake duotone"
+ru = "Ровный цветной фон под чёрным растром. Быстрее и проще, но снимок теряет контраст."
+en = "A flat tint under a black halftone. Quicker and easier, but the image loses contrast."
+
+[[options]]
+name = "best for"
+ru = "Серия разных снимков, которую надо собрать в одну: афиши, обложки, страницы команды."
+en = "A set of unlike photos that must read as one series: posters, covers, team pages."
+
+[[knobs]]
+id = "mix"
+ru = "Сила duotone"
+en = "Duotone strength"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "contrast"
+ru = "Контраст снимка"
+en = "Photo contrast"
+unit = "%"
+value = 120
+min = 40
+max = 200
+step = 10
+
+[tip]
+ru = "Сначала добейтесь ясной чёрно-белой фотографии. Потом берите пару разной светлоты: тёмный цвет и светлый, а не два средних."
+en = "Get a clear black and white photo first. Then pick a pair that differs in lightness: a dark color and a light one, not two mid ones."
+
+[[practice]]
+ru = "Переведите снимок в серый и проверьте, что предмет читается."
+en = "Turn the photo gray and check that the subject still reads."
+
+[[practice]]
+ru = "Поднимите контраст, пока не появятся настоящие тени и света."
+en = "Raise the contrast until there are real shadows and highlights."
+
+[[practice]]
+ru = "Назначьте теням тёмный цвет, свету светлый. Пару возьмите у бренда или самого предмета, а не готовую фиолетово-розовую."
+en = "Give a dark color to the shadows and a light one to the highlights. Take the pair from the brand or the subject, not the ready-made purple and pink."
+
+[[practice]]
+ru = "Примените ту же пару ко всем снимкам серии."
+en = "Apply the same pair to every photo in the series."
+
+[[practice]]
+ru = "Поставьте текст на ровный участок одного из двух цветов."
+en = "Place text on an even area of one of the two colors."
+
+[prompt]
+ru = "Сделай фотографиям на странице duotone через SVG-фильтр: feColorMatrix переводит в серый, feComponentTransfer раскладывает тона между тёмно-синим #1b1f5e и персиковым #ffc2a3. Контраст снимка {contrast}%, сила эффекта {mix}%. Одна пара цветов на все снимки, исходники не трогай."
+en = "Give the photos on the page a duotone with an SVG filter: feColorMatrix turns them gray, feComponentTransfer maps the tones between dark blue #1b1f5e and peach #ffc2a3. Photo contrast {contrast}%, effect strength {mix}%. One color pair for all photos, leave the originals untouched."
+
+[image]
+ru = "Дуотон-снимок глиняной вазы с сухой веткой на столе: густо-синие тени, персиковый свет, только эти два цвета, сильный боковой свет слева, зерно чёрно-белой плёнки, спокойный пустой фон, плотный кадр."
+en = "Duotone photograph of a clay vase with a dry branch on a table: deep blue shadows, peach highlights, only these two hues, strong side light from the left, black and white film grain, calm empty background, tight crop."
+
+[[confused]]
+name = "risograph"
+ru = "Там у каждой краски свой рисунок. В duotone обе краски делят один снимок."
+en = "There each ink has its own drawing. In a duotone both share one photo."
+
+[[confused]]
+name = "color overlay"
+ru = "Полупрозрачный цвет поверх фото. Тени и свет окрашиваются одинаково, снимок мутнеет."
+en = "A see-through color over a photo. Shadows and light get the same tint and the photo turns muddy."
+
+[[confused]]
+name = "sepia"
+ru = "Один коричневый оттенок, как у старых карточек."
+en = "A single brown tint, as in old prints."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <canvas width="400" height="250" role="img" aria-label="Clay vase, duotone photo"></canvas>
+  <i class="dark" data-is="shadow color"></i><i class="light" data-is="highlight color"></i><i class="middle" data-is="midtones"></i>
+  <div class="title"><b>[[Глина|Clay]]</b><span>[[Мастерская, по средам|Studio, Wednesdays]]</span></div>
+</div>
+<div class="pairs" role="group" aria-label="Colors">
+  <button type="button" aria-pressed="true" value="1b1f5e ffc2a3"><span class="hidden">[[Синий и персиковый|Blue and peach]]</span></button>
+  <button type="button" aria-pressed="false" value="0f3d2e f6e58a"><span class="hidden">[[Зелёный и жёлтый|Green and yellow]]</span></button>
+  <button type="button" aria-pressed="false" value="5a1024 a9e4e6"><span class="hidden">[[Бордовый и бирюзовый|Burgundy and aqua]]</span></button>
+</div>
+'''
+css = '''
+.sheet { --a: #1b1f5e; --b: #ffc2a3; position: relative; max-width: 420px; margin: 0 auto; background: var(--a); color: var(--b); }
+canvas { display: block; width: 100%; }
+i { position: absolute; }
+.dark { left: 45%; top: 44%; width: 8%; height: 16%; }
+.light { left: 68%; top: 12%; width: 16%; height: 14%; }
+.middle { left: 5%; top: 38%; width: 9%; height: 8%; }
+.title { padding: 6px 12px 10px; font-size: 0.875rem; text-align: right; }
+.title b { display: block; font-size: 1.75rem; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+.pairs { display: flex; justify-content: end; gap: 8px; max-width: 420px; margin: 12px auto 0; }
+.pairs button { width: 52px; height: 40px; padding: 0; border: 3px solid #fff; border-radius: 8px; background: linear-gradient(105deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px var(--border); }
+.pairs [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const W = 400, H = 250, canvas = demo.querySelector("canvas"), sheet = demo.querySelector(".sheet"), pen = canvas.getContext("2d", { willReadFrequently: true });
+const buttons = [...demo.querySelectorAll(".pairs button")], tones = new Float32Array(W * H);
+// Чёрно-белый «снимок»: вазы — тела вращения, свет слева сверху
+const POTS = [
+  { x: 176, shape: [[74, 17], [80, 14], [96, 15], [118, 34], [146, 53], [170, 52], [196, 36], [212, 25]] },
+  { x: 288, shape: [[160, 45], [168, 46], [186, 41], [204, 25], [212, 21]] },
+];
+const radius = (shape, y) => {
+  const at = shape.findIndex(([edge]) => edge >= y);
+  if (at < 1) return shape[0][1];
+  const [y0, r0] = shape[at - 1], [y1, r1] = shape[at], t = (y - y0) / (y1 - y0);
+  return r0 + (r1 - r0) * t * t * (3 - 2 * t);
+};
+const noise = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+const blend = (x, y, stops) => { const g = pen.createLinearGradient(0, y, x, x ? 60 : H); stops.forEach(([at, color]) => g.addColorStop(at, color)); return g; };
+pen.fillStyle = blend(W, 0, [[0, "#5a5a5a"], [0.35, "#8f8f8f"], [0.75, "#e2e2e2"], [1, "#a8a8a8"]]); pen.fillRect(0, 0, W, H);
+pen.fillStyle = blend(0, 196, [[0, "#777"], [1, "#2c2c2c"]]); pen.fillRect(0, 196, W, H);
+for (const [x, y, w] of [[250, 213, 100], [345, 213, 62]]) for (let k = 0; k < 12; k++) { pen.fillStyle = "rgb(0 0 0 / 0.08)"; pen.beginPath(); pen.ellipse(x, y, w - k * 5, 13 - k, 0, 0, 7); pen.fill(); }
+pen.lineCap = "round"; pen.strokeStyle = "#141414";
+for (const [path, width] of [["M176 80C178 60 196 44 214 34S246 20 262 8", 2.6], ["M172 80C166 56 150 42 132 34S108 22 100 10", 2.2], ["M196 45C200 32 198 22 204 10M150 43C142 46 130 48 120 46M232 26C244 28 256 34 266 34", 1.6]]) { pen.lineWidth = width; pen.stroke(new Path2D(path)); }
+for (const [x, y] of [[262, 8], [246, 17], [228, 27], [212, 35], [204, 11], [200, 26], [266, 34], [250, 29], [100, 11], [112, 23], [132, 33], [120, 46], [134, 47], [152, 44]]) {
+  pen.fillStyle = "#1e1e1e"; pen.beginPath(); pen.ellipse(x, y, 5.5, 3.4, x, 0, 7); pen.fill();
+  pen.fillStyle = "#aaa"; pen.beginPath(); pen.ellipse(x - 1.5, y - 1.2, 1.8, 1, x, 0, 7); pen.fill();
+}
+const base = pen.getImageData(0, 0, W, H).data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  let tone = base[(y * W + x) * 4] / 255;
+  for (const { x: middle, shape } of POTS) {
+    const [first, top] = shape[0], out = (x - middle) / top, lip = out ** 2 + ((y - first) / (top * 0.16)) ** 2;
+    const r = radius(shape, Math.min(y, 212)), across = (x - middle) / r;
+    if (y >= first && y <= 212 + 3 * Math.sqrt(Math.max(0, 1 - across * across)) && Math.abs(across) < 1) {
+      const slope = (radius(shape, Math.min(211, y + 2)) - radius(shape, Math.max(first, y - 2))) / 4, size = Math.hypot(1, slope);
+      const light = (across * -0.72 + Math.sqrt(1 - across * across) * 0.5 + slope * 0.42) / size + Math.sin(y * 1.1 + across) * 0.03;
+      tone = 0.07 + Math.max(0, light) * 0.95 + Math.max(0, across - 0.75) * 0.5;
+    }
+    if (lip < 1) tone = 0.06 + Math.max(0, out) * 0.3;
+    else if (lip < 1.25 && y < first + 4) tone = 0.85 - Math.max(0, out) * 0.4;
+  }
+  tones[y * W + x] = tone + (noise(y * W + x) - 0.5) * 0.09;
+}
+let pair = [], set = { mix: 100, contrast: 120 };
+function draw() {
+  const image = pen.createImageData(W, H), [dark, light] = pair, mix = set.mix / 100;
+  tones.forEach((tone, index) => {
+    const t = Math.min(1, Math.max(0, (tone - 0.5) * set.contrast / 100 + 0.5));
+    for (let c = 0; c < 3; c++) image.data[index * 4 + c] = t * 255 * (1 - mix) + (dark[c] + (light[c] - dark[c]) * t) * mix;
+    image.data[index * 4 + 3] = 255;
+  });
+  pen.putImageData(image, 0, 0);
+}
+function choose(button) {
+  const colors = button.value.split(" ");
+  pair = colors.map((hex) => [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16)));
+  sheet.style.setProperty("--a", "#" + colors[0]);
+  sheet.style.setProperty("--b", "#" + colors[1]);
+  for (const other of buttons) other.ariaPressed = other === button;
+}
+for (const button of buttons) {
+  const [a, b] = button.value.split(" ");
+  button.style.setProperty("--a", "#" + a);
+  button.style.setProperty("--b", "#" + b);
+  button.addEventListener("click", () => { choose(button); draw(); });
+}
+choose(buttons[0]);
+return (knobs) => { set = knobs; draw(); };
+'''

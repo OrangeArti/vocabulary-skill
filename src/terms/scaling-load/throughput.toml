@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://sre.google/sre-book/service-level-objectives/",
   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+  "https://sre.google/sre-book/addressing-cascading-failures/",
 ]
 
 [what]
@@ -66,6 +67,10 @@ value = 800
 min = 200
 max = 2000
 step = 100
+
+[tip]
+ru = "Нагружайте тестовую копию, пока она не сломается, и дальше: так узнаете настоящий предел и увидите, восстанавливается ли система сама."
+en = "Load a test copy until it breaks, and beyond: you learn the real limit and see whether the system recovers by itself."
 
 [prompt]
 ru = "Подними throughput обработчика заказов. Сейчас исполнителей: {workers}, один запрос занимает {time} ms. Найди bottleneck, сократи время запроса, потом добавь исполнителей. Проверь load test и покажи RPS до и после."

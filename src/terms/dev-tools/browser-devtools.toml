@@ -1,0 +1,184 @@
+term = "Browser DevTools"
+level = "base"
+kind = "standard"
+aliases = ["developer tools", "web inspector", "browser console"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+]
+
+[what]
+ru = "Панель внутри браузера: показывает ошибки, запросы и устройство страницы. С ней вместо «не работает» можно дать агенту факты."
+en = "A panel built into the browser that shows errors, requests and how the page is built. It turns “it does not work” into facts for an agent."
+
+[search]
+ru = ["инструменты разработчика", "где посмотреть ошибку на сайте", "кнопка не работает, как узнать почему", "открыть консоль браузера", "f12", "инспектор браузера"]
+en = ["see errors on a page", "open the browser console", "why does the button do nothing", "inspect element", "F12"]
+
+[[parts]]
+name = "page"
+side = "above"
+ru = "Обычная страница. Панель открывается рядом с ней и следит за всем, что происходит."
+en = "The ordinary page. The panel opens next to it and watches everything that happens."
+
+[[parts]]
+name = "Console"
+side = "above"
+ru = "Вкладка с сообщениями и ошибками. Вместе с соседней Network её обычно хватает для сообщения о поломке."
+en = "The tab with messages and errors. Together with Network next to it, usually enough for a bug report."
+
+[[parts]]
+name = "evidence"
+side = "below"
+ru = "То, что стоит скопировать: красная строка целиком, с именем файла и номером строки."
+en = "What is worth copying: the whole red line with the file name and line number."
+pro = { ru = "Берите первую красную ошибку: следующие часто её последствия. Перед отправкой уберите ключи и личные данные.", en = "Take the first red error: the later ones are often its consequences. Remove keys and personal data before sending." }
+
+[[options]]
+name = "Elements"
+ru = "Разметка и стили. Их можно менять на месте, правки пропадут после перезагрузки. В Firefox это Inspector."
+en = "Markup and styles. You can edit them on the spot, and a reload drops the edits. Firefox calls it Inspector."
+
+[[options]]
+name = "Console"
+ru = "Сообщения и ошибки JavaScript. Красным отмечены ошибки."
+en = "JavaScript messages and errors. Errors are red."
+
+[[options]]
+name = "Network"
+ru = "Все запросы страницы: что загрузилось, что нет и с каким кодом ответил сервер."
+en = "Every request of the page: what loaded, what did not and which code the server returned."
+
+[[options]]
+name = "device mode"
+ru = "Показывает страницу в размере телефона. Удобно для проверки, но настоящий телефон не заменяет."
+en = "Shows the page at phone size. Handy for a check, but no replacement for a real phone."
+
+[[options]]
+name = "how to open"
+ru = "`F12` или `Ctrl+Shift+I`, на Mac `Cmd+Option+I`. В Safari сначала включите функции для разработчиков в настройках."
+en = "`F12` or `Ctrl+Shift+I`, on a Mac `Cmd+Option+I`. In Safari first turn on features for web developers in settings."
+
+[tip]
+ru = "Откройте панель до того, как повторите ошибку, и пришлите агенту три вещи: что нажали, красную строку, упавший запрос."
+en = "Open the panel before you repeat the bug, then send the agent three things: what you pressed, the red line, the failed request."
+
+[[practice]]
+ru = "Откройте панель и перезагрузите страницу."
+en = "Open the panel and reload the page."
+
+[[practice]]
+ru = "Повторите действие, которое ломается."
+en = "Repeat the action that breaks."
+
+[[practice]]
+ru = "Скопируйте первую красную строку из Console целиком."
+en = "Copy the first red line from Console in full."
+
+[[practice]]
+ru = "Найдите в Network красный запрос: запишите адрес и код ответа."
+en = "Find the red request in Network and note its address and status code."
+
+[[practice]]
+ru = "Уберите ключи, пароли и личные данные, потом отправляйте."
+en = "Remove keys, passwords and personal data, then send."
+
+[prompt]
+ru = "На странице /books/12 кнопка «Взять» ничего не делает. Console: TypeError: loan is undefined, loan.js:14. Network: POST /api/loans, ответ 500. Повтори ошибку, найди причину, исправь и покажи, что Console теперь чистая."
+en = "On /books/12 the Borrow button does nothing. Console: TypeError: loan is undefined, loan.js:14. Network: POST /api/loans returned 500. Reproduce the bug, find the cause, fix it and show that the Console is now clean."
+
+[[confused]]
+name = "log"
+ru = "Записи сервера. DevTools видит только то, что происходит в браузере."
+en = "Records kept by the server. DevTools only sees what happens in the browser."
+
+[[confused]]
+name = "code editor"
+ru = "Там меняют сам проект. Правки в DevTools исчезнут после перезагрузки."
+en = "That is where the project itself is changed. Edits made in DevTools vanish on reload."
+
+[demo]
+html = '''
+<div class="window">
+  <div class="book" data-is="page">
+    <svg viewBox="0 0 36 48" aria-hidden="true"><path fill="#1f5673" d="M0 0h36v48H0z"/><path fill="#f6c453" d="M26 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/><path fill="#f3efe4" d="M9 40l2-22h6l2 22z"/><path fill="#c8402f" d="M10 14h8v4h-8zM10.5 25h7l.4 5h-7.8z"/><path fill="#0f2f42" d="M0 40h36v8H0z"/></svg>
+    <span class="name"><b>[[Остров маяков|Beacon Isle]]</b><small>[[Библиотека|Library]]</small></span>
+    <button type="button" class="take">[[Взять|Borrow]]</button>
+  </div>
+  <div class="dev">
+    <div class="bar" role="group" aria-label="DevTools">
+      <button type="button" value="elements">Elements</button>
+      <button type="button" value="console" data-is="Console">Console</button>
+      <button type="button" value="network">Network</button>
+    </div>
+    <div class="body" data-is="evidence" tabindex="0" role="region" aria-label="DevTools"></div>
+  </div>
+</div>
+<button type="button" class="btn ghost collect">[[Собрать отчёт|Build a report]]</button>
+<p class="hidden" role="status"></p>
+'''
+css = '''
+.window { overflow: hidden; border-radius: 12px; background: #fbf8f1; color: #1c2530; }
+.book { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
+.book svg { flex: none; width: 36px; margin-right: 10px; border-radius: 2px 4px 4px 2px; }
+.name { display: grid; width: 90px; margin-right: auto; line-height: 1.2; }
+.name small { font-size: 0.875rem; }
+.take { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: #1f5673; color: #fff; font-weight: 600; }
+.lit { outline: 3px dashed #c8402f; outline-offset: 2px; }
+.dev { background: #1b2028; color: #e8ecf2; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; }
+.bar { display: flex; border-bottom: 1px solid #55606f; font-family: system-ui, sans-serif; }
+.bar button { flex: 1; min-height: 34px; padding: 0 2px; border: 0; border-bottom: 3px solid #0000; background: none; font-size: 0.875rem; }
+.bar [aria-pressed="true"] { border-color: #7cc4ff; font-weight: 700; }
+.body { height: 128px; padding: 6px 8px; overflow: auto; line-height: 1.4; }
+.body p, .body button { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 28px; padding: 4px 6px; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }
+.body button { justify-content: flex-start; }
+.body .red { border-radius: 4px; background: #57211f; color: #ffc9c2; }
+.body [aria-pressed="true"] { background: #2d4a66; }
+.body p > span:last-child:not(:first-child) { white-space: nowrap; }
+.collect { display: block; margin: 10px 0 0 auto; }
+'''
+js = '''
+const body = demo.querySelector(".body"), take = demo.querySelector(".take"), page = demo.querySelector(".book"), said = demo.querySelector("[role=status]");
+const tabs = [...demo.querySelectorAll(".bar button")];
+let presses = 1, tab = "console";
+function line(look, ...cells) {
+  const row = document.createElement("p");
+  row.className = look;
+  row.append(...cells.map((cell) => { const span = document.createElement("span"); kit.say(span, ...[cell].flat()); return span; }));
+  return row;
+}
+const show = {
+  elements: () => [["<article>", page], ["  <h1>…</h1>", demo.querySelector(".name")], ["  <button>…</button>", take]].map(([text, target]) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.textContent = text;
+    row.style.whiteSpace = "pre";
+    row.ariaPressed = "false";
+    row.addEventListener("click", () => { clear(); target.classList.add("lit"); row.ariaPressed = "true"; });
+    return row;
+  }),
+  console: () => [line("", ["Страница загружена", "Page loaded"], ""), line("red", "✕ TypeError: loan is undefined loan.js:14", "×" + presses)],
+  network: () => [line("", "/books/12", "200"), line("", "cover.jpg", "200"), line("red", "POST /api/loans", "500 ×" + presses)],
+  report: () => [line("", ["/books/12, «Взять» не работает. Console: TypeError: loan is undefined, loan.js:14. Network: POST /api/loans, 500", "/books/12, Borrow does nothing. Console: TypeError: loan is undefined, loan.js:14. Network: POST /api/loans, 500"])],
+};
+function clear() {
+  for (const lit of demo.querySelectorAll(".lit")) lit.classList.remove("lit");
+  for (const row of body.querySelectorAll("button")) row.ariaPressed = "false";
+}
+function open(name) {
+  clear();
+  tab = name;
+  body.replaceChildren(...show[name]());
+  for (const other of tabs) other.ariaPressed = other.value === name;
+}
+for (const button of tabs) button.addEventListener("click", () => open(button.value));
+take.addEventListener("click", () => {
+  presses++;
+  open(tab === "network" ? "network" : "console");
+  kit.say(said, "Книга не выдана, в панели новая ошибка", "The book was not borrowed, the panel has a new error");
+});
+demo.querySelector(".collect").addEventListener("click", () => {
+  open("report");
+  kit.say(said, "Отчёт собран", "The report is ready");
+});
+open("console");
+'''

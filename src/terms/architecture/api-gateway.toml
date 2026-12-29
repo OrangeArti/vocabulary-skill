@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://microservices.io/patterns/apigateway.html",
   "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+  "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing",
 ]
 
 [what]
@@ -61,6 +62,10 @@ en = "Requests per 10 s"
 value = 3
 min = 1
 max = 10
+
+[tip]
+ru = "Запустите несколько копий gateway: через него идёт всё, и одна копия станет единой точкой отказа."
+en = "Run several copies of the gateway: everything goes through it, so a single copy is a single point of failure."
 
 [prompt]
 ru = "Поставь API gateway перед сервисами catalog, orders и payments: один адрес, маршруты по пути. На входе проверяй токен (401) и ограничивай клиента: {limit} запросов за 10 секунд, дальше 429. Прямой доступ к сервисам снаружи закрой."

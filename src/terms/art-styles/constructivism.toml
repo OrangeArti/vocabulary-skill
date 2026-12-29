@@ -1,0 +1,162 @@
+term = "Constructivism"
+level = "base"
+kind = "historical"
+aliases = ["Russian avant-garde poster", "Soviet avant-garde"]
+sources = [
+  "https://en.wikipedia.org/wiki/Constructivism_(art)",
+  "https://www.tate.org.uk/art/art-terms/c/constructivism",
+  "https://en.wikipedia.org/wiki/Beat_the_Whites_with_the_Red_Wedge",
+]
+
+[what]
+ru = "Стиль советского авангарда 1920-х: плакат собран как машина, из клина, тяжёлых букв и вырезанной фотографии."
+en = "The style of the 1920s Soviet avant-garde: a poster assembled like a machine from a wedge, heavy letters and a cut-out photo."
+
+[search]
+ru = ["советский плакат 20-х", "красный клин", "диагональные буквы и фото", "плакат в духе авангарда", "агитационный стиль", "конструктивизм"]
+en = ["soviet poster 1920s", "red wedge poster", "diagonal bold letters", "russian avant garde look"]
+
+[[parts]]
+name = "wedge"
+side = "above"
+ru = "Клин: фигура, которая куда-то бьёт. Самый известный — красный, на плакате 1919 года."
+en = "A wedge: a shape that strikes at something. The most famous one is red, on a poster from 1919."
+
+[[parts]]
+name = "photo cut-out"
+side = "above"
+ru = "Фотография, вырезанная по контуру и вклеенная в геометрию. Приём называется фотомонтаж."
+en = "A photograph cut along its outline and pasted into the geometry. The method is called photomontage."
+pro = { ru = "Оставьте фото чёрно-белым и обрежьте грубовато. Цвет в этом стиле у фигур, а не у снимка.", en = "Keep the photo black and white and cut it a little roughly. In this style the shapes carry the color, not the picture." }
+
+[[parts]]
+name = "block lettering"
+side = "below"
+ru = "Тяжёлые прописные без засечек. Слово работает как балка, на нём всё держится."
+en = "Heavy sans-serif capitals. The word works as a beam that holds everything up."
+
+[[options]]
+name = "angle"
+ru = "Наклон придаёт ход. Наклоняют всё вместе: и фигуры, и строки."
+en = "A tilt adds motion. Everything tilts together, shapes and lines of type alike."
+
+[[options]]
+name = "colors"
+ru = "Часто чёрный, красный и цвет бумаги."
+en = "Often black, red and the color of the paper."
+
+[[options]]
+name = "advertising"
+ru = "Не только агитация: Родченко и Маяковский рекламировали масло, пиво и соски."
+en = "Not only propaganda: Rodchenko and Mayakovsky advertised cooking oil, beer and pacifiers."
+
+[[options]]
+name = "best for"
+ru = "Концерты, театр, лекции, городские события, спорт. Помните, что у стиля есть политический след."
+en = "Concerts, theater, talks, city events, sport. Remember the look carries political history."
+
+[[knobs]]
+id = "angle"
+ru = "Наклон"
+en = "Tilt"
+unit = "°"
+value = 24
+min = 0
+max = 45
+
+[[knobs]]
+id = "inks"
+ru = "Красок"
+en = "Inks"
+value = 2
+min = 1
+max = 4
+
+[tip]
+ru = "Обойдитесь без кулака и лучей. Наклоните всё разом, вместе со строками, и дайте одной фигуре давить на другую."
+en = "Skip the fist and the rays. Tilt everything at once, type included, and let one shape push against another."
+
+[[practice]]
+ru = "Сформулируйте призыв в одно-два слова."
+en = "Reduce the call to one or two words."
+
+[[practice]]
+ru = "Выберите фигуру, которая действует, и ту, на которую действуют."
+en = "Choose the shape that acts and the shape that is acted on."
+
+[[practice]]
+ru = "Поставьте всё на одну диагональ, включая строки."
+en = "Put everything on one diagonal, lines of type included."
+
+[[practice]]
+ru = "Вырежьте чёрно-белое фото и посадите его на пересечение."
+en = "Cut out a black-and-white photo and place it at the crossing."
+
+[[practice]]
+ru = "Проверьте буквы: Я на месте латинской R выдаёт подделку."
+en = "Check the letters: a Я standing in for the Latin R gives away a fake."
+
+[prompt]
+ru = "Сделай афишу ночного трамвая в духе конструктивизма на SVG: вся композиция наклонена на {angle}°, красок: {inks}, цвет бумаги не в счёт. Клин, чёрно-белая вырезка трамвая и тяжёлые прописные на одной диагонали. Без лучей, кулаков и псевдокириллицы."
+en = "Make a constructivist poster for a night tram in SVG: the whole layout tilted by {angle}°, inks: {inks}, not counting the paper color. A wedge, a black-and-white tram cut-out and heavy capitals on one diagonal. No rays, fists or fake Cyrillic."
+
+[image]
+ru = "Рекламный плакат 1920-х, конструктивизм: чёрно-белая фотография трамвая, грубо вырезанная по контуру, мчится вверх по диагонали, под ней острый красный клин и чёрный рельс, тяжёлые прямые прописные буквы, только чёрная и красная краска на небелёной бумаге, неровный оттиск высокой печати."
+en = "A 1920s constructivist advertisement: a black-and-white photo of a tram, roughly cut along its outline, races up a diagonal, a sharp red wedge and a black rail beneath it, heavy square capitals, only black and red ink on unbleached paper, uneven letterpress ink."
+
+[[confused]]
+name = "Bauhaus style"
+ru = "Те же фигуры, но спокойно и без призыва."
+en = "The same shapes, but calm and with no call to action."
+
+[[confused]]
+name = "brutalism"
+ru = "Грубость ради прямоты. Здесь всё точно рассчитано."
+en = "Roughness for bluntness. Here everything is calculated."
+
+[[confused]]
+name = "punk zine"
+ru = "Тоже вырезки и крик, но без оси и чертежа."
+en = "Cut-outs and shouting too, but with no axis or plan."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Плакат: трамвай мчится вверх по диагонали на красном клине|A poster: a tram races up a diagonal on a red wedge]]</p>
+<svg viewBox="0 0 240 270" aria-hidden="true">
+  <defs><linearGradient id="constructivism-body" x2="0" y2="1"><stop stop-color="#f5f5f2"/><stop offset=".45" stop-color="#b9b9b4"/><stop offset=".55" stop-color="#85857f"/><stop offset="1" stop-color="#3c3c3a"/></linearGradient>
+  <linearGradient id="constructivism-glass" x2="1" y2="1"><stop stop-color="#d9d9d4"/><stop offset=".4" stop-color="#4a4a47"/><stop offset="1" stop-color="#1b1b1a"/></linearGradient>
+  <pattern id="constructivism-screen" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h1.200v3H0z" fill="#17150f" opacity=".32"/></pattern>
+  <clipPath id="constructivism-paper"><path d="M0 0h240v270H0z"/></clipPath></defs>
+  <g clip-path="url(#constructivism-paper)">
+  <path d="M0 0h240v270H0z" fill="#ebdfc6"/>
+  <g class="tilt">
+    <circle cx="196" cy="52" r="58" fill="none" stroke="var(--third)" stroke-width="12"/>
+    <circle cx="196" cy="52" r="42" fill="#17150f"/>
+    <path d="M-160-70L236 96-160 150z" fill="var(--second)"/>
+    <path d="M-160 148h560v9h-560zM-160 162h560v3h-560z" fill="#17150f"/>
+    <g class="tram"><path d="M38 145l-3-8 2-50 7-8 34-4 8-15 34-2 10 15 74 1 9 9 5 50-5 12z" fill="#ebdfc6"/>
+      <path d="M96 74l10-12h14l10 12" fill="none" stroke="#222" stroke-width="2.5"/><path d="M48 80h158l8 8v44H42V88z" fill="url(#constructivism-body)"/><path d="M46 80l6-5h148l8 5z" fill="#33332f"/>
+      <g fill="url(#constructivism-glass)" stroke="#efefea" stroke-width="1.5"><path d="M50 88h20v20H50zM76 88h20v20H76zM102 88h20v20h-20zM154 88h20v20h-20zM180 88h26v20h-26z"/></g>
+      <path d="M128 86h20v46h-20z" fill="var(--fourth)" stroke="#222"/><path d="M138 86v46" stroke="#222"/>
+      <path d="M42 86h172v46H42z" fill="url(#constructivism-screen)"/><circle cx="208" cy="121" r="4.5" fill="#fff"/>
+      <g fill="#1b1b1a"><path d="M58 132h140l-6 8H64z"/><circle cx="78" cy="140" r="8"/><circle cx="102" cy="140" r="8"/><circle cx="158" cy="140" r="8"/><circle cx="182" cy="140" r="8"/></g><g fill="#a9a9a3"><circle cx="78" cy="140" r="3"/><circle cx="102" cy="140" r="3"/><circle cx="158" cy="140" r="3"/><circle cx="182" cy="140" r="3"/></g></g>
+    <g font-weight="900" fill="#17150f"><g font-size="42"><text class="ru" lang="ru" x="22" y="204" textLength="186" lengthAdjust="spacingAndGlyphs">ТРАМВАЙ</text><text class="en" lang="en" x="22" y="204" textLength="186" lengthAdjust="spacingAndGlyphs">NIGHT TRAM</text></g>
+    <path d="M22 211h186v23H22z"/><g font-size="15" fill="#ebdfc6"><text class="ru" lang="ru" x="30" y="228" textLength="170">ХОДИТ ВСЮ НОЧЬ</text><text class="en" lang="en" x="30" y="228" textLength="170">RUNS UNTIL DAWN</text></g></g>
+  </g></g>
+  <path data-is="wedge" class="spot" fill="none"/><path data-is="photo cut-out" d="M100 60h80v80h-80z" fill="none"/><path data-is="block lettering" d="M60 160h130v70H60z" fill="none"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, max(196px, 66%)); margin: 0 auto; }
+svg { --second: #d3261a; --third: none; --fourth: none; }
+'''
+js = '''
+const svg = demo.querySelector("svg"), tilt = demo.querySelector(".tilt");
+const INKS = { second: ["#17150f", "#d3261a"], third: ["none", "none", "#e2a21b"], fourth: ["none", "none", "none", "#1f7a80"] };
+return ({ angle, inks }) => {
+  tilt.setAttribute("transform", "rotate(" + -angle + " 120 140)");
+  demo.querySelector(".spot").setAttribute("d", "M8 " + (50 + angle * 1.5) + "h30v30H8z");
+  for (const [name, colors] of Object.entries(INKS)) svg.style.setProperty("--" + name, colors[Math.min(inks, colors.length) - 1]);
+};
+'''

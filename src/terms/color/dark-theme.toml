@@ -6,6 +6,8 @@ sources = [
   "https://m2.material.io/design/color/dark-theme.html",
   "https://codelabs.developers.google.com/codelabs/design-material-darktheme",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
+  "https://interfaces.rauno.me/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -55,6 +57,30 @@ en = "Slightly muted rather than pure white, for example `#ececf1`. Contrast sti
 name = "images"
 ru = "Фото не инвертируют. Логотипу и схемам часто нужна отдельная версия."
 en = "Photos are not inverted. Logos and diagrams often need their own version."
+
+[tip]
+ru = "При переключении темы отключайте на миг все transition, иначе части экрана перекрашиваются вразнобой."
+en = "Turn all transitions off for the instant the theme switches, or parts of the screen change color at different speeds."
+
+[[practice]]
+ru = "Заведите цвета по ролям: фон, слой, текст, акцент. Тема меняет только их значения."
+en = "Define colors by role: background, surface, text, accent. A theme changes only their values."
+
+[[practice]]
+ru = "Задайте `color-scheme: dark` на `html`, чтобы поля и полосы прокрутки тоже потемнели."
+en = "Set `color-scheme: dark` on `html` so that fields and scrollbars turn dark too."
+
+[[practice]]
+ru = "Примените выбранную тему до первой отрисовки, чтобы страница не вспыхнула белым."
+en = "Apply the chosen theme before the first paint so the page does not flash white."
+
+[[practice]]
+ru = "Выключите transition на время переключения и сразу верните."
+en = "Disable transitions while switching and restore them right after."
+
+[[practice]]
+ru = "Проверьте контраст каждой пары заново: светлая тема ничего не гарантирует."
+en = "Check the contrast of every pair again: passing in the light theme guarantees nothing."
 
 [prompt]
 ru = "Добавь тёмную тему через CSS-переменные: фон #121212, слои выше светлее, текст не чисто белый, акцент светлее, чем в светлой теме. По умолчанию следуй prefers-color-scheme, выбор человека запоминай."

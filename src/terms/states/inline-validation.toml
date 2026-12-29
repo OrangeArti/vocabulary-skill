@@ -1,0 +1,189 @@
+term = "Inline validation"
+level = "base"
+kind = "heuristic"
+aliases = ["on-blur validation", "live field check"]
+sources = [
+  "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid",
+  "https://design-system.service.gov.uk/components/error-message/",
+]
+
+[what]
+ru = "Поле проверяется сразу, как человек его закончил, и ответ появляется рядом. Ждать отправки всей формы не нужно."
+en = "A field is checked as soon as the person finishes it, and the answer appears beside it. No need to submit the whole form first."
+
+[search]
+ru = ["проверка поля сразу", "ошибка под полем при вводе", "форма ругается раньше времени", "когда показывать ошибку в форме", "валидация на лету"]
+en = ["check a field right away", "error under the field while typing", "when to show form errors", "form complains too early"]
+
+[[parts]]
+name = "field"
+side = "above"
+ru = "Поле, которое проверяют."
+en = "The field being checked."
+
+[[parts]]
+name = "error"
+side = "above"
+ru = "Ответ рядом с полем: что не так и как исправить. Место под него оставляют заранее, чтобы форма не прыгала."
+en = "The answer beside the field: what is wrong and how to fix it. Keep a place for it so the form does not jump."
+
+[[parts]]
+name = "next field"
+side = "below"
+ru = "Человек перешёл сюда, значит, прошлое поле закончено. Это и есть время проверки."
+en = "The person moved here, so the previous field is finished. That is the moment to check it."
+
+[[options]]
+name = "on blur"
+ru = "Проверка, когда человек ушёл из поля. Обычный выбор."
+en = "Checks when the person leaves the field. The usual choice."
+
+[[options]]
+name = "on input"
+ru = "Проверка на каждой букве. Хороша для нового пароля, в почте ругает раньше времени."
+en = "Checks on every letter. Good for a new password, too early for an email address."
+
+[[options]]
+name = "on submit"
+ru = "Проверка после кнопки. Об ошибке узнают в самом конце. Как запасная нужна всегда."
+en = "Checks after the button. People learn about a mistake at the very end. Always needed as a fallback."
+
+[[options]]
+name = "success mark"
+ru = "Галочка «подходит». Полезна в сложных полях: свободное имя, новый пароль."
+en = "A “looks good” tick. Helps in tricky fields: a free username, a new password."
+
+[[options]]
+name = ":user-invalid"
+ru = "Состояние в CSS: поле с ошибкой, но лишь после того, как человек его потрогал."
+en = "A CSS state: a field with a mistake, but only after the person has touched it."
+
+[[knobs]]
+id = "check"
+ru = "Когда проверять"
+en = "When to check"
+choices = ["on blur", "on input", "on submit"]
+good = ["on blur"]
+
+[tip]
+ru = "Показывайте ошибку, когда человек ушёл из поля, а не на первой букве. Исправил — уберите её сразу, не дожидаясь отправки."
+en = "Show the error when the person leaves the field, not at the first letter. Once it is fixed, clear it at once, before submit."
+
+[[practice]]
+ru = "Проверяйте поле, когда человек перешёл к следующему."
+en = "Check a field when the person moves to the next one."
+
+[[practice]]
+ru = "Пишите под полем, как исправить, и связывайте текст с полем через `aria-describedby`."
+en = "Write how to fix it under the field and tie the text to the field with `aria-describedby`."
+
+[[practice]]
+ru = "Пока ошибку исправляют, проверяйте на каждой букве и уберите текст, как только стало верно."
+en = "While the error is being fixed, check on every letter and clear the text as soon as it is right."
+
+[[practice]]
+ru = "Пустые обязательные поля отмечайте только после отправки."
+en = "Flag empty required fields only after submit."
+
+[[practice]]
+ru = "Повторите проверку на сервере: проверку в браузере легко обойти."
+en = "Repeat the check on the server: a check in the browser is easy to bypass."
+
+[prompt]
+ru = "Добавь inline validation в форму записи, момент проверки: {check}. Сообщение под полем говорит, как исправить, без слова «неверно». Как только значение верное, ошибка исчезает сразу. Место под сообщение оставь заранее. Свяжи его с полем через aria-describedby и aria-invalid. Введённое не стирай, проверку повтори на сервере."
+en = "Add inline validation to the sign-up form, moment of the check: {check}. The message under the field says how to fix it, without the word “invalid”. As soon as the value is right, the error disappears. Reserve space for the message. Tie it to the field with aria-describedby and aria-invalid. Never clear what was typed, and repeat the check on the server."
+
+[[confused]]
+name = "error state"
+ru = "Как выглядит ошибка. Inline validation — это когда и где её показать."
+en = "What an error looks like. Inline validation is about when and where to show it."
+
+[[confused]]
+name = "input validation"
+ru = "Проверка данных на сервере ради безопасности. Нужна, даже если форма уже всё проверила."
+en = "Checking data on the server for safety. Needed even if the form has checked everything."
+
+[demo]
+html = '''
+<div class="panel">
+  <label for="inline-validation-email">[[Ваша почта|Your email]]</label>
+  <input class="field mail" id="inline-validation-email" type="text" inputmode="email" autocomplete="off" spellcheck="false" value="eva@example" aria-describedby="inline-validation-message" data-is="field">
+  <p class="answer" data-is="error"><span id="inline-validation-message" role="status"></span></p>
+  <div class="pair">
+    <span class="rating"><label for="inline-validation-rating">[[Рейтинг|Rating]]</label><input class="field" id="inline-validation-rating" type="text" inputmode="numeric" autocomplete="off" value="1450" data-is="next field"></span>
+    <button type="button" class="btn send">[[Записаться|Sign up]]</button>
+  </div>
+</div>
+<div class="replay"><button type="button" class="btn ghost">[[Напечатать адрес|Type an address]]</button><p class="note" role="status">[[Или впишите свой|Or type your own]]</p></div>
+'''
+css = '''
+.panel { display: grid; gap: 4px; padding: 12px; }
+label { font-size: 0.9375rem; font-weight: 600; }
+.field { min-height: 40px; }
+.mail[aria-invalid="true"] { border: 2px solid #b3261e; padding: 0 11px; background: #fff5f4; }
+.mail.fine { border: 2px solid #1b6e3c; padding: 0 11px; }
+.answer { min-height: 24px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--muted); }
+.answer .wrong { color: #b3261e; }
+.answer .right { color: #1b6e3c; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+.rating { display: grid; gap: 4px; }
+.send { min-height: 40px; padding: 0 12px; }
+.replay { display: grid; justify-items: end; gap: 4px; margin-top: 10px; }
+.replay .btn { min-height: 40px; padding: 0 12px; }
+.replay .note { font-size: 0.9375rem; text-align: end; }
+'''
+js = '''
+const mail = demo.querySelector(".mail"), answer = demo.querySelector(".answer span"), note = demo.querySelector(".note"), play = demo.querySelector(".replay button");
+let when = "on blur", shown = false, red = 0;
+const mistake = () => {
+  if (/^\S+@\S+\.\S+$/.test(mail.value)) return null;
+  if (!mail.value.includes("@")) return ["Добавьте знак @", "Add the @ sign"];
+  return ["Допишите конец: .com, .org", "Add the ending: .com, .org"];
+};
+function show(verdict) {
+  const wrong = verdict === "check" && mistake();
+  shown = Boolean(wrong);
+  mail.setAttribute("aria-invalid", shown);
+  mail.classList.toggle("fine", verdict === "check" && !wrong);
+  answer.className = verdict !== "check" ? "" : wrong ? "wrong" : "right";
+  if (verdict !== "check") kit.say(answer, "Пришлём пары и время", "We will send pairings");
+  else kit.say(answer, ...(wrong || ["Адрес подходит", "The address works"]));
+}
+function typed() {
+  if (when === "on input") show("check");
+  else if (when === "on blur") show(mail.value && (shown || (mail.classList.contains("fine") && !mistake())) ? "check" : "wait");
+  if (shown) red++;
+}
+const left = () => { if (when !== "on submit" && mail.value) show("check"); };
+mail.addEventListener("input", typed);
+mail.addEventListener("change", left);
+demo.querySelector(".send").addEventListener("click", () => {
+  show("check");
+  if (shown) kit.say(note, "Форма не ушла", "The form was not sent");
+  else kit.say(note, "Вы в списке турнира", "You are on the list");
+});
+kit.run(play, async () => {
+  const pause = (ms) => kit.calm.matches ? null : kit.wait(ms);
+  mail.value = "";
+  red = 0;
+  show("wait");
+  kit.say(note, "Печатаем…", "Typing…");
+  for (const letter of "eva@example") { mail.value += letter; typed(); await pause(90); }
+  const early = red;
+  left();
+  await pause(when === "on submit" ? 500 : 1100);
+  if (when === "on submit") { show("check"); await pause(1100); }
+  for (const letter of ".com") { mail.value += letter; typed(); await pause(140); }
+  if (when === "on submit") { await pause(500); show("check"); }
+  if (when === "on input") kit.say(note, "Ругала зря, букв: " + early, "Scolded for " + early + " letters");
+  else if (when === "on blur") kit.say(note, "Одна ошибка, и вовремя", "One error, right on time");
+  else kit.say(note, "Ошибка ждала до кнопки", "The error waited for the button");
+});
+show("check");
+return ({ check }) => {
+  if (check === when) return;
+  when = check;
+  kit.say(note, "Теперь нажмите кнопку", "Now press the button");
+};
+'''

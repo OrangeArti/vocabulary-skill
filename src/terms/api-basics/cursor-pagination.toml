@@ -5,6 +5,7 @@ aliases = ["keyset pagination", "cursor-based pagination"]
 sources = [
   "https://docs.stripe.com/api/pagination",
   "https://relay.dev/graphql/connections.htm",
+  "https://www.postgresql.org/docs/current/indexes-ordering.html",
 ]
 
 [what]
@@ -57,6 +58,10 @@ en = "Limit"
 value = 3
 min = 2
 max = 5
+
+[tip]
+ru = "Под порядок выдачи сделайте в базе index по тем же столбцам. Тогда она берёт первые записи сразу, не сортируя весь список."
+en = "Add a database index on the same columns you sort by. The database can then take the first rows directly instead of sorting the whole list."
 
 [prompt]
 ru = "Сделай cursor pagination для `GET /posts`: limit по умолчанию {limit}, максимум 100. В ответе верни `items`, `next_cursor` и `has_more`. Сортируй по дате и id, чтобы порядок был однозначным."

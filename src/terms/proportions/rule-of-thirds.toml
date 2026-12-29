@@ -52,6 +52,10 @@ name = "center"
 ru = "Для симметричного кадра или портрета центр часто лучше. Это приём, а не закон."
 en = "For a symmetrical shot or a portrait the center is often better. This is a trick, not a law."
 
+[tip]
+ru = "Проверьте кадрирование на узком экране: при `object-fit: cover` края обрезаются, и герой уезжает с линии или пропадает."
+en = "Check the crop on a narrow screen: with `object-fit: cover` the edges are cut and the subject slides off the line or disappears."
+
 [prompt]
 ru = "Скадрируй фото в hero по rule of thirds: главный объект на правой линии трети, слева свободное место под заголовок. Задай object-position, чтобы на телефоне объект не обрезался."
 en = "Crop the hero photo by the rule of thirds: the subject on the right third line, free space on the left for the heading. Set object-position so the subject is not cut off on phones."

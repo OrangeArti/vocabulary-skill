@@ -1,0 +1,168 @@
+term = "Reference image"
+level = "base"
+kind = "standard"
+aliases = ["image prompt", "style reference", "subject reference"]
+sources = [
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+  "https://docs.bfl.ai/guides/prompting_guide_flux2.md",
+  "https://developer.adobe.com/firefly-services/docs/firefly-api/guides/concepts/style-image-reference/",
+  "https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations",
+]
+
+[what]
+ru = "Картинка-образец, которую дают генератору вместе с запросом. Из неё можно взять предмет, стиль, композицию или фон."
+en = "A sample picture given to the generator along with the prompt. It can lend its subject, style, layout or background."
+
+[search]
+ru = ["картинка-образец для нейросети", "сделай в таком же стиле", "референс для генерации", "взять стиль с одной картинки, а предмет с другой"]
+en = ["make it look like this picture", "use a photo as an example for AI", "copy style from another image"]
+
+[[parts]]
+name = "subject image"
+side = "above"
+ru = "Образец предмета: что нарисовать."
+en = "The subject sample: what to draw."
+
+[[parts]]
+name = "style image"
+side = "above"
+ru = "Образец стиля: как нарисовать."
+en = "The style sample: how to draw it."
+pro = { ru = "Скажите, что именно взять: «только краски и штрих, без самого предмета».", en = "Say exactly what to take: “only the inks and the line work, not the object”." }
+
+[[parts]]
+name = "result"
+side = "below"
+ru = "Предмет с одной картинки в стиле другой."
+en = "The subject of one picture in the style of the other."
+
+[[options]]
+name = "subject"
+ru = "Берём сам предмет или героя: форму, пропорции, детали."
+en = "Take the object or character itself: shape, proportions, details."
+
+[[options]]
+name = "style"
+ru = "Берём краски, линию, материал, свет."
+en = "Take the colors, line, material and light."
+
+[[options]]
+name = "layout"
+ru = "Берём расположение: что где стоит в кадре."
+en = "Take the arrangement: what stands where in the frame."
+
+[[options]]
+name = "strength"
+ru = "Насколько сильно влияет образец. В Firefly API от 1 до 100, без указания 50."
+en = "How strongly the sample acts. In the Firefly API it is 1 to 100, and 50 if not set."
+
+[[options]]
+name = "how many"
+ru = "Для Gemini 2.5 Flash Image советуют до 3 картинок, для более новых моделей до 14."
+en = "Up to 3 pictures are advised for Gemini 2.5 Flash Image, up to 14 for newer models."
+
+[[knobs]]
+id = "strength"
+ru = "Сила стиля"
+en = "Style strength"
+value = 85
+min = 1
+max = 100
+
+[tip]
+ru = "Пронумеруйте картинки и дайте каждой одну роль: «картинка 1 — только предмет, картинка 2 — только стиль»."
+en = "Number the pictures and give each one role: “image 1 is the subject only, image 2 is the style only”."
+
+[[practice]]
+ru = "Подберите отдельный образец под каждую задачу: предмет, стиль, композиция."
+en = "Pick a separate sample for each job: subject, style, layout."
+
+[[practice]]
+ru = "Обрежьте на образцах всё лишнее, иначе в результат попадёт и оно."
+en = "Crop everything extra off the samples, or it will end up in the result."
+
+[[practice]]
+ru = "Подпишите роли в запросе по номерам картинок."
+en = "State the roles in the prompt by picture number."
+
+[[practice]]
+ru = "Начните со средней силы и меняйте только её, пока предмет узнаётся."
+en = "Start at medium strength and change only that while the subject stays recognizable."
+
+[[practice]]
+ru = "Проверьте права: чужой рисунок нельзя выдавать за свой стиль."
+en = "Check the rights: someone else’s drawing is not yours to pass off as your style."
+
+[prompt]
+ru = "Добавь в форму генерации загрузку двух образцов: «Предмет» и «Стиль». У каждого превью, кнопка «Удалить» и подпись роли, между ними кнопка «Поменять местами». Ниже ползунок силы стиля от 1 до 100, по умолчанию {strength}. В запрос к модели подставляй номер картинки и её роль словами."
+en = "Add two sample uploads to the generation form: “Subject” and “Style”. Each has a preview, a Remove button and a role label, with a Swap button between them. Below, a style strength slider from 1 to 100, default {strength}. In the model prompt, state each picture number and its role in words."
+
+[image]
+ru = "Картинка 1 — предмет: возьми только форму чайника. Картинка 2 — стиль: возьми только технику, линогравюру в две краски, оранжевую и чёрную, с грубым параллельным штрихом на кремовой бумаге. Нарисуй чайник с картинки 1 в технике картинки 2, один предмет по центру, фон пустой."
+en = "Image 1 is the subject: take only the shape of the teapot. Image 2 is the style: take only the technique, a two-ink linocut in orange and black with coarse parallel cuts on cream paper. Draw the teapot from image 1 in the technique of image 2, one object in the center, plain background."
+
+[[confused]]
+name = "mood board"
+ru = "Много картинок для людей, чтобы договориться о настроении. Референс читает модель."
+en = "Many pictures for people to agree on a mood. A reference is read by the model."
+
+[[confused]]
+name = "character consistency"
+ru = "Один и тот же герой в серии картинок. Референс — способ этого добиться."
+en = "The same character across a series. A reference is one way to get there."
+
+[demo]
+plate = "plain"
+html = '''
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+  <linearGradient id="reference-image-soft" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2b33" stop-opacity=".45"/></linearGradient>
+  <pattern id="reference-image-cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><path d="M0 2h7" stroke="#17120f" stroke-width="2.600"/></pattern>
+  <path id="reference-image-pot" d="M38 62q-14-2-20-18q-2-5-8-5l1-6q12-1 16 9q5 10 13 8q4-16 22-19q-3-8 6-9q9 1 6 9q17 3 22 17q16-6 19 9q2 15-20 24q-3 11-12 17H50q-10-8-12-36zM96 55q2 6 1 14q10-5 9-11q-2-6-10-3z"/>
+  <path id="reference-image-fish" d="M8 58q14-26 46-26q4-14 20-14q-3 8 1 17q14 5 22 15q8-14 19-16q-6 16-4 24q-2 10 5 24q-12-2-20-15q-9 11-24 15q-2 9-13 11q1-6-2-10q-33 1-50-25z"/>
+</defs></svg>
+<div class="inputs">
+  <figure data-is="subject image"><div class="tile one"></div><figcaption></figcaption></figure>
+  <button type="button" class="swap"><span class="hidden">[[Поменять роли|Swap the roles]]</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure data-is="style image"><div class="tile two"></div><figcaption></figcaption></figure>
+</div>
+<div class="out" data-is="result"></div>
+'''
+css = '''
+.defs { position: absolute; }
+.inputs { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; gap: 8px; }
+figure { margin: 0; }
+.tile { overflow: hidden; border-radius: 8px; }
+.tile svg, .out svg { display: block; width: 100%; }
+figcaption { margin-top: 4px; font-size: 0.8125rem; font-weight: 700; line-height: 1.2; text-align: center; }
+.swap { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; }
+.out { overflow: hidden; margin-top: 8px; border-radius: 12px; }
+'''
+js = '''
+const one = demo.querySelector(".one"), two = demo.querySelector(".two"), out = demo.querySelector(".out");
+const [oneRole, twoRole] = demo.querySelectorAll("figcaption"), swap = demo.querySelector(".swap");
+const SHAPE = { pot: "#reference-image-pot", fish: "#reference-image-fish" };
+// Два стиля для любого силуэта: мягкая керамика и линогравюра в две краски
+const EXTRA = {
+  pot: ["<circle cx='70' cy='20' r='4' fill='#2c5a55'/><path d='M47 38q22 7 46 0' fill='none' stroke='#2c5a55' stroke-width='2'/>", "<path d='M43 45q24 8 48 0M41 62q26 9 53 0' fill='none' stroke='#f7ecd2' stroke-width='4'/><circle cx='70' cy='20' r='4' fill='#17120f'/>"],
+  fish: ["<circle cx='30' cy='53' r='4' fill='#fff'/><circle cx='29' cy='53' r='2' fill='#1d2b33'/><path d='M44 44q8 14 0 30' fill='none' stroke='#2c5a55' stroke-width='2'/>", "<circle cx='30' cy='53' r='6' fill='#f7ecd2'/><circle cx='30' cy='53' r='2.500' fill='#17120f'/><path d='M44 42q9 16 0 32M56 42q9 15 0 31M68 43q8 13 0 28' fill='none' stroke='#f7ecd2' stroke-width='4'/>"],
+};
+const clay = (shape) => `<rect width="240" height="100" fill="#d9e2dc"/><path d="M0 76h240v24H0z" fill="#c3d0c8"/><g transform="translate(64 5) scale(.9)"><ellipse cx="66" cy="95" rx="44" ry="4" fill="#1d2b33" opacity=".28"/><use href="${SHAPE[shape]}" fill="#6fa79b"/><use href="${SHAPE[shape]}" fill="url(#reference-image-soft)"/>${EXTRA[shape][0]}</g>`;
+const lino = (shape) => {
+  let rays = "";
+  for (let i = 0; i < 26; i++) rays += `<path d="M${i * 10 - 4} ${(i * 37) % 22 + 4}v${8 + (i * 13) % 12}M${i * 10} ${76 + (i * 29) % 12}v10" stroke="#17120f" stroke-width="2.200"/>`;
+  return `<rect width="240" height="100" fill="#f7ecd2"/>${rays}<g transform="translate(64 5) scale(.9)"><use href="${SHAPE[shape]}" fill="#f7ecd2" stroke="#f7ecd2" stroke-width="13" stroke-linejoin="round"/><use href="${SHAPE[shape]}" fill="#ee6c1f" stroke="#17120f" stroke-width="4.500" stroke-linejoin="round"/><use href="${SHAPE[shape]}" fill="url(#reference-image-cut)" clip-path="inset(45% 0 0 0)"/>${EXTRA[shape][1]}</g>`;
+};
+const picture = (inside, box) => `<svg viewBox="${box}" role="img" aria-label="Picture">${inside}</svg>`;
+let straight = true, strength = 85;
+function show() {
+  const [thing, base, style, other] = straight ? ["pot", clay, lino, "fish"] : ["fish", lino, clay, "pot"];
+  one.innerHTML = picture(base(thing), "57 4 126 94");
+  two.innerHTML = picture(style(other), "57 4 126 94");
+  out.innerHTML = picture(`${base(thing)}<g opacity="${strength / 100}">${style(thing)}</g>`, "0 0 240 100");
+  const [first, second] = straight ? [1, 2] : [2, 1];
+  kit.say(oneRole, first + ": предмет", first + ": subject");
+  kit.say(twoRole, second + ": стиль", second + ": style");
+}
+swap.addEventListener("click", () => { straight = !straight; show(); });
+return (knobs) => { strength = knobs.strength; show(); };
+'''

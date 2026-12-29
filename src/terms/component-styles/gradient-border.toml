@@ -1,0 +1,155 @@
+term = "Gradient border"
+level = "base"
+kind = "trend"
+aliases = ["gradient outline", "gradient stroke", "rainbow border"]
+sources = [
+  "https://css-tricks.com/gradient-borders-in-css/",
+  "https://web.dev/articles/css-border-animations",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/gradient-border",
+  "https://webkit.org/blog/16214/background-clip-border-area/",
+]
+
+[what]
+ru = "Рамка, которая по пути вокруг блока переходит из одного цвета в другой. Выделяет одну карточку среди спокойных."
+en = "A border that changes from one color to another on its way around a block. It singles out one card among calm ones."
+
+[search]
+ru = ["рамка с переливом цвета", "цветная обводка карточки", "рамка градиентом", "разноцветный контур вокруг блока"]
+en = ["border that changes color", "colorful card outline", "rainbow frame around a box"]
+
+[[parts]]
+name = "gradient line"
+side = "above"
+ru = "Сама линия. Толщина везде одна, меняется только цвет."
+en = "The line itself. Its thickness stays the same, only the color changes."
+pro = { ru = "Часто хватает 1–2 px на карточке и 3–4 px на крупном блоке. Толще уже спорит с содержимым.", en = "Often 1–2 px is enough on a card and 3–4 px on a large block. Thicker starts to fight the content." }
+
+[[parts]]
+name = "corner"
+side = "above"
+ru = "Скруглённый угол. По нему сразу видно, верно ли сделана рамка."
+en = "The rounded corner. It shows at once whether the border is made right."
+
+[[parts]]
+name = "solid center"
+side = "above"
+ru = "Ровная заливка внутри. На ней перелив читается, на пёстрой теряется."
+en = "The flat fill inside. The blend reads against it and gets lost on a busy one."
+
+[[options]]
+name = "two backgrounds"
+ru = "Рамка прозрачная, под ней два фона: ровный до `padding-box`, градиент до `border-box`. Скругление работает."
+en = "The border is transparent with two backgrounds under it: a flat one up to `padding-box`, a gradient up to `border-box`. Rounding works."
+
+[[options]]
+name = "border-image"
+ru = "Самая короткая запись, но с `border-radius` не дружит: углы останутся прямыми."
+en = "The shortest way, but it does not work with `border-radius`: the corners stay square."
+
+[[options]]
+name = "border-area"
+ru = "Новое значение `background-clip`: фон рисуется только на рамке. Появилось в Safari 18.2, проверьте поддержку."
+en = "A new `background-clip` value: the background is painted only on the border. It arrived in Safari 18.2, so check support."
+
+[[options]]
+name = "colors"
+ru = "Два-три соседних цвета бренда. Полная радуга и фиолетово-синий перелив выглядят как заготовка."
+en = "Two or three neighboring brand colors. A full rainbow or a purple-blue blend looks like a stock preset."
+
+[[knobs]]
+id = "width"
+ru = "Толщина"
+en = "Thickness"
+unit = "px"
+value = 4
+min = 1
+max = 12
+
+[[knobs]]
+id = "angle"
+ru = "Угол перелива"
+en = "Blend angle"
+unit = "°"
+value = 120
+min = 0
+max = 360
+step = 10
+
+[tip]
+ru = "Одна такая карточка на экран: та, которую нужно выбрать. Цвета берите из бренда, а не готовый фиолетово-синий набор."
+en = "One such card per screen: the one to choose. Take the colors from the brand, not from a stock purple-blue preset."
+
+[[practice]]
+ru = "Выберите одну карточку, которую и правда стоит выделить, остальным оставьте серую рамку."
+en = "Pick the one card that deserves it and leave a gray border on the rest."
+
+[[practice]]
+ru = "Возьмите 2–3 цвета бренда, близких по яркости."
+en = "Take 2–3 brand colors of similar brightness."
+
+[[practice]]
+ru = "Сделайте рамку прозрачной и положите под неё два фона: `padding-box` и `border-box`."
+en = "Make the border transparent and lay two backgrounds under it: `padding-box` and `border-box`."
+
+[[practice]]
+ru = "Проверьте углы и самое бледное место линии на фоне страницы."
+en = "Check the corners and the palest spot of the line against the page."
+
+[[practice]]
+ru = "Задайте обычный цвет рамки для режима высокой контрастности: градиент там пропадёт."
+en = "Set a plain border color for high-contrast mode, because the gradient disappears there."
+
+[prompt]
+ru = "Выдели карточку курса через gradient border: линия {width} px, градиент под углом {angle}° из медного, охры и бирюзового, радиус 22 px. Сделай двумя фонами, padding-box и border-box, а не border-image, чтобы углы были круглыми. Остальные карточки с обычной серой рамкой."
+en = "Highlight the course card with a gradient border: a {width} px line, a gradient at {angle}° from copper through ochre to teal, a 22 px radius. Use two backgrounds, padding-box and border-box, not border-image, so the corners stay round. Leave a plain gray border on the other cards."
+
+[[confused]]
+name = "border beam"
+ru = "По рамке бежит огонёк. Здесь линия стоит на месте."
+en = "A light runs along the border. Here the line stays still."
+
+[[confused]]
+name = "neon glow"
+ru = "Свет расходится наружу. Здесь край чёткий."
+en = "Light spreads outward. Here the edge is crisp."
+
+[[confused]]
+name = "gradient"
+ru = "Перелив на всей площади, а не только на линии."
+en = "A blend over the whole area, not only on the line."
+[demo]
+plate = "plain"
+html = '''
+<div class="course two">
+  <i class="lineup" data-is="gradient line"></i><i class="round" data-is="corner"></i><i class="core" data-is="solid center"></i>
+  <svg viewBox="0 0 64 48" aria-hidden="true"><path fill="none" stroke="#e8d9c0" stroke-width="5" d="M46 16h6q8 0 8 8t-10 9h-6"/><path fill="#e8d9c0" d="M6 6h42l-4 30q-2 8-10 8H20q-8 0-10-8z"/><path fill="#2f8f80" d="M6 6h42l-1.800 13q-5 7-9 1t-9 3-10-2-11-3z"/></svg>
+  <small>[[Гончарная мастерская|Pottery studio]]</small><b>[[Первая чашка|Your first cup]]</b><span>[[8 вечеров за кругом|8 evenings at the wheel]]</span>
+</div>
+<div class="ways" role="group" aria-label="CSS">
+  <button type="button" value="two" aria-pressed="true">[[Два фона|Two backgrounds]]</button><button type="button" value="image" aria-pressed="false">border-image</button>
+</div>
+'''
+css = '''
+.course { --blend: linear-gradient(var(--angle), #e0703a, #f0b84a 45%, #2fb7a3); position: relative; display: grid; gap: 4px; min-height: 140px; align-content: end; padding: 18px; border: var(--width) solid transparent; border-radius: 22px; color: #fff; }
+.two { background: linear-gradient(#1c2a28, #1c2a28) padding-box, var(--blend) border-box; }
+.image { background: #1c2a28; border-image: var(--blend) 1; }
+.course b { font-size: 1.5rem; line-height: 1.15; }
+.course > small, .course > span { font-size: 0.875rem; line-height: 1.35; }
+.course svg { width: 58px; margin-bottom: 6px; }
+.course i { position: absolute; pointer-events: none; }
+.lineup { top: calc(var(--width) * -1); left: 12%; width: 30%; height: var(--width); }
+.round { top: calc(var(--width) * -1); right: calc(var(--width) * -1); width: 24px; height: 24px; }
+.core { top: 0; left: 50%; width: 24%; height: 60%; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ways button { min-height: 44px; padding: 2px 6px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.15; }
+.ways [aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (forced-colors: active) { .course { border-color: CanvasText; } }
+'''
+js = '''
+const course = demo.querySelector(".course"), ways = [...demo.querySelectorAll(".ways button")];
+for (const way of ways) way.addEventListener("click", () => {
+  course.className = "course " + way.value;
+  for (const other of ways) other.ariaPressed = other === way;
+});
+return (knobs) => { course.style.setProperty("--width", knobs.width + "px"); course.style.setProperty("--angle", knobs.angle + "deg"); };
+'''

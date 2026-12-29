@@ -1,0 +1,200 @@
+term = "Risograph"
+level = "base"
+kind = "trend"
+aliases = ["riso", "riso print"]
+sources = [
+  "https://en.wikipedia.org/wiki/Risograph",
+  "https://www.mica.edu/campus-life-and-resources/places-and-spaces/maker-spaces-fabrication-studios/printmaking-studio/risograph-file-prep/",
+  "https://lib.utah.edu/collections/book-arts/risograph.php",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode",
+]
+
+[what]
+ru = "Вид отпечатка с ризографа: две-три яркие краски ложатся по очереди, видны зерно и лёгкий сдвиг слоёв."
+en = "The look of a risograph print: two or three vivid inks laid down one after another, with visible grain and slightly shifted layers."
+
+[search]
+ru = ["плакат с зерном и сдвигом красок", "печать в две краски", "неоновые краски на шершавой бумаге", "ризография", "ризограф"]
+en = ["two-color grainy poster", "misaligned ink print", "fluorescent ink zine print"]
+
+[[parts]]
+name = "overprint"
+side = "above"
+ru = "Одна краска легла на другую, и вышел третий цвет."
+en = "One ink lies over another and makes a third color."
+pro = { ru = "Проверяйте наложение в режиме Multiply: у слоя будет `mix-blend-mode: multiply`.", en = "Check the overlap in Multiply mode: give the layer `mix-blend-mode: multiply`." }
+
+[[parts]]
+name = "misregistration"
+side = "above"
+ru = "Слои немного не совпали, и по краю видна щель или кайма."
+en = "The layers missed each other a little, so an edge shows a gap or a fringe."
+
+[[parts]]
+name = "grain"
+side = "below"
+ru = "Полутон из мелких крупинок вместо плавного перехода."
+en = "A shade made of small specks instead of a smooth blend."
+
+[[options]]
+name = "spot inks"
+ru = "Готовые краски из барабана. Они не смешиваются заранее, каждая печатается своим слоем."
+en = "Ready inks, one per drum. They are not mixed beforehand, each prints as its own layer."
+
+[[options]]
+name = "inks"
+ru = "Обычно 1–3. Каждая краска — ещё один прогон бумаги."
+en = "Usually 1–3. Each ink is one more pass of the paper."
+
+[[options]]
+name = "light tint"
+ru = "Светлая краска при слабой плотности сливается с бумагой. Мастерская MICA просит поднимать её до 25%."
+en = "A light ink at low density looks like bare paper. The MICA print studio asks to raise it to 25%."
+
+[[options]]
+name = "solid"
+ru = "Большое пятно на 100% мажется и может застрять в машине. MICA советует снижать до 85%."
+en = "A large area at 100% smudges and may jam the machine. MICA advises lowering it to 85%."
+
+[[options]]
+name = "margins"
+ru = "Поля от 0,25 дюйма, около 6 мм: до края краска не доходит."
+en = "Margins from 0.25 inch, about 6 mm: the ink does not reach the edge."
+
+[[options]]
+name = "best for"
+ru = "Афиши, зины, открытки, обложки, этикетки небольших марок."
+en = "Posters, zines, postcards, covers, labels of small brands."
+
+[[knobs]]
+id = "shift"
+ru = "Сдвиг слоёв"
+en = "Layer shift"
+unit = "px"
+value = 5
+min = 0
+max = 14
+
+[[knobs]]
+id = "grain"
+ru = "Зерно"
+en = "Grain"
+unit = "%"
+value = 80
+min = 0
+max = 100
+step = 10
+
+[tip]
+ru = "Назовите 2–3 краски и цвет их наложения, остальное оставьте бумаге. Зерно поверх полноцветной картинки — это ещё не ризограф."
+en = "Name 2–3 inks and the color of their overlap, leave the rest to paper. Grain over a full-color picture is not a risograph yet."
+
+[[practice]]
+ru = "Выберите две краски и заранее проверьте их наложение."
+en = "Pick two inks and check their overlap first."
+
+[[practice]]
+ru = "Разложите рисунок на серые слои, по одному на краску."
+en = "Split the drawing into gray layers, one per ink."
+
+[[practice]]
+ru = "Рисуйте крупными пятнами: тонкие детали двух слоёв не совпадут."
+en = "Draw in large shapes: thin details of two layers will not line up."
+
+[[practice]]
+ru = "Передайте полутон зерном, а не плавным градиентом."
+en = "Make shades with grain, not with a smooth gradient."
+
+[[practice]]
+ru = "Оставьте поля и открытую бумагу."
+en = "Leave margins and bare paper."
+
+[prompt]
+ru = "Сделай афишу в стиле risograph (печать на ризографе): две краски, розовая и синяя, каждая отдельным слоем SVG с `mix-blend-mode: multiply`. Сдвиг слоёв {shift} px, зерно {grain}% через feTurbulence. Фон кремовый, крупные формы, поля пустые. Текст одной тёмной краской, без зерна."
+en = "Make the poster look like a risograph print: two inks, pink and blue, each a separate SVG layer with `mix-blend-mode: multiply`. Shift the layers by {shift} px, {grain}% grain with feTurbulence. Cream background, large shapes, empty margins. Set the text in one dark ink with no grain."
+
+[image]
+ru = "Плакат, отпечатанный на ризографе в две краски: флуоресцентно-розовое солнце и синий кит, на пересечении густой фиолетовый, слои слегка сдвинуты, крупное зерно в тенях, кремовая шершавая бумага, большие простые формы, широкие поля."
+en = "Two-color risograph poster: a fluorescent pink sun and a blue whale, their overlap prints as deep violet, layers slightly misregistered, coarse grain in the shadows, off-white uncoated paper, large simple shapes, wide margins."
+
+[[confused]]
+name = "screen print"
+ru = "Густая краска через сетку, слой плотный и ровный. У ризографа он тоньше и зернистый."
+en = "Thick ink pushed through mesh, a dense even layer. A risograph layer is thinner and grainy."
+
+[[confused]]
+name = "duotone"
+ru = "Два цвета делят тона одной фотографии. Здесь у каждой краски свой рисунок."
+en = "Two colors share the tones of one photo. Here each ink has a drawing of its own."
+
+[[confused]]
+name = "halftone"
+ru = "Способ передать тон точками. Им пользуется и ризограф."
+en = "A way to make tone with dots. A risograph can use it too."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <svg viewBox="0 0 360 232" role="img" aria-label="Whale, risograph print">
+    <defs>
+      <linearGradient id="risograph-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-opacity="0.95"/><stop offset="1" stop-opacity="0.25"/></linearGradient>
+      <linearGradient id="risograph-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0.25" stop-opacity="0.95"/><stop offset="1" stop-opacity="0.3"/></linearGradient>
+      <filter id="risograph-one" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="dust"/><feComposite in="SourceAlpha" in2="dust" operator="arithmetic" result="ink"/><feFlood class="first"/><feComposite in2="ink" operator="in"/></filter>
+      <filter id="risograph-two" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="dust"/><feComposite in="SourceAlpha" in2="dust" operator="arithmetic" result="ink"/><feFlood class="second"/><feComposite in2="ink" operator="in"/></filter>
+    </defs>
+    <g class="ink" filter="url(#risograph-one)">
+      <circle cx="216" cy="98" r="82" fill="url(#risograph-sun)"/>
+      <path d="M16 214c22-16 40-16 60 0s40 16 62 0 40-16 62 0 40 16 62 0 40-16 62 0 14 8 20 8v10H16z" opacity="0.9"/>
+      <path d="M52 40l9 7 11-8-8 14zM86 24l8 6 9-7-7 12zM310 44l8 6 10-7-8 12z" opacity="0.9"/>
+    </g>
+    <g class="ink over" filter="url(#risograph-two)">
+      <path fill="url(#risograph-body)" fill-rule="evenodd" d="M34 148c0-54 66-78 136-70 62 7 98 40 134 28-4-18-16-28-32-30 24-10 44 0 50 18 8-16 22-24 38-20-8 10-14 32-38 46-30 38-92 72-172 74-68 2-116-10-116-46zM72 128a6 6 0 1 0 12 0a6 6 0 1 0-12 0z"/>
+      <path d="M104 72c-2-16-10-24-24-26 10-6 20-2 26 6 4-10 14-16 26-12-14 4-20 14-20 32z" opacity="0.9"/>
+      <path d="M16 206c22-14 40-14 60 0s40 14 62 0 40-14 62 0 40 14 62 0 40-14 62 0 14 6 20 6v8H16z" opacity="0.85"/>
+    </g>
+    <path class="folds" d="M42 168c40 12 84 14 126 6M50 178c36 10 70 11 104 5M66 187c24 6 46 6 70 2"/>
+  </svg>
+  <i class="both" data-is="overprint"></i><i class="gap" data-is="misregistration"></i><i class="dust" data-is="grain"></i>
+  <div class="title"><b>[[Киты и кино|Whales on film]]</b><span>[[Маяк, 3 августа|Lighthouse, 3 August]]</span></div>
+</div>
+<div class="pairs" role="group" aria-label="Inks">
+  <button type="button" aria-pressed="true" style="--a: #ff48b0; --b: #3255a4"><span class="hidden">[[Розовая и синяя|Pink and blue]]</span></button>
+  <button type="button" aria-pressed="false" style="--a: #ffe000; --b: #3255a4"><span class="hidden">[[Жёлтая и синяя|Yellow and blue]]</span></button>
+  <button type="button" aria-pressed="false" style="--a: #ff6c2f; --b: #306555"><span class="hidden">[[Оранжевая и зелёная|Orange and green]]</span></button>
+</div>
+'''
+css = '''
+.sheet { --a: #ff48b0; --b: #3255a4; position: relative; max-width: 420px; margin: 0 auto; background: #f7f2e6; color: var(--b); box-shadow: 0 2px 10px rgb(22 32 58 / 0.25); overflow: hidden; }
+svg { display: block; width: 100%; isolation: isolate; }
+.ink { mix-blend-mode: multiply; }
+.first { flood-color: var(--a); }
+.second { flood-color: var(--b); }
+.folds { fill: none; stroke: #f7f2e6; stroke-width: 2.5; stroke-linecap: round; }
+i { position: absolute; }
+.both { left: 44%; top: 34%; width: 16%; height: 14%; }
+.gap { left: 78%; top: 24%; width: 10%; height: 18%; }
+.dust { left: 12%; top: 54%; width: 18%; height: 12%; }
+.title { padding: 2px 5% 10px; text-align: right; font-size: 0.875rem; font-weight: 600; }
+.title b { display: block; font-size: 1.375rem; font-weight: 900; line-height: 1.15; }
+.pairs { display: flex; justify-content: end; gap: 8px; max-width: 420px; margin: 12px auto 0; }
+.pairs button { position: relative; width: 52px; height: 40px; padding: 0; border: 2px solid var(--border); border-radius: 8px; background: #f7f2e6; }
+.pairs button::before, .pairs button::after { content: ""; position: absolute; left: 7px; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--a); mix-blend-mode: multiply; }
+.pairs button::after { left: 19px; background: var(--b); }
+.pairs [aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const sheet = demo.querySelector(".sheet"), over = demo.querySelector(".over"), buttons = [...demo.querySelectorAll(".pairs button")];
+const dusts = demo.querySelectorAll('feComposite[operator="arithmetic"]');
+for (const button of buttons) button.addEventListener("click", () => {
+  for (const name of ["--a", "--b"]) sheet.style.setProperty(name, button.style.getPropertyValue(name));
+  for (const other of buttons) other.ariaPressed = other === button;
+});
+return (knobs) => {
+  const shift = +knobs.shift, grain = knobs.grain / 100;
+  over.setAttribute("transform", "translate(" + -shift + " " + shift * 0.6 + ")");
+  // Плотность краски складывается с шумом, и слабый тон рассыпается на крупинки
+  for (const dust of dusts) for (const [name, value] of Object.entries({ k1: 0, k2: 1 + 7 * grain, k3: 8 * grain, k4: -8 * grain })) dust.setAttribute(name, value);
+};
+'''

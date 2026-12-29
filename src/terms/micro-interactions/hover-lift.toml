@@ -1,0 +1,171 @@
+term = "Hover lift"
+level = "base"
+kind = "heuristic"
+aliases = ["card lift", "lift on hover"]
+sources = [
+  "https://atlassian.design/foundations/motion/",
+  "https://interfaces.rauno.me/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://web.dev/articles/animations-guide",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Карточка под курсором приподнимается на несколько пикселей, тень под ней растёт. Видно, что карточку можно открыть."
+en = "A card under the cursor rises a few pixels and its shadow grows. It tells you the card can be opened."
+
+[search]
+ru = ["карточка приподнимается при наведении", "карточка всплывает под курсором", "тень увеличивается при наведении", "карточка поднимается мышкой"]
+en = ["card rises on hover", "card floats up under the mouse", "shadow grows on hover"]
+
+[[parts]]
+name = "lifted card"
+side = "above"
+ru = "Карточка под курсором: сдвинута вверх."
+en = "The card under the cursor, moved up."
+pro = { ru = "Наведение ловите на неподвижной обёртке, а двигайте карточку внутри неё. Иначе у нижнего края она задрожит.", en = "Catch the hover on a wrapper that stays still and move the card inside it. Otherwise the card jitters at its bottom edge." }
+
+[[parts]]
+name = "shadow"
+side = "below"
+ru = "Тень. Чем выше карточка, тем тень больше и мягче."
+en = "The shadow. The higher the card, the larger and softer it is."
+
+[[parts]]
+name = "resting card"
+side = "above"
+ru = "Карточка в покое: лежит на месте, тени почти нет."
+en = "A card at rest: it stays in place with almost no shadow."
+
+[[options]]
+name = "translate"
+ru = "Сдвиг вверх. Часто 2–8 px: `translate: 0 -4px`."
+en = "The move up. Often 2–8 px: `translate: 0 -4px`."
+
+[[options]]
+name = "box-shadow"
+ru = "Тень под поднятой карточкой. Плавнее всего менять прозрачность готовой тени, а не её размытие."
+en = "The shadow under the lifted card. It is smoothest to fade in a ready-made shadow instead of changing its blur."
+
+[[options]]
+name = "scale"
+ru = "Иногда карточку ещё и чуть увеличивают. Обычно хватает одного сдвига."
+en = "Sometimes the card also grows a little. The move alone is usually enough."
+
+[[options]]
+name = "@media (hover: hover)"
+ru = "Включает подъём только там, где есть курсор. На телефоне эффект может залипнуть после касания."
+en = "Turns the lift on only where there is a cursor. On a phone it can get stuck after a tap."
+
+[[knobs]]
+id = "lift"
+ru = "Подъём"
+en = "Lift"
+unit = "px"
+value = 4
+min = 0
+max = 24
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 150
+min = 0
+max = 800
+step = 50
+good = [50, 150]
+
+[tip]
+ru = "Поднимайте только то, что нажимается, за 50–150 ms. Сдвиг часто всего 2–8 px: карточка отвечает, а не прыгает."
+en = "Lift only what can be clicked, in 50–150 ms. The move is often just 2–8 px: the card responds, it does not jump."
+
+[[practice]]
+ru = "Ловите наведение на обёртке, которая стоит на месте, а двигайте карточку внутри."
+en = "Catch the hover on a wrapper that stays still, and move the card inside it."
+
+[[practice]]
+ru = "Двигайте через `translate`, а не `margin` или `top`: соседние карточки останутся на месте."
+en = "Move it with `translate`, not `margin` or `top`, so the other cards stay put."
+
+[[practice]]
+ru = "Нарисуйте большую тень заранее в отдельном слое и меняйте его `opacity`."
+en = "Draw the large shadow in advance on its own layer and change that layer’s `opacity`."
+
+[[practice]]
+ru = "Оберните эффект в `@media (hover: hover) and (pointer: fine)` и повторите его для `:focus-visible`."
+en = "Wrap the effect in `@media (hover: hover) and (pointer: fine)` and repeat it for `:focus-visible`."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте тень, но карточку не сдвигайте."
+en = "Under `prefers-reduced-motion` keep the shadow but do not move the card."
+
+[prompt]
+ru = "Добавь карточкам hover lift: при наведении карточка поднимается на {lift} px через translate за {duration} ms ease-out, тень под ней проявляется через opacity. Наведение лови на неподвижной обёртке. Только в @media (hover: hover) and (pointer: fine), то же для :focus-visible. При prefers-reduced-motion только тень."
+en = "Add a hover lift to the cards: on hover the card rises {lift} px with translate in {duration} ms ease-out, and its shadow fades in with opacity. Catch the hover on a wrapper that stays still. Only in @media (hover: hover) and (pointer: fine), and the same for :focus-visible. Under prefers-reduced-motion change only the shadow."
+
+[[confused]]
+name = "hover zoom"
+ru = "Растёт картинка внутри рамки, сама карточка стоит на месте."
+en = "The image grows inside its frame while the card stays put."
+
+[[confused]]
+name = "elevation"
+ru = "Постоянная высота слоя: меню всегда выше страницы. Hover lift меняет высоту на время."
+en = "The permanent height of a layer: a menu always sits above the page. Hover lift changes it for a moment."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shop">
+  <button type="button" class="slot up"><span class="shade" data-is="shadow"></span><span class="tile" data-is="lifted card"><span class="pic"></span><b>[[Кружка|Mug]]</b><span>[[900 ₽|$12]]</span></span></button>
+  <button type="button" class="slot"><span class="shade"></span><span class="tile" data-is="resting card"><span class="pic"></span><b>[[Чайник|Teapot]]</b><span>[[2 400 ₽|$30]]</span></span></button>
+  <svg class="pointer" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M3 1l10 8-4.5.6 2.5 4.6-2 1-2.5-4.7L3 13.5z" fill="#16203a" stroke="#fff" stroke-width="1.2"/></svg>
+</div>
+'''
+css = '''
+.shop { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 340px; margin: 0 auto; padding: 12px 8px 20px; }
+.slot { position: relative; min-width: 0; padding: 0; border: 0; border-radius: 12px; background: none; text-align: left; }
+.tile { position: relative; display: grid; gap: 4px; padding: 10px; border: 1px solid #c6cedd; border-radius: 12px; background: #fff; transition: translate var(--time) ease-out; }
+.pic { margin-bottom: 4px; }
+.shade { position: absolute; inset: 24px 6px -10px; border-radius: 12px; background: rgb(22 32 58 / 0.55); filter: blur(8px); opacity: 0.12; transition: opacity var(--time) ease-out; }
+.up .tile { translate: 0 calc(var(--lift) * -1); }
+.up .shade { opacity: 1; }
+.pointer { position: absolute; left: 32%; top: 58px; pointer-events: none; }
+.away .pointer { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .up .tile { translate: none; } .tile, .shade { transition: none; } }
+'''
+js = '''
+const shop = demo.querySelector(".shop");
+const slots = [...demo.querySelectorAll(".slot")];
+const lift = (up) => {
+  for (const slot of slots) {
+    slot.classList.toggle("up", slot === up);
+    if (!up) continue;
+    slot.querySelector(".tile").dataset.is = slot === up ? "lifted card" : "resting card";
+    slot.querySelector(".shade").dataset.is = slot === up ? "shadow" : "";
+  }
+};
+// Пока настоящего курсора нет, первую карточку держит нарисованный
+const idle = () => {
+  shop.classList.remove("away");
+  lift(slots[0]);
+};
+const real = (slot) => {
+  shop.classList.add("away");
+  lift(slot);
+};
+shop.addEventListener("pointerenter", () => real());
+shop.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && idle());
+for (const slot of slots) {
+  slot.addEventListener("pointerenter", () => real(slot));
+  slot.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && real());
+  slot.addEventListener("focus", () => real(slot));
+  slot.addEventListener("blur", idle);
+}
+return (knobs) => {
+  demo.style.setProperty("--lift", knobs.lift + "px");
+  demo.style.setProperty("--time", knobs.duration + "ms");
+};
+'''

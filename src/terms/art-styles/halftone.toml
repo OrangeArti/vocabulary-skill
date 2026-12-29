@@ -1,0 +1,180 @@
+term = "Halftone"
+level = "base"
+kind = "standard"
+aliases = ["halftone dots", "dot screen", "raster dots"]
+sources = [
+  "https://en.wikipedia.org/wiki/Halftone",
+  "https://en.wikipedia.org/wiki/Ben-Day_process",
+]
+
+[what]
+ru = "Способ передать полутона одной краской: картинку разбивают на точки. Крупные точки издали кажутся тёмными, мелкие светлыми."
+en = "A way to print shades with a single ink: the picture is broken into dots. From afar large dots look dark and small ones look light."
+
+[search]
+ru = ["картинка из точек", "точки как в старой газете", "растровые точки", "печать в точку", "полутон", "растр"]
+en = ["picture made of dots", "newspaper dots effect", "comic print dots"]
+
+[[parts]]
+name = "large dots"
+side = "above"
+ru = "Тень. Точки разрослись и почти слились."
+en = "Shadow. The dots have grown until they nearly merge."
+
+[[parts]]
+name = "small dots"
+side = "above"
+ru = "Свет. Точки мелкие, между ними видна бумага."
+en = "Light. The dots are small and the paper shows between them."
+pro = { ru = "Под точками не должно остаться плавной картинки. Точки её заменяют, а не лежат сверху.", en = "No smooth picture should remain under the dots. They replace it rather than sit on top." }
+
+[[options]]
+name = "screen ruling"
+ru = "Сколько рядов точек в дюйме, lpi. Часто 45–65 для шелкографии, 85 для газеты, 85–185 для мелованной бумаги."
+en = "Rows of dots per inch, lpi. Often 45–65 for screen printing, 85 for newsprint, 85–185 for coated paper."
+
+[[options]]
+name = "screen angle"
+ru = "Поворот сетки. У каждой краски свой, иначе сетки дают муар."
+en = "Rotation of the grid. Each ink gets its own, otherwise the grids clash into moire."
+
+[[options]]
+name = "dot shape"
+ru = "Круглая, овальная или квадратная. Форма меняет вид средних тонов."
+en = "Round, elliptical or square. The shape changes how midtones look."
+
+[[options]]
+name = "moire"
+ru = "Непрошеный узор из волн, когда две сетки наложились неудачно."
+en = "An unwanted wavy pattern that appears when two grids overlap badly."
+
+[[knobs]]
+id = "cell"
+ru = "Шаг точек"
+en = "Dot spacing"
+unit = "px"
+value = 7
+min = 3
+max = 16
+
+[[knobs]]
+id = "angle"
+ru = "Угол сетки"
+en = "Screen angle"
+unit = "°"
+value = 30
+min = 0
+max = 90
+step = 5
+
+[tip]
+ru = "Сначала доведите картинку до нужного размера, потом накладывайте растр. Готовые точки при масштабировании портятся."
+en = "Bring the picture to its final size first, then apply the screen. Finished dots get damaged when you resize them."
+
+[[practice]]
+ru = "Переведите картинку в серый и поднимите контраст."
+en = "Turn the picture gray and raise the contrast."
+
+[[practice]]
+ru = "Поставьте окончательный размер."
+en = "Set the final size."
+
+[[practice]]
+ru = "Подберите шаг: крупный, если точки должны быть видны, мелкий, если нужен рисунок."
+en = "Choose the spacing: coarse if the dots should show, fine if the picture matters more."
+
+[[practice]]
+ru = "Напечатайте одной краской на цветной бумаге. Серых оттенков остаться не должно."
+en = "Print it in one ink on colored paper. No gray shades should remain."
+
+[[practice]]
+ru = "Отойдите на несколько шагов: издали точки должны сложиться в предмет."
+en = "Step back a few paces: from there the dots should add up to an object."
+
+[prompt]
+ru = "Преврати фотографию на первом экране в halftone на canvas: шаг точек {cell} px, сетка повёрнута на {angle}°, круглые точки, площадь точки зависит от темноты. Одна тёмная краска на коралловом фоне, без серых оттенков. Пересчитывай растр под размер экрана, а не растягивай готовый."
+en = "Turn the photo on the first screen into a halftone with canvas: {cell} px dot spacing, the grid rotated by {angle}°, round dots whose area follows darkness. One dark ink on a coral background, no gray shades. Recompute the screen for each size instead of stretching a finished one."
+
+[image]
+ru = "Крупный план глаза, напечатанный грубым круглым растром: точки разрастаются в тенях и почти исчезают на свету, сетка под углом 30 градусов, одна чёрная краска на коралловой неглянцевой бумаге, плотный кадр, ровный фон."
+en = "Close-up of an eye reproduced as a coarse round-dot halftone: dots swell in the shadows and almost vanish in the highlights, screen at 30 degrees, a single black ink on coral uncoated paper, tight crop, plain background."
+
+[[confused]]
+name = "Ben Day dots"
+ru = "Точки одного размера и с одним шагом, ими заливают ровный цвет. У halftone размер точек меняется."
+en = "Dots of one size and spacing used to fill flat color. In a halftone the size of the dots varies."
+
+[[confused]]
+name = "pixel art"
+ru = "Цветные квадраты одного размера, расставленные вручную."
+en = "Colored squares of one size, placed by hand."
+
+[[confused]]
+name = "texture noise"
+ru = "Случайное зерно поверх картинки. Растр строится по ровной сетке."
+en = "Random grain over a picture. A halftone follows an even grid."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <canvas width="720" height="440" role="img" aria-label="Eye, halftone print"></canvas>
+  <i class="dark" data-is="large dots"></i><i class="light" data-is="small dots"></i>
+  <div class="title"><b>[[Смотри в оба|Eyes open]]</b><span>[[Фотофестиваль, 12–20 мая|Photo festival, 12–20 May]]</span></div>
+</div>
+<button type="button" class="btn" aria-pressed="false">[[Посмотреть издали|See from afar]]</button>
+'''
+css = '''
+.sheet { position: relative; max-width: 420px; margin: 0 auto; background: #ff7d5c; color: #17131c; transition: scale 0.6s ease-out; }
+canvas { display: block; width: 100%; }
+i { position: absolute; }
+.dark { left: 40%; top: 34%; width: 16%; height: 20%; }
+.light { left: 85%; top: 57%; width: 10%; height: 9%; }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; padding: 8px 12px 10px; background: #17131c; color: #ff9c82; font-size: 0.875rem; }
+.title b { font-size: 1.375rem; font-weight: 900; line-height: 1.1; text-transform: uppercase; }
+.far { scale: 0.34; }
+.btn { display: block; margin: 12px auto 0; }
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), sheet = demo.querySelector(".sheet"), button = demo.querySelector("button"), pen = canvas.getContext("2d");
+// Полутоновый рисунок глаза в поле 180 × 110, по нему считаются точки
+const photo = document.createElement("canvas");
+photo.width = 180; photo.height = 110;
+const draw = photo.getContext("2d", { willReadFrequently: true });
+const glow = (x, y, from, to, stops) => { const g = draw.createRadialGradient(x, y, from, x, y, to); stops.forEach(([at, color]) => g.addColorStop(at, color)); return g; };
+const line = (path, width, color) => { draw.lineWidth = width; draw.strokeStyle = color; draw.stroke(new Path2D(path)); };
+draw.lineCap = "round";
+draw.fillStyle = glow(118, 70, 10, 130, [[0, "#f4f4f4"], [0.5, "#c9c9c9"], [1, "#6a6a6a"]]); draw.fillRect(0, 0, 180, 110);
+draw.fillStyle = glow(30, 58, 2, 60, [[0, "rgb(20 20 20 / 0.75)"], [1, "rgb(20 20 20 / 0)"]]); draw.fillRect(0, 0, 180, 110);
+for (let hair = 0; hair < 70; hair++) { const t = hair / 69, x = 18 + t * 146, y = 24 - Math.sin(t * 2.6) * 17 + (hair % 3) * 2.5; line("M" + x + " " + y + "l" + (7 - t * 2) + " " + (-7 + t * 9), 2.2, "#1c1c1c"); }
+line("M22 58C52 26 122 22 160 50", 3, "rgb(30 30 30 / 0.7)");
+const almond = new Path2D("M16 72C48 32 122 28 166 66C132 98 58 102 16 72Z");
+draw.save(); draw.clip(almond);
+draw.fillStyle = glow(94, 72, 10, 80, [[0, "#fff"], [0.6, "#f2f2f2"], [1, "#777"]]); draw.fillRect(0, 0, 180, 110);
+draw.fillStyle = glow(92, 64, 0, 29, [[0, "#000"], [0.36, "#000"], [0.42, "#555"], [0.78, "#b5b5b5"], [0.9, "#333"], [1, "#111"]]); draw.beginPath(); draw.arc(92, 64, 29, 0, 7); draw.fill();
+for (let ray = 0; ray < 40; ray++) { const a = ray / 40 * Math.PI * 2; line("M" + (92 + Math.cos(a) * 12) + " " + (64 + Math.sin(a) * 12) + "L" + (92 + Math.cos(a) * 24) + " " + (64 + Math.sin(a) * 24), 0.8, "rgb(20 20 20 / 0.5)"); }
+line("M16 70C48 34 122 30 166 66", 13, "rgb(0 0 0 / 0.4)");
+draw.restore();
+draw.fillStyle = "#fff"; draw.beginPath(); draw.arc(103, 53, 6, 0, 7); draw.fill();
+line("M14 73C48 32 122 28 168 67", 5, "#0a0a0a");
+line("M30 80C62 102 130 98 164 68", 1.6, "#444");
+for (let lash = 0; lash < 17; lash++) { const t = lash / 16, x = 26 + t * 138, y = 63 - Math.sin(t * 2.75 + 0.2) * 25; line("M" + x + " " + y + "q" + (t * 14 - 6) + " -5 " + (t * 24 - 9) + " " + (-13 + Math.abs(t - 0.5) * 6), 1.8, "#0a0a0a"); }
+for (let lash = 0; lash < 12; lash++) { const t = lash / 11; line("M" + (52 + t * 94) + " " + (92 + Math.sin(t * 3.1) * 3 - t * 8) + "l" + (t * 8 - 2) + " 6", 1, "#333"); }
+const tones = draw.getImageData(0, 0, 180, 110).data;
+
+button.addEventListener("click", () => { button.ariaPressed = sheet.classList.toggle("far"); });
+return (knobs) => {
+  const cell = knobs.cell * 2, angle = knobs.angle * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle), reach = Math.ceil(430 / cell);
+  pen.fillStyle = "#ff7d5c"; pen.fillRect(0, 0, 720, 440);
+  pen.fillStyle = "#17131c"; pen.beginPath();
+  for (let row = -reach; row <= reach; row++) for (let column = -reach; column <= reach; column++) {
+    const x = 360 + (column * cos - row * sin) * cell, y = 220 + (column * sin + row * cos) * cell;
+    const sx = Math.min(179, Math.max(0, Math.round(x / 4))), sy = Math.min(109, Math.max(0, Math.round(y / 4)));
+    const dark = 1 - tones[(sy * 180 + sx) * 4] / 255, radius = cell * (0.564 * Math.sqrt(dark) + 0.15 * dark ** 6);
+    if (radius < 0.4 || x < -cell || y < -cell || x > 720 + cell || y > 440 + cell) continue;
+    pen.moveTo(x + radius, y); pen.arc(x, y, radius, 0, 7);
+  }
+  pen.fill();
+};
+'''

@@ -5,6 +5,7 @@ aliases = ["concentric corners", "nested border radius"]
 sources = [
   "https://developer.apple.com/documentation/swiftui/concentricrectangle",
   "https://www.w3.org/TR/css-backgrounds-3/#corner-shaping",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -70,6 +71,10 @@ unit = "px"
 value = 12
 min = 4
 max = 24
+
+[tip]
+ru = "Проверьте все вложенные пары: кнопку в карточке, картинку в плашке, поле в окне. Одинаковый радиус внутри и снаружи виден сразу."
+en = "Check every nested pair: button in a card, image in a tile, field in a dialog. The same radius inside and out shows at once."
 
 [prompt]
 ru = "Сделай углы концентрическими: у карточки радиус {outer} px и отступ {padding} px, радиус вложенного элемента посчитай через calc() как внешний минус отступ, но не меньше 0."

@@ -1,0 +1,157 @@
+term = "Polaroid frame"
+level = "base"
+kind = "trend"
+aliases = ["instant photo frame", "snapshot frame"]
+sources = [
+  "https://en.wikipedia.org/wiki/Polaroid_SX-70",
+  "https://www.w3docs.com/snippets/css/how-to-create-polaroid-image-with-css",
+]
+
+[what]
+ru = "Квадратное фото в белой рамке с широким нижним полем, часто с подписью от руки и лёгким наклоном. Читается как личное воспоминание."
+en = "A square photo in a white frame with a wide bottom margin, often tilted and captioned by hand. It reads as a personal memory."
+
+[search]
+ru = ["фото в белой рамке с подписью", "снимок как из моментальной камеры", "рамка с широким низом", "карточка как старая фотография", "фото полароид"]
+en = ["photo with a white border and caption", "instant camera picture frame", "white frame with a wide bottom"]
+
+[[parts]]
+name = "picture"
+side = "above"
+ru = "Квадратный снимок."
+en = "The square picture."
+
+[[parts]]
+name = "wide margin"
+side = "below"
+ru = "Широкое нижнее поле. По нему рамку и узнают, здесь же подпись."
+en = "The wide bottom margin. It is what makes the frame recognizable, and the caption goes here."
+pro = { ru = "Лист SX-70 — 3,5 × 4,25 дюйма, снимок — 3,125 × 3,125. То есть `aspect-ratio` листа 14 / 17, а боковые поля около 5% ширины.", en = "An SX-70 sheet is 3.5 × 4.25 in and the picture 3.125 × 3.125 in. So the sheet has `aspect-ratio` 14 / 17 and side margins of about 5% of its width." }
+
+[[options]]
+name = "proportions"
+ru = "Лист 14:17, снимок квадратный. Одинаковые поля со всех сторон дают просто фото в рамке."
+en = "Sheet 14:17, picture square. Equal margins on all sides give you just a framed photo."
+
+[[options]]
+name = "tilt"
+ru = "Обычно 2–5°. Больше похоже на беспорядок."
+en = "Usually 2–5°. More looks like a mess."
+
+[[options]]
+name = "caption"
+ru = "Место, день, имя: коротко и как от руки."
+en = "A place, a day, a name: short and as if handwritten."
+
+[[options]]
+name = "best for"
+ru = "Путешествия, команда, события, отзывы с настоящими фото."
+en = "Travel, team, events, reviews with real photos."
+
+[[knobs]]
+id = "margin"
+ru = "Нижнее поле"
+en = "Bottom margin"
+unit = "%"
+value = 27
+min = 5
+max = 40
+
+[[knobs]]
+id = "tilt"
+ru = "Наклон"
+en = "Tilt"
+unit = "°"
+value = -3
+min = -10
+max = 10
+
+[tip]
+ru = "Нижнее поле — около 27% ширины листа, боковые — около 5%. Берите живой снимок: стоковое фото в такой рамке выглядит фальшиво."
+en = "Make the bottom margin about 27% of the sheet width and the sides about 5%. Use a real snapshot: stock photos look fake in this frame."
+
+[[practice]]
+ru = "Задайте листу `aspect-ratio: 14 / 17`, а снимку внутри — квадрат."
+en = "Give the sheet `aspect-ratio: 14 / 17` and make the picture inside square."
+
+[[practice]]
+ru = "Сделайте лист чуть теплее чистого белого и дайте небольшую тень."
+en = "Make the sheet slightly warmer than pure white and give it a small shadow."
+
+[[practice]]
+ru = "Подпишите снимок по делу: где и когда. Подпись оставьте текстом, а не частью картинки."
+en = "Caption it with facts: where and when. Keep the caption as text, not part of the image."
+
+[[practice]]
+ru = "Наклоните соседние снимки по-разному, а не все на один угол."
+en = "Tilt neighboring photos differently, not all by the same angle."
+
+[prompt]
+ru = "Сделай фото поездки в рамке моментального снимка: лист почти белый, снимок квадратный, поля сверху и по бокам 5% ширины, снизу {margin}%, наклон {tilt}°, мягкая тень. В нижнем поле подпись рукописным шрифтом, текстом. У картинки alt. На телефоне наклон меньше, чтобы углы не выходили за экран."
+en = "Show the trip photo as an instant snapshot: an off-white sheet, a square picture, top and side margins 5% of the width, bottom {margin}%, tilt {tilt}°, a soft shadow. A caption in a handwritten font, as text, in the bottom margin. Give the image alt text. Use less tilt on a phone so the corners stay on screen."
+
+[image]
+ru = "Моментальный снимок в белой рамке с широким нижним полем лежит на деревянном столе, вид сверху: квадратное фото маяка на закате, мягкий фокус, чуть выцветшие тёплые цвета, лёгкая виньетка, подпись синей ручкой снизу, наклон 3°, мягкая тень."
+en = "An instant photo in a white frame with a wide bottom margin lies on a wooden table, seen from above: a square picture of a lighthouse at sunset, soft focus, slightly faded warm colors, light vignetting, a caption in blue pen below, tilted 3°, a soft shadow."
+
+[[confused]]
+name = "sticker"
+ru = "Вырезан по контуру рисунка. Здесь прямоугольный лист с полями."
+en = "It is cut along the shape. Here you have a rectangular sheet with margins."
+
+[[confused]]
+name = "scrapbook collage"
+ru = "Целый экран из вырезок, скотча и снимков. Такая рамка — одна его деталь."
+en = "A whole screen of cut-outs, tape and photos. This frame is one piece of it."
+
+[demo]
+html = '''
+<div class="table">
+  <div class="sheet">
+    <svg class="shot" data-is="picture" viewBox="0 0 100 100" role="img" aria-label="Lighthouse">
+      <defs>
+        <linearGradient id="polaroid-frame-dusk" x2="0" y2="1"><stop stop-color="#33507e"/><stop offset=".45" stop-color="#d9798a"/><stop offset=".7" stop-color="#ffc27a"/></linearGradient>
+        <linearGradient id="polaroid-frame-noon" x2="0" y2="1"><stop stop-color="#3f97c9"/><stop offset=".7" stop-color="#d3ecee"/></linearGradient>
+        <radialGradient id="polaroid-frame-fade" r=".75"><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-color="#2a1420" stop-opacity=".5"/></radialGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#polaroid-frame-dusk)"/><rect class="day" width="100" height="100" fill="url(#polaroid-frame-noon)"/>
+      <circle class="sun" cx="24" cy="62" r="8" fill="#fff0c4"/>
+      <path class="beam" d="M65 27 0 12v22z" fill="#fff3c0" opacity=".55"/>
+      <rect y="68" width="100" height="32" fill="#27456b"/><path d="M12 73h24M17 78h15M8 84h26M44 75h10M48 88h14" stroke="#ffd9a0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      <path d="M40 100q4-19 20-23 22-6 40 4v19z" fill="#2b2430"/><path d="M52 81q12-6 30-3" stroke="#5a4a58" stroke-width="2" fill="none"/>
+      <path d="M61 78l3-44h12l3 44z" fill="#f6efe4"/><path d="M63.2 46h13.6l.7 10H62.500zM61.800 66h16.400l.8 12H61z" fill="#c43a31"/>
+      <path d="M62 34h16v-3H62z" fill="#2b2430"/><rect x="65.500" y="23" width="9" height="8" fill="#ffe9a3"/><path d="M63.500 23h13L70 16z" fill="#c43a31"/>
+      <rect width="100" height="100" fill="url(#polaroid-frame-fade)"/>
+    </svg>
+    <p class="words"><span>[[Маяк, 14 августа|Lighthouse, 14 Aug]]</span></p>
+    <i class="low" data-is="wide margin"></i>
+  </div>
+  <button type="button">[[Новый снимок|New photo]]</button>
+</div>
+'''
+css = '''
+.table { --w: 164px; display: grid; gap: 18px; width: 200px; margin: 0 auto; padding: 8px 0 4px; }
+.sheet { position: relative; justify-self: end; width: var(--w); padding: calc(var(--w) * 0.0536) calc(var(--w) * 0.0536) 0; border-radius: 3px; background: linear-gradient(160deg, #fffefa, #f3efe5); color: #1f3a78; rotate: calc(var(--tilt) * 1deg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 18px rgb(0 0 0 / 0.35); }
+.shot { display: block; width: 100%; aspect-ratio: 1; }
+.day { opacity: 0; }
+.noon .day { opacity: 1; }
+.noon .beam { opacity: 0; }
+.noon .sun { transform: translateY(-40px); }
+.words { display: grid; place-items: center; height: calc(var(--w) * var(--low) / 100); font-family: "Segoe Print", "Comic Sans MS", cursive; font-size: 0.875rem; line-height: 1; white-space: nowrap; }
+.words.none span { visibility: hidden; }
+.low { position: absolute; right: 0; width: 14%; bottom: 0; height: calc(var(--w) * var(--low) / 100); }
+button { justify-self: start; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; }
+'''
+js = '''
+const sheet = demo.querySelector(".sheet"), shot = demo.querySelector(".shot"), words = demo.querySelector(".words"), text = words.querySelector("span");
+demo.querySelector("button").addEventListener("click", () => {
+  const noon = sheet.classList.toggle("noon");
+  kit.say(text, ...(noon ? ["Маяк, 15 августа", "Lighthouse, 15 Aug"] : ["Маяк, 14 августа", "Lighthouse, 14 Aug"]));
+  if (!kit.calm.matches) shot.animate({ filter: ["brightness(0.25) sepia(1) contrast(0.6) blur(2px)", "brightness(0.8) sepia(0.7) contrast(0.75) blur(1px)", "none"] }, { duration: 2400, easing: "ease-out" });
+});
+return ({ margin, tilt }) => {
+  sheet.style.setProperty("--low", margin);
+  sheet.style.setProperty("--tilt", tilt);
+  words.classList.toggle("none", margin < 14);
+};
+'''

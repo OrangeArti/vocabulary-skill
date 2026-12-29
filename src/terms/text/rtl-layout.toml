@@ -1,0 +1,167 @@
+term = "RTL layout"
+level = "advanced"
+kind = "standard"
+aliases = ["right-to-left", "RTL", "bidi"]
+sources = [
+  "https://www.w3.org/International/questions/qa-html-dir",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values",
+  "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+]
+
+[what]
+ru = "Зеркальный интерфейс для арабского, иврита и других письменностей справа налево: строка и экран начинаются справа."
+en = "A mirrored interface for Arabic, Hebrew and other right-to-left scripts: lines and screens start on the right."
+
+[search]
+ru = ["интерфейс справа налево", "сайт на арабском", "письмо справа налево", "зеркальная вёрстка", "иврит на сайте"]
+en = ["right to left interface", "Arabic version of the site", "mirrored layout", "Hebrew text direction"]
+
+[[parts]]
+name = "start"
+ru = "Начало строки: отсюда читают. В арабском справа, в русском слева."
+en = "The start of the line, where reading begins. Right in Arabic, left in English."
+
+[[parts]]
+name = "end"
+ru = "Конец строки. Цифры времени внутри идут как обычно, слева направо."
+en = "The end of the line. The digits of the time still run left to right."
+
+[[parts]]
+name = "arrow"
+side = "below"
+ru = "Стрелка «дальше» смотрит туда, куда читают, поэтому её отражают."
+en = "The “next” arrow points where the reading goes, so it is flipped."
+pro = { ru = "Отражайте то, что показывает направление: стрелки, ход маршрута. Логотип и галочку оставьте.", en = "Flip what shows direction: arrows, a route. Leave logos and check marks alone." }
+
+[[options]]
+name = 'dir="rtl"'
+ru = "Атрибут на `html`. Текст, таблицы и поля ввода сами начнутся справа."
+en = "An attribute on `html`. Text, tables and inputs start from the right on their own."
+
+[[options]]
+name = "logical"
+ru = "`margin-inline-start`, `inset-inline-end`: начало и конец строки. Отражаются сами."
+en = "`margin-inline-start`, `inset-inline-end`: the start and end of a line. They mirror themselves."
+
+[[options]]
+name = "physical"
+ru = "`margin-left`, `right`: стороны экрана. При смене направления остаются на месте, и вёрстка ломается."
+en = "`margin-left`, `right`: sides of the screen. They stay put when the direction changes, and the layout breaks."
+
+[[options]]
+name = "bidi"
+ru = "Смесь направлений в одной строке: арабский текст, а внутри Wi-Fi или номер."
+en = "Mixed directions in one line: Arabic text with Wi-Fi or a number inside."
+
+[[options]]
+name = 'dir="auto"'
+ru = "Для чужого текста, когда язык заранее неизвестен: браузер решит по первой букве."
+en = "For text people type, when the language is unknown: the browser decides by the first letter."
+
+[[knobs]]
+id = "direction"
+ru = "Направление"
+en = "Direction"
+choices = ["rtl", "ltr"]
+
+[[knobs]]
+id = "css"
+ru = "Свойства CSS"
+en = "CSS properties"
+choices = ["logical", "physical"]
+
+[tip]
+ru = "Поставьте `dir=\"rtl\"` на `html` и пишите `margin-inline-start` вместо `margin-left`: одни стили подойдут обоим направлениям."
+en = "Set `dir=\"rtl\"` on `html` and write `margin-inline-start`, not `margin-left`: one stylesheet then serves both directions."
+
+[[practice]]
+ru = "Задайте `lang` и `dir` на `html`, а не `text-align: right` в стилях."
+en = "Set `lang` and `dir` on `html` instead of `text-align: right` in the styles."
+
+[[practice]]
+ru = "Замените left и right в отступах и позициях на start и end."
+en = "Replace left and right in margins and positions with start and end."
+
+[[practice]]
+ru = "Отразите стрелки и ход маршрута, а цифры не трогайте."
+en = "Flip arrows and progress along a route, and leave digits alone."
+
+[[practice]]
+ru = "Оберните имена и чужой текст в `bdi`, чтобы они не перемешали строку."
+en = "Wrap names and user text in `bdi` so they do not scramble the line."
+
+[[practice]]
+ru = "Покажите экран человеку, который читает на этом языке."
+en = "Show the screen to someone who reads the language."
+
+[prompt]
+ru = "Подготовь расписание автобусов к RTL layout, направление: {direction}. Поставь lang и dir на html, отступы и позиции пиши через {css} properties. Стрелки и ход маршрута отрази, цифры и логотип оставь. Один CSS на оба направления. Покажи снимки ltr и rtl рядом."
+en = "Prepare the bus timetable for an RTL layout, direction: {direction}. Set lang and dir on html, write margins and positions with {css} properties. Flip arrows and progress along the route, keep digits and the logo. One stylesheet for both directions. Show ltr and rtl screenshots side by side."
+
+[[confused]]
+name = "text align"
+ru = "Прижимает строки к краю. Порядок блоков, таблиц и знаков препинания не меняет."
+en = "Pushes lines to an edge. It does not change the order of blocks, tables or punctuation."
+
+[[confused]]
+name = "localization"
+ru = "Вся подгонка под язык и страну. RTL layout — её часть про раскладку."
+en = "The whole fitting to a language and country. RTL layout is the part about layout."
+
+[demo]
+html = '''
+<div class="board" dir="rtl" lang="ar">
+  <div class="route"><span class="num" data-is="start">24</span><span class="to"><b></b><small></small></span><span class="time" data-is="end">23:45</span></div>
+  <div class="route"><span class="num">7</span><span class="to"><b></b><small></small></span><span class="time">23:52</span></div>
+  <div class="way"><i></i><i></i><i></i><i></i><svg class="van" viewBox="0 0 36 24" width="36" height="24" aria-hidden="true"><path d="M3 4q0-3 3-3h22q4 0 5 5l2 7v5H3z" fill="#ffd23f"/><path d="M7 5h6v6H7zM16 5h6v6h-6zM25 5h3q2 0 3 6h-6z" fill="#0e1533"/><circle cx="11" cy="19" r="4" fill="#fff"/><circle cx="26" cy="19" r="4" fill="#fff"/></svg></div>
+  <button type="button" class="next"><span></span><svg data-is="arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.board { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #0e1533; color: #fff; }
+.route { position: relative; display: flex; align-items: center; min-height: 44px; }
+.num { flex: none; width: 44px; border-radius: 8px; background: #ffd23f; color: #0e1533; font-size: 1.25rem; font-weight: 800; line-height: 36px; text-align: center; margin-inline-end: 10px; }
+.to { display: grid; line-height: 1.25; }
+.to small { font-size: 0.875rem; color: #c3cdf0; }
+.time { position: absolute; inset-inline-end: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.way { position: relative; display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 0 12px; background: linear-gradient(#7f8fc9, #7f8fc9) center / calc(100% - 36px) 3px no-repeat; }
+.way i { width: 12px; height: 12px; border: 3px solid #7f8fc9; border-radius: 50%; background: #0e1533; }
+.van { position: absolute; top: 0; inset-inline-start: calc(var(--stop, 0) * (100% - 36px) / 3); transition: inset 0.4s ease-out; }
+.next { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #0e1533; font-weight: 700; }
+[dir="rtl"] svg { scale: -1 1; }
+.board.physical .num { margin-inline-end: 0; margin-right: 10px; }
+.board.physical .time { inset-inline-end: auto; right: 0; }
+.board.physical .van { inset-inline-start: auto; left: calc(var(--stop, 0) * (100% - 36px) / 3); }
+.board.physical svg { scale: none; }
+.note { margin-top: 8px; }
+.note.right { text-align: right; }
+.to b { font-size: 0.9375rem; }
+@media (prefers-reduced-motion: reduce) { .van { transition: none; } }
+'''
+js = '''
+const board = demo.querySelector(".board"), button = demo.querySelector(".next"), note = demo.querySelector(".note");
+const TEXTS = [
+  [".route:nth-child(1) b", "الميناء", "Порт", "Harbor"],
+  [".route:nth-child(1) small", "Wi-Fi في الحافلة", "Wi-Fi в салоне", "Wi-Fi on board"],
+  [".route:nth-child(2) b", "الجامعة", "Университет", "University"],
+  [".route:nth-child(2) small", "حافلة ليلية", "Ночной рейс", "Night bus"],
+  [".next span", "المحطة التالية", "Дальше", "Next stop"],
+];
+let stop = 0;
+button.addEventListener("click", () => { stop = (stop + 1) % 4; board.style.setProperty("--stop", stop); });
+return ({ direction, css }) => {
+  const rtl = direction === "rtl", broken = css === "physical";
+  board.dir = direction;
+  if (rtl) board.lang = "ar"; else board.removeAttribute("lang");
+  board.classList.toggle("physical", broken);
+  for (const [where, arabic, ru, en] of TEXTS) {
+    const element = demo.querySelector(where);
+    if (rtl) element.textContent = arabic; else kit.say(element, ru, en);
+  }
+  note.classList.toggle("right", rtl);
+  if (rtl && broken) kit.say(note, "Время налезло на номер", "Time covers the number");
+  else if (rtl) kit.say(note, "Начало справа", "Start is on the right");
+  else kit.say(note, "Начало слева", "Start is on the left");
+};
+'''

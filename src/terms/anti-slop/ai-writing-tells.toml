@@ -1,0 +1,140 @@
+term = "AI writing tells"
+level = "base"
+kind = "trend"
+aliases = ["AI-isms", "ChatGPT style", "AI clichés"]
+sources = [
+  "https://graphite.io/research/ai-tells",
+  "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+  "https://arxiv.org/abs/2304.02819",
+]
+
+[what]
+ru = "Обороты, которые нейросети повторяют чаще людей: «не просто X, а Y», тройки слов, громкие финалы. Это повод править, а не улика."
+en = "Phrasings models repeat more often than people: “not just X, but Y”, triads, grand endings. A reason to edit, not evidence."
+
+[search]
+ru = ["текст как от чатгпт", "не просто а это", "как убрать стиль нейросети из текста", "признаки текста от ии", "текст звучит как робот"]
+en = ["sounds like ChatGPT", "not just X it is Y", "make AI text sound human", "how to spot AI writing"]
+
+[[parts]]
+name = "not X but Y"
+side = "above"
+ru = "Спор с тем, чего никто не говорил. Оставьте вторую половину и назовите факт."
+en = "An argument with something nobody said. Keep the second half and name the fact."
+
+[[parts]]
+name = "empty triad"
+side = "above"
+ru = "Три слова подряд ради ритма. Тройка нужна, когда вещей и правда три."
+en = "Three words in a row for the rhythm. Use three when there really are three things."
+
+[[parts]]
+name = "big words"
+side = "below"
+ru = "«Играет ключевую роль», «знаковый». Важность заявлена, но не показана."
+en = "“Plays a pivotal role”, “a testament to”. Importance is claimed, not shown."
+
+[[parts]]
+name = "closing line"
+side = "below"
+ru = "Красивый финал, который ничего не добавляет. Его можно вычеркнуть или заменить делом."
+en = "A pretty ending that adds nothing. Cut it or replace it with something useful."
+
+[[options]]
+name = "what was measured"
+ru = "Graphite сравнила 10 000 статей людей и 90 000 статей от девяти моделей. 65% примет есть только у одного семейства моделей."
+en = "Graphite compared 10,000 human articles with 90,000 from nine models. 65% of the tells belong to a single model family."
+
+[[options]]
+name = "em dash"
+ru = "Примета устарела: одна из новых моделей ставит длинное тире в 8 раз реже людей. В русском тире — обычный знак."
+en = "This tell has aged: one current model uses the em dash about one-eighth as often as people. In Russian the dash is ordinary punctuation."
+
+[[options]]
+name = "detectors"
+ru = "Детекторы ошибаются: тексты людей, для которых английский не родной, они часто принимали за машинные."
+en = "Detectors make mistakes: they often marked texts by non-native English writers as machine-made."
+
+[[options]]
+name = "language"
+ru = "Почти все подсчёты сделаны на английском. Для русского это наблюдения редакторов, а не измерения."
+en = "Nearly all counts were made on English texts. For other languages these are editors' observations, not measurements."
+
+[tip]
+ru = "Чините мысль, а не тире: замените оборот фактом. Нечем заменить — удалите фразу."
+en = "Fix the thought, not the dash: replace the phrase with a fact. If you have no fact, delete the sentence."
+
+[[practice]]
+ru = "Прочитайте текст вслух и отметьте места, где говорит не человек, а плакат."
+en = "Read the text aloud and mark the places where a poster is talking, not a person."
+
+[[practice]]
+ru = "Спросите у каждой фразы: что читатель узнал? Ничего — вычёркивайте."
+en = "Ask each sentence what the reader has learned. If nothing, strike it out."
+
+[[practice]]
+ru = "Замените громкие слова числом, именем или действием."
+en = "Replace grand words with a number, a name or an action."
+
+[[practice]]
+ru = "Не обвиняйте автора по этим приметам: так пишут и люди."
+en = "Do not accuse an author because of these signs: people write this way too."
+
+[prompt]
+ru = "Отредактируй текст о пароме. Убери «не просто X, а Y», тройки прилагательных ради ритма, слова о «ключевой роли» и красивый финал. Каждый оборот замени фактом из моих данных. Факта нет — удали фразу и скажи мне об этом. Моё расписание и числа не меняй."
+en = "Edit the ferry text. Remove “not just X, but Y”, triads of adjectives used for rhythm, words about a “pivotal role” and the pretty ending. Replace each phrase with a fact from my data. If there is no fact, delete the sentence and tell me. Do not change my timetable or numbers."
+
+[[confused]]
+name = "empty marketing copy"
+ru = "Там фраза не несёт смысла. Здесь смысл может быть, но спрятан за штампом."
+en = "There the line has no meaning. Here there may be one, hidden behind a stock phrase."
+
+[[confused]]
+name = "tone of voice"
+ru = "Манера, которую бренд выбрал сам и держит везде."
+en = "A manner the brand chose itself and keeps everywhere."
+
+[demo]
+html = '''
+<div class="sheet">
+  <button type="button" class="phrase" data-is="not X but Y"></button>
+  <button type="button" class="phrase"></button>
+  <button type="button" class="phrase"></button>
+  <button type="button" class="phrase"></button>
+  <i class="mark triad" data-is="empty triad"></i><i class="mark big" data-is="big words"></i><i class="mark end" data-is="closing line"></i>
+</div>
+<p class="why" role="status">[[Нажмите на фразу, чтобы её поправить|Press a sentence to edit it]]</p>
+'''
+css = '''
+.sheet { position: relative; display: grid; grid-template-rows: repeat(4, auto); gap: 6px; padding: 14px 20px; border-radius: 3px; background: #fffdf6; color: #1c1c1c; box-shadow: 0 8px 0 -4px #e9dfc6; }
+.phrase { grid-column: 1; min-height: 28px; padding: 2px 4px; border: 0; border-radius: 3px; background: #ffe58a; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 0.9375rem; line-height: 1.25; text-align: left; }
+.phrase:hover { text-decoration: underline 2px; text-underline-offset: 3px; }
+.phrase.done { background: none; box-shadow: inset 0 -2px 0 #1c6b45; }
+.sheet :focus-visible { outline-color: var(--visual); }
+.mark { position: absolute; top: 0; bottom: 0; width: 6px; height: 24px; align-self: center; background: #b3261e; }
+.triad { grid-row: 2 / 3; right: 7px; }
+.big { grid-row: 3 / 4; left: 7px; }
+.end { grid-row: 4 / 5; right: 7px; }
+.why { min-height: 2.6em; margin: 14px 20px 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+'''
+js = '''
+const LINES = [
+  { bad: ["Паром — это не просто транспорт, а мост между берегами.", "The ferry is not just transport, it is a bridge between shores."], fixed: ["Паром возит людей и машины на остров.", "The ferry carries people and cars to the island."], why: ["Убрали ложный спор и сказали, что паром делает", "Dropped the false contrast and said what the ferry does"] },
+  { bad: ["Быстро, удобно, надёжно.", "Fast, easy, reliable."], fixed: ["Дорога занимает 25 минут.", "The crossing takes 25 minutes."], why: ["Три похвалы заменили одним числом", "Three compliments became one number"] },
+  { bad: ["Он играет ключевую роль в жизни острова.", "It plays a pivotal role in island life."], fixed: ["Другой дороги туда нет.", "There is no other way there."], why: ["Важность не заявили, а показали", "Importance is shown, not claimed"] },
+  { bad: ["Будущее начинается здесь.", "The future starts here."], fixed: ["Первый рейс в 6:40.", "First sailing at 6:40."], why: ["Вместо финала дали то, что пригодится", "The grand ending became something useful"] },
+];
+const why = demo.querySelector(".why");
+demo.querySelectorAll(".phrase").forEach((phrase, index) => {
+  const line = LINES[index];
+  kit.say(phrase, ...line.bad);
+  phrase.addEventListener("click", () => {
+    const done = phrase.classList.toggle("done");
+    kit.say(phrase, ...(done ? line.fixed : line.bad));
+    const count = demo.querySelectorAll(".done").length;
+    if (!done) kit.say(why, "Вернули штамп. Исправлено: " + count + " из 4", "The stock phrase is back. Edited: " + count + " of 4");
+    else if (count === 4) kit.say(why, "Стало короче, и в каждой фразе есть факт", "It is shorter, and every sentence holds a fact");
+    else kit.say(why, ...line.why);
+  });
+});
+'''

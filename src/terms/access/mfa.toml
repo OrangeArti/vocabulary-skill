@@ -6,6 +6,7 @@ sources = [
   "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
   "https://csrc.nist.gov/glossary/term/multi_factor_authentication",
   "https://www.rfc-editor.org/rfc/rfc6238.html",
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys",
 ]
 
 [what]
@@ -57,6 +58,10 @@ name = "recovery codes"
 ru = "Запасные одноразовые коды на случай, если телефон потерян."
 en = "Spare one-time codes in case the phone is lost."
 
+[tip]
+ru = "Первым вариантом предлагайте passkey или аппаратный ключ: их не выманить поддельной страницей. SMS оставьте запасным."
+en = "Offer a passkey or security key first: a fake page cannot phish them. Keep SMS as a fallback."
+
 [prompt]
 ru = "Добавь MFA: после пароля проси TOTP из приложения. При включении покажи QR-код и дай recovery codes. Ограничь число попыток ввода и не принимай один код дважды."
 en = "Add MFA: after the password ask for a TOTP code from an app. During setup show a QR code and give recovery codes. Limit attempts and never accept the same code twice."
@@ -65,6 +70,11 @@ en = "Add MFA: after the password ask for a TOTP code from an app. During setup 
 name = "two-step login"
 ru = "Два шага не всегда два фактора. Пароль и секретный вопрос — это дважды «то, что вы знаете»."
 en = "Two steps are not always two factors. A password and a secret question are both “something you know”."
+
+[[confused]]
+name = "passkey"
+ru = "Заменяет пароль, а не добавляется к нему. Если ключ открывают PIN, лицом или отпечатком, это уже два фактора."
+en = "Replaces the password instead of adding to it. Unlocked with a PIN, a face or a fingerprint, it already counts as two factors."
 
 [[confused]]
 name = "CAPTCHA"

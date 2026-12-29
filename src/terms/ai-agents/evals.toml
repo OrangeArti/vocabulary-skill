@@ -1,0 +1,164 @@
+term = "Evals"
+level = "advanced"
+kind = "standard"
+aliases = ["AI evaluation", "LLM evals"]
+sources = [
+  "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "https://web.dev/learn/ai/evaluation-driven-development",
+]
+
+[what]
+ru = "Набор примеров с правильными ответами, на котором проверяют ИИ. Видно, стал ли новый запрос или модель лучше прежних."
+en = "A set of examples with known good answers for testing AI. It shows whether a new prompt or model beats the old one."
+
+[search]
+ru = ["как проверить качество ответов ИИ", "стал ли промпт лучше", "тесты для нейросети", "эвалы"]
+en = ["test the quality of AI answers", "did my prompt get better", "tests for a model"]
+
+[[parts]]
+name = "test case"
+side = "above"
+ru = "Один пример: что подали на вход и какой ответ ждали."
+en = "One example: what went in and which answer was expected."
+pro = { ru = "Берите настоящие случаи, особенно те, на которых уже ошибались.", en = "Take real cases, especially the ones that already went wrong." }
+
+[[parts]]
+name = "score"
+side = "below"
+ru = "Доля верных ответов. Черта показывает, с какого счёта можно выпускать."
+en = "The share of right answers. The mark shows the score needed for release."
+
+[[options]]
+name = "code grader"
+ru = "Ответ сверяет программа: совпал или нет. Быстро и надёжно."
+en = "A program compares the answer: match or not. Fast and reliable."
+
+[[options]]
+name = "model grader"
+ru = "Оценивает другая модель по вашим критериям. Сначала сверьте её с людьми."
+en = "Another model judges by your criteria. Check it against people first."
+
+[[options]]
+name = "human grader"
+ru = "Оценивает человек. Точнее, но медленно и дорого."
+en = "A person judges. More precise, but slow and costly."
+
+[[options]]
+name = "regression"
+ru = "Случай, который раньше проходил, а теперь нет."
+en = "A case that used to pass and now fails."
+
+[[knobs]]
+id = "pass"
+ru = "Порог выпуска"
+en = "Release mark"
+unit = "%"
+value = 80
+min = 50
+max = 100
+step = 5
+
+[tip]
+ru = "Лучше много случаев с автоматической проверкой, чем десяток ручных. Смотрите и на общий счёт, и на то, что сломалось."
+en = "Many automatically graded cases beat a few graded by hand. Look at the total score and also at what broke."
+
+[[practice]]
+ru = "Соберите настоящие входные данные, добавьте пустые, странные и вредоносные."
+en = "Collect real inputs, then add empty, odd and hostile ones."
+
+[[practice]]
+ru = "Запишите ожидаемый ответ или критерий для каждого."
+en = "Write the expected answer or a criterion for each."
+
+[[practice]]
+ru = "Проверяйте кодом всё, что можно проверить кодом."
+en = "Grade with code whatever code can grade."
+
+[[practice]]
+ru = "Прогоняйте весь набор после каждой правки запроса и при смене модели."
+en = "Run the whole set after every prompt edit and model change."
+
+[[practice]]
+ru = "Храните запросы и примеры в git вместе с кодом."
+en = "Keep prompts and examples in git with the code."
+
+[prompt]
+ru = "Сделай evals для разбора отзывов: файл с примерами «отзыв — ожидаемая оценка», среди них сарказм, пустой текст и чужой язык. Сравнивай ответ с ожидаемым кодом. Выведи счёт, список ошибок и то, что раньше проходило, а теперь нет. Если счёт ниже {pass}%, сборка падает."
+en = "Build evals for sorting reviews: a file of “review — expected label” examples, including sarcasm, empty text and another language. Compare the answer with the expected one in code. Print the score, the failures and whatever used to pass and now fails. If the score is below {pass}%, fail the build."
+
+[[confused]]
+name = "unit test"
+ru = "Ждёт один точный результат каждый раз. Ответы ИИ разные, поэтому считают долю удачных."
+en = "Expects one exact result every time. AI answers vary, so you count the share of good ones."
+
+[[confused]]
+name = "A/B test"
+ru = "Сравнивает версии на живых людях. Evals проводят до выпуска."
+en = "Compares versions on real people. Evals run before release."
+
+[demo]
+html = '''
+<ol class="cases"><li data-is="test case"></li></ol>
+<div class="vers">
+  <button type="button" value="0" aria-pressed="false">[[Запрос 1|Prompt 1]]</button>
+  <button type="button" value="1" aria-pressed="false">[[Запрос 2|Prompt 2]]</button>
+</div>
+<p class="note" role="status">[[Прогоните оба запроса|Run both prompts]]</p>
+<p class="fine">[[Ответы модели записаны заранее|The model’s answers are recorded in advance]]</p>
+<div class="score" data-is="score"><span class="track"><span class="fill"></span><i></i></span><b>? / 8</b></div>
+'''
+css = '''
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.cases li { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 4px; align-items: center; min-height: 36px; padding: 3px 6px 3px 8px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 0.8125rem; line-height: 1.2; }
+.cases svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; }
+.cases .ok { background: #d3efd7; color: #14532d; }
+.cases .fail { background: #ffd9d1; color: #8a1a0b; }
+.cases .broke { background: #a3200f; color: #fff; box-shadow: 0 0 0 3px var(--point); }
+.vers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 8px; }
+.vers button { min-height: 40px; padding: 0; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.vers [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.note { min-height: 48px; line-height: 1.35; }
+.fine { margin: 2px 0 10px; color: #c5ebf4; font-size: 0.8125rem; }
+.score { display: flex; align-items: center; gap: 10px; }
+.track { position: relative; flex: 1; height: 14px; border-radius: 99px; background: #06323f; box-shadow: 0 0 0 2px #fff; }
+.fill { display: block; width: 0; height: 100%; border-radius: 99px; background: #ff9d8a; transition: width 0.4s ease-out; }
+.pass .fill { background: #8fe09b; }
+.track i { position: absolute; left: var(--mark, 80%); top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--point); }
+.score b { min-width: 46px; font-variant-numeric: tabular-nums; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+'''
+js = '''
+const CASES = [[["Всё отлично", "All great"], 1, 1], [["Кофе остыл", "Coffee was cold"], 1, 1], [["Ну да, «быстро»", "Sure, “fast”"], 0, 1], [["Вкусно, но дорого", "Tasty but pricey"], 0, 1], [["Пустой отзыв", "Empty review"], 0, 1], [["Верните деньги", "Refund me"], 1, 1], [["5 из 5", "5 out of 5"], 1, 0], [["Tak sobie", "Tak sobie"], 1, 1]];
+const cases = demo.querySelector(".cases"), score = demo.querySelector(".score"), note = demo.querySelector(".note"), buttons = [...demo.querySelectorAll("button")];
+let mark = 80, version = -1;
+const rows = CASES.map(([text], index) => {
+  const row = document.createElement("li"), name = document.createElement("span"), sign = document.createElement("span");
+  kit.say(name, ...text);
+  if (!index) row.dataset.is = "test case";
+  row.append(name, sign);
+  return row;
+});
+cases.replaceChildren(...rows);
+function sum() {
+  score.style.setProperty("--mark", mark + "%");
+  if (version < 0) return;
+  const right = CASES.filter((item) => item[version + 1]).length, share = right / CASES.length * 100, pass = share >= mark;
+  score.classList.toggle("pass", pass);
+  demo.querySelector(".fill").style.width = share + "%";
+  demo.querySelector(".score b").textContent = right + " / " + CASES.length;
+  const verdict = pass ? ["Выпускать можно", "Good to release"] : ["Ниже порога, не выпускаем", "Below the mark, no release"];
+  kit.say(note, verdict[0] + (version ? ". Но «5 из 5» раньше проходил" : ""), verdict[1] + (version ? ". But “5 out of 5” used to pass" : ""));
+}
+function run(next) {
+  version = next;
+  for (const button of buttons) button.ariaPressed = Number(button.value) === version;
+  for (const [index, row] of rows.entries()) {
+    const good = CASES[index][version + 1];
+    row.className = good ? "ok" : version && CASES[index][version] ? "broke" : "fail";
+    row.lastChild.innerHTML = '<svg viewBox="0 0 19 19" aria-hidden="true"><path d="' + (good ? "M3 10l4 4 9-10" : "M4 4l11 11M15 4L4 15") + '"/></svg>';
+  }
+  sum();
+}
+for (const button of buttons) button.addEventListener("click", () => run(Number(button.value)));
+return (knobs) => { mark = knobs.pass; sum(); };
+'''

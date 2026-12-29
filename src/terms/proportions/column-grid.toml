@@ -27,6 +27,7 @@ name = "gutter"
 side = "above"
 ru = "Промежуток между колонками. В нём ничего не ставят."
 en = "The space between columns. Nothing is placed there."
+pro = { ru = "Не делайте gutter больше margin без причины: колонки разваливаются на отдельные острова.", en = "Do not make the gutter wider than the margin without a reason: the columns fall apart into separate islands." }
 
 [[parts]]
 name = "margin"
@@ -95,6 +96,10 @@ value = 64
 min = 16
 max = 160
 step = 8
+
+[tip]
+ru = "Проверяйте сетку на настоящих данных: самые длинные заголовки и пустые карточки ломают ровные колонки первыми."
+en = "Test the grid with real data: the longest titles and empty cards are the first to break tidy columns."
 
 [prompt]
 ru = "Сделай сетку страницы: колонок {columns}, gutter {gutter} px, margin {margin} px, контейнер не шире 1200 px. Карточка на широком экране занимает колонок: {span}. На телефоне карточки идут одна под другой."

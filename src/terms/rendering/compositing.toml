@@ -5,6 +5,7 @@ aliases = ["composite"]
 sources = [
   "https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/will-change",
 ]
 
 [what]
@@ -39,6 +40,10 @@ en = "Transparency from 0 to 1. It needs no layout or paint either."
 name = "will-change: transform"
 ru = "Просьба заранее вынести элемент на слой. Ставьте только тому, что правда двигается: каждый слой занимает память."
 en = "A request to give the element a layer in advance. Use it only for things that really move: every layer takes memory."
+
+[tip]
+ru = "Прежде чем добавить `will-change`, убедитесь в DevTools, что анимация правда тормозит. Не раздавайте его заранее всем."
+en = "Before adding `will-change`, confirm in DevTools that the animation really stutters. Don’t hand it out to everything in advance."
 
 [prompt]
 ru = "Анимируй выезд панели только через `transform` и `opacity`, чтобы хватало compositing без reflow и repaint. `will-change` ставь на время анимации, а не на все элементы сразу."

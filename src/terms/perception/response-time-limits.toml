@@ -1,0 +1,185 @@
+term = "Response time limits"
+level = "base"
+kind = "heuristic"
+aliases = ["0.1 / 1 / 10 seconds", "Nielsen's response times"]
+sources = [
+  "https://www.nngroup.com/articles/response-times-3-important-limits/",
+  "https://www.nngroup.com/articles/progress-indicators/",
+  "https://lawsofux.com/doherty-threshold/",
+]
+
+[what]
+ru = "Три порога ожидания: до 0,1 с кажется мгновенным, до 1 с не сбивает мысль, после 10 с внимание уходит."
+en = "Three waiting limits: up to 0.1 s feels instant, up to 1 s keeps the train of thought, after 10 s attention is gone."
+
+[search]
+ru = ["сколько человек готов ждать", "когда показывать загрузку", "сайт долго отвечает", "пороги ожидания", "скорость отклика"]
+en = ["how long will people wait", "when to show a spinner", "app feels slow", "acceptable loading time"]
+
+[[parts]]
+name = "feedback"
+side = "above"
+ru = "Знак, что работа идёт. Чем дольше ждать, тем он подробнее."
+en = "A sign that work is going on. The longer the wait, the more it tells."
+
+[[parts]]
+name = "0.1 s"
+side = "below"
+ru = "До этой черты кажется, что всё произошло от вашего нажатия. Достаточно показать результат."
+en = "Up to here it feels as if your own press did it. Just show the result."
+
+[[parts]]
+name = "1 s"
+side = "below"
+ru = "Задержку уже видно, но мысль не сбилась. Дальше нужен знак, что идёт работа."
+en = "The delay is visible, but the thought holds. Past this line show that work is going on."
+
+[[parts]]
+name = "10 s"
+side = "below"
+ru = "Предел внимания. Дальше нужны проценты и кнопка отмены."
+en = "The limit of attention. Past it, show a percentage and a way to cancel."
+
+[[options]]
+name = "< 1 s"
+ru = "Ничего особенного: спиннер только мелькнёт."
+en = "Nothing special: a spinner would only flash."
+
+[[options]]
+name = "2–9 s"
+ru = "Движение по кругу: спиннер или бегущая полоса."
+en = "A looping motion: a spinner or a running bar."
+
+[[options]]
+name = "≥ 10 s"
+ru = "Проценты, что сейчас делается и «Отменить». Или работа в фоне и сообщение, когда готово."
+en = "A percentage, the current step and Cancel. Or work in the background and a message when it is done."
+
+[[options]]
+name = "Doherty threshold"
+ru = "Другое правило, 400 ms: отвечайте быстрее, и человек не теряет темп."
+en = "A separate rule, 400 ms: answer faster than that and people keep their pace."
+
+[[knobs]]
+id = "delay"
+ru = "Ответ придёт через"
+en = "Answer takes"
+unit = "s"
+value = 4
+min = 0.1
+max = 12
+step = 0.1
+
+[[knobs]]
+id = "feedback"
+ru = "Знак ожидания"
+en = "Feedback"
+choices = ["matching", "none"]
+
+[tip]
+ru = "До 1 с не показывайте ничего, на 2–9 с хватит спиннера, от 10 с нужны проценты и кнопка «Отменить»."
+en = "Under 1 s show nothing special, for 2–9 s a spinner is enough, from 10 s show a percentage and a Cancel button."
+
+[[practice]]
+ru = "Измерьте, сколько на самом деле длится действие, и на медленной сети тоже."
+en = "Measure how long the action really takes, on a slow network too."
+
+[[practice]]
+ru = "Отметьте само нажатие сразу: кнопка меняется, даже если ответа ещё нет."
+en = "Acknowledge the press at once: the button changes even before the answer comes."
+
+[[practice]]
+ru = "Подберите знак по времени: ничего, спиннер или проценты."
+en = "Match the feedback to the time: nothing, a spinner or a percentage."
+
+[[practice]]
+ru = "Если время скачет, берите проценты раньше 10 с."
+en = "If the time varies a lot, switch to a percentage before 10 s."
+
+[prompt]
+ru = "Загрузка снимка занимает около {delay} s, знак ожидания: {feedback}. Следуй response time limits: до 1 s без индикатора, дольше — спиннер, от 10 s — проценты, текущий шаг и «Отменить». Нажатие кнопки отмечай сразу. Спиннер показывай с задержкой, чтобы он не мелькал. Состояние объяви скринридеру."
+en = "Loading the picture takes about {delay} s, feedback: {feedback}. Follow the response time limits: no indicator under 1 s, a spinner beyond that, from 10 s a percentage, the current step and Cancel. Acknowledge the press at once. Delay the spinner so it does not flash. Announce the state to screen readers."
+
+[[confused]]
+name = "latency"
+ru = "Сколько ответ идёт по сети. Пороги говорят, как это время чувствует человек."
+en = "How long the answer travels over the network. The limits say how that time feels."
+
+[[confused]]
+name = "INP"
+ru = "Измеряет, как быстро страница откликается на нажатия. У неё свои границы."
+en = "Measures how fast a page reacts to presses. It has its own thresholds."
+
+[[confused]]
+name = "duration"
+ru = "Сколько длится анимация. Это выбираете вы, а ожидание — нет."
+en = "How long an animation runs. You choose that; you do not choose the wait."
+
+[demo]
+html = '''
+<div class="sky" data-is="feedback">
+  <svg viewBox="0 0 280 116" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="stars" fill="#fff"></g><g class="saturn" transform="translate(21 -1) scale(.85) rotate(-18 140 58)"><path d="M62 58a78 20 0 0 1 156 0" fill="none" stroke="#c9b27c" stroke-width="9"/><circle cx="140" cy="58" r="38" fill="#e8c67a"/><path d="M104 46h72M102 58h76M105 70h70" stroke="#c99a4e" stroke-width="6"/><path d="M140 20a38 38 0 0 1 0 76 52 52 0 0 0 0-76z" fill="#5b3d1c" opacity=".45"/><path d="M62 58a78 20 0 0 0 156 0" fill="none" stroke="#f3e2b0" stroke-width="9"/></g></svg>
+  <div class="wait4"><i class="turn" hidden></i><span class="now" role="status">[[Телескоп наведён|Telescope is ready]]</span></div>
+</div>
+<div class="acts"><button type="button" class="btn ghost shoot">[[Снять Сатурн|Shoot Saturn]]</button><button type="button" class="stop" disabled>[[Отменить|Cancel]]</button></div>
+<div class="scale"><i class="mark" style="left: 11.500%" data-is="0.1 s"></i><i class="mark" style="left: 50%" data-is="1 s"></i><i class="mark" style="left: 88.500%" data-is="10 s"></i><i class="dot"></i></div>
+'''
+css = '''
+.sky { position: relative; display: grid; height: 116px; overflow: hidden; border-radius: 12px; background: #0a0f24; color: #fff; }
+.sky > * { grid-area: 1 / 1; }
+.sky svg { display: block; width: 100%; height: 116px; }
+.saturn { opacity: 0; }
+.done .saturn { opacity: 1; }
+.wait4 { display: grid; place-items: center; align-content: center; gap: 8px; padding: 8px; font-weight: 700; text-align: center; }
+.done .wait4 { align-content: end; }
+.done .now { padding: 0 8px; border-radius: 6px; background: #0a0f24; font-size: 0.875rem; }
+.turn { width: 32px; height: 32px; border: 4px solid rgb(255 255 255 / 0.3); border-top-color: var(--point); border-radius: 50%; }
+.acts { display: flex; gap: 8px; margin: 10px 0 14px; }
+.acts button { min-height: 40px; padding: 0 8px; }
+.shoot { flex: 1; white-space: nowrap; }
+.stop { border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-weight: 600; }
+.stop:disabled { display: none; }
+.scale { position: relative; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #7be0a3 11.500%, #ffe27a 11.500% 50%, #ffa75c 50% 88.500%, #ff7a6b 88.500%); }
+.mark { position: absolute; top: 0; width: 4px; height: 16px; margin-left: -2px; background: var(--ink); }
+.dot { position: absolute; top: -5px; left: 0; width: 26px; height: 26px; margin-left: -13px; border: 5px solid var(--ink); border-radius: 50%; background: #fff; }
+@media (prefers-reduced-motion: no-preference) { .turn { animation: response-time-limits-turn 0.9s linear infinite; } }
+@keyframes response-time-limits-turn { to { rotate: 360deg; } }
+'''
+js = '''
+const sky = demo.querySelector(".sky"), now = demo.querySelector(".now"), turn = demo.querySelector(".turn"), dot = demo.querySelector(".dot"), stop = demo.querySelector(".stop");
+demo.querySelector(".stars").innerHTML = Array.from({ length: 46 }, (_, n) => '<circle cx="' + (n * 97 % 280) + '" cy="' + (n * 53 % 116) + '" r="' + (n % 5 ? 0.7 : 1.4) + '"/>').join("");
+let set = { delay: 4, feedback: "matching" }, cancelled = false;
+const place = (seconds) => { dot.style.left = Math.max(0, Math.min(100, (Math.log10(Math.max(seconds, 0.05)) + 1.3) / 2.6 * 100)) + "%"; };
+const RESULTS = [
+  [0.1, "как будто мгновенно", "feels instant"],
+  [1, "видно, мысль цела", "seen, thought intact"],
+  [9.99, "пришлось подождать", "had to wait"],
+  [Infinity, "внимание уже ушло", "attention has gone"],
+];
+kit.run(demo.querySelector(".shoot"), async () => {
+  const wait = set.delay, shown = set.feedback === "matching", start = performance.now();
+  cancelled = false;
+  sky.classList.remove("done");
+  now.replaceChildren();
+  turn.hidden = !(shown && wait > 1 && wait < 10);
+  if (!turn.hidden) kit.say(now, "Снимаем…", "Taking the photo…");
+  stop.disabled = !(shown && wait >= 10);
+  let passed = 0, percent = -1;
+  while (passed < wait && !cancelled && demo.isConnected) {
+    place(passed);
+    const next = Math.floor(passed / wait * 10) * 10;
+    if (!stop.disabled && next !== percent) { percent = next; kit.say(now, "Собираем кадр: " + percent + "%", "Building the image: " + percent + "%"); }
+    await kit.wait(Math.min(40, (wait - passed) * 1000));
+    passed = (performance.now() - start) / 1000;
+  }
+  turn.hidden = true;
+  stop.disabled = true;
+  if (cancelled) return kit.say(now, "Отменено, можно снова", "Cancelled, try again");
+  place(wait);
+  sky.classList.add("done");
+  const [, ru, en] = RESULTS.find(([limit]) => wait <= limit);
+  kit.say(now, String(wait).replace(".", ",") + " с: " + ru, wait + " s: " + en);
+});
+stop.addEventListener("click", () => { cancelled = true; });
+return (knobs) => { set = { delay: Number(knobs.delay), feedback: knobs.feedback }; place(set.delay); };
+'''

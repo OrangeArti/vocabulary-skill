@@ -1,0 +1,169 @@
+term = "Rim light"
+level = "base"
+kind = "standard"
+aliases = ["backlight", "contre-jour"]
+sources = [
+  "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)",
+  "https://en.wikipedia.org/wiki/Three-point_lighting",
+  "https://en.wikipedia.org/wiki/Softbox",
+]
+
+[what]
+ru = "Контровой свет: источник стоит позади героя и рисует по его краю яркую кромку. Она отделяет героя от фона."
+en = "Light from behind the subject that draws a bright line along its edge and separates it from the background."
+
+[search]
+ru = ["контровой свет", "светлый контур вокруг человека", "свет сзади", "тёмный предмет на тёмном фоне", "силуэт на фото"]
+en = ["light from behind", "bright outline on photo", "dark product on dark background", "silhouette shot", "edge light", "hair light"]
+
+[[parts]]
+name = "back light"
+side = "above"
+ru = "Источник позади и чуть сбоку. Сам он обычно за кадром."
+en = "A source behind and slightly to the side. It usually stays out of the frame."
+pro = { ru = "Поднимите его повыше: низкая лампа светит в объектив и даёт блики на весь кадр.", en = "Raise it: a low lamp shines into the lens and throws flare across the frame." }
+
+[[parts]]
+name = "bright edge"
+side = "above"
+ru = "Светлая кромка со стороны источника. На шерсти, волосах и стекле она ярче."
+en = "The bright line on the side of the source. It is stronger on fur, hair and glass."
+
+[[parts]]
+name = "dark front"
+side = "above"
+ru = "Сторона, повёрнутая к камере. Её освещает другой источник или никакой."
+en = "The side facing the camera. Another source lights it, or none does."
+
+[[options]]
+name = "silhouette"
+ru = "Спереди света почти нет. По одной из оценок, для этого контровой ярче основного примерно в 16 раз."
+en = "Almost no light from the front. By one estimate the back light is about 16 times brighter than the key."
+
+[[options]]
+name = "strip softbox"
+ru = "Узкий высокий софтбокс. Даёт ровную тонкую линию вдоль бутылки или фигуры."
+en = "A narrow tall softbox. It gives an even thin line along a bottle or a figure."
+
+[[options]]
+name = "hair light"
+ru = "Небольшой источник сверху сзади, только для волос в портрете."
+en = "A small source above and behind, only for the hair in a portrait."
+
+[[options]]
+name = "low sun"
+ru = "Природный вариант: герой стоит спиной к закату."
+en = "The natural version: the hero stands with their back to the sunset."
+
+[[knobs]]
+id = "back"
+ru = "Свет сзади"
+en = "Back light"
+unit = "%"
+value = 85
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "front"
+ru = "Свет спереди"
+en = "Front light"
+unit = "%"
+value = 20
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Назовите источник: «холодная лампа сзади слева». Без него свечение по контуру выглядит приклеенным."
+en = "Name the source: “a cool lamp behind on the left”. Without it the glowing outline looks pasted on."
+
+[[practice]]
+ru = "Проверьте, сливается ли герой с фоном. Если да, кромка нужна."
+en = "Check whether the hero merges with the background. If so, it needs an edge."
+
+[[practice]]
+ru = "Поставьте источник сзади сбоку и скажите, с какой стороны горит край."
+en = "Put the source behind and to the side, and say which edge glows."
+
+[[practice]]
+ru = "Добавьте слабый свет спереди, если важно видеть лицо или этикетку."
+en = "Add weak front light if the face or the label must be seen."
+
+[[practice]]
+ru = "Оставьте кромку тонкой и неровной: где-то ярче, где-то пропадает."
+en = "Keep the edge thin and uneven: brighter in places, gone in others."
+
+[prompt]
+ru = "Сделай тёмную карточку товара, где предмет отделён от фона светом сзади: кромка силой {back}% только слева и сверху, свет спереди {front}%. Кромку рисуй градиентом с одной стороны, а не box-shadow по всему контуру. Рядом поставь слабое пятно света на фоне с той же стороны."
+en = "Make a dark product card where back light separates the object from the background: an edge at {back}% only on the left and top, front light at {front}%. Draw the edge as a one-sided gradient, not a box-shadow around the whole shape. Add a faint patch of light on the background on the same side."
+
+[image]
+ru = "Чёрная кошка сидит на чёрном фоне. Холодный источник сзади слева и сверху, за кадром: по уху, спине и усам идёт тонкая яркая кромка, видны отдельные шерстинки. Спереди света почти нет, горят только янтарные глаза. Правый край теряется в темноте. Студийная фотография, глубокий чёрный без шума."
+en = "A black cat sits on a black background. A cool source behind, on the left and above, out of frame: a thin bright edge runs along the ear, the back and the whiskers, single hairs are visible. Almost no light from the front, only the amber eyes glow. The right edge is lost in the dark. A studio photograph, deep clean black."
+
+[[confused]]
+name = "outline"
+ru = "Линия одинаковой толщины вокруг всего. Кромка от света есть только со стороны источника."
+en = "A line of equal width all around. A lit edge exists only on the side of the source."
+
+[[confused]]
+name = "background light"
+ru = "Светит на стену за героем, а не на него самого."
+en = "Lights the wall behind the hero, not the hero."
+
+[[confused]]
+name = "neon glow"
+ru = "Светится сам предмет. Здесь он отражает чужой свет."
+en = "The object itself glows. Here it reflects light from elsewhere."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="studio">
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <defs>
+      <radialGradient id="rim-light-beam" cx=".08" cy="0" r="1"><stop stop-color="#bfe0ff" stop-opacity=".55"/><stop offset=".35" stop-color="#6fa6e0" stop-opacity=".14"/><stop offset="1" stop-color="#6fa6e0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rim-light-chest" cx=".5" cy=".3" r=".7"><stop stop-color="#6d6a78"/><stop offset=".55" stop-color="#34323d"/><stop offset="1" stop-color="#15151c"/></radialGradient>
+      <filter id="rim-light-edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".5 .22" numOctaves="2" seed="4" result="fur"/>
+        <feDisplacementMap in="SourceAlpha" in2="fur" scale="7" xChannelSelector="R" yChannelSelector="G" result="coat"/>
+        <feOffset in="SourceAlpha" dx="5" dy="4.5"/><feGaussianBlur stdDeviation="2.6" result="inner"/>
+        <feComposite in="coat" in2="inner" operator="out" result="edge"/>
+        <feFlood flood-color="#d8ecff"/><feComposite in2="edge" operator="in" result="lit"/>
+        <feGaussianBlur in="lit" stdDeviation="3" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="lit"/></feMerge>
+      </filter>
+      <path id="rim-light-cat" d="M126 200q-10-40 8-68 9-14 10-26-10-10-10-27 0-12 3-24 1-15 5-20 8 3 17 14 10-3 20 0 9-11 17-14 4 5 5 20 3 12 3 24 0 17-10 27 1 12 10 26 18 28 8 68z"/>
+      <path id="rim-light-tail" d="M206 198q44 4 50-22 4-20-12-24-12-1-12 9 0 7 7 8-4 14-34 8z"/>
+    </defs>
+    <path fill="#0b0c11" d="M0 0h320v200H0z"/>
+    <g class="back"><path fill="url(#rim-light-beam)" d="M0 0h320v200H0z"/><g transform="translate(38 28) rotate(32)"><path fill="#2a2e38" stroke="#5b6472" d="M-20-15h16l12-5v40l-12-5h-16z"/><path fill="#fff" d="M8-20h5v40H8z"/></g></g>
+    <g fill="#07070b"><use href="#rim-light-tail"/><use href="#rim-light-cat"/></g>
+    <g class="front"><g fill="url(#rim-light-chest)"><use href="#rim-light-tail"/><use href="#rim-light-cat"/></g>
+      <path fill="#8a6470" d="M143 57q0-10 3-14 6 4 9 10zM195 57q0-10-3-14-6 4-9 10z"/><path fill="none" stroke="#0b0b10" stroke-width="2" d="M150 200q-4-24 2-46M188 200q4-24-2-46M169 200v-40"/><path fill="#c98a94" d="M165 90h8l-4 5z"/><path fill="none" stroke="#0b0b10" stroke-width="1.5" stroke-linecap="round" d="M169 95v4q-4 5-9 2M169 99q4 5 9 2"/></g>
+    <g class="eyes"><path fill="#f2b632" d="M146 78q7-10 16 1-9 7-16-1zM192 78q-7-10-16 1 9 7 16-1z"/><path fill="#07070b" d="M154 73q3 5 0 9-3-4 0-9zM184 73q3 5 0 9-3-4 0-9z"/></g>
+    <g class="rim"><g filter="url(#rim-light-edge)"><use href="#rim-light-cat"/></g><g filter="url(#rim-light-edge)"><use href="#rim-light-tail"/></g><path fill="none" stroke="#d8ecff" stroke-width=".7" stroke-linecap="round" d="M156 93q-22-4-38 0M156 96q-20 2-34 10M157 90q-18-9-32-10"/></g>
+    <rect data-is="back light" x="20" y="10" width="36" height="38" fill="none"/><rect data-is="bright edge" x="122" y="36" width="22" height="70" fill="none"/><rect data-is="dark front" x="160" y="108" width="46" height="60" fill="none"/>
+  </svg>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.studio { border-radius: 12px; overflow: hidden; }
+svg { display: block; width: 100%; }
+.note { min-height: 3em; margin-top: 10px; }
+'''
+js = '''
+return ({ back, front }) => {
+  demo.querySelector(".back").style.opacity = 0.25 + back / 133;
+  demo.querySelector(".rim").style.opacity = back / 100;
+  demo.querySelector(".front").style.opacity = front / 100;
+  demo.querySelector(".eyes").style.opacity = Math.min(1, 0.08 + front / 30);
+  const note = demo.querySelector(".note");
+  if (back < 20 && front < 20) kit.say(note, "Чёрная кошка в тёмной комнате. Её почти не видно.", "A black cat in a dark room. You can hardly see it.");
+  else if (back < 20) kit.say(note, "Морду видно, но края тонут в фоне.", "The face is visible, but the edges sink into the background.");
+  else if (front < 10) kit.say(note, "Силуэт: одна кромка, лица нет.", "A silhouette: only the edge, no face.");
+  else kit.say(note, "Кромка отделила кошку от фона.", "The edge lifts the cat off the background.");
+};
+'''

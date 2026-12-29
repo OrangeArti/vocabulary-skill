@@ -1,0 +1,225 @@
+term = "Metro style"
+level = "base"
+kind = "historical"
+aliases = ["Modern UI", "live tiles", "Windows Phone style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Metro_(design_language)",
+  "https://trends.daisyui.com/trend/metro-modern-ui/",
+  "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/",
+]
+
+[what]
+ru = "Плоский стиль Microsoft 2010-х: сплошные цветные плитки, огромный тонкий заголовок и текст вместо кнопок. Как указатели в метро."
+en = "Microsoft's flat style of the 2010s: solid color tiles, a huge thin heading and text instead of buttons. Think subway signs."
+
+[search]
+ru = ["плитки как в Windows 8", "интерфейс Windows Phone", "цветные квадраты с иконками", "живые плитки", "плиточное меню", "метро стиль"]
+en = ["Windows 8 tiles", "Windows Phone look", "colored square tiles", "start screen with tiles"]
+
+[[parts]]
+name = "thin heading"
+side = "above"
+ru = "Очень крупный тонкий заголовок строчными буквами."
+en = "A very large light heading in lower case."
+
+[[parts]]
+name = "text navigation"
+side = "above"
+ru = "Разделы — просто слова в ряд. Выбранное яркое, следующее обрезано краем: туда можно листать."
+en = "Sections are just words in a row. The current one is bright, the next is cut by the edge: you can swipe there."
+
+[[parts]]
+name = "live tile"
+side = "below"
+ru = "Плитка, которая переворачивается и показывает свежие данные, не открывая раздел."
+en = "A tile that flips to show fresh data without opening the section."
+
+[[parts]]
+name = "solid tile"
+side = "below"
+ru = "Квадрат одного цвета: без тени, градиента и скругления."
+en = "A square of one color with no shadow, gradient or rounding."
+
+[[options]]
+name = "tile sizes"
+ru = "Квадрат и двойная ширина. Важное крупнее, но всё стоит в одной сетке."
+en = "A square and a double width. Important things are larger, all on one grid."
+
+[[options]]
+name = "type"
+ru = "Тонкие начертания шрифта Segoe. Размер и толщина букв заменяют рамки и линии."
+en = "Light weights of the Segoe typeface. Size and weight replace boxes and lines."
+
+[[options]]
+name = "motion"
+ru = "Разделы уезжают вбок, живые плитки переворачиваются. Больше ничего не движется."
+en = "Sections slide sideways and live tiles flip. Nothing else moves."
+
+[[options]]
+name = "the name"
+ru = "Metro показали с Windows Phone 7 в 2010 году. С 2012-го официальное имя — Microsoft design language."
+en = "Metro was introduced with Windows Phone 7 in 2010. Since 2012 the official name is Microsoft design language."
+
+[[options]]
+name = "best for"
+ru = "Киоски, телевизоры, панели, стартовые экраны: всё, на что смотрят издалека."
+en = "Kiosks, TVs, dashboards, start screens: anything seen from a distance."
+
+[[knobs]]
+id = "radius"
+ru = "Скругление"
+en = "Rounding"
+unit = "px"
+value = 0
+min = 0
+max = 24
+
+[[knobs]]
+id = "gap"
+ru = "Промежуток"
+en = "Gap"
+unit = "px"
+value = 6
+min = 2
+max = 16
+
+[tip]
+ru = "Возьмите дисциплину, а не только плитки: одна сетка, один шрифт, крупный заголовок. На нажимаемых плитках ставьте стрелку или глагол."
+en = "Take the discipline, not just the tiles: one grid, one typeface, a large heading. Put an arrow or a verb on tiles people can press."
+
+[[practice]]
+ru = "Разложите экран на квадраты одной сетки и дайте двойную ширину одному-двум главным."
+en = "Lay the screen out as squares of one grid and give double width to one or two key ones."
+
+[[practice]]
+ru = "Наберите заголовок тонким и огромным, остальное обычным и мелким."
+en = "Set the heading light and huge, everything else regular and small."
+
+[[practice]]
+ru = "Уберите тени, рамки, градиенты и скругления."
+en = "Remove shadows, borders, gradients and rounding."
+
+[[practice]]
+ru = "Подпишите, что произойдёт при нажатии. Там, где кнопки не похожи на кнопки, люди тратят на 22% больше времени."
+en = "Say what a press will do. On pages where controls do not look like controls, people spend 22% more time."
+
+[[practice]]
+ru = "Обновляйте живую плитку редко и дайте прочитать её без движения."
+en = "Update a live tile rarely and let people read it without motion."
+
+[prompt]
+ru = "Сделай экран паромного киоска в стиле Metro: чёрный фон, тонкий заголовок строчными буквами, разделы словами в ряд с листанием вбок, сетка сплошных плиток двух размеров, промежуток {gap} px, скругление {radius} px, без теней и градиентов. Плитка с ближайшим рейсом живая и переворачивается. На нажимаемых плитках стрелка, контраст белого текста от 4.5:1."
+en = "Make a ferry kiosk screen in Metro style: black background, a light lower-case heading, sections as words in a row with sideways paging, a grid of solid tiles in two sizes, a {gap} px gap, {radius} px rounding, no shadows or gradients. The next-departure tile is live and flips. Pressable tiles carry an arrow; white text contrast at least 4.5:1."
+
+[image]
+ru = "Плакат для паромной станции в духе дорожных указателей: строгая сетка из квадратов и двойных прямоугольников, четыре сплошных цвета на чёрном — бирюзовый, алый, охра, зелёный, белые силуэтные знаки парома, волны и билета, крупная тонкая надпись строчными буквами слева, плоская печать, ровные узкие промежутки."
+en = "A ferry terminal poster in the spirit of wayfinding signs: a strict grid of squares and double rectangles, four solid colors on black — teal, scarlet, ochre, green — white silhouette symbols of a ferry, a wave and a ticket, a large light lower-case title on the left, flat print, even narrow gaps."
+
+[[confused]]
+name = "flat design"
+ru = "Вся семья плоских стилей. Metro — один из них, с плитками и тонкими заголовками."
+en = "The whole family of flat styles. Metro is one of them, with tiles and light headings."
+
+[[confused]]
+name = "bento grid"
+ru = "Плитки со скруглением и воздухом, внутри рассказ о продукте. В Metro плитка — это вход в раздел."
+en = "Rounded, airy tiles that tell a product story. In Metro a tile is a door to a section."
+
+[[confused]]
+name = "swiss style"
+ru = "Предок: сетка и шрифт печатных плакатов середины XX века."
+en = "The ancestor: the grid and type of mid-20th-century print posters."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="screen">
+  <p class="big"><span data-is="thin heading">[[переправа|ferry line]]</span></p>
+  <div class="words" role="group" aria-label="Sections" data-is="text navigation">
+    <button type="button" aria-pressed="true">[[причал|pier]]</button><button type="button" aria-pressed="false">[[рейсы|sailings]]</button><button type="button" aria-pressed="false">[[погода|weather]]</button>
+  </div>
+  <div class="tiles">
+    <div class="two ochre" role="status"><b class="wind">12°</b><span class="sea"></span></div>
+    <button type="button" class="two teal live" data-is="live tile"><span class="face"><b class="hour">08:40</b><span class="where"></span></span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 24h32l-5 9H9zM10 14h20v8H10zM16 8h6v5h-6z"/><path class="wave" d="M2 37q4-3 9 0t9 0 9 0 9 0"/></svg></button>
+    <button type="button" class="red buy" data-is="solid tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 11h32v6a3 3 0 0 0 0 6v6H4v-6a3 3 0 0 0 0-6z"/></svg><span class="count"></span></button>
+    <button type="button" class="green bike" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="wire" d="M10 28l7-13h10l4 13M17 15l6 13H10M15 11h5M27 15l-4 13M26 11h5"/><circle class="wire" cx="10" cy="28" r="6.5"/><circle class="wire" cx="31" cy="28" r="6.5"/></svg><span class="bikes"></span></button>
+  </div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.screen { padding: 8px 12px 14px; overflow: hidden; background: #0c0c0c; color: #fff; font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif; }
+.big { margin-left: -2px; font-size: 19cqi; font-weight: 200; line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; }
+.words { display: flex; gap: 14px; width: 130%; margin: 2px 0 8px; }
+.words button { min-height: 36px; padding: 0; border: 0; background: none; color: #a3a3a3; font-size: 1.5rem; font-weight: 300; line-height: 1; }
+.words [aria-pressed="true"] { color: #fff; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 62px; gap: var(--gap); perspective: 600px; }
+.tiles > * { position: relative; display: block; min-width: 0; padding: 6px 8px; overflow: hidden; border: 0; border-radius: var(--radius); color: #fff; font-size: 0.8125rem; line-height: 1.15; text-align: left; }
+.tiles .two { grid-column: span 2; }
+.tiles .teal { background: #007a8c; }
+.tiles .red { background: #c01535; }
+.tiles .green { background: #2a7a35; }
+.tiles .ochre { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; background: #a85400; }
+.tiles .teal { grid-column: span 2; }
+.tiles b { display: block; font-size: 1.625rem; font-weight: 300; line-height: 1; }
+.hour { letter-spacing: -0.03em; }
+.face { position: relative; display: grid; gap: 4px; height: 100%; align-content: space-between; }
+svg { fill: #fff; }
+.live svg { position: absolute; right: 5px; top: 7px; width: 22px; }
+.red svg, .green svg { display: block; width: 28px; margin: 0 auto 4px; }
+.wire, .wave { fill: none; stroke: #fff; stroke-width: 2; }
+.red, .green { padding: 6px 2px !important; text-align: center !important; }
+.tiles button:active { scale: 0.96; }
+@container (min-width: 460px) {
+  .screen { padding: 16px 24px 24px; }
+  .big { font-size: 5.5rem; }
+  .words { gap: 28px; margin-bottom: 14px; }
+  .words button { font-size: 2.25rem; min-height: 48px; }
+  .tiles { grid-auto-rows: 104px; }
+  .tiles > * { padding: 12px; font-size: 1.0625rem; }
+  .tiles b { font-size: 3rem; }
+  .live svg { width: 52px; right: 12px; top: 12px; }
+  .red svg, .green svg { width: 46px; }
+}
+'''
+js = '''
+const words = [...demo.querySelectorAll(".words button")], tiles = demo.querySelector(".tiles"), live = demo.querySelector(".live"), bike = demo.querySelector(".bike");
+const TRIPS = [["08:40", "На остров →", "To island →"], ["09:20", "В город →", "To town →"], ["10:00", "К маяку →", "To light →"]];
+const PAGES = [["12°", "Ветер слабый, волны нет", "Light wind, no waves"], ["14", "рейсов сегодня, последний в полночь", "sailings today, last at midnight"], ["3 м/с", "Ясно до вечера, потом туман", "Clear till evening, then fog"]];
+let trip = 0, tickets = 0;
+const still = () => kit.calm.matches;
+function write() {
+  demo.querySelector(".hour").textContent = TRIPS[trip][0];
+  kit.say(demo.querySelector(".where"), TRIPS[trip][1], TRIPS[trip][2]);
+  kit.say(demo.querySelector(".count"), ...(tickets ? ["взято " + tickets, "got " + tickets] : ["билет", "ticket"]));
+  kit.say(demo.querySelector(".bikes"), ...(bike.ariaPressed === "true" ? ["беру", "taking"] : ["велик?", "bike?"]));
+}
+live.addEventListener("click", () => {
+  trip = (trip + 1) % TRIPS.length;
+  if (still()) return write();
+  live.animate({ transform: ["rotateX(0)", "rotateX(90deg)"] }, { duration: 160, easing: "ease-in" }).finished.then(() => {
+    write();
+    live.animate({ transform: ["rotateX(-90deg)", "rotateX(0)"] }, { duration: 220, easing: "ease-out" });
+  });
+});
+demo.querySelector(".buy").addEventListener("click", () => { tickets = (tickets + 1) % 10; write(); });
+bike.addEventListener("click", () => { bike.ariaPressed = bike.ariaPressed !== "true"; write(); });
+function open(index) {
+  words.forEach((word, place) => { word.ariaPressed = place === index; });
+  const [big, ru, en] = PAGES[index];
+  kit.say(demo.querySelector(".wind"), big, big.replace("м/с", "m/s"));
+  kit.say(demo.querySelector(".sea"), ru, en);
+}
+words.forEach((word, index) => word.addEventListener("click", () => {
+  open(index);
+  if (still()) return;
+  [...tiles.children].forEach((tile, place) => tile.animate({ translate: ["120px 0", "0 0"], opacity: [0, 1] }, { duration: 320, delay: place * 40, fill: "backwards", easing: "cubic-bezier(0.1, 0.9, 0.2, 1)" }));
+  demo.querySelector(".big").animate({ translate: ["30px 0", "0 0"] }, { duration: 520, easing: "cubic-bezier(0.1, 0.9, 0.2, 1)" });
+}));
+open(0);
+write();
+return (knobs) => {
+  tiles.style.setProperty("--radius", knobs.radius + "px");
+  tiles.style.setProperty("--gap", knobs.gap + "px");
+};
+'''

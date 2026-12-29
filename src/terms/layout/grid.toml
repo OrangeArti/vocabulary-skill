@@ -78,6 +78,10 @@ value = 14
 min = 4
 max = 24
 
+[tip]
+ru = "Не задавайте карточкам высоту в px: пусть ряд растягивается по самой длинной, иначе на другом языке текст вылезет."
+en = "Do not give cards a fixed height: let the row grow to the longest one, or translated text will spill out."
+
 [prompt]
 ru = "Разложи карточки через CSS Grid: число колонок {columns}, все равной ширины (1fr), gap {gap} px. На телефоне оставь одну колонку."
 en = "Lay out the cards with CSS Grid: {columns} equal columns (1fr), gap {gap} px. Use a single column on phones."

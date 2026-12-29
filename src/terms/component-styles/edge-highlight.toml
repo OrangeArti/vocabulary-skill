@@ -1,0 +1,162 @@
+term = "Edge highlight"
+level = "advanced"
+kind = "heuristic"
+aliases = ["top light edge", "inner stroke", "inset highlight", "bevel line"]
+sources = [
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/gradient-border-as-bevelled-edge",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/lines/stroke-as-light-bottom-edge",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow",
+]
+
+[what]
+ru = "Светлая линия толщиной в волос по верхнему краю блока, будто сверху лампа. На тёмном фоне карточка сразу становится чёткой."
+en = "A hair-thin light line along the top edge of a block, as if lit from above. On a dark background it makes a card look crisp."
+
+[search]
+ru = ["тонкая светлая линия сверху карточки", "блик на краю кнопки", "как сделать тёмную карточку объёмной", "светлая грань"]
+en = ["thin light line on top of a card", "make dark card look crisp", "lit edge on button"]
+
+[[parts]]
+name = "top edge"
+side = "above"
+ru = "Линия в 1 px, обращённая к свету. Она чуть светлее самой карточки."
+en = "A 1 px line that faces the light. It is slightly lighter than the card."
+pro = { ru = "Рисуйте её внутренней тенью: `inset 0 1px 0`. Она повторит скругление и не займёт места.", en = "Draw it with an inner shadow: `inset 0 1px 0`. It follows the rounding and takes no space." }
+
+[[parts]]
+name = "bottom edge"
+side = "below"
+ru = "Противоположный край уходит в тень, поэтому он темнее."
+en = "The opposite edge falls into shade, so it is darker."
+
+[[options]]
+name = "dark theme"
+ru = "Обычная тень на чёрном не видна. Светлая грань отделяет карточку вместо неё."
+en = "An ordinary shadow is invisible on black. The light edge separates the card instead."
+
+[[options]]
+name = "colored button"
+ru = "Белая линия с прозрачностью поверх цвета, а не отдельный светлый цвет."
+en = "A translucent white line over the color, not a separate light color."
+
+[[options]]
+name = "pressed"
+ru = "Свет меняется местами: сверху темно, снизу светло. Кнопка кажется вдавленной."
+en = "The light swaps: dark on top, light below. The button looks pushed in."
+
+[[options]]
+name = "light below"
+ru = "Непривычно: мы ждём свет сверху. Годится, только если внизу и правда что-то светится."
+en = "Unusual: we expect light from above. Fine only when something below really glows."
+
+[[knobs]]
+id = "light"
+ru = "Яркость грани"
+en = "Edge light"
+unit = "%"
+value = 24
+min = 0
+max = 60
+step = 2
+
+[[knobs]]
+id = "shade"
+ru = "Тень снизу"
+en = "Bottom shade"
+unit = "%"
+value = 50
+min = 0
+max = 80
+step = 5
+
+[tip]
+ru = "Начните с белого примерно на 10% и прибавляйте, пока линию не почувствуете, но ещё не заметите. Свет на всей странице с одной стороны."
+en = "Start with white at about 10% and add until you sense the line without noticing it. Keep the light on one side across the page."
+
+[[practice]]
+ru = "Выберите, откуда свет. Почти всегда сверху."
+en = "Choose where the light comes from. Almost always from above."
+
+[[practice]]
+ru = "Добавьте `box-shadow: inset 0 1px 0` белым с прозрачностью."
+en = "Add `box-shadow: inset 0 1px 0` in translucent white."
+
+[[practice]]
+ru = "Затемните нижний край такой же линией: `inset 0 -1px 0` чёрным."
+en = "Darken the lower edge with a matching line: `inset 0 -1px 0` in black."
+
+[[practice]]
+ru = "Повторите ту же пару на кнопках и полях, чтобы свет совпадал."
+en = "Repeat the same pair on buttons and fields so the light agrees."
+
+[[practice]]
+ru = "Поменяйте линии местами в нажатом состоянии."
+en = "Swap the two lines in the pressed state."
+
+[prompt]
+ru = "Добавь тёмным карточкам и кнопкам edge highlight: box-shadow inset 0 1px 0 белым на {light}% сверху и inset 0 -1px 0 чёрным на {shade}% снизу. Свет везде сверху. В нажатом состоянии поменяй линии местами. Обычную рамку убери, скругление не меняй."
+en = "Give the dark cards and buttons an edge highlight: box-shadow inset 0 1px 0 in white at {light}% on top and inset 0 -1px 0 in black at {shade}% at the bottom. Light comes from above everywhere. Swap the lines in the pressed state. Remove the plain border, keep the rounding."
+
+[[confused]]
+name = "border"
+ru = "Одинаковая со всех сторон. Грань светлая только там, куда падает свет."
+en = "The same on all sides. The edge is light only where light falls."
+
+[[confused]]
+name = "glossy button"
+ru = "Блик занимает половину кнопки. Здесь только линия."
+en = "The shine covers half the button. Here it is only a line."
+
+[[confused]]
+name = "neumorphism"
+ru = "Там крупные мягкие тени с двух сторон, а блок того же цвета, что фон."
+en = "There you get large soft shadows on two sides and a block in the color of the background."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="dome">
+  <div class="tile"><i class="up" data-is="top edge"></i><i class="low" data-is="bottom edge"></i>
+    <div class="words"><b class="state">[[Купол закрыт|Dome is closed]]</b><span role="status" class="told">[[Ясно до 03:40|Clear until 03:40]]</span><button type="button" class="open">[[Открыть|Open]]</button></div>
+    <span class="lens" aria-hidden="true"><i></i></span>
+  </div>
+  <div class="lamps" role="group" aria-label="Light">
+    <button type="button" value="top" aria-pressed="true">[[Свет сверху|From above]]</button><button type="button" value="bottom" aria-pressed="false">[[Свет снизу|From below]]</button>
+  </div>
+</div>
+'''
+css = '''
+.dome { --a: rgb(255 255 255 / var(--light)); --b: rgb(0 0 0 / var(--shade)); --y: 1; padding: 16px 14px 14px; border-radius: 16px; background: #0d1016; color: #fff; }
+.dome[data-from="bottom"] { --y: -1; }
+.tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 14px; border-radius: 14px; background: #1d2330; box-shadow: inset 0 calc(var(--y) * 1px) 0 var(--a), inset 0 calc(var(--y) * -1px) 0 var(--b), 0 8px 18px #000; }
+.tile > i { position: absolute; left: 14px; right: 40%; height: 2px; }
+.up { top: 0; }
+.low { bottom: 0; }
+.words { display: grid; gap: 2px; justify-items: start; }
+.words > span { font-size: 0.875rem; }
+.words > b { font-size: 1.0625rem; line-height: 1.25; }
+.open { min-height: 40px; margin-top: 10px; padding: 0 18px; border: 0; border-radius: 9px; background: #28508c; font-size: 0.9375rem; font-weight: 700; box-shadow: inset 0 calc(var(--y) * 1px) 0 var(--a), inset 0 calc(var(--y) * -1px) 0 var(--b), 0 2px 5px rgb(0 0 0 / 0.6); }
+.open:hover { background: #2f5c9f; }
+.open:active { box-shadow: inset 0 calc(var(--y) * 1px) 0 var(--b), inset 0 calc(var(--y) * -1px) 0 var(--a); }
+.lens { position: relative; width: 64px; height: 64px; border: 3px solid #d9b56a; border-radius: 50%; background: #0d1016; overflow: hidden; }
+.lens i { position: absolute; inset: 20px -20px -40px 14px; border-radius: 26px 0 0 0; background: #1d2330; box-shadow: inset 0 7px 0 var(--a); }
+[data-from="bottom"] .lens i { box-shadow: inset 0 7px 0 var(--b); }
+.lamps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+.lamps button { min-height: 40px; padding: 2px 4px; border: 1px solid #8a94a8; border-radius: 8px; background: none; font-size: 0.8125rem; font-weight: 600; line-height: 1.15; }
+.lamps [aria-pressed="true"] { background: #f2dfb2; color: #14171f; }
+'''
+js = '''
+const dome = demo.querySelector(".dome"), told = demo.querySelector(".told"), lamps = [...demo.querySelectorAll(".lamps button")];
+let open = false;
+demo.querySelector(".open").addEventListener("click", (event) => {
+  open = !open;
+  kit.say(event.currentTarget, ...(open ? ["Закрыть", "Close"] : ["Открыть", "Open"]));
+  kit.say(demo.querySelector(".state"), ...(open ? ["Купол открыт", "Dome is open"] : ["Купол закрыт", "Dome is closed"]));
+  kit.say(told, ...(open ? ["Видно Сатурн", "Saturn is in view"] : ["Ясно до 03:40", "Clear until 03:40"]));
+});
+for (const lamp of lamps) lamp.addEventListener("click", () => {
+  dome.dataset.from = lamp.value;
+  for (const other of lamps) other.ariaPressed = other === lamp;
+});
+return (knobs) => { dome.style.setProperty("--light", knobs.light / 100); dome.style.setProperty("--shade", knobs.shade / 100); };
+'''

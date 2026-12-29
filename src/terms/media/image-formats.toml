@@ -1,0 +1,173 @@
+term = "Image formats"
+level = "base"
+kind = "standard"
+aliases = ["AVIF", "WebP", "JPEG", "PNG"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+  "https://web.dev/learn/images/avif",
+]
+
+[what]
+ru = "Способ упаковать картинку в файл. От него зависят вес, прозрачность, анимация и то, какие браузеры её откроют."
+en = "The way a picture is packed into a file. It decides the weight, transparency, animation and which browsers can open it."
+
+[search]
+ru = ["в каком формате сохранить картинку", "чем webp лучше jpg", "картинка с прозрачным фоном", "уменьшить вес фото"]
+en = ["which image format to use", "png or jpg", "picture with transparent background", "make a photo lighter"]
+
+[[parts]]
+name = "picture"
+side = "above"
+ru = "Картинка после упаковки. На шахматной клетке видно, где фон прозрачный."
+en = "The picture after packing. The checkerboard shows where the background is see-through."
+
+[[parts]]
+name = "file weight"
+side = "below"
+ru = "Сколько весит файл. Считает ваш браузер, для этой самой картинки."
+en = "How heavy the file is. Your browser measures it for this very picture."
+
+[[options]]
+name = "AVIF, WebP"
+ru = "Современные. Сжимают с потерями и без, умеют прозрачность и анимацию. MDN советует начинать с них."
+en = "The modern pair. Lossy or lossless, with transparency and animation. MDN suggests starting with them."
+
+[[options]]
+name = "JPEG"
+ru = "Для фотографий. Сжимает с потерями, прозрачности нет, вокруг букв и линий появляется грязь."
+en = "For photos. Lossy, no transparency, and it leaves smudges around letters and lines."
+
+[[options]]
+name = "PNG"
+ru = "Без потерь и с прозрачностью: скриншоты, схемы, логотипы. Фотография в нём тяжёлая."
+en = "Lossless with transparency: screenshots, diagrams, logos. A photo in PNG is heavy."
+
+[[options]]
+name = "GIF"
+ru = "Старая анимация, не больше 256 цветов в кадре. Сейчас вместо неё берут видео или WebP."
+en = "Old-school animation with up to 256 colors a frame. Today people use video or WebP instead."
+
+[[options]]
+name = "SVG"
+ru = "Не пиксели, а чертёж. Для логотипов, иконок и простых схем."
+en = "A drawing plan, not pixels. For logos, icons and simple diagrams."
+
+[[knobs]]
+id = "quality"
+ru = "Качество"
+en = "Quality"
+unit = "%"
+value = 70
+min = 1
+max = 100
+
+[tip]
+ru = "Фото отдавайте в AVIF или WebP, рядом положите JPEG для старых браузеров. Скриншоты и логотипы сжимайте без потерь."
+en = "Serve photos as AVIF or WebP with a JPEG next to them for older browsers. Compress screenshots and logos losslessly."
+
+[[practice]]
+ru = "Определите, что на картинке: фото, схема с текстом, логотип или анимация."
+en = "Decide what the picture is: a photo, a diagram with text, a logo or an animation."
+
+[[practice]]
+ru = "Уменьшите её до нужного размера. Это часто даёт больше, чем смена формата."
+en = "Scale it down to the size you need. This often saves more than changing the format."
+
+[[practice]]
+ru = "Сожмите и сравните с оригиналом в настоящем размере, а не под лупой."
+en = "Compress it and compare with the original at real size, not under a magnifier."
+
+[[practice]]
+ru = "Отдайте несколько форматов через `<picture>`: браузер возьмёт первый, который понимает."
+en = "Offer several formats with `<picture>`: the browser takes the first one it understands."
+
+[prompt]
+ru = "Переведи фотографии на сайте в AVIF и WebP с качеством {quality}% и запасным JPEG через picture. Скриншоты и картинки с текстом сожми без потерь, логотипы и иконки оставь в SVG. Оригиналы не удаляй. Покажи таблицу: файл, вес до, вес после."
+en = "Convert the site photos to AVIF and WebP at {quality}% quality with a JPEG fallback through picture. Compress screenshots and pictures with text losslessly, keep logos and icons as SVG. Do not delete the originals. Show a table: file, weight before, weight after."
+
+[[confused]]
+name = "raster and vector"
+ru = "Два способа хранить картинку: точками или линиями. Формат — конкретный вид файла."
+en = "Two ways to store a picture: as dots or as lines. A format is a specific kind of file."
+
+[[confused]]
+name = "responsive images"
+ru = "Про размер файла в пикселях для разных экранов, а не про упаковку."
+en = "About the pixel size for different screens, not about the packing."
+
+[demo]
+html = '''
+<div class="frame" data-is="picture"><img alt=""></div>
+<div class="subject" role="group" aria-label="Picture">
+  <button type="button" value="sign" aria-pressed="true">[[Логотип|Logo]]</button>
+  <button type="button" value="photo" aria-pressed="false">[[Фото|Photo]]</button>
+</div>
+<div class="kinds" role="group" aria-label="Image format" data-is="file weight">
+  <button type="button" value="jpeg" aria-pressed="false"><b>JPEG</b><i><s></s></i><span></span></button>
+  <button type="button" value="png" aria-pressed="false"><b>PNG</b><i><s></s></i><span></span></button>
+  <button type="button" value="webp" aria-pressed="true"><b>WebP</b><i><s></s></i><span></span></button>
+</div>
+'''
+css = '''
+.frame { display: grid; overflow: hidden; border-radius: 10px; background: repeating-conic-gradient(#d3d9e6 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+.frame img { display: block; width: 100%; height: 130px; object-fit: contain; }
+.kinds { display: grid; gap: 4px; margin-top: 10px; padding: 6px; border-radius: 10px; background: #fff; }
+.kinds button { display: grid; grid-template-columns: 48px 1fr 64px; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border: 2px solid transparent; border-radius: 6px; background: none; color: var(--ink); font-size: 0.875rem; text-align: left; }
+.kinds [aria-pressed="true"] { border-color: var(--ink); background: var(--point); }
+.kinds i { height: 10px; border-radius: 5px; background: rgb(22 32 58 / 0.14); }
+.kinds s { display: block; width: var(--part, 0%); height: 100%; border-radius: 5px; background: var(--ink); }
+.kinds span { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.subject { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+.subject button { min-height: 40px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.subject [aria-pressed="true"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const W = 480, H = 240, image = demo.querySelector("img"), kinds = [...demo.querySelectorAll(".kinds button")], subjects = [...demo.querySelectorAll(".subject button")];
+const make = (paint) => { const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; paint(canvas.getContext("2d")); return canvas; };
+const mix = (a, b, part) => a + (b - a) * part;
+const photo = make((pen) => {
+  const data = pen.createImageData(W, H), hill = (x, shift, high) => 150 - high * (Math.sin(x / 71 + shift) + Math.sin(x / 29 + shift * 2) * 0.35);
+  let seed = 7;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    seed = (seed * 16807) % 2147483647;
+    const grain = (seed / 2147483647 - 0.5) * 16, sun = Math.max(0, 1 - Math.hypot(x - 330, y - 84) / 190), lake = y > 168;
+    let color;
+    if (lake) { const wave = Math.sin(y * 1.3 + Math.sin(x / 13) * 1.6) * 14, shine = Math.max(0, 1 - Math.abs(x - 330) / (24 + (y - 168) * 0.9)); color = [mix(58, 250, shine * 0.8) + wave, mix(74, 178, shine * 0.8) + wave, mix(104, 120, shine) + wave]; }
+    else if (y > hill(x, 1, 26) + 8) color = [44, 52, 70];
+    else if (y > hill(x, 4, 52) - 18) color = [98, 82, 108];
+    else { const high = y / 168; color = [mix(92, 250, high) + sun * 60, mix(112, 168, high) + sun * 80, mix(168, 124, high) + sun * 50]; if (Math.hypot(x - 330, y - 84) < 22) color = [255, 246, 214]; }
+    data.data.set([color[0] + grain, color[1] + grain, color[2] + grain, 255], (y * W + x) * 4);
+  }
+  pen.putImageData(data, 0, 0);
+});
+const sign = make((pen) => {
+  pen.fillStyle = "#0f5c55";
+  pen.beginPath(); pen.ellipse(218, 142, 88, 68, 0, 0, 7); pen.fill();
+  pen.fillRect(166, 202, 104, 14);
+  pen.lineWidth = 18; pen.strokeStyle = "#0f5c55";
+  pen.beginPath(); pen.moveTo(140, 104); pen.bezierCurveTo(60, 84, 62, 190, 148, 178); pen.stroke();
+  pen.beginPath(); pen.moveTo(292, 160); pen.quadraticCurveTo(336, 150, 348, 92); pen.lineWidth = 24; pen.stroke();
+  pen.fillStyle = "#f2b632"; pen.fillRect(160, 70, 116, 12); pen.beginPath(); pen.arc(218, 56, 13, 0, 7); pen.fill();
+  pen.fillStyle = "#fff"; pen.font = "700 34px Georgia, serif"; pen.textAlign = "center"; pen.fillText("SAMOVAR", 218, 154, 150);
+});
+let subject = "sign", kind = "webp", quality = 70;
+function draw() {
+  const source = subject === "sign" ? sign : photo, files = {};
+  for (const button of kinds) {
+    const type = "image/" + button.value, url = source.toDataURL(type, quality / 100);
+    files[button.value] = url.startsWith("data:" + type) ? { url, weight: (url.length - url.indexOf(",")) * 0.75 / 1024 } : null;
+  }
+  const most = Math.max(...Object.values(files).map((file) => file?.weight ?? 0));
+  for (const button of kinds) {
+    const file = files[button.value], text = button.querySelector("span");
+    button.ariaPressed = button.value === kind;
+    button.style.setProperty("--part", file ? Math.max(3, file.weight / most * 100) + "%" : "0%");
+    if (file) kit.say(text, Math.round(file.weight) + " КБ", Math.round(file.weight) + " KB"); else kit.say(text, "нет", "no");
+  }
+  image.src = (files[kind] ?? files.png).url;
+  for (const button of subjects) button.ariaPressed = button.value === subject;
+}
+for (const button of kinds) button.addEventListener("click", () => { kind = button.value; draw(); });
+for (const button of subjects) button.addEventListener("click", () => { subject = button.value; draw(); });
+return (knobs) => { quality = knobs.quality; draw(); };
+'''

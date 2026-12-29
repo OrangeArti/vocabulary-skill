@@ -1,0 +1,166 @@
+term = "Icon morph"
+level = "base"
+kind = "heuristic"
+aliases = ["icon transition", "animated icon swap"]
+sources = [
+  "https://github.com/jakubkrehel/make-interfaces-feel-better",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Иконка на кнопке плавно превращается в другую: меню в крестик, копирование в галочку. Видно, что состояние кнопки сменилось."
+en = "An icon on a button smoothly turns into another: a menu into a cross, copy into a tick. You see that the state has changed."
+
+[search]
+ru = ["три полоски превращаются в крестик", "иконка меняется на галочку", "бургер становится крестиком", "плавная смена иконки"]
+en = ["hamburger turns into a cross", "copy icon becomes a checkmark", "smooth icon change"]
+
+[[parts]]
+name = "morph"
+side = "above"
+ru = "Превращение: те же линии поворачиваются и складываются в новую иконку."
+en = "A morph: the same lines turn and form the new icon."
+
+[[parts]]
+name = "swap"
+side = "above"
+ru = "Замена: одна иконка сжимается и тает, другая проступает на её месте."
+en = "A swap: one icon shrinks and fades, another appears in its place."
+pro = { ru = "Новая иконка растёт с 25% и на старте чуть размыта, на 4 px. Так не видно, что это две разные картинки.", en = "The new icon grows from 25% and starts blurred by 4 px. That hides the fact that these are two pictures." }
+
+[[options]]
+name = "morph"
+ru = "Подходит, когда у иконок похожие линии: меню и крестик, плюс и минус."
+en = "Works when the icons share lines: menu and cross, plus and minus."
+
+[[options]]
+name = "cross-fade"
+ru = "Подходит для любой пары: меняются `opacity`, `scale` и `filter: blur()`."
+en = "Works for any pair: change `opacity`, `scale` and `filter: blur()`."
+
+[[options]]
+name = "two-way"
+ru = "Кнопка меню: крестик остаётся, пока меню открыто, и превращается обратно."
+en = "A menu button: the cross stays while the menu is open, then turns back."
+
+[[options]]
+name = "temporary"
+ru = "Копирование: галочка держится, например, 2 секунды, потом возвращается прежняя иконка."
+en = "Copy: the tick stays for, say, 2 seconds, then the first icon returns."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 0
+max = 1500
+step = 50
+good = [100, 300]
+
+[[knobs]]
+id = "start"
+ru = "Замена с размера"
+en = "Swap from size"
+unit = "%"
+value = 25
+min = 0
+max = 100
+
+[tip]
+ru = "Уложитесь в 300 ms. Обе иконки держите в квадрате одного размера: кнопка и текст рядом не должны сдвинуться."
+en = "Stay within 300 ms. Keep both icons in a box of the same size, so the button and the text next to it do not move."
+
+[[practice]]
+ru = "Положите обе иконки друг на друга в квадрат одного размера."
+en = "Stack both icons in one box of the same size."
+
+[[practice]]
+ru = "Старую иконку уберите до `opacity: 0` и `scale: 0.25`, новую проявите обратным движением. Обе идут одновременно."
+en = "Take the old icon to `opacity: 0` and `scale: 0.25` and bring the new one in the opposite way. Run both at once."
+
+[[practice]]
+ru = "Сделайте это через `transition`: при быстрых нажатиях движение развернётся, а не начнётся заново."
+en = "Use `transition`: with fast clicks the motion turns around instead of starting over."
+
+[[practice]]
+ru = "Сообщите о смене и словами: `aria-expanded` у меню, «Скопировано» у копирования."
+en = "Say it in words too: `aria-expanded` on the menu, “Copied” for copy."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` меняйте иконку сразу."
+en = "Under `prefers-reduced-motion` switch the icon at once."
+
+[prompt]
+ru = "Сделай icon morph за {duration} ms ease-out. Кнопка меню: три линии поворачиваются в крестик и обратно, с aria-expanded. Кнопка копирования: иконка сменяется галочкой через opacity, scale от {start}% и blur 4 px, через 2 секунды возвращается. Размер кнопок не меняется. При prefers-reduced-motion иконки меняются сразу."
+en = "Build an icon morph in {duration} ms, ease-out. Menu button: three lines turn into a cross and back, with aria-expanded. Copy button: the icon changes to a tick using opacity, scale from {start}% and a 4 px blur, and returns after 2 seconds. The buttons keep their size. Under prefers-reduced-motion the icons switch at once."
+
+[[confused]]
+name = "line drawing"
+ru = "Линия иконки рисуется с нуля, а не получается из другой иконки."
+en = "The line of an icon is drawn from nothing, not made from another icon."
+
+[[confused]]
+name = "toggle button"
+ru = "Кнопка с двумя состояниями. Icon morph — способ показать, что состояние сменилось."
+en = "A button with two states. An icon morph is a way to show that the state changed."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="panel">
+    <button type="button" class="box menu" aria-expanded="false" data-is="morph"><span class="hidden">[[Меню|Menu]]</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <p role="status">[[Меню закрыто|Menu closed]]</p>
+  </div>
+  <div class="panel">
+    <button type="button" class="box copy" data-is="swap"><span class="hidden">[[Копировать промокод|Copy promo code]]</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
+    </button>
+    <p role="status">SALE20</p>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 340px; margin: 0 auto; }
+.panel { display: grid; justify-items: center; gap: 10px; padding: 16px 4px 12px; text-align: center; }
+.panel p { font-size: 0.875rem; font-weight: 600; }
+.box { position: relative; display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 0; border-radius: 16px; background: var(--surface); color: var(--movement); }
+.box svg { grid-area: 1 / 1; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--time) ease-out, scale var(--time) ease-out, filter var(--time) ease-out; }
+.copy:not(.done) svg:last-child, .done svg:first-of-type { opacity: 0; scale: var(--start); filter: blur(4px); }
+.bars { position: relative; width: 36px; height: 28px; }
+.bars i { position: absolute; left: 0; top: 12px; width: 100%; height: 4px; border-radius: 2px; background: currentColor; transition: translate var(--time) ease-out, rotate var(--time) ease-out, opacity var(--time) ease-out; }
+.bars i:first-child { translate: 0 -11px; }
+.bars i:last-child { translate: 0 11px; }
+[aria-expanded="true"] .bars i:first-child { translate: 0; rotate: 45deg; }
+[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] .bars i:last-child { translate: 0; rotate: -45deg; }
+@media (prefers-reduced-motion: reduce) { .box svg, .bars i { transition: none; } }
+'''
+js = '''
+const [menu, copy] = demo.querySelectorAll("button");
+const [menuText, copyText] = demo.querySelectorAll("[role=status]");
+menu.addEventListener("click", () => {
+  const open = menu.getAttribute("aria-expanded") !== "true";
+  menu.setAttribute("aria-expanded", open);
+  kit.say(menuText, open ? "Меню открыто" : "Меню закрыто", open ? "Menu open" : "Menu closed");
+});
+let timer;
+copy.addEventListener("click", () => {
+  copy.classList.add("done");
+  kit.say(copyText, "Скопировано", "Copied");
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    copy.classList.remove("done");
+    kit.say(copyText, "SALE20");
+  }, 2000);
+});
+return (knobs) => {
+  demo.style.setProperty("--time", knobs.duration + "ms");
+  demo.style.setProperty("--start", knobs.start / 100);
+};
+'''

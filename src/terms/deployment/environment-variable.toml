@@ -6,6 +6,7 @@ sources = [
   "https://12factor.net/config",
   "https://nodejs.org/api/environment_variables.html",
   "https://vite.dev/guide/env-and-mode",
+  "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
 ]
 
 [what]
@@ -56,6 +57,10 @@ en = "Variables with these prefixes end up in the page code where anyone can see
 name = "restart"
 ru = "Программа обычно читает переменные при запуске. Поменяли значение — перезапустите."
 en = "A program usually reads variables when it starts. Changed a value? Restart it."
+
+[tip]
+ru = "Если ключ попал в Git, сначала отзовите его и выпустите новый. Удаления строки новым коммитом мало: он остаётся в истории."
+en = "If a key lands in Git, revoke it and issue a new one first. Deleting the line in a new commit is not enough: it stays in history."
 
 [prompt]
 ru = "Вынеси ключи и адрес базы в переменные окружения. Локально читай их из `.env`, добавь его в `.gitignore` и положи рядом `.env.example` без настоящих значений. Если переменной нет, останови запуск с понятной ошибкой."

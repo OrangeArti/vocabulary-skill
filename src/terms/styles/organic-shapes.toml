@@ -6,6 +6,7 @@ sources = [
   "https://9elements.github.io/fancy-border-radius/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
 ]
 
 [what]
@@ -60,9 +61,29 @@ value = 22
 min = 0
 max = 40
 
+[tip]
+ru = "Если клякса «дышит», меняйте форму медленно и еле заметно, а при `prefers-reduced-motion` остановите."
+en = "If a blob “breathes”, morph it slowly and barely noticeably, and stop it under `prefers-reduced-motion`."
+
+[[practice]]
+ru = "Возьмите очертание из предмета: лист, капля масла, галька с вашего берега."
+en = "Take the outline from the subject: a leaf, a drop of oil, a pebble from your shore."
+
+[[practice]]
+ru = "Повторите одну-две формы, а не десять разных клякс."
+en = "Repeat one or two shapes, not ten different blobs."
+
+[[practice]]
+ru = "Сочетайте их со строгой сеткой текста: мягкое видно рядом с ровным."
+en = "Pair them with a strict text grid: soft shows next to straight."
+
 [prompt]
 ru = "Обрежь фото в первом экране формой organic blob через border-radius из восьми значений, отклонение от круга до {rough}%. Между первым экраном и следующим разделом поставь wave divider в SVG во всю ширину. Больше таких форм на странице не добавляй."
 en = "Crop the hero photo to an organic blob with an eight-value border-radius, up to {rough}% away from a circle. Put a full-width SVG wave divider between the hero and the next section. Do not add more such shapes to the page."
+
+[image]
+ru = "Плакат ботанического сада из крупных неровных форм, похожих на гальку и листья: терракота, тёмная зелень и песочный, плавные края, матовые заливки с бумажной фактурой, формы частично выходят за край, в центре спокойное место для текста."
+en = "A botanical garden poster made of large uneven shapes like pebbles and leaves: terracotta, dark green and sand, smooth edges, matte fills with paper texture, shapes partly leaving the frame, a calm area in the center for text."
 
 [[confused]]
 name = "corner radius"

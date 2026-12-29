@@ -80,6 +80,10 @@ value = 1
 min = 1
 max = 7
 
+[tip]
+ru = "Будите человека из-за того, что чувствуют люди (ошибки, медленные ответы), а не из-за каждого всплеска CPU. Нечего делать — не будите."
+en = "Page on what users feel (errors, slow responses), not on every CPU spike. If there is nothing to do, don’t page."
+
 [prompt]
 ru = "Настрой alert: если доля ошибок держится выше {threshold}% не меньше {duration} min, пришли сообщение в рабочий чат. Напиши в нём, что сломалось, дай ссылку на график и первый шаг. Пока сбой не закончился, не повторяй."
 en = "Set up an alert: if the error rate stays above {threshold}% for at least {duration} min, send a message to the team chat. Say what broke, link to the chart and give the first step. Do not repeat it until the failure is over."

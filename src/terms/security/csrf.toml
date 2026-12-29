@@ -50,6 +50,10 @@ name = "GET, POST"
 ru = "GET ничего не должен менять. Удаление и оплата — только через POST и похожие методы."
 en = "GET must not change anything. Deleting and paying go through POST and similar methods."
 
+[tip]
+ru = "Сначала посмотрите, есть ли защита в вашем фреймворке, и включите её. Самодельную пишите, только если готовой нет."
+en = "First check whether your framework already has CSRF protection and turn it on. Write your own only if there is none."
+
 [prompt]
 ru = "Включи защиту от CSRF: token во всех формах, которые что-то меняют, и проверка на сервере. Для cookie со входом поставь SameSite=Lax. Проверь, что GET-запросы ничего не меняют."
 en = "Turn on CSRF protection: a token in every form that changes something and a check on the server. Set SameSite=Lax on the login cookie. Make sure GET requests change nothing."

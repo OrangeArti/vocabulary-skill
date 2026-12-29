@@ -1,0 +1,220 @@
+term = "Earthy organic"
+level = "base"
+kind = "trend"
+aliases = ["biophilic design", "nature-inspired design", "natural palette"]
+sources = [
+  "https://trends.daisyui.com/trend/biophilic-design/",
+  "https://www.adobe.com/express/learn/blog/microtrend-terra-memory",
+  "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+]
+
+[what]
+ru = "Спокойный вид, взятый у природы: цвета мха, глины и песка, зерно бумаги и камня, рисунки растений, неровные края."
+en = "A calm look borrowed from nature: moss, clay and sand colors, paper and stone grain, plant drawings, uneven edges."
+
+[search]
+ru = ["природный стиль сайта", "цвета земли", "эко дизайн", "сайт с текстурой бумаги", "натуральные оттенки и растения"]
+en = ["natural looking website", "earth tones", "eco style design", "paper texture background"]
+
+[[parts]]
+name = "botanical"
+side = "above"
+ru = "Рисунок настоящего растения, которое связано с товаром."
+en = "A drawing of a real plant that belongs to the product."
+pro = { ru = "Не берите безымянный листик с иконки: им подписан каждый второй «эко»-товар.", en = "Skip the nameless leaf icon: every other “eco” product already wears it." }
+
+[[parts]]
+name = "natural texture"
+side = "above"
+ru = "Зерно бумаги, глины или камня. В SVG его даёт шум `feTurbulence`, без картинки."
+en = "The grain of paper, clay or stone. In SVG the `feTurbulence` noise makes it without an image."
+
+[[parts]]
+name = "earth palette"
+side = "below"
+ru = "Приглушённые цвета земли: мох, глина, песок, кора."
+en = "Muted colors of the ground: moss, clay, sand, bark."
+
+[[parts]]
+name = "uneven edge"
+side = "below"
+ru = "Край как у рваной бумаги или лепной тарелки."
+en = "An edge like torn paper or a hand-built plate."
+
+[[options]]
+name = "moss first"
+ru = "Глубокий зелёный главным, песок для листа с текстом. Меньше похоже на шаблон, чем крем с терракотой."
+en = "Deep green leads, sand holds the text. Less of a template than cream with terracotta."
+
+[[options]]
+name = "stone first"
+ru = "Серый камень, лишайник, ржавчина. Строже, подходит архитектуре и керамике."
+en = "Gray stone, lichen, rust. Stricter, good for architecture and ceramics."
+
+[[options]]
+name = "type"
+ru = "Мягкий гуманистический шрифт, строчные буквы. Рукописный — только для пары слов."
+en = "A soft humanist typeface in lower case. Handwriting for a couple of words at most."
+
+[[options]]
+name = "best for"
+ru = "Еда, чай, косметика, керамика, загородные отели, медицина и отдых."
+en = "Food, tea, cosmetics, ceramics, country hotels, health and rest."
+
+[[options]]
+name = "risk"
+ru = "Вид обещает заботу о природе. Если за ним нет фактов, это выглядит как обман."
+en = "The look promises care for nature. With no facts behind it, it reads as a trick."
+
+[[knobs]]
+id = "grain"
+ru = "Зерно"
+en = "Grain"
+unit = "%"
+value = 55
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "edge"
+ru = "Неровность края"
+en = "Edge roughness"
+unit = "px"
+value = 9
+min = 0
+max = 24
+
+[tip]
+ru = "Берите материал самого товара: лист чая, глину чашки. Зерно кладите под заголовок и рисунок, а не под мелкий текст."
+en = "Use the product's own material: the tea leaf, the clay of the cup. Put grain behind headings and drawings, not under small text."
+
+[[practice]]
+ru = "Назовите материал: из чего сделан товар и где он растёт или добывается."
+en = "Name the material: what the product is made of and where it grows or is dug."
+
+[[practice]]
+ru = "Возьмите с его фотографии несколько цветов, один сделайте главным."
+en = "Take a few colors from a photo of it and make one the leader."
+
+[[practice]]
+ru = "Нарисуйте одно растение одной линией и заливкой, без бликов и градиентов."
+en = "Draw one plant in a single line and flat fill, with no highlights or gradients."
+
+[[practice]]
+ru = "Добавьте зерно и неровный край, пока они едва заметны, и остановитесь."
+en = "Add grain and a rough edge until they are barely noticeable, then stop."
+
+[[practice]]
+ru = "Проверьте контраст: песочный по зелёному и коричневый по песку часто выходят бледными."
+en = "Check contrast: sand on green and brown on sand often turn out pale."
+
+[prompt]
+ru = "Сделай страницу травяного чая в природном стиле: главный цвет — глубокий мох, лист с текстом песочный, кнопка глиняная. Зерно бумаги через SVG feTurbulence с силой {grain}% под заголовком и рисунком, не под мелким текстом. Край листа неровный на {edge} px через feDisplacementMap. Рисунок того растения, из которого чай. Контраст текста от 4.5:1."
+en = "Make a herbal tea page in an earthy organic style: deep moss leads, the text sheet is sand, the button is clay. Paper grain with SVG feTurbulence at {grain}% behind the heading and drawing, not under small text. The sheet edge is uneven by {edge} px with feDisplacementMap. Draw the very plant the tea is made from. Text contrast at least 4.5:1."
+
+[image]
+ru = "Гербарный лист на столе: засушенная ромашка со стеблем и корнем, песочная бумага ручного литья с рваным краем и видимыми волокнами, фон цвета тёмного мха, рядом глиняная чашка без глазури, рассеянный утренний свет сбоку, мягкие тени, приглушённые земляные тона, вид сверху."
+en = "A herbarium sheet on a table: a pressed chamomile with stem and root, sand-colored handmade paper with a deckled edge and visible fibers, a dark moss background, an unglazed clay cup beside it, soft morning side light, gentle shadows, muted earth tones, top view."
+
+[[confused]]
+name = "organic shapes"
+ru = "Только плавные пятна и волны, цвет любой. Здесь важны материал и палитра."
+en = "Only flowing blobs and waves, in any color. Here material and palette matter."
+
+[[confused]]
+name = "quiet luxury"
+ru = "Тоже спокойные тона, но всё гладкое и точное. Здесь зерно и неровный край."
+en = "Calm tones too, but smooth and exact. Here there is grain and a rough edge."
+
+[[confused]]
+name = "solarpunk"
+ru = "Картина зелёного будущего: город в садах, солнечные панели."
+en = "A picture of a green future: a city full of gardens and solar panels."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="yard">
+  <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+    <filter id="earthy-organic-edge" x="-0.1" y="-0.1" width="1.2" height="1.2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="earthy-organic-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.5 0.7" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.13  0 0 0 0 0.05  0 1.9 0 0 -0.78"/></filter>
+  </defs></svg>
+  <i class="sheet" data-is="uneven edge"></i>
+  <svg class="grain" data-is="natural texture" aria-hidden="true"><rect width="100%" height="100%" filter="url(#earthy-organic-grain)"/></svg>
+  <svg class="plant" data-is="botanical" viewBox="0 0 100 170" aria-hidden="true"></svg>
+  <div class="words" role="status"><p class="name"></p><p class="about"></p></div>
+  <button type="button" class="buy"></button>
+  <div class="herbs" role="group" aria-label="Herbs">
+    <button type="button" aria-pressed="true">[[Ромашка|Chamomile]]</button><button type="button" aria-pressed="false">[[Мята|Mint]]</button><button type="button" aria-pressed="false">[[Липа|Linden]]</button>
+  </div>
+  <span class="soil" data-is="earth palette" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.yard { position: relative; display: grid; grid-template: auto auto 1fr / 40% 1fr; column-gap: 10px; padding: 18px 18px 0; background: #3f4a2a; color: #2b2012; font-family: Optima, Candara, "Gill Sans", "Trebuchet MS", sans-serif; }
+.defs { position: absolute; }
+.sheet { position: absolute; inset: 10px 10px 56px; background: #dccdaa; filter: url(#earthy-organic-edge); }
+.grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--grain); }
+.plant { position: relative; grid-row: 1 / 4; width: 100%; height: 158px; }
+.plant .stem { fill: none; stroke: #4a5a2c; stroke-width: 2.4; stroke-linecap: round; }
+.plant .leaf { fill: #66753d; stroke: #3a4722; stroke-width: 0.8; }
+.plant .petal { fill: #f6efdc; stroke: #6d5a38; stroke-width: 0.8; }
+.plant .heart { fill: #c98a1b; stroke: #7a4d0c; stroke-width: 0.8; }
+.words, .buy { position: relative; }
+.name { margin-top: 10px; font-size: 1.3125rem; font-weight: 700; line-height: 1.05; }
+.about { margin-top: 6px; font-size: 0.9375rem; line-height: 1.3; }
+.buy { align-self: end; justify-self: start; min-height: 40px; margin: 8px 0 14px; padding: 0 14px; border: 0; border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px; background: #8c4526; color: #fff; font-weight: 700; }
+.herbs { position: relative; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 4px; margin: 0 -8px; padding: 10px 0 6px; color: #f3ead2; }
+.herbs button { min-height: 32px; padding: 0 6px; border: 0; background: none; font-size: 0.9375rem; }
+.herbs [aria-pressed="true"] { text-decoration: underline 2px; text-underline-offset: 6px; font-weight: 700; }
+.soil { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: 3fr 2fr 2fr 1fr; height: 8px; margin: 0 -18px; }
+.soil i:nth-child(1) { background: #66753d; }
+.soil i:nth-child(2) { background: #dccdaa; }
+.soil i:nth-child(3) { background: #b0633c; }
+.soil i:nth-child(4) { background: #2b2012; }
+@container (min-width: 460px) {
+  .yard { padding: 30px 36px 0; }
+  .soil { margin: 0 -36px; }
+  .sheet { inset: 16px 16px 62px; }
+  .plant { height: 230px; }
+  .name { margin-top: 28px; font-size: 2.75rem; }
+  .about { font-size: 1.125rem; }
+  .herbs { justify-content: center; gap: 32px; }
+}
+'''
+js = '''
+const plant = demo.querySelector(".plant"), buy = demo.querySelector(".buy"), herbs = [...demo.querySelectorAll(".herbs button")];
+const HERBS = [["Ромашка", "Chamomile", "Мягкий вечерний чай, 7 минут", "A soft evening tea, 7 minutes"], ["Мята", "Mint", "Холодит летом, 5 минут", "Cools you in summer, 5 minutes"], ["Липа", "Linden", "Пахнет мёдом, 10 минут", "Smells of honey, 10 minutes"]];
+const put = (kind, d, x, y, turn, size) => '<path class="' + kind + '" d="' + d + '" transform="translate(' + x + " " + y + ") rotate(" + turn + ") scale(" + size + ')"/>';
+const LEAF = "M0 0Q8-10 24-9 34-6 40 0 34 6 24 8 8 9 0 0zM0 0H34", LIME = "M0 0Q-2-16 14-17 32-16 42 0 32 16 14 16-2 14 0 0zM0 0H36M10 0l8-10M10 0l8 10M20 0l7-7M20 0l7 7", THREAD = "M0 0q10-2 18-10M7-2q8 2 15-1M4-1q4-6 5-12";
+const daisy = (x, y, size) => { let all = ""; for (let i = 0; i < 13; i++) all += put("petal", "M4 0Q12-6 20-2 22 0 20 2 12 6 4 0z", x, y, i * 27.7, size); return all + '<circle class="heart" cx="' + x + '" cy="' + y + '" r="' + 6.5 * size + '"/>'; };
+const DRAW = [
+  () => { let all = '<path class="stem" d="M50 168Q46 100 54 34M49 122Q34 100 26 76M50 104Q68 92 78 74"/>'; for (const [x, y, turn] of [[49, 140, -20], [49, 132, 200], [50, 90, 190], [52, 74, -15], [35, 100, 210], [68, 88, 10]]) all += put("stem", THREAD, x, y, turn, 0.9); return all + daisy(54, 30, 1.15) + daisy(25, 72, 0.8) + daisy(80, 70, 0.75); },
+  () => { let all = '<path class="stem" d="M50 168Q47 90 50 14"/>'; for (let i = 0; i < 6; i++) { const y = 140 - i * 23, size = 1.15 - i * 0.13; all += put("leaf", LEAF, 49, y, -24, size) + put("leaf", LEAF, 49, y, 204, size); } return all + put("leaf", LEAF, 50, 16, -70, 0.4) + put("leaf", LEAF, 50, 16, 250, 0.4); },
+  () => '<path class="stem" d="M20 12Q60 30 56 84M50 40Q66 34 74 28M54 60Q40 66 34 70M56 84Q56 110 44 130M56 84Q62 112 70 128M56 84V136"/>' + put("leaf", LIME, 70, 28, 40, 0.75) + put("leaf", LIME, 36, 68, 130, 1.05) + put("leaf", LIME, 30, 18, 70, 0.7) + put("petal", LEAF, 56, 82, 62, 1) + daisy(44, 134, 0.55) + daisy(70, 132, 0.55) + daisy(56, 142, 0.6),
+];
+let bag = false;
+const write = () => kit.say(buy, ...(bag ? ["Положили", "Added"] : ["В корзину", "Add to bag"]));
+function show(index) {
+  const [ru, en, aboutRu, aboutEn] = HERBS[index];
+  plant.innerHTML = DRAW[index]();
+  kit.say(demo.querySelector(".name"), ru, en);
+  kit.say(demo.querySelector(".about"), aboutRu, aboutEn);
+  herbs.forEach((button, place) => { button.ariaPressed = place === index; });
+  bag = false;
+  write();
+}
+herbs.forEach((button, index) => button.addEventListener("click", () => {
+  show(index);
+  if (!kit.calm.matches) plant.animate({ opacity: [0, 1], rotate: ["-3deg", "0deg"], transformOrigin: ["50% 100%", "50% 100%"] }, { duration: 600, easing: "ease-out" });
+}));
+buy.addEventListener("click", () => { bag = !bag; write(); });
+show(0);
+return (knobs) => {
+  demo.style.setProperty("--grain", knobs.grain / 100);
+  demo.querySelector("feDisplacementMap").setAttribute("scale", knobs.edge * 2);
+};
+'''

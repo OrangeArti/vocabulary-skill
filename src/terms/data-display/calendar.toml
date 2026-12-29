@@ -5,6 +5,7 @@ sources = [
   "https://react-aria.adobe.com/Calendar",
   "https://daypicker.dev/",
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getWeekInfo",
+  "https://www.nngroup.com/articles/date-input/",
 ]
 
 [what]
@@ -71,6 +72,10 @@ ru = "Начало недели"
 en = "Week starts on"
 choices = ["Monday", "Sunday"]
 
+[tip]
+ru = "Далёкую дату, например рождения, дайте напечатать: листать к ней календарь долго."
+en = "Let people type a distant date such as a birthday: paging a calendar back to it is slow."
+
 [prompt]
 ru = "Сделай calendar на один месяц: начало недели — {start}, стрелки листают месяцы, сегодня обведено, выбранный день залит. Прошедшие дни disabled. Дни переключаются стрелками на клавиатуре."
 en = "Build a one-month calendar: the week starts on {start}, arrows flip the months, today is outlined, the selected day is filled. Past days are disabled. Arrow keys move between days."
@@ -110,6 +115,7 @@ button { display: grid; place-items: center; min-width: 0; height: 28px; padding
 button:not([aria-pressed="true"]):hover { background: var(--surface); }
 [aria-current] { box-shadow: inset 0 0 0 2px var(--plate); font-weight: 700; }
 [aria-pressed="true"] { background: var(--plate); color: #fff; font-weight: 700; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const days = demo.querySelector(".days");

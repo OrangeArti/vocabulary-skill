@@ -1,0 +1,193 @@
+term = "Glitch art"
+level = "base"
+kind = "trend"
+aliases = ["glitch effect"]
+sources = [
+  "https://en.wikipedia.org/wiki/Glitch_art",
+  "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+]
+
+[what]
+ru = "Ошибки сигнала или файла как приём: разъехались цвета, картинка порвана на полосы, вылезли квадраты сжатия."
+en = "Errors of a signal or a file used on purpose: colors slide apart, the picture tears into strips, compression blocks show."
+
+[search]
+ru = ["эффект сломанной картинки", "помехи как на старом телевизоре", "красный и синий контур разъехались", "битая картинка специально", "глитч"]
+en = ["broken image effect", "red and blue offset edges", "corrupted video look"]
+
+[[parts]]
+name = "channel shift"
+side = "above"
+ru = "Красный, зелёный и синий слои сдвинуты, и у контура появляется цветная кайма."
+en = "The red, green and blue layers are moved apart, so edges get colored fringes."
+
+[[parts]]
+name = "torn slices"
+side = "above"
+ru = "Горизонтальные полосы, уехавшие вбок."
+en = "Horizontal strips that slid sideways."
+pro = { ru = "Полосы разной высоты и с разным сдвигом. Одинаковые выглядят узором, а не ошибкой.", en = "Strips of different heights and offsets. Equal ones look like a pattern, not an error." }
+
+[[parts]]
+name = "blocks"
+side = "below"
+ru = "Квадраты, которые оставляет сильное сжатие видео."
+en = "The squares left by heavy video compression."
+
+[[parts]]
+name = "clean area"
+side = "below"
+ru = "Нетронутая часть. По ней понятно, что здесь нарисовано."
+en = "The untouched part. It tells you what the picture shows."
+
+[[options]]
+name = "RGB split"
+ru = "Только сдвиг цветов, обычно на несколько пикселей. Самый мягкий вариант."
+en = "Only the color shift, usually by a few pixels. The mildest version."
+
+[[options]]
+name = "databending"
+ru = "Файл открывают не той программой и портят данные: картинку как звук или текст."
+en = "A file is opened in the wrong program and its data is damaged: an image as sound or text."
+
+[[options]]
+name = "datamoshing"
+ru = "Видео портят так, что движение одного кадра тащит пиксели другого."
+en = "Video is damaged so that the motion of one shot drags the pixels of another."
+
+[[options]]
+name = "best for"
+ru = "Обложки, тизеры, афиши электронной музыки, тема взлома и сбоя."
+en = "Covers, teasers, electronic music posters, stories about hacking and failure."
+
+[[knobs]]
+id = "damage"
+ru = "Повреждение"
+en = "Damage"
+unit = "%"
+value = 60
+min = 0
+max = 100
+
+[[knobs]]
+id = "area"
+ru = "Где сломано"
+en = "Where"
+choices = ["one zone", "everywhere"]
+
+[tip]
+ru = "Сломайте одну зону, а лицо или товар оставьте чистыми. Если картинка движется, не больше трёх вспышек в секунду."
+en = "Break one zone and leave the face or the product clean. If it moves, keep it to three flashes a second at most."
+
+[[practice]]
+ru = "Начните с хорошей чистой картинки с ясным силуэтом."
+en = "Start with a good clean picture with a clear silhouette."
+
+[[practice]]
+ru = "Выберите, где сбой и почему: линия движения, рот, край экрана."
+en = "Choose where the failure is and why: a line of motion, a mouth, the edge of a screen."
+
+[[practice]]
+ru = "Сдвиньте там несколько полос разной высоты и разведите цвета."
+en = "Shift a few strips of different heights there and pull the colors apart."
+
+[[practice]]
+ru = "Добавьте немного крупных квадратов, но только рядом с разрывом."
+en = "Add a few large blocks, but only next to the tear."
+
+[[practice]]
+ru = "Для анимации сделайте неподвижный вариант и включайте его при prefers-reduced-motion."
+en = "For animation, prepare a still version and use it under prefers-reduced-motion."
+
+[prompt]
+ru = "Добавь обложке эффект glitch art: сила {damage}%, зона: {area}. Сдвинь красный и синий каналы, сдвинь вбок полосы разной высоты, рядом несколько квадратов сжатия. Заголовок оставь чистым текстом. Сбой запускай по наведению и нажатию, не больше трёх вспышек в секунду, при prefers-reduced-motion покажи неподвижный кадр."
+en = "Give the cover a glitch art effect: strength {damage}%, area: {area}. Shift the red and blue channels, slide strips of different heights sideways, add a few compression blocks nearby. Keep the headline as clean text. Trigger the glitch on hover and tap, at most three flashes a second, and show a still frame under prefers-reduced-motion."
+
+[image]
+ru = "Чёрная цапля на фоне огромной бледной луны, три горизонтальные полосы через середину сдвинуты вбок, красный и голубой каналы разошлись на несколько пикселей, рядом крупные квадраты видеосжатия, голова и ноги птицы чистые и резкие, тёмно-бирюзовый фон."
+en = "A black heron against a huge pale moon, three horizontal bands across the middle displaced sideways, red and cyan channels separated by a few pixels, large video compression blocks beside them, the head and legs clean and sharp, dark teal background."
+
+[[confused]]
+name = "vaporwave"
+ru = "Коллаж про 1990-е, где сбой лишь одна из приправ."
+en = "A collage about the 1990s where the glitch is only one ingredient."
+
+[[confused]]
+name = "grunge"
+ru = "Грязь и потёртости бумаги. Glitch — поломка сигнала, цифровая или аналоговая."
+en = "Dirt and wear of paper. A glitch is a failure of a signal, digital or analog."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="cover">
+  <canvas width="480" height="320" role="img" aria-label="Heron"></canvas>
+  <i class="spot a" data-is="channel shift"></i><i class="spot b" data-is="torn slices"></i><i class="spot c" data-is="blocks"></i><i class="spot d" data-is="clean area"></i>
+  <p class="name"><b>[[Цапля|Heron]]</b><span>[[ночной эфир|night signal]]</span></p>
+</div>
+<button type="button" class="btn">[[Сломать иначе|Break it again]]</button>
+'''
+css = '''
+.cover { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; border-radius: 4px; background: #0a2f34; color: #fff; container-type: inline-size; }
+canvas { display: block; width: 100%; height: auto; }
+.spot { position: absolute; width: 10%; height: 8%; }
+.a { left: 46%; top: 34%; }
+.b { left: 70%; top: 44%; }
+.c { left: 6%; top: 44%; }
+.d { left: 85%; top: 78%; }
+.name { position: absolute; left: 0; top: 0; display: grid; margin: 0; padding: 10px 10px 6px 12px; background: #0a2f34; font-size: 0.8125rem; line-height: 1.2; }
+.name b { font-size: clamp(1.125rem, 7cqi, 1.75rem); line-height: 1; }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+'''
+js = '''
+const W = 480, H = 320, canvas = demo.querySelector("canvas"), paint = canvas.getContext("2d", { willReadFrequently: true });
+const shape = (color, path) => { paint.fillStyle = color; paint.fill(new Path2D(path)); };
+const sky = paint.createLinearGradient(0, 0, 0, H);
+sky.addColorStop(0, "#0a2f34"); sky.addColorStop(0.8, "#14585a"); sky.addColorStop(1, "#0a2f34");
+paint.fillStyle = sky; paint.fillRect(0, 0, W, H);
+paint.translate(34, 0);
+shape("#ffe2b0", "M270 22a118 118 0 1 1-.1 0z");
+paint.fillStyle = "#f2bf86";
+for (const [x, y, r] of [[222, 90, 17], [318, 78, 11], [336, 176, 20], [210, 170, 9]]) { paint.beginPath(); paint.arc(x, y, r, 0, 7); paint.fill(); }
+shape("#0a2f34", "M-40 262H480V320H-40z");
+paint.fillStyle = "#ffe2b0";
+[[196, 268, 150], [214, 278, 104], [190, 290, 132], [236, 302, 70]].forEach(([x, y, w]) => paint.fillRect(x, y, w, 3));
+// heron: body with tail, S-shaped neck, head with beak and crest, legs
+shape("#071a1e", "M352 206C330 214 300 212 270 196C246 184 236 166 244 152C254 138 280 142 302 158C322 172 338 190 372 200z");
+paint.strokeStyle = "#071a1e"; paint.lineCap = "round"; paint.lineJoin = "round";
+paint.lineWidth = 13; paint.stroke(new Path2D("M256 164C232 150 238 128 254 114C268 102 268 88 252 80"));
+shape("#071a1e", "M264 74C256 64 242 66 236 74L164 92L238 88C250 92 262 88 266 82L300 96C288 82 276 76 264 74z");
+paint.lineWidth = 4; paint.stroke(new Path2D("M284 200L280 292M302 200L306 236L292 262L296 292"));
+paint.lineWidth = 5; paint.stroke(new Path2D("M60 320C62 260 54 220 40 180M84 320C84 270 92 236 104 206M420 320C420 262 428 226 446 184M396 320C398 280 392 256 384 236"));
+const clean = paint.getImageData(0, 0, W, H), broken = paint.createImageData(W, H);
+let set = { damage: 60, area: "one zone" }, seed = 5;
+function draw() {
+  let state = seed * 7919;
+  const random = () => { state = (state * 16807) % 2147483647; return state / 2147483647; };
+  random();
+  const power = set.damage / 100, all = set.area === "everywhere", top = all ? 0 : 112, bottom = all ? H : 212;
+  const move = new Float32Array(H), split = new Float32Array(H);
+  for (let y = top; y < bottom;) {
+    const tall = 4 + Math.floor(random() ** 2 * 34), torn = random() < 0.35 + power * 0.4, shift = torn ? (random() - 0.5) * 190 * power : 0, apart = 2 + random() * 12;
+    for (let k = 0; k < tall && y < bottom; k++, y++) { move[y] = shift; split[y] = apart * power; }
+  }
+  const from = clean.data, to = broken.data;
+  const at = (x, y, k) => from[(y * W + Math.max(0, Math.min(W - 1, Math.round(x)))) * 4 + k];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const o = (y * W + x) * 4, dark = split[y] > 0.3 && y % 4 === 0 ? 0.72 : 1;
+    to[o] = at(x - move[y] - split[y], y, 0) * dark;
+    to[o + 1] = at(x - move[y], y, 1) * dark;
+    to[o + 2] = at(x - move[y] + split[y], y, 2) * dark;
+    to[o + 3] = 255;
+  }
+  paint.putImageData(broken, 0, 0);
+  const loud = ["#ff2f5b", "#19e3e0", "#ffe2b0", "#0a2f34"], count = Math.round(power * (all ? 60 : 26));
+  for (let k = 0; k < count; k++) {
+    const x = Math.floor((all ? random() : 0.04 + random() * 0.36) * W / 16) * 16, y = Math.floor((top + random() * (bottom - top - 16)) / 16) * 16;
+    if (k % 3) paint.drawImage(canvas, (x + 176) % 440, y, 16, 16, x, y, k % 2 ? 48 : 32, 16);
+    else { paint.fillStyle = loud[k % 4]; paint.fillRect(x, y, 16, 16); }
+  }
+}
+demo.querySelector("button").addEventListener("click", () => { seed++; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

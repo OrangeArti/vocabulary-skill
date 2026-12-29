@@ -1,0 +1,157 @@
+term = "Scalloped edge"
+level = "base"
+kind = "trend"
+aliases = ["scalloped border", "wavy edge", "zigzag edge"]
+sources = [
+  "https://css-tricks.com/css-borders-using-masks/",
+  "https://css-tip.com/zig-zag-edge/",
+]
+
+[what]
+ru = "Край блока повторяет мелкий узор: полукруги, волну или зубцы. Напоминает навес кафе, печенье или почтовую марку."
+en = "The edge of a block repeats a small pattern: half circles, a wave or teeth. It recalls a cafe awning, a biscuit or a stamp."
+
+[search]
+ru = ["волнистый край блока", "край полукругами", "зубчатый край", "край как у печенья", "фестончатый край"]
+en = ["wavy bottom edge", "edge with half circles", "cookie shaped border", "awning edge"]
+
+[[parts]]
+name = "bump"
+side = "below"
+ru = "Один зубец узора. Одинаковый по всей длине."
+en = "One tooth of the pattern. The same along the whole length."
+pro = { ru = "На телефоне берите зубец мельче: важно, чтобы их было много и они читались как край.", en = "Use a smaller tooth on a phone: there should be many, so they read as an edge." }
+
+[[parts]]
+name = "plain part"
+side = "above"
+ru = "Ровная часть блока. Текст стоит здесь и не заходит на узор."
+en = "The flat part of the block. Text sits here and stays off the pattern."
+
+[[options]]
+name = "scallop"
+ru = "Полукруги наружу. Мягко, сладко, по-домашнему."
+en = "Half circles pointing out. Soft, sweet, homely."
+
+[[options]]
+name = "wave"
+ru = "Плавная волна. Вода, лето, детская тема."
+en = "A smooth wave. Water, summer, children’s themes."
+
+[[options]]
+name = "zigzag"
+ru = "Острые зубцы. Чек, распродажа, комикс."
+en = "Sharp teeth. A receipt, a sale, a comic."
+
+[[options]]
+name = "stamp"
+ru = "Полукруглые выемки внутрь, как у почтовой марки."
+en = "Round bites going in, as on a postage stamp."
+
+[[knobs]]
+id = "size"
+ru = "Ширина зубца"
+en = "Tooth width"
+unit = "px"
+value = 28
+min = 10
+max = 56
+
+[[knobs]]
+id = "edge"
+ru = "Узор"
+en = "Pattern"
+choices = ["scallop", "wave", "zigzag", "stamp"]
+
+[tip]
+ru = "Край должен кончаться целым зубцом: `mask-repeat: round` сам подгонит размер. Один такой край на экран, остальные ровные."
+en = "End the edge on a whole tooth: `mask-repeat: round` adjusts the size for you. One such edge per screen, the rest straight."
+
+[[practice]]
+ru = "Выберите узор по теме: полукруги для сладкого, зубцы для чека, выемки для почты."
+en = "Choose the pattern by subject: half circles for sweets, teeth for a receipt, bites for mail."
+
+[[practice]]
+ru = "Вырежьте край через `mask` с повторяющимся градиентом. Картинка не нужна, а фон виден насквозь."
+en = "Cut the edge with `mask` and a repeating gradient. No image needed, and the background shows through."
+
+[[practice]]
+ru = "Подгоните повтор: `round` меняет размер зубца, `space` раздвигает целые зубцы."
+en = "Fit the repeat: `round` resizes the tooth, `space` spreads whole teeth apart."
+
+[[practice]]
+ru = "Тень задайте обёртке через `filter: drop-shadow()`, чтобы она повторила узор."
+en = "Put the shadow on a wrapper with `filter: drop-shadow()` so that it follows the pattern."
+
+[prompt]
+ru = "Сделай шапку страницы кондитерской как навес: снизу scalloped edge, узор {edge}, ширина зубца около {size} px, полосы навеса совпадают с зубцами. Край через mask и mask-repeat: round, чтобы не было обрезанных зубцов. Тень через drop-shadow на обёртке. Остальные блоки с ровным краем."
+en = "Make the header of a pastry shop page look like an awning: a scalloped edge at the bottom, pattern {edge}, teeth about {size} px wide, awning stripes lined up with the teeth. Cut the edge with mask and mask-repeat: round so no tooth is cut off. Shadow with drop-shadow on a wrapper. Keep all other blocks straight."
+
+[[confused]]
+name = "ticket card"
+ru = "Там всего два выреза на линии отрыва, а не узор вдоль края."
+en = "It has just two notches on a tear line, not a pattern along the edge."
+
+[[confused]]
+name = "receipt"
+ru = "Целая лента с суммами. Зубчатый низ — только её деталь."
+en = "A whole strip with amounts. The zigzag bottom is only a detail of it."
+
+[[confused]]
+name = "organic shapes"
+ru = "Свободные плавные пятна без повтора и шага."
+en = "Loose flowing blobs with no repeat and no step."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shop">
+  <div class="roof"><div class="cloth">
+    <p class="sign"><span data-is="plain part">[[Кондитерская «Безе»|Meringue Bakery]]</span></p>
+    <div class="stripes"></div>
+  </div><i class="tooth" data-is="bump"></i></div>
+  <div class="counter">
+    <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="3" y="17" width="86" height="23" rx="11.5" fill="#c9853b"/><path d="M8 21q0-13 13-13h50q13 0 13 13 0 6-6 5-5-1-8 3t-9 0-9 0-9 0-9 0-9-2-9 2q-8 3-8-8z" fill="#7a1230"/><path d="M22 14h34" stroke="#f0a6b8" stroke-width="3" stroke-linecap="round"/><g fill="#f7c6d0"><circle cx="66" cy="15" r="2"/><circle cx="74" cy="19" r="2"/></g></svg>
+    <p><b>[[Эклер с вишней|Cherry eclair]]</b><br>[[ещё тёплый|still warm]]</p>
+  </div>
+</div>
+<label class="fit"><input type="checkbox" checked> [[Только целые зубцы|Whole teeth only]]</label>
+'''
+css = '''
+.shop { max-width: 440px; margin: 0 auto; border-radius: 10px; background: #e3efe2; color: #3a0d1b; overflow: hidden; }
+.roof { position: relative; filter: drop-shadow(0 5px 4px rgb(58 13 27 / 0.35)); }
+.sign { padding: 12px 10px 10px; background: #a5123a; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-align: center; }
+.stripes { height: 62px; background: repeating-linear-gradient(90deg, #fff 0 var(--step), #d63a5e 0 calc(var(--step) * 2)); box-shadow: inset 0 8px 8px -6px rgb(58 13 27 / 0.4); }
+.tooth { position: absolute; bottom: 0; }
+.counter { display: flex; align-items: center; gap: 12px; padding: 10px 44px 14px 12px; line-height: 1.35; }
+.counter svg { flex: none; width: 64px; }
+.fit { display: flex; align-items: center; max-width: 440px; gap: 8px; min-height: 44px; margin: 0 auto; font-weight: 600; }
+.fit input { width: 22px; height: 22px; margin: 0; accent-color: #a5123a; }
+'''
+js = '''
+const cloth = demo.querySelector(".cloth"), stripes = demo.querySelector(".stripes"), tooth = demo.querySelector(".tooth"), whole = demo.querySelector("input");
+// Глубина узора в точке t от 0 до 1 внутри одного зубца
+const PATTERN = {
+  scallop: (t) => Math.sqrt(1 - (2 * t - 1) ** 2),
+  wave: (t) => (1 - Math.cos(2 * Math.PI * t)) / 2,
+  zigzag: (t) => 1 - Math.abs(2 * t - 1),
+  stamp: (t) => 1 - Math.sqrt(1 - (2 * t - 1) ** 2),
+};
+let set = { size: 28, edge: "scallop" };
+function draw() {
+  const width = cloth.clientWidth, height = cloth.clientHeight;
+  if (!width) return;
+  const count = whole.checked ? 2 * Math.max(1, Math.round((width / set.size - 1) / 2)) + 1 : width / set.size;
+  const step = width / count, deep = Math.min(step / 2, 24), points = ["0 0"];
+  for (let i = 0; i <= Math.ceil(count) * 16; i++) {
+    const x = Math.min(width, i / 16 * step), t = x / step - Math.floor(i / 16);
+    points.push(x.toFixed(1) + "px " + (height - deep + deep * PATTERN[set.edge](Math.min(1, Math.max(0, t)))).toFixed(1) + "px");
+  }
+  cloth.style.clipPath = "polygon(" + points.join() + ",100% 0)";
+  stripes.style.setProperty("--step", step + "px");
+  Object.assign(tooth.style, { left: width - Math.min(step, 40) + "px", width: Math.min(step, 40) + "px", height: deep + "px" });
+}
+whole.addEventListener("change", draw);
+new ResizeObserver(draw).observe(cloth);
+return (knobs) => { set = knobs; draw(); };
+'''

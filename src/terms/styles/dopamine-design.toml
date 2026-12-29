@@ -1,0 +1,217 @@
+term = "Dopamine design"
+level = "base"
+kind = "trend"
+aliases = ["joyful color", "mood-boosting color", "candy colors"]
+sources = [
+  "https://trends.daisyui.com/trend/dopamine-design/",
+  "https://www.figma.com/resource-library/web-design-trends/",
+]
+
+[what]
+ru = "Насыщенные радостные цвета, крупные простые формы и огромные буквы. Название из моды 2020-х, а не научная теория."
+en = "Saturated, cheerful color, big simple shapes and huge type. The name comes from 2020s fashion, not from a scientific theory."
+
+[search]
+ru = ["яркий весёлый сайт", "сочные цвета", "дизайн для настроения", "цвета как у конфет", "жизнерадостный стиль"]
+en = ["bright happy website", "juicy colors", "cheerful bold design", "candy colored look"]
+
+[[parts]]
+name = "color clash"
+side = "above"
+ru = "Тёплый и холодный насыщенные цвета рядом, без серых прокладок."
+en = "A warm and a cool saturated color side by side, with no gray between them."
+
+[[parts]]
+name = "sticker"
+side = "above"
+ru = "Наклейка с улыбкой. Одна, а не десять."
+en = "A smiling sticker. One, not ten."
+
+[[parts]]
+name = "big shape"
+side = "below"
+ru = "Простая фигура на пол-экрана вместо мелких украшений."
+en = "One simple shape across half the screen instead of small ornaments."
+
+[[parts]]
+name = "calm base"
+side = "below"
+ru = "Бледная подложка вокруг. На ней яркое остаётся ярким."
+en = "A pale surface around it all. It keeps the bright parts bright."
+
+[[options]]
+name = "palette"
+ru = "Два-три ярких цвета, тёмный для текста и бледный фон. Больше ярких — и они гасят друг друга."
+en = "Two or three bright colors, a dark one for text and a pale background. Add more and they cancel each other out."
+
+[[options]]
+name = "origin"
+ru = "Пришло из моды и интерьеров начала 2020-х: dopamine dressing, dopamine decor."
+en = "It came from fashion and interiors of the early 2020s: dopamine dressing, dopamine decor."
+
+[[options]]
+name = "the promise"
+ru = "Доказательств, что какая-то палитра повышает дофамин, нет. В текстах для клиента этого не обещайте."
+en = "There is no proof that any palette raises dopamine. Do not promise it in client copy."
+
+[[options]]
+name = "best for"
+ru = "Еда, напитки, детские товары, праздники, приложения с привычками и играми."
+en = "Food, drinks, kids' products, celebrations, habit and game apps."
+
+[[options]]
+name = "risk"
+ru = "Банк, врач, жалоба: там человеку не до веселья."
+en = "Banks, doctors, complaints: people there are in no mood for fun."
+
+[[knobs]]
+id = "color"
+ru = "Насыщенность"
+en = "Saturation"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "base"
+ru = "Подложка"
+en = "Base"
+choices = ["pale", "loud"]
+
+[tip]
+ru = "Оставьте фон бледным, а в ярком блоке — одну мысль и одну кнопку. Если ярко всё, кнопку перестают замечать."
+en = "Keep the background pale, with one idea and one button per bright block. If everything is bright, people stop seeing the button."
+
+[[practice]]
+ru = "Возьмите главный цвет у самого продукта: вишни, манго, лайма."
+en = "Take the main color from the product itself: cherry, mango, lime."
+
+[[practice]]
+ru = "Подберите к нему холодную или тёплую пару и тёмный цвет для текста."
+en = "Give it a cool or warm partner and a dark color for text."
+
+[[practice]]
+ru = "Нарисуйте одну крупную фигуру и поставьте на неё предмет."
+en = "Draw one large shape and set the product on it."
+
+[[practice]]
+ru = "Посмотрите на экран чёрно-белым: кнопка и текст должны читаться и без цвета."
+en = "View the screen in black and white: the button and text must work without color."
+
+[prompt]
+ru = "Сделай страницу киоска с фруктовым льдом в стиле dopamine design: насыщенность {color}%, подложка {base} (pale — бледная вокруг ярких блоков). Одна большая фигура, крупное эскимо, название вкуса огромными буквами. Один яркий блок — одна кнопка. Выбор вкуса меняет пару цветов. Контраст текста от 4.5:1."
+en = "Make a page for a fruit ice kiosk in a dopamine design style: {color}% saturation, a {base} base (pale means a light surface around bright blocks). One big shape, a large popsicle, the flavor name in huge letters. One bright block, one button. Choosing a flavor swaps the color pair. Text contrast at least 4.5:1."
+
+[image]
+ru = "Рекламный снимок фруктового льда на палочке: крупный план чуть под углом, малиновый фон с огромным оранжевым кругом, жёсткий солнечный свет и короткая чёткая тень, капли тают, матовая бумага фона, три насыщенных цвета и белый, много пустого места слева под заголовок."
+en = "An advertising shot of a fruit ice pop: close-up at a slight tilt, a raspberry backdrop with a huge orange circle, hard sunlight and a short crisp shadow, melting drops, matte paper background, three saturated colors plus white, plenty of empty space on the left for a headline."
+
+[[confused]]
+name = "maximalism"
+ru = "Много всего сразу: узоры, шрифты, слои. Здесь мало предметов, но они яркие и большие."
+en = "A lot of everything: patterns, fonts, layers. Here there are few things, but they are bright and big."
+
+[[confused]]
+name = "memphis"
+ru = "Стиль 1980-х с зигзагами, точками и чёрными линиями."
+en = "A 1980s style with zigzags, dots and black lines."
+
+[[confused]]
+name = "neubrutalism"
+ru = "Тоже яркий, но с толстой чёрной обводкой и жёсткой тенью."
+en = "Bright too, but with a thick black outline and a hard shadow."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="kiosk">
+  <div class="hero" data-is="color clash">
+    <i class="sun"></i>
+    <i class="spot" data-is="big shape"></i>
+    <div class="name" role="status"><p></p><p class="mood"></p></div>
+    <svg class="ice" viewBox="0 0 90 170" aria-hidden="true"><path class="stick" d="M37 116h16v44q-8 9-16 0z"/><path class="body" d="M8 46Q8 6 45 6t37 40v68q0 10-10 10H18q-10 0-10-10z"/><path class="dip" d="M8 74V46Q8 6 45 6t37 40v22q-6 12-13 2t-13 6-13 0-13 4-12-8-10 2z"/><path class="shine" d="M22 50q0-22 14-28"/></svg>
+    <svg class="smile" data-is="sticker" viewBox="0 0 60 60" aria-hidden="true"><path class="petals" d=""/><path class="face" d="M22 25v3M38 25v3M20 34q10 12 20 0"/></svg>
+  </div>
+  <div class="bottom">
+    <div class="tastes" role="group" aria-label="Flavors">
+      <button type="button" aria-pressed="true"><span class="hidden">[[Вишня|Cherry]]</span></button><button type="button" aria-pressed="false"><span class="hidden">[[Манго|Mango]]</span></button><button type="button" aria-pressed="false"><span class="hidden">[[Лайм|Lime]]</span></button>
+    </div>
+    <button type="button" class="buy"></button>
+  </div>
+  <i class="edge" data-is="calm base"></i>
+</div>
+'''
+css = '''
+--hot: #ff4f96; --cool: #ff9500; --ice: #c9004f; --dip: #ffe14a;
+container-type: inline-size;
+.kiosk { position: relative; padding: 10px; border-radius: 26px; background: #f7f3fb; color: #23104a; }
+.hero { position: relative; height: 154px; overflow: hidden; border-radius: 18px; background: var(--hot); transition: background 0.3s; }
+.sun { position: absolute; left: 34%; top: 18%; width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--cool); transition: background 0.3s; }
+.name { position: absolute; left: 12px; top: 10px; z-index: 1; font-size: 13.5cqi; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.mood { max-width: 45%; margin-top: 6px; font-size: max(0.9375rem, 3.4cqi); font-weight: 700; line-height: 1.1; letter-spacing: 0; }
+.spot { position: absolute; left: 56%; bottom: 0; width: 6%; height: 20px; }
+.ice { position: absolute; right: 17%; top: 22px; height: 160px; rotate: 14deg; }
+.stick { fill: #f3cf9b; }
+.body { fill: var(--ice); }
+.dip { fill: var(--dip); }
+.shine { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.smile { position: absolute; right: 6px; top: 6px; width: 48px; rotate: 12deg; }
+.petals { fill: #fff; }
+.face { fill: none; stroke: #23104a; stroke-width: 4; stroke-linecap: round; }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.tastes { display: flex; gap: 4px; }
+.tastes button { width: 32px; height: 40px; padding: 0; border: 0; border-radius: 16px; background: linear-gradient(var(--two) 50%, var(--one) 50%); }
+.tastes [aria-pressed="true"] { box-shadow: 0 0 0 2px #f7f3fb, 0 0 0 5px #23104a; }
+.buy { min-height: 44px; padding: 0 14px; white-space: nowrap; border: 0; border-radius: 22px; background: #23104a; color: #fff; font-weight: 800; }
+.edge { position: absolute; left: 30px; bottom: 0; width: 20px; height: 10px; }
+.kiosk[data-base="loud"] { background: conic-gradient(#00d5c0 25%, #ffe14a 0 50%, #00d5c0 0 75%, #ffe14a 0) 0 0 / 36px 36px; }
+[data-base="loud"] .hero { background: repeating-linear-gradient(45deg, var(--hot) 0 14px, #b6ff3a 14px 28px); }
+[data-base="loud"] .buy { background: repeating-linear-gradient(-45deg, #ff9500 0 10px, #ffb8e0 10px 20px); color: #23104a; }
+@container (min-width: 460px) {
+  .kiosk { padding: 18px; }
+  .hero { height: 260px; }
+  .ice { height: 270px; right: 20%; }
+  .sun { left: 46%; top: 8%; width: 54%; }
+  .name { left: 24px; top: 24px; }
+  .smile { right: 22px; top: 18px; width: 84px; }
+  .buy { min-height: 52px; padding: 0 28px; border-radius: 26px; font-size: 1.125rem; }
+  .tastes { gap: 10px; }
+  .tastes button { width: 44px; height: 48px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+'''
+js = '''
+const kiosk = demo.querySelector(".kiosk"), buy = demo.querySelector(".buy"), tastes = [...demo.querySelectorAll(".tastes button")];
+const LOOKS = [["Вишня", "Cherry", "#ff4f96", "#ff9500", "#c9004f", "#ffe14a", "Кислая и ледяная", "Sour and icy"], ["Манго", "Mango", "#ffb300", "#4d84ff", "#ff6a00", "#ff8fc7", "Сладкое, как июль", "Sweet as July"], ["Лайм", "Lime", "#a4e600", "#ff5fa8", "#12a150", "#fff36b", "Свежий до мурашек", "So fresh it tingles"]];
+let count = 0, petals = "";
+for (let i = 0; i <= 72; i++) { const turn = i / 72 * Math.PI * 2, size = 26 + 3 * Math.cos(turn * 9); petals += (i ? "L" : "M") + (30 + size * Math.cos(turn)).toFixed(1) + " " + (30 + size * Math.sin(turn)).toFixed(1); }
+demo.querySelector(".petals").setAttribute("d", petals + "z");
+const jump = (target, frames) => { if (!kit.calm.matches) demo.querySelector(target).animate(frames, { duration: 420, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" }); };
+function name(ru, en, moodRu, moodEn) {
+  kit.say(demo.querySelector(".name p"), ru, en);
+  kit.say(demo.querySelector(".mood"), moodRu, moodEn);
+}
+function write() {
+  if (count) kit.say(buy, "Ещё! " + count, "More! " + count);
+  else kit.say(buy, "Хочу!", "I want it!");
+}
+tastes.forEach((button, index) => {
+  const [ru, en, hot, cool, ice, dip, moodRu, moodEn] = LOOKS[index];
+  button.style.cssText = "--one: " + ice + "; --two: " + dip;
+  button.addEventListener("click", () => {
+    demo.style.cssText += "; --hot: " + hot + "; --cool: " + cool + "; --ice: " + ice + "; --dip: " + dip;
+    name(ru, en, moodRu, moodEn);
+    for (const other of tastes) other.ariaPressed = other === button;
+    jump(".ice", { translate: ["0 30px", "0 0"] });
+  });
+});
+buy.addEventListener("click", () => { count = count % 9 + 1; write(); jump(".smile", { scale: [1, 1.35, 1], rotate: ["-12deg", "20deg", "-12deg"] }); });
+name(LOOKS[0][0], LOOKS[0][1], LOOKS[0][6], LOOKS[0][7]);
+write();
+return (knobs) => {
+  kiosk.style.filter = "saturate(" + knobs.color + "%)";
+  kiosk.dataset.base = knobs.base;
+};
+'''

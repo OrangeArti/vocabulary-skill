@@ -9,7 +9,7 @@ ru = "Стиль с толстыми чёрными рамками, кричащ
 en = "A style with thick black borders, loud colors and a crisp black shadow with no blur."
 
 [search]
-ru = ["толстая чёрная обводка и тень", "яркий сайт как комикс", "чёткая тень без размытия", "кнопка с чёрной тенью"]
+ru = ["толстая чёрная обводка и тень", "яркий сайт как комикс", "чёткая тень без размытия", "кнопка с чёрной тенью", "необрутализм"]
 en = ["thick black outline", "hard shadow without blur", "comic style buttons"]
 
 [[parts]]
@@ -27,6 +27,7 @@ en = "A pure bright color with no gradient: yellow, pink, lime."
 name = "hard shadow"
 ru = "Сплошная тень без размытия: `4px 4px 0 #000`. При нажатии кнопка сдвигается и закрывает её."
 en = "A solid shadow with no blur: `4px 4px 0 #000`. When pressed, the button moves and covers it."
+pro = { ru = "При наведении кнопку часто сдвигают на пару px к тени, при нажатии — на всю тень. Коротко, около 100 ms.", en = "On hover the button often shifts a couple of px towards the shadow, on press the whole way. Keep it short, about 100 ms." }
 
 [[options]]
 name = "border"
@@ -71,9 +72,29 @@ value = 6
 min = 0
 max = 14
 
+[tip]
+ru = "Крикливым стилям нужен воздух: давайте крупные отступы и один самый яркий элемент на блок."
+en = "Loud styles need air: use generous spacing and one brightest element per block."
+
+[[practice]]
+ru = "Задайте одну толщину рамки и один сдвиг тени на весь сайт."
+en = "Set one border width and one shadow offset for the whole site."
+
+[[practice]]
+ru = "Выберите один громкий цвет на экран, остальное белое или бледное."
+en = "Choose one loud color per screen, the rest white or pale."
+
+[[practice]]
+ru = "Сделайте нажатие честным: кнопка сдвигается ровно на длину тени."
+en = "Make the press honest: the button moves by exactly the shadow length."
+
 [prompt]
 ru = "Оформи карточку подписки в стиле neubrutalism: чёрная рамка {border} px, hard shadow {shadow} px вправо и вниз без размытия, яркие заливки без градиентов. При нажатии кнопка сдвигается на {shadow} px и закрывает тень."
 en = "Style the signup card as neubrutalism: a {border} px black border, a hard shadow {shadow} px right and down with no blur, bright fills without gradients. On press the button moves by {shadow} px and covers its shadow."
+
+[image]
+ru = "Плакат фермерского рынка: крупный помидор и ценник, толстый чёрный контур одинаковой толщины, чистые жёлтый, розовый и лаймовый без градиентов, сплошная чёрная тень сдвинута вправо и вниз, тяжёлый гротеск, ровный фон."
+en = "A farmers market poster: a large tomato and a price tag, thick black outlines of equal weight, pure yellow, pink and lime with no gradients, a solid black shadow shifted right and down, heavy sans serif, plain background."
 
 [[confused]]
 name = "brutalism"
@@ -108,6 +129,7 @@ css = '''
 .hard.paint { background: #fff; }
 .hard:active, .hard.down { translate: var(--shift) var(--shift); box-shadow: 0 0 0 #000; }
 .under { position: absolute; right: calc(-1 * var(--border) - var(--shift)); bottom: calc(-1 * var(--border) - max(6px, var(--shift))); width: 45%; height: max(6px, var(--shift)); pointer-events: none; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const colors = ["#ffd60a", "#7ee081", "#7cc7ff", "#ff9e5e"];

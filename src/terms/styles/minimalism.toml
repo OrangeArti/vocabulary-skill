@@ -9,7 +9,7 @@ ru = "Стиль, где на экране оставляют только не�
 en = "A style that keeps only what is needed on the screen: lots of empty space, few colors, one main action."
 
 [search]
-ru = ["чистый дизайн без лишнего", "много воздуха", "убрать всё лишнее", "простой белый сайт"]
+ru = ["чистый дизайн без лишнего", "много воздуха", "убрать всё лишнее", "простой белый сайт", "минимализм"]
 en = ["clean design", "lots of white space", "remove the clutter"]
 
 [[parts]]
@@ -62,9 +62,33 @@ value = 32
 min = 8
 max = 56
 
+[tip]
+ru = "Не прячьте главное меню в гамбургер на широком экране ради чистоты: спрятанное хуже находят."
+en = "Don’t tuck the main menu into a hamburger on wide screens to look cleaner: hidden items are harder to find."
+
+[[practice]]
+ru = "Назовите одно действие, ради которого человек пришёл."
+en = "Name the one action the person came for."
+
+[[practice]]
+ru = "Уберите по одному всё, без чего оно получается."
+en = "Remove, one by one, everything it can do without."
+
+[[practice]]
+ru = "Доведите оставшееся: шрифт, отступы, снимок. Спрятать огрехи негде."
+en = "Polish what is left: type, spacing, the photo. There is nowhere to hide flaws."
+
+[[practice]]
+ru = "Добавьте одну деталь с характером, иначе выйдет пустой шаблон."
+en = "Add one detail with character, or you get an empty template."
+
 [prompt]
 ru = "Сделай страницу товара в стиле minimalism: whitespace вокруг содержимого {space} px, белый фон, один accent color только на главной кнопке. Убери рамки, тени и второстепенные кнопки, но оставь подписи и меню видимыми."
 en = "Design the product page in a minimalist style: {space} px of whitespace around the content, white background, one accent color on the main button only. Remove borders, shadows and secondary buttons, but keep labels and the menu visible."
+
+[image]
+ru = "Одна керамическая чаша на бледно-сером столе, снята чуть сверху: предмет занимает четверть кадра и смещён вправо, остальное ровный пустой фон. Мягкий свет из окна слева, одна длинная тень, видна шероховатость глины."
+en = "A single ceramic bowl on a pale gray table, shot slightly from above: it takes a quarter of the frame and sits to the right, the rest is an even empty background. Soft window light from the left, one long shadow, the roughness of the clay visible."
 
 [[confused]]
 name = "flat design"

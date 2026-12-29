@@ -2,14 +2,19 @@ term = "Y2K"
 level = "advanced"
 kind = "trend"
 aliases = ["Y2K aesthetic", "2000s style"]
-sources = ["https://en.wikipedia.org/wiki/Y2K_aesthetic", "https://cari.institute/aesthetics/y2k-aesthetic"]
+sources = [
+  "https://en.wikipedia.org/wiki/Y2K_aesthetic",
+  "https://cari.institute/aesthetics/y2k-aesthetic",
+  "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
 
 [what]
 ru = "Стиль рубежа 1990-х и 2000-х: хром, глянцевые «желейные» кнопки, прозрачный цветной пластик и блёстки."
 en = "The look of the late 1990s and early 2000s: chrome, glossy jelly buttons, clear colored plastic and sparkles."
 
 [search]
-ru = ["стиль нулевых", "глянцевые кнопки как желе", "хромированные буквы", "ретро сайт 2000-х"]
+ru = ["стиль нулевых", "глянцевые кнопки как желе", "хромированные буквы", "ретро сайт 2000-х", "y2k", "ретро нулевых"]
 en = ["early 2000s look", "glossy jelly buttons", "chrome letters"]
 
 [[parts]]
@@ -62,9 +67,29 @@ min = 0
 max = 100
 step = 5
 
+[tip]
+ru = "Блёстки мигайте редко: не больше 3 вспышек в секунду, а при `prefers-reduced-motion` выключайте."
+en = "Keep sparkle blinking rare: no more than 3 flashes a second, and turn it off under `prefers-reduced-motion`."
+
+[[practice]]
+ru = "Выберите одну ветку: хром, цветной пластик или глянцевый гель."
+en = "Choose one branch: chrome, colored plastic or glossy gel."
+
+[[practice]]
+ru = "Отдайте эффект заголовку и одной кнопке, остальное наберите спокойно."
+en = "Give the effect to the headline and one button, set the rest calmly."
+
+[[practice]]
+ru = "Добавьте предмет своего времени: плеер, диск, раскладушку. Одни звёздочки стиля не делают."
+en = "Add an object of the era: a player, a disc, a flip phone. Stars alone do not make the style."
+
 [prompt]
 ru = "Сделай афишу вечеринки в стиле Y2K: заголовок chrome text, одна gel button с бликом силой {gloss}%, фон с холодным серебристым градиентом, пара sparkle. Основной текст обычным тёмным шрифтом без эффектов."
 en = "Make a party page in a Y2K style: a chrome text headline, one gel button with shine at {gloss}%, a cold silver gradient background, a couple of sparkles. Body text in a plain dark font with no effects."
+
+[image]
+ru = "Реклама плеера около 2000 года: прозрачный лаймовый пластик, видны детали внутри, хромированные буквы с тёмной линией горизонта в отражении, две четырёхконечные звёздочки-блика, холодный серебристый фон, жёсткий студийный свет, широкоугольный объектив."
+en = "An ad for a music player from around 2000: translucent lime plastic with the parts inside visible, chrome letters with a dark horizon line in the reflection, two four-pointed sparkles, a cold silver background, hard studio light, wide-angle lens."
 
 [[confused]]
 name = "Frutiger Aero"
@@ -75,6 +100,11 @@ en = "The next fashion, from the mid-2000s: glass, water, grass and sky, as in W
 name = "vaporwave"
 ru = "Ирония над 1980-ми и 1990-ми: розово-фиолетовые закаты, бюсты, старые окна."
 en = "Irony about the 1980s and 1990s: pink and purple sunsets, busts, old windows."
+
+[[confused]]
+name = "McBling"
+ru = "Следом, в 2000-х: стразы, розовый, логотипы, леопард. Меньше космоса, больше гламура."
+en = "Came next, in the 2000s: rhinestones, pink, logos, leopard print. Less space age, more glamour."
 
 [demo]
 plate = "plain"
@@ -126,6 +156,7 @@ css = '''
 .swatches button { width: 28px; height: 28px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff, var(--c) 55%); box-shadow: 0 0 0 1px #10203a; }
 .swatches [aria-pressed="true"] { box-shadow: 0 0 0 3px #10203a; }
 container-type: inline-size;
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const gel = demo.querySelector(".gel");

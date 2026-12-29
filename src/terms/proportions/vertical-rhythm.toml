@@ -29,6 +29,7 @@ en = "A heading is larger, but together with its gap it takes a whole number of 
 name = "side note"
 ru = "Мелкий текст рядом. Шрифт меньше, а высота строки та же, поэтому линии общие."
 en = "Small text next to it. The font is smaller but the line height is the same, so the lines match."
+pro = { ru = "Картинки тоже сбивают ритм: подгоняйте их высоту под целое число шагов.", en = "Images break the rhythm too: make their height a whole number of steps." }
 
 [[options]]
 name = "line-height"
@@ -59,6 +60,10 @@ value = 24
 min = 20
 max = 32
 step = 2
+
+[tip]
+ru = "Задавайте отступ только с одной стороны, например снизу: тогда шаги складываются предсказуемо и ритм не сбивается."
+en = "Put spacing on one side only, for example the bottom: steps then add up predictably and the rhythm holds."
 
 [prompt]
 ru = "Настрой vertical rhythm с шагом {step} px: line-height текста и сносок {step} px, высота заголовков и все вертикальные отступы кратны {step} px. Проверь, что строки в соседних колонках стоят на одних линиях."

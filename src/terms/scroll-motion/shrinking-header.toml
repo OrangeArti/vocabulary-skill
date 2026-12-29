@@ -1,0 +1,152 @@
+term = "Shrinking header"
+level = "base"
+kind = "heuristic"
+aliases = ["collapsing header", "collapsing top app bar"]
+sources = [
+  "https://www.nngroup.com/articles/sticky-headers/",
+  "https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/appbar/res/values/tokens.xml",
+  "https://scroll-driven-animations.style/demos/shrinking-header-shadow/css/",
+]
+
+[what]
+ru = "Наверху страницы шапка высокая, с крупным заголовком. При прокрутке она сжимается в узкую полоску и остаётся на виду."
+en = "At the top of the page the header is tall with a large title. As you scroll it shrinks to a slim bar and stays in view."
+
+[search]
+ru = ["большая шапка сжимается при прокрутке", "заголовок уменьшается при скролле", "шапка становится узкой", "крупный заголовок как в айфоне"]
+en = ["big header gets smaller on scroll", "large title shrinks", "header collapses into a slim bar"]
+
+[[parts]]
+name = "header"
+side = "above"
+ru = "Шапка в полный рост. Её высота меняется вместе с прокруткой."
+en = "The header at full height. Its height follows the scroll."
+
+[[parts]]
+name = "title"
+side = "above"
+ru = "Заголовок. Уменьшается вместе с шапкой, но не исчезает."
+en = "The title. It gets smaller with the header but never disappears."
+pro = { ru = "Меняйте размер через `scale`, а не `font-size`: буквы не дёргаются и строка не переносится.", en = "Resize it with `scale`, not `font-size`: the letters do not jitter and the line does not rewrap." }
+
+[[parts]]
+name = "compact size"
+side = "above"
+ru = "Пунктир: до этой высоты шапка сожмётся и дальше стоит на месте."
+en = "The dashed line: the header shrinks to this height and then stays put."
+
+[[options]]
+name = "64 dp"
+ru = "Высота сжатой шапки в Material Design."
+en = "The height of the compact header in Material Design."
+
+[[options]]
+name = "112 / 152 dp"
+ru = "Высота раскрытой шапки в Material Design: средняя и большая."
+en = "The height of the expanded header in Material Design: medium and large."
+
+[[options]]
+name = "cover image"
+ru = "Обложка внутри шапки. Пока шапка сжимается, картинка растворяется, остаётся сплошной фон."
+en = "A picture inside the header. It fades out as the header shrinks and leaves a solid background."
+
+[[options]]
+name = "lift on scroll"
+ru = "Сжатая шапка чуть меняет цвет или получает тень: видно, что содержимое уходит под неё."
+en = "The compact header changes color slightly or gets a shadow, so you see the content go under it."
+
+[[knobs]]
+id = "height"
+ru = "Полная высота"
+en = "Full height"
+unit = "px"
+value = 120
+min = 72
+max = 160
+step = 8
+good = [112, 152]
+
+[tip]
+ru = "Сжимайте шапку вслед за прокруткой, пиксель за пиксель: например, со 112 до 64 px. Без рывка и без исчезновения на полпути."
+en = "Shrink the header pixel by pixel with the scroll, for example from 112 to 64 px. No sudden jump and no vanishing halfway."
+
+[[practice]]
+ru = "Задайте две высоты: полную и сжатую. В сжатой оставьте только заголовок и главные кнопки."
+en = "Set two heights: full and compact. Keep only the title and the main buttons in the compact one."
+
+[[practice]]
+ru = "Привяжите сжатие к прокрутке, а не ко времени: человек останавливается, и шапка тоже."
+en = "Tie the shrinking to the scroll, not to time: when the person stops, so does the header."
+
+[[practice]]
+ru = "Сдвигайте фон и уменьшайте заголовок через `transform`. Место под полную шапку оставьте в странице, чтобы текст не прыгал."
+en = "Shift the background and shrink the title with `transform`. Keep room for the full header in the page so the text does not jump."
+
+[[practice]]
+ru = "Не двигайте кнопки: в сжатой шапке они на том же месте и того же размера."
+en = "Leave the buttons alone: in the compact header they keep their place and size."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` сразу показывайте одну из двух высот, без промежуточных."
+en = "Under `prefers-reduced-motion` switch between the two heights with nothing in between."
+
+[prompt]
+ru = "Сделай shrinking header: вверху страницы высота {height} px и крупный заголовок, при прокрутке шапка сжимается до 64 px вслед за прокруткой и остаётся на виду. Фон и заголовок двигай через transform, кнопки не трогай. При prefers-reduced-motion переключай две высоты без анимации."
+en = "Make a shrinking header: {height} px tall with a large title at the top of the page, shrinking to 64 px along with the scroll and staying in view. Move the background and title with transform and leave the buttons alone. Under prefers-reduced-motion switch between the two heights without animation."
+
+[[confused]]
+name = "hide on scroll"
+ru = "Шапка уезжает совсем и возвращается при прокрутке вверх."
+en = "The header leaves completely and returns when you scroll up."
+
+[[confused]]
+name = "sticky"
+ru = "Просто прилипает к краю, размер не меняется."
+en = "It simply sticks to the edge; the size stays the same."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="phone">
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="shrinking-header-hint">
+      <span class="line"></span><span class="line"></span><span class="line short"></span><span class="pic"></span>
+      <span class="line"></span><span class="line"></span><span class="line short"></span><span class="pic"></span>
+      <span class="line"></span><span class="line"></span><span class="line short"></span>
+    </div>
+    <div class="header" data-is="header"></div>
+    <span class="small" data-is="compact size"></span>
+    <b class="title" data-is="title">[[Рецепты|Recipes]]</b>
+    <svg class="find" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+  </div>
+  <p class="note" id="shrinking-header-hint">[[Прокрутите страницу вниз и обратно|Scroll the page down and back]]</p>
+</div>
+'''
+css = '''
+.phone { position: relative; width: 100%; max-width: 320px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #fff; }
+.scroller { display: grid; gap: 12px; height: 224px; padding: calc(var(--height) + 16px) 16px 16px; overflow: hidden auto; }
+.short { width: 60%; }
+.header, .title { position: absolute; left: 0; top: 0; pointer-events: none; }
+.header { right: 0; height: var(--height); background: var(--ink); transform: translateY(var(--shift)); }
+.title { left: 16px; color: #fff; font-size: 2rem; line-height: 40px; transform: translateY(calc(var(--height) - 52px + var(--shift))) scale(var(--scale)); transform-origin: 0 50%; }
+.find { position: absolute; right: 16px; top: 20px; color: #fff; }
+.small { position: absolute; left: 0; right: 0; top: 62px; height: 2px; background: repeating-linear-gradient(90deg, var(--point) 0 6px, transparent 6px 12px); pointer-events: none; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const small = 64;
+let height = small;
+const shrink = () => {
+  const path = height - small;
+  let done = Math.min(1, Math.max(0, scroller.scrollTop) / path);
+  if (kit.calm.matches) done = Math.round(done);
+  demo.style.setProperty("--shift", -path * done + "px");
+  demo.style.setProperty("--scale", 1 - 0.35 * done);
+};
+scroller.addEventListener("scroll", shrink);
+return (knobs) => {
+  height = knobs.height;
+  demo.style.setProperty("--height", height + "px");
+  shrink();
+};
+'''

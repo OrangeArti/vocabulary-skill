@@ -1,0 +1,186 @@
+term = "Packshot"
+level = "base"
+kind = "standard"
+aliases = ["product shot", "product photo"]
+sources = [
+  "https://support.google.com/merchants/answer/6324350?hl=en",
+  "https://support.google.com/merchants/answer/18353357",
+  "https://orbitvu.com/blog/packshot-photography-quick-guide",
+  "https://www.shopify.com/blog/12206313-the-ultimate-diy-guide-to-beautiful-product-photography",
+]
+
+[what]
+ru = "Снимок одного товара на чистом фоне: точный цвет, форма и этикетка. Сцена из жизни и эффектный главный кадр — уже другие снимки."
+en = "A shot of one product on a plain background: true color, shape and label. A lifestyle scene and a dramatic hero shot are different pictures."
+
+[search]
+ru = ["фото товара на белом фоне", "снимок товара для магазина", "предметная съёмка", "картинка товара для маркетплейса", "пэкшот"]
+en = ["product on white background", "photo for an online shop", "clean product picture"]
+
+[[parts]]
+name = "product"
+side = "above"
+ru = "Товар целиком, ничем не закрыт."
+en = "The whole product, covered by nothing."
+pro = { ru = "Google Merchant Center просит, чтобы товар занимал 75–90% кадра.", en = "Google Merchant Center asks for the product to fill 75–90% of the frame." }
+
+[[parts]]
+name = "background"
+side = "above"
+ru = "Чистый фон. На нём видны только форма и цвет товара."
+en = "A plain background. It shows nothing but the shape and color of the product."
+
+[[parts]]
+name = "contact shadow"
+side = "below"
+ru = "Узкая тень там, где товар касается поверхности. Без неё он висит в воздухе."
+en = "A narrow shadow where the product touches the surface. Without it the product floats."
+
+[[options]]
+name = "packshot"
+ru = "Товар один, фон чистый, свет ровный. Для каталога и карточки товара."
+en = "The product alone, plain background, even light. For a catalog or a product page."
+
+[[options]]
+name = "lifestyle"
+ru = "Товар в деле, рядом люди и вещи. Для соцсетей и рассказа."
+en = "The product in use, with people and things around. For social posts and stories."
+
+[[options]]
+name = "hero shot"
+ru = "Главный, самый выразительный кадр. Одни так называют эффектный свет, другие — просто лучший вид товара."
+en = "The main, most striking frame. Some mean dramatic light by it, others simply the best view of the product."
+
+[[options]]
+name = "size"
+ru = "Google советует от 1500 × 1500 px и запрещает рекламный текст на главном фото."
+en = "Google recommends 1500 × 1500 px or more and forbids promotional text on the main photo."
+
+[[knobs]]
+id = "share"
+ru = "Товар в кадре"
+en = "Product in frame"
+unit = "%"
+value = 82
+min = 30
+max = 110
+good = [75, 90]
+
+[tip]
+ru = "Сначала снимите пэкшот, потом сцену. На главном фото товар занимает 75–90% кадра, без рекламных надписей."
+en = "Shoot the packshot first, the scene second. On the main photo let the product fill 75–90% of the frame, with no promo text."
+
+[[practice]]
+ru = "Поставьте товар на ровный светлый фон, этикеткой к камере."
+en = "Place the product on an even light background, label to the camera."
+
+[[practice]]
+ru = "Подберите мягкий ровный свет, чтобы читались этикетка и материал."
+en = "Use soft, even light so the label and the material read clearly."
+
+[[practice]]
+ru = "Оставьте узкую тень под дном."
+en = "Keep a narrow shadow under the base."
+
+[[practice]]
+ru = "Заполните товаром 75–90% кадра."
+en = "Fill 75–90% of the frame with the product."
+
+[[practice]]
+ru = "Сверьте цвет и надписи с настоящим товаром, особенно после генератора."
+en = "Compare the color and lettering with the real product, especially after a generator."
+
+[prompt]
+ru = "Сделай галерею на странице мёда. Первым идёт packshot: квадрат, белый фон, банка занимает {share}% высоты, узкая тень под дном, никаких надписей поверх. Потом lifestyle на кухонном столе и крупный план этикетки. Все фото одного размера, чтобы страница не прыгала, у каждого свой alt."
+en = "Build a gallery for the honey page. The packshot goes first: square, white background, the jar takes {share}% of the height, a narrow shadow under the base, nothing written on top. Then a lifestyle shot on a kitchen table and a close-up of the label. All photos the same size so the page does not jump, each with its own alt."
+
+[image]
+ru = "Предметное фото: одна стеклянная банка тёмного мёда с деревянной крышкой и кремовой этикеткой, строго спереди, на чистом белом фоне. Банка занимает 80% высоты кадра. Мягкий ровный свет с двух сторон, янтарный просвет в мёде, узкая тень под дном, резко от края до края."
+en = "Product photo: one glass jar of dark honey with a wooden lid and a cream label, straight from the front, on a clean white background. The jar takes 80% of the frame height. Soft even light from both sides, an amber glow through the honey, a narrow shadow under the base, sharp from edge to edge."
+
+[[confused]]
+name = "mockup"
+ru = "Макет дизайна, надетый на предмет. Самого товара может ещё не быть."
+en = "A design placed on an object. The product itself may not exist yet."
+
+[[confused]]
+name = "key visual"
+ru = "Главный образ всей кампании, не обязательно с товаром."
+en = "The main image of a whole campaign, not necessarily with the product."
+
+[[confused]]
+name = "hero"
+ru = "Первый экран страницы. Hero shot — это снимок, который туда ставят."
+en = "The first screen of a page. A hero shot is a picture that goes there."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="set">
+<div class="photo" data-kind="pack">
+  <svg viewBox="65 0 190 190" role="img" aria-label="Jar of honey">
+    <defs>
+      <linearGradient id="packshot-honey"><stop stop-color="#7a3606"/><stop offset=".2" stop-color="#d9820f"/><stop offset=".5" stop-color="#f7b32b"/><stop offset=".82" stop-color="#cf740c"/><stop offset="1" stop-color="#6b2d05"/></linearGradient>
+      <linearGradient id="packshot-wood"><stop stop-color="#8a5a33"/><stop offset=".4" stop-color="#d9a873"/><stop offset="1" stop-color="#7a4b28"/></linearGradient>
+      <radialGradient id="packshot-glow"><stop stop-color="#f08a1a"/><stop offset=".55" stop-color="#7d3608" stop-opacity=".7"/><stop offset="1" stop-color="#1a0d08" stop-opacity="0"/></radialGradient>
+      <filter id="packshot-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <g class="pack"><rect width="320" height="190" fill="#fff"/><rect y="150" width="320" height="40" fill="#f3f4f6"/></g>
+    <g class="life">
+      <rect width="320" height="190" fill="#cfe0dc"/><path d="M18 0h112v104H18z" fill="#fdf6df"/><path d="M71 0h6v104h-6zM18 48h112v5H18z" fill="#fff"/><path d="M24 104q10-40 34-52q-4 34 4 52zM96 104q6-28 28-36q-4 20 0 36z" fill="#7fa06b"/>
+      <path d="M216 0q-6 60-2 108h106V0z" fill="#b9d0ca"/><path d="M232 22h70M232 60h70" stroke="#8c6a4a" stroke-width="5"/><path d="M240 20v-14h12v14zM260 20V4h16v16zM284 20V9h10v11zM242 58V42h18v16zM272 58V46h10v12z" fill="#e8745a"/>
+      <rect y="136" width="320" height="54" fill="#b67a48"/><path d="M0 154h320M0 174h320" stroke="#9a6236" stroke-width="2"/><path d="M0 146l92-8 26 52H0z" fill="#e9eef0"/><path d="M8 152l80-7M14 164l80-6M20 178l84-6" stroke="#c4483c" stroke-width="2.500"/>
+      <path d="M226 160q0-24 38-24t40 20q2 14-38 16-40 0-40-12z" fill="#c98544"/><path d="M226 160q2-18 20-18t18 18-18 14-20-14z" fill="#f4ddb0"/><path d="M236 158q6-8 18-4q4 10-8 12-10 0-10-8z" fill="#eda21c"/><path d="M60 172l54 8" stroke="#8d99a3" stroke-width="4" stroke-linecap="round"/><ellipse cx="54" cy="171" rx="11" ry="5" fill="#a9b4bd"/>
+      <path d="M130 0L40 190h150L260 0z" fill="#fff6d0" opacity=".28"/>
+    </g>
+    <g class="hero"><rect width="320" height="190" fill="#1a0d08"/><ellipse cx="160" cy="92" rx="170" ry="110" fill="url(#packshot-glow)"/><path d="M96 14l22 12v26l-22 12-22-12V26zM224 14l22 12v26l-22 12-22-12V26zM74 52l22 12v26l-22 12-22-12V64zM246 52l22 12v26l-22 12-22-12V64zM96 92l22 12v26l-22 12-22-12v-26zM224 92l22 12v26l-22 12-22-12v-26zM118 52l22 12v26l-22 12-22-12V64zM202 52l22 12v26l-22 12-22-12V64z" fill="#f7a531" fill-opacity=".12" stroke="#ffbe55" stroke-width="2" opacity=".75"/><path d="M0 164h320v26H0z" fill="#0f0705"/><path d="M60 164h200" stroke="#f7a531" stroke-width="1.500" opacity=".7"/></g>
+    <g class="guides" fill="none" stroke-dasharray="5 4"><rect x="98" y="9.500" width="124" height="171" stroke="#0a7d4f"/><rect x="108" y="23.750" width="104" height="142.500" stroke="#0a7d4f"/></g>
+    <ellipse class="shadow" data-is="contact shadow" cx="0" cy="0" rx="36" ry="3.200" fill="#1c120c" filter="url(#packshot-soft)"/>
+    <g class="jar" data-is="product">
+      <path d="M-33-82q0-6 6-6h54q6 0 6 6l4 8v64q0 10-10 10h-54q-10 0-10-10v-64z" fill="url(#packshot-honey)"/><path d="M-32-81q0-4 4-4h56q4 0 4 4l2 5h-68z" fill="#fff" opacity=".35"/>
+      <rect x="-31" y="-100" width="62" height="15" rx="3" fill="url(#packshot-wood)"/><path d="M-31-92h62" stroke="#6d4325" stroke-width=".8"/>
+      <rect x="-36.500" y="-62" width="73" height="42" fill="#fbf1da"/><path d="M-36-59h72M-36-23h72" stroke="#a34a12" stroke-width="1.400"/>
+      <path d="M0-55l7 4v8l-7 4-7-4v-8z" fill="#e59a1c"/><path d="M-3-49h6M-4-46h8" stroke="#5a2a08" stroke-width="1.400"/><text x="0" y="-27" text-anchor="middle" font-size="9" font-weight="800" letter-spacing=".6" fill="#5a2a08">BUCKWHEAT</text>
+      <path d="M-31-72v62" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".55"/><path class="rim" d="M35-74v64q0 8-9 8" fill="none" stroke="#ffe0a0" stroke-width="2.500" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <i class="back" data-is="background"></i>
+</div>
+<div class="side">
+<div class="ways" role="group" aria-label="Kind of shot">
+  <button type="button" value="pack" aria-pressed="true">[[Пэкшот|Packshot]]</button>
+  <button type="button" value="life" aria-pressed="false">[[В жизни|Lifestyle]]</button>
+  <button type="button" value="hero" aria-pressed="false">[[Эффектно|Hero shot]]</button>
+</div>
+<p class="verdict" role="status"></p>
+</div></div>
+'''
+css = '''
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 88px; align-items: center; gap: 8px; max-width: 460px; margin: 0 auto; }
+.photo { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; }
+svg { display: block; width: 100%; }
+.life, .hero, .rim, [data-kind="life"] .guides, [data-kind="hero"] .guides { display: none; }
+[data-kind="life"] .life, [data-kind="hero"] .hero, [data-kind="hero"] .rim { display: inline; }
+.shadow { opacity: 0.75; }
+.back { position: absolute; right: 2%; top: 0; width: 14%; height: 40%; }
+.verdict { min-height: 40px; margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.25; font-weight: 600; text-align: center; }
+.ways { display: grid; gap: 6px; }
+.ways button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.15; }
+.ways [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const photo = demo.querySelector(".photo"), jar = demo.querySelector(".jar"), shadow = demo.querySelector(".shadow"), verdict = demo.querySelector(".verdict");
+const ways = [...demo.querySelectorAll(".ways button")];
+let kind = "pack", share = 82;
+function show() {
+  const scale = share * 1.9 / 100, floor = kind === "pack" ? 95 + share * 0.95 : 172;
+  photo.dataset.kind = kind;
+  jar.setAttribute("transform", `translate(160 ${floor}) rotate(${kind === "hero" ? -7 : 0}) scale(${scale})`);
+  shadow.setAttribute("transform", `translate(160 ${floor}) scale(${scale})`);
+  for (const button of ways) button.ariaPressed = button.value === kind;
+  const size = share < 75 ? ["Мелко", "Too small"] : share > 90 ? ["Тесно", "Too tight"] : ["В самый раз", "Just right"];
+  kit.say(verdict, ...{ pack: size, life: ["Видно, с чем едят", "Shows its use"], hero: ["Больше чувства, чем точности", "Mood over accuracy"] }[kind]);
+}
+for (const button of ways) button.addEventListener("click", () => { kind = button.value; show(); });
+return (knobs) => { share = Number(knobs.share); show(); };
+'''

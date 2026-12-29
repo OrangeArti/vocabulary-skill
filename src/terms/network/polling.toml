@@ -2,7 +2,10 @@ term = "Polling"
 level = "base"
 kind = "standard"
 aliases = ["short polling"]
-sources = ["https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"]
+sources = [
+  "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+  "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+]
 
 [what]
 ru = "Страница снова и снова спрашивает сервер: «Готово?» Просто сделать, но большинство ответов — «ещё нет»."
@@ -61,6 +64,10 @@ unit = "s"
 value = 2
 min = 1
 max = 10
+
+[tip]
+ru = "При ошибках увеличивайте паузу и добавляйте к ней случайный разброс, чтобы тысячи страниц не стучались на сервер разом."
+en = "On errors, make the pause longer and add some random spread, so thousands of pages do not hit the server at the same moment."
 
 [prompt]
 ru = "Проверяй статус заказа через polling раз в {interval} s, следующий запрос — только после ответа на прошлый. Остановись, когда статус done или failed, и не спрашивай, пока вкладка скрыта."

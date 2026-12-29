@@ -5,6 +5,7 @@ aliases = ["color gradient", "linear-gradient"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -76,6 +77,10 @@ value = 0
 min = 0
 max = 90
 
+[tip]
+ru = "Затухание в тёмный цвет может давать полосы, особенно через CSS-маску. Проверьте на экране или возьмите картинку."
+en = "Fades to dark colors can show bands, especially with CSS masks. Check on a real screen or use an image."
+
 [prompt]
 ru = "Залей фон hero: linear-gradient, угол {angle}deg, смешивание in {space}, первый color stop на {stop}%, второй на 100%. Возьми два цвета из палитры проекта. Текст поверх должен читаться на обоих концах."
 en = "Fill the hero background with a linear-gradient at {angle}deg, mixed in {space}, first color stop at {stop}%, second at 100%. Use two colors from the project palette. Text on top must be readable at both ends."
@@ -123,6 +128,7 @@ input::-webkit-color-swatch { border: 0; }
 .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
 .btn { padding: 0; }
 .btn[aria-pressed="false"] { background: #fff; color: var(--ink); }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const canvas = demo.querySelector(".canvas");

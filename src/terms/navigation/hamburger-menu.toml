@@ -63,6 +63,10 @@ ru = "Иконка, когда открыто"
 en = "Icon when open"
 choices = ["☰", "✕"]
 
+[tip]
+ru = "Не прячьте меню на широком экране: скрытые разделы хуже находят, и задачи выполняют дольше."
+en = "Do not hide navigation on wide screens: hidden sections are found less often and tasks take longer."
+
 [prompt]
 ru = "На экранах уже 768 px спрячь ссылки navbar в hamburger menu. Меню открывается вниз из-под шапки, иконка в открытом виде — {icon}. Закрывается по Escape и после выбора раздела. У кнопки есть подпись и aria-expanded."
 en = "On screens narrower than 768 px hide the navbar links in a hamburger menu. It opens downwards from the header, the icon when open is {icon}. Escape and picking a section close it. The button has a label and aria-expanded."

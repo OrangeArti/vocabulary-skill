@@ -5,6 +5,7 @@ aliases = ["hyperlink", "anchor"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
   "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -79,6 +80,10 @@ unit = "px"
 value = 2
 min = 1
 max = 4
+
+[tip]
+ru = "Переход делайте настоящим `<a>`, а не `div` с onClick: тогда работают ⌘/Ctrl+клик и «открыть в новой вкладке»."
+en = "Make navigation a real `<a>`, not a `div` with onClick, so ⌘/Ctrl+click and \"open in new tab\" work."
 
 [prompt]
 ru = "Оформи ссылки в тексте: цвет акцента, text-underline-offset {offset} px, text-decoration-thickness {thickness} px, заметные hover и focus-visible. Вместо «подробнее» пиши, куда ведёт ссылка. Если она открывается в новой вкладке, добавь иконку."

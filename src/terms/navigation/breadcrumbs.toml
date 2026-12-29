@@ -57,6 +57,10 @@ ru = "Разделитель"
 en = "Separator"
 choices = ["/", "›", "→"]
 
+[tip]
+ru = "На телефоне не уменьшайте и не сжимайте ссылки ради одной строки: по мелким крошкам не попасть пальцем."
+en = "Do not shrink or crowd the links to save space on phones: tiny crumbs are impossible to tap."
+
 [prompt]
 ru = "Добавь breadcrumbs над заголовком: главная, раздел, текущая страница. Разделитель {separator}, текущая страница без ссылки и с aria-current. Путь бери из структуры сайта, а не из истории переходов."
 en = "Add breadcrumbs above the title: home, section, current page. Use {separator} as the separator; the current page has no link and carries aria-current. Take the path from the site structure, not from the visit history."

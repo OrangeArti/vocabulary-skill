@@ -1,0 +1,173 @@
+term = "AI sheen"
+level = "base"
+kind = "heuristic"
+aliases = ["plastic skin", "waxy look", "over-polished look"]
+sources = [
+  "https://arxiv.org/html/2502.11989v1",
+  "https://developers.openai.com/api/docs/guides/image-prompting",
+  "https://docs.midjourney.com/hc/en-us/articles/32634113811853-Raw",
+  "https://docs.midjourney.com/hc/en-us/articles/32196176868109-Stylize",
+]
+
+[what]
+ru = "Слишком гладкий вид сгенерированного фото: кожа как воск, свет как в кино, цвета ярче жизни. Даже там, где снимок должен быть обычным."
+en = "The too-smooth finish of a generated photo: skin like wax, light like a film set, colors louder than life, even in an ordinary scene."
+
+[search]
+ru = ["пластиковая кожа на картинке", "лицо как из воска", "слишком гладкое фото от нейросети", "как сделать фото от ии реалистичным", "картинка слишком глянцевая"]
+en = ["plastic skin in AI photos", "face looks like wax", "make AI photo look real", "picture too glossy"]
+
+[[parts]]
+name = "waxy skin"
+side = "above"
+ru = "Кожа без пор и морщин, с ровным блеском. Исследователи так и описывают её: восковая, глянцевая."
+en = "Skin with no pores or lines and an even shine. Researchers describe it in the same words: waxy, glossy."
+
+[[parts]]
+name = "movie light"
+side = "above"
+ru = "Цветной контур света, как на съёмочной площадке, хотя сцена будничная."
+en = "A colored rim of light, as on a film set, in an everyday scene."
+
+[[parts]]
+name = "real texture"
+side = "above"
+ru = "Поры, веснушки, петли вязки, выбившиеся волосы. На них и держится доверие к снимку."
+en = "Pores, freckles, knit stitches, stray hair. This is what makes a photo believable."
+pro = { ru = "Называйте фактуру предметно: «катышки на шерстяной шапке», а не «высокая детализация».", en = "Name the texture concretely: “pilling on a wool hat”, not “highly detailed”." }
+
+[[options]]
+name = "texture"
+ru = "Поры, морщины, потёртая ткань, пыль. Просите их прямо."
+en = "Pores, wrinkles, worn fabric, dust. Ask for them directly."
+
+[[options]]
+name = "light"
+ru = "Один обычный источник: окно, пасмурное небо, лампа на кухне."
+en = "One ordinary source: a window, an overcast sky, a kitchen lamp."
+
+[[options]]
+name = "--raw"
+ru = "В Midjourney отключает автоматическую «красоту»: допишите `--raw` в конец запроса."
+en = "Turns off the automatic beautifying in Midjourney: add `--raw` to the end of the prompt."
+
+[[options]]
+name = "--stylize"
+ru = "Там же: сколько вольностей позволено модели, от 0 до 1000. По умолчанию 100, для фото попробуйте меньше."
+en = "Also Midjourney: how much freedom the model takes, 0 to 1000. The default is 100; try less for photos."
+
+[[options]]
+name = "not proof"
+ru = "Глянец не доказывает, что снимок сделал ИИ. Так же выглядят сильная ретушь и реклама косметики."
+en = "Sheen does not prove a photo is AI-made. Heavy retouching and beauty ads look the same."
+
+[[knobs]]
+id = "sheen"
+ru = "Глянец"
+en = "Sheen"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Опишите снимок, а не красоту: кто, откуда свет, какой кадр. И назовите 2–3 изъяна: поры, морщины, потёртый рукав."
+en = "Describe a photograph, not beauty: who, where the light comes from, the framing. Then name 2–3 flaws: pores, wrinkles, a worn cuff."
+
+[[practice]]
+ru = "Назовите человека и занятие: «паромщица сматывает канат», а не «красивая женщина»."
+en = "Name a person and an action: “a ferry hand coiling rope”, not “a beautiful woman”."
+
+[[practice]]
+ru = "Задайте один обычный свет: пасмурное утро, окно слева."
+en = "Set one ordinary light: an overcast morning, a window on the left."
+
+[[practice]]
+ru = "Перечислите фактуры: поры, веснушки, катышки на шерсти, выгоревшая ткань."
+en = "List textures: pores, freckles, pilled wool, sun-faded cloth."
+
+[[practice]]
+ru = "Попросите естественные цвета и снимок без сильной ретуши."
+en = "Ask for natural color and no heavy retouching."
+
+[[practice]]
+ru = "Приблизьте результат до 100% и посмотрите на щёки, волосы и ткань."
+en = "Zoom the result to 100% and check the cheeks, the hair and the fabric."
+
+[prompt]
+ru = "На странице команды портреты выглядят пластиковыми. Собери рядом два варианта каждого фото: текущий и новый, с глянцем не больше {sheen}% от нынешнего. В новом нужны поры, морщины, видимая ткань, свет из окна и естественные цвета. Не накладывай на фото свечение и насыщенность через CSS."
+en = "The portraits on the team page look like plastic. Show two versions of each photo side by side: the current one and a new one with at most {sheen}% of today's sheen. The new one needs pores, wrinkles, visible fabric, window light and natural color. Do not add glow or saturation to photos with CSS."
+
+[image]
+ru = "Документальный портрет паромщицы лет шестидесяти на палубе: обветренная кожа с порами, веснушками и морщинами у глаз, вязаная шапка с катышками, выгоревшая жёлтая куртка. Ровный свет пасмурного утра, объектив 50 мм, кадр по грудь на уровне глаз, естественные приглушённые цвета, лёгкое зерно плёнки, без ретуши."
+en = "Documentary portrait of a ferry hand of about sixty on deck: weathered skin with pores, freckles and lines around the eyes, a pilled knit hat, a sun-faded yellow jacket. Even light of an overcast morning, 50 mm lens, chest-up at eye level, natural muted color, light film grain, no retouching."
+
+[[confused]]
+name = "image artifacts"
+ru = "Там ошибка: лишний палец, каша вместо букв. Здесь ошибок нет, но всё слишком гладкое."
+en = "That is an error: an extra finger, mush instead of letters. Here nothing is wrong, it is just too smooth."
+
+[[confused]]
+name = "retouching"
+ru = "Ретушёр убирает лишнее на настоящем снимке. Здесь фактуры не было с самого начала."
+en = "A retoucher cleans up a real photo. Here the texture was never there."
+
+[[confused]]
+name = "teal and orange"
+ru = "Приём цветокоррекции из кино, он старше генераторов. Сам по себе он ничего не выдаёт."
+en = "A film color grade that is older than image generators. On its own it gives nothing away."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="photo">
+  <svg viewBox="0 0 320 216" role="img" aria-labelledby="ai-sheen-name"><title id="ai-sheen-name">Portrait</title></svg>
+  <i class="spot wax" data-is="waxy skin"></i><i class="spot rim" data-is="movie light"></i><i class="spot true" data-is="real texture"></i>
+  <i class="edge" aria-hidden="true"></i>
+</div>
+<p class="ends"><span>[[По умолчанию|Default]]</span><span>[[Намеренно|On purpose]]</span></p>
+<label class="wipe"><span class="hidden">[[Граница между снимками|Divider between the photos]]</span><input type="range" min="0" max="100" value="50"></label>
+'''
+css = '''
+.photo { --at: 50%; position: relative; overflow: hidden; border-radius: 4px; background: #9aa39c; }
+.photo svg { display: block; width: 100%; height: auto; }
+.spot { position: absolute; width: 9%; height: 12%; }
+.wax { left: 39%; top: 56%; }
+.rim { left: 20%; top: 80%; }
+.true { left: 53%; top: 56%; }
+.edge { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35); }
+.ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.9375rem; font-weight: 600; }
+.wipe input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--ink); }
+'''
+js = '''
+const FACE = "M119 96C117 58 203 58 201 96C202 126 188 158 160 161C132 158 118 126 119 96z", CAP = "M114 84C108 26 212 26 206 84z", FOLD = "M112 72Q160 60 208 72Q214 74 213 82L212 90Q160 78 108 90L107 82Q106 74 112 72z";
+const COAT = "M52 216Q60 176 118 164L160 184L202 164Q260 176 268 216z", NECK = "M138 144V168Q160 186 182 168V144z", id = (name) => "url(#ai-sheen-" + name + ")";
+let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let dots = "", knit = "", hair = "";
+for (let i = 0; i < 150; i++) { const x = 124 + rand() * 72, y = 94 + rand() * 58; dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.4 + rand() * 0.8).toFixed(1) + '" opacity="' + (0.2 + rand() * 0.45).toFixed(2) + '"/>'; }
+for (let y = 34; y < 90; y += 6) for (let x = 108; x < 212; x += 6) knit += "M" + x + " " + y + "l3 4 3-4";
+for (let i = 0; i < 13; i++) hair += "M" + (116 + i * 0.7) + " 86q" + (-10 + rand() * 8).toFixed(1) + " 26 " + (-9 + rand() * 13).toFixed(1) + " " + (42 + rand() * 18).toFixed(1) + "M" + (204 - i * 0.7) + " 86q" + (10 - rand() * 8).toFixed(1) + " 26 " + (9 - rand() * 13).toFixed(1) + " " + (42 + rand() * 18).toFixed(1);
+const eye = (x, iris, size) => '<path d="M' + (x - 10) + ' 109q10-9 20 0-10 7-20 0z" fill="#f4efe8"/><circle cx="' + x + '" cy="108.5" r="' + size + '" fill="' + iris + '"/><circle cx="' + x + '" cy="108.5" r="' + size / 2 + '" fill="#111"/>';
+const real = '<rect width="320" height="216" fill="#aeb7b3"/><path d="M0 118H320V216H0z" fill="#7f8f92"/><path d="M0 128h70M250 134h70M20 146h50M262 152h40" stroke="#95a4a6" stroke-width="2"/><path d="M0 118q50-13 92-4t70 2 158-3v6H0z" fill="#8d9a94"/>'
+  + '<path d="' + hair + '" fill="none" stroke="#8b7d6e" stroke-width="1.6"/><path d="' + NECK + '" fill="#b98468"/><path d="M140 158q20 14 40 0" stroke="#96654d" stroke-width="2" fill="none"/>'
+  + '<path d="' + COAT + '" fill="#c39a45"/><path d="M160 184l-22-16-14 4 26 44M160 184l22-16 14 4-26 44M84 184q8 14 4 32M236 184q-8 14-4 32M206 176l22 36M70 200l16 4M240 202l12-4" stroke="#8f6d2b" stroke-width="2" fill="none"/><path d="M222 190l14 4-3 11-14-4z" fill="#b08a3c" stroke="#8f6d2b" stroke-dasharray="2 2"/>'
+  + '<path d="' + FACE + '" fill="#cf9a7c"/><path d="M160 66C203 64 203 92 201 100C201 128 186 158 160 161C182 140 184 100 172 74z" fill="#b17a5e" opacity="0.45"/><g fill="#d07a62" opacity="0.4"><ellipse cx="136" cy="126" rx="11" ry="7"/><ellipse cx="184" cy="126" rx="11" ry="7"/></g><g fill="#8a4f35" clip-path="' + id("face") + '">' + dots + '</g>'
+  + eye(142, "#5f7a7c", 4) + eye(178, "#5f7a7c", 4) + '<path d="M131 107q11-10 22 1M167 108q11-11 22-1" stroke="#5d3a2a" stroke-width="2" fill="none"/><path d="M130 97q10-6 22-1M168 96q11-5 22 2" stroke="#7a6555" stroke-width="3" fill="none"/>'
+  + '<path d="M157 106q-3 14-7 20 4 6 10 4 7 2 10-4M190 106l8-4M191 110l8 0M190 113l7 4M130 106l-8-4M129 110l-8 0M130 113l-7 4M134 116q8 4 15 1M171 117q8 3 15-1M146 128q-7 6-7 14M174 128q7 6 8 14M138 92q20-4 44 0" stroke="#8a563d" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M146 140q14 5 29-2" stroke="#7d3f35" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M150 144q10 5 21-2" stroke="#b56a5a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  + '<path d="' + CAP + '" fill="#4e6468"/><path d="' + FOLD + '" fill="#5b7377"/><path d="' + knit + '" fill="none" stroke="#35484c" stroke-width="1.3" clip-path="' + id("hat") + '"/><g fill="#8fa3a5"><circle cx="184" cy="54" r="1.6"/><circle cx="172" cy="80" r="1.4"/><circle cx="194" cy="68" r="1.8"/><circle cx="140" cy="48" r="1.5"/></g>'
+  + '<rect width="320" height="216" filter="' + id("grain") + '" opacity="0.22"/>';
+const gloss = '<rect width="320" height="216" fill="' + id("sky") + '"/><g fill="#ffb067" opacity="0.6" filter="' + id("soft") + '"><circle cx="34" cy="70" r="18"/><circle cx="82" cy="44" r="11"/><circle cx="66" cy="122" r="14"/><circle cx="250" cy="52" r="16"/><circle cx="292" cy="110" r="20"/></g>'
+  + '<path d="M116 84C96 116 112 130 98 160C116 158 126 140 124 100zM204 84C224 116 208 130 222 160C204 158 194 140 196 100z" fill="' + id("hair") + '"/><path d="' + NECK + '" fill="#d9855c"/><path d="' + COAT + '" fill="' + id("coat") + '"/><path d="M54 212Q62 178 118 165" stroke="#ff8a3c" stroke-width="5" fill="none" filter="' + id("glow") + '"/><path d="M160 184l-22-16-14 4 26 44" stroke="#b86a00" stroke-width="2" fill="none"/>'
+  + '<path d="' + FACE + '" fill="' + id("skin") + '"/><path d="M120 92C119 126 133 156 158 160" stroke="#ff9a4d" stroke-width="5" fill="none" filter="' + id("glow") + '"/><path d="M200 92C201 126 187 156 162 160" stroke="#35e0ff" stroke-width="5" fill="none" filter="' + id("glow") + '"/><g fill="#fff" filter="' + id("glow") + '"><ellipse cx="136" cy="122" rx="8" ry="4.5" opacity="0.95" transform="rotate(-24 136 122)"/><ellipse cx="184" cy="122" rx="8" ry="4.5" opacity="0.95" transform="rotate(24 184 122)"/><path d="M158 100h4l1 24q-3 4-6 0z" opacity="0.8"/></g>'
+  + eye(142, "#10b5d6", 5.6) + eye(178, "#10b5d6", 5.6) + '<g fill="#fff"><circle cx="144" cy="106" r="1.8"/><circle cx="180" cy="106" r="1.8"/></g><path d="M130 109q12-13 24 0M166 109q12-13 24 0" stroke="#1d0f0a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M130 97q10-7 22-2M168 95q12-5 22 2" stroke="#4a2616" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M152 128q8 5 16 0" stroke="#b9623f" stroke-width="1.6" fill="none"/>'
+  + '<path d="M145 140q8-6 15-2 7-4 15 2-15 13-30 0z" fill="#e2405a"/><path d="M151 143q9 4 18 0" stroke="#ffd3da" stroke-width="2" fill="none" stroke-linecap="round"/><path d="' + CAP + '" fill="' + id("cap") + '"/><path d="' + FOLD + '" fill="#19a3b8"/><path d="M124 62Q132 40 154 38" stroke="#d8fbff" stroke-width="6" fill="none" stroke-linecap="round" filter="' + id("glow") + '"/><path d="M116 76Q138 69 156 69" stroke="#d8fbff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+const stop = (at, color) => '<stop offset="' + at + '" stop-color="' + color + '"/>', svg = demo.querySelector("svg");
+svg.insertAdjacentHTML("beforeend", '<defs><clipPath id="ai-sheen-hat"><path d="' + CAP + '"/><path d="' + FOLD + '"/></clipPath><clipPath id="ai-sheen-face"><path d="' + FACE + '"/></clipPath><clipPath id="ai-sheen-half"><rect class="half" width="160" height="216"/></clipPath>'
+  + '<radialGradient id="ai-sheen-skin" cx="0.4" cy="0.45">' + stop(0, "#ffe0c2") + stop(0.5, "#ffb98a") + stop(1, "#d9713f") + '</radialGradient><linearGradient id="ai-sheen-sky">' + stop(0, "#0b4a5e") + stop(0.55, "#0e8a9c") + stop(1, "#e8742a") + '</linearGradient><linearGradient id="ai-sheen-coat" x2="0" y2="1">' + stop(0, "#ffd23f") + stop(1, "#f08a00") + '</linearGradient><linearGradient id="ai-sheen-cap" x2="1" y2="1">' + stop(0, "#5fe0ee") + stop(0.5, "#12889c") + stop(1, "#07424f") + '</linearGradient><linearGradient id="ai-sheen-hair" x2="0" y2="1">' + stop(0, "#5a2a12") + stop(0.45, "#d98243") + stop(1, "#6b3214") + '</linearGradient>'
+  + '<filter id="ai-sheen-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="ai-sheen-soft"><feGaussianBlur stdDeviation="4"/></filter><filter id="ai-sheen-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></defs><g>' + real + '</g><g clip-path="' + id("half") + '"><g class="gloss">' + gloss + '</g></g>');
+const half = svg.querySelector(".half"), photo = demo.querySelector(".photo"), wipe = demo.querySelector(".wipe input");
+wipe.addEventListener("input", () => { half.setAttribute("width", wipe.value * 3.2); photo.style.setProperty("--at", wipe.value + "%"); });
+return ({ sheen }) => { svg.querySelector(".gloss").setAttribute("opacity", sheen / 100); };
+'''

@@ -6,6 +6,7 @@ sources = [
   "https://vitest.dev/guide/",
   "https://jestjs.io/docs/getting-started",
   "https://martinfowler.com/bliki/UnitTest.html",
+  "https://testing-library.com/docs/guiding-principles",
 ]
 
 [what]
@@ -55,6 +56,10 @@ en = "The share of code that the tests ran. A high number does not mean the impo
 name = "watch"
 ru = "Режим, в котором тесты запускаются сами при каждом сохранении."
 en = "A mode where tests run by themselves on every save."
+
+[tip]
+ru = "Проверяйте результат, а не устройство функции: тогда тест не сломается, когда код перепишут без изменения поведения."
+en = "Test the result, not how the function works inside: then the test survives a rewrite that keeps the behaviour."
 
 [prompt]
 ru = "Напиши unit-тесты для расчёта скидки на Vitest: обычный случай, скидка 0 и 100 процентов, отрицательная цена. Сначала покажи, что тест падает на ошибке, потом исправь функцию."

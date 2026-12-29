@@ -2,7 +2,11 @@ term = "INP"
 level = "base"
 kind = "standard"
 aliases = ["Interaction to Next Paint"]
-sources = ["https://web.dev/articles/inp", "https://web.dev/articles/optimize-inp"]
+sources = [
+  "https://web.dev/articles/inp",
+  "https://web.dev/articles/optimize-inp",
+  "https://web.dev/articles/optimize-long-tasks",
+]
 
 [what]
 ru = "Сколько проходит от нажатия до ответа на экране. Берут самое медленное нажатие за визит, кроме редких выбросов. Хорошо — 200 ms или меньше."
@@ -67,6 +71,30 @@ value = 330
 min = 60
 max = 680
 step = 10
+
+[tip]
+ru = "Нажатое состояние и spinner показывайте сразу, до тяжёлой работы. Ищите виновника на настоящем слабом телефоне, а не только на своём компьютере."
+en = "Show the pressed state and spinner before the heavy work starts. Hunt the culprit on a real low-end phone, not just your computer."
+
+[[practice]]
+ru = "Найдите медленное действие в данных реальных посетителей."
+en = "Find the slow interaction in real visitor data."
+
+[[practice]]
+ru = "Повторите его в DevTools с замедленным CPU."
+en = "Reproduce it in DevTools with CPU throttling."
+
+[[practice]]
+ru = "Покажите отклик до начала тяжёлой работы."
+en = "Show feedback before the heavy work starts."
+
+[[practice]]
+ru = "Разбейте задачи длиннее 50 ms или унесите их в Web Worker."
+en = "Split tasks over 50 ms or move them to a Web Worker."
+
+[[practice]]
+ru = "Замерьте INP ещё раз."
+en = "Measure INP again."
 
 [prompt]
 ru = "После нажатия на фильтр код работает {work} ms, и экран замирает. Уменьши INP до 200 ms: сразу покажи нажатое состояние, а пересчёт списка разбей на части или вынеси в Web Worker."

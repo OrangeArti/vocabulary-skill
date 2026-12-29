@@ -5,6 +5,8 @@ aliases = ["file picker", "dropzone"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file",
   "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop",
+  "https://design-system.service.gov.uk/components/file-upload/",
+  "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
 ]
 
 [what]
@@ -70,6 +72,26 @@ unit = "MB"
 value = 10
 min = 1
 max = 50
+
+[tip]
+ru = "Зону перетаскивания делайте крупной, видимой всегда и заметно меняющейся, когда файл над ней."
+en = "Make the drop zone big, always visible, and clearly different while a file is over it."
+
+[[practice]]
+ru = "Проверьте расширение по списку разрешённых."
+en = "Check the extension against an allow list."
+
+[[practice]]
+ru = "Проверьте на сервере сам файл: заголовку `Content-Type` верить нельзя, его легко подделать."
+en = "Check the file itself on the server: the `Content-Type` header is easy to fake, so do not trust it."
+
+[[practice]]
+ru = "Переименуйте файл в случайное имя, например UUID."
+en = "Rename the file to a random name, such as a UUID."
+
+[[practice]]
+ru = "Ограничьте размер и разрешите загрузку только тем, у кого есть на это право."
+en = "Limit the size and let only authorised users upload."
 
 [prompt]
 ru = 'Добавь загрузку файла: drop zone с пунктирной рамкой и кнопкой выбора, accept="image/*", не больше {max} MB. Для файла покажи имя, размер и progress bar. Если файл слишком большой или загрузка сорвалась, напиши причину и дай кнопку «Ещё раз».'

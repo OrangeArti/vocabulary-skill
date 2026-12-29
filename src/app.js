@@ -55,7 +55,7 @@ function find(query) {
   const phrase = typed.join(" ");
   const scores = new Map(library.map(({ id, names }) => [id, names.includes(phrase) ? 100 : names.some((name) => name.startsWith(phrase)) ? 10 : 0]));
   for (const token of typed) {
-    const hits = library.map(({ id, words }) => [id, Math.max(0, ...words.filter(([word]) => same(token, word)).map(([, weight]) => weight))]);
+    const hits = library.map(({ id, words }) => [id, Math.max(0, ...words.filter(([word]) => same(token, word)).map(([word, weight]) => (word === token ? weight * 1.2 : weight)))]);
     const matched = hits.filter(([, weight]) => weight);
     // Чем реже слово встречается в словаре, тем больше оно значит
     for (const [id, weight] of matched) scores.set(id, scores.get(id) + weight * Math.log(1 + library.length / matched.length));
@@ -73,6 +73,7 @@ const nothing = $(".nothing");
 let level = "all";
 let shownId = "";
 
+let setUpTurn = 0;
 function render() {
   const id = location.hash.slice(1);
   const opened = cards.get(id);
@@ -104,7 +105,19 @@ function render() {
   const grid = $(".cards");
   grid.classList.toggle("single", Boolean(opened));
   grid.replaceChildren(...list);
-  for (const card of list) setUpCard(card);
+  // Первые карточки оживают сразу, остальные по одной: тяжёлый пример не держит всю страницу
+  list.slice(0, 6).forEach(setUpCard);
+  const later = list.slice(6);
+  const turn = ++setUpTurn;
+  const next = () => {
+    if (turn !== setUpTurn) return;
+    grid.toggleAttribute("data-waking", later.length > 0);
+    if (!later.length) return;
+    setUpCard(later.shift());
+    setTimeout(next);
+  };
+  grid.toggleAttribute("data-waking", later.length > 0);
+  setTimeout(next);
 }
 
 addEventListener("hashchange", () => {
@@ -334,18 +347,20 @@ function setUpCard(card) {
   new MutationObserver(place).observe(demo, { subtree: true, childList: true, characterData: true, attributes: true });
   for (const event of ["transitionend", "toggle", "scroll"]) demo.addEventListener(event, place, true);
 
-  const status = $(".say [role=status]", card);
-  $(".say .copy", card).addEventListener("click", async () => {
-    const phrase = $(".say p ." + root.lang, card);
-    try {
-      await navigator.clipboard.writeText(phrase.textContent);
-      say(status, "Скопировано", "Copied");
-    } catch {
-      getSelection().selectAllChildren(phrase);
-      say(status, "Фраза выделена, скопируйте её: ⌘C или Ctrl+C", "The phrase is selected, copy it with ⌘C or Ctrl+C");
-    }
-    setTimeout(() => status.replaceChildren(), 4000);
-  });
+  for (const block of card.querySelectorAll(".say")) {
+    const status = $("[role=status]", block);
+    $(".copy", block).addEventListener("click", async () => {
+      const phrase = $("p ." + root.lang, block);
+      try {
+        await navigator.clipboard.writeText(phrase.textContent);
+        say(status, "Скопировано", "Copied");
+      } catch {
+        getSelection().selectAllChildren(phrase);
+        say(status, "Фраза выделена, скопируйте её: ⌘C или Ctrl+C", "The phrase is selected, copy it with ⌘C or Ctrl+C");
+      }
+      setTimeout(() => status.replaceChildren(), 4000);
+    });
+  }
 }
 
 showLang();

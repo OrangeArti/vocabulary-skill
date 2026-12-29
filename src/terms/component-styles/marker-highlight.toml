@@ -1,0 +1,162 @@
+term = "Marker highlight"
+level = "base"
+kind = "heuristic"
+aliases = ["highlighter effect", "text marker"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-decoration-break",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/text/thick-text-underline",
+]
+
+[what]
+ru = "Цветная полоса под словами, будто по ним провели фломастером. Вытаскивает из текста одну главную фразу."
+en = "A band of color behind words, as if someone ran a felt-tip marker over them. It pulls one key phrase out of the text."
+
+[search]
+ru = ["выделить текст маркером", "жёлтая полоса под словами", "подчеркнуть фломастером", "выделение главной мысли цветом"]
+en = ["highlight text like a marker", "yellow stripe behind words", "highlighter pen effect"]
+
+[[parts]]
+name = "band"
+side = "below"
+ru = "Полоса цвета под буквами. Может закрывать всю строку или только её низ."
+en = "The strip of color behind the letters. It can cover the whole line or just the lower part."
+pro = { ru = "На двух строках задайте `box-decoration-break: clone`: у каждой строки будут свои аккуратные края.", en = "On two lines set `box-decoration-break: clone`, so each line gets neat ends of its own." }
+
+[[parts]]
+name = "rough end"
+side = "below"
+ru = "Скошенный неровный край. По нему видно, что это маркер, а не прямоугольник."
+en = "A slanted, uneven end. It says marker rather than rectangle."
+
+[[options]]
+name = "full height"
+ru = "Полоса на всю строку. Громко, как в учебнике."
+en = "A band as tall as the line. Loud, like in a textbook."
+
+[[options]]
+name = "half height"
+ru = "Только низ букв. Спокойнее, хорошо в крупных заголовках."
+en = "The lower part of the letters only. Calmer, good in large headings."
+
+[[options]]
+name = "slice"
+ru = "Перенос по умолчанию: полоса рвётся, и края есть только в начале и в конце фразы."
+en = "The default on a line break: the band is cut, with ends only at the start and finish of the phrase."
+
+[[options]]
+name = "clone"
+ru = "Каждая строка фразы получает свои края и отступы."
+en = "Every line of the phrase gets its own ends and padding."
+
+[[knobs]]
+id = "height"
+ru = "Высота полосы"
+en = "Band height"
+unit = "%"
+value = 85
+min = 15
+max = 100
+step = 5
+
+[[knobs]]
+id = "ends"
+ru = "Перенос строки"
+en = "Line break"
+choices = ["clone", "slice"]
+
+[tip]
+ru = "Выделяйте одну фразу на абзац. Когда отмечено всё, не отмечено ничего. Текст на полосе оставьте тёмным."
+en = "Highlight one phrase per paragraph. When everything is marked, nothing is. Keep the text on the band dark."
+
+[[practice]]
+ru = "Найдите фразу, которую человек должен унести с собой, даже если остальное пропустит."
+en = "Find the phrase a reader should take away even if they skip the rest."
+
+[[practice]]
+ru = "Оберните её в `<mark>`: он отмечает то, что важно именно здесь. Для предупреждения берите `<strong>`."
+en = "Wrap it in `<mark>`, which means relevant here. For a warning use `<strong>`."
+
+[[practice]]
+ru = "Нарисуйте полосу фоном самого текста, а не отдельным блоком: она перенесётся вместе со словами."
+en = "Draw the band as a background of the text itself, not a separate box, so it wraps with the words."
+
+[[practice]]
+ru = "Проверьте контраст букв с полосой, не только с фоном страницы: нужно 4.5:1."
+en = "Check the contrast of letters against the band, not only the page: it needs 4.5:1."
+
+[prompt]
+ru = "Выдели в каждом абзаце одну ключевую фразу как маркером: тег mark, полоса через linear-gradient в фоне, высота {height}% строки, края слегка скошены, box-decoration-break: {ends}. Текст остаётся тёмным, контраст с полосой не ниже 4.5:1. Больше ничего не выделяй."
+en = "Highlight one key phrase per paragraph as if with a marker: a mark tag, the band as a linear-gradient background, {height}% of the line height, slightly slanted ends, box-decoration-break: {ends}. Keep the text dark, at least 4.5:1 against the band. Highlight nothing else."
+
+[[confused]]
+name = "squiggle underline"
+ru = "Линия под словом. Маркер ложится под сами буквы."
+en = "A line below the word. A marker goes behind the letters."
+
+[[confused]]
+name = "selected"
+ru = "Выбранный пункт меню или списка: это состояние, оно меняется. Маркер ставит автор."
+en = "A chosen item in a menu or list: a state that changes. A highlight is placed by the author."
+
+[[confused]]
+name = "badge"
+ru = "Короткая метка в своей рамке рядом с текстом, а не внутри фразы."
+en = "A short label in its own box next to the text, not inside a sentence."
+
+[demo]
+html = '''
+<div class="desk">
+<div class="page">
+  <p class="title">[[Закваска|Sourdough]]</p>
+  <p class="text"><span class="extra">[[На часы не смотрите. Тесто готово, когда|Ignore the clock. The dough is ready when it has]]</span> <mark>[[выросло вдвое и пружинит под|doubled in size and]] <span class="last" data-is="band">[[пальцем.|springs back.]]</span></mark><i class="end" data-is="rough end"></i></p>
+</div>
+<div class="pens">
+  <button type="button" class="pen" style="--c: #ffe033" aria-pressed="true"><span class="hidden">[[Жёлтый маркер|Yellow marker]]</span></button>
+  <button type="button" class="pen" style="--c: #ffa3c7" aria-pressed="false"><span class="hidden">[[Розовый маркер|Pink marker]]</span></button>
+  <button type="button" class="pen" style="--c: #8ee6b4" aria-pressed="false"><span class="hidden">[[Зелёный маркер|Green marker]]</span></button>
+  <button type="button" class="all" aria-pressed="false"><span class="hidden">[[Выделить|Mark]]</span> [[Всё|All]]</button>
+</div>
+</div>
+'''
+css = '''
+--c: #ffe033; --h: 85%;
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 14px; }
+.page { padding: 14px 16px 20px; border-radius: 4px 12px 12px 4px; border-left: 10px solid #7a1d14; background: #fff; color: #201a17; font-family: Georgia, "Times New Roman", serif; }
+.title { margin-bottom: 6px; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.text { font-size: clamp(1rem, 4.4cqi, 1.375rem); line-height: 1.65; }
+mark, .all-on .extra {
+  padding: 0.08em 0.3em;
+  margin: 0 -0.1em;
+  background: linear-gradient(102deg, #0000 0.14em, color-mix(in srgb, var(--c) 84%, #7a4a00) 0.2em, var(--c) 0.6em, var(--c) calc(100% - 0.7em), color-mix(in srgb, var(--c) 88%, #7a4a00) calc(100% - 0.24em), #0000 calc(100% - 0.16em)) 0 82% / 100% var(--h) no-repeat;
+  color: inherit;
+}
+.clone mark, .clone .extra { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.last { white-space: nowrap; }
+.end { display: inline-block; width: 8px; height: 1.1em; margin-left: -8px; vertical-align: -0.2em; }
+.pens { display: grid; align-content: center; gap: 10px; }
+.pen { width: 44px; height: 44px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); }
+.pen[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.all { min-height: 40px; padding: 0; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.all[aria-pressed="true"] { background: #fff; color: var(--ink); }
+container-type: inline-size;
+'''
+js = '''
+const page = demo.querySelector(".page"), all = demo.querySelector(".all"), pens = [...demo.querySelectorAll(".pen")];
+function stroke() {
+  if (kit.calm.matches) return;
+  const height = getComputedStyle(demo).getPropertyValue("--h");
+  for (const band of demo.querySelectorAll("mark, .all-on .extra")) band.animate({ backgroundSize: ["0% " + height, "100% " + height] }, { duration: 500, easing: "ease-out" });
+}
+for (const pen of pens) pen.addEventListener("click", () => {
+  demo.style.setProperty("--c", pen.style.getPropertyValue("--c"));
+  for (const other of pens) other.ariaPressed = other === pen;
+  stroke();
+});
+all.addEventListener("click", () => {
+  const on = page.classList.toggle("all-on");
+  all.ariaPressed = on;
+  stroke();
+});
+return (knobs) => { demo.style.setProperty("--h", knobs.height + "%"); page.classList.toggle("clone", knobs.ends === "clone"); };
+'''

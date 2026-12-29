@@ -67,6 +67,10 @@ value = 28
 min = 2
 max = 28
 
+[tip]
+ru = "Задайте две-три ступени отступов и берите только их: внутри группы меньше, между группами заметно больше."
+en = "Pick two or three spacing steps and use only those: smaller inside a group, clearly larger between groups."
+
 [prompt]
 ru = "Сгруппируй поля формы отступами: {inner} px между подписью и её полем, {outer} px между соседними полями. Рамки и линии не добавляй."
 en = "Group the form fields with spacing: {inner} px between a label and its field, {outer} px between fields. Do not add borders or lines."

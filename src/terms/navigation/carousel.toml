@@ -73,6 +73,10 @@ value = 32
 min = 0
 max = 64
 
+[tip]
+ru = "Держите не больше 5 слайдов: дальше почти не листают. На телефоне не включайте автопрокрутку."
+en = "Keep it to 5 slides or fewer: people rarely go further. Do not auto-advance on phones."
+
 [prompt]
 ru = "Сделай carousel на scroll-snap: стрелки по бокам, pagination dots снизу, на телефоне листается пальцем. Край следующего слайда виден на {peek} px. Без autoplay. Стрелки и точки доступны с клавиатуры и подписаны."
 en = "Build a carousel with scroll-snap: arrows on the sides, pagination dots below, swipe on phones. Show {peek} px of the next slide. No autoplay. Arrows and dots work from the keyboard and have labels."

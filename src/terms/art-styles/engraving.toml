@@ -1,0 +1,228 @@
+term = "Engraving"
+level = "base"
+kind = "historical"
+aliases = ["engraved illustration", "banknote style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Engraving",
+  "https://en.wikipedia.org/wiki/Hatching",
+  "https://en.wikipedia.org/wiki/Woodcut",
+]
+
+[what]
+ru = "Картинка, где вся тень собрана из вырезанных линий. Так выглядят старые книги, ботанические атласы и банкноты."
+en = "A picture whose shading is made entirely of carved lines. The look of old books, botanical plates and banknotes."
+
+[search]
+ru = ["рисунок как на деньгах", "старинная книжная иллюстрация", "картинка штрихами", "этикетка под старину", "гравюра"]
+en = ["drawing like on banknotes", "old book illustration", "shading with lines", "vintage label drawing", "hatching", "woodcut"]
+
+[[parts]]
+name = "bare paper"
+side = "above"
+ru = "Свет. Его не рисуют, линия просто сходит на нет."
+en = "Light. It is not drawn, the line simply fades away."
+
+[[parts]]
+name = "cross-hatching"
+side = "above"
+ru = "Второй ряд линий поперёк первого, для глубокой тени."
+en = "A second set of lines across the first, for deep shadow."
+pro = { ru = "Скрещивайте линии под заметным углом: почти параллельные дают рябь.", en = "Cross the lines at a clear angle: nearly parallel ones shimmer." }
+
+[[parts]]
+name = "contour line"
+side = "below"
+ru = "Линия огибает форму и показывает объём."
+en = "A line that wraps around the form and shows its volume."
+
+[[options]]
+name = "engraving"
+ru = "Резец по металлу: линии тонкие, чистые, их толщина плавно меняется."
+en = "A cutting tool on metal: thin clean lines whose width changes smoothly."
+
+[[options]]
+name = "woodcut"
+ru = "Резьба по дереву: чёрные пятна и грубые белые выборки. Что вырезано, то не печатается."
+en = "Carving in wood: black shapes and rough white cuts. What is cut away does not print."
+
+[[options]]
+name = "etching"
+ru = "Рисунок иглой, который протравили кислотой. Линия свободнее, как от пера."
+en = "A needle drawing bitten by acid. The line is freer, like a pen."
+
+[[options]]
+name = "tone"
+ru = "Темнее — значит больше линий, толще и ближе друг к другу."
+en = "Darker means more lines, thicker and closer together."
+
+[[options]]
+name = "best for"
+ru = "Этикетки, меню, книги, карты, гербы, упаковка чая и сыра."
+en = "Labels, menus, books, maps, crests, packaging for tea and cheese."
+
+[[knobs]]
+id = "lines"
+ru = "Линий на шляпке"
+en = "Lines on the cap"
+value = 26
+min = 8
+max = 44
+step = 2
+
+[[knobs]]
+id = "technique"
+ru = "Техника"
+en = "Technique"
+choices = ["cross-hatching", "hatching", "woodcut"]
+
+[tip]
+ru = "Ведите линии по форме предмета. Чтобы сделать темнее, добавьте линий или утолщите их. Серой заливки в гравюре нет."
+en = "Run the lines around the form. To go darker, add lines or make them thicker. An engraving has no gray fill."
+
+[[practice]]
+ru = "Поставьте один источник света и отметьте, где будет чистая бумага."
+en = "Set one light source and mark where the bare paper will stay."
+
+[[practice]]
+ru = "Проведите линии вокруг формы, как обручи на бочке."
+en = "Run lines around the form, like hoops on a barrel."
+
+[[practice]]
+ru = "Утолщайте линию в тени и сводите её на нет на свету."
+en = "Thicken each line in shadow and let it fade in the light."
+
+[[practice]]
+ru = "Добавьте встречный ряд линий только в самой глубокой тени."
+en = "Add a crossing set only in the deepest shadow."
+
+[[practice]]
+ru = "Оставьте фон пустым, без рамок с вензелями и «Est. 1890»."
+en = "Keep the background empty, with no ornate frame and no “Est. 1890”."
+
+[prompt]
+ru = "Нарисуй гриб на canvas в стиле engraving: линии огибают форму, их толщина зависит от тени, {lines} линий на шляпке, техника {technique}. Один цвет, почти чёрный на кремовой бумаге, без серых заливок. На свету линии исчезают. Перерисовывай под размер экрана."
+en = "Draw a mushroom on canvas as an engraving: lines wrap around the form, their width follows the shadow, {lines} lines on the cap, technique {technique}. One near-black color on cream paper, no gray fills. Lines vanish in the light. Redraw for each screen size."
+
+[image]
+ru = "Гравюра на меди: гриб рыжик, чёрная краска на кремовой бумаге, линии огибают шляпку и ножку, их толщина плавно меняется, встречная штриховка только в глубокой тени, свет слева сверху — чистая бумага, пустой фон, лист ботанического атласа."
+en = "Copperplate engraving of a saffron milk cap mushroom, black ink on cream paper, contour lines wrap the cap and stem and swell in shadow, cross-hatching only in the deepest shade, light from upper left left as bare paper, blank background, botanical plate."
+
+[[confused]]
+name = "line art"
+ru = "Там линия обводит предмет. Здесь линии лепят тень и объём."
+en = "There a line outlines the object. Here lines build shade and volume."
+
+[[confused]]
+name = "halftone"
+ru = "Тон передают точки, а не линии."
+en = "Tone is made of dots, not lines."
+
+[[confused]]
+name = "ukiyo-e"
+ru = "Японская цветная печать с деревянных досок: ровный цвет и гибкий контур."
+en = "Japanese color prints from wood blocks: flat color and a supple outline."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <canvas width="800" height="480" role="img" aria-label="Mushroom, engraving"></canvas>
+  <i class="lit" data-is="bare paper"></i><i class="deep" data-is="cross-hatching"></i><i class="wrap" data-is="contour line"></i>
+  <p class="name">[[Рыжик|Saffron milk cap]] <em lang="la">Lactarius deliciosus</em></p>
+</div>
+<button type="button" class="btn">[[Свет справа|Light from right]]</button>
+'''
+css = '''
+.sheet { position: relative; max-width: 440px; margin: 0 auto; padding-bottom: 8px; background: #f4ebd6; color: #221b16; box-shadow: 0 2px 10px rgb(22 32 58 / 0.25); }
+canvas { display: block; width: 100%; }
+i { position: absolute; }
+.lit { left: 41%; top: 20%; width: 9%; height: 8%; }
+.deep { left: 74%; top: 31%; width: 9%; height: 8%; }
+.wrap { left: 18%; top: 44%; width: 5%; height: 10%; }
+.flip .lit { left: 68%; }
+.flip .deep { left: 35%; }
+.name { padding: 0 12px; font: 600 1rem/1.3 Georgia, "Times New Roman", serif; text-align: right; }
+.name em { display: block; font-weight: 400; font-size: 0.875rem; }
+.btn { display: block; margin: 12px 0 0 auto; }
+@media (min-width: 720px) { .btn { margin-right: auto; } }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), pen = canvas.getContext("2d"), button = demo.querySelector("button");
+const PAPER = "#f4ebd6", INK = "#221b16";
+let side = -1, set = { lines: 26, technique: "cross-hatching" };
+const noise = (n) => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v); };
+// Линия, толщина которой в каждой точке зависит от тени. point(t) → [x, y, тень 0–1]
+function carve(point, width, from = 0, seed = 1) {
+  const wood = set.technique === "woodcut", steps = 72, up = [], down = [];
+  const flush = () => {
+    if (up.length > 1) { pen.beginPath(); for (const [x, y] of [...up, ...down.reverse()]) pen.lineTo(x, y); pen.fill(); }
+    up.length = down.length = 0;
+  };
+  for (let step = 0; step <= steps; step++) {
+    const [x, y, tone] = point(step / steps), [x2, y2] = point(step / steps + 0.002);
+    let dark = Math.max(0, (tone - from) / (1 - from));
+    if (wood) dark = dark < 0.3 ? 0 : 0.75 + dark * 0.35 + (noise(step + seed * 13) - 0.5) * 0.2;
+    if (dark < 0.07) { flush(); continue; }
+    const length = Math.hypot(x2 - x, y2 - y) || 1, half = Math.min(1, dark) * width / 2;
+    const dx = -(y2 - y) / length * half, dy = (x2 - x) / length * half;
+    up.push([x + dx, y + dy]); down.push([x - dx, y - dy]);
+  }
+  flush();
+}
+function shade(x, y, z) {
+  const light = (x * side * 0.62 + y * -0.62 + z * 0.48);
+  return Math.min(1, Math.max(0, 0.95 - Math.max(0, light) * 1.12));
+}
+const outline = (path, width) => { pen.fillStyle = PAPER; pen.fill(path); pen.strokeStyle = INK; pen.lineWidth = width; pen.stroke(path); pen.fillStyle = INK; };
+function mushroom(cx, cy, k, lean) {
+  const wood = set.technique === "woodcut", R = 200 * k, tall = 150 * k, flat = 40 * k, foot = 190 * k, count = Math.max(5, Math.round(set.lines * (wood ? 0.6 : 1) * (0.4 + 0.6 * k)));
+  const edge = wood ? 5 : 2.4;
+  // Пластинки снизу
+  const under = new Path2D(); under.ellipse(cx, cy, R, flat, 0, 0, 7); outline(under, edge);
+  const gills = Math.round(count * 3.2);
+  for (let index = 0; index < gills; index++) {
+    const angle = index / gills * Math.PI * 2 + 0.03, ox = Math.cos(angle), oy = Math.sin(angle);
+    carve((t) => [cx + ox * R * (0.2 + 0.78 * t), cy + oy * flat * (0.2 + 0.78 * t), 1 - t * 0.62 - ox * side * 0.2], R * 5.2 / gills, 0, index);
+  }
+  // Ножка
+  const wide = (t) => (44 - 12 * Math.sin(t * 2.6) + t * 14) * k, stem = new Path2D(), steps = [...Array(21).keys()].map((n) => n / 20);
+  for (const t of steps) stem.lineTo(cx + lean * t * t - wide(t), cy + t * foot);
+  for (const t of [...steps].reverse()) stem.lineTo(cx + lean * t * t + wide(t), cy + t * foot);
+  stem.closePath(); outline(stem, edge);
+  const rings = Math.round(count * 1.1), gap = foot / rings;
+  for (let ring = 0; ring < rings; ring++) {
+    const at = ring / rings;
+    carve((t) => { const a = (t - 0.5) * Math.PI, s = Math.sin(a); return [cx + lean * at * at + s * wide(at), cy + at * foot + gap * 0.6 + (1 - Math.cos(a)) * 9 * k, Math.min(1, shade(s, 0.15, Math.cos(a)) + Math.max(0, 0.75 - at * 3.2))]; }, gap * 0.8, 0.12, ring);
+  }
+  // Шляпка
+  const cap = new Path2D(); cap.ellipse(cx, cy, R, tall, 0, Math.PI, 0); cap.ellipse(cx, cy, R, flat, 0, 0, Math.PI, true); outline(cap, edge);
+  pen.save(); pen.clip(cap);
+  const step = Math.PI / 2 / count;
+  for (let index = 0; index < count; index++) {
+    const f = (index + 0.5) * step, cos = Math.cos(f), sin = Math.sin(f);
+    carve((t) => { const a = (t - 0.5) * Math.PI; return [cx + Math.sin(a) * cos * R, cy - sin * tall - Math.cos(a) * cos * flat, shade(Math.sin(a) * cos, -sin, Math.cos(a) * cos)]; }, tall * step * 1.02 * (0.55 + 0.45 * cos), 0.1, index);
+  }
+  if (set.technique === "cross-hatching") for (let index = 1; index < count * 1.6; index++) {
+    const a = (index / (count * 1.6) - 0.5) * Math.PI;
+    carve((t) => { const f = t * 1.45, cos = Math.cos(f); return [cx + Math.sin(a + t * 0.35) * cos * R, cy - Math.sin(f) * tall - Math.cos(a + t * 0.35) * cos * flat, shade(Math.sin(a) * cos, -Math.sin(f), Math.cos(a) * cos)]; }, tall * step * 0.62, 0.5, index);
+  }
+  pen.restore();
+}
+function draw() {
+  pen.fillStyle = PAPER; pen.fillRect(0, 0, 800, 480);
+  pen.fillStyle = INK;
+  const wood = set.technique === "woodcut", rows = wood ? 5 : 9;
+  for (let row = 0; row < rows; row++) { const y = 398 + row * 70 / rows, half = 330 - row * 24; carve((t) => [400 - side * 60 + (t - 0.5) * 2 * half, y + Math.sin(t * 9 + row) * 3, Math.sin(t * Math.PI) * (0.75 + 0.25 * Math.sin(t * 31 + row * 2))], wood ? 9 : 4, 0.15, row); }
+  mushroom(170, 292, 0.52, -14);
+  mushroom(470, 212, 1.04, 18);
+  for (let blade = 0; blade < 46; blade++) { const x = 60 + noise(blade) * 640, y = 410 + noise(blade + 50) * 36, high = 26 + noise(blade + 9) * 40, bend = (noise(blade + 4) - 0.5) * 50; carve((t) => [x + bend * t * t, y - high * t, 1 - t], wood ? 9 : 5, 0, blade); }
+}
+button.addEventListener("click", () => {
+  side = -side;
+  demo.querySelector(".sheet").classList.toggle("flip", side > 0);
+  if (side < 0) kit.say(button, "Свет справа", "Light from right");
+  else kit.say(button, "Свет слева", "Light from left");
+  draw();
+});
+return (knobs) => { set = { lines: +knobs.lines, technique: knobs.technique }; draw(); };
+'''

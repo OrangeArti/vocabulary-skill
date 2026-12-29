@@ -40,6 +40,10 @@ name = "selective hydration"
 ru = "В React страница может оживать частями: сначала то, что готово или что человек нажал."
 en = "In React the page can come to life in parts: first what is ready or what the person clicked."
 
+[tip]
+ru = "То, что известно только браузеру, например тему из `localStorage`, подставляйте в `useEffect`, уже после первого рендера."
+en = "Fill in browser-only values, such as a theme from `localStorage`, inside `useEffect`, after the first render."
+
 [prompt]
 ru = "В консоли ошибка hydration mismatch. Найди, что на сервере и в браузере рендерится по-разному: дата, случайное число или проверка `window`. Сделай первый рендер одинаковым, а браузерное значение подставляй уже после hydration."
 en = "The console shows a hydration mismatch. Find what renders differently on the server and in the browser: a date, a random number or a `window` check. Make the first render identical and set the browser value after hydration."

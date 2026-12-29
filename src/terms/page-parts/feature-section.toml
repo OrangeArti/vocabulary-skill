@@ -5,6 +5,7 @@ aliases = ["features", "feature grid", "benefits section"]
 sources = [
   "https://getbootstrap.com/docs/5.3/examples/features/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
+  "https://www.nngroup.com/articles/how-users-read-on-the-web/",
 ]
 
 [what]
@@ -65,6 +66,10 @@ unit = "px"
 value = 8
 min = 2
 max = 24
+
+[tip]
+ru = "Пишите заголовки карточек о пользе и проверьте, что суть понятна, если пробежать глазами только по ним."
+en = "Write card titles about the benefit, and check that skimming the titles alone tells the story."
 
 [prompt]
 ru = "Сделай feature section, раскладка {layout}, промежуток {gap} px: заголовок и три пункта, у каждого иконка, название и одна строка о пользе для человека. На телефоне одна колонка."

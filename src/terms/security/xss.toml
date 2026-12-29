@@ -5,6 +5,7 @@ aliases = ["cross-site scripting"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
   "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
 ]
 
 [what]
@@ -42,8 +43,28 @@ en = "A property that inserts a string as text. `innerHTML` inserts it as HTML m
 
 [[options]]
 name = "CSP"
-ru = "Content Security Policy: список того, что странице можно загружать и запускать. Запасная защита, а не единственная."
-en = "Content Security Policy: a list of what the page may load and run. A backup defense, not the only one."
+ru = "Content Security Policy: правила, что странице можно запускать. Надёжнее строгая: скрипт работает только с верным nonce или hash. Это вторая линия, а не единственная."
+en = "Content Security Policy: rules for what the page may run. A strict one is safer: a script runs only with the right nonce or hash. A second line of defense, not the only one."
+
+[tip]
+ru = "CSP включайте сначала в режиме `Content-Security-Policy-Report-Only`: увидите, что сломается, и только потом начнёте блокировать."
+en = "Roll out CSP as `Content-Security-Policy-Report-Only` first: see what would break, then start blocking."
+
+[[practice]]
+ru = "Включите CSP в режиме Report-Only."
+en = "Turn on CSP in Report-Only mode."
+
+[[practice]]
+ru = "Соберите сообщения о нарушениях."
+en = "Collect the violation reports."
+
+[[practice]]
+ru = "Исправьте свои скрипты: добавьте им nonce или hash."
+en = "Fix your own scripts by giving them a nonce or hash."
+
+[[practice]]
+ru = "Переключите политику на блокировку."
+en = "Switch the policy to enforcing."
 
 [prompt]
 ru = "Проверь все места, где показываем текст пользователей, на XSS. Выводи его как текст, без innerHTML. Там, где разрешено форматирование, пропускай через DOMPurify. Добавь Content Security Policy."

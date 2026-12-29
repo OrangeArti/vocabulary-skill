@@ -5,6 +5,7 @@ aliases = ["cron job", "scheduled task"]
 sources = [
   "https://man7.org/linux/man-pages/man5/crontab.5.html",
   "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html",
+  "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
 ]
 
 [what]
@@ -64,6 +65,10 @@ en = "A list: the 1st and the 15th, for example."
 name = "time zone"
 ru = "Время берётся с сервера. Часто это UTC, а не ваш город, поэтому уточняйте."
 en = "The time comes from the server. It is often UTC and not your city, so check."
+
+[tip]
+ru = "Не ставьте задачу ровно на начало часа без нужды: возьмите, скажем, `17` минут. Например, GitHub Actions в начале часа задерживает запуски."
+en = "Avoid the top of the hour unless you need it: pick minute `17`, say. GitHub Actions, for one, delays scheduled runs at the start of the hour."
 
 [prompt]
 ru = "Запускай отправку отчёта по cron: `0 9 * * 1-5`, часовой пояс Europe/Berlin. Если прошлый запуск ещё не закончился, новый не начинай. Об ошибке пиши в лог и присылай уведомление."

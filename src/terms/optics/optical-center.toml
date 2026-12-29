@@ -51,6 +51,10 @@ value = 8
 min = 0
 max = 16
 
+[tip]
+ru = "Поправьте сдвиг внутри самой иконки, а не в каждой кнопке: тогда он одинаковый везде и не теряется."
+en = "Fix the offset inside the icon file, not in each button: then it is the same everywhere and never gets lost."
+
 [prompt]
 ru = "Иконка play в круглой кнопке кажется сдвинутой влево. Сдвинь треугольник вправо на {shift} px, чтобы его центр тяжести совпал с центром круга. Саму кнопку не двигай."
 en = "The play icon in the round button looks shifted to the left. Move the triangle right by {shift} px so its center of mass matches the center of the circle. Do not move the button itself."

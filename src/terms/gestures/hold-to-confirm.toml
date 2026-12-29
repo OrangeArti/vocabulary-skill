@@ -1,0 +1,205 @@
+term = "Hold to confirm"
+level = "base"
+kind = "heuristic"
+aliases = ["hold to delete", "press and hold"]
+sources = [
+  "https://emilkowal.ski/ui/building-a-hold-to-delete-component",
+  "https://emilkowal.ski/ui/great-animations",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html",
+]
+
+[what]
+ru = "Кнопку нужно держать, пока она не заполнится, и только тогда действие сработает. Отпустили раньше — ничего не случилось."
+en = "You hold the button until it fills up, and only then does the action run. Let go early and nothing happens."
+
+[search]
+ru = ["удерживать кнопку для удаления", "кнопка заполняется пока держишь", "защита от случайного нажатия", "долгое нажатие для подтверждения"]
+en = ["hold button to delete", "button fills while pressed", "prevent accidental tap"]
+
+[[parts]]
+name = "button"
+side = "below"
+ru = "Кнопка, которую держат. На ней прямо написано, что делать."
+en = "The button you hold. Its label says exactly what to do."
+pro = { ru = "В момент нажатия чуть сожмите её, до 97%: сразу ясно, что нажатие принято.", en = "Shrink it slightly on press, to 97%, so it is clear at once that the press landed." }
+
+[[parts]]
+name = "fill"
+side = "below"
+ru = "Заливка. Растёт слева направо и показывает, сколько ещё держать."
+en = "The fill. It grows from left to right and shows how much longer to hold."
+pro = { ru = "Заполняйте линейно, без ускорения: это счётчик времени, он должен идти ровно.", en = "Fill it at a linear pace: it is a timer and should run evenly." }
+
+[[options]]
+name = "2000 ms"
+ru = "Пример для удаления: успеваешь передумать."
+en = "An example for deletion: long enough to change your mind."
+
+[[options]]
+name = "linear"
+ru = "Заполнение идёт с одной скоростью."
+en = "The fill moves at one steady speed."
+
+[[options]]
+name = "ease-out"
+ru = "Откат после отпускания: быстрый, за 200 ms."
+en = "The way back after release: quick, 200 ms."
+
+[[options]]
+name = "clip-path"
+ru = "Удобный способ сделать заливку: второй слой с надписью другого цвета открывают через `inset()`."
+en = "A handy way to build the fill: a second layer with the label in another color is uncovered with `inset()`."
+
+[[knobs]]
+id = "hold"
+ru = "Сколько держать"
+en = "Hold time"
+unit = "ms"
+value = 2000
+min = 300
+max = 4000
+step = 100
+
+[[knobs]]
+id = "back"
+ru = "Откат"
+en = "Rewind"
+unit = "ms"
+value = 200
+min = 0
+max = 1000
+step = 50
+good = [100, 300]
+
+[tip]
+ru = "Заполняйте медленно и ровно, около 2 s, а откатывайте быстро, за 200 ms. На короткое нажатие ответьте подсказкой."
+en = "Fill slowly and evenly, about 2 s, but rewind fast, in 200 ms. Answer a short tap with a hint."
+
+[[practice]]
+ru = "Напишите на кнопке, что её держат: «Удерживайте, чтобы удалить»."
+en = "Say on the button that it must be held: “Hold to delete”."
+
+[[practice]]
+ru = "Заполняйте линейно всё время удержания и чуть сожмите кнопку при нажатии."
+en = "Fill at a linear pace for the whole hold and shrink the button slightly on press."
+
+[[practice]]
+ru = "Отпустили раньше — быстро откатите заливку и не выполняйте действие."
+en = "If released early, rewind the fill quickly and do nothing."
+
+[[practice]]
+ru = "Поддержите клавиатуру: удержание Space или Enter работает так же."
+en = "Support the keyboard: holding Space or Enter works the same way."
+
+[[practice]]
+ru = "Дайте отменить результат или другой способ подтвердить: держать кнопку могут не все."
+en = "Offer undo or another way to confirm: not everyone can hold a button down."
+
+[prompt]
+ru = "Сделай удаление через hold to confirm: кнопка заполняется слева направо за {hold} ms линейно, через clip-path, и только потом удаляет. Отпустили раньше — откат за {back} ms с ease-out. Space и Enter работают так же, короткое нажатие показывает подсказку. После удаления предложи «Вернуть»."
+en = "Make deletion hold to confirm: the button fills from left to right in {hold} ms, linear, using clip-path, and only then deletes. Released early, it rewinds in {back} ms with ease-out. Space and Enter work the same way, a short tap shows a hint. Offer “Undo” after deletion."
+
+[[confused]]
+name = "alert dialog"
+ru = "Спрашивает «Вы уверены?» в отдельном окне. Здесь подтверждение прямо в кнопке."
+en = "Asks “Are you sure?” in a separate window. Here the confirmation is inside the button."
+
+[[confused]]
+name = "long press"
+ru = "Долгое нажатие открывает меню или выделяет. Обычно без заливки и не ради защиты от ошибки."
+en = "Opens a menu or selects something. Usually there is no fill, and preventing mistakes is not the goal."
+
+[[confused]]
+name = "progress bar"
+ru = "Показывает ход работы программы. Здесь заполнением управляет палец."
+en = "Shows how far the program has got. Here the finger drives the fill."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="file"><span class="pic"></span><div class="about"><b>[[Отчёт.pdf|Report.pdf]]</b><span role="status">[[Файл на месте|The file is here]]</span></div><button type="button" class="undo">[[Вернуть|Undo]]</button></div>
+  <button type="button" class="hold" data-is="button">
+    <span class="label">[[Держите: удалить|Hold to delete]]</span>
+    <span class="over" aria-hidden="true">[[Держите: удалить|Hold to delete]]</span>
+    <span class="start" data-is="fill"></span>
+  </button>
+</div>
+'''
+css = '''
+.panel { max-width: 300px; margin: 0 auto; gap: 14px; }
+.file { display: flex; align-items: center; gap: 12px; }
+.about { display: grid; flex: 1; line-height: 1.35; }
+.file .pic { flex: none; width: 36px; height: 44px; }
+.gone b { text-decoration: line-through; }
+.gone .pic { opacity: 0.4; }
+.hold { position: relative; min-height: 52px; padding: 0; border: 2px solid #a8271c; border-radius: 10px; overflow: hidden; background: #fff; color: #a8271c; font-weight: 700; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: scale 0.15s ease-out; }
+.hold.down { scale: 0.97; }
+.over { position: absolute; inset: 0; display: grid; place-items: center; background: #a8271c; color: #fff; clip-path: inset(0 100% 0 0); }
+.start { position: absolute; inset: 0 auto 0 0; width: 14px; background: #a8271c; }
+.undo { display: none; min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--visual); font-weight: 700; text-decoration: underline; }
+.gone .undo { display: block; }
+@media (prefers-reduced-motion: reduce) { .hold { transition: none; } .hold.down { scale: none; } }
+'''
+js = '''
+const panel = demo.querySelector(".panel");
+const button = demo.querySelector(".hold");
+const over = demo.querySelector(".over");
+const status = demo.querySelector("[role=status]");
+let set, filling = null;
+
+const clip = (part) => "inset(0 " + (1 - part) * 100 + "% 0 0)";
+const clear = () => { for (const running of over.getAnimations()) running.cancel(); };
+// Доля заполнения прямо сейчас, в том числе посреди отката
+const filled = () => 1 - (parseFloat(getComputedStyle(over).clipPath.split(" ")[1]) || 0) / 100;
+const finish = () => {
+  filling = null;
+  button.classList.remove("down");
+  over.style.clipPath = clip(1);
+  panel.classList.add("gone");
+  kit.say(status, "Удалено", "Deleted");
+};
+const press = () => {
+  if (filling || panel.classList.contains("gone")) return;
+  const from = filled();
+  clear();
+  button.classList.add("down");
+  kit.say(status, "Держите…", "Keep holding…");
+  const easing = kit.calm.matches ? "steps(4)" : "linear";
+  filling = over.animate({ clipPath: [clip(from), clip(1)] }, { duration: set.hold * (1 - from), easing });
+  filling.onfinish = finish;
+};
+const release = () => {
+  if (!filling) return;
+  const from = filled();
+  filling.onfinish = null;
+  filling = null;
+  clear();
+  button.classList.remove("down");
+  kit.say(status, "Рано отпустили", "Released too early");
+  if (!kit.calm.matches) over.animate({ clipPath: [clip(from), clip(0)] }, { duration: set.back, easing: "ease-out" });
+};
+
+button.addEventListener("pointerdown", (event) => {
+  if (event.button) return;
+  button.setPointerCapture(event.pointerId);
+  press();
+});
+for (const type of ["pointerup", "pointercancel", "blur"]) button.addEventListener(type, release);
+button.addEventListener("contextmenu", (event) => event.preventDefault());
+const isKey = (event) => event.key === " " || event.key === "Enter";
+button.addEventListener("keydown", (event) => isKey(event) && !event.repeat && press());
+button.addEventListener("keyup", (event) => isKey(event) && release());
+button.addEventListener("click", () => {
+  if (!panel.classList.contains("gone")) kit.say(status, "Держите дольше", "Hold it longer");
+});
+demo.querySelector(".undo").addEventListener("click", () => {
+  release();
+  clear();
+  over.style.clipPath = clip(0);
+  panel.classList.remove("gone");
+  kit.say(status, "Файл вернулся", "The file is back");
+  button.focus();
+});
+return (knobs) => { set = knobs; };
+'''

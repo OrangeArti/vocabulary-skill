@@ -30,6 +30,7 @@ en = "An icon with the same meaning. It helps people who cannot tell the colors 
 name = "message"
 ru = "Слова, которые говорят то же самое. Один цвет без текста может быть непонятен."
 en = "Words that say the same thing. Color alone may not be understood."
+pro = { ru = "Пишите, что случилось и что делать дальше: «Карта отклонена. Проверьте срок действия», а не просто «Ошибка».", en = "Say what happened and what to do next: \"Card declined. Check the expiry date\", not just \"Error\"." }
 
 [[options]]
 name = "success"
@@ -55,6 +56,10 @@ en = "A neutral hint. Usually blue."
 name = "--color-danger"
 ru = "Имя по роли. В тёмной теме оттенок другой, а имя то же."
 en = "A name by role. The dark theme changes the shade but keeps the name."
+
+[tip]
+ru = "Переведите экран в оттенки серого: если ошибка и успех стали неразличимы, не хватает значка или слов."
+en = "Switch the screen to grayscale: if error and success now look the same, an icon or words are missing."
 
 [prompt]
 ru = "Заведи semantic colors: success, warning, danger, info. У каждого фон, текст и рамка. Везде рядом с цветом ставь значок и текст, чтобы смысл был понятен без цвета."

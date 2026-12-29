@@ -1,15 +1,19 @@
 term = "Memphis"
 level = "advanced"
-kind = "trend"
+kind = "historical"
 aliases = ["Memphis design"]
-sources = ["https://en.wikipedia.org/wiki/Memphis_Group"]
+sources = [
+  "https://en.wikipedia.org/wiki/Memphis_Group",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
 
 [what]
 ru = "Весёлый стиль 1980-х: рассыпанные фигуры, волнистые линии, точки и полоски в кричащих цветах."
 en = "A playful 1980s style: scattered shapes, wavy lines, dots and stripes in loud colors."
 
 [search]
-ru = ["фигуры и загогулины на фоне", "стиль 80-х с треугольниками", "яркий фон с зигзагами и точками"]
+ru = ["фигуры и загогулины на фоне", "стиль 80-х с треугольниками", "яркий фон с зигзагами и точками", "мемфис"]
 en = ["80s shapes and squiggles", "triangles, dots and zigzags background", "Saved by the Bell style"]
 
 [[parts]]
@@ -60,9 +64,29 @@ value = 10
 min = 3
 max = 16
 
+[tip]
+ru = "Если фигуры двигаются сами дольше 5 секунд, добавьте паузу, а при `prefers-reduced-motion` оставьте их на месте."
+en = "If shapes move on their own for over 5 seconds, add a pause, and keep them still under `prefers-reduced-motion`."
+
+[[practice]]
+ru = "Ограничьтесь 3–4 цветами и чёрным."
+en = "Limit yourself to 3–4 colors plus black."
+
+[[practice]]
+ru = "Чередуйте крупные фигуры с мелкими и оставляйте между ними воздух."
+en = "Alternate large and small shapes and leave air between them."
+
+[[practice]]
+ru = "Свяжите фигуры с темой: нота, лист, мяч. Случайный набор похож на обои из шаблона."
+en = "Tie shapes to the subject: a note, a leaf, a ball. A random set looks like template wallpaper."
+
 [prompt]
 ru = "Нарисуй фон для афиши в стиле Memphis: {count} фигур вразброс — squiggle, треугольники, полукруги и один dot pattern. Цвета: розовый, бирюзовый, жёлтый и чёрный. Под текстом оставь ровную белую плашку. Всё в SVG."
 en = "Draw a poster background in a Memphis style: {count} scattered shapes, with squiggles, triangles, half circles and one dot pattern. Colors: pink, turquoise, yellow and black. Leave a plain white block under the text. All in SVG."
+
+[image]
+ru = "Узор в духе дизайна 1980-х: короткие волнистые линии, треугольники, полукруги и чёрно-белые точки вразброс на розовом фоне, бирюзовый и жёлтый, плоские заливки с чёрным контуром, фигуры не касаются друг друга."
+en = "A pattern in the spirit of 1980s design: short squiggles, triangles, half circles and black-and-white dots scattered on pink, with teal and yellow, flat fills with black outlines, shapes not touching."
 
 [[confused]]
 name = "Corporate Memphis"
@@ -73,6 +97,11 @@ en = "Flat long-armed people from tech company ads. Little more than the name in
 name = "maximalism"
 ru = "Любое изобилие. Memphis узнаётся по фигурам и узорам 1980-х."
 en = "Any kind of abundance. Memphis is known for its 1980s shapes and patterns."
+
+[[confused]]
+name = "pop art"
+ru = "Искусство 1960-х: комиксы, товары, крупные точки. Memphis рисует отвлечённые фигуры."
+en = "Art of the 1960s: comics, goods, big dots. Memphis draws abstract shapes."
 
 [demo]
 plate = "plain"

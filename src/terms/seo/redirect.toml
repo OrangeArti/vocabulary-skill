@@ -1,0 +1,177 @@
+term = "Redirect"
+level = "base"
+kind = "standard"
+aliases = ["301", "302", "URL forwarding"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+  "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+  "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+]
+
+[what]
+ru = "Сервер пересылает посетителя со старого адреса на новый. Код ответа говорит, навсегда это или на время."
+en = "The server sends a visitor from an old address to a new one. The response code says whether it is for good or for a while."
+
+[search]
+ru = ["переадресация", "перенести страницу на другой адрес", "старая ссылка не открывается", "слишком много переадресаций"]
+en = ["send old link to new page", "page moved to another address", "too many redirects"]
+
+[[parts]]
+name = "old address"
+side = "above"
+ru = "Адрес, который остался в закладках, письмах и на чужих сайтах."
+en = "The address that lives on in bookmarks, emails and other sites."
+
+[[parts]]
+name = "status code"
+side = "above"
+ru = "Код ответа: переехали навсегда (301, 308) или на время (302, 307)."
+en = "The response code: moved for good (301, 308) or for a while (302, 307)."
+
+[[parts]]
+name = "new address"
+side = "above"
+ru = "Страница, которую человек увидит в конце."
+en = "The page the person sees in the end."
+
+[[options]]
+name = "301, 308"
+ru = "Навсегда. Поисковик начинает считать главным новый адрес. 308 не меняет метод запроса."
+en = "For good. A search engine starts treating the new address as the main one. 308 keeps the request method."
+
+[[options]]
+name = "302, 307"
+ru = "На время: ремонт, акция. Старый адрес остаётся главным. 307 не меняет метод запроса."
+en = "For a while: repairs, a campaign. The old address stays the main one. 307 keeps the request method."
+
+[[options]]
+name = "redirect chain"
+ru = "Один адрес ведёт на второй, второй на третий. Каждый переход добавляет ожидание."
+en = "One address leads to a second, the second to a third. Every hop adds waiting."
+
+[[options]]
+name = "redirect loop"
+ru = "Адреса ведут друг на друга по кругу. Браузер сдаётся и показывает ошибку."
+en = "Addresses point at each other in a circle. The browser gives up and shows an error."
+
+[[knobs]]
+id = "hops"
+ru = "Переходов"
+en = "Hops"
+value = 1
+min = 1
+max = 5
+good = [1, 3]
+
+[[knobs]]
+id = "code"
+ru = "Код"
+en = "Code"
+choices = ["301", "302"]
+
+[tip]
+ru = "Ведите каждый старый адрес сразу на его новую страницу, не на главную, и держите переадресацию хотя бы год."
+en = "Point each old address straight at its own new page, not at the home page, and keep the redirect for at least a year."
+
+[[practice]]
+ru = "Составьте таблицу: старый адрес, новый адрес, код."
+en = "Make a table: old address, new address, code."
+
+[[practice]]
+ru = "Сверните цепочки: каждый старый адрес должен вести сразу в конец."
+en = "Flatten chains: every old address should lead straight to the end."
+
+[[practice]]
+ru = "Замените старые ссылки внутри своего сайта, чтобы он не гонял людей через переадресацию."
+en = "Update the old links inside your own site so it does not send people through redirects."
+
+[[practice]]
+ru = "Откройте каждый старый адрес после запуска и проверьте, куда он привёл."
+en = "Open every old address after launch and check where it lands."
+
+[prompt]
+ru = "Мы меняем адреса страниц. Настрой редиректы с кодом {code} по таблице «старый адрес → новый». Переходов от старого адреса до нового: {hops}. Без колец, параметры в адресе сохраняй. Внутренние ссылки сразу поменяй на новые. Добавь тест, который открывает каждый старый адрес."
+en = "We are changing page addresses. Set up {code} redirects from the table “old address → new address”. Hops from old to new: {hops}. No loops, keep query parameters. Update internal links to the new addresses. Add a test that opens every old address."
+
+[[confused]]
+name = "canonical URL"
+ru = "Подсказка для поисковика. Посетитель остаётся на том же адресе."
+en = "A hint for search engines. The visitor stays at the same address."
+
+[[confused]]
+name = "reverse proxy"
+ru = "Сервер сам берёт ответ в другом месте, адрес в браузере не меняется."
+en = "The server fetches the answer elsewhere itself, and the address in the browser does not change."
+
+[demo]
+html = '''
+<div class="route">
+  <div class="way"><span class="stop" data-is="old address"></span><span class="link" data-is="status code">301</span><span class="stop" data-is="new address"></span></div>
+  <div class="bar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5a6.500 6.500 0 1 0 6.200 4.500M14.500 1.500V6H10" fill="none" stroke="currentColor" stroke-width="2"/></svg><code class="now" role="status">/pies</code></div>
+  <p class="result"></p>
+</div>
+<div class="row acts">
+  <button type="button" class="btn ghost go">[[Открыть старую ссылку|Open the old link]]</button>
+  <button type="button" class="ring" aria-pressed="false">[[Кольцо|Loop]]</button>
+</div>
+'''
+css = '''
+.route { padding: 14px; border-radius: 12px; background: #fff; color: var(--ink); }
+.bar { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--surface); }
+.bar code { font-size: 0.9375rem; font-weight: 600; }
+.way { position: relative; display: flex; justify-content: space-between; margin: 4px 8px 40px; }
+.way[data-loop]::after { content: ""; position: absolute; left: 10px; right: 10px; top: 24px; height: 22px; border: 4px dashed #c8372d; border-top: 0; border-radius: 0 0 20px 20px; }
+.way::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 6px; background: #c8372d; }
+.way[data-code="302"]::before { background: repeating-linear-gradient(90deg, #c8372d 0 8px, #0000 8px 13px); }
+.stop { position: relative; flex: none; box-sizing: border-box; width: 22px; height: 22px; border: 5px solid #c8372d; border-radius: 50%; background: #fff; }
+.stop.here { background: var(--ink); }
+.link { position: relative; align-self: center; padding: 1px 3px; border-radius: 4px; background: #fff; font: 700 0.75rem ui-monospace, Menlo, Consolas, monospace; }
+.result { min-height: 2.6em; margin: 10px 0 0; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.acts { margin-top: 12px; }
+.ring { min-height: 36px; padding: 0 12px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-weight: 600; }
+.ring[aria-pressed="true"] { background: #fff; color: #a3231a; }
+'''
+js = '''
+const way = demo.querySelector(".way"), now = demo.querySelector(".now"), result = demo.querySelector(".result"), ring = demo.querySelector(".ring");
+const MIDDLE = ["/pies-2", "/menu-old", "/menu/pie", "/shop/pies"];
+let set = { hops: 1, code: "301" }, loop = false, trip = 0;
+const path = (index) => (index === 0 ? "/pies" : index === set.hops ? "/menu/pies" : MIDDLE[index - 1]);
+const light = (index) => { way.querySelectorAll(".stop").forEach((stop, at) => stop.classList.toggle("here", at === index)); now.textContent = path(index); };
+function build() {
+  trip++;
+  way.dataset.code = set.code;
+  way.toggleAttribute("data-loop", loop);
+  way.replaceChildren();
+  for (let index = 0; index <= set.hops; index++) {
+    const stop = document.createElement("span");
+    stop.className = "stop";
+    if (index === 0) stop.dataset.is = "old address";
+    if (index === set.hops) stop.dataset.is = "new address";
+    way.append(stop);
+    if (index === set.hops) break;
+    const link = document.createElement("span");
+    link.className = "link";
+    const named = index === set.hops >> 1;
+    if (named || set.hops <= 3) link.textContent = set.code;
+    else link.hidden = true;
+    if (named) link.dataset.is = "status code";
+    way.append(link);
+  }
+  light(0);
+  if (loop) kit.say(result, "Последний адрес ведёт обратно на первый", "The last address leads back to the first");
+  else if (set.hops === 1) kit.say(result, "Пирожки переехали: один переход", "The pies have moved: one hop");
+  else kit.say(result, "Цепочка, переходов: " + set.hops, "A chain, hops: " + set.hops);
+}
+kit.run(demo.querySelector(".go"), async () => {
+  const mine = ++trip, laps = loop ? 2 : 1;
+  for (let lap = 0; lap < laps; lap++) for (let index = 0; index <= set.hops; index++) {
+    light(index);
+    await kit.wait(loop ? 220 : 420);
+    if (mine !== trip) return;
+  }
+  if (loop) { now.textContent = "/???"; kit.say(result, "Слишком много переадресаций. Браузер сдался", "Too many redirects. The browser gave up"); }
+  else kit.say(result, "Пирожки на месте. Запросов к серверу: " + (set.hops + 1), "Here are the pies. Requests to the server: " + (set.hops + 1));
+});
+ring.addEventListener("click", () => { loop = !loop; ring.ariaPressed = loop; build(); });
+return (knobs) => { set = knobs; build(); };
+'''

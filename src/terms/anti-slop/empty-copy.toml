@@ -1,0 +1,169 @@
+term = "Empty marketing copy"
+level = "base"
+kind = "heuristic"
+aliases = ["marketese", "buzzwords", "fluff"]
+sources = [
+  "https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/",
+  "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/",
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+]
+
+[what]
+ru = "Красивые слова, из которых ничего не узнать: «новый уровень», «раскройте потенциал». Такой текст подойдёт любому конкуренту."
+en = "Fine words that tell you nothing: “seamless”, “next level”, “unlock your potential”. The text would suit any competitor."
+
+[search]
+ru = ["вода в тексте", "пустые рекламные фразы", "текст ни о чём", "раскройте потенциал", "заголовок подходит любой компании"]
+en = ["buzzwords on landing page", "text says nothing", "unlock your potential", "generic headline"]
+
+[[parts]]
+name = "sign"
+side = "above"
+ru = "Чья это вывеска. Поменяйте её и посмотрите, изменится ли смысл заголовка."
+en = "Whose sign it is. Swap it and see whether the headline still makes sense."
+
+[[parts]]
+name = "claim"
+side = "above"
+ru = "Обещание. Сильное называет товар, время, цену или место."
+en = "The promise. A strong one names the product, the time, the price or the place."
+
+[[parts]]
+name = "other brands"
+side = "below"
+ru = "Кому ещё годится та же фраза. Галочка у всех — плохой знак."
+en = "Who else could use the same line. A check mark on everyone is a bad sign."
+
+[[options]]
+name = "vague verb"
+ru = "«Трансформируйте», «раскройте», «поднимите на новый уровень»: непонятно, что произойдёт."
+en = "“Transform”, “unlock”, “elevate”: it is unclear what will happen."
+
+[[options]]
+name = "abstract benefit"
+ru = "«Качество», «опыт», «решения» без примера."
+en = "“Quality”, “experience”, “solutions” with no example."
+
+[[options]]
+name = "neutral wording"
+ru = "В давнем тесте NN/g спокойный текст оказался на 27% удобнее рекламного. Короткий, с подзаголовками и спокойный сразу — на 124%."
+en = "In an old NN/g test neutral wording scored 27% higher in usability than promotional. Short, scannable and neutral together: 124%."
+
+[[options]]
+name = "sentence length"
+ru = "Фразы длиннее 25 слов редакторы GOV.UK советуют делить."
+en = "GOV.UK editors advise splitting sentences over 25 words."
+
+[[options]]
+name = "swap test"
+ru = "Подставьте чужое название. Это приём копирайтеров, а не измерение, и пустые слова писали задолго до ИИ."
+en = "Put in another name. This is a copywriters' habit, not a measurement, and people wrote fluff long before AI."
+
+[[knobs]]
+id = "facts"
+ru = "Фактов в заголовке"
+en = "Facts in the headline"
+value = 0
+min = 0
+max = 3
+
+[tip]
+ru = "Подставьте в заголовок имя конкурента. Смысл не изменился — допишите товар, срок или цену."
+en = "Put a competitor's name into the headline. If it still works, add the product, the time or the price."
+
+[[practice]]
+ru = "Напишите, что человек получит, когда и за сколько."
+en = "Write what the person gets, when and for how much."
+
+[[practice]]
+ru = "Замените каждое общее слово фактом: «быстро» на «за 20 минут»."
+en = "Replace each general word with a fact: “fast” with “in 20 minutes”."
+
+[[practice]]
+ru = "Подставьте название конкурента и вычеркните всё, что ему подошло."
+en = "Swap in a competitor's name and strike out whatever still fits."
+
+[[practice]]
+ru = "Удалите 30% текста. Стало лучше — режьте дальше."
+en = "Delete 30% of the text. If it got better, keep cutting."
+
+[prompt]
+ru = "Перепиши заголовок пекарни. Сейчас проверяемых фактов в нём: {facts}, а нужно три: какой хлеб, с какого часа, сколько стоит. Без слов «качество», «опыт», «новый уровень». До 10 слов. Не хватает данных — спроси меня, не придумывай."
+en = "Rewrite the bakery headline. Checkable facts in it now: {facts}. I need three: which bread, from what hour, at what price. No “quality”, “experience” or “next level”. Up to 10 words. If data is missing, ask me and do not make it up."
+
+[[confused]]
+name = "AI writing tells"
+ru = "Там узнаваемые обороты и ритм. Здесь пропал сам смысл, даже если фраза звучит живо."
+en = "Those are familiar phrasings and rhythm. Here the meaning itself is missing, even if the line sounds lively."
+
+[[confused]]
+name = "slogan"
+ru = "Короткая фраза бренда на годы. Она может быть образной, если рядом сказано, что вы делаете."
+en = "A brand line meant to last for years. It may be figurative if the text next to it says what you do."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shop" data-brand="0">
+  <p class="board"><span class="brand" data-is="sign"></span></p>
+  <div class="awning" aria-hidden="true"></div>
+  <div class="glass">
+    <i class="at" data-is="claim"></i>
+    <p class="claim"><span data-is="claim"></span></p>
+    <p class="verdict" role="status"></p>
+  </div>
+</div>
+<div class="brands" role="group" aria-label="Brands" data-is="other brands">
+  <button type="button" aria-pressed="true">[[Пекарня|Bakery]]</button>
+  <button type="button" aria-pressed="false">[[Депо|Tram depot]]</button>
+  <button type="button" aria-pressed="false">[[Шахматы|Chess club]]</button>
+</div>
+'''
+css = '''
+.shop { --paint: #7a3b10; --cloth: #f3c98b; container-type: inline-size; color: #fff; }
+.shop[data-brand="1"] { --paint: #a3201b; --cloth: #ffe3dc; }
+.shop[data-brand="2"] { --paint: #1c4a3c; --cloth: #cfe6d8; }
+.board { padding: 8px 12px; background: var(--paint); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.125rem, 7cqi, 2.25rem); font-weight: 700; line-height: 1.2; text-align: center; }
+.brand { display: inline-block; }
+.awning { height: 24px; background: repeating-linear-gradient(90deg, var(--cloth) 0 20px, var(--paint) 20px 40px); mask: radial-gradient(circle at 10px 14px, #000 9.5px, #0000 10px) 0 0 / 20px 100%, linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat; }
+/* Отсюда идёт выноска: справа она не задевает вывеску */
+.at { position: absolute; top: 12px; right: 16px; width: 1px; height: 1px; }
+.at.hot { outline: 0; }
+.glass { position: relative; display: grid; align-content: space-between; gap: 8px; min-height: 116px; padding: 10px 14px; border: 6px solid var(--paint); border-top: 0; background: linear-gradient(115deg, #fdfaf2 40%, #fff 40% 52%, #fdfaf2 52%); color: #1d1a16; }
+.claim { font-size: clamp(1.125rem, 7cqi, 2.5rem); font-weight: 800; line-height: 1.12; text-align: center; text-wrap: balance; }
+.verdict { min-height: 20px; font-size: clamp(0.875rem, 3cqi, 1.125rem); font-weight: 600; line-height: 1.25; text-align: center; }
+.verdict.fits { color: #75500a; }
+.verdict.ours { color: #12633c; }
+.verdict.wrong { color: #a3201b; }
+.brands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.brands button { display: grid; justify-items: center; align-content: center; min-height: 52px; padding: 2px; border: 2px solid var(--border); border-radius: 8px; background: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; }
+.brands button::before { content: "✕" / ""; color: #a3201b; font-weight: 800; }
+.brands .fits::before { content: "✓" / ""; color: #12633c; }
+.brands [aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const shop = demo.querySelector(".shop"), brand = demo.querySelector(".brand"), claim = demo.querySelector(".claim span"), verdict = demo.querySelector(".verdict");
+const buttons = [...demo.querySelectorAll(".brands button")];
+const BRANDS = [["Пекарня «Рожь»", "Rye Bakery"], ["Депо № 3", "Depot No. 3"], ["Клуб «Ладья»", "Rook Chess Club"]];
+const CLAIMS = [
+  ["Качество, которое вдохновляет", "Quality that inspires"],
+  ["Ждём вас с 7 утра", "Open from 7 am"],
+  ["Горячий хлеб с 7 утра", "Hot bread from 7 am"],
+  ["Ржаной на закваске с 7 утра, 140 ₽", "Sourdough rye from 7 am, $5"],
+];
+const FITS = [3, 2, 1, 1];
+let facts = 0, current = 0;
+function draw() {
+  const fits = current < FITS[facts], alone = FITS[facts] === 1;
+  shop.dataset.brand = current;
+  kit.say(brand, ...BRANDS[current]);
+  claim.replaceChildren();
+  kit.say(claim, ...CLAIMS[facts]);
+  verdict.className = "verdict " + (!fits ? "wrong" : alone ? "ours" : "fits");
+  kit.say(verdict, ...(!fits ? ["Сюда уже не подходит", "No longer fits here"] : alone ? ["Подходит только пекарне", "Fits only the bakery"] : ["Подходит вывескам: " + FITS[facts] + " из 3", "Fits " + FITS[facts] + " signs out of 3"]));
+  buttons.forEach((button, index) => { button.ariaPressed = index === current; button.classList.toggle("fits", index < FITS[facts]); });
+}
+buttons.forEach((button, index) => button.addEventListener("click", () => { current = index; draw(); }));
+return (knobs) => { facts = knobs.facts; draw(); };
+'''

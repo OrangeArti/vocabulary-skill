@@ -51,6 +51,10 @@ name = "fallback to index.html"
 ru = "Настройка сервера: на незнакомый адрес отдавать главный файл. Иначе обновление страницы даст 404."
 en = "A server setting: answer unknown addresses with the main file. Otherwise a refresh gives a 404."
 
+[tip]
+ru = "После перехода меняйте `document.title` и переводите фокус на заголовок: иначе скринридер может не заметить новый экран."
+en = "After navigating, update `document.title` and move focus to the heading, or a screen reader may not notice the new screen."
+
 [prompt]
 ru = "Добавь client-side routing: `/`, `/cart` и `/item/:id`. Должны работать «Назад», «Вперёд» и прямая ссылка на товар. На сервере включи fallback на index.html, а для незнакомых адресов сделай страницу 404."
 en = "Add client-side routing: `/`, `/cart` and `/item/:id`. Back, Forward and a direct link to an item must work. Set the server to fall back to index.html and add a 404 page for unknown addresses."

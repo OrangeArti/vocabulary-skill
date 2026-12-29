@@ -1,0 +1,149 @@
+term = "Knockout text"
+level = "base"
+kind = "heuristic"
+aliases = ["cut-out text", "image inside text", "text clipping mask"]
+sources = [
+  "https://css-tricks.com/how-to-do-knockout-text/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip",
+]
+
+[what]
+ru = "Буквы работают как окно: сквозь них видна картинка, узор или видео, а вокруг ровный фон."
+en = "Letters work as a window: a picture, a pattern or a video shows through them, with a plain surface around."
+
+[search]
+ru = ["картинка внутри букв", "фото в тексте", "буквы как окно", "вырезанные буквы"]
+en = ["photo inside letters", "video inside text", "letters as a window"]
+
+[[parts]]
+name = "picture"
+side = "above"
+ru = "Картинка под буквами. Видны только те её куски, что попали в буквы."
+en = "The picture under the letters. Only the pieces inside the letters are visible."
+pro = { ru = "Берите крупные пятна и яркий цвет: лица и мелкие детали буквы разрежут.", en = "Choose large shapes and strong color: letters will cut faces and small details apart." }
+
+[[parts]]
+name = "plain surface"
+side = "below"
+ru = "Ровный фон вокруг. Чем он спокойнее, тем заметнее окно."
+en = "The flat surface around. The calmer it is, the stronger the window."
+
+[[options]]
+name = "background-clip"
+ru = "`background-clip: text`: фон элемента обрезан по буквам. Текст настоящий, его находит поиск и можно выделить."
+en = "`background-clip: text`: the element's background is cut to the letters. The text is real, searchable and selectable."
+
+[[options]]
+name = "SVG"
+ru = "Надпись в SVG заливают узором или обрезают ею картинку. Удобно, если рисунок двигается."
+en = "Text in SVG is filled with a pattern or used to clip a picture. Handy when the drawing moves."
+
+[[options]]
+name = "blend mode"
+ru = "Белая плашка с чёрными буквами поверх видео и `mix-blend-mode: screen`: сквозь чёрное видно видео."
+en = "A white panel with black letters over a video and `mix-blend-mode: screen`: the video shows through the black."
+
+[[knobs]]
+id = "weight"
+ru = "Жирность букв"
+en = "Letter weight"
+value = 900
+min = 400
+max = 900
+step = 100
+
+[[knobs]]
+id = "size"
+ru = "Размер букв"
+en = "Letter size"
+unit = "%"
+value = 100
+min = 40
+max = 100
+step = 5
+
+[tip]
+ru = "Одно короткое слово, самое жирное начертание. Тонкие буквы картинку не покажут, останется рябь."
+en = "One short word in the heaviest weight. Thin letters do not show the picture, only noise."
+
+[[practice]]
+ru = "Выберите слово, которое называет картинку: «Паром», «Лес», «Снег»."
+en = "Pick a word that names the picture: Ferry, Forest, Snow."
+
+[[practice]]
+ru = "Подберите кадр с крупными пятнами, контрастный к фону страницы целиком, без светлых дыр."
+en = "Find an image with large shapes that contrasts with the page everywhere, with no pale gaps."
+
+[[practice]]
+ru = "Сдвиньте картинку так, чтобы главное попало в толщу букв, а не в просвет."
+en = "Shift the picture so its subject lands in the body of a letter, not in a gap."
+
+[[practice]]
+ru = "Задайте запасной `color`: если обрезка не сработает, слово останется читаемым."
+en = "Set a fallback `color`, so the word stays readable if clipping fails."
+
+[prompt]
+ru = "Сделай на первом экране одно слово, внутри которого видна картинка: background-clip: text, прозрачная заливка букв, начертание {weight}, ширина слова {size}% экрана, вокруг ровный тёмный фон. Оставь настоящий текст и запасной color. Проверь, что картинка нигде не сливается с фоном."
+en = "Put one word on the first screen with a picture showing inside it: background-clip: text, transparent letter fill, weight {weight}, the word {size}% of the screen wide, a flat dark surface around. Keep real text and a fallback color. Check that the picture never blends into the background."
+
+[image]
+ru = "Плакат с одним словом во всю ширину, очень жирный гротеск. Внутри букв видна сцена: паром на бирюзовой воде, персиковое небо, солнце. Вокруг букв ровный тёмно-синий фон, сцена обрезана точно по краям букв."
+en = "A poster with one word across the full width in a very heavy sans serif. A scene shows inside the letters: a ferry on teal water, a peach sky, a sun. Flat dark navy around the letters, the scene cut exactly at the letter edges."
+
+[[confused]]
+name = "gradient text"
+ru = "В буквах просто переход цвета, без картинки."
+en = "The letters hold only a color blend, with no picture."
+
+[[confused]]
+name = "outlined text"
+ru = "Нарисован контур, внутри пусто."
+en = "Only the contour is drawn and the inside is empty."
+
+[demo]
+html = '''
+<div class="poster">
+  <p class="hidden">[[Слово «Паром», внутри букв видны море и корабль|The word Ferry with a sea and a ship inside the letters]]</p>
+  <svg viewBox="0 0 320 112" aria-hidden="true">
+    <defs>
+      <clipPath id="knockout-text-word"><text class="ru" x="160" y="89">ПАРОМ</text><text class="en" x="160" y="89">FERRY</text></clipPath>
+      <linearGradient id="knockout-text-sky" x2="0" y2="1"><stop stop-color="#ff8f5a"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+    </defs>
+    <g class="window"><g data-is="picture">
+      <rect width="320" height="112" fill="url(#knockout-text-sky)"/>
+      <circle cx="262" cy="42" r="17" fill="#fff6d8"/>
+      <path d="M0 62 40 44l34 12 44-22 50 26 40-12 50 14 62-16v30H0z" fill="#e0614a"/>
+      <path d="M0 68h320v44H0z" fill="#35b8b4"/>
+      <g class="ship"><path d="M84 66h142l-14 20H98z" fill="#fff"/><path d="M91 76h128l-7 10H98z" fill="#d7263d"/><path d="M104 50h98v16h-98zM120 38h60v12h-60z" fill="#fff"/><path d="M150 22h16v16h-16z" fill="#d7263d"/><path d="M110 55h86v5h-86zM126 42h48v4h-48z" fill="#1c8f97"/></g>
+      <path d="M0 86q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v26H0z" fill="#7fe0d6"/>
+      <path d="M0 95q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v17H0z" fill="#35b8b4"/>
+    </g></g>
+  </svg>
+  <p class="times" data-is="plain surface">[[Отходит в 7:40, 12:10 и 18:30|Leaves at 7:40, 12:10 and 18:30]]</p>
+</div>
+<div class="acts">
+  <button type="button" class="sail">[[Пустить паром|Sail the ferry]]</button>
+  <button type="button" class="whole" aria-pressed="false">[[Вся картинка|Whole picture]]</button>
+</div>
+'''
+css = '''
+.poster { padding: 14px 12px; background: #0b2536; color: #fff; }
+.poster svg { display: block; width: 100%; }
+text { font-size: 84px; font-weight: var(--weight); text-anchor: middle; letter-spacing: -0.02em; transform: scale(var(--size)); transform-origin: 160px 60px; }
+.window { clip-path: url(#knockout-text-word); }
+.whole-on .window { clip-path: none; }
+.times { padding-top: 6px; font-size: 0.875rem; font-weight: 600; text-align: center; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.acts button { min-height: 40px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.acts [aria-pressed="false"] { background: none; color: #fff; }
+'''
+js = '''
+const poster = demo.querySelector(".poster"), ship = demo.querySelector(".ship"), whole = demo.querySelector(".whole");
+demo.querySelector(".sail").addEventListener("click", () => {
+  if (kit.calm.matches) { ship.style.translate = ship.style.translate ? "" : "-60px"; return; }
+  ship.getAnimations().forEach((run) => run.cancel());
+  ship.animate([{ transform: "translateX(0)", offset: 0 }, { transform: "translateX(240px)", offset: 0.5 }, { transform: "translateX(-240px)", offset: 0.5 }, { transform: "translateX(0)", offset: 1 }], 5000);
+});
+whole.addEventListener("click", () => { whole.ariaPressed = poster.classList.toggle("whole-on"); });
+return (knobs) => { demo.style.setProperty("--weight", knobs.weight); demo.style.setProperty("--size", knobs.size / 100); };
+'''

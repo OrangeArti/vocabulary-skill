@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress",
   "https://www.radix-ui.com/primitives/docs/components/progress",
   "https://www.nngroup.com/articles/progress-indicators/",
+  "https://web.dev/articles/animations-guide",
 ]
 
 [what]
@@ -31,6 +32,7 @@ name = "indicator"
 side = "below"
 ru = "Заполненная часть. Ещё её называют fill или bar."
 en = "The filled part. Also called the fill or the bar."
+pro = { ru = "Заполнение двигайте через `transform`, а не `width`: так обычно плавнее.", en = "Move the fill with `transform` rather than `width`: it is usually smoother." }
 
 [[parts]]
 name = "track"
@@ -86,6 +88,10 @@ unit = "px"
 value = 12
 min = 4
 max = 24
+
+[tip]
+ru = "Если точный ход оценить трудно, пусть полоса в начале идёт медленнее и ускоряется к концу, а не наоборот."
+en = "When progress is hard to estimate, let the bar start slower and speed up towards the end, not the other way round."
 
 [prompt]
 ru = "Добавь progress bar для загрузки файлов, режим {mode}, толщина {height} px. Над полосой label и value ({value}%). Обновляй по настоящему прогрессу. Не давай полосе идти назад."

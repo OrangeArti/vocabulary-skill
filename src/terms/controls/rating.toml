@@ -5,6 +5,7 @@ aliases = ["star rating"]
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/",
   "https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-rating/",
+  "https://baymard.com/blog/user-perception-of-product-ratings",
 ]
 
 [what]
@@ -78,6 +79,10 @@ unit = "px"
 value = 40
 min = 20
 max = 48
+
+[tip]
+ru = "Рядом со средней оценкой всегда пишите, сколько людей её поставили: без этого числу мало верят."
+en = "Always show how many ratings are behind the average: without that, people trust the number much less."
 
 [prompt]
 ru = "Добавь rating: {max} звёзд по {size} px, точность {step}. При наведении показывай будущую оценку, рядом пиши её числом. Работает с клавиатуры, а экранный диктор читает «4 из {max}»."

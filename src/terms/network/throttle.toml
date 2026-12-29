@@ -2,7 +2,10 @@ term = "Throttle"
 level = "base"
 kind = "standard"
 aliases = ["throttling"]
-sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Throttle"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+]
 
 [what]
 ru = "Ограничение частоты: действие срабатывает не чаще раза за промежуток, сколько бы событий ни пришло. Лишние пропускаются."
@@ -58,6 +61,10 @@ value = 500
 min = 100
 max = 1000
 step = 50
+
+[tip]
+ru = "Чтобы узнать, показался ли элемент на экране, берите `IntersectionObserver`, а не throttle на прокрутке: он не нагружает каждый кадр."
+en = "To learn whether an element came into view, use `IntersectionObserver` instead of a throttled scroll handler: it spares the main thread."
 
 [prompt]
 ru = "Добавь throttle {interval} ms на обработчик прокрутки, который сохраняет место чтения. Включи trailing, чтобы записать и последнее положение."

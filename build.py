@@ -21,11 +21,22 @@ KINDS = {
     "standard": {"ru": "стандарт", "en": "standard"},
     "heuristic": {"ru": "эвристика", "en": "rule of thumb"},
     "trend": {"ru": "тренд", "en": "trend"},
+    "historical": {"ru": "исторический стиль", "en": "historical style"},
 }
+
+
+TIP_LIMIT = 150
 
 
 def read(path):
     return path.read_text(encoding="utf-8")
+
+
+def good_fits(knob):
+    good = knob["good"]
+    if "choices" in knob:
+        return bool(good) and set(good) <= set(knob["choices"])
+    return len(good) == 2 and knob["min"] <= good[0] <= good[1] <= knob["max"]
 
 
 def problems(term):
@@ -35,7 +46,7 @@ def problems(term):
     if term.get("level") not in LEVELS:
         found.append("level: base или advanced")
     if term.get("kind") not in KINDS:
-        found.append("kind: standard, heuristic или trend")
+        found.append("kind: standard, heuristic, trend или historical")
     found += [f"источник не https: {url}" for url in term.get("sources", []) if not url.startswith("https://")]
 
     texts = [(key, term.get(key, {})) for key in ("what", "search", "prompt")]
@@ -45,6 +56,20 @@ def problems(term):
             if not name:
                 found.append(f"{key}: запись без названия")
             texts.append((f"{key}, {name}", item))
+            if "pro" in item:
+                texts.append((f"{key}, {name}, pro", item["pro"]))
+    if "image" in term:
+        texts.append(("image", term["image"]))
+    if "tip" in term:
+        texts.append(("tip", term["tip"]))
+        found += [f"tip, {lang}: длиннее {TIP_LIMIT} знаков" for lang in LANGS if len(term["tip"].get(lang, "")) > TIP_LIMIT]
+    steps = term.get("practice", [])
+    if len(steps) == 1:
+        found.append("practice: один шаг, это tip")
+    texts += [(f"practice, шаг {number}", step) for number, step in enumerate(steps, 1)]
+    for knob in term.get("knobs", []):
+        if "good" in knob and not good_fits(knob):
+            found.append(f"knobs, {knob.get('id')}: good не попадает в значения настройки")
     found += [f"{where}: нет текста {lang}" for where, item in texts for lang in LANGS if not item.get(lang)]
 
     demo = term.get("demo", {})
@@ -78,23 +103,41 @@ def expand(markup):
     return re.sub(r"\[\[(.+?)\|(.+?)\]\]", lambda match: label(match[1], match[2]), markup)
 
 
+def pro(item, tag="p"):
+    """Совет профи: на карточке, в подсказке к части и в списке частей."""
+    return f'<{tag} class="pro"><b>{label("Совет профи:", "Best practice:")}</b> {both(item)}</{tag}>' if item else ""
+
+
 def render_tag(card_id, number, part):
     name = html.escape(part["name"])
     side = f' data-side="{part["side"]}"' if "side" in part else ""
     tip = f"{card_id}-tip-{number}"
     return (
         f'<span class="tag" data-part="{name}"{side}><button type="button" aria-describedby="{tip}">{name}</button>'
-        f'<span class="tip" role="tooltip" id="{tip}">{both(part)}</span></span>'
+        f'<span class="tip" role="tooltip" id="{tip}">{both(part)}{pro(part.get("pro"), "span")}</span></span>'
     )
+
+
+def render_good(knob):
+    """Привычные значения: подпись и полоска под ползунком."""
+    if "good" not in knob:
+        return ""
+    good = knob["good"]
+    if "choices" in knob:
+        return f'<span class="good">{label("Обычно", "Usually")} {html.escape(", ".join(good))}</span>'
+    start, end = ((value - knob["min"]) / (knob["max"] - knob["min"]) for value in good)
+    values = "–".join(str(value) for value in dict.fromkeys(good))
+    unit = f'&nbsp;{knob["unit"]}' if "unit" in knob else ""
+    return f'<span class="good" style="--from: {start:.3f}; --to: {end:.3f}">{label("Обычно", "Usually")} <span>{values}{unit}</span></span>'
 
 
 def render_knob(knob):
     title = f'{both(knob)}: <b data-knob="{knob["id"]}"></b>{"&nbsp;" + knob["unit"] if "unit" in knob else ""}'
     if "choices" in knob:
         options = "".join(f"<option>{html.escape(choice)}</option>" for choice in knob["choices"])
-        return f'<label>{both(knob)}<select name="{knob["id"]}">{options}</select></label>'
+        return f'<label>{both(knob)}<select name="{knob["id"]}">{options}</select>{render_good(knob)}</label>'
     limits = " ".join(f'{key}="{knob[key]}"' for key in ("min", "max", "step", "value") if key in knob)
-    return f'<label>{title}<input type="range" name="{knob["id"]}" {limits}></label>'
+    return f'<label>{title}<input type="range" name="{knob["id"]}" {limits}>{render_good(knob)}</label>'
 
 
 def source_name(url):
@@ -102,6 +145,16 @@ def source_name(url):
     parsed = urlparse(url)
     page = unquote(Path(parsed.path).name.removesuffix(".html"))
     return parsed.hostname.removeprefix("www.") + (f": {page}" if page else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
+
+
+def render_phrase(title, item):
+    """Готовая фраза с кнопкой «Скопировать». {id} показывает значение настройки."""
+    fill = lambda value: re.sub(r"{(\w+)}", r'<b data-knob="\1"></b>', text(value))
+    return f"""<section class="say">
+      <h3>{title}</h3>
+      <p>{both(item, fill)}</p>
+      <button type="button" class="copy">{label("Скопировать", "Copy")}</button><span role="status"></span>
+    </section>"""
 
 
 def render_card(card_id, group_id, section_id, term):
@@ -115,11 +168,16 @@ def render_card(card_id, group_id, section_id, term):
         title = f'<p id="{card_id}-knobs">{label("Настройте пример", "Adjust the example")}</p>'
         knobs = f'<div class="knobs" role="group" aria-labelledby="{card_id}-knobs">{title}{knobs}</div>'
     parts = "".join(
-        f'<li><button type="button" data-part="{html.escape(part["name"])}">{html.escape(part["name"])}</button><div>{both(part)}</div></li>'
+        f'<li><button type="button" data-part="{html.escape(part["name"])}">{html.escape(part["name"])}</button><div>{both(part)}{pro(part.get("pro"))}</div></li>'
         for part in term["parts"]
     )
+    steps = "".join(f"<li>{both(step)}</li>" for step in term.get("practice", []))
+    if steps:
+        steps = f'<section class="practice"><h3>{label("Как делают профессионалы", "How professionals do it")}</h3><ol>{steps}</ol></section>'
     pairs = lambda items: "".join(f'<div><dt>{text(item["name"])}</dt><dd>{both(item)}</dd></div>' for item in items)
-    phrase = lambda value: re.sub(r"{(\w+)}", r'<b data-knob="\1"></b>', text(value))
+    phrases = render_phrase(label("Скажите агенту", "Tell your agent"), term["prompt"])
+    if "image" in term:
+        phrases += render_phrase(label("Скажите генератору картинок", "Tell an image generator"), term["image"])
     sources = ", ".join(
         f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(source_name(url))}</a>' for url in term["sources"]
     )
@@ -134,16 +192,14 @@ def render_card(card_id, group_id, section_id, term):
   </div>
   <div class="plate"><div class="stage"><div class="demo">{expand(demo["html"])}</div>{tags}</div></div>
   {knobs}
+  {pro(term.get("tip"))}
   <div class="rest">
+    {steps}
     <div class="columns">
       <section><h3>{label("Части", "Parts")}</h3><ul class="list parts">{parts}</ul></section>
       <section><h3>{label("Варианты и значения", "Options and values")}</h3><dl class="list">{pairs(term["options"])}</dl></section>
     </div>
-    <section class="say">
-      <h3>{label("Скажите агенту", "Tell your agent")}</h3>
-      <p>{both(term["prompt"], phrase)}</p>
-      <button type="button" class="copy">{label("Скопировать", "Copy")}</button><span role="status"></span>
-    </section>
+    {phrases}
     <section><h3>{label("С чем путают", "Often confused with")}</h3><dl class="list">{pairs(term["confused"])}</dl></section>
     <p class="sources">{label("Источники:", "Sources:")} {sources}</p>
   </div>

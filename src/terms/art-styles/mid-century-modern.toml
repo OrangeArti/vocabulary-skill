@@ -1,0 +1,159 @@
+term = "Mid-century modern"
+level = "base"
+kind = "historical"
+aliases = ["MCM", "1950s modern illustration"]
+sources = [
+  "https://en.wikipedia.org/wiki/Mid-century_modern",
+  "https://en.wikipedia.org/wiki/Saul_Bass",
+]
+
+[what]
+ru = "Чистый и тёплый стиль примерно 1945–1970 годов: предмет сведён к нескольким простым фигурам, украшений почти нет."
+en = "The clean, warm style of roughly 1945–1970: a subject reduced to a few simple shapes with almost no ornament."
+
+[search]
+ru = ["ретро плакат 50-х", "аппликация из цветной бумаги", "простые фигуры горчичный и бирюзовый", "обложка как в пятидесятых", "стиль середины века", "мид-сенчури"]
+en = ["1950s poster style", "cut paper shapes illustration", "mustard and teal retro", "vintage book cover shapes"]
+
+[[parts]]
+name = "cut shape"
+side = "below"
+ru = "Фигура, будто вырезанная ножницами. Рисунок собран из таких кусков."
+en = "A shape that looks cut with scissors. The picture is assembled from such pieces."
+pro = { ru = "Пусть край чуть гуляет: ровный вектор читается как современная иконка.", en = "Let the edge wander a little: a perfect vector reads as a modern icon." }
+
+[[parts]]
+name = "accent"
+side = "above"
+ru = "Один яркий цвет на маленьком пятне. Остальные спокойнее."
+en = "One bright color on a small spot. The rest stay calmer."
+
+[[parts]]
+name = "empty field"
+side = "above"
+ru = "Большое пустое поле. Оно делает символ громким."
+en = "A large empty field. It makes the symbol loud."
+
+[[options]]
+name = "colors"
+ru = "Часто горчичный, оливковый, бирюзовый, почти чёрный и один коралловый или оранжевый."
+en = "Often mustard, olive, teal, near-black and one coral or orange."
+
+[[options]]
+name = "one symbol"
+ru = "Афиши и титры Сола Басса сводили фильм к одному знаку: вырезанная рука рассказывала о зависимости."
+en = "Saul Bass reduced a film to one sign in his posters and titles: a cut-out arm told a story of addiction."
+
+[[options]]
+name = "revival"
+ru = "С конца 1990-х стиль снова в моде: сначала в интерьере и архитектуре."
+en = "The style came back in the late 1990s, first in interiors and architecture."
+
+[[options]]
+name = "best for"
+ru = "Обложки книг и пластинок, упаковка кофе и хлеба, меню, детские книги, титры."
+en = "Book and record covers, coffee and bread packaging, menus, children’s books, titles."
+
+[[knobs]]
+id = "shapes"
+ru = "Фигур"
+en = "Shapes"
+value = 8
+min = 3
+max = 16
+
+[[knobs]]
+id = "edge"
+ru = "Неровность края"
+en = "Edge wobble"
+unit = "%"
+value = 45
+min = 0
+max = 100
+
+[tip]
+ru = "Берите не мебель и звёздочки, а сам приём: убирайте фигуру за фигурой, пока предмет ещё узнают."
+en = "Borrow the method, not the furniture and starbursts: remove shape after shape while the subject still reads."
+
+[[practice]]
+ru = "Сведите тему к одному предмету или жесту."
+en = "Reduce the topic to one object or gesture."
+
+[[practice]]
+ru = "Вырежьте его из бумаги, настоящей или мысленно, из нескольких кусков."
+en = "Cut it out of paper, for real or in your head, in a few pieces."
+
+[[practice]]
+ru = "Возьмите несколько приглушённых цветов и один яркий."
+en = "Take a few muted colors and one bright one."
+
+[[practice]]
+ru = "Сдвиньте предмет с центра и оставьте много пустоты."
+en = "Move the subject off center and leave plenty of empty space."
+
+[[practice]]
+ru = "Уберите ещё одну фигуру и проверьте, узнают ли предмет."
+en = "Remove one more shape and check the subject still reads."
+
+[prompt]
+ru = "Нарисуй обложку пекарни в стиле mid-century modern на SVG: петух из {shapes} простых фигур, неровность края {edge}%, как у бумаги, вырезанной ножницами. Горчичный фон, почти чёрный, бирюзовый, сливочный и один коралловый акцент. Мелкая строчная подпись, много пустоты."
+en = "Draw a mid-century modern bakery cover in SVG: a rooster made of {shapes} simple shapes, edge wobble {edge}%, like paper cut with scissors. Mustard ground, near-black, teal, cream and one coral accent. Small lowercase caption, lots of empty space."
+
+[image]
+ru = "Обложка 1950-х, аппликация: петух сведён к нескольким неровным вырезанным фигурам, горчичный фон, почти чёрный силуэт, бирюзовое и сливочное перо, один коралловый гребень, сухая кисть по краям, мелкая строчная надпись без засечек, большое пустое поле, матовая бумага."
+en = "A 1950s cover, cut-paper collage: a rooster reduced to a few irregular cut shapes, mustard ground, near-black silhouette, teal and cream feathers, one coral comb, dry-brush edges, small lowercase sans-serif, a large empty field, matte paper."
+
+[[confused]]
+name = "Swiss style"
+ru = "Строгая сетка и фотография. Здесь рука и юмор."
+en = "A strict grid and photography. Here there is a hand and some humor."
+
+[[confused]]
+name = "corporate illustration"
+ru = "Тоже простые фигуры, но гладкие и без характера."
+en = "Also simple shapes, but smooth and without character."
+
+[[confused]]
+name = "retrofuturism"
+ru = "Мечты о будущем. Этот стиль рисовал обычную жизнь."
+en = "Dreams of the future. This style drew everyday life."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Обложка пекарни: петух из вырезанных фигур и солнце|A bakery cover: a rooster made of cut shapes and a sun]]</p>
+<svg viewBox="0 0 240 270" aria-hidden="true">
+  <defs><filter id="mid-century-modern-cut" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <path d="M0 0h240v270H0z" fill="#e3a92c"/>
+  <g filter="url(#mid-century-modern-cut)">
+    <path data-n="4" d="M20 50a29 29 0 1 1 58 0 29 29 0 1 1-58 0z" fill="#f6ead0"/>
+    <path data-n="13" d="M112 22l3 11 11 3-11 3-3 11-3-11-11-3 11-3zM216 150l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#f6ead0"/>
+    <path data-n="2" d="M84 176C40 178 20 146 32 104c10 26 28 38 62 40z" fill="#1f6f70"/>
+    <path data-n="7" d="M92 160C58 154 46 122 64 88c4 28 18 42 44 48z" fill="#7b7a35"/>
+    <path data-n="10" d="M100 146C80 128 78 104 96 80c-2 26 6 38 22 50z" fill="#f6ead0"/>
+    <path data-n="6" d="M122 200l5 0 1 32 14 6h-34l13-6zM146 198h5l1 34 14 6h-34l13-6z" fill="#d9482b"/>
+    <path data-n="1" d="M74 148c26 14 58 8 70-20 6-16 8-34 14-48 6-12 28-12 34 2 4 10 0 22-1 36-2 48-18 88-60 90-34 2-58-24-57-60z" fill="#1d2326"/>
+    <path data-n="3" d="M156 78c-8-8-8-20 0-26 4 4 6 8 7 12 0-10 4-18 12-22 4 6 5 12 4 20 4-6 10-9 17-8 2 10-2 18-8 24z" fill="#d9482b"/>
+    <path data-n="5" d="M190 80l24 10-23 8z" fill="#f6ead0"/>
+    <path data-n="8" d="M170 84a5 5 0 1 1 10 0 5 5 0 1 1-10 0z" fill="#f6ead0"/>
+    <path data-n="9" d="M184 102c8 4 9 18 3 26-7-6-9-18-3-26z" fill="#d9482b"/>
+    <path data-n="11" d="M94 158c18 10 36 8 48-6 2 24-10 38-26 36-12-2-20-14-22-30z" fill="#1f6f70"/>
+    <path data-n="12" d="M0 238h240v6H0z" fill="#7b7a35"/>
+    <path data-n="14" d="M206 238c-10-20-8-44 2-66 10 22 12 46 2 66z" fill="#7b7a35"/>
+    <path data-n="15" d="M208 196l16-14-14 24zM207 212l-16-14 14 24z" fill="#1d2326"/>
+    <path data-n="16" d="M18 238c-2-16 2-28 10-38 6 12 6 26 0 38zM156 120l12 6-12 6zM152 140l12 6-12 6z" fill="#e8d9b0"/>
+  </g>
+  <path data-is="cut shape" d="M80 130h70v80H80z" fill="none"/><path data-is="accent" d="M154 42h42v40h-42z" fill="none"/><path data-is="empty field" d="M96 60h40v30H96z" fill="none"/>
+  <g font-size="17" font-weight="700" fill="#1d2326"><text class="ru" lang="ru" x="14" y="262">ранний хлеб</text><text class="en" lang="en" x="14" y="262">early bread</text></g>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, max(196px, 66%)); margin: 0 auto; }
+'''
+js = '''
+const pieces = [...demo.querySelectorAll("[data-n]")], cut = demo.querySelector("feDisplacementMap");
+return ({ shapes, edge }) => {
+  for (const piece of pieces) piece.style.display = piece.dataset.n > shapes ? "none" : "";
+  cut.setAttribute("scale", edge * 0.3);
+};
+'''

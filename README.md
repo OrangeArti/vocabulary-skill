@@ -1,10 +1,13 @@
 # Vocabulary Skill
 
-An interactive visual dictionary of frontend, backend and design terms, packaged as a skill for Claude Code and Codex. Find the right word, try it live, and tell your coding agent exactly what you mean.
+An interactive visual dictionary of frontend, backend, design and AI terms, packaged as a skill for Claude Code and Codex. Find the right word, try it live, and tell your coding agent exactly what you mean.
 
-- About 370 terms in four sections: visible frontend, behind-the-scenes frontend, backend and design.
+- About 620 terms in six sections: visible frontend, motion and animation, behind-the-scenes frontend, backend, design and working with AI.
+- Not only for the web: about 40 visual styles, from ASCII art to risograph, and the words to brief a picture, each with a phrase for an image generator.
+- A section on avoiding AI slop: how to spot the default look and what to ask for instead.
 - Every term has a live example with its parts labelled. Drag it, click it, change its values.
 - Search works by description: "the dots under a carousel" finds the term even if you do not know its name.
+- Almost every card has a best practice: the numbers and habits professionals use.
 - Each term comes with a ready phrase for your agent, its options with units, and what it is often confused with.
 - English and Russian. One HTML file, works offline, sends nothing anywhere.
 

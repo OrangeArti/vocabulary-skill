@@ -1,0 +1,183 @@
+term = "Motion path"
+level = "advanced"
+kind = "standard"
+aliases = ["offset-path", "fly to cart", "path animation"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-rotate",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
+
+[what]
+ru = "Элемент движется не по прямой, а по нарисованной линии. Например, товар дугой летит в корзину."
+en = "An element moves along a drawn line instead of straight across. For example, a product flies into the cart in an arc."
+
+[search]
+ru = ["товар летит в корзину", "движение по кривой", "полёт по дуге", "элемент движется по линии"]
+en = ["product flies into the cart", "move along a curve", "fly in an arc"]
+
+[[parts]]
+name = "path"
+side = "above"
+ru = "Линия, по которой идёт элемент. На сайте её обычно не видно."
+en = "The line the element follows. On a real site it is usually invisible."
+pro = { ru = "Часто хватает одного изгиба. Петли и волны отвлекают от того, куда летит предмет.", en = "One bend is often enough. Loops and waves distract from where the object is going." }
+
+[[parts]]
+name = "item"
+side = "below"
+ru = "Копия товара. Она улетает, а сам товар остаётся на месте."
+en = "A copy of the product. It flies away while the product itself stays."
+
+[[parts]]
+name = "end point"
+side = "above"
+ru = "Конец линии. Взгляд приходит сюда вместе с предметом."
+en = "The end of the line. The eye arrives here together with the object."
+
+[[options]]
+name = "offset-path"
+ru = "Сама линия: `path()` с кривой как в SVG, круг, многоугольник или луч `ray()`."
+en = "The line itself: `path()` with a curve as in SVG, a circle, a polygon or a `ray()`."
+
+[[options]]
+name = "offset-distance"
+ru = "Сколько пути пройдено: от `0%` до `100%`. Анимируют именно это значение."
+en = "How much of the path is done: from `0%` to `100%`. This is the value you animate."
+
+[[options]]
+name = "offset-rotate"
+ru = "`auto`, по умолчанию: элемент поворачивается вслед за линией. `0deg`: всегда стоит ровно."
+en = "`auto`, the default: the element turns to follow the line. `0deg`: it always stays upright."
+
+[[options]]
+name = "support"
+ru = "Работает во всех современных браузерах с марта 2022 года."
+en = "Works in all modern browsers since March 2022."
+
+[[knobs]]
+id = "bend"
+ru = "Изгиб"
+en = "Bend"
+unit = "px"
+value = 60
+min = 0
+max = 80
+step = 5
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 500
+min = 100
+max = 2000
+step = 100
+good = [100, 500]
+
+[[knobs]]
+id = "rotate"
+ru = "Поворот"
+en = "Rotation"
+choices = ["0deg", "auto"]
+
+[tip]
+ru = "Товару ставьте `offset-rotate: 0deg`: по умолчанию он наклоняется вслед за линией. Самолётику или стрелке такой поворот нужен."
+en = "Give a product `offset-rotate: 0deg`: by default it tilts along the line. A paper plane or an arrow needs that turn."
+
+[[practice]]
+ru = "Измерьте, где стоят товар и корзина, и постройте линию между ними. На другом экране она будет другой."
+en = "Measure where the product and the cart are and build the line between them. It differs on every screen."
+
+[[practice]]
+ru = "Запускайте копию картинки, а сам товар оставьте на месте."
+en = "Launch a copy of the picture and leave the product in place."
+
+[[practice]]
+ru = "Меняйте `offset-distance` от 0 до 100% и заодно уменьшайте копию, чтобы она «вошла» в корзину."
+en = "Animate `offset-distance` from 0 to 100% and shrink the copy on the way so it “fits” into the cart."
+
+[[practice]]
+ru = "Добавляйте товар в корзину сразу по нажатию. Полёт только показывает это и ничего не задерживает."
+en = "Add the product to the cart right on the press. The flight only shows it and must not delay anything."
+
+[[practice]]
+ru = "Удалите копию в конце. При `prefers-reduced-motion` обойдитесь без полёта: достаточно, что изменился счётчик."
+en = "Remove the copy at the end. Under `prefers-reduced-motion` skip the flight: the changed counter is enough."
+
+[prompt]
+ru = "По нажатию «В корзину» запусти копию картинки товара к значку корзины по дуге: offset-path с изгибом {bend} px, offset-distance от 0 до 100% за {duration} ms, offset-rotate: {rotate}, по пути уменьшай. Линию считай от реального места товара и корзины. При prefers-reduced-motion только обнови счётчик."
+en = "On “Add to cart” send a copy of the product picture to the cart icon in an arc: offset-path with a {bend} px bend, offset-distance from 0 to 100% in {duration} ms, offset-rotate: {rotate}, shrinking on the way. Build the line from the real positions of the product and the cart. Under prefers-reduced-motion only update the counter."
+
+[[confused]]
+name = "translate"
+ru = "Сдвигает по прямой. Чтобы получить дугу, нужен motion path."
+en = "Moves in a straight line. For an arc you need a motion path."
+
+[[confused]]
+name = "easing"
+ru = "Кривая скорости: где быстрее, где медленнее. Motion path — линия на экране."
+en = "A curve of speed: where it is faster or slower. A motion path is a line on the screen."
+
+[demo]
+html = '''
+<div class="scene">
+  <svg class="map" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/></svg>
+  <span class="mark" data-is="path"></span>
+  <div class="cart" data-is="end point"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="hidden">[[В корзине:|In the cart:]]</span><b role="status">0</b></div>
+  <div class="goods">
+    <span class="item" data-is="item"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h17v13a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z" fill="currentColor"/><path d="M22 12h2a4 4 0 0 1 0 9h-2" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+    <span><b>[[Кружка|Mug]]</b><button type="button" class="btn">[[В корзину|Add to cart]]</button></span>
+  </div>
+</div>
+'''
+css = '''
+.scene { position: relative; display: grid; gap: 24px; max-width: 420px; margin: 0 auto; padding-top: 32px; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mark { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; }
+.cart { position: relative; justify-self: end; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ink); }
+.cart b { position: absolute; right: 0; bottom: -6px; min-width: 24px; padding: 0 4px; border-radius: 99px; background: var(--ink); color: #fff; line-height: 24px; text-align: center; }
+.goods { display: flex; align-items: center; gap: 12px; }
+.goods > span:last-child { display: grid; gap: 4px; }
+.item { display: grid; flex: none; place-items: center; width: 64px; height: 64px; border-radius: 10px; background: #fff; color: var(--movement); }
+.fly { position: absolute; left: 0; top: 0; pointer-events: none; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+const item = demo.querySelector(".item");
+const cart = demo.querySelector(".cart");
+const count = cart.querySelector("b");
+const line = demo.querySelector(".map path");
+let set;
+const middle = (element) => {
+  const [box, base] = [element, scene].map((one) => one.getBoundingClientRect());
+  return [box.left - base.left + box.width / 2, box.top - base.top + box.height / 2];
+};
+const draw = () => {
+  const [[x1, y1], [x2, y2]] = [item, cart].map(middle);
+  // Середина такой кривой отстоит от прямой на половину сдвига опорной точки
+  line.setAttribute("d", ["M", x1, y1, "Q", (x1 + x2) / 2, (y1 + y2) / 2 - set.bend * 2, x2, y2].join(" "));
+  const mark = line.getPointAtLength(line.getTotalLength() / 2);
+  demo.querySelector(".mark").style.translate = mark.x + "px " + mark.y + "px";
+};
+demo.querySelector("button").addEventListener("click", () => {
+  count.textContent = Number(count.textContent) % 99 + 1;
+  if (kit.calm.matches) return;
+  const copy = item.cloneNode(true);
+  copy.classList.add("fly");
+  delete copy.dataset.is;
+  copy.ariaHidden = "true";
+  copy.style.offsetPath = 'path("' + line.getAttribute("d") + '")';
+  copy.style.offsetRotate = set.rotate;
+  scene.append(copy);
+  // Именно transform: свойство scale применяется до offset-path и уводит копию с линии
+  copy.animate({ offsetDistance: ["0%", "100%"], transform: ["scale(1)", "scale(0.3)"] }, { duration: set.duration, easing: "ease-in-out", fill: "forwards" }).finished.then(() => copy.remove());
+});
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  if (first) new ResizeObserver(draw).observe(scene);
+  else draw();
+};
+'''

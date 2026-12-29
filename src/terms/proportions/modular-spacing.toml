@@ -71,6 +71,10 @@ min = 1.25
 max = 2
 step = 0.25
 
+[tip]
+ru = "Называйте ступени по размеру, а не по месту: `space-md`, а не `card-padding`. Тогда шкала годится для всего."
+en = "Name steps by size, not by where they are used: `space-md`, not `card-padding`. Then the scale works everywhere."
+
 [prompt]
 ru = "Заведи spacing scale в CSS-переменных: xs = {base} px, каждая следующая ступень в {ratio} раза больше, округляй до целых. Внутри группы бери xs, между группами lg. Отступов вне шкалы не добавляй."
 en = "Create a spacing scale as CSS variables: xs = {base} px, each next step is {ratio} times larger, rounded to whole numbers. Use xs inside a group and lg between groups. Add no spacing outside the scale."

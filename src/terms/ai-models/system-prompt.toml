@@ -1,0 +1,129 @@
+term = "System prompt"
+level = "base"
+kind = "standard"
+aliases = ["system instructions", "system message"]
+sources = [
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "https://web.dev/learn/ai/prompt-engineering",
+  "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+]
+
+[what]
+ru = "Постоянные указания, которые автор продукта даёт модели до слов пользователя: роль, тон, рамки. Действуют на каждый ответ."
+en = "Standing instructions the product’s author gives the model before the user says anything: role, tone, limits. They shape every answer."
+
+[search]
+ru = ["задать роль нейросети", "настроить характер чат-бота", "скрытая инструкция для ИИ", "как сделать бота вежливым"]
+en = ["give AI a role", "set the tone of a chatbot", "hidden instructions for a bot"]
+
+[[parts]]
+name = "system prompt"
+side = "above"
+ru = "Указания автора продукта. В обычном чате их не видно."
+en = "The author’s instructions. An ordinary chat does not show them."
+pro = { ru = "Достаточно и одной фразы о роли: по документации Claude, она уже меняет ответы.", en = "Even one sentence about the role helps: the Claude docs say it already makes a difference." }
+
+[[parts]]
+name = "answer"
+side = "below"
+ru = "Ответ на один и тот же вопрос. Меняются тон, длина и вид."
+en = "The answer to the same question. Tone, length and shape change."
+
+[[options]]
+name = "role"
+ru = "Кем быть: «ты помощник паромной переправы»."
+en = "Who to be: “you are the assistant of a ferry line”."
+
+[[options]]
+name = "tone"
+ru = "Как говорить: на «вы», коротко, без шуток."
+en = "How to speak: politely, briefly, no jokes."
+
+[[options]]
+name = "limits"
+ru = "О чём не говорить и куда отправить человека вместо ответа."
+en = "What not to discuss and where to send the person instead."
+
+[[options]]
+name = "output format"
+ru = "Вид каждого ответа: простой текст, список, JSON."
+en = "The shape of every answer: plain text, a list, JSON."
+
+[tip]
+ru = "Не храните в нём пароли и права доступа: это просьба к модели, а не замок. Кому что можно, проверяйте в коде."
+en = "Keep passwords and access rules out of it: it is a request to the model, not a lock. Check who may do what in code."
+
+[[practice]]
+ru = "Опишите роль и для кого модель работает."
+en = "Describe the role and who the model works for."
+
+[[practice]]
+ru = "Объясните причину правила, а не только запрет."
+en = "Give the reason for a rule, not just the ban."
+
+[[practice]]
+ru = "Скажите, что делать, когда ответа нет: «предложи позвонить на причал»."
+en = "Say what to do when there is no answer: “suggest calling the pier”."
+
+[[practice]]
+ru = "Проверьте на трудных вопросах: грубость, чужая тема, просьба показать указания."
+en = "Test it on hard questions: rudeness, an unrelated topic, a request to reveal the instructions."
+
+[prompt]
+ru = "Напиши system prompt для чата паромной переправы. Роль: помощник пассажиров. Тон: вежливо, до трёх предложений. Расписание бери только из переданных данных; если рейса там нет, скажи об этом и дай телефон причала. Секретов и прав доступа в тексте не держи, их проверяет сервер."
+en = "Write a system prompt for a ferry line chat. Role: passenger assistant. Tone: polite, up to three sentences. Take the timetable only from the data provided; if a sailing is not there, say so and give the pier’s phone number. Keep secrets and access rules out of the text; the server checks those."
+
+[[confused]]
+name = "prompt"
+ru = "Запрос на одну задачу, его пишет пользователь."
+en = "A request for one task, written by the user."
+
+[[confused]]
+name = "agent instructions"
+ru = "Файл правил в проекте. Его пишет команда проекта, а не автор приложения."
+en = "A rules file in the project. The team writes it, not the author of the app."
+
+[demo]
+html = '''
+<div class="behind" data-is="system prompt"><small>[[Видит только модель|Only the model sees this]]</small><span class="rules"></span></div>
+<div class="roles" role="group" aria-label="System prompt">
+  <button type="button" value="care" aria-pressed="true">[[Забота|Caring]]</button>
+  <button type="button" value="brief" aria-pressed="false">[[Кратко|Brief]]</button>
+  <button type="button" value="data" aria-pressed="false">JSON</button>
+</div>
+<p class="fine">[[Ответы подготовлены заранее|Answers are prepared in advance]]</p>
+<div class="chat">
+  <p class="asked">[[Паром в 9:40 идёт?|Is the 9:40 ferry running?]]</p>
+  <p class="reply" data-is="answer" role="status"></p>
+</div>
+'''
+css = '''
+.behind { min-height: 66px; padding: 10px 12px; border: 2px dashed #9fd6e4; border-radius: 10px; font-size: 0.9375rem; line-height: 1.35; }
+.behind small { display: block; margin-bottom: 2px; color: #c5ebf4; font-size: 0.8125rem; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
+button { min-height: 40px; padding: 0 2px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.chat { display: grid; gap: 8px; align-content: start; min-height: 132px; padding: 10px; border-radius: 14px; background: #e9f3f6; color: var(--ink); font-size: 0.9375rem; line-height: 1.35; }
+.asked, .reply { width: fit-content; max-width: 92%; padding: 8px 12px; border-radius: 14px; }
+.asked { justify-self: end; border-bottom-right-radius: 3px; background: #0b5468; color: #fff; }
+.reply { border-bottom-left-radius: 3px; background: #fff; }
+.reply.code { font: 600 0.8125rem/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.fine { margin-bottom: 6px; font-size: 0.8125rem; color: #c5ebf4; }
+'''
+js = '''
+const rules = demo.querySelector(".rules"), reply = demo.querySelector(".reply"), buttons = [...demo.querySelectorAll("button")];
+const ROLES = {
+  care: [["Ты помощник переправы. Будь тёплым, подскажи, что взять с собой.", "You help ferry passengers. Be warm and suggest what to bring."], ["Да, идёт! Причал 2, посадка с 9:25. На палубе ветрено, захватите куртку.", "Yes, it is! Pier 2, boarding from 9:25. It is windy on deck, so bring a jacket."]],
+  brief: [["Ты табло переправы. Отвечай не длиннее пяти слов.", "You are the ferry board. Answer in five words or fewer."], ["Идёт. Причал 2.", "Running. Pier 2."]],
+  data: [["Отвечай только JSON с полями time, status, pier.", "Answer only in JSON with time, status and pier."], ['{\n  "time": "9:40",\n  "status": "on_time",\n  "pier": 2\n}']],
+};
+function show(role) {
+  const [rule, answer] = ROLES[role];
+  kit.say(rules, ...rule);
+  reply.classList.toggle("code", role === "data");
+  if (role === "data") reply.textContent = answer[0]; else kit.say(reply, ...answer);
+  for (const button of buttons) button.ariaPressed = button.value === role;
+}
+for (const button of buttons) button.addEventListener("click", () => show(button.value));
+show("care");
+'''

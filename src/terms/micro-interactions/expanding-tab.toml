@@ -1,0 +1,163 @@
+term = "Expanding tab"
+level = "base"
+kind = "heuristic"
+aliases = ["expanding tab bar", "expanding label"]
+sources = [
+  "https://github.com/material-components/material-components-android/blob/master/docs/components/BottomNavigation.md",
+  "https://atlassian.design/foundations/motion/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://css-tricks.com/css-grid-can-do-auto-height-transitions/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Выбранный пункт нижнего меню раздвигается и показывает подпись, его иконка заливается цветом. У остальных видна только иконка."
+en = "The selected item in a bottom bar widens to show its label, and its icon fills in. The others show only an icon."
+
+[search]
+ru = ["подпись появляется только у выбранной иконки", "иконка в нижнем меню раздвигается", "пункт меню расширяется при выборе", "иконка заливается, когда выбрана"]
+en = ["label shows only on the selected icon", "bottom menu item widens when selected", "icon fills in when active"]
+
+[[parts]]
+name = "active tab"
+side = "above"
+ru = "Выбранный пункт. Он шире остальных, иконка в нём залита."
+en = "The selected item. It is wider than the rest and its icon is filled."
+
+[[parts]]
+name = "label"
+side = "below"
+ru = "Подпись. Она есть у каждого пункта, но видна только у выбранного."
+en = "The label. Every item has one, but only the selected item shows it."
+pro = { ru = "Не удаляйте скрытую подпись из разметки: её читает скринридер.", en = "Keep the hidden label in the markup: screen readers need it." }
+
+[[parts]]
+name = "inactive tab"
+side = "below"
+ru = "Невыбранный пункт: одна контурная иконка."
+en = "An item that is not selected: just an outlined icon."
+
+[[options]]
+name = "selected only"
+ru = "Подпись только у выбранного пункта. В Material для Android так по умолчанию, если пунктов четыре и больше."
+en = "Only the selected item has a label. Material for Android does this by default with four or more items."
+
+[[options]]
+name = "always labeled"
+ru = "Подписи видны у всех. Понятнее, но нужно место. В Material для Android так по умолчанию, если пунктов не больше трёх."
+en = "Every label is visible. Clearer, but it needs room. Material for Android does this by default with three items or fewer."
+
+[[options]]
+name = "filled icon"
+ru = "Контурная иконка становится залитой. Так выбор заметен не только по цвету."
+en = "An outlined icon becomes filled, so the choice does not rely on color alone."
+
+[[options]]
+name = "0fr → 1fr"
+ru = "Ширина подписи в CSS: `grid-template-columns` от `0fr` до `1fr`. Размер в пикселях знать не нужно."
+en = "Label width in CSS: `grid-template-columns` from `0fr` to `1fr`. You do not need the size in pixels."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 0
+max = 1000
+step = 50
+good = [150, 300]
+
+[[knobs]]
+id = "gap"
+ru = "До подписи"
+en = "Gap to label"
+unit = "px"
+value = 6
+min = 0
+max = 12
+
+[tip]
+ru = "Раздвигайте пункт за 150–300 ms, а экран меняйте сразу. Если иконку трудно угадать, оставьте подписи у всех пунктов."
+en = "Widen the item in 150–300 ms, but switch the screen at once. If an icon is hard to guess, keep labels on every item."
+
+[[practice]]
+ru = "Проверьте, понятны ли иконки без слов. Если нет, показывайте все подписи."
+en = "Check that the icons make sense without words. If not, show every label."
+
+[[practice]]
+ru = "Держите подпись в одну строку: `white-space: nowrap`. Иначе по пути она переломится."
+en = "Keep the label on one line with `white-space: nowrap`, or it will wrap on the way."
+
+[[practice]]
+ru = "Раскрывайте новый пункт и сворачивайте старый одновременно, за одно и то же время. Тогда общая ширина почти не меняется."
+en = "Open the new item and close the old one together, over the same time. The total width then barely changes."
+
+[[practice]]
+ru = "Проверьте самую длинную подпись на каждом языке: панель не должна вылезать за экран 320 px."
+en = "Test the longest label in every language: the bar must fit a 320 px screen."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` меняйте ширину и заливку мгновенно."
+en = "Under `prefers-reduced-motion` change the width and the fill instantly."
+
+[prompt]
+ru = "Сделай в нижней навигации expanding tab: у выбранного пункта иконка залита и справа через {gap} px видна подпись, у остальных только контурная иконка. Ширину подписи анимируй через grid-template-columns 0fr → 1fr за {duration} ms, ease-out. Скрытые подписи оставь для скринридера. При prefers-reduced-motion без анимации."
+en = "Make the bottom navigation use an expanding tab: the selected item has a filled icon and a label {gap} px to its right, the others show only an outlined icon. Animate the label width with grid-template-columns 0fr → 1fr in {duration} ms, ease-out. Keep hidden labels for screen readers. No animation under prefers-reduced-motion."
+
+[[confused]]
+name = "sliding indicator"
+ru = "Подложка переезжает от пункта к пункту. В expanding tab меняется ширина самих пунктов."
+en = "A highlight travels between items. In an expanding tab the items themselves change width."
+
+[[confused]]
+name = "accordion"
+ru = "Раскрывает блок с содержимым вниз, а не подпись в меню."
+en = "Opens a block of content downward, not a label in a menu."
+
+[demo]
+html = '''
+<div class="app">
+  <div class="body"><b class="now" role="status"></b><span class="line"></span><span class="line short"></span></div>
+  <div class="bar" role="group" aria-label="Expanding tab">
+    <button type="button" aria-pressed="true" data-is="active tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span class="open" data-is="label"><span class="text">[[Дом|Home]]</span></span></button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5H4v11h4v4l5-4h7z"/></svg><span class="open"><span class="text">[[Чаты|Chats]]</span></span></button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C6 15 3 12 3 8a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 4-3 7-9 12z"/></svg><span class="open"><span class="text">[[Любимое|Saved]]</span></span></button>
+    <button type="button" aria-pressed="false" data-is="inactive tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3-6 8-6s8 2 8 6z"/></svg><span class="open"><span class="text">[[Я|Me]]</span></span></button>
+  </div>
+</div>
+'''
+css = '''
+.app { max-width: 320px; margin: 0 auto; border-radius: 20px; background: #fff; color: var(--ink); }
+.body { display: grid; gap: 12px; padding: 16px 16px 24px; }
+.short { width: 60%; }
+.bar { display: flex; justify-content: space-between; padding: 4px; border-radius: 0 0 20px 20px; background: var(--surface); }
+button { display: flex; align-items: center; min-height: 44px; padding: 0 10px; border: 0; border-radius: 99px; background: none; font-size: 0.9375rem; font-weight: 600; transition: background var(--time), color var(--time); }
+svg { flex: none; width: 22px; height: 22px; fill: transparent; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: fill var(--time); }
+.open { display: grid; grid-template-columns: 0fr; transition: grid-template-columns var(--time) cubic-bezier(0.2, 0, 0, 1); }
+.text { min-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: opacity var(--time); }
+.text > span { padding-left: var(--gap); }
+button[aria-pressed="true"] { background: var(--movement); color: #fff; }
+button[aria-pressed="true"] svg { fill: currentColor; }
+button[aria-pressed="true"] .open { grid-template-columns: 1fr; }
+button[aria-pressed="true"] .text { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { button, svg, .open, .text { transition: none; } }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll("button")];
+const pick = (button) => {
+  const idle = buttons.findLast((other) => other !== button);
+  for (const other of buttons) {
+    other.setAttribute("aria-pressed", other === button);
+    other.dataset.is = other === button ? "active tab" : other === idle ? "inactive tab" : "";
+    other.querySelector(".open").dataset.is = other === button ? "label" : "";
+  }
+  demo.querySelector(".now").replaceChildren(...button.querySelector(".text").cloneNode(true).childNodes);
+};
+for (const button of buttons) button.addEventListener("click", () => pick(button));
+pick(buttons[0]);
+return (knobs) => {
+  demo.style.setProperty("--time", knobs.duration + "ms");
+  demo.style.setProperty("--gap", knobs.gap + "px");
+};
+'''

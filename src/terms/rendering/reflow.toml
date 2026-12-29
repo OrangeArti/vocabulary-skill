@@ -52,6 +52,10 @@ ru = "Что менять"
 en = "What to change"
 choices = ["height", "margin-bottom", "font-size"]
 
+[tip]
+ru = "Сначала прочитайте все размеры, потом меняйте стили. Чередование в цикле заставляет браузер пересчитывать страницу на каждом шаге."
+en = "Read all sizes first, then change styles. Alternating them in a loop forces the browser to recalculate the page at every step."
+
 [prompt]
 ru = "Анимация дёргается, потому что меняет `{property}` и вызывает reflow на каждом кадре. Перепиши её на `transform` и `opacity`, внешний вид сохрани."
 en = "The animation stutters because it changes `{property}` and causes a reflow on every frame. Rewrite it with `transform` and `opacity` and keep the look."

@@ -1,0 +1,146 @@
+term = "Folder tab card"
+level = "base"
+kind = "trend"
+aliases = ["file folder card", "tabbed card"]
+sources = [
+  "https://blog.master.dev/modern-css-round-out-tabs/",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/other/pocket-cut-off",
+]
+
+[what]
+ru = "Карточка с выступом сверху, как у бумажной папки. На выступе короткая подпись, а из папки выглядывают листы."
+en = "A card with a raised tab on top, like a paper folder. The tab holds a short label, and sheets peek out from inside."
+
+[search]
+ru = ["карточка как папка", "карточка с ушком сверху", "папка с листами внутри", "выступ с подписью над карточкой"]
+en = ["card that looks like a folder", "card with a tab on top", "folder with papers inside"]
+
+[[parts]]
+name = "tab"
+side = "above"
+ru = "Выступ с названием или категорией. Одно-два слова."
+en = "The raised part with a name or a category. One or two words."
+
+[[parts]]
+name = "flare"
+side = "above"
+ru = "Плавный переход от выступа к папке. Без него видно, что это два прямоугольника."
+en = "The smooth curve from the tab into the folder. Without it you see two rectangles."
+pro = { ru = "Радиус перехода берите таким же, как у верхних углов выступа.", en = "Use the same radius for the flare as for the top corners of the tab." }
+
+[[parts]]
+name = "sheets"
+side = "above"
+ru = "Края листов. Намекают, что внутри что-то есть."
+en = "Edges of the sheets. They hint that there is something inside."
+
+[[options]]
+name = "shape()"
+ru = "Весь контур одной кривой в `clip-path`. Старым браузерам оставьте обычный скруглённый выступ."
+en = "The whole outline as one curve in `clip-path`. Leave older browsers a plain rounded tab."
+
+[[options]]
+name = "radial-gradient"
+ru = "Вогнутый уголок рядом с выступом рисуют градиентом. Работает везде, но цвет папки должен быть ровным."
+en = "The concave corner next to the tab is drawn with a gradient. Works everywhere, but the folder needs a flat color."
+
+[[options]]
+name = "best for"
+ru = "Проекты, дела, рецепты, подборки: всё, внутри чего лежит несколько вещей."
+en = "Projects, cases, recipes, collections: anything that holds several items."
+
+[[knobs]]
+id = "flare"
+ru = "Плавность перехода"
+en = "Flare size"
+unit = "px"
+value = 14
+min = 0
+max = 24
+
+[[knobs]]
+id = "tab"
+ru = "Ширина выступа"
+en = "Tab width"
+unit = "%"
+value = 46
+min = 40
+max = 65
+
+[tip]
+ru = "Делайте папкой то, что открывается и хранит несколько вещей. Если выступ ничего не переключает, не красьте его как кнопку."
+en = "Use a folder for things that open and hold several items. If the tab switches nothing, do not style it like a button."
+
+[[practice]]
+ru = "Соберите три слоя: задняя стенка с выступом, листы, передняя стенка."
+en = "Build three layers: a back wall with the tab, the sheets, a front wall."
+
+[[practice]]
+ru = "Сделайте заднюю стенку темнее передней, тогда глубина видна почти без тени."
+en = "Make the back wall darker than the front one, and depth shows almost without a shadow."
+
+[[practice]]
+ru = "Покажите 1–2 края листов. Больше — уже беспорядок."
+en = "Show the edges of 1–2 sheets. More looks messy."
+
+[[practice]]
+ru = "При наведении чуть приподнимайте листы, а при открытии опускайте переднюю стенку. При `prefers-reduced-motion` без анимации."
+en = "Lift the sheets a little on hover and lower the front wall on open. No animation under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай карточку проекта как бумажную папку: задняя стенка с выступом шириной {tab}% и плавным переходом {flare} px, перед ней два листа, передняя стенка светлее. На выступе название, спереди дата и число листов. При наведении листы чуть приподнимаются, при открытии передняя стенка опускается за 250 ms, при prefers-reduced-motion сразу."
+en = "Make the project card look like a paper folder: a back wall with a tab {tab}% wide and a {flare} px flare, two sheets in front of it, a lighter front wall. The name goes on the tab, the date and the number of sheets on the front. On hover the sheets rise a little; on open the front wall drops in 250 ms, instantly under prefers-reduced-motion."
+
+[[confused]]
+name = "tabs"
+ru = "Вкладки переключают содержимое. Здесь выступ только подписывает папку."
+en = "Tabs switch content. Here the tab only labels the folder."
+
+[[confused]]
+name = "card deck"
+ru = "Стопка одинаковых карточек без папки и выступа."
+en = "A pile of equal cards with no folder and no tab."
+
+[demo]
+html = '''
+<div class="binder">
+  <b class="ear" data-is="tab">[[Улей № 3|Hive No. 3]]</b>
+  <i class="bend" data-is="flare"></i>
+  <div class="back"></div>
+  <div class="leaf far"></div>
+  <div class="leaf near"><p>[[Мёд: 14 кг|Honey: 14 kg]]<br>[[Матка на месте|Queen is in place]]</p></div>
+  <i class="peek" data-is="sheets"></i>
+  <div class="front">
+    <p><b>[[Осмотр 12 мая|Check, 12 May]]</b><span>[[2 листа|2 sheets]]</span></p>
+    <button type="button" aria-expanded="false">[[Открыть|Open]]</button>
+  </div>
+</div>
+'''
+css = '''
+.binder { --tab: 46%; --flare: 14px; --back: #c98f35; position: relative; max-width: 380px; height: 232px; margin: 0 auto; color: #2d1c05; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.35)); }
+.ear { position: absolute; left: 0; top: 0; width: var(--tab); height: 37px; padding: 6px 8px 0 14px; border-radius: 12px 12px 0 0; background: var(--back); line-height: 1.5; white-space: nowrap; }
+.bend { position: absolute; left: var(--tab); top: 12px; width: 24px; height: 24px; }
+.bend::before { content: ""; position: absolute; left: -0.5px; bottom: 0; width: var(--flare); height: var(--flare); background: radial-gradient(circle at 100% 0, #0000 calc(var(--flare) - 0.5px), var(--back) var(--flare)); }
+.back { position: absolute; inset: 36px 0 0; border-radius: 0 12px 12px 12px; background: var(--back); }
+.leaf { position: absolute; left: 12px; right: 12px; top: 54px; height: 120px; border-radius: 3px; background: #fff; box-shadow: 0 0 4px rgb(60 30 0 / 0.35); }
+.leaf.far { top: 46px; left: 20px; right: 8px; rotate: 1deg; background: #e9f1ee; }
+.leaf p { padding: 16px 12px 0; color: #234; font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+.peek { position: absolute; right: 16px; top: 52px; width: 32px; height: 20px; }
+.front { position: absolute; inset: 72px 0 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: space-between; gap: 8px 12px; padding: 10px 16px; border-radius: 6px 6px 12px 12px; background: linear-gradient(#f0c36f, #e6b45a); box-shadow: 0 -2px 5px rgb(60 30 0 / 0.3); }
+.front p b { display: block; font-size: 1.25rem; line-height: 1.2; }
+button { min-height: 44px; padding: 0 18px; border: 2px solid #2d1c05; border-radius: 8px; background: #2d1c05; color: #fff; font-weight: 600; }
+button:focus-visible { outline-color: #2d1c05; }
+.open .front { top: 111px; }
+.open .far { rotate: 2deg; }
+.binder:not(.open):hover .leaf { translate: 0 -5px; }
+@media (prefers-reduced-motion: no-preference) { .leaf, .front { transition: translate 0.25s ease-out, rotate 0.25s ease-out, top 0.25s ease-out; } }
+'''
+js = '''
+const binder = demo.querySelector(".binder"), button = demo.querySelector("button");
+button.addEventListener("click", () => {
+  const open = binder.classList.toggle("open");
+  button.ariaExpanded = open;
+  kit.say(button, ...(open ? ["Закрыть", "Close"] : ["Открыть", "Open"]));
+});
+return ({ flare, tab }) => { binder.style.setProperty("--flare", flare + "px"); binder.style.setProperty("--tab", tab + "%"); };
+'''

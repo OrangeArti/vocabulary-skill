@@ -1,0 +1,193 @@
+term = "Line art"
+level = "base"
+kind = "standard"
+aliases = ["line drawing", "linework", "outline illustration"]
+sources = [
+  "https://en.wikipedia.org/wiki/Line_art",
+]
+
+[what]
+ru = "Рисунок из отчётливых линий на чистом фоне, почти без тени и заливки."
+en = "A drawing made of distinct lines on a plain background, with almost no shading or fill."
+
+[search]
+ru = ["рисунок одной линией", "контурная иллюстрация", "рисунок тушью без закраски", "линейный рисунок", "лайн-арт"]
+en = ["one line drawing", "outline illustration", "ink drawing no shading"]
+
+[[parts]]
+name = "contour"
+side = "above"
+ru = "Линия по краю предмета. Она одна держит всю форму."
+en = "The line along the edge of the object. It alone carries the form."
+
+[[parts]]
+name = "accent"
+side = "above"
+ru = "Одно пятно или линия цвета. Больше в рисунке ничего не закрашено."
+en = "One spot or line of color. Nothing else in the drawing is filled."
+
+[[parts]]
+name = "gap"
+side = "below"
+ru = "Место, где линия оборвалась. Глаз дорисует её сам."
+en = "A place where the line breaks off. The eye completes it."
+pro = { ru = "Обрывайте линию на свету и на ровных участках. На углах и стыках оставляйте.", en = "Break the line in the light and on calm stretches. Keep it at corners and joints." }
+
+[[options]]
+name = "uniform line"
+ru = "Одна толщина везде. Спокойно и технично, как у значков."
+en = "One width everywhere. Calm and technical, as in icons."
+
+[[options]]
+name = "varied line"
+ru = "Толщина меняется от нажима. Живо, видно руку."
+en = "The width follows the pressure. Lively, you can see the hand."
+
+[[options]]
+name = "one-line drawing"
+ru = "Весь рисунок не отрывая пера."
+en = "The whole drawing without lifting the pen."
+
+[[options]]
+name = "tone"
+ru = "Если нужна тень, её передают точками или штрихами, а не серым."
+en = "If shade is needed, it is made with dots or strokes, not with gray."
+
+[[options]]
+name = "best for"
+ru = "Книги, упаковка, открытки, инструкции, пустые состояния в приложении."
+en = "Books, packaging, cards, manuals, empty states in an app."
+
+[[knobs]]
+id = "weight"
+ru = "Толщина линии"
+en = "Line weight"
+unit = "px"
+value = 5
+min = 1
+max = 12
+
+[[knobs]]
+id = "open"
+ru = "Не дорисовано"
+en = "Left undrawn"
+unit = "%"
+value = 10
+min = 0
+max = 60
+step = 5
+
+[tip]
+ru = "Опишите саму линию: толщину, нажим, чем нарисована, сколько не дорисовано. Просто «line art» даст очередное лицо с листиком."
+en = "Describe the line itself: width, pressure, pen type, how much is left undrawn. Plain “line art” gives you yet another face with a leaf."
+
+[[practice]]
+ru = "Выберите конкретный предмет из темы, с узнаваемым силуэтом."
+en = "Pick a specific object from the subject, with a clear silhouette."
+
+[[practice]]
+ru = "Решите, какая линия: ровная от лайнера или живая от кисти."
+en = "Decide on the line: even as from a fineliner, or lively as from a brush."
+
+[[practice]]
+ru = "Уберите внутренние детали, пока предмет ещё узнаётся."
+en = "Remove inner details for as long as the object still reads."
+
+[[practice]]
+ru = "Оборвите контур в двух-трёх местах."
+en = "Break the contour in two or three places."
+
+[[practice]]
+ru = "Добавьте один цветной акцент там, где смысл."
+en = "Add one color accent where the meaning is."
+
+[prompt]
+ru = "Нарисуй SVG-иллюстрацию в стиле line art: такса на поводке, контур толщиной {weight} px с меняющимся нажимом, {open}% контура оставь открытым, без теней и заливок. Один томатно-красный акцент — поводок. Много пустого места, картинке дай текстовое описание."
+en = "Draw an SVG illustration as line art: a dachshund on a leash, a {weight} px contour with varying pressure, leave {open}% of it open, no shading or fills. One tomato-red accent, the leash. Plenty of empty space, and give the picture a text description."
+
+[image]
+ru = "Рисунок тушью: такса в профиль на поводке, одна уверенная линия кистью, от волосяной до толстой, контур местами разомкнут, без теней, единственный цвет — томатно-красный поводок, широкие белые поля."
+en = "Ink line drawing of a dachshund in profile on a leash, one confident brush line varying from hairline to thick, contours left open in places, no shading, the only color is a tomato-red leash, wide white margins."
+
+[[confused]]
+name = "engraving"
+ru = "Там линиями лепят тень и объём, их сотни."
+en = "There lines build shade and volume, in their hundreds."
+
+[[confused]]
+name = "line drawing"
+ru = "Так в анимации называют линию, которая рисуется на глазах."
+en = "In motion design, a line that draws itself on screen."
+
+[[confused]]
+name = "blueprint"
+ru = "Чертёж с размерами. Точность важнее характера линии."
+en = "A drawing with dimensions. Accuracy matters more than the character of the line."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <svg viewBox="0 0 400 236" role="img" aria-label="Dachshund, line art"><path class="probe" fill="none"/><g class="ink"></g><g class="red"></g></svg>
+  <i class="back" data-is="contour"></i><i class="leash" data-is="accent"></i><i class="space" data-is="gap"></i>
+  <p class="name">[[Долгая прогулка|The long walk]]</p>
+</div>
+<button type="button" class="btn ghost" aria-pressed="true">[[Живой нажим|Varied pressure]]</button>
+'''
+css = '''
+.sheet { position: relative; max-width: 440px; margin: 0 auto; background: #fff; color: #17181c; }
+svg { display: block; width: 100%; }
+.ink { fill: #17181c; }
+.red { fill: #d8331f; }
+i { position: absolute; }
+.back { left: 45%; top: 37%; width: 8%; height: 6%; }
+.leash { left: 72%; top: 10%; width: 10%; height: 8%; }
+.space { left: 13%; top: 30%; width: 6%; height: 7%; }
+.name { padding: 0 16px 12px; font: italic 400 1.125rem/1.2 Georgia, "Times New Roman", serif; text-align: right; }
+.btn { display: block; margin: 12px 0 0 auto; }
+.btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (min-width: 720px) { .btn { margin-right: auto; } }
+'''
+js = '''
+const ink = demo.querySelector(".ink"), red = demo.querySelector(".red"), button = demo.querySelector("button"), probe = demo.querySelector(".probe");
+// Линия и место разрыва на ней, от 0 до 1
+const LINES = [
+  ["M382 62C372 92 354 112 326 116 276 104 214 112 164 108 146 106 138 92 134 74 128 52 110 42 92 46 78 50 54 68 30 76", 0.5],
+  ["M30 76C20 80 20 92 30 95 52 100 76 100 96 98", 0.6],
+  ["M118 58C136 58 150 84 141 116 134 128 118 118 114 96 110 78 110 64 118 58", 0.86],
+  ["M100 100C102 122 106 138 118 152 119 168 116 182 113 194 104 195 98 200 99 206L132 206C134 188 138 172 146 160", 0.12],
+  ["M146 160C188 170 238 168 276 158", 0.5],
+  ["M276 158C280 172 278 184 275 194 267 195 261 200 262 206L294 206C296 192 302 180 314 170 332 156 336 136 326 116", 0.9],
+  ["M152 166C154 180 152 190 150 198L166 198C168 186 170 176 176 168", 0.3],
+  ["M304 180C306 188 304 194 302 198L318 198C320 188 324 178 328 164", 0.3],
+  ["M84 98C80 92 74 89 66 90", 0.95],
+  ["M20 214C90 210 180 216 268 211M298 212C330 211 352 213 378 211", 0.3],
+];
+let varied = true, set = { weight: 5, open: 10 };
+// Каждая линия превращается в узкую фигуру: так её толщина может меняться
+function stroke(path, width, hole, open, seed) {
+  probe.setAttribute("d", path);
+  const length = probe.getTotalLength(), steps = Math.ceil(length / 3);
+  let shape = "", up = [], down = [];
+  const flush = () => { if (up.length > 1) shape += "M" + [...up, ...down.reverse()].join("L") + "Z"; up = []; down = []; };
+  for (let step = 0; step <= steps; step++) {
+    const t = step / steps, point = probe.getPointAtLength(t * length), next = probe.getPointAtLength(Math.min(length, t * length + 1)), last = probe.getPointAtLength(Math.max(0, t * length - 1));
+    const far = Math.abs(t - hole) - open / 2, run = Math.hypot(next.x - last.x, next.y - last.y) || 1;
+    if (open && far < 0 || run > 2.5) { flush(); continue; }
+    const taper = Math.min(1, 0.25 + Math.min(t, 1 - t, open ? far : 1) * length / 26);
+    const half = Math.max(0.5, varied ? width * taper * (0.62 + 0.42 * Math.sin(t * 7 + seed * 2.1)) : width / 2) * (varied ? 0.75 : 1);
+    const dx = -(next.y - last.y) / run * half, dy = (next.x - last.x) / run * half;
+    up.push((point.x + dx).toFixed(1) + " " + (point.y + dy).toFixed(1)); down.push((point.x - dx).toFixed(1) + " " + (point.y - dy).toFixed(1));
+  }
+  flush();
+  return shape;
+}
+function draw() {
+  const weight = +set.weight, open = set.open / 100;
+  const body = LINES.map(([path, hole], index) => stroke(path, weight * (index === 9 ? 0.5 : 1), hole, open, index)).join("");
+  ink.innerHTML = '<path d="' + body + '"/><circle cx="84" cy="68" r="4.500"/><path d="M34 72c-10-2-20 4-18 12 4 6 14 4 18-2z"/>';
+  red.innerHTML = '<path d="' + stroke("M103 110C114 118 128 124 142 124", weight * 0.6 + 5, 0, 0, 3) + stroke("M140 122C176 40 236 96 300 40 316 26 326 12 330 0", Math.max(1.5, weight * 0.55), 0, 0, 1) + '"/>';
+}
+button.addEventListener("click", () => { varied = !varied; button.ariaPressed = varied; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

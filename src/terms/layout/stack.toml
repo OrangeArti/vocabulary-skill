@@ -7,6 +7,7 @@ sources = [
   "https://mui.com/material-ui/react-stack/",
   "https://developer.apple.com/documentation/swiftui/vstack",
   "https://api.flutter.dev/flutter/widgets/Stack-class.html",
+  "https://www.nngroup.com/articles/gestalt-proximity/",
 ]
 
 [what]
@@ -74,6 +75,10 @@ id = "direction"
 ru = "Направление"
 en = "Direction"
 choices = ["vertical", "horizontal"]
+
+[tip]
+ru = "Возьмите 2–3 значения промежутка из общей шкалы: меньше внутри группы, больше между группами."
+en = "Take 2–3 gap values from a shared scale: smaller inside a group, larger between groups."
 
 [prompt]
 ru = "Собери элементы в Stack: направление {direction}, gap {gap} px. Отступы задавай только на контейнере, у самих элементов margin убери."

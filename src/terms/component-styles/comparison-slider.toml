@@ -1,0 +1,175 @@
+term = "Comparison slider"
+level = "base"
+kind = "heuristic"
+aliases = ["before and after slider", "image comparison", "wipe slider"]
+sources = [
+  "https://cloudfour.com/thinks/building-an-accessible-image-comparison-web-component/",
+]
+
+[what]
+ru = "Две версии одного кадра лежат друг на друге. Тянешь ручку, и одна сменяет другую на том же месте."
+en = "Two versions of one picture lie on top of each other. Drag the handle and one replaces the other in the same place."
+
+[search]
+ru = ["до и после с ползунком", "сравнить две фотографии", "шторка между картинками", "картинка сдвигается и видно что было"]
+en = ["before after image drag", "compare two photos", "slide to reveal the other picture"]
+
+[[parts]]
+name = "before"
+side = "above"
+ru = "Нижний слой: как было. Подпись помогает не перепутать стороны."
+en = "The bottom layer: how it was. The label keeps the sides from being mixed up."
+
+[[parts]]
+name = "after"
+side = "above"
+ru = "Верхний слой: как стало. Видна только часть справа от границы."
+en = "The top layer: how it is now. Only the part to the right of the divider shows."
+
+[[parts]]
+name = "handle"
+side = "below"
+ru = "Ручка на границе. Стрелки в обе стороны подсказывают, что её можно тянуть."
+en = "The handle on the divider. Arrows both ways hint that it can be dragged."
+pro = { ru = "Под ручкой оставьте обычный `input type=\"range\"`: мышь, палец, клавиатура и скринридер заработают сразу.", en = "Keep a native `input type=\"range\"` under the handle: mouse, touch, keyboard and screen reader work at once." }
+
+[[options]]
+name = "horizontal"
+ru = "Граница ходит влево и вправо. Обычный выбор."
+en = "The divider moves left and right. The usual choice."
+
+[[options]]
+name = "vertical"
+ru = "Граница ходит вверх и вниз. На телефоне спорит с прокруткой страницы."
+en = "The divider moves up and down. On a phone it fights with page scrolling."
+
+[[options]]
+name = "side by side"
+ru = "Две картинки рядом. Лучше, если кадры сняты с разных точек."
+en = "Two pictures next to each other. Better when the shots come from different spots."
+
+[[options]]
+name = "best for"
+ru = "Ремонт, обработка фото, перекраска, карта старая и новая, эскиз и результат."
+en = "Renovation, photo editing, recoloring, an old and a new map, a sketch and the result."
+
+[[knobs]]
+id = "start"
+ru = "Место границы"
+en = "Divider position"
+unit = "%"
+value = 50
+min = 5
+max = 95
+step = 5
+
+[[knobs]]
+id = "shift"
+ru = "Сдвиг кадра"
+en = "Frame mismatch"
+unit = "px"
+value = 0
+min = 0
+max = 20
+
+[tip]
+ru = "Снимайте оба кадра с одной точки и обрезайте одинаково: даже небольшой сдвиг ломает сравнение. Начинайте с середины."
+en = "Shoot both pictures from one spot and crop them the same: even a small shift breaks the comparison. Start in the middle."
+
+[[practice]]
+ru = "Подготовьте два кадра одного размера, где края предметов совпадают."
+en = "Prepare two pictures of the same size with object edges that line up."
+
+[[practice]]
+ru = "Положите их друг на друга и обрежьте верхний через `clip-path` с CSS-переменной."
+en = "Stack them and cut the top one with `clip-path` and a CSS variable."
+
+[[practice]]
+ru = "Управляйте переменной через `input type=\"range\"` и дайте ему подпись."
+en = "Drive the variable from an `input type=\"range\"` and give it a label."
+
+[[practice]]
+ru = "Подпишите обе стороны и опишите разницу текстом для тех, кто не видит картинку."
+en = "Label both sides and describe the difference in words for people who cannot see it."
+
+[prompt]
+ru = "Сделай сравнение «до и после» с ползунком: два кадра одного размера друг на друге, верхний обрезан clip-path, положение границы в CSS-переменной и меняется через input type=range с подписью. Начальное положение {start}%, сдвиг между кадрами {shift} px. Ручка не меньше 44 px, фокус виден, вертикальная прокрутка пальцем работает."
+en = "Build a before and after slider: two pictures of the same size stacked, the top one cut with clip-path, the divider position in a CSS variable driven by a labeled input type=range. Start at {start}%, mismatch between the frames {shift} px. The handle is at least 44 px, focus is visible, vertical touch scrolling still works."
+
+[[confused]]
+name = "slider"
+ru = "Выбирает число. Здесь тот же ползунок двигает границу между картинками."
+en = "Picks a number. Here the same control moves a divider between pictures."
+
+[[confused]]
+name = "carousel"
+ru = "Картинки сменяют друг друга по очереди. Здесь обе видны сразу, в одном кадре."
+en = "Pictures replace one another in turn. Here both show at once in a single frame."
+
+[[confused]]
+name = "crossfade"
+ru = "Одна картинка плавно проступает сквозь другую, границы нет."
+en = "One picture gradually shows through the other, with no divider."
+
+[demo]
+html = '''
+<div class="compare">
+  <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" class="old" aria-hidden="true">
+    <defs>
+      <g id="comparison-slider-window"><path d="M0 0h30v40H0z" fill="var(--trim)"/><path d="M4 4h22v32H4z" fill="var(--glass)"/><path d="M14 4h2v32h-2zM4 18h22v2H4z" fill="var(--trim)"/></g>
+      <g id="comparison-slider-house">
+        <path d="M0 0h320v210H0z" fill="var(--sky)"/><path d="M0 186h320v24H0z" fill="var(--road)"/>
+        <path d="M0 80h44v106H0zM276 66h44v120h-44z" fill="var(--far)"/>
+        <path d="M44 60h232v126H44z" fill="var(--wall)"/><path d="M34 62 62 26h196l28 36z" fill="var(--roof)"/><path d="M38 58h244v8H38zM44 122h232v5H44z" fill="var(--trim)"/>
+        <path d="M140 60V44l20-14 20 14v16z" fill="var(--wall)"/><circle cx="160" cy="48" r="7" fill="var(--glass)" stroke="var(--trim)" stroke-width="3"/>
+        <use href="#comparison-slider-window" x="87" y="72"/><use href="#comparison-slider-window" x="145" y="72"/><use href="#comparison-slider-window" x="203" y="72"/><use href="#comparison-slider-window" x="87" y="134"/><use href="#comparison-slider-window" x="203" y="134"/>
+        <path d="M140 134h40v52h-40z" fill="var(--trim)"/><path d="M145 139h30v47h-30z" fill="var(--door)"/><path d="M130 186h60v5h-60z" fill="var(--trim)"/>
+      </g>
+    </defs>
+    <use href="#comparison-slider-house"/>
+    <path d="m62 66 8 18-6 12 10 20M262 128l-8 14 6 10-9 16M128 66l-6 12 5 8" fill="none" stroke="#4a4038" stroke-width="2"/>
+    <path d="M196 134h38l4 10-40 26-6-4zM90 72l36 40-5 5-36-40z" fill="#7d6248"/>
+    <path d="M206 60h26l-5 14 4 9-14 4-10-11z" fill="#9c5f4a"/>
+  </svg>
+  <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" class="new" aria-hidden="true">
+    <use href="#comparison-slider-house"/>
+    <path d="M84 113h36v7H84zM200 113h36v7h-36zM142 113h36v7h-36z" fill="#7a3b1d"/>
+    <path d="M84 113q4-9 9 0 4-9 9 0 4-9 9 0 4-9 9 0zM142 113q4-9 9 0 4-9 9 0 4-9 9 0 4-9 9 0zM200 113q4-9 9 0 4-9 9 0 4-9 9 0 4-9 9 0z" fill="#e8364f"/>
+    <circle cx="298" cy="24" r="12" fill="#fff3b0"/>
+  </svg>
+  <span class="mark was" data-is="before">[[Было|Before]]</span><span class="mark now" data-is="after">[[Стало|After]]</span>
+  <span class="rule"></span><span class="grip" data-is="handle"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m17 14-8 8 8 8M27 14l8 8-8 8"/></svg></span>
+  <label class="hidden" for="comparison-slider-range">[[Сколько показать «до»|How much of the before picture to show]]</label>
+  <input id="comparison-slider-range" type="range" min="0" max="100" value="50">
+</div>
+<p class="house"><span>[[Речная, 14|14 River St]]</span><span>[[дом 1908 года|built in 1908]]</span></p>
+'''
+css = '''
+.compare { --at: 50%; --shift: 0px; position: relative; aspect-ratio: 320 / 210; border-radius: 10px; overflow: hidden; background: #8c8f8d; }
+.compare > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.old { --sky: #aeb3b1; --road: #6d6b66; --far: #94948d; --wall: #a89a84; --roof: #5e5550; --trim: #857a69; --glass: #3d4446; --door: #57493b; }
+.new { --sky: #8fd3ee; --road: #b9a88f; --far: #f0c9a0; --wall: #f7b32b; --roof: #b5402c; --trim: #fffaf0; --glass: #24556b; --door: #1f6f5c; clip-path: inset(0 0 0 var(--at)); }
+.new > * { translate: var(--shift) calc(var(--shift) / 2); }
+.mark { position: absolute; top: 10px; padding: 2px 10px; border-radius: 6px; background: #14181f; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.was { left: 10px; }
+.now { right: 10px; }
+.rule { position: absolute; left: var(--at); top: 0; bottom: 0; width: 4px; translate: -50%; background: #fff; box-shadow: 0 0 6px rgb(0 0 0 / 0.5); }
+.grip { position: absolute; left: var(--at); top: 50%; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.5); }
+.grip svg { display: block; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+input { position: absolute; left: -22px; top: 0; width: calc(100% + 44px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+input::-webkit-slider-thumb { width: 44px; height: 44px; }
+input::-moz-range-thumb { width: 44px; height: 44px; }
+.compare:has(:focus-visible) .grip { outline: 3px solid var(--point); outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+.house { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+'''
+js = '''
+const compare = demo.querySelector(".compare"), range = demo.querySelector("input");
+const draw = () => compare.style.setProperty("--at", range.value + "%");
+range.addEventListener("input", draw);
+let start;
+return (knobs) => {
+  if (knobs.start !== start) range.value = start = knobs.start;
+  compare.style.setProperty("--shift", knobs.shift + "px");
+  draw();
+};
+'''

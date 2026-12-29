@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
   "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -20,6 +21,7 @@ en = ["fields to fill in and send", "red text under a field", "contact form", "s
 name = "label"
 ru = "Название поля. Стоит над полем или слева от него."
 en = "The name of a field. It sits above the field or to its left."
+pro = { ru = "Нажатие на `label` должно ставить курсор в поле: свяжите их атрибутом `for`.", en = "Clicking a `label` should focus its field: connect them with the `for` attribute." }
 
 [[parts]]
 name = "required mark"
@@ -67,6 +69,26 @@ en = "A group of related fields with one heading, “Address” for example."
 name = "multi-step form"
 ru = "Длинная форма, разбитая на шаги."
 en = "A long form split into steps."
+
+[tip]
+ru = "Не блокируйте кнопку отправки заранее: пусть человек нажмёт и увидит, что именно не заполнено."
+en = "Do not disable submit in advance: let people press it and see exactly what is missing."
+
+[[practice]]
+ru = "Проверьте поля по нажатию на кнопку отправки."
+en = "Check the fields when the submit button is pressed."
+
+[[practice]]
+ru = "Покажите каждую ошибку рядом с её полем."
+en = "Show each error next to its field."
+
+[[practice]]
+ru = "Переведите фокус на первое неверное поле."
+en = "Move focus to the first invalid field."
+
+[[practice]]
+ru = "Отключите кнопку на время отправки и покажите spinner."
+en = "Disable the button while the request is in flight and show a spinner."
 
 [prompt]
 ru = "Сделай форму «Имя и почта»: label над полем, обязательные отмечены. Проверяй поле, когда из него вышли, ошибку пиши под ним и убирай, как только исправлено. При отправке с ошибкой ставь фокус в первое неверное поле, введённое не стирай. Данные проверь и на сервере."

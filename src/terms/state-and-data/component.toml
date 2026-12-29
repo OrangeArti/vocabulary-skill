@@ -56,6 +56,10 @@ value = 10
 min = 0
 max = 24
 
+[tip]
+ru = "Объявляйте компонент на верхнем уровне файла, а не внутри другого: иначе при каждой перерисовке он создаётся заново и теряет state."
+en = "Declare a component at the top level of a file, never inside another: otherwise it is recreated on every render and loses its state."
+
 [prompt]
 ru = "Вынеси карточку товара в компонент ProductCard с props name и price. Скругление {radius} px задай внутри него. Замени им все копии этой разметки в каталоге."
 en = "Move the product card into a ProductCard component with name and price props. Set its {radius} px radius inside it. Replace every copy of this markup in the catalog with it."

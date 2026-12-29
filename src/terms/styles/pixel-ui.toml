@@ -1,0 +1,205 @@
+term = "Pixel UI"
+level = "base"
+kind = "trend"
+aliases = ["retro game UI", "8-bit interface", "pixel interface"]
+sources = [
+  "https://trends.daisyui.com/trend/pixel-art/",
+  "https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look",
+  "https://fontalternatives.com/blog/best-free-pixel-fonts/",
+]
+
+[what]
+ru = "Интерфейс из крупных квадратов, как в старой игре: ступеньки вместо скруглений, угловатый шрифт, мало цветов."
+en = "An interface built of big squares, like an old game: steps instead of curves, a blocky font, few colors."
+
+[search]
+ru = ["интерфейс как в старой игре", "пиксельные кнопки и шрифт", "сайт как на приставке", "углы ступеньками"]
+en = ["buttons like in an old video game", "blocky pixel font", "website like a retro console"]
+
+[[parts]]
+name = "bitmap font"
+side = "above"
+ru = "Буквы, собранные из квадратов на маленькой сетке."
+en = "Letters put together from squares on a small grid."
+pro = { ru = "Такой шрифт резкий только в размерах, кратных его сетке. Для Press Start 2P это 16, 24, 32 экранных пикселя.", en = "Such a font is sharp only at multiples of its grid. For Press Start 2P that is 16, 24 or 32 screen pixels." }
+
+[[parts]]
+name = "sprite"
+side = "below"
+ru = "Фигурка на той же сетке, что буквы и рамки."
+en = "A little figure on the same grid as the letters and frames."
+
+[[parts]]
+name = "stepped corner"
+side = "below"
+ru = "Угол лесенкой: вместо дуги вынут один или несколько квадратов."
+en = "A staircase corner: a square or a few are taken out instead of a curve."
+
+[[options]]
+name = "dialogue box"
+ru = "Рамка с двойным краем, где говорит персонаж. Подходит для подсказок и пустых состояний."
+en = "A box with a double frame where a character speaks. Good for hints and empty states."
+
+[[options]]
+name = "pixelated"
+ru = "`image-rendering: pixelated`: картинка растёт без размытия."
+en = "`image-rendering: pixelated`: a picture scales up with no blur."
+
+[[options]]
+name = "box-shadow"
+ru = "Четыре сплошные тени по сторонам дают рамку со ступенькой без картинок."
+en = "Four solid shadows, one per side, make a stepped frame with no images."
+
+[[options]]
+name = "steps()"
+ru = "Движение рывками, кадр за кадром. Плавная анимация выдаёт подделку."
+en = "Jerky motion, frame by frame. Smooth animation gives the fake away."
+
+[[options]]
+name = "best for"
+ru = "Игры, привычки и трекеры, детские сервисы, страницы разработчиков."
+en = "Games, habit trackers, services for kids, developer pages."
+
+[[knobs]]
+id = "pixel"
+ru = "Размер квадрата"
+en = "Square size"
+unit = "px"
+value = 3
+min = 2
+max = 4
+
+[[knobs]]
+id = "corners"
+ru = "Углы"
+en = "Corners"
+choices = ["stepped", "round"]
+
+[tip]
+ru = "Один размер квадрата на всё: шрифт, рамки, картинки. Увеличивайте только в целое число раз, длинный текст давайте обычным шрифтом."
+en = "Use one square size for everything: type, frames, art. Scale only by whole numbers, and set long text in a plain font."
+
+[[practice]]
+ru = "Выберите размер квадрата, например 3 px, и запишите его в одну переменную."
+en = "Choose a square size, for example 3 px, and store it in one variable."
+
+[[practice]]
+ru = "Возьмите маленькую палитру и не добавляйте полутонов."
+en = "Take a small palette and add no in-between shades."
+
+[[practice]]
+ru = "Соберите рамку, кнопку и диалог со ступеньками в один квадрат."
+en = "Build a frame, a button and a dialogue box with one-square steps."
+
+[[practice]]
+ru = "Нарисуйте значки и героя на той же сетке."
+en = "Draw icons and the character on the same grid."
+
+[[practice]]
+ru = "Проверьте русские буквы в пиксельном шрифте и чёткость, если увеличить масштаб страницы."
+en = "Check the font has all your letters and stays sharp when the page is zoomed."
+
+[prompt]
+ru = "Сделай экран ухода за растением в стиле pixel UI: один квадрат {pixel} px на всё, углы {corners}, рамки сплошными box-shadow без размытия, до 10 цветов. Герой и значки на той же сетке, image-rendering: pixelated. Короткие надписи пиксельным шрифтом с кириллицей, длинный текст обычным. Анимация через steps(). Кнопки не меньше 44 px."
+en = "Make a plant care screen in a pixel UI style: one {pixel} px square for everything, {corners} corners, frames from solid box-shadows with no blur, up to 10 colors. The character and icons on the same grid, image-rendering: pixelated. Short labels in a pixel font, long text in a plain one. Animate with steps(). Buttons at least 44 px."
+
+[image]
+ru = "Экран игры о комнатных растениях: фикус в глиняном горшке с глазами на подоконнике, рисунок 160 на 120 пикселей, палитра из 10 цветов, твёрдые квадратные края. Снизу диалоговое окно с двойной рамкой, справа полоски воды и света. Вид спереди, увеличено в целое число раз."
+en = "A screen from a house plant game: a ficus in a clay pot with eyes on a windowsill, 160 by 120 pixels, a 10-color palette, hard square edges. A double-framed dialogue box below, water and light meters on the right. Front view, scaled up by a whole number."
+
+[[confused]]
+name = "pixel art"
+ru = "Сам рисунок из квадратов. Pixel UI — кнопки, окна и текст в том же духе."
+en = "The drawing made of squares. Pixel UI is the buttons, windows and text in that spirit."
+
+[[confused]]
+name = "retro OS"
+ru = "Подражает рабочему столу 1990-х с тонкими серыми краями, а не игре."
+en = "Imitates a 1990s desktop with thin gray edges, not a game."
+
+[[confused]]
+name = "terminal style"
+ru = "Строки моноширинного текста без картинок и кнопок из квадратов."
+en = "Lines of monospaced text, with no sprites or square-built buttons."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="game">
+  <div class="box talk"><p class="hidden" role="status"></p><p class="words" data-is="bitmap font" aria-hidden="true"></p></div>
+  <div class="room">
+    <div class="box shelf"><i class="sun" aria-hidden="true"></i><i class="plant" data-is="sprite" aria-hidden="true"></i></div>
+    <div class="side">
+      <div class="meter" aria-hidden="true"></div><div class="meter" aria-hidden="true"></div>
+      <button type="button" class="box water"><span class="hidden">[[Полить|Water]]</span><i aria-hidden="true"></i></button>
+      <button type="button" class="box light" aria-pressed="false" data-is="stepped corner"><span class="hidden">[[Свет|Sun]]</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+--p: 3px;
+.game { padding: 12px max(12px, (100% - 460px) / 2); background: #2b2f6b; color: #1a1c2c; }
+.game svg { display: block; flex: none; shape-rendering: crispEdges; }
+.box { margin: var(--p); border: 0; background: #fff6d9; box-shadow: 0 calc(-1 * var(--p)) #1a1c2c, 0 var(--p) #1a1c2c, var(--p) 0 #1a1c2c, calc(-1 * var(--p)) 0 #1a1c2c; }
+.talk { padding: calc(var(--p) * 3); box-shadow: 0 calc(-1 * var(--p)) #1a1c2c, 0 var(--p) #1a1c2c, var(--p) 0 #1a1c2c, calc(-1 * var(--p)) 0 #1a1c2c, inset 0 0 0 var(--p) #fff6d9, inset 0 0 0 calc(var(--p) * 2) #d95763; }
+.words { min-height: calc(var(--p) * 17); }
+.words > span, .box > i > span { display: flex; flex-wrap: wrap; gap: calc(var(--p) * 3); }
+.room { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.shelf { position: relative; flex: 1 1 calc(var(--p) * 24); display: grid; justify-items: center; align-content: end; min-height: calc(var(--p) * 30); background: linear-gradient(#5b6ee1 0 0) 0 0 / 100% calc(100% - var(--p) * 3) no-repeat, #8f563b; }
+.lit .shelf { background: linear-gradient(#8fdcf5 0 0) 0 0 / 100% calc(100% - var(--p) * 3) no-repeat, #8f563b; }
+.plant { position: relative; margin-bottom: var(--p); }
+.sun { position: absolute; right: calc(var(--p) * 1); top: calc(var(--p) * 1); visibility: hidden; }
+.lit .sun { visibility: visible; }
+.side { flex: 1 1 calc(var(--p) * 38); display: grid; align-content: space-between; gap: 6px; }
+.meter { display: flex; align-items: center; gap: var(--p); padding-left: var(--p); }
+.meter b { width: calc(var(--p) * 5); height: calc(var(--p) * 5); margin-left: var(--p); background: #14163a; }
+.meter b.on { background: var(--full); box-shadow: inset 0 var(--p) #fff9; }
+button { display: grid; place-items: center; min-height: 44px; padding: 0 calc(var(--p) * 2); color: #1a1c2c; }
+.game .water { background: #7fd8f7; }
+.game .light { background: #ffd541; }
+button:active { translate: 0 var(--p); }
+.round .box { border: 1px solid #1a1c2c; border-radius: 18px; box-shadow: 0 8px 16px #0006; }
+'''
+js = '''
+// Шрифт 5 × 7: знак и семь строк, каждая — число в 32-ричной записи
+const FONT = Object.fromEntries("Аehhvhhh Бvgguhhu Вuhhuhhu Гvgggggg Д6aaaavh Еvgguggv Иhhjlphh Йa4hjlph Кhikokih Л799999h Нhhhvhhh Оehhhhhe Пvhhhhhh Сehggghe Тv444444 Уhhhf1he Хhha4ahh Чhhhf111 Шllllllv Ыhhhpllp Ьggguhhu Яfhhf59h Mhrllhhh !4444404 Fvgguggg Gehgnhhe Ie44444e Lggggggv Nhpljhhh Ruhhukih Sfgge11u Uhhhhhhe Whhhllrh Yhha4444".split(" ").map((code) => [code[0], [...code.slice(1)].map((row) => parseInt(row, 32).toString(2).padStart(5, "0"))]));
+const SAME = { A: "А", B: "В", E: "Е", H: "Н", K: "К", O: "О", P: "П", T: "Т", M: "M" };
+const COLORS = { G: "#6abe30", g: "#2f7a3a", Y: "#c9a227", y: "#8a6f1f", o: "#e08a5a", O: "#c8643c", r: "#8f3f2a", k: "#1a1c2c", b: "#4fc3f7", w: "#ffffff", s: "#ffd541" };
+function sprite(rows, colors = COLORS) {
+  const paths = {};
+  rows.forEach((row, y) => [...row].forEach((sign, x) => { if (colors[sign]) paths[sign] = (paths[sign] ?? "") + "M" + x + " " + y + "h1v1h-1z"; }));
+  const [w, h] = [rows[0].length, rows.length];
+  return '<svg viewBox="0 0 ' + w + " " + h + '" style="width:calc(var(--p)*' + w + ");height:calc(var(--p)*" + h + ')">' + Object.entries(paths).map(([sign, d]) => '<path fill="' + colors[sign] + '" d="' + d + '"/>').join("") + "</svg>";
+}
+const word = (text) => sprite(Array.from({ length: 7 }, (_, y) => [...text].map((sign) => FONT[SAME[sign] ?? sign][y]).join("0")), { 1: "currentcolor" });
+const type = (element, ru, en) => { element.innerHTML = [["ru", ru], ["en", en]].map(([lang, text]) => '<span class="' + lang + '">' + text.split(" ").map(word).join("") + "</span>").join(""); };
+const POT = ["...oooooooooooooo...", "...OOOOOOOOOOOOOO...", "...rrrrrrrrrrrrrr...", "....oOOkOOOOkOOO....", "....oOOkOOOOkOOO....", "", ".....rrrrrrrrrr....."];
+const FINE = [".........GG.........", "...GG....GG...GG....", "..GGGG..GGGG.GGGG...", "..GgGGG.GgGG.GGgG...", "...GgGG.GgGGGGgG....", "....GgGGGgGGGgG.....", ".GG..GgGGgGGgG..GG..", "GGGGG.GgGgGgG.GGGGG.", ".GggGG.GgggG.GGggG..", "..GGgGGGgggGGGgGG...", "....GggGgggGggG.....", "......GggggggG......", "........ggg.........", "........ggg........."];
+const DRY = ["....................", "....................", "....................", ".........yy.........", "........yYYy........", ".......yYYYyy.......", "......yYy..yYy......", "..yyy.yy.g.gyYYy....", ".yYYYyg..g..gyYYy...", "yYYYyg...g...gyYYy..", "yYYyyg...g...gyyYy..", "yYy.yYg..g..gYy.yy..", ".y..yYg..g..gYy.....", ".....y.g.g.g.y......"];
+const DROP = ["...b...", "...b...", "..bbb..", ".bbbbb.", ".bwbbb.", ".bbbbb.", "..bbb.."], SUN = ["...s...", ".s...s.", "..sss..", "s.sss.s", "..sss..", ".s...s.", "...s..."];
+const game = demo.querySelector(".game"), plant = demo.querySelector(".plant"), status = demo.querySelector("[role=status]"), words = demo.querySelector(".words"), meters = demo.querySelectorAll(".meter"), [water, light] = demo.querySelectorAll("button");
+let drops = 1, lit = false;
+function draw(ru, en) {
+  const happy = drops > 1, pot = POT.with(5, happy ? "....oOOOkkkkOOOO...." : "....oOOOOkkOOOOO....");
+  plant.innerHTML = sprite([...(happy ? FINE : DRY), ...pot]);
+  [[DROP, drops, "#4fc3f7"], [SUN, lit ? 4 : 1, "#ffd541"]].forEach(([icon, count, color], index) => { meters[index].style.setProperty("--full", color); meters[index].innerHTML = sprite(icon) + [0, 1, 2, 3].map((at) => '<b class="' + (at < count ? "on" : "") + '"></b>').join(""); });
+  game.classList.toggle("lit", lit);
+  light.ariaPressed = lit;
+  kit.say(status, ru, en);
+  type(words, ru.toUpperCase(), en.toUpperCase());
+}
+const hop = () => kit.calm.matches || plant.animate({ translate: ["0 0", "0 calc(var(--p) * -2)", "0 0"] }, { duration: 360, easing: "steps(3)", iterations: 2 });
+water.addEventListener("click", () => {
+  if (drops === 4) return draw("Больше не надо!", "No more!");
+  drops += 1;
+  draw("Спасибо! Ты спас лист", "Thanks! I feel fine");
+  hop();
+});
+light.addEventListener("click", () => { lit = !lit; draw(lit ? "Как тепло!" : "Пошла спать", lit ? "It is warm!" : "Night night!"); if (lit) hop(); });
+type(water.querySelector("i"), "ПОЛИТЬ", "WATER");
+type(light.querySelector("i"), "СВЕТ", "SUN");
+demo.querySelector(".sun").innerHTML = sprite(SUN);
+draw("Я хочу пить!", "I am thirsty!");
+return (knobs) => { demo.style.setProperty("--p", knobs.pixel + "px"); game.classList.toggle("round", knobs.corners === "round"); };
+'''

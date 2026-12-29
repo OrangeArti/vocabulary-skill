@@ -61,6 +61,10 @@ value = 3
 min = 1
 max = 8
 
+[tip]
+ru = "Не подравнивайте круглые буквы и значки по линейке: если обрезать выступ, они снова покажутся мелкими."
+en = "Do not snap round letters and icons to the ruler: trim the overshoot and they look small again."
+
 [prompt]
 ru = "В логотипе круглые буквы кажутся меньше плоских. Добавь overshoot {over}% от высоты заглавной: пусть О и С выходят за верхнюю и нижнюю линии. Плоские буквы не меняй."
 en = "Round letters in the logo look smaller than flat ones. Add an overshoot of {over}% of the capital height: let O and C go past the top and bottom lines. Leave flat letters as they are."

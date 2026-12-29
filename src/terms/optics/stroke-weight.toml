@@ -67,6 +67,10 @@ min = 400
 max = 900
 step = 50
 
+[tip]
+ru = "Возьмите один набор иконок на весь интерфейс: у разных наборов отличаются толщина линии, скругления и поля."
+en = "Use one icon set across the interface: different sets differ in line weight, corner rounding and padding."
+
 [prompt]
 ru = "Подгони иконки под текст: при размере 48 px и font-weight {weight} линия иконки {stroke} px. Для других размеров сохрани ту же пропорцию и проверь, что все иконки в ряду одной толщины."
 en = "Match the icons to the text: at 48 px and font-weight {weight} the icon line is {stroke} px. Keep the same proportion at other sizes and check that all icons in a row share one thickness."

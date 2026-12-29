@@ -1,0 +1,239 @@
+term = "Swipe actions"
+level = "base"
+kind = "heuristic"
+aliases = ["contextual swipe", "swipe to reveal"]
+sources = [
+  "https://www.nngroup.com/articles/contextual-swipe/",
+  "https://developer.apple.com/documentation/swiftui/view/swipeactions(edge:allowsfullswipe:content:)",
+  "https://atlassian.design/foundations/motion/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Строку списка сдвигают вбок, и под ней открываются кнопки: удалить, в архив. Привычно по почте на телефоне."
+en = "Slide a list row sideways to uncover buttons beneath it, such as delete or archive. Phone mail apps work this way."
+
+[search]
+ru = ["сдвинуть строку и удалить", "кнопки под строкой списка", "свайп по письму", "удалить свайпом влево"]
+en = ["swipe row to delete", "buttons hidden under a list row", "swipe email left"]
+
+[[parts]]
+name = "row"
+side = "above"
+ru = "Строка, которую сдвигают."
+en = "The row you slide."
+pro = { ru = "Оставьте на виду, что это за строка. Если имя уехало за край, легко удалить не то.", en = "Keep it clear which row this is. If the name slides off the screen, it is easy to delete the wrong thing." }
+
+[[parts]]
+name = "actions"
+side = "above"
+ru = "Кнопки, которые лежали под строкой."
+en = "The buttons that were under the row."
+
+[[parts]]
+name = "more button"
+side = "below"
+ru = "Видимая кнопка, которая открывает те же действия без жеста."
+en = "A visible button that opens the same actions without the gesture."
+
+[[options]]
+name = "reveal"
+ru = "Сдвиг только открывает кнопки, удаляет отдельное нажатие. Случайно стереть труднее."
+en = "The swipe only uncovers the buttons and a separate tap deletes. Harder to erase by accident."
+
+[[options]]
+name = "full swipe"
+ru = "Протянули до конца — сразу сработало первое действие. В SwiftUI включено по умолчанию, отключает `allowsFullSwipe: false`."
+en = "Swipe all the way and the first action runs at once. SwiftUI has it on by default; `allowsFullSwipe: false` turns it off."
+
+[[options]]
+name = "leading / trailing"
+ru = "Действия можно спрятать с обеих сторон строки: в начале и в конце."
+en = "Actions can sit on either side of the row: at its start or its end."
+
+[[knobs]]
+id = "share"
+ru = "Порог открытия"
+en = "Open threshold"
+unit = "%"
+value = 50
+min = 10
+max = 90
+step = 5
+
+[[knobs]]
+id = "duration"
+ru = "Доводка"
+en = "Settle time"
+unit = "ms"
+value = 250
+min = 0
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Пусть свайп только открывает кнопки, а удаляет отдельное нажатие. И дайте то же действие без жеста: сам свайп не виден."
+en = "Let the swipe only uncover the buttons and a separate tap delete. Offer the same without the gesture: a swipe is invisible."
+
+[[practice]]
+ru = "Спрячьте под строку одно-два действия, которых там ждут: удалить, убрать. Главное держите на виду."
+en = "Put one or two expected actions there, such as delete or remove. Keep the main ones visible."
+
+[[practice]]
+ru = "Не давайте имени строки уехать за край, пока открыты кнопки."
+en = "Do not let the row title slide off the screen while the buttons are open."
+
+[[practice]]
+ru = "Открывая одну строку, закрывайте остальные."
+en = "When one row opens, close the others."
+
+[[practice]]
+ru = "Добавьте кнопку «⋯» с теми же действиями для мыши, клавиатуры и тех, кто не знает о жесте."
+en = "Add a “⋯” button with the same actions for the mouse, the keyboard and anyone who does not know the gesture."
+
+[[practice]]
+ru = "После удаления предложите «Вернуть»."
+en = "Offer “Undo” after deletion."
+
+[[practice]]
+ru = "Проверьте, что жест не спорит с возвратом назад и другими боковыми свайпами."
+en = "Check that the gesture does not clash with swipe back or other sideways swipes."
+
+[prompt]
+ru = "Добавь строкам списка swipe actions: сдвиг влево открывает «В архив» и «Удалить». Если открыто больше {share}% ширины кнопок, строка доезжает за {duration} ms, иначе закрывается. Открыта только одна строка, имя остаётся на виду. Те же действия дай по кнопке «⋯», после удаления покажи «Вернуть». При prefers-reduced-motion без анимации."
+en = "Add swipe actions to the list rows: sliding left uncovers “Archive” and “Delete”. Past {share}% of the buttons width the row settles open in {duration} ms, otherwise it closes. Only one row is open at a time and its name stays visible. Offer the same actions behind a “⋯” button and show “Undo” after deletion. No animation under prefers-reduced-motion."
+
+[[confused]]
+name = "swipe to dismiss"
+ru = "Смахивают сам элемент, и он исчезает. Здесь строка остаётся и открывает кнопки."
+en = "You swipe the item itself and it goes away. Here the row stays and shows buttons."
+
+[[confused]]
+name = "context menu"
+ru = "Те же действия, но в меню по правой кнопке или долгому нажатию."
+en = "The same actions in a menu opened by a right click or a long press."
+
+[[confused]]
+name = "carousel"
+ru = "Свайп листает содержимое, а не открывает действия."
+en = "The swipe moves through content instead of uncovering actions."
+
+[demo]
+html = '''
+<ul class="rows">
+  <li>
+    <div class="actions" data-is="actions"><button type="button" class="act archive"><span class="hidden">[[В архив: Анна|Archive Anna]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v4H3zM4 8v9h12V8M8 11h4"/></svg></button><button type="button" class="act delete"><span class="hidden">[[Удалить: Анна|Delete Anna]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12"/></svg></button></div>
+    <div class="front" data-is="row"><div class="text"><b>[[Анна|Anna]]</b><span>[[Смета готова|Quote is ready]]</span></div><button type="button" class="more"><span class="hidden">[[Действия: Анна|Actions: Anna]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg></button></div>
+    <div class="done" hidden><span role="status"></span><button type="button" class="undo">[[Вернуть|Undo]]</button></div>
+  </li>
+  <li>
+    <div class="actions"><button type="button" class="act archive"><span class="hidden">[[В архив: Олег|Archive Oleg]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v4H3zM4 8v9h12V8M8 11h4"/></svg></button><button type="button" class="act delete"><span class="hidden">[[Удалить: Олег|Delete Oleg]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12"/></svg></button></div>
+    <div class="front"><div class="text"><b>[[Олег|Oleg]]</b><span>[[Фото с дачи|Holiday photos]]</span></div><button type="button" class="more"><span class="hidden">[[Действия: Олег|Actions: Oleg]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg></button></div>
+    <div class="done" hidden><span role="status"></span><button type="button" class="undo">[[Вернуть|Undo]]</button></div>
+  </li>
+  <li>
+    <div class="actions"><button type="button" class="act archive"><span class="hidden">[[В архив: Ира|Archive Ira]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v4H3zM4 8v9h12V8M8 11h4"/></svg></button><button type="button" class="act delete"><span class="hidden">[[Удалить: Ира|Delete Ira]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12"/></svg></button></div>
+    <div class="front"><div class="text"><b>[[Ира|Ira]]</b><span>[[Встреча в 15:00|Meeting at 3 pm]]</span></div><button type="button" class="more" data-is="more button"><span class="hidden">[[Действия: Ира|Actions: Ira]]</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg></button></div>
+    <div class="done" hidden><span role="status"></span><button type="button" class="undo">[[Вернуть|Undo]]</button></div>
+  </li>
+</ul>
+'''
+css = '''
+.rows { max-width: 340px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #fff; color: var(--ink); }
+li { position: relative; height: 60px; overflow: hidden; }
+li + li { border-top: 1px solid #c6cedd; }
+.actions { position: absolute; inset: 0 0 0 auto; display: flex; width: 104px; }
+.act { display: grid; place-items: center; width: 52px; padding: 0; border: 0; color: #fff; }
+.archive { background: var(--visual); }
+.delete { background: #a8271c; }
+.act:focus-visible { outline-color: var(--point); outline-offset: -5px; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.more svg { stroke-width: 4; }
+.front { position: relative; display: flex; align-items: center; justify-content: space-between; height: 100%; padding-right: 4px; overflow: hidden; background: #fff; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.front:active { cursor: grabbing; }
+.text { display: grid; padding-left: 14px; line-height: 1.3; white-space: nowrap; }
+.more { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: #fff; }
+.more:focus-visible, .undo:focus-visible { outline-color: var(--visual); outline-offset: -4px; }
+.done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 14px; background: var(--surface); }
+.undo { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--visual); font-weight: 700; text-decoration: underline; }
+'''
+js = '''
+const WIDTH = 104;
+let set, opened = null;
+
+const rows = [...demo.querySelectorAll("li")].map((item) => {
+  const [actions, front, text, done, more] = [".actions", ".front", ".text", ".done", ".more"].map((name) => item.querySelector(name));
+  const row = { x: 0 };
+  let held = null, trail = [];
+  // Надпись сдвигается навстречу строке и поэтому остаётся на месте
+  const move = (to) => {
+    row.x = to;
+    front.style.translate = to + "px";
+    text.style.translate = -to + "px";
+  };
+  const grab = () => {
+    const at = parseFloat(getComputedStyle(front).translate) || 0;
+    for (const element of [front, text]) for (const running of element.getAnimations()) running.cancel();
+    move(at);
+  };
+  row.settle = (open) => {
+    grab();
+    const from = row.x;
+    move(open ? -WIDTH : 0);
+    actions.inert = !open;
+    more.setAttribute("aria-expanded", open);
+    if (open) {
+      if (opened !== row) opened?.settle(false);
+      opened = row;
+    } else if (opened === row) opened = null;
+    if (kit.calm.matches || !set?.duration || from === row.x) return;
+    const timing = { duration: set.duration, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
+    front.animate({ translate: [from + "px", row.x + "px"] }, timing);
+    text.animate({ translate: [-from + "px", -row.x + "px"] }, timing);
+  };
+  const finish = (ru, en) => {
+    row.settle(false);
+    done.hidden = false;
+    front.inert = true;
+    kit.say(done.querySelector("[role=status]"), ru, en);
+    done.querySelector(".undo").focus({ preventScroll: true });
+  };
+  item.querySelector(".archive").addEventListener("click", () => finish("В архиве", "Archived"));
+  item.querySelector(".delete").addEventListener("click", () => finish("Удалено", "Deleted"));
+  item.querySelector(".undo").addEventListener("click", () => {
+    done.hidden = true;
+    front.inert = false;
+    more.focus({ preventScroll: true });
+  });
+  more.addEventListener("click", () => row.settle(opened !== row));
+
+  front.addEventListener("pointerdown", (event) => {
+    if (event.button || event.target.closest("button")) return;
+    grab();
+    front.setPointerCapture(event.pointerId);
+    held = event.clientX - row.x;
+    trail = [[event.timeStamp, event.clientX]];
+  });
+  front.addEventListener("pointermove", (event) => {
+    if (held === null) return;
+    trail.push([event.timeStamp, event.clientX]);
+    move(Math.max(-WIDTH, Math.min(0, event.clientX - held)));
+  });
+  front.addEventListener("pointerup", (event) => {
+    if (held === null) return;
+    held = null;
+    const recent = trail.filter(([time]) => event.timeStamp - time < 100);
+    const speed = recent.length ? (event.clientX - recent[0][1]) / Math.max(1, event.timeStamp - recent[0][0]) : 0;
+    row.settle(Math.abs(speed) > 0.4 ? speed < 0 : -row.x > (WIDTH * set.share) / 100);
+  });
+  front.addEventListener("pointercancel", () => {
+    held = null;
+    row.settle(opened === row);
+  });
+  return row;
+});
+for (const row of rows.slice(1)) row.settle(false);
+rows[0].settle(true);
+return (knobs) => { set = knobs; };
+'''

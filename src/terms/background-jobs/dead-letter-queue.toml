@@ -16,6 +16,7 @@ en = ["where failed messages go", "one message keeps failing", "set broken tasks
 name = "poison message"
 ru = "Сообщение, которое падает при каждой попытке. Например, в нём испорчены данные."
 en = "A message that fails on every attempt. Its data may be broken, for example."
+pro = { ru = "Сначала исправьте причину и проверьте на одном сообщении, потом возвращайте остальные.", en = "Fix the cause and test with one message before sending the rest back." }
 
 [[parts]]
 name = "main queue"
@@ -56,6 +57,10 @@ en = "Attempts before DLQ"
 value = 3
 min = 1
 max = 5
+
+[tip]
+ru = "Дайте DLQ срок хранения больше, чем у основной очереди: в обычной очереди Amazon SQS возраст сообщения считается с первой отправки."
+en = "Keep messages in the DLQ longer than in the main queue: in a standard Amazon SQS queue a message’s age counts from when it was first sent."
 
 [prompt]
 ru = "Добавь dead-letter queue: после {tries} неудачных попыток переноси туда сообщение вместе с текстом ошибки. Пришли уведомление, если DLQ не пустая, и сделай команду, которая возвращает сообщения обратно."

@@ -50,6 +50,10 @@ name = "public, protected"
 ru = "Открыт всем или только тем, кто вошёл. Об этом стоит сказать для каждого endpoint."
 en = "Open to anyone or only to signed-in users. Worth stating for every endpoint."
 
+[tip]
+ru = "Опишите все endpoint в файле OpenAPI: по нему инструменты строят документацию, тесты и код клиента, и описание не живёт только в головах."
+en = "Describe every endpoint in an OpenAPI file: tools build docs, tests and client code from it, so the knowledge does not live only in heads."
+
 [prompt]
 ru = "Добавь endpoint `GET /orders/:id`: возвращает один заказ в JSON. Доступен только владельцу заказа. Если заказа нет, ответь 404."
 en = "Add an endpoint `GET /orders/:id` that returns one order as JSON. Only the owner of the order may read it. Answer 404 if there is no such order."

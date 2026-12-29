@@ -2,7 +2,10 @@ term = "Closure"
 level = "advanced"
 kind = "heuristic"
 aliases = ["principle of closure", "law of closure"]
-sources = ["https://www.nngroup.com/articles/principle-closure/"]
+sources = [
+  "https://www.nngroup.com/articles/principle-closure/",
+  "https://www.nngroup.com/articles/fitts-law/",
+]
 
 [what]
 ru = "Мозг сам достраивает недостающее. Видим обрывки линий, а узнаём целый круг или квадрат."
@@ -47,6 +50,10 @@ unit = "%"
 value = 45
 min = 5
 max = 90
+
+[tip]
+ru = "Убрав часть линий, посмотрите на значок в самом мелком размере и спросите пару человек, что это. Для действий добавьте подпись."
+en = "After cutting lines, view the icon at its smallest size and ask a few people what it is. For actions, add a label."
 
 [prompt]
 ru = "Нарисуй иконку по принципу closure: оставь углы фигуры, а стороны разорви примерно на {gap} %. Проверь, что её узнают при размере 24 px."

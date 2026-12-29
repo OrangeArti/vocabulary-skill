@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-overflow",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -70,6 +71,10 @@ unit = "px"
 value = 88
 min = 60
 max = 140
+
+[tip]
+ru = "Проверяйте блок на очень длинном и на пустом содержимом: чаще всего ломается именно на них."
+en = "Test the block with very long content and with none: those are the cases that usually break it."
 
 [prompt]
 ru = "Ограничь высоту списка: {height} px, overflow: {mode}. Проверь на длинном списке: он не налезает на соседей, а до последней строки можно прокрутить. Если нельзя, поставь auto."

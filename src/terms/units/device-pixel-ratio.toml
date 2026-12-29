@@ -65,6 +65,10 @@ value = 2
 min = 1
 max = 3
 
+[tip]
+ru = "Значки и логотипы отдавайте в SVG, фото через `srcset`: мутная картинка сразу выглядит любительски."
+en = "Ship icons and logos as SVG and photos with `srcset`: a blurry image looks amateur at once."
+
 [prompt]
 ru = "Картинки выглядят мутно на экране с device pixel ratio {ratio}. Добавь srcset с вариантами 1x, 2x и 3x, а логотип и значки переведи в SVG."
 en = "Images look blurry on a screen with a device pixel ratio of {ratio}. Add srcset with 1x, 2x and 3x versions, and turn the logo and icons into SVG."

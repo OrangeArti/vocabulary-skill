@@ -1,0 +1,178 @@
+term = "Grunge"
+level = "base"
+kind = "historical"
+aliases = ["grunge design", "distressed type", "dirty design"]
+sources = [
+  "https://en.wikipedia.org/wiki/David_Carson_(graphic_designer)",
+  "https://www.smashingmagazine.com/2008/03/the-secrets-of-grunge-design/",
+  "https://en.wikipedia.org/wiki/Grunge_typography",
+]
+
+[what]
+ru = "Вид музыкальных журналов 1990-х: слова обрезаны и налезают друг на друга, буквы стёрты, поверх грязь и царапины."
+en = "The look of 1990s music magazines: words cropped and piled on each other, worn letters, dirt and scratches over it all."
+
+[search]
+ru = ["грязный потёртый шрифт", "стиль журналов девяностых", "буквы налезают друг на друга", "царапины и пятна на афише", "гранж"]
+en = ["dirty worn font", "90s music magazine look", "overlapping broken letters"]
+
+[[parts]]
+name = "cropped image"
+side = "above"
+ru = "Картинку режут жёстко: видно кусок, а не весь предмет."
+en = "The picture is cropped hard: you see a piece, not the whole object."
+
+[[parts]]
+name = "broken type"
+side = "above"
+ru = "Буквы стёрты, обрезаны краем листа и напечатаны дважды."
+en = "Letters are worn, cut by the edge of the page and printed twice."
+pro = { ru = "Ломайте заголовок, а не то, что надо прочесть: дату, цену, адрес.", en = "Break the headline, not what must be read: the date, the price, the address." }
+
+[[parts]]
+name = "readable copy"
+side = "below"
+ru = "То, что нужно прочесть, стоит отдельно и чисто."
+en = "What must be read stands apart and clean."
+
+[[options]]
+name = "dirt"
+ru = "Пятна, царапины, потёртости, следы кофе и скотча."
+en = "Stains, scratches, wear, marks of coffee and tape."
+
+[[options]]
+name = "no visible grid"
+ru = "Колонки разной ширины, строки под углом. Порядок есть, но его не показывают."
+en = "Columns of uneven width, tilted lines. There is order, but it is not shown."
+
+[[options]]
+name = "palette"
+ru = "Часто грязно-кремовый, чёрный и один ржавый или болотный цвет."
+en = "Often dirty cream, black and one rusty or swampy color."
+
+[[options]]
+name = "digital roots"
+ru = "Стиль вырос вместе с вёрсткой на компьютере: слои стало легко накладывать."
+en = "The style grew up with desktop publishing: layers became easy to pile up."
+
+[[options]]
+name = "best for"
+ru = "Музыка, скейт, кино, одежда, обложки, афиши клубов."
+en = "Music, skate, film, clothing, covers, club posters."
+
+[[knobs]]
+id = "overlap"
+ru = "Наложение"
+en = "Overlap"
+unit = "%"
+value = 75
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "wear"
+ru = "Потёртость"
+en = "Wear"
+unit = "%"
+value = 50
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Сначала решите кадр, обрез и шрифт, потом добавляйте грязь. Царапины поверх ровной вёрстки по центру — ещё не гранж."
+en = "Settle the picture, the crop and the type first, then add dirt. Scratches over a tidy centered layout are not grunge yet."
+
+[[practice]]
+ru = "Выберите одну картинку и обрежьте её так, чтобы остался странный кусок."
+en = "Pick one picture and crop it until a strange piece remains."
+
+[[practice]]
+ru = "Поставьте заголовок огромным и дайте краю листа его отрезать."
+en = "Set the headline huge and let the edge of the page cut it."
+
+[[practice]]
+ru = "Наложите второй слой того же слова со сдвигом."
+en = "Lay a second, shifted copy of the same word over it."
+
+[[practice]]
+ru = "Сотрите часть букв и добавьте царапины."
+en = "Wear away parts of the letters and add scratches."
+
+[[practice]]
+ru = "Проверьте, что дата, место и цена читаются с первого раза."
+en = "Check that the date, place and price read at first glance."
+
+[prompt]
+ru = "Сделай обложку в стиле grunge: огромный заголовок обрезан краем и напечатан дважды со сдвигом, наложение слоёв {overlap}%, потёртость букв {wear}% через feTurbulence. Картинка обрезана жёстко, цвета грязно-кремовый, чёрный и ржавый. Дату и место набери отдельно, ровно и с контрастом от 4.5:1."
+en = "Make a cover in a grunge style: a huge headline cropped by the edge and printed twice with a shift, {overlap}% layer overlap, {wear}% letter wear with feTurbulence. The picture is cropped hard, colors are dirty cream, black and rust. Set the date and place separately, straight, with contrast of at least 4.5:1."
+
+[image]
+ru = "Обложка музыкального журнала 1990-х: крупно обрезанный диффузор старой колонки, огромный заголовок отрезан краем листа и напечатан дважды, буквы стёрты, царапины и пятна копира, грязно-кремовый, чёрный и ржаво-оранжевый, колонки неровные."
+en = "1990s alternative music magazine cover: a tightly cropped cone of an old loudspeaker, a huge headline cut off by the page edge and overprinted twice, worn letters, scratched photocopy texture, dirty cream, black and rust orange, uneven columns."
+
+[[confused]]
+name = "punk zine"
+ru = "1970-е: ножницы, клей и ксерокс, вырезанные буквы. Гранж собирали на компьютере."
+en = "The 1970s: scissors, glue, a photocopier and cut-out letters. Grunge was built on a computer."
+
+[[confused]]
+name = "texture noise"
+ru = "Мелкое ровное зерно. Оно не ломает ни буквы, ни вёрстку."
+en = "Fine even grain. It breaks neither letters nor layout."
+
+[[confused]]
+name = "glitch art"
+ru = "Поломка цифровая: полосы, сдвиг каналов. В гранже грязь бумажная."
+en = "The damage is digital: bands, shifted channels. Grunge dirt is made of paper and ink."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet" data-take="0">
+  <svg class="cone" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="grunge-cone"><stop offset="0" stop-color="#0e0c0b"/><stop offset="0.24" stop-color="#6d5a4a"/><stop offset="0.27" stop-color="#3a2618"/><stop offset="0.34" stop-color="#b08a62"/><stop offset="0.6" stop-color="#8f6a48"/><stop offset="0.84" stop-color="#5a3f2a"/><stop offset="0.87" stop-color="#b9ab8f"/><stop offset="0.91" stop-color="#2a211c"/><stop offset="1" stop-color="#14100e"/></radialGradient>
+      <filter id="grunge-wear" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.14 0.2" numOctaves="4" seed="4"/><feColorMatrix class="bite" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter>
+      <filter id="grunge-scratch" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.35 0.006" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.74 9 0 0 0 -5.9"/></filter>
+      <filter id="grunge-stain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.06 0 7 0 0 -3.7"/></filter>
+    </defs>
+    <g class="speaker"><circle cx="150" cy="150" r="190" fill="url(#grunge-cone)"/><g fill="none" stroke="#0e0c0b" stroke-opacity="0.55" stroke-width="3"><circle cx="150" cy="150" r="70"/><circle cx="150" cy="150" r="88"/><circle cx="150" cy="150" r="106"/><circle cx="150" cy="150" r="124"/><circle cx="150" cy="150" r="142"/></g><path fill="#efe4cb" fill-opacity="0.35" d="M116 122c8-16 28-26 46-20-18 2-34 10-46 20z"/></g>
+  </svg>
+  <p class="giant back" aria-hidden="true">[[ГУЛ|HUM]]</p>
+  <p class="giant front" data-is="broken type">[[ГУЛ|HUM]]</p>
+  <p class="aside" aria-hidden="true">[[подвал|basement]]</p>
+  <svg class="dirt" aria-hidden="true"><rect class="stain" width="100%" height="100%" filter="url(#grunge-stain)"/><rect class="scratch" width="100%" height="100%" filter="url(#grunge-scratch)"/></svg>
+  <i class="crop" data-is="cropped image"></i>
+  <p class="plain" data-is="readable copy">[[Группа «Подвал», 9 ноября|Basement, live 9 November]]</p>
+</div>
+<button type="button" class="btn">[[Переверстать|Rearrange]]</button>
+'''
+css = '''
+.sheet { --o: 0.75; --w: 0.5; container-type: inline-size; position: relative; max-width: 420px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; background: #d8caa9; color: #14100e; }
+.sheet > * { position: absolute; }
+.cone, .dirt { inset: 0; width: 100%; height: 100%; }
+.speaker { transform-origin: 150px 150px; transform: translate(calc(50px + var(--sx, -110px) * var(--o)), calc(var(--sy, -10px) * var(--o))) scale(calc(0.45 + 0.65 * var(--o))); }
+.giant { left: 50%; top: 50%; font: 900 calc(24cqi + 30cqi * var(--o))/0.8 Impact, "Arial Narrow", sans-serif; letter-spacing: calc(-0.05em * var(--o)); white-space: nowrap; filter: url(#grunge-wear); translate: calc(-50% + var(--gx, 17cqi) * var(--o)) calc(-50% + var(--gy, 4cqi) * var(--o)); rotate: calc(var(--gr, -7deg) * var(--o)); }
+.front { color: #14100e; mix-blend-mode: multiply; }
+.back { color: #c4481c; margin: calc(-7cqi * var(--o)) 0 0 calc(-6cqi * var(--o)); }
+.aside { right: 5%; top: 6%; font: 400 calc(6cqi + 5cqi * var(--o))/1 "Courier New", Courier, monospace; letter-spacing: calc(-0.16em * var(--o)); rotate: calc(var(--ar, 4deg) * var(--o)); translate: 0 calc(var(--ay, 0cqi) * var(--o)); }
+.scratch { opacity: var(--w); }
+.stain { opacity: calc(var(--w) * 0.8); }
+.crop { left: 6%; top: 24%; width: 16%; height: 14%; }
+.plain { left: 5%; bottom: 5%; padding: 3px 8px; background: #efe4cb; font-weight: 700; font-size: 0.875rem; }
+[data-take="1"] { --sx: 130px; --sy: 60px; --gx: -14cqi; --gy: -12cqi; --gr: 5deg; --ar: -90deg; --ay: 34cqi; }
+[data-take="2"] { --sx: 10px; --sy: -110px; --gx: 4cqi; --gy: 14cqi; --gr: -16deg; --ar: -3deg; --ay: 6cqi; }
+.btn { display: block; margin: 12px 0 0 auto; }
+@media (min-width: 720px) { .btn { margin-right: auto; } }
+'''
+js = '''
+const sheet = demo.querySelector(".sheet"), bite = demo.querySelector(".bite");
+demo.querySelector("button").addEventListener("click", () => { sheet.dataset.take = (+sheet.dataset.take + 1) % 3; });
+return (knobs) => {
+  sheet.style.setProperty("--o", knobs.overlap / 100);
+  sheet.style.setProperty("--w", knobs.wear / 100);
+  bite.setAttribute("values", "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 " + (knobs.wear > 0 ? -7.6 + knobs.wear * 0.022 : -20));
+};
+'''

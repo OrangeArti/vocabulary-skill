@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+  "https://css-tricks.com/css-grid-can-do-auto-height-transitions/",
 ]
 
 [what]
@@ -60,6 +61,26 @@ id = "type"
 ru = "Сколько открыто"
 en = "How many open"
 choices = ["single", "multiple"]
+
+[tip]
+ru = "Раскрывайте высоту плавно, но коротко, и одновременно поворачивайте стрелку: видно, откуда появился текст."
+en = "Open the height smoothly but briefly and turn the arrow at the same time: people see where the text came from."
+
+[[practice]]
+ru = "Оберните содержимое в grid с `grid-template-rows: 0fr`."
+en = "Wrap the content in a grid with `grid-template-rows: 0fr`."
+
+[[practice]]
+ru = "Дайте внутреннему блоку `overflow: hidden`."
+en = "Give the inner block `overflow: hidden`."
+
+[[practice]]
+ru = "Переключайте на `1fr` при открытии и анимируйте это свойство."
+en = "Switch to `1fr` on open and transition that property."
+
+[[practice]]
+ru = "Отключите движение при `prefers-reduced-motion`."
+en = "Turn the motion off under `prefers-reduced-motion`."
 
 [prompt]
 ru = "Сделай accordion с вопросами на `<details>` и `<summary>`, режим {type}. Icon справа поворачивается, header нажимается по всей ширине и работает с клавиатуры."

@@ -1,0 +1,174 @@
+term = "Surrealism"
+level = "base"
+kind = "historical"
+aliases = ["surreal imagery", "dreamlike image"]
+sources = [
+  "https://www.tate.org.uk/art/art-terms/s/surrealism",
+  "https://en.wikipedia.org/wiki/Surrealism",
+]
+
+[what]
+ru = "Обычные вещи сошлись так, как не бывает, а нарисовано это спокойно и всерьёз. Движение началось с манифеста 1924 года."
+en = "Ordinary things meet in a way that cannot happen, shown calmly and in earnest. The movement began with a manifesto of 1924."
+
+[search]
+ru = ["картинка как во сне", "невозможное сочетание предметов", "странная реклама", "сюр", "как у Дали или Магритта", "сюрреализм", "картинка как сон"]
+en = ["dreamlike image", "impossible combination of objects", "surreal ad", "weird realistic picture"]
+
+[[parts]]
+name = "impossible pair"
+side = "below"
+ru = "Две обычные вещи, которые не встречаются: утюг и море."
+en = "Two ordinary things that never meet: an iron and the sea."
+pro = { ru = "В рекламе невозможным делайте пользу товара: утюг такой, что гладит даже волны.", en = "In an ad make the product’s benefit the impossible part: an iron so good it smooths even waves." }
+
+[[parts]]
+name = "true shadow"
+side = "below"
+ru = "Тень по всем правилам. Из-за неё глаз верит остальному."
+en = "A shadow that obeys the rules. Because of it the eye believes the rest."
+
+[[parts]]
+name = "calm stage"
+side = "above"
+ru = "Пустое тихое место вокруг. Ничто не отвлекает от странности."
+en = "A quiet empty place around it. Nothing distracts from the oddity."
+
+[[options]]
+name = "change of place"
+ru = "Предмет там, где его быть не может."
+en = "An object where it cannot be."
+
+[[options]]
+name = "change of scale"
+ru = "Обычная вещь ростом с дом или с муравья."
+en = "An everyday thing as big as a house or as small as an ant."
+
+[[options]]
+name = "change of material"
+ru = "Форма прежняя, а вещество чужое: каменное облако, стеклянный хлеб."
+en = "The form stays but the substance is wrong: a stone cloud, glass bread."
+
+[[options]]
+name = "best for"
+ru = "Реклама одной мысли, обложки книг и альбомов, театральные афиши."
+en = "Single-idea ads, book and album covers, theater posters."
+
+[[knobs]]
+id = "oddities"
+ru = "Странностей"
+en = "Oddities"
+value = 1
+min = 0
+max = 4
+
+[[knobs]]
+id = "shadow"
+ru = "Тень"
+en = "Shadow"
+unit = "%"
+value = 100
+min = 0
+max = 100
+
+[tip]
+ru = "Нарушьте одно правило, а свет, тень и перспективу оставьте честными. Обойдитесь без тающих часов и летающих китов."
+en = "Break one rule and keep light, shadow and perspective honest. Do without melting clocks and flying whales."
+
+[[practice]]
+ru = "Назовите мысль одной фразой: «гладит всё»."
+en = "Put the idea in one phrase: “it irons anything”."
+
+[[practice]]
+ru = "Возьмите самое обычное место и самый обычный предмет."
+en = "Take the most ordinary place and the most ordinary object."
+
+[[practice]]
+ru = "Нарушьте одно: место, размер или материал."
+en = "Break one thing: place, size or material."
+
+[[practice]]
+ru = "Опишите свет и тень так, будто это снимок."
+en = "Describe light and shadow as if it were a photograph."
+
+[[practice]]
+ru = "Уберите всё остальное странное, даже если оно красивое."
+en = "Remove every other oddity, even a beautiful one."
+
+[prompt]
+ru = "Сделай рекламную картинку утюга в духе сюрреализма на SVG: утюг едет по морю и оставляет гладкую полосу среди волн. Странностей в кадре: {oddities}, плотность тени {shadow}%, один источник света слева сверху. Спокойный дневной свет, пустой горизонт, больше ничего."
+en = "Make a surrealist ad picture for an iron in SVG: the iron glides over the sea and leaves a smooth strip among the waves. Oddities in the frame: {oddities}, shadow strength {shadow}%, one light source at the upper left. Calm daylight, an empty horizon, nothing else."
+
+[image]
+ru = "Обычный бытовой утюг в натуральном виде едет по спокойному морю, за ним остаётся гладкая блестящая полоса воды, впереди мелкие волны; снято прямо, ровный дневной свет слева, верная мягкая тень и отражение, пустой горизонт, приглушённый сине-зелёный и сливочный, в остальном совершенно обычный снимок."
+en = "An ordinary household iron gliding over a calm sea, leaving a smooth glossy strip of water behind it, small waves ahead; photographed straight on, even daylight from the left, a correct soft shadow and reflection, an empty horizon, muted blue-green and cream, otherwise a completely ordinary photograph."
+
+[[confused]]
+name = "fantasy art"
+ru = "Целый выдуманный мир со своими законами. Здесь мир наш, сломано одно."
+en = "A whole invented world with its own laws. Here the world is ours and one thing is broken."
+
+[[confused]]
+name = "psychedelic poster"
+ru = "Искажает всё изображение. Сюрреализм рисует ясно."
+en = "It distorts the whole image. Surrealism draws clearly."
+
+[[confused]]
+name = "image artifacts"
+ru = "Шестой палец — ошибка генератора, а не замысел."
+en = "A sixth finger is a generator error, not an idea."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Утюг едет по морю и разглаживает волны|An iron glides over the sea and smooths the waves]]</p>
+<svg viewBox="0 0 300 214" aria-hidden="true">
+  <defs>
+    <linearGradient id="surrealism-sky" x2="0" y2="1"><stop stop-color="#8fb4c4"/><stop offset="1" stop-color="#f3e6cb"/></linearGradient>
+    <linearGradient id="surrealism-sea" x2="0" y2="1"><stop stop-color="#7fb0b3"/><stop offset=".3" stop-color="#3b7f8c"/><stop offset="1" stop-color="#12495a"/></linearGradient>
+    <linearGradient id="surrealism-cloth" x2="0" y2="1"><stop stop-color="#cfdce0"/><stop offset="1" stop-color="#8fabb8"/></linearGradient>
+    <linearGradient id="surrealism-path" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="surrealism-body" x2=".3" y2="1"><stop stop-color="#ff9b7d"/><stop offset=".45" stop-color="#d4472f"/><stop offset="1" stop-color="#7d1d16"/></linearGradient>
+    <linearGradient id="surrealism-steel" x2="0" y2="1"><stop stop-color="#fbfcfc"/><stop offset=".5" stop-color="#9aa7ad"/><stop offset="1" stop-color="#5b676d"/></linearGradient>
+    <linearGradient id="surrealism-grip" x2="0" y2="1"><stop stop-color="#5a6066"/><stop offset=".4" stop-color="#22262a"/><stop offset="1" stop-color="#0d0f11"/></linearGradient>
+    <filter id="surrealism-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g class="room"><path d="M0 0h300v90H0z" fill="#e9dcc0"/><path class="stripes" stroke="#dccba8" stroke-width="7"/><path d="M0 84h300v6H0z" fill="#fffaf0"/><path d="M0 90h300v124H0z" fill="url(#surrealism-cloth)"/></g>
+  <g class="outside"><path d="M0 0h300v90H0z" fill="url(#surrealism-sky)"/><g fill="#fffaf0" filter="url(#surrealism-soft)" opacity=".9"><ellipse cx="66" cy="46" rx="40" ry="8"/><ellipse cx="88" cy="38" rx="22" ry="9"/><ellipse cx="248" cy="58" rx="34" ry="6"/></g><path d="M0 90h300v124H0z" fill="url(#surrealism-sea)"/></g>
+  <g data-odd="2"><circle cx="246" cy="34" r="22" fill="#f7d84a"/><circle cx="246" cy="34" r="18.5" fill="#fff6c9"/><path d="M246 17v34M229 34h34M234 22l24 24M258 22l-24 24" stroke="#f7d84a" stroke-width="2.5"/></g>
+  <path d="M0 128L150 146v30L0 206z" fill="url(#surrealism-path)"/>
+  <g class="folds"></g>
+  <g class="cast"><path d="M130 172h120l34 14-120 6z" fill="#041e29" opacity=".62" filter="url(#surrealism-soft)"/><path d="M126 170h122l-6 7H132z" fill="#041e29" opacity=".6"/></g>
+  <path d="M148 98C120 92 128 60 96 52S40 60 0 20" fill="none" stroke="#2a2e32" stroke-width="3.5"/>
+  <path d="M132 134c0-22 6-42 20-46 16-5 42-2 58 8 12 8 10 24 4 34l-16-4c4-10 4-16-4-20-10-5-26-6-34-4-6 2-8 14-8 30z" fill="url(#surrealism-grip)"/>
+  <path d="M154 92c16-4 36-2 50 7" fill="none" stroke="#aeb6bb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M124 162c-1-18 2-34 10-38h62c28 4 48 20 54 38z" fill="url(#surrealism-body)"/><path d="M134 129h60c18 3 32 10 42 20-30-10-66-13-106-10 1-5 2-8 4-10z" fill="#fff" opacity=".28"/>
+  <path d="M122 161h129c3 4 4 8 4 11H122z" fill="url(#surrealism-steel)"/>
+  <circle cx="164" cy="147" r="9.5" fill="#f5efe2"/><path d="M164 147l5-6" stroke="#22262a" stroke-width="2.5" stroke-linecap="round"/>
+  <g data-odd="3"><path d="M18 78c12-16 34-16 46-2l14-10-4 14 4 14-14-9c-12 12-34 10-46-7z" fill="#e58a4e" stroke="#8d3f1c"/><circle cx="29" cy="76" r="2.5" fill="#22262a"/><path d="M26 63l5-17 18-2 1 16zM21 64l35-3" fill="#22262a" stroke="#22262a" stroke-width="3"/></g>
+  <g data-odd="4"><path d="M270 214l-14-96M286 214l-10-98M257 124h20M259 140h20M261 156h20M264 172h19M266 190h19" stroke="#8a5a2b" stroke-width="4"/><path d="M24 214v-34h32v34M20 180h40" fill="#d98ba0" stroke="#6f2d41" stroke-width="2.5"/><path d="M40 180c-4-16-18-14-18-24 12-2 18 8 18 16 0-14 6-22 18-22 2 12-14 14-18 30z" fill="#4d8a4f"/></g>
+  <path data-is="impossible pair" d="M106 150h28v26h-28z" fill="none"/><path data-is="true shadow" d="M196 176h70v14h-70z" fill="none"/><path data-is="calm stage" d="M120 10h70v50h-70z" fill="none"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, 520px); margin: 0 auto; }
+svg { border-radius: 2px; }
+'''
+js = '''
+let stripes = "", folds = "";
+for (let x = 8; x < 300; x += 20) stripes += "M" + x + " 0v86";
+demo.querySelector(".stripes").setAttribute("d", stripes);
+for (let y = 95, row = 0; y < 214; y += 5 + row, row++) for (let x = -20 + row * 17 % 40; x < 300; x += 30 + row * 3) {
+  const size = 5 + row * 1.5, middle = x + size;
+  if (middle < 150 && y > 124 + middle * 0.1 && y < 210 - middle * 0.2) continue;
+  const crest = (lift) => "M" + x + " " + y + "q" + size + " " + -size * lift + " " + size * 2 + " 0q" + -size + " " + -size * (lift - 0.28) + " " + -size * 2 + " 0z";
+  folds += '<path d="' + crest(0.6) + '" fill="#fff" opacity=".6"/><path transform="translate(0 ' + size * 0.22 + ')" d="' + crest(0.5) + '" fill="#0d3a4a" opacity=".38"/>';
+}
+demo.querySelector(".folds").innerHTML = folds;
+const outside = demo.querySelector(".outside"), cast = demo.querySelector(".cast"), odd = [...demo.querySelectorAll("[data-odd]")];
+return ({ oddities, shadow }) => {
+  outside.style.display = oddities ? "" : "none";
+  for (const thing of odd) thing.style.display = thing.dataset.odd > oddities ? "none" : "";
+  cast.style.opacity = shadow / 100;
+};
+'''

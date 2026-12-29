@@ -5,6 +5,7 @@ aliases = ["WAI-ARIA", "ARIA attributes"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
   "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
 ]
 
 [what]
@@ -43,8 +44,8 @@ en = "`true` hides an element from screen readers. Good for decoration."
 
 [[options]]
 name = "aria-live"
-ru = "Скринридер сам прочтёт новый текст. `polite` — когда освободится, `assertive` — сразу."
-en = "The screen reader reads new text on its own. `polite` waits for a pause, `assertive` interrupts."
+ru = "Скринридер сам прочтёт новый текст. `polite` — когда освободится, `assertive` — сразу. Пустой элемент должен стоять на странице заранее."
+en = "The screen reader reads new text on its own. `polite` waits for a pause, `assertive` interrupts. The empty element must be on the page beforehand."
 
 [[options]]
 name = "aria-describedby"
@@ -55,6 +56,10 @@ en = "Links a field to its hint or error text by id."
 name = "aria-current"
 ru = "Отмечает текущий пункт: `aria-current=\"page\"` в меню."
 en = "Marks the current item: `aria-current=\"page\"` in a menu."
+
+[tip]
+ru = "Сначала ищите готовый тег: `<button>` вместо `role=\"button\"`. Неверный ARIA хуже, чем его отсутствие."
+en = "Look for a native tag first: `<button>` instead of `role=\"button\"`. Wrong ARIA is worse than none."
 
 [prompt]
 ru = "Добавь кнопкам-иконкам aria-label, а кнопке меню — aria-expanded, и меняй его при открытии. Там, где есть подходящий HTML-тег, используй его вместо role."

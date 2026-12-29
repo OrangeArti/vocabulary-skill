@@ -1,0 +1,171 @@
+term = "Fade through"
+level = "base"
+kind = "heuristic"
+aliases = ["top level transition"]
+sources = [
+  "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md#fade-through",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/MaterialFadeThrough.java",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/FadeThroughProvider.java",
+]
+
+[what]
+ru = "Старый экран сначала гаснет, потом проступает новый и чуть подрастает до своего размера. Вместе их почти не видно."
+en = "The old screen fades out first, then the new one fades in and grows slightly to full size. You hardly ever see both at once."
+
+[search]
+ru = ["старый экран гаснет, новый проступает", "смена вкладок нижнего меню с растворением", "экран мягко сменяется без сдвига", "разделы переключаются через прозрачность"]
+en = ["old screen fades out, new one fades in", "soft change between bottom tabs", "switch sections without sliding"]
+
+[[parts]]
+name = "screen"
+side = "above"
+ru = "Содержимое раздела. Оно гаснет и сменяется целиком."
+en = "The section content. It fades out and is replaced as a whole."
+
+[[parts]]
+name = "start size"
+side = "above"
+ru = "Размер, с которого подрастает новый экран. Пунктир показывает его."
+en = "The size the new screen grows from. The dashed frame shows it."
+pro = { ru = "Растёт только новый экран. Старый просто гаснет, не уменьшаясь.", en = "Only the new screen grows. The old one just fades, without shrinking." }
+[[parts]]
+name = "tabs"
+side = "below"
+ru = "Панель вкладок стоит на месте. Выбранная вкладка меняется сразу, не дожидаясь экрана."
+en = "The tab bar stays put. The selected tab changes at once, without waiting for the screen."
+
+[[options]]
+name = "fade through"
+ru = "По очереди: сначала гаснет старое, потом проступает новое. Тексты не накладываются."
+en = "In turn: the old fades out, then the new fades in. Texts never overlap."
+
+[[options]]
+name = "cross-fade"
+ru = "Одновременно: на середине видны оба экрана, и текст на миг двоится."
+en = "At the same time: halfway through both screens show and the text doubles for a moment."
+
+[[options]]
+name = "35%"
+ru = "Доля времени, за которую гаснет старое. Остальное время отдано новому."
+en = "The share of time the old screen takes to fade out. The rest goes to the new one."
+
+[[knobs]]
+id = "start"
+ru = "Начальный размер"
+en = "Start size"
+unit = "%"
+value = 92
+min = 50
+max = 100
+good = [92, 92]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 50
+max = 1500
+step = 50
+good = [300, 450]
+
+[tip]
+ru = "Погасите старый экран за первую треть времени, затем проявите новый с 92% до 100%. Подходит разделам, у которых нет порядка."
+en = "Fade the old screen out in the first third, then bring the new one in from 92% to 100%. Use it for sections that have no order."
+
+[[practice]]
+ru = "Проверьте связь экранов. Шаги идут друг за другом — берите сдвиг, разделы нижнего меню не связаны — берите fade through."
+en = "Check how the screens relate. Steps in a sequence call for a slide; unrelated bottom menu sections call for a fade through."
+
+[[practice]]
+ru = "Погасите старый экран за первые 35% времени: около 100 ms из 300."
+en = "Fade the old screen out in the first 35% of the time: about 100 ms of 300."
+
+[[practice]]
+ru = "Проявите новый за оставшееся время и увеличьте его с 92% до 100%."
+en = "Fade the new one in over the remaining time and scale it from 92% to 100%."
+
+[[practice]]
+ru = "Оставьте меню и шапку на месте, а выбранную вкладку отметьте сразу."
+en = "Keep the menu and header in place and mark the selected tab at once."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите рост, оставьте смену прозрачности."
+en = "Under `prefers-reduced-motion` drop the growth and keep the fade."
+
+[prompt]
+ru = "Сделай смену разделов нижнего меню через fade through: старый экран гаснет за первые 35% времени, затем новый проявляется и растёт с {start}% до 100%. Всего {duration} ms. Меню стоит на месте, вкладка отмечается сразу. При prefers-reduced-motion только прозрачность."
+en = "Switch the bottom menu sections with a fade through: the old screen fades out in the first 35% of the time, then the new one fades in and scales from {start}% to 100%. {duration} ms in total. The menu stays put and the tab is marked at once. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "cross-fade"
+ru = "Экраны растворяются друг в друге одновременно. Здесь они сменяются по очереди."
+en = "The screens dissolve into each other at the same time. Here they take turns."
+
+[[confused]]
+name = "forward and back"
+ru = "Экран сдвигается в сторону и показывает порядок шагов. Fade through стороны не имеет."
+en = "The screen shifts sideways and shows the order of steps. A fade through has no direction."
+
+[[confused]]
+name = "scale in"
+ru = "Поверх экрана появляется окно, старое остаётся под ним. Здесь новое встаёт на место старого."
+en = "A window appears on top and the old content stays below. Here the new content takes the place of the old."
+
+[demo]
+html = '''
+<div class="phone">
+  <div class="screens" data-is="screen">
+    <div class="view now"><b>[[Новости|News]]</b><span class="pic"></span><span class="line"></span></div>
+    <div class="view"><b>[[Покупки|Shopping]]</b><p><i></i><i></i><i></i></p><p><i></i><i></i><i></i></p></div>
+    <div class="view me"><span class="face"></span><b>[[Анна|Anna]]</b><span class="line"></span></div>
+    <span class="start" data-is="start size"></span>
+  </div>
+  <div class="bar" role="group" aria-label="Fade through" data-is="tabs">
+    <button type="button" aria-pressed="true">[[Новости|News]]</button>
+    <button type="button" aria-pressed="false">[[Покупки|Shop]]</button>
+    <button type="button" aria-pressed="false">[[Я|Me]]</button>
+  </div>
+</div>
+'''
+css = '''
+.phone { display: grid; gap: 8px; max-width: 320px; margin: 0 auto; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }
+.screens { position: relative; display: grid; border-radius: 10px; background: var(--surface); overflow: hidden; }
+.view { grid-area: 1 / 1; display: grid; align-content: center; gap: 10px; height: 148px; padding: 12px 20px; visibility: hidden; }
+.view.now { visibility: visible; }
+.view > b { font-size: 1.25rem; line-height: 1.2; }
+.view p { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.view i { height: 34px; border-radius: 6px; background: var(--movement); }
+.view .pic { height: 60px; }
+.me { justify-items: center; }
+.me .line { width: 50%; }
+.face { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff 11px, transparent 12px), radial-gradient(circle at 50% 100%, #fff 20px, transparent 21px), var(--visual); }
+.start { position: absolute; inset: 0; margin: auto; width: calc(var(--start) * 1%); height: calc(var(--start) * 1%); border: 2px dashed var(--movement); border-radius: 8px; pointer-events: none; }
+.bar { display: flex; }
+.bar button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: none; font-weight: 600; }
+.bar button:focus-visible { outline-color: var(--visual); }
+.bar button[aria-pressed="true"] { background: var(--movement); color: #fff; }
+'''
+js = '''
+const views = [...demo.querySelectorAll(".view")];
+const tabs = [...demo.querySelectorAll("button")];
+let set;
+const show = (index) => {
+  const old = views.findIndex((view) => view.classList.contains("now"));
+  if (index === old) return;
+  for (const view of views) for (const running of view.getAnimations()) running.cancel();
+  views.forEach((view, place) => view.classList.toggle("now", place === index));
+  tabs.forEach((tab, place) => tab.setAttribute("aria-pressed", place === index));
+  const time = { duration: set.duration };
+  // Старое гаснет за первые 35%, новое ждёт и проступает следом
+  views[old].animate([{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible", offset: 0.35 }, { opacity: 0, visibility: "visible" }], time);
+  const scale = kit.calm.matches ? 1 : set.start / 100;
+  views[index].animate([{ opacity: 0, scale }, { opacity: 0, scale, offset: 0.35, easing: "cubic-bezier(0, 0, 0.2, 1)" }, { opacity: 1, scale: 1 }], time);
+};
+tabs.forEach((tab, index) => tab.addEventListener("click", () => show(index)));
+return (knobs) => {
+  set = knobs;
+  demo.querySelector(".start").style.setProperty("--start", knobs.start);
+};
+'''

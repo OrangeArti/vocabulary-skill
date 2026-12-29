@@ -1,0 +1,160 @@
+term = "Floating"
+level = "advanced"
+kind = "trend"
+aliases = ["float animation", "hover in the air", "levitation"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/motion",
+  "https://web.dev/articles/animations-guide",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+]
+
+[what]
+ru = "Предмет плавно поднимается и опускается на месте, будто парит. Так оживляют картинку на пустом или первом экране."
+en = "An object gently rises and falls in place, as if it floats. It brings a picture on an empty or first screen to life."
+
+[search]
+ru = ["предмет парит в воздухе", "картинка плавно качается вверх-вниз", "левитация", "иконка покачивается"]
+en = ["object floats up and down", "picture gently bobbing", "hovering illustration"]
+
+[[parts]]
+name = "object"
+side = "above"
+ru = "То, что парит: рисунок, товар, значок."
+en = "What floats: a drawing, a product, an icon."
+pro = { ru = "Качайте картинку, но не кнопку и не текст: в них трудно попасть и трудно читать.", en = "Float a picture, not a button or text: those become hard to hit and hard to read." }
+
+[[parts]]
+name = "shadow"
+side = "below"
+ru = "Тень на «земле». Она не поднимается, поэтому видна высота."
+en = "The shadow on the “ground”. It does not rise, so you can see the height."
+pro = { ru = "Когда предмет наверху, тень меньше и бледнее. Без этого он не парит, а просто ездит.", en = "When the object is up, the shadow is smaller and paler. Without that it does not float, it just slides." }
+
+[[options]]
+name = "distance"
+ru = "Высота подъёма в px. Часто хватает 6–10 px."
+en = "How far it rises, in px. Often 6–10 px is enough."
+
+[[options]]
+name = "period"
+ru = "Время на путь вверх и обратно, в секундах."
+en = "Time to go up and back down, in seconds."
+
+[[options]]
+name = "alternate"
+ru = "`animation-direction: alternate`: обратный путь повторяет прямой, рывка на стыке нет."
+en = "`animation-direction: alternate`: the way back mirrors the way up, with no jump at the turn."
+
+[[options]]
+name = "phase shift"
+ru = "Если предметов несколько, запускайте их вразнобой. Иначе они качаются строем."
+en = "With several objects, start them at different moments. Otherwise they bob in step."
+
+[[knobs]]
+id = "distance"
+ru = "Высота подъёма"
+en = "Rise"
+unit = "px"
+value = 8
+min = 0
+max = 40
+
+[[knobs]]
+id = "period"
+ru = "Вверх и вниз"
+en = "Up and down"
+unit = "s"
+value = 3
+min = 1
+max = 8
+step = 0.5
+
+[tip]
+ru = "Держите подъём маленьким, часто хватает 6–10 px. Парит один предмет на экране, остальное стоит."
+en = "Keep the rise small, often 6–10 px is enough. One object floats on the screen, the rest stays still."
+
+[[practice]]
+ru = "Выберите один предмет, который не нужно читать и нажимать."
+en = "Pick one object that nobody has to read or press."
+
+[[practice]]
+ru = "Двигайте его через `transform` с ease-in-out и `alternate`: у верхней и нижней точки он замедляется."
+en = "Move it with `transform`, ease-in-out and `alternate`: it slows down at the top and the bottom."
+
+[[practice]]
+ru = "Сжимайте и осветляйте тень в такт подъёму."
+en = "Shrink and lighten the shadow in time with the rise."
+
+[[practice]]
+ru = "Избегайте ритма около 5 секунд на качание, особенно в VR и на крупных предметах. Apple в правилах для visionOS пишет, что к частоте 0,2 Hz люди очень чувствительны."
+en = "Avoid a rhythm of about 5 seconds per cycle, above all in VR and on large objects. Apple's visionOS guidelines say people can be very sensitive to 0.2 Hz."
+
+[[practice]]
+ru = "Остановите движение через несколько секунд или дайте кнопку паузы. При `prefers-reduced-motion` предмет стоит."
+en = "Stop the motion after a few seconds or offer a pause button. Under `prefers-reduced-motion` the object stays still."
+
+[prompt]
+ru = "Сделай floating для рисунка на пустом экране: подъём {distance} px, вверх и вниз за {period} s, ease-in-out, alternate, через transform. Тень остаётся внизу и сжимается, когда рисунок наверху. Текст и кнопки не двигай. При prefers-reduced-motion без движения."
+en = "Add a floating effect to the empty state picture: rise {distance} px, up and down in {period} s, ease-in-out, alternate, with transform. The shadow stays on the ground and shrinks when the picture is up. Do not move text or buttons. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "floating action button"
+ru = "Круглая кнопка поверх страницы. Называется похоже, но стоит на месте."
+en = "A round button on top of the page. A similar name, but it stays put."
+
+[[confused]]
+name = "parallax"
+ru = "Слои сдвигаются от прокрутки или курсора. Floating идёт сам по себе."
+en = "Layers shift with scrolling or the cursor. Floating runs on its own."
+
+[[confused]]
+name = "hover"
+ru = "Состояние под курсором, хотя слово тоже значит «парить»."
+en = "The state under the cursor, though the word also means “to float”."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <svg class="letter" data-is="object" viewBox="0 0 96 64" width="96" height="64" aria-hidden="true"><rect x="2" y="2" width="92" height="60" rx="8" fill="#ffd23f" stroke="#84450a" stroke-width="4"/><path d="M6 8l42 30L90 8" fill="none" stroke="#84450a" stroke-width="4" stroke-linejoin="round"/></svg>
+    <span class="shadow" data-is="shadow"></span>
+    <div class="text"><b>[[Писем нет|No mail]]</b><button type="button" class="btn">[[Запустить|Start]]</button></div>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.panel { display: grid; grid-template-columns: 80px auto; justify-content: center; justify-items: center; gap: 12px 20px; width: min(100%, 320px); margin: 0 auto; padding: 48px 8px 24px; }
+.letter { display: block; width: 80px; height: auto; }
+.shadow { width: 72px; height: 10px; border-radius: 50%; background: #16203a; opacity: 0.4; }
+.text { display: grid; justify-items: center; align-content: center; gap: 8px; grid-area: 1 / 2 / 3 / 3; }
+.btn { padding: 0 10px; }
+.note { min-height: 0; text-align: center; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const letter = demo.querySelector(".letter");
+const shadow = demo.querySelector(".shadow");
+let set, moves = [];
+const stop = () => { for (const move of moves) move.cancel(); moves = []; };
+const start = () => {
+  stop();
+  const timing = { duration: set.period * 500, iterations: Infinity, direction: "alternate", easing: "ease-in-out" };
+  const height = set.distance / 40;
+  moves = [
+    letter.animate({ translate: ["0 0", "0 " + -set.distance + "px"] }, timing),
+    shadow.animate({ scale: [1, 1 - height * 0.6], opacity: [0.4, 0.4 - height * 0.25] }, timing),
+  ];
+};
+button.addEventListener("click", () => {
+  if (kit.calm.matches) return kit.say(demo.querySelector(".note"), "Движение отключено в системе", "Motion is off in your system");
+  if (moves.length) stop();
+  else start();
+  if (moves.length) kit.say(button, "Остановить", "Stop");
+  else kit.say(button, "Запустить", "Start");
+});
+return (knobs) => {
+  set = knobs;
+  if (moves.length) start();
+};
+'''

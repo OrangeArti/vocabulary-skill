@@ -1,0 +1,168 @@
+term = "AI slop"
+level = "base"
+kind = "trend"
+aliases = ["slop", "AI-generated junk"]
+sources = [
+  "https://www.cbsnews.com/news/slop-merriam-webster-2025-word-of-the-year/",
+  "https://www.macquariedictionary.com.au/macquarie-dictionary-word-of-the-year-for-2025/",
+  "https://simonwillison.net/2024/May/8/slop/",
+  "https://developers.google.com/search/docs/essentials/spam-policies",
+]
+
+[what]
+ru = "Тексты и картинки, которые нейросеть сделала потоком, а человек не выбирал и не проверял. Если автор всё решил сам, это уже не слоп."
+en = "Text and images a model churns out while no person chooses or checks anything. If someone made the decisions, it is not slop."
+
+[search]
+ru = ["нейросетевой мусор", "как понять что это сделала нейросеть", "почему видно что это ии", "как не делать слоп", "безликий контент от нейросети", "нейрослоп", "слоп"]
+en = ["low quality AI content", "why does it look AI made", "how to avoid AI junk"]
+
+[[parts]]
+name = "headline"
+side = "above"
+ru = "Что сказано. Слоп обещает «впечатления», решение называет событие."
+en = "What is said. Slop promises “experiences”, a decision names the event."
+
+[[parts]]
+name = "picture"
+side = "above"
+ru = "Что показано: светящийся шар на любой случай или сам предмет."
+en = "What is shown: a glowing orb for any occasion, or the thing itself."
+
+[[parts]]
+name = "decision"
+side = "below"
+ru = "Что решил человек на этом шаге. Без решений плакат годится кому угодно."
+en = "What a person decided at this step. With no decisions the poster suits anyone."
+
+[[options]]
+name = "no purpose"
+ru = "Непонятно, кому это нужно и зачем."
+en = "It is unclear who needs it and why."
+
+[[options]]
+name = "unchecked facts"
+ru = "Число, имя или цитата, которые никто не сверил. Словарь Macquarie прямо пишет: в слопе часто есть ошибки."
+en = "A number, a name or a quote nobody verified. The Macquarie definition says slop often contains errors."
+
+[[options]]
+name = "volume"
+ru = "Сотни страниц или картинок вместо одной нужной. Google считает спамом массу страниц без пользы, а не само применение ИИ."
+en = "Hundreds of pages or images instead of one that helps. Google treats masses of pages without value as spam, not the use of AI."
+
+[[options]]
+name = "not proof"
+ru = "Шаблонный вид не доказывает, что работал ИИ. Люди тоже делают по шаблону, а с ИИ можно сделать хорошо."
+en = "A generic look does not prove AI was used. People use templates too, and good work can be made with AI."
+
+[[knobs]]
+id = "decisions"
+ru = "Решений принято"
+en = "Decisions made"
+value = 0
+min = 0
+max = 4
+
+[tip]
+ru = "Перед публикацией ответьте на два вопроса: кто это просил и кто это проверил? Нет имени хотя бы в одном ответе — не публикуйте."
+en = "Before publishing, answer two questions: who asked for this and who checked it? If either answer has no name, do not publish."
+
+[[practice]]
+ru = "Назовите одного читателя и что он сделает, когда это увидит."
+en = "Name one reader and what they will do after seeing this."
+
+[[practice]]
+ru = "Решите сами четыре вещи: что сказать, что показать, каким фактам верить, какие взять цвета."
+en = "Decide four things yourself: what to say, what to show, which facts to trust, which colors to use."
+
+[[practice]]
+ru = "Попросите несколько вариантов, выберите один и скажите почему."
+en = "Ask for several versions, pick one and say why."
+
+[[practice]]
+ru = "Сверьте каждое число, имя и цитату с источником."
+en = "Check every number, name and quote against its source."
+
+[[practice]]
+ru = "Уберите всё, что подошло бы любому другому проекту."
+en = "Remove everything that would suit any other project."
+
+[prompt]
+ru = "Сделай афишу ночной экскурсии на маяк. Из четырёх решений у меня готово: {decisions}. По остальным (заголовок, картинка, факты, цвета) сначала задай вопросы, а не додумывай. Не выдумывай числа и отзывы: где данных нет, оставь пометку TODO."
+en = "Make a poster for a night tour of a lighthouse. Decisions I have ready, out of four: {decisions}. For the rest (headline, picture, facts, colors) ask me first instead of guessing. Do not invent numbers or reviews: where data is missing, leave a TODO."
+
+[image]
+ru = "Афиша ночной экскурсии: белый маяк с красными полосами на чёрной скале справа, один жёлтый луч идёт влево через тёмно-синее небо. Плоская печать в четыре краски, ровные края, лёгкое зерно бумаги, слева пустое небо под заголовок."
+en = "Poster for a night tour: a white lighthouse with red bands on a black rock at the right, one yellow beam crossing a dark blue sky to the left. Flat four-ink print, clean edges, light paper grain, empty sky on the left for a headline."
+
+[[confused]]
+name = "default AI look"
+ru = "Там речь только о внешности. Слоп бывает и в красивой обёртке: важно, что его никто не проверил."
+en = "That is only about appearance. Slop can also look pretty: what matters is that nobody checked it."
+
+[[confused]]
+name = "AI-generated content"
+ru = "Всё, что сделано с помощью ИИ. Слоп — только та часть, которую выпустили не глядя."
+en = "Anything made with AI. Slop is only the part released without a look."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="poster" data-step="0">
+  <svg class="scene" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><radialGradient id="ai-slop-orb" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#f0abfc"/><stop offset="0.75" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0.5"/></radialGradient></defs>
+    <g class="orb">
+      <circle cx="244" cy="126" r="74" fill="#f0abfc" opacity="0.18"/><circle cx="244" cy="126" r="46" fill="url(#ai-slop-orb)"/>
+      <ellipse cx="244" cy="128" rx="78" ry="17" fill="none" stroke="#e9d5ff" stroke-width="2" transform="rotate(-18 244 128)"/>
+      <path d="M0 176q80-46 160-8t160-22v54H0z" fill="#22d3ee" opacity="0.14"/><path d="M0 190q90-34 170-10t150-14v34H0z" fill="#f0abfc" opacity="0.12"/>
+      <path d="M300 62q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10zM178 84q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7z" fill="#fff"/>
+    </g>
+    <g class="tower">
+      <path class="beam" d="M278 77 0 34v86z"/><path class="beam" d="M290 77l30-6v13z"/>
+      <path class="sea" d="M0 172q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0v28H0z"/>
+      <path class="rock" d="M226 200l14-18 16-4 10-8h38l16 12v18z"/>
+      <path class="wall" d="M268 172l6-82h20l6 82z"/><path class="band" d="M272.5 110l1-14h21l1 14zM270 144l1.3-16h25.4l1.3 16zM268 172l.8-12h30.4l.8 12z"/>
+      <path class="rock" d="M267 84h34v6h-34zM272 70l12-15 12 15z"/><path class="lamp" d="M276 70h16v14h-16z"/><path class="rock" d="M283 70h2v14h-2z"/>
+    </g>
+  </svg>
+  <i class="spot" data-is="picture"></i>
+  <p class="claim" data-is="headline"></p>
+  <p class="fact"></p>
+</div>
+<p class="verdict" role="status" data-is="decision"></p>
+'''
+css = '''
+.poster { --beam: #f0abfc; --sea: #3b0764; --rock: #2e1065; --wall: #f3e8ff; --band: #7c3aed; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; aspect-ratio: 2 / 1; width: 100%; min-height: 196px; padding: 16px; overflow: hidden; container-type: inline-size; background: linear-gradient(135deg, #4c1d95, #a21caf 60%, #0e7490); color: #fff; }
+.poster[data-step="4"] { --beam: #ffd86b; --sea: #14405e; --rock: #050d17; --wall: #fff7e6; --band: #d4392b; background: #0b1e33; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beam { fill: var(--beam); opacity: 0.28; }
+.lamp { fill: var(--beam); }
+.sea { fill: var(--sea); }
+.rock { fill: var(--rock); }
+.wall { fill: var(--wall); }
+.band { fill: var(--band); }
+.poster:is([data-step="0"], [data-step="1"]) .tower, .poster:not([data-step="0"], [data-step="1"]) .orb { display: none; }
+.spot { position: absolute; right: 5%; top: 26%; width: 14%; height: 58%; }
+@container (min-width: 480px) { .spot { top: 8%; height: 80%; } }
+.claim, .fact { position: relative; }
+.claim { max-width: 72%; font-size: clamp(1.375rem, 7.5cqi, 3rem); font-weight: 600; line-height: 1.1; }
+.poster:not([data-step="0"]) .claim { max-width: 60%; font-size: clamp(1.875rem, 11cqi, 4.25rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+.fact { max-width: 66%; font-size: clamp(0.875rem, 3cqi, 1.25rem); font-weight: 600; line-height: 1.25; }
+.verdict { min-height: 3em; margin-top: 12px; font-weight: 600; line-height: 1.35; }
+'''
+js = '''
+const poster = demo.querySelector(".poster"), claim = demo.querySelector(".claim"), fact = demo.querySelector(".fact"), verdict = demo.querySelector(".verdict");
+const STEPS = [
+  ["Решений нет: такой плакат подойдёт кому угодно", "No decisions: this poster would suit anyone"],
+  ["Решили, что сказать: маяк пускает гостей ночью", "Decided what to say: the lighthouse opens at night"],
+  ["Решили, что показать: сам маяк, а не шар", "Decided what to show: the lighthouse, not an orb"],
+  ["Проверили число: ступени можно пересчитать", "Checked the number: anyone can count the steps"],
+  ["Выбрали цвета: ночь и луч. Теперь это один маяк", "Chose the colors: night and beam. Now it is this lighthouse"],
+];
+return ({ decisions }) => {
+  poster.dataset.step = decisions;
+  kit.say(claim, ...(decisions > 0 ? ["Маяк открыт ночью", "The lighthouse at night"] : ["Раскройте магию впечатлений", "Unlock the magic of experiences"]));
+  kit.say(fact, ...(decisions > 2 ? ["183 ступени, группа до 12 человек", "183 steps, groups of 12"] : ["10 000+ счастливых гостей", "10,000+ happy guests"]));
+  kit.say(verdict, ...STEPS[decisions]);
+};
+'''

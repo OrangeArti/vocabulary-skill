@@ -55,6 +55,10 @@ name = "Storybook"
 ru = "Инструмент, где компоненты показывают и проверяют по одному."
 en = "A tool for showing and testing components one by one."
 
+[tip]
+ru = "Для окон, меню и вкладок берите готовое поведение: фокус и клавиатуру вручную легко сделать с ошибками."
+en = "For dialogs, menus and tabs, use ready-made behaviour: focus and keyboard handling are easy to get wrong by hand."
+
 [prompt]
 ru = "Собери интерфейс из компонентов библиотеки, которая уже есть в проекте. Перед тем как писать новый компонент, проверь, нет ли похожего. Если нужного нет, предложи: расширить существующий или добавить новый."
 en = "Build the interface from the component library already in the project. Before writing a new component, check for a similar one. If nothing fits, suggest whether to extend an existing one or add a new one."

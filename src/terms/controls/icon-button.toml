@@ -5,6 +5,8 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
   "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
   "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+  "https://github.com/jakubkrehel/make-interfaces-feel-better",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -25,6 +27,7 @@ name = "hit area"
 side = "below"
 ru = "Область, которая ловит нажатие. Может быть больше того, что видно. Её же называют touch target."
 en = "The area that catches the press. It can be larger than what you see. Also called a touch target."
+pro = { ru = "На телефоне делайте область нажатия не меньше 44 px, даже если значок маленький.", en = "On phones make the hit area at least 44 px, even when the icon is small." }
 
 [[parts]]
 name = "tooltip"
@@ -73,6 +76,10 @@ unit = "px"
 value = 24
 min = 12
 max = 40
+
+[tip]
+ru = "Если значок меняется после нажатия, не подменяйте его рывком: проявляйте новый через `opacity`, `scale` от 0.25 и `blur` 4 → 0 px."
+en = "When the icon changes after a press, do not swap it abruptly: fade the new one in with `opacity`, `scale` from 0.25 and `blur` 4 → 0 px."
 
 [prompt]
 ru = "Сделай icon button «В избранное»: иконка {icon} px, область нажатия {size} × {size} px. Добавь aria-label, tooltip при наведении и фокусе, переключай aria-pressed."

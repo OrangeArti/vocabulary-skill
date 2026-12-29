@@ -1,0 +1,150 @@
+term = "Real content first"
+level = "base"
+kind = "heuristic"
+aliases = ["content-first design", "no lorem ipsum", "realistic data"]
+sources = [
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+  "https://www.nngroup.com/articles/photos-as-web-content/",
+]
+
+[what]
+ru = "Дизайн с самого начала строят на настоящих именах, числах, фото и текстах. На заглушках всё ровно, а ломается уже у людей."
+en = "Designing with true names, numbers, photos and texts from the start. Filler always looks neat; it breaks once people arrive."
+
+[search]
+ru = ["вместо рыбы настоящий текст", "длинная фамилия не помещается", "макет ломается на реальных данных", "lorem ipsum заменить", "иван иванов в макете"]
+en = ["replace lorem ipsum", "long name breaks layout", "design with real data", "John Doe in mockup"]
+
+[[parts]]
+name = "name"
+side = "above"
+ru = "Имя. Проверьте самое длинное и самое короткое из вашей базы."
+en = "The name. Try the longest and the shortest one from your data."
+
+[[parts]]
+name = "photo"
+side = "below"
+ru = "Фото. У кого-то его нет, и место не должно выглядеть поломкой."
+en = "The photo. Someone will not have one, and the gap must not look broken."
+
+[[parts]]
+name = "number"
+side = "below"
+ru = "Число. Ноль и новичок требуют своего текста."
+en = "The number. Zero and a newcomer need wording of their own."
+
+[[options]]
+name = "long text"
+ru = "Перенос на вторую строку или обрезка с многоточием. Решите заранее."
+en = "Wrap to a second line or cut with an ellipsis. Decide in advance."
+
+[[options]]
+name = "empty value"
+ru = "Нет фото, нет отзывов, ноль заказов: у каждого случая свой вид."
+en = "No photo, no reviews, zero orders: each case needs its own look."
+
+[[options]]
+name = "real pictures"
+ru = "Глаза пропускают картинки «для настроения» и рассматривают товары и живых людей. Это показал айтрекинг NN/g."
+en = "Eyes skip feel-good pictures and study products and real people. NN/g saw this in eye tracking."
+
+[[options]]
+name = "draft is enough"
+ru = "Готовый текст не нужен. Хватит честного черновика с верными фактами."
+en = "Final copy is not required. An honest draft with correct facts is enough."
+
+[tip]
+ru = "Дайте агенту 5 настоящих записей: самую длинную, самую короткую, с нулём, без фото и обычную."
+en = "Give the agent 5 real records: the longest, the shortest, one with a zero, one without a photo and an ordinary one."
+
+[[practice]]
+ru = "Соберите настоящий заголовок, цены, имена и фото до первого макета."
+en = "Collect the real headline, prices, names and photos before the first mockup."
+
+[[practice]]
+ru = "Замените личные данные похожими: та же длина, те же странности."
+en = "Replace personal data with lookalikes: the same length, the same oddities."
+
+[[practice]]
+ru = "Подставьте крайние случаи и посмотрите на экран телефона."
+en = "Put in the extreme cases and look at a phone screen."
+
+[[practice]]
+ru = "Решите для каждого, что видно вместо пустоты и куда уходит длинное."
+en = "For each one, decide what replaces the gap and where the long text goes."
+
+[prompt]
+ru = "Собери таблицу шахматного клуба на этих данных, без lorem ipsum и «Иван Иванов»: Вениамин Константинопольский-Задунайский, 2184; Аглая Ким, 1740; Ян Ли, без фото, партий ещё не было. Длинное имя переноси на вторую строку, вместо фото ставь инициалы, вместо нуля пиши «новичок». Проверь на ширине 320 px."
+en = "Build the chess club table with this data, no lorem ipsum or “John Doe”: Bartholomew Fotheringham-Cholmondeley, 2184; Ada Kim, 1740; Jan Li, no photo, no games yet. Wrap the long name to a second line, show initials instead of a photo and “new” instead of zero. Check it at 320 px."
+
+[[confused]]
+name = "placeholder"
+ru = "Подсказка внутри поля ввода, а не временное содержание страницы."
+en = "A hint inside an input, not temporary page content."
+
+[[confused]]
+name = "empty state"
+ru = "Экран, где данных ещё нет. Настоящие данные напоминают, что его надо нарисовать."
+en = "A screen with no data yet. Real data reminds you to draw it."
+
+[demo]
+html = '''
+<div class="flip" role="group" aria-label="View">
+  <button type="button" class="live" aria-pressed="false">[[Живые данные|Real data]]</button>
+  <button type="button" class="mend" aria-pressed="false">[[Починить вид|Fix the layout]]</button>
+</div>
+<div class="club">
+  <p class="caption"><b>[[Клуб «Ладья»|Rook Club]]</b><span>[[рейтинг|rating]]</span></p>
+  <ul>
+    <li><span class="photo"></span><span class="who" data-is="name"></span><span class="score"></span></li>
+    <li><span class="photo"></span><span class="who"></span><span class="score"></span></li>
+    <li><span class="photo" data-is="photo"></span><span class="who"></span><span class="score" data-is="number"></span></li>
+  </ul>
+</div>
+'''
+css = '''
+.flip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-bottom: 14px; }
+.flip button { min-height: 44px; padding: 2px 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.15; }
+.flip [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.flip, .club { max-width: 340px; margin-inline: auto; }
+.club { overflow: hidden; border-radius: 4px; background: #fbf7ec; color: #1f2a24; }
+.caption { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; padding-bottom: 19px; background: repeating-conic-gradient(#fbf7ec 0 25%, #0000 0 50%) 0 100% / 12px 12px repeat-x #1f2a24; color: #fbf7ec; font-size: 0.875rem; }
+.club li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 4px 12px; border-bottom: 1px solid #cfc6ad; }
+.club li:last-child { border: 0; }
+.photo { display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.photo svg { width: 100%; height: 100%; }
+.who { font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.photo.lost { border: 2px dashed #8b8067; border-radius: 0; }
+.fixed .who { white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+.fixed .photo.lost { border: 0; border-radius: 50%; background: #6b3f1d; }
+'''
+js = '''
+const club = demo.querySelector(".club"), rows = [...demo.querySelectorAll("li")], live = demo.querySelector(".live"), mend = demo.querySelector(".mend");
+const face = (skin, hair, back, extra) => '<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="' + back + '" d="M0 0h36v36H0z"/><path fill="' + hair + '" d="M9 17q-1-12 9-12t9 12v5H9z"/><path fill="' + skin + '" d="M12 14h12v7q0 6-6 6t-6-6zM15 25h6v5h-6z"/><path fill="' + hair + '" d="M6 36q1-8 12-8t12 8z"/>' + extra + '</svg>';
+const SAME = face("#e8c4a2", "#5b6470", "#c9cfdb", "");
+const FILLER = [0, 1, 2].map(() => ({ name: ["Иван Иванов", "John Doe"], score: "1500", photo: SAME }));
+const REAL = [
+  { name: ["Вениамин Константинопольский-Задунайский", "Bartholomew Fotheringham-Cholmondeley"], score: "2184", photo: face("#f0cfae", "#8f8f8a", "#2f5d62", '<path fill="#8f8f8a" d="M12 20q6 3 12 0v4q-2 6-6 6t-6-6z"/>') },
+  { name: ["Аглая Ким", "Ada Kim"], score: "1740", photo: face("#eec39a", "#1d1a16", "#e0a030", '<path fill="#1d1a16" d="M9 14h4v14H8zM23 14h4l1 14h-5zM11 9h14v5H11z"/>') },
+  { name: ["Ян Ли", "Jan Li"], score: "0", photo: "" },
+];
+function draw() {
+  const real = live.ariaPressed === "true", fixed = mend.ariaPressed === "true";
+  club.classList.toggle("fixed", fixed);
+  (real ? REAL : FILLER).forEach((person, index) => {
+    const [photo, who, score] = rows[index].children;
+    photo.classList.toggle("lost", !person.photo);
+    photo.innerHTML = person.photo;
+    if (!person.photo && fixed) kit.say(photo, "ЯЛ", "JL");
+    kit.say(who, ...person.name);
+    if (person.score === "0" && fixed) kit.say(score, "новичок", "new");
+    else score.textContent = person.score;
+  });
+}
+for (const button of [live, mend]) button.addEventListener("click", () => {
+  button.ariaPressed = button.ariaPressed !== "true";
+  draw();
+});
+draw();
+'''

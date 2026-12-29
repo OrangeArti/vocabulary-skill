@@ -1,0 +1,133 @@
+term = "Ticket card"
+level = "base"
+kind = "trend"
+aliases = ["coupon card", "voucher"]
+sources = [
+  "https://ishadeed.com/article/football-ticket-css-svg/",
+  "https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/shaped-cutouts",
+  "https://web.dev/learn/css/shadows",
+]
+
+[what]
+ru = "Карточка с круглыми вырезами по бокам и пунктиром отрыва. Сразу видно: это билет, пропуск или скидка."
+en = "A card with round bites in its sides and a dashed tear line. It reads at once as a ticket, a pass or a discount."
+
+[search]
+ru = ["карточка как билет", "купон с вырезами по бокам", "карточка с линией отрыва", "промокод в виде купона"]
+en = ["card like a ticket", "coupon with cut circles", "tear-off card"]
+
+[[parts]]
+name = "notch"
+side = "above"
+ru = "Круглый вырез в краю. Сквозь него виден фон страницы."
+en = "A round cut in the edge. The page background shows through it."
+pro = { ru = "Маска срезает и рамку, и `box-shadow`. Тень задайте обёртке через `filter: drop-shadow()`.", en = "A mask cuts off the border and `box-shadow` too. Put the shadow on a wrapper with `filter: drop-shadow()`." }
+
+[[parts]]
+name = "tear line"
+side = "below"
+ru = "Пунктир между вырезами: здесь билет отрывают."
+en = "The dashed line between the notches: this is where the ticket tears."
+
+[[parts]]
+name = "stub"
+side = "below"
+ru = "Корешок: код, место или кнопка."
+en = "The stub: a code, a seat or a button."
+
+[[options]]
+name = "horizontal"
+ru = "Корешок сбоку. Удобно на широком экране."
+en = "The stub is on the side. Good on a wide screen."
+
+[[options]]
+name = "vertical"
+ru = "Корешок снизу, как у посадочного в телефоне."
+en = "The stub is at the bottom, like a boarding pass on a phone."
+
+[[options]]
+name = "mask"
+ru = "Вырезы делают через `mask` и `radial-gradient`: они настоящие, фон виден сквозь них."
+en = "Notches are made with `mask` and `radial-gradient`: they are real holes, and the background shows through."
+
+[[options]]
+name = "fake notches"
+ru = "Кружки цвета фона поверх карточки. Просто, но ломается на картинке или градиенте."
+en = "Circles in the background color on top of the card. Simple, but breaks on a photo or a gradient."
+
+[[knobs]]
+id = "notch"
+ru = "Радиус выреза"
+en = "Notch radius"
+unit = "px"
+value = 12
+min = 4
+max = 24
+
+[[knobs]]
+id = "stub"
+ru = "Ширина корешка"
+en = "Stub width"
+unit = "%"
+value = 40
+min = 38
+max = 50
+
+[tip]
+ru = "Делайте билетом только то, что и правда предъявляют: пропуск, бронь, скидку. Обычную карточку такая форма обманывает."
+en = "Make a ticket only of what people really redeem: a pass, a booking, a discount. On an ordinary card the shape misleads."
+
+[prompt]
+ru = "Сделай карточку скидки как билет: вырезы радиусом {notch} px по краям линии отрыва через mask с radial-gradient, корешок {stub}% ширины с кодом и кнопкой «Скопировать». Тень через filter: drop-shadow на обёртке. На узком экране корешок снизу."
+en = "Make the discount card look like a ticket: notches with a {notch} px radius at the ends of the tear line using mask with radial-gradient, a stub {stub}% wide with the code and a Copy button. Shadow with filter: drop-shadow on a wrapper. On a narrow screen put the stub at the bottom."
+
+[[confused]]
+name = "receipt"
+ru = "Узкая лента с суммами и зубчатым низом. Билет ещё предстоит использовать, чек уже оплачен."
+en = "A narrow strip with amounts and a zigzag bottom. A ticket is still to be used, a receipt is already paid."
+
+[[confused]]
+name = "cut corner"
+ru = "Срезан угол карточки. У билета вырезы круглые и стоят на линии отрыва."
+en = "A corner of the card is sliced off. A ticket has round notches on the tear line."
+
+[demo]
+html = '''
+<div class="shadow">
+  <div class="ticket">
+    <div class="main"><small>[[Ночь кино|Film night]]</small><b>[[2 по цене 1|2 for 1]]</b><span>[[до 30 июня|until 30 June]]</span></div>
+    <i class="mark" data-is="notch"></i><i class="tear" data-is="tear line"></i>
+    <div class="stub" data-is="stub"><b>KINO2</b><button type="button">[[Оторвать|Tear off]]</button></div>
+  </div>
+</div>
+<p class="note" role="status">[[Скидка ждёт|Discount is waiting]]</p>
+'''
+css = '''
+.shadow { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35)); }
+.ticket { --cut: calc(100% - var(--stub)); position: relative; display: grid; grid-template-columns: 1fr var(--stub); min-height: 132px; color: var(--ink); }
+.main, .stub { display: grid; align-content: center; gap: 4px; padding: 16px; background: #ffd23f; }
+.main { border-radius: 14px 0 0 14px; padding-right: calc(var(--notch) + 6px); mask: radial-gradient(var(--notch) at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(var(--notch) at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+.stub { justify-items: center; padding: 16px 0; border-radius: 0 14px 14px 0; background: #fff; mask: radial-gradient(var(--notch) at 0 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(var(--notch) at 0 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+.main b { font-size: 1.5rem; line-height: 1.1; }
+.main small, .main span { font-size: 0.875rem; }
+.stub b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.125rem; }
+.stub button { min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; }
+.mark { position: absolute; left: calc(var(--cut) - var(--notch)); top: 0; width: calc(var(--notch) * 2); height: var(--notch); }
+.tear { position: absolute; z-index: 1; left: var(--cut); top: calc(var(--notch) + 4px); bottom: calc(var(--notch) + 4px); border-left: 3px dashed var(--ink); margin-left: -1.5px; }
+.note { width: 45%; margin-top: 12px; }
+'''
+js = '''
+const ticket = demo.querySelector(".ticket"), stub = demo.querySelector(".stub"), button = demo.querySelector("button"), note = demo.querySelector(".note");
+let torn = false;
+button.addEventListener("click", () => {
+  torn = !torn;
+  const away = "2px 12px", turn = "5deg", small = 0.88;
+  if (!kit.calm.matches) stub.animate({ translate: [torn ? "0 0" : away, torn ? away : "0 0"], rotate: [torn ? "0deg" : turn, torn ? turn : "0deg"], scale: [torn ? 1 : small, torn ? small : 1] }, { duration: 300, easing: "ease-out" });
+  stub.style.translate = torn ? away : "";
+  stub.style.rotate = torn ? turn : "";
+  stub.style.scale = torn ? small : "";
+  kit.say(button, ...(torn ? ["Вернуть", "Put back"] : ["Оторвать", "Tear off"]));
+  kit.say(note, ...(torn ? ["Скидка использована", "Discount used"] : ["Скидка ждёт", "Discount is waiting"]));
+});
+return (knobs) => { ticket.style.setProperty("--notch", knobs.notch + "px"); ticket.style.setProperty("--stub", knobs.stub + "%"); };
+'''

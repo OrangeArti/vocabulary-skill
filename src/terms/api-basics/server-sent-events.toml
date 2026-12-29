@@ -24,6 +24,7 @@ en = "The browser. It opens the stream once and listens."
 name = "stream"
 ru = "Поток: ответ сервера, который не заканчивается. Только в одну сторону."
 en = "A server response that does not end. It goes one way only."
+pro = { ru = "Отдавайте поток по HTTP/2: по HTTP/1.1 браузер держит не больше 6 таких соединений с сайтом на все вкладки.", en = "Serve the stream over HTTP/2: over HTTP/1.1 a browser allows only 6 such connections per site across all tabs." }
 
 [[parts]]
 name = "server"
@@ -59,6 +60,10 @@ en = "How many milliseconds to wait before connecting again."
 name = "text/event-stream"
 ru = "Тип ответа, по которому браузер узнаёт поток."
 en = "The response type that tells the browser it is a stream."
+
+[tip]
+ru = "Раз в 15 секунд или около того шлите пустой комментарий (строка с `:`), чтобы посредники не закрыли тихое соединение."
+en = "Send an empty comment (a line starting with `:`) every 15 seconds or so, so that proxies do not drop a quiet connection."
 
 [prompt]
 ru = "Показывай ход обработки файла через server-sent events: сервер шлёт процент, страница двигает progress bar. Добавь каждому событию id и после обрыва досылай пропущенное по Last-Event-ID."

@@ -1,0 +1,180 @@
+term = "Prototype"
+level = "base"
+kind = "heuristic"
+aliases = ["clickable mockup", "click-through"]
+sources = [
+  "https://www.gov.uk/service-manual/design/making-prototypes",
+  "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+]
+
+[what]
+ru = "Пробная версия, которую можно потрогать до настоящей разработки. Работает только то, что хотят проверить."
+en = "A trial version you can try before the real thing is built. Only what you want to test works."
+
+[search]
+ru = ["прототип", "кликабельный макет", "пробная версия приложения", "проверить идею до разработки", "макет, который можно нажимать"]
+en = ["clickable mockup", "try an idea before building", "trial version of an app", "fake app to test"]
+
+[[parts]]
+name = "fake data"
+side = "above"
+ru = "Выдуманные товары, цены и имена. Они нужны, чтобы экран выглядел правдиво."
+en = "Made-up goods, prices and names. They are there to make the screen believable."
+pro = { ru = "Возьмите правдоподобные данные, с длинными названиями и нулями. «Товар 1» прячет проблемы.", en = "Use believable data, with long names and zeros. “Item 1” hides the problems." }
+
+[[parts]]
+name = "hotspot"
+side = "below"
+ru = "Место, которое отвечает на нажатие."
+en = "A spot that answers to a press."
+
+[[parts]]
+name = "dead area"
+side = "above"
+ru = "Нарисовано, но не работает. Для пробы это нормально, если все об этом знают."
+en = "Drawn, but does nothing. Fine for a trial as long as everyone knows."
+
+[[options]]
+name = "paper"
+ru = "Рисунки на листах. Экраны меняет человек, он играет роль компьютера."
+en = "Drawings on sheets. A person swaps the screens, playing the computer."
+
+[[options]]
+name = "clickable"
+ru = "Картинки экранов с нажимаемыми местами. Делают без кода, в графическом редакторе."
+en = "Pictures of screens with spots to press. Made in a design tool, without code."
+
+[[options]]
+name = "code"
+ru = "Страница в браузере с выдуманными данными. GOV.UK советует такие для проверки на людях: они правдивее."
+en = "A page in the browser with made-up data. GOV.UK prefers these for user research because they are more realistic."
+
+[[options]]
+name = "fidelity"
+ru = "Насколько похоже на готовое. Считают отдельно для поведения, внешнего вида и содержания."
+en = "How close it is to the final product. Judged separately for behavior, look and content."
+
+[[knobs]]
+id = "kind"
+ru = "Вид прототипа"
+en = "Prototype kind"
+choices = ["clickable", "paper", "code"]
+
+[tip]
+ru = "Скажите агенту прямо: «это прототип, данные выдуманы». Иначе он потратит силы на базу и вход или выдаст пробу за готовое."
+en = "Tell the agent plainly: “this is a prototype, the data is fake”. Otherwise it builds a database or passes a trial off as finished."
+
+[[practice]]
+ru = "Запишите один вопрос, на который должен ответить прототип."
+en = "Write down the one question the prototype must answer."
+
+[[practice]]
+ru = "Выберите самый дешёвый вид, который на него ответит: бумага, картинки или код."
+en = "Choose the cheapest kind that can answer it: paper, pictures or code."
+
+[[practice]]
+ru = "Оживите только один путь, остальное оставьте нарисованным."
+en = "Bring one path to life and leave the rest drawn."
+
+[[practice]]
+ru = "Дайте попробовать людям и запишите, где они запнулись."
+en = "Let people try it and note where they stumble."
+
+[[practice]]
+ru = "Закройте прототип паролем, если выложили его в сеть: его могут принять за настоящий сервис."
+en = "Put a password on it if it goes online: people may take it for a real service."
+
+[prompt]
+ru = "Сделай прототип заказа хлеба к определённому часу, вид: {kind}. Это проба, не готовый продукт: данные выдуманы, без базы, входа и оплаты. Работает один путь: выбрать хлеб → заказать → увидеть номер. Перечисли в конце, что здесь ненастоящее."
+en = "Make a prototype for ordering bread for a set hour, kind: {kind}. This is a trial, not a finished product: fake data, no database, no sign-in, no payment. One path works: pick a loaf → order → see the number. At the end, list everything that is not real."
+
+[[confused]]
+name = "wireframe"
+ru = "Неподвижный набросок: видно порядок блоков, но нажать нельзя."
+en = "A still sketch: you see the order of blocks but cannot press anything."
+
+[[confused]]
+name = "MVP"
+ru = "Самая маленькая настоящая версия: живые люди, живые данные. Прототип после проверки можно выбросить."
+en = "The smallest real version: real people, real data. A prototype can be thrown away after the test."
+
+[demo]
+html = '''
+<div class="phone">
+  <p class="shop"><b>[[Хлеб к 18:00|Bread for 6 pm]]</b><button type="button" class="old" data-is="dead area">[[Архив|Past]]</button></p>
+  <div class="goods" data-is="fake data">
+    <button type="button" class="loaf" aria-pressed="true"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M3 20C3 8 14 4 24 4s21 4 21 16c0 5-4 7-8 7H11c-4 0-8-2-8-7z"/><path class="cut" d="m14 9 5 8M23 7l5 9M32 9l4 7"/></svg><span>[[Ржаной|Rye]]</span><span>240</span></button>
+    <button type="button" class="loaf" aria-pressed="false"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M4 24C10 10 22 4 44 5c1 5-1 8-4 9C28 16 18 19 9 27c-3 1-5-1-5-3z"/><path class="cut" d="m17 14 5 5M26 9l4 6M35 7l2 6"/></svg><span>[[Багет|Baguette]]</span><span>150</span></button>
+  </div>
+  <button type="button" class="order" data-is="hotspot">[[Заказать|Order]]</button>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.phone { position: relative; max-width: 300px; margin: 0 auto; padding: 12px; border-radius: 18px; background: #fff7ea; color: #3a2413; }
+.shop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.old { min-height: 28px; padding: 0 8px; border: 0; background: none; color: #6b4a2f; font-size: 0.875rem; }
+.goods { display: grid; gap: 6px; }
+.loaf { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 10px; min-height: 42px; padding: 4px 10px; border: 2px solid #ead7bb; border-radius: 10px; background: #fff; font-weight: 600; text-align: left; }
+.loaf[aria-pressed="true"] { border-color: #a24d12; }
+.loaf svg { width: 48px; height: 30px; fill: #c9803a; }
+.cut { fill: none; stroke: #fbe3bd; stroke-width: 2.5; stroke-linecap: round; }
+.order { width: 100%; min-height: 42px; margin-top: 10px; border: 0; border-radius: 10px; background: #a24d12; color: #fff; font-weight: 700; }
+.note { max-width: 300px; min-height: 40px; margin: 10px auto 0; padding-left: 46px; font-size: 0.9375rem; line-height: 1.3; }
+.glow { outline: 3px solid #2f7de1; outline-offset: 2px; }
+.phone.paper { border-radius: 3px 8px 4px 7px; background: repeating-linear-gradient(#fffef8 0 21px, #dbe6f2 21px 22px); color: #2b3350; rotate: -1.2deg; }
+.paper .old { color: #2b3350; }
+.paper :is(.loaf, .order) { border: 2px solid #2b3350; border-radius: 12px 7px 14px 6px; background: none; color: #2b3350; }
+.paper .loaf[aria-pressed="true"] { box-shadow: inset 6px 0 0 #2b3350; }
+.paper svg { fill: none; stroke: #2b3350; stroke-width: 2; }
+.paper .cut { stroke: #2b3350; }
+'''
+js = '''
+const phone = demo.querySelector(".phone"), note = demo.querySelector(".note"), order = demo.querySelector(".order"), loaves = [...demo.querySelectorAll(".loaf")];
+let kind = "clickable", placed = false;
+const start = {
+  clickable: ["Нажмите куда угодно и найдите живое место", "Press anywhere and find the live spot"],
+  paper: ["Нажмите на лист: ответит человек", "Press the sheet: a person will answer"],
+  code: ["Всё как в браузере, но хлеб не испекут", "Just like a browser, but no bread is baked"],
+};
+const flash = () => {
+  order.classList.add("glow");
+  setTimeout(() => order.classList.remove("glow"), 900);
+};
+const swap = () => kit.calm.matches || phone.animate([{ translate: "0 0" }, { translate: "-14px 10px", rotate: "-5deg", opacity: 0.3 }, { translate: "0 0" }], { duration: 450, easing: "ease-in-out" });
+const show = (done) => {
+  placed = done;
+  kit.say(order, ...(done ? ["Заказ №17. Отменить", "Order 17. Cancel"] : ["Заказать", "Order"]));
+};
+order.addEventListener("click", () => {
+  show(!placed);
+  if (kind === "paper") swap();
+  if (!placed) kit.say(note, ...start[kind]);
+  else if (kind === "paper") kit.say(note, "Листок сменил человек: он играет компьютер", "A person swapped the sheet, playing the computer");
+  else if (kind === "clickable") kit.say(note, "Сработало: это единственное живое место", "It worked: this is the only live spot");
+  else kit.say(note, "Номер выдуман, заказ никуда не ушёл", "The number is made up, nothing was sent");
+});
+for (const loaf of loaves) loaf.addEventListener("click", () => {
+  if (kind === "clickable") {
+    flash();
+    kit.say(note, "Это картинка. Живая здесь только кнопка", "This is a picture. Only the button is live");
+    return;
+  }
+  for (const other of loaves) other.ariaPressed = other === loaf;
+  if (kind === "paper") {
+    swap();
+    kit.say(note, "Отметку на листе поставил человек", "A person drew the mark on the sheet");
+  } else kit.say(note, "Выбор работает, а цена выдумана", "The choice works, the price is made up");
+});
+demo.querySelector(".old").addEventListener("click", () => {
+  if (kind === "clickable") flash();
+  kit.say(note, "Архив только нарисован, проверяем не его", "Past orders are only drawn, we are not testing them");
+});
+return (knobs) => {
+  kind = knobs.kind;
+  phone.classList.toggle("paper", kind === "paper");
+  loaves.forEach((loaf, index) => { loaf.ariaPressed = index === 0; });
+  show(false);
+  kit.say(note, ...start[kind]);
+};
+'''

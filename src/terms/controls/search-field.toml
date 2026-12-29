@@ -5,6 +5,7 @@ aliases = ["search bar", "search input"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search",
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -78,6 +79,10 @@ unit = "px"
 value = 30
 min = 0
 max = 30
+
+[tip]
+ru = "Храните запрос в адресе страницы: тогда поиск переживёт обновление, кнопку «Назад» и пересылку ссылки."
+en = "Keep the query in the URL so the search survives refresh and the Back button, and can be shared."
 
 [prompt]
 ru = 'Добавь search field над списком: type="search", высота {height} px, border-radius {radius} px, слева лупа, справа clear button, если поле не пустое. Список фильтруется при вводе, рядом видно, сколько нашлось. Если ничего нет, покажи empty state.'

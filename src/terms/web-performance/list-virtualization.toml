@@ -68,6 +68,10 @@ value = 3
 min = 1
 max = 10
 
+[tip]
+ru = "Сначала проверьте, нужна ли она: постраничный вывод проще и не ломает поиск по странице и печать."
+en = "First check you need it: pagination is simpler and doesn’t break find-in-page or printing."
+
 [prompt]
 ru = "В таблице {rows} строк, и она тормозит. Добавь list virtualization через TanStack Virtual: высота строки 32 px, overscan {overscan}. Сохрани прокрутку с клавиатуры и сделай свой поиск по строкам."
 en = "The table has {rows} rows and is slow. Add list virtualization with TanStack Virtual: row height 32 px, overscan {overscan}. Keep keyboard scrolling working and add our own search over the rows."

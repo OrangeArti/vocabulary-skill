@@ -1,0 +1,163 @@
+term = "Glossy button"
+level = "base"
+kind = "trend"
+aliases = ["gel button", "Aqua button", "jelly button", "Web 2.0 button"]
+sources = [
+  "https://en.wikipedia.org/wiki/Aqua_(user_interface)",
+]
+
+[what]
+ru = "Кнопка как капля цветного геля: светлый блик сверху, свечение снизу. Такой её запомнили по Mac OS X начала 2000-х."
+en = "A button like a drop of colored gel: a light patch on top, a glow at the bottom. Best known from Mac OS X in the early 2000s."
+
+[search]
+ru = ["кнопка как желе", "блестящая кнопка", "кнопка с бликом", "кнопки как в старом маке"]
+en = ["shiny gel button", "candy looking button", "old Mac style button"]
+
+[[parts]]
+name = "shine"
+side = "above"
+ru = "Блик на верхней половине с чётким нижним краем. Он и делает кнопку мокрой."
+en = "The light patch on the upper half with a crisp lower edge. It is what makes the button look wet."
+pro = { ru = "Не доводите блик до краёв: полоска цвета по бокам показывает толщину геля.", en = "Do not run the shine to the edges: a strip of color at the sides shows how thick the gel is." }
+
+[[parts]]
+name = "glow"
+side = "below"
+ru = "Светлое пятно у нижнего края: свет прошёл сквозь гель."
+en = "A light spot at the lower edge: light has passed through the gel."
+
+[[parts]]
+name = "dark rim"
+side = "below"
+ru = "Тонкий край темнее самой кнопки. Он отделяет её от фона."
+en = "A thin edge darker than the button. It separates it from the background."
+
+[[options]]
+name = "colored gel"
+ru = "Для главного действия. У Aqua такие кнопки были ярко-синими."
+en = "For the main action. In Aqua such buttons were bright blue."
+
+[[options]]
+name = "clear gel"
+ru = "Почти белая, для второго действия."
+en = "Almost white, for the second action."
+
+[[options]]
+name = "matte"
+ru = "Блик на нуле. Останется обычная плоская кнопка с градиентом."
+en = "Shine at zero. What is left is an ordinary flat button with a gradient."
+
+[[options]]
+name = "history"
+ru = "Aqua показали в 2000 году. Уже в Mac OS X 10.2 с кнопок убрали часть теней и отражений: они шумели."
+en = "Aqua was shown in 2000. By Mac OS X 10.2 some shadows and reflections were already removed from buttons: they were noisy."
+
+[[knobs]]
+id = "shine"
+ru = "Блик"
+en = "Shine"
+unit = "%"
+value = 85
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "glow"
+ru = "Свечение снизу"
+en = "Bottom glow"
+unit = "%"
+value = 70
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Оставьте гель одной кнопке, вокруг всё матовое. Блик кладите под надпись и проверяйте контраст на самом светлом месте."
+en = "Keep gel for one button and leave the rest matte. Put the shine under the label and check contrast at its lightest point."
+
+[[practice]]
+ru = "Начните с ровного цвета и тонкого края на тон темнее."
+en = "Start with a flat color and a thin rim one shade darker."
+
+[[practice]]
+ru = "Добавьте свечение снизу: `radial-gradient` с центром у нижнего края."
+en = "Add the bottom glow: a `radial-gradient` centered at the lower edge."
+
+[[practice]]
+ru = "Положите блик псевдоэлементом на верхние 45% высоты, с отступом от краёв."
+en = "Lay the shine with a pseudo-element over the top 45% of the height, inset from the edges."
+
+[[practice]]
+ru = "Поставьте надпись над бликом. Тёмный текст читается надёжнее белого."
+en = "Put the label above the shine. Dark text reads more reliably than white."
+
+[[practice]]
+ru = "Приглушите блик при нажатии: капля будто сплющивается."
+en = "Dim the shine on press, as if the drop gets squashed."
+
+[prompt]
+ru = "Сделай кнопку «Скачать» как glossy button начала 2000-х: голубой гель, блик силой {shine}% на верхней половине с отступом от краёв, свечение снизу {glow}%, тонкий тёмный край. Блик лежит под надписью, текст тёмный, контраст от 4.5:1. Остальные кнопки матовые."
+en = "Make the Download button a glossy button from the early 2000s: sky-blue gel, a {shine}% shine on the upper half inset from the edges, a {glow}% glow at the bottom, a thin dark rim. The shine sits under the label, the text is dark with at least 4.5:1 contrast. Keep other buttons matte."
+
+[image]
+ru = "Одна крупная кнопка-капсула из прозрачного голубого геля, вид спереди: овальный белый блик с чётким нижним краем на верхней половине, мягкое свечение у нижнего края, тонкий тёмно-синий контур, короткая голубая тень на белом фоне в едва заметную серую полоску, чистый рендер начала 2000-х."
+en = "One large capsule button made of clear sky-blue gel, front view: an oval white highlight with a crisp lower edge on the upper half, a soft glow along the bottom, a thin dark blue contour, a short blue shadow on a white background with faint gray pinstripes, clean early 2000s render."
+
+[[confused]]
+name = "liquid glass"
+ru = "Стекло преломляет то, что под ним, и меняется при прокрутке. Гель просто нарисован."
+en = "That glass bends what lies under it and changes on scroll. Gel is simply painted on."
+
+[[confused]]
+name = "claymorphism"
+ru = "Тоже пухлая форма, но матовая, без блика."
+en = "Also a puffy shape, but matte, with no shine."
+
+[[confused]]
+name = "Y2K"
+ru = "Целый стиль эпохи: хром, блёстки, пластик. Такая кнопка — одна его деталь."
+en = "A whole style of the era: chrome, sparkles, plastic. This button is one detail of it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="win">
+  <p class="bar">[[Мелодии|Ringtones]]</p>
+  <div class="inside">
+    <div class="song"><b>[[Дождь|Rain]]</b><span class="size" role="status">[[48 КБ|48 KB]]</span></div>
+    <button type="button" class="gel"><i class="glow" data-is="glow"></i><i class="shine" data-is="shine"></i><i class="rim" data-is="dark rim"></i><span>[[Скачать|Download]]</span></button>
+  </div>
+  <div class="tube" aria-hidden="true"><i></i></div>
+</div>
+'''
+css = '''
+.win { border: 1px solid #8a93a3; border-radius: 10px 10px 4px 4px; background: repeating-linear-gradient(#fff 0 2px, #f1f3f6 2px 4px); color: #10203a; box-shadow: 0 10px 22px rgb(16 32 58 / 0.3); overflow: hidden; }
+.bar { padding: 5px 10px; border-bottom: 1px solid #a9b1bf; background: linear-gradient(#fdfdfe, #cfd6e0); font-size: 0.875rem; font-weight: 700; }
+.inside { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 22px 14px 16px; }
+.song > * { display: block; line-height: 1.3; }
+.size { font-size: 0.875rem; }
+.gel { position: relative; min-height: 60px; padding: 0 22px; border: 0; border-radius: 99px; background: linear-gradient(#58b0f2, #3f9fea 55%, #6cc0f8); color: #06182f; font-size: 1.125rem; font-weight: 700; box-shadow: 0 5px 9px rgb(24 92 160 / calc(0.1 + var(--shine) * 0.4)); -webkit-tap-highlight-color: transparent; }
+.gel span { position: relative; }
+.gel i { position: absolute; border-radius: 99px; pointer-events: none; }
+.rim { inset: 0; border: 1.5px solid #14508c; box-shadow: inset 0 -2px 6px rgb(10 60 120 / calc(var(--shine) * 0.5)), inset 0 2px 5px rgb(10 60 120 / calc(var(--shine) * 0.6)); }
+.glow { left: 14%; right: 14%; bottom: 2px; height: 52%; background: radial-gradient(60% 100% at 50% 100%, #e4fbff, transparent); opacity: var(--glow); }
+.shine { left: 11px; right: 11px; top: 3px; height: 45%; background: linear-gradient(#fff, rgb(255 255 255 / 0.28)); opacity: var(--shine); }
+.gel:hover { filter: brightness(1.06); }
+.gel:active { filter: brightness(0.93) saturate(1.2); }
+.gel:active .shine { opacity: calc(var(--shine) * 0.55); }
+.gel:focus-visible { outline: 3px solid #10203a; }
+.tube { height: 16px; margin: 0 14px 16px; border: 1px solid #7f8a9c; border-radius: 99px; background: linear-gradient(#c9d0da, #fff); overflow: hidden; }
+.tube i { display: block; width: 0; height: 100%; border-radius: 99px; background: linear-gradient(rgb(255 255 255 / calc(var(--shine) * 0.9)), rgb(255 255 255 / 0.1) 48%, transparent 50%, rgb(255 255 255 / calc(var(--glow) * 0.7))), #3f9fea; }
+'''
+js = '''
+const win = demo.querySelector(".win"), size = demo.querySelector(".size"), bar = demo.querySelector(".tube i");
+kit.run(demo.querySelector(".gel"), async () => {
+  kit.say(size, "Качаю…", "Loading…");
+  bar.style.width = "100%";
+  if (!kit.calm.matches) await bar.animate({ width: ["0%", "35%", "45%", "100%"] }, { duration: 1100, easing: "ease-in-out" }).finished;
+  kit.say(size, "Готово", "Done");
+});
+return (knobs) => { win.style.setProperty("--shine", knobs.shine / 100); win.style.setProperty("--glow", knobs.glow / 100); };
+'''

@@ -16,6 +16,7 @@ en = ["page jumps while loading", "button moves as I tap it", "text shifts when 
 name = "late content"
 ru = "То, что пришло позже: баннер, картинка, шрифт. Места для него не оставили."
 en = "What arrived late: a banner, an image, a font. No room was left for it."
+pro = { ru = "Баннер, который пришёл поздно и без зарезервированного места, лучше показывать поверх страницы, а не раздвигать ею содержимое.", en = "A late banner with no reserved space is better overlaid on the page than inserted so that it pushes content down." }
 
 [[parts]]
 name = "layout shift"
@@ -67,6 +68,10 @@ value = 250
 min = 100
 max = 280
 step = 10
+
+[tip]
+ru = "Раскрывайте и двигайте блоки через `transform`: анимация `height` или `top` толкает соседей и может добавить сдвиг."
+en = "Move and reveal blocks with `transform`: animating `height` or `top` pushes neighbors around and can add layout shift."
 
 [prompt]
 ru = "Страница прыгает, когда загружается баннер. Зарезервируй под него {banner} px через min-height, всем картинкам и видео задай width и height. CLS должен стать не больше 0,1."

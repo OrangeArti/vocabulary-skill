@@ -2,7 +2,11 @@ term = "Side effect"
 level = "advanced"
 kind = "standard"
 aliases = ["effect"]
-sources = ["https://react.dev/learn/synchronizing-with-effects", "https://react.dev/reference/react/useEffect"]
+sources = [
+  "https://react.dev/learn/synchronizing-with-effects",
+  "https://react.dev/reference/react/useEffect",
+  "https://react.dev/learn/you-might-not-need-an-effect",
+]
 
 [what]
 ru = "Действие за пределами самого рисования: запрос, таймер, заголовок вкладки. React запускает эффект после обновления экрана."
@@ -47,6 +51,10 @@ en = "Run after every redraw. A common cause of endless requests."
 name = "cleanup"
 ru = "Функция, которая убирает за эффектом: останавливает таймер, закрывает соединение."
 en = "A function that cleans up after the effect: stops a timer, closes a connection."
+
+[tip]
+ru = "Сначала спросите, нужен ли эффект: действие по клику пишут в обработчике клика, а вычисляемое значение — прямо в компоненте."
+en = "First ask whether you need an effect: what a click causes belongs in the click handler, and computed values go right in the component."
 
 [prompt]
 ru = "Показывай число новых писем в заголовке вкладки через useEffect с зависимостью [count]. При удалении компонента верни прежний заголовок в cleanup."

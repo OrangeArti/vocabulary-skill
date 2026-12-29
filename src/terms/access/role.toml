@@ -55,6 +55,10 @@ name = "RBAC"
 ru = "Role-based access control: права выдают ролям, а роли — людям."
 en = "Role-based access control: permissions go to roles, and roles go to people."
 
+[tip]
+ru = "Пересматривайте, у кого какие роли: права накапливаются, когда люди меняют задачи, а лишнее никто не забирает."
+en = "Review who holds which role from time to time: rights pile up as people change tasks and nobody takes the old ones back."
+
 [prompt]
 ru = "Добавь роли viewer, editor и admin. Новым пользователям давай viewer. Права привяжи к ролям в одном месте, а в коде проверяй право, а не название роли. Менять роли может только admin."
 en = "Add the roles viewer, editor and admin. New users start as viewer. Map roles to permissions in one place, and check the permission in code, not the role name. Only an admin can change roles."

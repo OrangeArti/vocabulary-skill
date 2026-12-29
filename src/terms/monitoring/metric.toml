@@ -63,6 +63,10 @@ name = "golden signals"
 ru = "Четыре главные метрики по Google: время ответа, нагрузка, ошибки, загруженность."
 en = "Google’s four main metrics: latency, traffic, errors, saturation."
 
+[tip]
+ru = "Не усредняйте p95 с разных серверов: получится бессмысленное число. Собирайте histogram и считайте перцентиль по общим данным."
+en = "Don’t average p95 across servers: the result is meaningless. Collect histograms and compute the percentile from the combined data."
+
 [prompt]
 ru = "Собирай метрики для каждого endpoint: число запросов в минуту, доля ошибок и p95 времени ответа. Выведи их на одну панель за последние 24 часа. ID пользователей в labels не добавляй."
 en = "Collect metrics for each endpoint: requests per minute, error rate and p95 response time. Show them on one dashboard for the last 24 hours. Do not put user IDs in labels."

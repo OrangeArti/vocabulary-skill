@@ -5,6 +5,7 @@ aliases = ["RESTful API", "REST API"]
 sources = [
   "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
   "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+  "https://www.rfc-editor.org/rfc/rfc9457.html",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "Every request carries all it needs. The server does not have to remember e
 name = "representation"
 ru = "Вид, в котором вещь приходит в ответе. Чаще всего это JSON."
 en = "The form in which the thing comes back. Most often it is JSON."
+
+[tip]
+ru = "Выберите один формат ошибок на всё API. Стандартный — Problem Details: `type`, `title`, `status`, `detail`, тип `application/problem+json`."
+en = "Pick one error format for the whole API. The standard one is Problem Details: `type`, `title`, `status`, `detail`, sent as `application/problem+json`."
 
 [prompt]
 ru = "Сделай REST API для заказов: collection `/orders` и resource `/orders/:id`. Методы GET, POST, PATCH и DELETE. Действия в адресах не пиши, результат показывай через status code."

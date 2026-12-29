@@ -1,0 +1,150 @@
+term = "Image crop"
+level = "base"
+kind = "standard"
+aliases = ["object-fit", "cover", "contain", "focal point"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position",
+]
+
+[what]
+ru = "Как картинка ложится в рамку другой формы: лишнее срезать или вместить целиком с пустыми полями. Фокус — то, что срезать нельзя."
+en = "How a picture sits in a frame of another shape: cut off the extra or fit it whole with empty bands. The focal point must stay."
+
+[search]
+ru = ["обрезается голова на фото", "картинка сплющена", "кадрирование", "как вписать фото в рамку"]
+en = ["photo cuts off the head", "image looks squashed", "fit a photo into a box"]
+
+[[parts]]
+name = "source"
+side = "above"
+ru = "Вся картинка. Светлое окно показывает, что попадёт в рамку."
+en = "The whole picture. The bright window shows what gets into the frame."
+
+[[parts]]
+name = "frame"
+side = "above"
+ru = "Рамка на странице. Её форму задаёт вёрстка, а не картинка."
+en = "The frame on the page. The layout sets its shape, not the picture."
+
+[[parts]]
+name = "focal point"
+side = "below"
+ru = "Точка, которую держим в кадре. В CSS это `object-position`."
+en = "The point to keep in view. In CSS this is `object-position`."
+
+[[options]]
+name = "cover"
+ru = "Заполнить рамку целиком, лишнее срезать. Для фото, обложек и аватаров."
+en = "Fill the whole frame and cut off the extra. For photos, covers and avatars."
+
+[[options]]
+name = "contain"
+ru = "Показать всё, по краям останутся поля. Для логотипов, схем и товаров."
+en = "Show everything and leave bands at the sides. For logos, diagrams and products."
+
+[[options]]
+name = "fill"
+ru = "Растянуть под рамку. Стоит по умолчанию, поэтому лица и бывают сплющены."
+en = "Stretch to the frame. This is the default, which is why faces get squashed."
+
+[[options]]
+name = "object-position"
+ru = "Какая точка картинки остаётся на месте. По умолчанию центр: `50% 50%`."
+en = "Which point of the picture stays put. The center by default: `50% 50%`."
+
+[[knobs]]
+id = "fit"
+ru = "Вписать"
+en = "Fit"
+choices = ["cover", "contain", "fill"]
+
+[[knobs]]
+id = "focus"
+ru = "Фокус по ширине"
+en = "Focus across"
+unit = "%"
+value = 50
+min = 0
+max = 100
+
+[tip]
+ru = "Скажите, что нельзя срезать: «лицо всегда в кадре». Иначе останется центр, а человек на фото часто стоит сбоку."
+en = "Say what must not be cut: “keep the face in view”. Otherwise the center wins, and people in photos often stand to one side."
+
+[[practice]]
+ru = "Перечислите все рамки, куда попадёт фото: карточка, шапка, аватар, превью ссылки."
+en = "List every frame the photo will land in: card, header, avatar, link preview."
+
+[[practice]]
+ru = "Отметьте на снимке главное и храните эту точку вместе с файлом."
+en = "Mark the main thing in the picture and store that point with the file."
+
+[[practice]]
+ru = "Поставьте `object-fit: cover` и передайте точку в `object-position`."
+en = "Set `object-fit: cover` and pass the point to `object-position`."
+
+[[practice]]
+ru = "Проверьте самую узкую и самую широкую рамку."
+en = "Check the narrowest frame and the widest one."
+
+[prompt]
+ru = "Фото в карточках должны заполнять рамку без искажений: object-fit: {fit}, object-position: {focus}% 50%. Лицо всегда остаётся в кадре, поэтому для каждого фото храни свою точку фокуса. Проверь на квадратном аватаре, широкой шапке и вертикальной карточке."
+en = "Photos in cards must fill the frame without distortion: object-fit: {fit}, object-position: {focus}% 50%. The face always stays in view, so store a focal point for each photo. Check on a square avatar, a wide header and a tall card."
+
+[[confused]]
+name = "aspect ratio"
+ru = "Форма самой рамки. Crop решает, что станет с картинкой внутри неё."
+en = "The shape of the frame itself. The crop decides what happens to the picture inside."
+
+[[confused]]
+name = "responsive images"
+ru = "Там браузер выбирает файл. Здесь файл один, меняется только видимая часть."
+en = "There the browser picks a file. Here it is one file and only the visible part changes."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="source" data-is="source"><img alt="A beekeeper by the hives"><span class="cut"></span><span class="dot" data-is="focal point"></span></div>
+  <div class="slot"><div class="frame" data-is="frame"><img alt=""></div></div>
+<div class="shapes" role="group" aria-label="Frame">
+  <button type="button" value="1" aria-pressed="false">1:1</button>
+  <button type="button" value="0.5625" aria-pressed="true">9:16</button>
+  <button type="button" value="3" aria-pressed="false">3:1</button>
+</div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 10px 16px; }
+.source { position: relative; overflow: hidden; border-radius: 4px; }
+.source img { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.cut { position: absolute; outline: 2px solid #fff; box-shadow: 0 0 0 400px rgb(10 16 34 / 0.6); }
+.dot { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px; border: 3px solid var(--ink); border-radius: 50%; background: var(--point); }
+.slot { display: grid; place-items: center; height: 150px; }
+.frame { overflow: hidden; border: 3px solid #fff; border-radius: 8px; background: #fff; }
+.frame img { display: block; width: 100%; height: 100%; }
+.shapes { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.shapes button { min-height: 40px; padding: 0; font-size: 0.8125rem; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-weight: 600; }
+.shapes [aria-pressed="true"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const ART = '<svg xmlns="http:' + '//www.w3.org/2000/svg" viewBox="0 0 300 200" width="600" height="400" preserveAspectRatio="none"><path fill="#a9dcec" d="M0 0h300v200H0z"/><path fill="#7fb069" d="M0 118q80-34 160-12t140-10v104H0z"/><path fill="#4f8a4a" d="M0 150q90-22 170-6t130-8v64H0z"/>' +
+  '<g stroke="#6b4a1f" stroke-width="2"><path fill="#f3c74a" d="M22 104h44v22H22zm0 22h44v22H22zm0 22h44v24H22z"/><path fill="#fff" d="M18 96h52v9H18z"/><path fill="#e8784a" d="M88 116h38v20H88zm0 20h38v22H88z"/><path fill="#fff" d="M84 108h46v9H84z"/></g><path stroke="#6b4a1f" stroke-width="4" d="M36 142h16M98 152h16"/>' +
+  '<path fill="#fdfaf0" d="M196 200q-4-72 34-74 38 2 36 74z"/><path stroke="#c9bfa2" stroke-width="2" fill="none" d="M231 128v72"/><circle cx="231" cy="96" r="21" fill="#e9b48c"/><path fill="#5a3420" d="M209 94q-2-28 22-28t22 28q-8-14-22-14t-22 14z"/><circle cx="224" cy="97" r="2.6" fill="#2a1a10"/><circle cx="239" cy="97" r="2.6" fill="#2a1a10"/><path d="M224 105q7 6 14 0" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<ellipse cx="231" cy="76" rx="38" ry="8" fill="#e6c877"/><path fill="#e6c877" d="M211 75q2-24 20-24t20 24z"/><path fill="#b4522d" d="M211 70h40v6h-40z"/><g fill="#2a1a10"><circle cx="150" cy="70" r="3"/><circle cx="168" cy="92" r="3"/><circle cx="136" cy="94" r="3"/></g></svg>';
+const url = "data:image/svg+xml," + encodeURIComponent(ART), [whole, shown] = demo.querySelectorAll("img"), frame = demo.querySelector(".frame"), cut = demo.querySelector(".cut"), dot = demo.querySelector(".dot"), buttons = [...demo.querySelectorAll(".shapes button")];
+whole.src = shown.src = url;
+let shape = 0.5625, set = { fit: "cover", focus: 50 };
+function draw() {
+  Object.assign(frame.style, shape < 1 ? { width: 150 * shape + "px", height: "150px" } : { width: shape === 1 ? "min(100%, 116px)" : "100%", height: "auto" });
+  frame.style.aspectRatio = shape;
+  shown.style.objectFit = set.fit;
+  shown.style.objectPosition = set.focus + "% 50%";
+  const crop = set.fit === "cover", wide = crop ? Math.min(1, shape / 1.5) : 1, high = crop ? Math.min(1, 1.5 / shape) : 1;
+  Object.assign(cut.style, { width: wide * 100 + "%", height: high * 100 + "%", left: (1 - wide) * set.focus + "%", top: (1 - high) * 50 + "%" });
+  dot.style.left = "clamp(9px, " + set.focus + "%, 100% - 9px)";
+  for (const button of buttons) button.ariaPressed = +button.value === shape;
+}
+for (const button of buttons) button.addEventListener("click", () => { shape = +button.value; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

@@ -5,6 +5,7 @@ aliases = ["separator", "horizontal rule"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr",
   "https://material-web.dev/components/divider/",
+  "https://www.nngroup.com/articles/gestalt-proximity/",
 ]
 
 [what]
@@ -77,6 +78,10 @@ unit = "px"
 value = 8
 min = 0
 max = 20
+
+[tip]
+ru = "Сначала попробуйте разделить свободным местом. Линию добавляйте, только если без неё группы сливаются."
+en = "Try separating with space first. Add a line only if the groups still blur together."
 
 [prompt]
 ru = "Раздели пункты списка линией divider: {thickness} px, цвет из токена рамок, inset {inset} px, чтобы линия начиналась под текстом. Сверху и снизу по {gap} px. После последнего пункта линии нет."

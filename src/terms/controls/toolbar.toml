@@ -4,6 +4,8 @@ kind = "standard"
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/toolbar_role",
+  "https://vercel.com/design/guidelines",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
 ]
 
 [what]
@@ -73,6 +75,10 @@ en = "Buttons that fit"
 value = 3
 min = 2
 max = 5
+
+[tip]
+ru = "Первую подсказку показывайте с задержкой, а соседние сразу и без анимации: панель ощущается быстрой."
+en = "Delay the first tooltip, then show neighboring ones instantly with no animation: the toolbar feels fast."
 
 [prompt]
 ru = "Добавь toolbar над холстом: группы инструментов с separator между ними, у каждой кнопки tooltip и aria-label. Если помещается только {visible}, остальные убери в overflow menu под кнопкой с тремя точками. Стрелки двигают фокус внутри панели."

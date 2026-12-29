@@ -1,0 +1,190 @@
+term = "Low poly"
+level = "base"
+kind = "trend"
+aliases = ["low-polygon style", "faceted 3D"]
+sources = [
+  "https://en.wikipedia.org/wiki/Low_poly",
+  "https://en.wikipedia.org/wiki/Shading",
+]
+
+[what]
+ru = "Объёмная картинка из малого числа плоских граней. Каждая грань видна и залита одним тоном."
+en = "A 3D picture built from few flat faces. Every face stays visible and is filled with a single tone."
+
+[search]
+ru = ["3D из треугольников", "гранёная графика", "картинка как сложенная из бумаги 3D", "простая графика как в инди-игре", "лоу-поли"]
+en = ["3D made of triangles", "faceted 3D look", "simple indie game graphics"]
+
+[[parts]]
+name = "outline"
+side = "above"
+ru = "Силуэт. По нему предмет узнают, даже если граней совсем мало."
+en = "The outline. It identifies the object even when there are very few faces."
+pro = { ru = "Тратьте грани на контур, а не на ровные места внутри него.", en = "Spend faces on the outline, not on the flat areas inside it." }
+
+[[parts]]
+name = "facet"
+side = "above"
+ru = "Грань: плоский треугольник с одним тоном. Его яркость зависит от поворота к свету."
+en = "A face: a flat triangle with one tone. How bright it is depends on how it is turned to the light."
+
+[[options]]
+name = "flat"
+ru = "Одна грань — один цвет, рёбра заметны. Это и есть стиль."
+en = "One face, one color, visible edges. This is the style itself."
+
+[[options]]
+name = "smooth"
+ru = "Цвет плавно течёт между вершинами, рёбра пропадают. Обычное 3D."
+en = "Color flows between the corners and the edges vanish. Ordinary 3D."
+
+[[options]]
+name = "origin"
+ru = "Сначала так экономили мощность, а с начала 2010-х это чаще выбирают ради вида."
+en = "First it saved computing power; since the early 2010s people have mostly chosen it for the look."
+
+[[options]]
+name = "best for"
+ru = "Игры, карты, заставки, лёгкие 3D-сцены на сайте."
+en = "Games, maps, title screens, light 3D scenes on a site."
+
+[[knobs]]
+id = "sides"
+ru = "Граней по кругу"
+en = "Sides per circle"
+value = 7
+min = 3
+max = 36
+
+[[knobs]]
+id = "shading"
+ru = "Заливка"
+en = "Shading"
+choices = ["flat", "smooth"]
+
+[tip]
+ru = "Уменьшайте число граней, пока силуэт ещё узнаётся, и остановитесь на шаг раньше. Рисуйте целый мирок, а не голову зверя."
+en = "Cut faces while the outline is still readable, then stop one step earlier. Build a whole small world, not an animal head."
+
+[[practice]]
+ru = "Соберите сцену из простых тел: конус, цилиндр, коробка."
+en = "Build the scene from simple solids: cone, cylinder, box."
+
+[[practice]]
+ru = "Сдвиньте вершины земли и камней вручную, чтобы грани были неровными."
+en = "Nudge the corners of ground and rocks by hand so the faces are uneven."
+
+[[practice]]
+ru = "Дайте каждому предмету один цвет без текстур."
+en = "Give each object one color and no textures."
+
+[[practice]]
+ru = "Включите плоскую заливку и один тёплый источник света, тени сделайте холоднее."
+en = "Turn on flat shading and one warm light; make the shadows cooler."
+
+[[practice]]
+ru = "Посмотрите на сцену мелко: маяк, дом и ёлки должны читаться по контуру."
+en = "View the scene small: the lighthouse, house and firs must read by outline alone."
+
+[prompt]
+ru = "Сделай на three.js сцену low poly: остров с маяком, домиком и ёлками. Круглые тела из {sides} граней, заливка {shading} (для flat включи flatShading: true), без текстур, один цвет на предмет. Один тёплый направленный свет и слабый голубой фоновый. Сцена поворачивается ползунком и не крутится сама."
+en = "Build a low poly scene in three.js: an island with a lighthouse, a small house and firs. Round solids have {sides} sides, {shading} shading (for flat set flatShading: true), no textures, one color per object. One warm directional light and a weak blue ambient light. A slider turns the scene; it never spins by itself."
+
+[image]
+ru = "Low poly: скалистый остров с красно-белым маяком, домиком и ёлками, собран из крупных плоских треугольников. Один ровный тон на грань, поверхности гладкие, без текстур. Тёплый свет слева, холодная теневая сторона, неровные грани у скал. Бирюзовая вода, чистый светлый фон, вид чуть сверху."
+en = "Low poly: a rocky island with a red-and-white lighthouse, a small house and firs, built from large flat triangles. One solid tone per facet, plain untextured surfaces. Warm light from the left, cool shadow side, uneven facets on the rocks. Turquoise water, clean pale background, seen slightly from above."
+
+[[confused]]
+name = "isometric"
+ru = "Это способ смотреть: без перспективы. Low poly можно снять любой камерой."
+en = "A way of looking, with no perspective. Low poly can be seen from any camera."
+
+[[confused]]
+name = "pixel art"
+ru = "Плоская картинка из квадратов, а не объём из граней."
+en = "A flat picture made of squares, not a solid made of faces."
+
+[demo]
+html = '''
+<p class="hidden">[[Остров с маяком из треугольников|Lighthouse island made of triangles]]</p>
+<div class="scene">
+  <canvas width="960" height="600" aria-hidden="true"></canvas>
+  <p class="count" role="status"></p>
+  <i class="tower" data-is="outline"></i><i class="rock" data-is="facet"></i>
+</div>
+<label class="turn">[[Поворот|Turn]] <input type="range" min="-180" max="180" value="0"></label>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 12px; background: linear-gradient(#fbe3c4, #f6cfae); }
+canvas { display: block; width: 100%; height: auto; }
+i { position: absolute; }
+.tower { left: 44%; top: 12%; width: 13%; height: 43%; }
+.rock { left: 71%; top: 68%; width: 9%; height: 11%; }
+.count { position: absolute; left: 12px; top: 8px; margin: 0; color: #10323c; font-size: 0.8125rem; font-weight: 600; }
+.turn { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 600; }
+.turn input { flex: 1; min-width: 0; accent-color: var(--point); }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), pen = canvas.getContext("2d"), turn = demo.querySelector("input"), count = demo.querySelector(".count");
+let set = { sides: 7, shading: "flat" };
+const noise = (a, b) => { const n = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return n - Math.floor(n); };
+// тело вращения: кольца [радиус, высота, цвет пояса над кольцом]
+function lathe(faces, x, z, base, rings, n, rough) {
+  const at = (ring, k) => { const [r, h] = rings[ring], a = (k % n) / n * Math.PI * 2 + 0.3, wild = rough ? 1 + (noise(ring + x, k % n) - 0.5) * rough : 1; return [x + Math.cos(a) * r * wild, base + h + (rough && r ? (noise(k % n, ring + 9) - 0.5) * rough * 0.5 : 0), z + Math.sin(a) * r * wild]; };
+  for (let ring = 0; ring < rings.length - 1; ring++) for (let k = 0; k < n; k++) {
+    const a = at(ring, k), b = at(ring, k + 1), c = at(ring + 1, k + 1), d = at(ring + 1, k), color = rings[ring][2], group = x + ":" + z + ":" + color;
+    if (rings[ring][0]) faces.push({ p: [a, c, b], color, group });
+    if (rings[ring + 1][0]) faces.push({ p: [a, d, c], color, group });
+  }
+}
+function build(n) {
+  const faces = [], RED = [214, 69, 52], WHITE = [250, 244, 232], GRASS = [122, 168, 84], STONE = [150, 134, 128], FIR = [44, 110, 92];
+  lathe(faces, 0, 0, -0.55, [[2.35, 0, STONE], [2.05, 0.42, STONE], [1.75, 0.62, GRASS], [1.05, 0.9, GRASS], [0, 1, GRASS]], Math.round(n * 1.6), 0.3);
+  lathe(faces, 0, 0, 0.3, [[0.42, 0, WHITE], [0.38, 0.42, RED], [0.34, 0.84, WHITE], [0.3, 1.26, RED], [0.27, 1.62, [60, 66, 80]], [0.4, 1.66, [60, 66, 80]], [0.4, 1.74, [60, 66, 80]], [0.2, 1.75, [255, 214, 92]], [0.2, 2.05, RED], [0.3, 2.06, RED], [0, 2.42, RED]], n, 0);
+  for (const [x, z, s] of [[-1.15, 0.55, 1], [-0.85, -0.75, 0.8], [-1.45, -0.2, 0.75], [0.7, -1.1, 0.95], [-0.45, 1.1, 0.7]]) lathe(faces, x, z, 0.02, [[0.08 * s, 0, [122, 78, 52]], [0.07 * s, 0.2 * s, [122, 78, 52]], [0.36 * s, 0.2 * s, FIR], [0.14 * s, 0.62 * s, FIR], [0.26 * s, 0.6 * s, FIR], [0, 1.15 * s, FIR]], n, 0);
+  for (const [x, z, s] of [[2.5, 0.9, 0.3], [2.75, 0.4, 0.2], [-2.3, 1.3, 0.28]]) lathe(faces, x, z, -0.6, [[s, 0, STONE], [s * 0.8, s, STONE], [0, s * 1.5, STONE]], Math.max(4, Math.round(n * 0.7)), 0.4);
+  const X = 0.75, Z = 0.35, Y = 0.05, w = 0.42, d = 0.3, h = 0.42, v = (x, y, z) => [X + x * w, Y + y * h, Z + z * d];
+  const quad = (a, b, c, e, color, group) => faces.push({ p: [a, b, c], color, group }, { p: [a, c, e], color, group });
+  quad(v(-1, 0, 1), v(1, 0, 1), v(1, 1, 1), v(-1, 1, 1), WHITE, "s"); quad(v(1, 0, -1), v(-1, 0, -1), v(-1, 1, -1), v(1, 1, -1), WHITE, "n");
+  quad(v(1, 0, 1), v(1, 0, -1), v(1, 1, -1), v(1, 1, 1), WHITE, "e"); quad(v(-1, 0, -1), v(-1, 0, 1), v(-1, 1, 1), v(-1, 1, -1), WHITE, "w");
+  faces.push({ p: [v(1, 1, 1), v(1, 1, -1), v(1, 1.8, 0)], color: WHITE, group: "e" }, { p: [v(-1, 1, -1), v(-1, 1, 1), v(-1, 1.8, 0)], color: WHITE, group: "w" });
+  quad(v(-1.15, 0.9, 1.25), v(1.15, 0.9, 1.25), v(1.15, 1.85, 0), v(-1.15, 1.85, 0), RED, "r1"); quad(v(1.15, 0.9, -1.25), v(-1.15, 0.9, -1.25), v(-1.15, 1.85, 0), v(1.15, 1.85, 0), RED, "r2");
+  return faces;
+}
+const minus = (a, b) => a.map((n, k) => n - b[k]), unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((n) => n / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], middle = (a, b) => a.map((n, k) => (n + b[k]) / 2);
+const SUN = unit([-0.62, 0.62, 0.5]);
+function paint(points, normal, color) {
+  const lit = Math.max(0, normal[0] * SUN[0] + normal[1] * SUN[1] + normal[2] * SUN[2]), shade = [0.5, 0.56, 0.72], warm = [0.62, 0.55, 0.38];
+  const style = "rgb(" + color.map((n, k) => Math.min(255, n * (shade[k] + warm[k] * lit))) + ")";
+  pen.fillStyle = pen.strokeStyle = style; pen.beginPath();
+  for (const [x, y] of points) pen.lineTo(480 + x * 138, 374 - y * 138);
+  pen.closePath(); pen.fill(); pen.stroke();
+}
+function split(points, normals, color, depth) {
+  if (!depth) return paint(points, unit(normals[0].map((n, k) => n + normals[1][k] + normals[2][k])), color);
+  const p = [0, 1, 2].map((k) => middle(points[k], points[(k + 1) % 3])), m = [0, 1, 2].map((k) => middle(normals[k], normals[(k + 1) % 3]));
+  split([points[0], p[0], p[2]], [normals[0], m[0], m[2]], color, depth - 1); split([p[0], points[1], p[1]], [m[0], normals[1], m[1]], color, depth - 1);
+  split([p[2], p[1], points[2]], [m[2], m[1], normals[2]], color, depth - 1); split(p, m, color, depth - 1);
+}
+function draw() {
+  const a = ((turn.value - 110) * Math.PI) / 180, tilt = 0.42, faces = build(Number(set.sides)), sums = new Map();
+  const view = ([x, y, z]) => { const X = x * Math.cos(a) + z * Math.sin(a), Z = z * Math.cos(a) - x * Math.sin(a); return [X, y * Math.cos(tilt) - Z * Math.sin(tilt), y * Math.sin(tilt) + Z * Math.cos(tilt)]; };
+  const key = (face, p) => face.group + p.map((n) => n.toFixed(2));
+  for (const face of faces) {
+    face.v = face.p.map(view); face.n = unit(cross(minus(face.v[1], face.v[0]), minus(face.v[2], face.v[0])));
+    for (const p of face.p) sums.set(key(face, p), (sums.get(key(face, p)) || [0, 0, 0]).map((n, k) => n + face.n[k]));
+  }
+  pen.clearRect(0, 0, 960, 600); pen.lineJoin = "round"; pen.lineWidth = 1.2;
+  const sea = Math.max(9, Math.round(set.sides * 1.6));
+  for (let k = 0; k < sea; k++) for (const [r, R] of [[0, 2.5], [2.5, 3.05]]) {
+    const at = (q, k) => view([Math.cos(k / sea * 6.2832) * q, -0.5, Math.sin(k / sea * 6.2832) * q]), tint = set.shading === "flat" ? 0.9 + noise(k, r) * 0.2 : 1;
+    paint([at(r, k), at(R, k), at(R, k + 1), at(r, k + 1)], [0, 0, 1], [92 * tint, 208 * tint, 222 * tint]);
+  }
+  const seen = faces.filter((face) => face.n[2] > 0).sort((f, g) => f.v[0][2] + f.v[1][2] + f.v[2][2] - g.v[0][2] - g.v[1][2] - g.v[2][2]);
+  for (const face of seen) if (set.shading === "flat") paint(face.v, face.n, face.color); else split(face.v, face.p.map((p) => unit(sums.get(key(face, p)))), face.color, 2);
+  kit.say(count, "Граней: " + faces.length, "Faces: " + faces.length);
+}
+turn.addEventListener("input", draw);
+return (knobs) => { set = knobs; draw(); };
+'''

@@ -1,0 +1,177 @@
+term = "Dot grid"
+level = "base"
+kind = "trend"
+aliases = ["dotted background", "canvas grid", "dot matrix background"]
+sources = ["https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design"]
+
+[what]
+ru = "Мелкие ровные точки на фоне, как на доске для схем. Дают масштаб и рабочее настроение, но почти не заметны."
+en = "Small even dots in the background, as on a diagram board. They give scale and a workshop mood while staying almost unseen."
+
+[search]
+ru = ["фон в точку", "точки на фоне как в редакторе", "сетка из точек", "доска для схем"]
+en = ["dotted page background", "background like a design board", "small dots behind content"]
+
+[[parts]]
+name = "dot"
+side = "above"
+ru = "Точка 1–2 px. Все одинаковые."
+en = "A dot of 1–2 px. All of them are the same."
+
+[[parts]]
+name = "step"
+side = "above"
+ru = "Расстояние между точками. Обычно кратно 8 px."
+en = "The distance between dots. Usually a multiple of 8 px."
+pro = { ru = "Возьмите тот же шаг, что у отступов: край карточки попадёт на точку, и сетка перестанет быть просто узором.", en = "Use the same step as your spacing: card edges land on dots and the grid stops being mere pattern." }
+
+[[parts]]
+name = "fade"
+side = "below"
+ru = "Место, где точки растворяются: у края или под текстом."
+en = "Where the dots dissolve: at the edge or under text."
+
+[[options]]
+name = "16 px"
+ru = "Частый шаг для точек. Для сетки из линий берут 24 px."
+en = "A common step for dots. Line grids often use 24 px."
+
+[[options]]
+name = "5–20%"
+ru = "Насыщенность точек. Если их замечаешь первыми, она велика."
+en = "How strong the dots are. If you notice them first, it is too much."
+
+[[options]]
+name = "in an editor"
+ru = "Точки двигаются вместе с доской и помогают выравнивать предметы."
+en = "The dots move with the board and help line things up."
+
+[[options]]
+name = "on a landing page"
+ru = "Просто фактура. Уместна у инструментов и схем, у кафе или одежды выглядит чужой."
+en = "Pure texture. It suits tools and diagrams and feels foreign for a café or clothing."
+
+[[knobs]]
+id = "step"
+ru = "Шаг"
+en = "Step"
+unit = "px"
+value = 16
+min = 8
+max = 32
+step = 4
+good = [16, 24]
+
+[[knobs]]
+id = "opacity"
+ru = "Насыщенность точек"
+en = "Dot strength"
+unit = "%"
+value = 20
+min = 5
+max = 80
+step = 5
+good = [5, 20]
+
+[tip]
+ru = "Начните с точек 1 px, шага 16 px и насыщенности 10%. Если точки видно раньше содержимого, ослабьте их."
+en = "Start with 1 px dots, a 16 px step and 10% strength. If you see the dots before the content, weaken them."
+
+[[practice]]
+ru = "Решите, зачем точки: выравнивать предметы на доске или только дать фактуру."
+en = "Decide what the dots are for: lining things up on a board, or texture alone."
+
+[[practice]]
+ru = "Нарисуйте их одним `radial-gradient` с `background-size`, без картинки."
+en = "Draw them with one `radial-gradient` and `background-size`, with no image file."
+
+[[practice]]
+ru = "Растворите точки маской вокруг текста и у краёв."
+en = "Dissolve the dots with a mask around text and at the edges."
+
+[[practice]]
+ru = "Уберите сетку и сравните. Если ничего не потерялось, она не нужна."
+en = "Remove the grid and compare. If nothing is lost, you do not need it."
+
+[prompt]
+ru = "Сделай фон рабочей доски в точку: radial-gradient, точка 1 px, шаг {step} px, насыщенность {opacity}%. У краёв и под текстом раствори точки через mask-image. Карточки при перетаскивании прилипают к шагу сетки, с клавиатуры двигаются стрелками."
+en = "Give the board a dotted background: radial-gradient, 1 px dots, a {step} px step, {opacity}% strength. Dissolve the dots at the edges and under text with mask-image. Cards snap to the grid step when dragged and move with the arrow keys."
+
+[[confused]]
+name = "blueprint grid"
+ru = "Линии вместо точек, и это стиль всей страницы: чертёж с подписями и размерами."
+en = "Lines instead of dots, and a style for the whole page: a drawing with labels and dimensions."
+
+[[confused]]
+name = "halftone"
+ru = "Точки разного размера складываются в картинку. В dot grid все точки равны."
+en = "Dots of different sizes add up to a picture. In a dot grid all dots are equal."
+
+[[confused]]
+name = "column grid"
+ru = "Невидимая разметка, по которой ставят блоки. Точки читатель видит."
+en = "Invisible guides for placing blocks. Readers do see the dots."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="board fade-on">
+  <div class="dots"></div>
+  <i class="one" data-is="dot"></i><i class="gauge" data-is="step"></i><i class="soft" data-is="fade"></i>
+  <p class="name">[[Праздник у реки|River fair]]</p>
+  <svg class="path" aria-hidden="true"><path/></svg>
+  <button type="button" class="spot a" data-x="24" data-y="64">[[Сцена|Stage]]</button>
+  <button type="button" class="spot b" data-x="128" data-y="128">[[Лодки|Boats]]</button>
+</div>
+<div class="under">
+  <span>[[Тащите или жмите стрелки|Drag or use arrow keys]]</span>
+  <button type="button" class="edge" aria-pressed="true">[[Растворять|Fade]]</button>
+</div>
+'''
+css = '''
+--step: 16px; --strength: 20%;
+.board { position: relative; height: 200px; border: 1px solid #c4ccda; border-radius: 12px; background: #fff; color: var(--ink); overflow: hidden; }
+.dots { position: absolute; inset: 0; background: radial-gradient(circle, rgb(22 32 58 / var(--strength)) 1.25px, #0000 1.75px) calc(var(--step) / -2) calc(var(--step) / -2) / var(--step) var(--step); }
+.fade-on .dots { mask: linear-gradient(to top, #0000, #000 56px), radial-gradient(150px 56px at 0 0, #0000 55%, #000); mask-composite: intersect; }
+.name { position: absolute; left: 14px; top: 10px; font-weight: 700; }
+.one { position: absolute; left: calc(var(--step) * var(--col) - 5px); top: calc(var(--step) * var(--line) - 5px); width: 10px; height: 10px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.gauge { position: absolute; left: calc(var(--step) * (var(--col) + var(--next))); top: calc(var(--step) * var(--line) + 5px); width: var(--step); height: 7px; border: solid var(--accent); border-width: 0 1.5px 1.5px; }
+.soft { position: absolute; left: 20%; right: 20%; bottom: 0; height: 24px; }
+.path { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #1d3fbb; stroke-width: 2; stroke-dasharray: 5 5; }
+.spot { position: absolute; left: 0; top: 0; width: 96px; height: 48px; padding: 0; border: 2px solid var(--ink); border-radius: 6px; background: #ffd23f; font-size: 0.9375rem; font-weight: 700; touch-action: none; cursor: grab; }
+.spot.b { background: #a9e3ea; }
+.under { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 0.875rem; line-height: 1.3; }
+.edge { min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 600; }
+.edge[aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const board = demo.querySelector(".board"), edge = demo.querySelector(".edge"), route = demo.querySelector("path"), spots = [...demo.querySelectorAll(".spot")];
+let step = 16;
+const places = spots.map((spot) => ({ x: Number(spot.dataset.x), y: Number(spot.dataset.y) }));
+function put(index, x, y) {
+  const fit = (value, room) => Math.min(Math.floor(room / step) * step, Math.max(0, Math.round(value / step) * step));
+  places[index] = { x: fit(x, board.clientWidth - 96), y: fit(y, board.clientHeight - 48) };
+  spots[index].style.translate = places[index].x + "px " + places[index].y + "px";
+  const [from, to] = places.map((place) => [place.x + 48, place.y + 24]);
+  route.setAttribute("d", "M" + from + " C" + [from[0], to[1], from[0], to[1], ...to]);
+}
+const settle = () => { if (board.clientWidth) places.forEach((place, index) => put(index, place.x, place.y)); };
+spots.forEach((spot, index) => {
+  let grab;
+  spot.addEventListener("pointerdown", (event) => { spot.setPointerCapture(event.pointerId); grab = { x: event.clientX - places[index].x, y: event.clientY - places[index].y }; });
+  spot.addEventListener("pointermove", (event) => { if (grab) put(index, event.clientX - grab.x, event.clientY - grab.y); });
+  for (const end of ["pointerup", "pointercancel"]) spot.addEventListener(end, () => { grab = null; });
+  spot.addEventListener("keydown", (event) => {
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!way) return;
+    event.preventDefault();
+    put(index, places[index].x + way[0] * step, places[index].y + way[1] * step);
+  });
+});
+edge.addEventListener("click", () => { edge.ariaPressed = board.classList.toggle("fade-on"); });
+new ResizeObserver(settle).observe(board);
+return (knobs) => {
+  step = knobs.step;
+  for (const [name, away] of [["--col", 160], ["--line", 28], ["--next", 40]]) board.style.setProperty(name, Math.max(1, Math.round(away / step)));
+  board.style.setProperty("--step", step + "px"); board.style.setProperty("--strength", knobs.opacity + "%"); settle(); };
+'''

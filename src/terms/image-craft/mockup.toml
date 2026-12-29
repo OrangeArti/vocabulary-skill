@@ -1,0 +1,208 @@
+term = "Mockup"
+level = "base"
+kind = "standard"
+aliases = ["mock-up", "product visualization"]
+sources = [
+  "https://en.wikipedia.org/wiki/Mockup",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+]
+
+[what]
+ru = "Реалистичная картинка: как дизайн будет выглядеть на настоящей вещи — банке, футболке, афише. Показывает вид, но не работает."
+en = "A realistic picture of a design on the real thing: a tin, a T-shirt, a street ad. It shows the look but does not work."
+
+[search]
+ru = ["дизайн на банке или футболке", "показать макет на предмете", "как этикетка будет смотреться на упаковке", "логотип на вывеске для презентации", "мокап"]
+en = ["show my design on a product", "label on a jar preview", "logo on a sign for a presentation", "design on a real object"]
+
+[[parts]]
+name = "flat design"
+side = "above"
+ru = "Плоский макет: этикетка или афиша без предмета."
+en = "The flat artwork: a label or a poster without the object."
+pro = { ru = "Сначала утвердите плоский макет. Править буквы уже на банке долго и дорого.", en = "Approve the flat artwork first. Fixing letters once they are on the tin is slow and costly." }
+
+[[parts]]
+name = "warp"
+side = "above"
+ru = "Посадка на форму: рисунок гнётся по банке или уходит в перспективу."
+en = "The fit to the shape: the art bends around the tin or recedes in perspective."
+
+[[parts]]
+name = "shading"
+side = "above"
+ru = "Свет и тени предмета поверх рисунка. Без них он похож на наклейку в редакторе."
+en = "The light and shade of the object over the art. Without them it looks pasted on."
+
+[[options]]
+name = "packaging"
+ru = "Банка, коробка, пакет. Рисунок изгибается и прячется за край."
+en = "Tin, box, bag. The art bends and slips behind the edge."
+
+[[options]]
+name = "outdoor"
+ru = "Афиша, вывеска, билборд. Главное — перспектива и свет улицы."
+en = "Poster, sign, billboard. Perspective and street light matter most."
+
+[[options]]
+name = "screen"
+ru = "Страница в рамке ноутбука или телефона."
+en = "A page inside a laptop or phone frame."
+
+[[options]]
+name = "full-size model"
+ru = "Так зовут и настоящую модель вещи в полный размер, без начинки."
+en = "The word also means a physical full-size model with nothing inside."
+
+[[knobs]]
+id = "warp"
+ru = "Посадка на форму"
+en = "Fit to the shape"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "light"
+ru = "Свет и тени"
+en = "Light and shadow"
+unit = "%"
+value = 80
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Подпишите mockup словом «макет», если вещи ещё нет. Покупатель не должен принять его за фото готового товара."
+en = "Label a mockup as a preview if the thing does not exist yet. Buyers must not take it for a photo of a finished product."
+
+[[practice]]
+ru = "Доведите плоский макет до конца: текст, цвета, поля."
+en = "Finish the flat artwork: text, colors, margins."
+
+[[practice]]
+ru = "Выберите предмет и ракурс, в котором дизайн увидят в жизни."
+en = "Choose an object and an angle from which people will really see the design."
+
+[[practice]]
+ru = "Посадите рисунок на форму: изгиб, перспектива, складки."
+en = "Fit the art to the shape: bend, perspective, folds."
+
+[[practice]]
+ru = "Верните поверх свет и тени предмета."
+en = "Put the light and shade of the object back on top."
+
+[[practice]]
+ru = "Сверьте каждую букву с плоским макетом, особенно после генератора."
+en = "Check every letter against the flat artwork, especially after a generator."
+
+[prompt]
+ru = "Сделай на странице чая mockup банки: возьми плоскую этикетку из SVG и посади её на цилиндр с изгибом {warp}%, поверх с силой {light}% положи два слоя: тени через mix-blend-mode: multiply, блики через screen. Рядом переключатель цвета этикетки. Подпиши: «Макет, упаковка может отличаться»."
+en = "Build a tin mockup on the tea page: take the flat SVG label, wrap it on the cylinder with {warp}% bend, and lay two layers on top at {light}%: shadows with mix-blend-mode: multiply, highlights with screen. Next to it, a switch for the label color. Add the caption “Preview, packaging may differ”."
+
+[image]
+ru = "Mockup жестяной банки чая на светлом деревянном столе, вид чуть сверху, мягкий свет из окна слева. Этикетка с картинки 1 обёрнута вокруг банки: рисунок изгибается по цилиндру, справа уходит в тень, слева вертикальный блик на металле. Надпись «FIREWEED» точно как на этикетке, чёткая, один раз."
+en = "A mockup of a tea tin on a light wooden table, seen slightly from above, soft window light from the left. The label from image 1 wraps around the tin: the art bends with the cylinder, falls into shade on the right, with a vertical highlight on the metal at the left. The word “FIREWEED” exactly as on the label, crisp, once."
+
+[[confused]]
+name = "wireframe"
+ru = "Схема экрана без оформления: что где стоит."
+en = "A screen plan with no styling: what goes where."
+
+[[confused]]
+name = "prototype"
+ru = "Можно нажать и проверить, как работает. Mockup только показывает вид."
+en = "You can click it and test how it works. A mockup only shows the look."
+
+[[confused]]
+name = "packshot"
+ru = "Снимок настоящего товара."
+en = "A shot of the real product."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="set">
+  <div class="flat" data-is="flat design"><svg viewBox="0 0 100 120" role="img" aria-label="Flat label"></svg></div>
+  <div class="scene"><svg viewBox="0 0 200 180" role="img" aria-label="Mockup"></svg><i class="bend" data-is="warp"></i><i class="shade" data-is="shading"></i></div>
+</div>
+<div class="bar">
+  <button type="button" value="tin" aria-pressed="true">[[Банка|Tin]]</button>
+  <button type="button" value="street" aria-pressed="false">[[Афиша|Street ad]]</button>
+  <button type="button" class="dot" style="--c: #0f4c4a" aria-pressed="true"><span class="hidden">[[Зелёная|Green]]</span></button>
+  <button type="button" class="dot" style="--c: #7a1f4d" aria-pressed="false"><span class="hidden">[[Малиновая|Crimson]]</span></button>
+  <button type="button" class="dot" style="--c: #1f3a6d" aria-pressed="false"><span class="hidden">[[Синяя|Blue]]</span></button>
+</div>
+'''
+css = '''
+.set { display: grid; grid-template-columns: 30% minmax(0, 1fr); align-items: center; gap: 10px; }
+svg { display: block; width: 100%; }
+.flat { box-shadow: 0 1px 5px rgb(0 0 0 / 0.35); }
+.scene { position: relative; overflow: hidden; border-radius: 10px; }
+.scene i { position: absolute; top: 32%; width: 8%; height: 10%; }
+.bend { left: 30%; }
+.shade { left: 66%; }
+.bar { display: flex; align-items: center; gap: 5px; margin-top: 10px; }
+.bar button { min-height: 40px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
+.bar [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.bar .dot { flex: none; width: 28px; min-height: 28px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--ink); }
+.bar .dot[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.bar button:nth-child(2) { margin-right: auto; }
+:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const flat = demo.querySelector(".flat svg"), scene = demo.querySelector(".scene svg");
+const things = [...demo.querySelectorAll(".bar button:not(.dot)")], dots = [...demo.querySelectorAll(".dot")];
+let thing = "tin", color = "#0f4c4a", set = { warp: 100, light: 80 };
+function label() {
+  let out = `<rect width="100" height="120" fill="${color}"/><path d="M6 6h88v108H6z" fill="none" stroke="#f3d9a2" stroke-width="1.200"/><circle cx="50" cy="47" r="33" fill="#f8ecd2"/>`;
+  for (const [x, tall] of [[50, 58], [34, 40], [66, 44]]) {
+    out += `<path d="M${x} 80V${80 - tall}M${x} 74q-9-3-11-11M${x} 70q9-3 11-11" fill="none" stroke="#3f6b3c" stroke-width="2"/>`;
+    for (let i = 0; i < tall / 6.500; i++) { const size = 5.200 - i * 0.5, y = 62 - i * 5.500 + (58 - tall) / 3; out += `<path d="M${x} ${y}q-${size * 1.6}-${size * 1.5} -${size * 1.7} 0q${size} ${size} ${size * 1.7} 0q${size}-${size * 1.5} ${size * 1.7} 0q-${size} ${size}-${size * 1.7} 0z" fill="${i % 2 ? "#c7287a" : "#e2559b"}"/>`; }
+  }
+  return out + `<text x="50" y="97" text-anchor="middle" font-size="15.500" font-weight="900" fill="#fff" textLength="80" lengthAdjust="spacingAndGlyphs">FIREWEED</text><text x="50" y="108" text-anchor="middle" font-size="7.500" font-weight="700" letter-spacing="1" fill="#f3d9a2">WILD TEA 50 G</text>`;
+}
+const mix = (from, to, part) => from + (to - from) * part;
+// Где на сцене оказывается вертикальная полоска макета u (0…1): x, верх, низ
+const FIT = {
+  tin(u, part) {
+    const turn = (u - 0.5) * 2.7, straight = 100 + (u - 0.5) * 122;
+    const x = mix(straight, 100 + 52 * Math.sin(turn) / Math.sin(1.35), part), dip = 9 * Math.cos(turn) * part;
+    return [x, 42 + dip, 150 + dip];
+  },
+  street(u, part) {
+    const near = 128, far = 84, depth = (1 - u) / near + u / far;
+    const x = ((1 - u) * 56 / near + u * 142 / far) / depth, tall = 1 / depth;
+    return [mix(50 + u * 98, x, part), mix(26, 86 - tall / 2, part), mix(144, 86 + tall / 2, part)];
+  },
+};
+const BACK = {
+  tin: `<rect width="200" height="180" fill="#e9dcc6"/><path d="M0 0h62L20 180H0z" fill="#fff8e6" opacity=".7"/><path d="M0 132h200v48H0z" fill="#c99a68"/><path d="M0 146h200M0 166h200" stroke="#b28250" stroke-width="1.500"/><ellipse cx="118" cy="161" rx="66" ry="9" fill="#4a2f18" opacity=".4"/><path d="M48 36v118q0 11 52 11t52-11V36z" fill="#c9ced2"/><path d="M46 28v10q0 11 54 11t54-11V28z" fill="#aab1b7"/><ellipse cx="100" cy="28" rx="54" ry="11" fill="#e3e7ea"/><ellipse cx="100" cy="28" rx="44" ry="8" fill="#cbd1d6"/><g transform="translate(166 150)"><path d="M-10 0q0-9 10-9t10 9-10 7-10-7z" fill="#c7287a"/><path d="M-2-8q4-10 10-12" fill="none" stroke="#3f6b3c" stroke-width="2"/></g>`,
+  street: `<rect width="200" height="180" fill="#26344f"/><path d="M150 0h50v150h-50z" fill="#1a2438"/><path d="M160 20h10v14h-10zM178 20h10v14h-10zM160 48h10v14h-10zM178 76h10v14h-10zM160 104h10v14h-10z" fill="#ffcf70"/><path d="M0 0h34v150H0z" fill="#141c2d"/><path d="M8 30h12v16H8zM8 84h12v16H8z" fill="#ffcf70" opacity=".8"/><path d="M0 146l200-14v48H0z" fill="#3c4a66"/><path d="M48 180l14-26 78-14 22 40z" fill="#f8ecd2" opacity=".28"/><path d="M48 14l102 24v98L48 160z" fill="#0c111c"/><path d="M142 38l8 1v97l-8-3z" fill="#3b465a"/>`,
+};
+const LIGHT = {
+  tin: '<stop offset="0" stop-color="#0b0a10" stop-opacity=".75"/><stop offset=".16" stop-color="#0b0a10" stop-opacity=".12"/><stop offset=".27" stop-color="#fff" stop-opacity=".75"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#0b0a10" stop-opacity=".12"/><stop offset="1" stop-color="#0b0a10" stop-opacity=".85"/>',
+  street: '<stop offset="0" stop-color="#fff3cf" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset=".48" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset=".62" stop-color="#fff" stop-opacity=".3"/><stop offset=".64" stop-color="#0c111c" stop-opacity=".12"/><stop offset="1" stop-color="#0c111c" stop-opacity=".6"/>',
+};
+function show() {
+  const art = label(), fit = FIT[thing], part = set.warp / 100, count = 60, step = 100 / count;
+  let strips = "", over = "", under = "";
+  for (let i = 0; i <= count; i++) {
+    const [x, top, bottom] = fit(i / count, part);
+    over += `${i ? "L" : "M"}${x} ${top}`;
+    under = `L${x} ${bottom}` + under;
+    if (i === count) break;
+    const [next, nextTop] = fit((i + 1) / count, part);
+    // opacity собирает полоску в один слой, иначе между полосками видны швы
+    strips += `<g transform="matrix(${(next - x) / step} ${(nextTop - top) / step} 0 ${(bottom - top) / 120} ${x} ${top})"><svg width="${step * 1.6}" height="120" viewBox="${i * step} 0 ${step * 1.6} 120"><use href="#mockup-art" opacity=".999"/></svg></g>`;
+  }
+  flat.innerHTML = `<g id="mockup-art">${art}</g>`;
+  scene.innerHTML = `<defs><linearGradient id="mockup-light" x2="1" y2="${thing === "tin" ? 0 : 0.6}">${LIGHT[thing]}</linearGradient></defs>${BACK[thing]}${strips}<path d="${over}${under}z" fill="url(#mockup-light)" opacity="${set.light / 100}"/>`;
+  for (const button of things) button.ariaPressed = button.value === thing;
+}
+for (const button of things) button.addEventListener("click", () => { thing = button.value; show(); });
+for (const dot of dots) dot.addEventListener("click", () => { color = dot.style.getPropertyValue("--c"); for (const other of dots) other.ariaPressed = other === dot; show(); });
+return (knobs) => { set = knobs; show(); };
+'''

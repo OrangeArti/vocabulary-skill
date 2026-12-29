@@ -1,0 +1,209 @@
+term = "Camera angle"
+level = "base"
+kind = "standard"
+aliases = ["viewpoint"]
+sources = [
+  "https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles.html",
+  "https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles/dutch-angle-shot.html",
+  "https://en.wikipedia.org/wiki/Camera_angle",
+  "https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/",
+]
+
+[what]
+ru = "Ракурс: откуда смотрит камера и насколько она наклонена. От него герой кажется могучим, маленьким или тревожным."
+en = "Where the camera looks from and how far it is tilted. It makes the subject feel mighty, small or uneasy."
+
+[search]
+ru = ["ракурс", "вид сверху", "вид снизу", "снято с высоты птичьего полёта", "голландский угол", "заваленный горизонт", "съёмка снизу вверх"]
+en = ["view from above", "shot from below", "tilted horizon", "top-down photo", "low angle", "Dutch angle", "bird's-eye view"]
+
+[[parts]]
+name = "camera"
+side = "above"
+ru = "Место камеры: ниже героя, на уровне глаз или над ним."
+en = "Where the camera is: below the hero, at eye level or above."
+
+[[parts]]
+name = "subject"
+side = "above"
+ru = "Герой. Снизу он нависает, сверху выглядит меньше и слабее."
+en = "The hero. From below it looms, from above it looks smaller and weaker."
+
+[[parts]]
+name = "horizon"
+side = "above"
+ru = "Линия горизонта. Прямая успокаивает, наклонная тревожит."
+en = "The horizon line. Level calms, tilted unsettles."
+
+[[options]]
+name = "eye level"
+ru = "Нейтрально, как в разговоре."
+en = "Neutral, like a conversation."
+
+[[options]]
+name = "low angle"
+ru = "Камера снизу. Герой сильный и важный."
+en = "The camera is low. The hero looks strong and important."
+
+[[options]]
+name = "high angle"
+ru = "Камера сверху. Герой уязвим, зато видно, что вокруг."
+en = "The camera is high. The hero looks vulnerable, but you see what is around."
+
+[[options]]
+name = "top-down"
+ru = "Строго сверху: еда, раскладка вещей, карта."
+en = "Straight from above: food, objects laid out, a map."
+
+[[options]]
+name = "Dutch angle"
+ru = "Камера завалена набок. Напряжение, погоня, сон."
+en = "The camera is rolled to one side. Tension, a chase, a dream."
+
+[[knobs]]
+id = "angle"
+ru = "Камера над героем"
+en = "Camera height"
+unit = "°"
+value = -18
+min = -20
+max = 90
+
+[[knobs]]
+id = "roll"
+ru = "Наклон горизонта"
+en = "Horizon tilt"
+unit = "°"
+value = 0
+min = 0
+max = 30
+
+[tip]
+ru = "Горизонт либо ровный, либо завален на 15–25°. Наклон в пару градусов читается как ошибка."
+en = "Keep the horizon level or tilt it 15–25°. A tilt of a couple of degrees reads as a mistake."
+
+[[practice]]
+ru = "Решите, что зритель должен чувствовать: уважение, жалость, спокойствие, тревогу."
+en = "Decide what the viewer should feel: respect, pity, calm, unease."
+
+[[practice]]
+ru = "Напишите, где стоит камера: «у самой земли, смотрит вверх», а не только «эпично»."
+en = "Write where the camera is: “at ground level, looking up”, not just “epic”."
+
+[[practice]]
+ru = "Для товара начните с вида чуть сверху, около 45°: видны и форма, и верх."
+en = "For a product, start slightly above, at about 45°: both the shape and the top are visible."
+
+[[practice]]
+ru = "Держите один ракурс для всей серии карточек, иначе предметы не встанут в ряд."
+en = "Keep one angle across a set of cards, or the objects will not line up."
+
+[prompt]
+ru = "Сделай шахматного короля на canvas в three.js: камера на {angle}° относительно героя (минус значит снизу), наклон камеры {roll}°. Добавь кнопки «Снизу», «На уровне», «Сверху» с плавным переездом 600 мс. При prefers-reduced-motion меняй ракурс сразу."
+en = "Build a chess king on a three.js canvas: the camera at {angle}° relative to the subject (minus means below), camera roll {roll}°. Add “Below”, “Level” and “Above” buttons with a smooth 600 ms move. Under prefers-reduced-motion switch the angle at once."
+
+[image]
+ru = "Шахматный король из слоновой кости на деревянной доске, вокруг тёмные пешки. Камера на {angle}° относительно короля: минус значит, что она у самой доски и смотрит вверх, 90 — строго сверху. Наклон горизонта {roll}°. Тёмно-зелёная стена позади, один тёплый источник слева, резкие грани, фотография."
+en = "An ivory chess king on a wooden board, dark pawns around it. The camera is at {angle}° relative to the king: minus means it sits at the board and looks up, 90 is straight from above. Horizon tilt {roll}°. A dark green wall behind, a single warm light from the left, crisp edges, a photograph."
+
+[[confused]]
+name = "shot size"
+ru = "Сколько героя влезло в кадр. Ракурс — откуда на него смотрят."
+en = "How much of the hero fits in. The angle is where you look from."
+
+[[confused]]
+name = "focal length"
+ru = "Какой объектив стоит на камере. Место камеры он не задаёт."
+en = "Which lens is on the camera. It does not decide where the camera is."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="finder">
+  <canvas width="640" height="400" aria-hidden="true"></canvas>
+  <i class="king" data-is="subject"></i>
+  <svg class="side" viewBox="0 0 70 70" aria-hidden="true"><path class="arc" d="M12.6 53.3A46 46 0 0 1 56 6"/><path class="floor" d="M4 56h62"/><path class="piece" d="M50 56l2-12h-2v-4h3v-3h2v3h3v4h-2l2 12z"/><g class="camera"><path d="M-7-5H5v10H-7zM5-2l5-3V5L5 2z"/><rect data-is="camera" x="-8" y="-6" width="18" height="12" fill="none"/></g></svg>
+  <svg class="level" viewBox="0 0 100 24" aria-hidden="true" data-is="horizon"><path d="M8 12h18M74 12h18"/><path class="line" d="M32 12h36"/></svg>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.finder { position: relative; border-radius: 12px; overflow: hidden; background: #1d3a33; }
+canvas { display: block; width: 100%; }
+.king { position: absolute; left: 42%; top: 10%; width: 16%; height: 70%; }
+.side { position: absolute; left: 3%; top: 4%; width: 27%; border-radius: 8px; background: rgb(10 24 22 / 0.8); }
+.side path { fill: none; stroke: #fff; stroke-width: 1.5; }
+.side .arc { stroke-dasharray: 2 4; }
+.side .piece { fill: #f6ead0; stroke: none; }
+.camera path { fill: #ffd23f; stroke: #10201d; stroke-width: 1; }
+.level { position: absolute; right: 3%; top: 4%; width: 30%; border-radius: 6px; background: rgb(10 24 22 / 0.8); }
+.level path { stroke: #fff; stroke-width: 2.5; }
+.level .line { stroke: #ffd23f; stroke-width: 4; transform-origin: 50px 12px; }
+.note { min-height: 3em; margin-top: 10px; }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), paint = canvas.getContext("2d"), note = demo.querySelector(".note");
+// Точёные фигуры: радиус и высота по профилю
+const KING = [[0.62, 0], [0.62, 0.16], [0.5, 0.24], [0.42, 0.36], [0.44, 0.44], [0.28, 0.62], [0.2, 1.1], [0.18, 1.6], [0.36, 1.72], [0.36, 1.8], [0.2, 1.88], [0.24, 2], [0.4, 2.42], [0.36, 2.5], [0.14, 2.62], [0, 2.66]];
+const PAWN = [[0.44, 0], [0.44, 0.12], [0.34, 0.2], [0.3, 0.32], [0.16, 0.55], [0.13, 0.85], [0.26, 0.94], [0.14, 1], [0.24, 1.1], [0.27, 1.24], [0.22, 1.38], [0.1, 1.47], [0, 1.49]];
+const YAW = 0.5, turn = ([x, y, z]) => [x * Math.cos(YAW) - z * Math.sin(YAW), y, x * Math.sin(YAW) + z * Math.cos(YAW)], LIGHT = [-0.6, 0.62, -0.5];
+const faces = [];
+function lathe(profile, x, z, color) {
+  const count = 26, spot = (i, a) => [x + profile[i][0] * Math.cos(a), profile[i][1], z + profile[i][0] * Math.sin(a)];
+  for (let i = 0; i < profile.length - 1; i++) for (let k = 0; k < count; k++) {
+    const a = k / count * 2 * Math.PI, b = (k + 1) / count * 2 * Math.PI, middle = (a + b) / 2, dr = profile[i + 1][0] - profile[i][0], dy = profile[i + 1][1] - profile[i][1], size = Math.hypot(dr, dy);
+    faces.push({ at: [spot(i, a), spot(i, b), spot(i + 1, b), spot(i + 1, a)].map(turn), normal: turn([Math.cos(middle) * dy / size, -dr / size, Math.sin(middle) * dy / size]), color });
+  }
+}
+function box(x0, x1, y0, y1, z0, z1, color) {
+  const p = (x, y, z) => turn([x, y, z]);
+  for (const [at, normal] of [[[p(x0, y0, z0), p(x1, y0, z0), p(x1, y1, z0), p(x0, y1, z0)], [0, 0, -1]], [[p(x0, y0, z1), p(x1, y0, z1), p(x1, y1, z1), p(x0, y1, z1)], [0, 0, 1]], [[p(x0, y0, z0), p(x0, y0, z1), p(x0, y1, z1), p(x0, y1, z0)], [-1, 0, 0]], [[p(x1, y0, z0), p(x1, y0, z1), p(x1, y1, z1), p(x1, y1, z0)], [1, 0, 0]], [[p(x0, y1, z0), p(x1, y1, z0), p(x1, y1, z1), p(x0, y1, z1)], [0, 1, 0]]]) faces.push({ at, normal: turn(normal), color });
+}
+const IVORY = [244, 226, 190], DARK = [112, 52, 34];
+lathe(KING, 0, 0, IVORY);
+box(-0.05, 0.05, 2.62, 3.04, -0.05, 0.05, IVORY); box(-0.16, 0.16, 2.78, 2.88, -0.05, 0.05, IVORY);
+const PAWNS = [[-1.2, 1.2], [1.2, 1.2], [1.2, -1.2], [-2.4, 0], [0, 2.4], [2.4, 0]];
+for (const [x, z] of PAWNS) lathe(PAWN, x, z, DARK);
+let state = { angle: -18, roll: 0 };
+function draw() {
+  const { angle, roll } = state, tilt = angle * Math.PI / 180, low = Math.max(0, -angle / 20), away = angle < 0 ? 5.6 - 1.9 * low : 5.6 + angle / 90 * 0.8;
+  const eye = angle < 0 ? [0, 1.5 - away * Math.tan(-tilt), -away] : [0, 1.5 + away * Math.sin(tilt), -away * Math.cos(tilt)], cos = Math.cos(tilt), sin = Math.sin(tilt);
+  const view = ([x, y, z]) => { const dy = y - eye[1], dz = z - eye[2]; return [x - eye[0], dy * cos + dz * sin, dz * cos - dy * sin]; };
+  const flat = ([x, y, z]) => [x * 560 / z, -y * 560 / z];
+  const shape = (corners, color, seam) => {
+    const seen = corners.map(view), clipped = [];
+    seen.forEach((a, i) => { const b = seen[(i + 1) % seen.length]; if (a[2] > 0.1) clipped.push(a); if ((a[2] > 0.1) !== (b[2] > 0.1)) { const part = (0.1 - a[2]) / (b[2] - a[2]); clipped.push(a.map((n, k) => n + (b[k] - n) * part)); } });
+    if (clipped.length < 3) return;
+    paint.beginPath(); for (const point of clipped) paint.lineTo(...flat(point)); paint.closePath();
+    paint.fillStyle = paint.strokeStyle = color; paint.fill(); if (seam) { paint.lineWidth = 1; paint.stroke(); }
+  };
+  paint.setTransform(1, 0, 0, 1, 0, 0);
+  const wall = paint.createLinearGradient(0, 0, 640, 400); wall.addColorStop(0, "#4c7d6c"); wall.addColorStop(1, "#173029");
+  paint.fillStyle = wall; paint.fillRect(0, 0, 640, 400);
+  paint.translate(320, 200); paint.rotate(roll * Math.PI / 180);
+  shape([[-60, -0.3, -60], [60, -0.3, -60], [60, -0.3, 60], [-60, -0.3, 60]], "#2a2320");
+  shape([[-5.1, -0.02, -5.1], [5.1, -0.02, -5.1], [5.1, -0.02, 5.1], [-5.1, -0.02, 5.1]].map(turn), "#4a2a1c");
+  for (let x = -4; x < 4; x++) for (let z = -4; z < 4; z++) shape([[x, 0, z], [x + 1, 0, z], [x + 1, 0, z + 1], [x, 0, z + 1]].map(([px, y, pz]) => turn([px * 1.2 + 0.6, y, pz * 1.2 + 0.6])), (x + z) % 2 ? "#8a5636" : "#e6cfa0", true);
+  // Тени от фигур: вытянутые пятна на доске
+  for (const [x, z, r, h] of [[0, 0, 0.6, 2.6], ...PAWNS.map(([a, b]) => [a, b, 0.42, 1.3])]) { const [cx, , cz] = turn([x, 0, z]); shape(Array.from({ length: 20 }, (_, i) => { const a = i / 10 * Math.PI, far = Math.max(0, Math.cos(a - 0.69)); return [cx + Math.cos(a) * r + far * h * 0.62, 0.001, cz + Math.sin(a) * r + far * h * 0.5]; }), "rgb(30 14 8 / 0.42)"); }
+  const seen = faces.filter(({ at, normal }) => (normal[0] * (eye[0] - at[0][0]) + normal[1] * (eye[1] - at[0][1]) + normal[2] * (eye[2] - at[0][2])) > 0).map((face) => ({ ...face, far: face.at.reduce((sum, p) => sum + view(p)[2], 0) })).sort((a, b) => b.far - a.far);
+  for (const { at, normal, color } of seen) {
+    const face = Math.max(0, normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]), light = 0.42 + 0.7 * face, shine = 90 * face ** 14;
+    shape(at, "rgb(" + color.map((n) => Math.min(255, Math.round(n * light + shine))).join(" ") + ")", true);
+  }
+  const mark = Math.max(-4, angle) * Math.PI / 180, place = [56 - 43 * Math.cos(angle < 0 ? tilt * 0.6 : tilt), (angle < 0 ? 40 + 9 * low : 40) - 30 * Math.sin(Math.max(0, mark))];
+  demo.querySelector(".camera").setAttribute("transform", "translate(" + place.join(" ") + ") rotate(" + angle + ")");
+  demo.querySelector(".level .line").style.transform = "rotate(" + roll + "deg)";
+}
+return (knobs) => {
+  state = knobs;
+  draw();
+  const { angle, roll } = knobs;
+  if (roll >= 15) kit.say(note, "Голландский угол: сцене не по себе.", "Dutch angle: the scene feels uneasy.");
+  else if (roll > 0) kit.say(note, "Наклон слабый, похоже на случайность.", "A slight tilt, it looks accidental.");
+  else if (angle < -6) kit.say(note, "Снизу: король нависает и правит.", "Low angle: the king looms and rules.");
+  else if (angle < 12) kit.say(note, "На уровне героя: спокойно, на равных.", "Eye level: calm, as equals.");
+  else if (angle < 75) kit.say(note, "Сверху: король меньше, зато видна вся доска.", "High angle: the king is smaller, the board is clear.");
+  else kit.say(note, "Строго сверху: рисунок и порядок.", "Top-down: pattern and order.");
+};
+'''

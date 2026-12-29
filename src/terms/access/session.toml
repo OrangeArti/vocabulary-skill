@@ -19,6 +19,7 @@ en = ["stay logged in", "site remembers me", "log out on all devices"]
 name = "session ID"
 ru = "Длинный случайный номер из цифр и букв. Кто его знает, тот и вошёл, поэтому его берегут как пароль."
 en = "A long random string. Whoever knows it is logged in, so it is guarded like a password."
+pro = { ru = "Назовите cookie с приставкой `__Host-`: браузер примет её только с `Secure`, `Path=/` и без `Domain`.", en = "Prefix the cookie name with `__Host-`: the browser accepts it only with `Secure`, `Path=/` and no `Domain`." }
 
 [[parts]]
 name = "session store"
@@ -54,6 +55,10 @@ en = "How long a session lives in total, even when the person is active."
 name = "regenerate ID"
 ru = "После входа выдают новый номер, чтобы старый нельзя было использовать."
 en = "A new ID is issued after login so the old one is useless."
+
+[tip]
+ru = "Новый session ID выдавайте не только при входе, но и при любой смене прав, например когда человек стал администратором."
+en = "Issue a new session ID not only at login but on any change of privileges, such as when a user becomes an admin."
 
 [prompt]
 ru = "Храни вход в session на сервере. Session ID клади в cookie с флагами HttpOnly, Secure и SameSite=Lax, после входа выдавай новый. Добавь выход, который удаляет session на сервере."

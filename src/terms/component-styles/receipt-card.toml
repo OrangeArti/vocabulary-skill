@@ -1,0 +1,164 @@
+term = "Receipt"
+level = "base"
+kind = "trend"
+aliases = ["receipt card", "till slip"]
+sources = [
+  "https://css-tip.com/zig-zag-edge/",
+  "https://en.wikipedia.org/wiki/Receipt",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric",
+]
+
+[what]
+ru = "Узкая бумажная лента, как чек из кассы: моноширинный шрифт, суммы справа, крупный итог и зубчатый оторванный низ."
+en = "A narrow paper strip like a till receipt: monospaced type, amounts on the right, a large total and a torn zigzag bottom."
+
+[search]
+ru = ["блок в виде чека", "итог заказа как кассовый чек", "лента с зубчатым низом", "карточка как бумажный чек"]
+en = ["order summary like a receipt", "paper slip with zigzag bottom", "card that looks like a shop receipt"]
+
+[[parts]]
+name = "amounts"
+side = "above"
+ru = "Суммы, выровненные по правому краю. Цифры одной ширины стоят ровно друг под другом."
+en = "Amounts aligned to the right. Digits of equal width line up under each other."
+pro = { ru = "Если шрифт не моноширинный, включите `font-variant-numeric: tabular-nums`.", en = "If the font is not monospaced, turn on `font-variant-numeric: tabular-nums`." }
+
+[[parts]]
+name = "torn edge"
+side = "below"
+ru = "Зубцы от отрывного ножа. По ним чек узнают сразу."
+en = "Teeth left by the cutter. They make it a receipt at first sight."
+
+[[options]]
+name = "leader dots"
+ru = "Точки между названием и суммой ведут взгляд по строке."
+en = "Dots between the name and the amount lead the eye along the row."
+
+[[options]]
+name = "total"
+ru = "Итог внизу. Его ищут первым, поэтому он крупнее всего."
+en = "The total at the bottom. People look for it first, so it is the largest."
+
+[[options]]
+name = "separator"
+ru = "Пунктир делит шапку, покупки и итог."
+en = "A dashed line separates the header, the items and the total."
+
+[[options]]
+name = "best for"
+ru = "Состав заказа, итоги года, шуточный отчёт: «выпито кофе — 214»."
+en = "An order summary, a year in review, a playful report: “coffees drunk: 214”."
+
+[[options]]
+name = "not for"
+ru = "Настоящий счёт с реквизитами: там нужна обычная таблица, которую удобно печатать и копировать."
+en = "A real invoice with legal details: that needs a plain table that is easy to print and copy."
+
+[[knobs]]
+id = "teeth"
+ru = "Высота зубцов"
+en = "Teeth height"
+unit = "px"
+value = 8
+min = 0
+max = 14
+
+[[knobs]]
+id = "font"
+ru = "Шрифт"
+en = "Typeface"
+choices = ["mono", "sans"]
+
+[tip]
+ru = "Печатайте тёмным: настоящие чеки выцветают, а ваш должен читаться. Итог сделайте самой крупной строкой."
+en = "Use dark ink: real receipts fade, yours has to be readable. Make the total the largest line."
+
+[[practice]]
+ru = "Сузьте блок примерно до 30–40 знаков в строке: широкий чек похож на таблицу."
+en = "Keep the block narrow, about 30–40 characters per line: a wide receipt looks like a table."
+
+[[practice]]
+ru = "Разделите пунктиром три части: где купили, что купили, сколько вышло."
+en = "Split it with dashed lines into three parts: where, what, how much."
+
+[[practice]]
+ru = "Напишите настоящие позиции и суммы, которые сходятся. Неверный итог сразу выдаёт заглушку."
+en = "Write real items and amounts that add up. A wrong total gives a placeholder away at once."
+
+[[practice]]
+ru = "Вырежьте низ через `mask`, а тень задайте обёртке через `drop-shadow`."
+en = "Cut the bottom with `mask` and put the shadow on a wrapper with `drop-shadow`."
+
+[prompt]
+ru = "Покажи состав заказа как кассовый чек: узкая белая лента, шрифт {font}, суммы справа с tabular-nums, точки между названием и суммой, пунктир между частями, итог крупнее всего. Низ зубцами высотой {teeth} px через mask, тень через drop-shadow на обёртке. Текст тёмный, контраст от 4.5:1."
+en = "Show the order summary as a till receipt: a narrow white strip, {font} typeface, amounts on the right with tabular-nums, dots between name and amount, dashed lines between parts, the total largest of all. Zigzag bottom {teeth} px high with mask, shadow with drop-shadow on a wrapper. Dark text, contrast at least 4.5:1."
+
+[image]
+ru = "Кассовый чек лежит на красной столешнице, вид строго сверху: узкая белая лента, чёрный моноширинный шрифт, суммы ровной колонкой справа, крупный итог, пунктирные линии, зубчатый оторванный низ, лёгкий изгиб бумаги, мягкая тень, рассеянный боковой свет."
+en = "A till receipt on a red tabletop seen straight from above: a narrow white strip, black monospaced type, amounts in an even right column, a large total, dashed lines, a torn zigzag bottom, a slight curl in the paper, a soft shadow, diffused side light."
+
+[[confused]]
+name = "ticket card"
+ru = "Билет ещё предстоит предъявить, у него вырезы по бокам. Чек показывает, что уже оплачено."
+en = "A ticket is still to be used and has notches on its sides. A receipt shows what is already paid."
+
+[[confused]]
+name = "terminal style"
+ru = "Тоже моноширинный шрифт, но это экран командной строки, а не бумага."
+en = "Also monospaced, but it is a command-line screen, not paper."
+
+[demo]
+html = '''
+<div class="till">
+  <div class="shade"><div class="slip">
+    <p class="shop"><b>[[БУФЕТ «ЧАЙКА»|SEAGULL CAFE]]</b><span>[[паром, палуба 2|ferry, deck 2]]</span></p>
+    <ul>
+      <li><span>[[Чай|Tea]] ×<b class="many">1</b></span><i></i><span class="sum" data-is="amounts"></span></li>
+      <li><span>[[Пирожок|Bun]] ×<b class="many">2</b></span><i></i><span class="sum"></span></li>
+    </ul>
+    <p class="total" role="status"><span>[[ИТОГО|TOTAL]]</span><b></b></p>
+    <p class="bye">[[Хорошего плавания!|Smooth sailing!]]</p>
+    <i class="torn" data-is="torn edge"></i>
+  </div></div>
+  <div class="keys">
+    <button type="button">+ [[Чай|Tea]]</button>
+    <button type="button">+ [[Пирожок|Bun]]</button>
+  </div>
+</div>
+'''
+css = '''
+.till { display: grid; gap: 14px; justify-content: center; container-type: inline-size; grid-template-columns: min(228px, 100%); }
+.shade { filter: drop-shadow(0 7px 8px rgb(0 0 0 / 0.4)); }
+.slip { --z: 8px; position: relative; padding: 14px 16px calc(var(--z) + 10px); background: linear-gradient(90deg, #ececea, #fff 12% 86%, #efefec); color: #1b1b1b; font-size: 0.9375rem; line-height: 1.4; mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--z) + 0.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 100% / calc(var(--z) * 2) var(--z) round no-repeat; mask-mode: alpha; }
+.slip[data-font="mono"] { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.shop { text-align: center; }
+.shop b, .shop span { display: block; }
+.shop span, .bye { font-size: 0.8125rem; }
+ul { margin: 6px 0; padding: 6px 0; border: dashed #1b1b1b; border-width: 1.5px 0; }
+li { display: flex; align-items: baseline; white-space: nowrap; }
+li i { flex: 1; margin: 0 5px; border-bottom: 2px dotted #777; }
+.many { font-weight: 400; }
+.sum, .total { font-variant-numeric: tabular-nums; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.total b { font-size: 1.625rem; line-height: 1.15; }
+.bye { margin-top: 2px; text-align: center; }
+.torn { position: absolute; left: calc(50% - 28px); bottom: 0; width: 56px; height: max(8px, var(--z)); }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.keys button { min-height: 44px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; }
+'''
+js = '''
+const slip = demo.querySelector(".slip"), many = demo.querySelectorAll(".many"), sums = demo.querySelectorAll(".sum"), total = demo.querySelector(".total b");
+const PRICES = [120, 95], count = [1, 2];
+const money = (element, value) => kit.say(element, value + " ₽", "$" + (value / 100).toFixed(2));
+const print = () => {
+  count.forEach((number, i) => { many[i].textContent = number; money(sums[i], number * PRICES[i]); });
+  money(total, count.reduce((all, number, i) => all + number * PRICES[i], 0));
+};
+demo.querySelectorAll("button").forEach((button, i) => button.addEventListener("click", () => {
+  count[i] = count[i] % 9 + 1;
+  print();
+  if (!kit.calm.matches) slip.animate({ translate: ["0 -6px", "0 0"] }, { duration: 180, easing: "steps(3)" });
+}));
+print();
+return ({ teeth, font }) => { slip.style.setProperty("--z", teeth + "px"); slip.dataset.font = font; };
+'''

@@ -9,7 +9,7 @@ ru = "Нарочно голый и грубый сайт: стандартные
 en = "A site left raw on purpose: default fonts and links, visible frames, no decoration."
 
 [search]
-ru = ["сайт как будто без дизайна", "грубый сайт из 90-х", "голый HTML", "синие ссылки и таблицы"]
+ru = ["сайт как будто без дизайна", "грубый сайт из 90-х", "голый HTML", "синие ссылки и таблицы", "брутализм"]
 en = ["site that looks undesigned", "raw 90s website", "plain HTML look"]
 
 [[parts]]
@@ -52,9 +52,29 @@ name = "risk"
 ru = "Обычному покупателю кажется, что сайт сломан."
 en = "An ordinary shopper may think the site is broken."
 
+[tip]
+ru = "Грубый вид не отменяет удобства: оставьте видимый фокус, читаемый размер текста и понятные ссылки."
+en = "A raw look doesn’t excuse poor usability: keep a visible focus ring, readable text size and obvious links."
+
+[[practice]]
+ru = "Начните с голого HTML и добавляйте стиль, только когда без него непонятно."
+en = "Start from bare HTML and add styling only when something is unclear without it."
+
+[[practice]]
+ru = "Сделайте один жест огромным: заголовок, таблицу или список."
+en = "Make one gesture huge: the headline, a table or a list."
+
+[[practice]]
+ru = "Проверьте, что ссылки, поля и фокус работают лучше обычного: украшений, которые их прикроют, нет."
+en = "Make sure links, fields and focus work better than usual: there is no decoration to hide behind."
+
 [prompt]
 ru = "Сделай страницу со списком работ в стиле brutalism: шрифт Times по умолчанию, огромный заголовок, таблица с видимыми рамками, синие подчёркнутые ссылки. Без скруглений, теней и анимации. Сортировка по клику на заголовок столбца."
 en = "Make a list of works in a brutalist style: default Times, a huge headline, a table with visible borders, blue underlined links. No rounded corners, shadows or animation. Sort by clicking a column header."
+
+[image]
+ru = "Афиша лекции: чёрный текст обычным шрифтом с засечками огромного размера на белой бумаге, таблица с видимыми чёрными линиями, одна синяя подчёркнутая строка. Плоская печать, резкие края, крупные пустые поля."
+en = "A lecture poster: huge black text in a plain serif typeface on white paper, a table with visible black rules, one blue underlined line. Flat print, hard edges, large empty margins."
 
 [[confused]]
 name = "neubrutalism"

@@ -5,6 +5,7 @@ aliases = ["N-layer architecture"]
 sources = [
   "https://martinfowler.com/bliki/PresentationDomainDataLayering.html",
   "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier",
+  "https://www.archunit.org/userguide/html/000_Index.html",
 ]
 
 [what]
@@ -44,6 +45,10 @@ en = "A layer may call any layer below and skip its neighbor. Faster, but with m
 name = "one direction"
 ru = "Нижний слой не вызывает верхний. Иначе их уже не поменять по отдельности."
 en = "A lower layer never calls an upper one. Otherwise they can no longer be changed separately."
+
+[tip]
+ru = "Закрепите правило слоёв автоматической проверкой в тестах (например, ArchUnit для Java), иначе со временем появятся обходные связи."
+en = "Enforce the layer rule with an automated test (ArchUnit for Java, for example), or shortcuts creep in over time."
 
 [prompt]
 ru = "Раздели код на три слоя: presentation, business logic, data access. Слой вызывает только соседа снизу. Запросы к базе держи только в data access, расчёт скидок — в business logic, в компонентах экрана не должно быть ни того ни другого."

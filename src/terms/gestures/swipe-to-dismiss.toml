@@ -1,0 +1,263 @@
+term = "Swipe to dismiss"
+level = "base"
+kind = "heuristic"
+aliases = ["swipe away", "flick to dismiss"]
+sources = [
+  "https://emilkowal.ski/ui/building-a-toast-component",
+  "https://emilkowal.ski/ui/building-a-drawer-component",
+  "https://github.com/emilkowalski/vaul",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Уведомление или окно смахивают пальцем, чтобы убрать. Уйдёт оно или вернётся, решают расстояние и скорость."
+en = "You swipe a notification or a panel away to close it. Distance and speed decide whether it leaves or comes back."
+
+[search]
+ru = ["смахнуть уведомление", "закрыть свайпом", "убрать пальцем в сторону", "смахивание карточки"]
+en = ["swipe notification away", "close with a swipe", "flick card off the screen"]
+
+[[parts]]
+name = "toast"
+side = "above"
+ru = "То, что смахивают. Пока палец не отпустили, оно едет вместе с ним."
+en = "The thing you swipe. It follows the finger until you let go."
+pro = { ru = "Захватите указатель через `setPointerCapture`: тогда жест не оборвётся, если палец съедет с уведомления.", en = "Capture the pointer with `setPointerCapture`, so the gesture survives when the finger slides off the toast." }
+
+[[parts]]
+name = "distance"
+side = "below"
+ru = "Сколько протащили. Полоса заполнилась: этого хватит, даже если вести медленно."
+en = "How far it was dragged. A full bar is enough, even if the move was slow."
+
+[[parts]]
+name = "velocity"
+side = "below"
+ru = "Как быстро вели. Полоса заполнилась: хватит и короткого рывка."
+en = "How fast it was dragged. A full bar means a short flick is enough."
+
+[[options]]
+name = "toast"
+ru = "В библиотеке Sonner порог 45 px или 0.11 px/ms. Автор подобрал числа на ощупь."
+en = "The Sonner library uses 45 px or 0.11 px/ms. Its author found the numbers by trial and error."
+
+[[options]]
+name = "drawer"
+ru = "В библиотеке Vaul порог 25% высоты панели или 0.4 px/ms."
+en = "The Vaul library uses 25% of the panel height or 0.4 px/ms."
+
+[[options]]
+name = "direction"
+ru = "Смахивают туда, откуда элемент появился: панель снизу уходит вниз."
+en = "Swipe toward the side it came from: a bottom panel leaves downward."
+
+[[options]]
+name = "touch-action"
+ru = "`pan-y` оставляет браузеру прокрутку страницы, а движение вбок отдаёт вашему жесту."
+en = "`pan-y` leaves page scrolling to the browser and gives sideways moves to your gesture."
+
+[[knobs]]
+id = "distance"
+ru = "Порог расстояния"
+en = "Distance threshold"
+unit = "px"
+value = 45
+min = 10
+max = 150
+step = 5
+
+[[knobs]]
+id = "velocity"
+ru = "Порог скорости"
+en = "Velocity threshold"
+unit = "px/ms"
+value = 0.11
+min = 0.05
+max = 1
+step = 0.01
+good = [0.11, 0.4]
+
+[tip]
+ru = "Проверяйте не только расстояние, но и скорость: короткий быстрый рывок тоже должен закрывать. Рядом оставьте кнопку «Закрыть»."
+en = "Check speed as well as distance: a short, quick flick should close it too. Keep a regular close button next to it."
+
+[[practice]]
+ru = "Ведите элемент за пальцем сразу, с первого пикселя, через `transform`."
+en = "Move the element with the finger from the very first pixel, using `transform`."
+
+[[practice]]
+ru = "На отпускании посчитайте скорость: путь разделите на время."
+en = "On release, work out the speed: distance divided by time."
+
+[[practice]]
+ru = "Закрывайте, если пройден хотя бы один порог. Иначе плавно верните элемент на место."
+en = "Dismiss if either threshold is passed. Otherwise ease the element back into place."
+
+[[practice]]
+ru = "Продолжайте уход с того места, где палец отпустил, и в ту же сторону."
+en = "Continue the exit from where the finger let go, in the same direction."
+
+[[practice]]
+ru = "Добавьте кнопку закрытия. Не все могут тянуть, и WCAG 2.5.7 требует способ без перетаскивания."
+en = "Add a close button. Not everyone can drag, and WCAG 2.5.7 asks for a way without dragging."
+
+[prompt]
+ru = "Добавь уведомлениям swipe to dismiss: едет за пальцем через transform, закрывается, если протащили {distance} px или скорость выше {velocity} px/ms, иначе плавно возвращается. Используй setPointerCapture и touch-action: pan-y. Оставь кнопку закрытия. При prefers-reduced-motion убирай сразу."
+en = "Add swipe to dismiss to the toasts: follow the finger with transform, dismiss after {distance} px or above {velocity} px/ms, otherwise ease back. Use setPointerCapture and touch-action: pan-y. Keep a close button. Under prefers-reduced-motion remove it at once."
+
+[[confused]]
+name = "swipe actions"
+ru = "Строка сдвигается и открывает кнопки, но сама остаётся в списке."
+en = "The row slides to show buttons but stays in the list."
+
+[[confused]]
+name = "drag and drop"
+ru = "Элемент переносят в другое место, а не убирают."
+en = "You move the item somewhere else instead of removing it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="lane"><div class="toast" data-is="toast">
+    <b class="text">[[Файл сохранён|File saved]]</b>
+    <button type="button" class="cross"><span class="hidden">[[Закрыть|Close]]</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  </div></div>
+  <p class="note" role="status">[[Смахните вправо|Swipe it right]]</p>
+  <div class="row">
+    <button type="button" class="btn ghost flick">[[Рывок|Flick]]</button>
+    <button type="button" class="btn ghost slow">[[Медленно|Slow]]</button>
+  </div>
+  <div class="gauges">
+    <div data-is="distance"><span class="bar"><i></i></span><span class="value"></span></div>
+    <div data-is="velocity"><span class="bar"><i></i></span><span class="value"></span></div>
+  </div>
+</div>
+'''
+css = '''
+.col { max-width: 340px; margin: 0 auto; text-align: center; }
+.lane { overflow: hidden; border-radius: 12px; background: rgb(255 255 255 / 0.18); }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 4px 4px 4px 16px; border-radius: 12px; background: #fff; color: var(--ink); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.toast:active { cursor: grabbing; }
+.cross { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; }
+.toast :focus-visible { outline-color: var(--visual); outline-offset: -4px; }
+svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.row { justify-content: center; }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+.bar { display: block; height: 10px; border-radius: 5px; overflow: hidden; background: rgb(255 255 255 / 0.3); }
+.bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+.bar i.full { background: var(--point); }
+.value { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+'''
+js = '''
+const lane = demo.querySelector(".lane");
+const toast = demo.querySelector(".toast");
+const note = demo.querySelector(".note");
+const [far, fast] = demo.querySelectorAll(".gauges > div");
+const NEWS = [["Файл сохранён", "File saved"], ["Письмо ушло", "Email sent"], ["Скопировано", "Copied"]];
+let set, x = 0, speed = 0, held = null, turn = 0, news = 0, gone = false;
+
+const move = (to) => {
+  x = to;
+  toast.style.translate = to + "px";
+};
+const meter = (gauge, value, limit, unit) => {
+  const fill = gauge.querySelector("i");
+  fill.style.scale = Math.min(1, value / limit) + " 1";
+  fill.classList.toggle("full", value >= limit);
+  gauge.querySelector(".value").textContent = value + " / " + limit + " " + unit;
+};
+const measure = (distance, time) => {
+  speed = time > 0 ? Math.round((distance / time) * 100) / 100 : 0;
+  meter(far, Math.round(distance), set.distance, "px");
+  meter(fast, speed, set.velocity, "px/ms");
+};
+const next = () => {
+  gone = false;
+  news = (news + 1) % NEWS.length;
+  kit.say(toast.querySelector(".text"), ...NEWS[news]);
+  move(0);
+  if (!kit.calm.matches) toast.animate({ opacity: [0, 1] }, 200);
+};
+// Останавливает всё, что ещё движется, и берёт уведомление там, где оно сейчас
+const grab = () => {
+  const at = parseFloat(getComputedStyle(toast).translate) || 0;
+  for (const running of toast.getAnimations()) running.cancel();
+  if (gone) next();
+  else move(at);
+  return ++turn;
+};
+const leave = async () => {
+  const mine = ++turn;
+  const from = x;
+  gone = true;
+  move(lane.clientWidth + 8);
+  if (!kit.calm.matches) toast.animate({ translate: [from + "px", x + "px"] }, { duration: 200, easing: "ease-out" });
+  await kit.wait(700);
+  if (mine === turn) next();
+};
+const release = (distance) => {
+  const byFar = distance >= set.distance;
+  if (byFar || speed >= set.velocity) {
+    if (byFar) kit.say(note, "Ушло: хватило расстояния", "Gone: far enough");
+    else kit.say(note, "Ушло: хватило скорости", "Gone: fast enough");
+    return leave();
+  }
+  kit.say(note, "Вернулось: мало и медленно", "Back: too short, too slow");
+  const from = x;
+  move(0);
+  if (!kit.calm.matches) toast.animate({ translate: [from + "px", "0px"] }, { duration: 250, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+};
+const play = (distance, time) => {
+  const mine = grab();
+  move(0);
+  if (kit.calm.matches) {
+    measure(distance, time);
+    return release(distance);
+  }
+  const begin = performance.now();
+  const step = (now) => {
+    if (mine !== turn) return;
+    const part = Math.min(1, Math.max(0, (now - begin) / time));
+    move(distance * part);
+    measure(distance * part, time * part);
+    if (part < 1) requestAnimationFrame(step);
+    else release(distance);
+  };
+  requestAnimationFrame(step);
+};
+
+toast.addEventListener("pointerdown", (event) => {
+  if (event.button || event.target.closest("button")) return;
+  grab();
+  toast.setPointerCapture(event.pointerId);
+  held = { from: event.clientX - x, start: x, time: event.timeStamp };
+});
+toast.addEventListener("pointermove", (event) => {
+  if (!held) return;
+  const to = event.clientX - held.from;
+  move(to < 0 ? to / 5 : to);
+  measure(Math.max(0, x), x > held.start ? event.timeStamp - held.time : 0);
+});
+toast.addEventListener("pointerup", (event) => {
+  if (!held) return;
+  measure(Math.max(0, x), x > held.start ? event.timeStamp - held.time : 0);
+  held = null;
+  release(x);
+});
+toast.addEventListener("pointercancel", () => {
+  held = null;
+  speed = 0;
+  release(0);
+});
+demo.querySelector(".cross").addEventListener("click", () => {
+  grab();
+  kit.say(note, "Закрыто кнопкой", "Closed with the button");
+  leave();
+});
+demo.querySelector(".flick").addEventListener("click", () => play(30, 110));
+demo.querySelector(".slow").addEventListener("click", () => play(35, 900));
+return (knobs) => {
+  set = knobs;
+  measure(0, 0);
+};
+'''

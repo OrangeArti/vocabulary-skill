@@ -9,7 +9,7 @@ ru = "Стиль «чем больше, тем лучше»: много цвет
 en = "The “more is more” style: many colors, patterns, typefaces and layers at once. The opposite of minimalism."
 
 [search]
-ru = ["всего много и ярко", "пёстрый дизайн с узорами", "куча шрифтов и цветов сразу", "противоположность минимализма"]
+ru = ["всего много и ярко", "пёстрый дизайн с узорами", "куча шрифтов и цветов сразу", "противоположность минимализма", "максимализм"]
 en = ["more is more", "lots of patterns and colors", "loud busy design"]
 
 [[parts]]
@@ -60,9 +60,33 @@ value = 8
 min = 3
 max = 8
 
+[tip]
+ru = "Шумным делайте фон, а не управление: формы и кнопки ставьте на ровные плашки и не анимируйте всё сразу."
+en = "Make the backdrop loud, not the controls: put forms and buttons on solid panels and don’t animate everything at once."
+
+[[practice]]
+ru = "Выберите 2–3 цвета, которые повторятся во всех слоях."
+en = "Choose 2–3 colors that repeat in every layer."
+
+[[practice]]
+ru = "Соберите узоры разного масштаба: крупный, средний, мелкий."
+en = "Mix patterns of different scale: large, medium, small."
+
+[[practice]]
+ru = "Оставьте одно спокойное место для текста и кнопки."
+en = "Leave one calm spot for text and the button."
+
+[[practice]]
+ru = "Уберите слой и посмотрите: если ничего не потерялось, он был лишним."
+en = "Remove a layer and look: if nothing is lost, it was not needed."
+
 [prompt]
 ru = "Сделай обложку фестиваля в стиле maximalism: {layers} слоёв внахлёст, pattern mix из полос, клетки и точек, три контрастных шрифта. Два цвета повтори во всех слоях, чтобы картинка держалась вместе. Дату и кнопку поставь на ровную плашку."
 en = "Make a festival cover in a maximalist style: {layers} overlapping layers, a pattern mix of stripes, checks and dots, three contrasting typefaces. Repeat two colors in every layer to hold it together. Put the date and the button on a plain block."
+
+[image]
+ru = "Натюрморт для обложки фестиваля: полосатая скатерть, клетчатые обои, пионы, попугай, стопка узорных тарелок, всё внахлёст и до самых краёв кадра. Пять насыщенных цветов, изумруд и малиновый повторяются по всей картинке, в центре одна ровная жёлтая плашка."
+en = "A still life for a festival cover: striped tablecloth, checked wallpaper, peonies, a parrot, a stack of patterned plates, all overlapping and filling the frame to its edges. Five saturated colors, emerald and crimson repeating across the picture, one flat yellow plaque in the center."
 
 [[confused]]
 name = "clutter"

@@ -1,0 +1,151 @@
+term = "Signature element"
+level = "base"
+kind = "heuristic"
+aliases = ["one memorable thing", "focal idea"]
+sources = [
+  "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+  "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics",
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+]
+
+[what]
+ru = "Одна смелая деталь, которая связана с темой и остаётся в памяти. Всё вокруг неё нарочно спокойное."
+en = "One bold detail that comes from the subject and stays in memory. Everything around it is quiet on purpose."
+
+[search]
+ru = ["как сделать дизайн запоминающимся", "одна яркая деталь на странице", "фишка дизайна", "слишком много эффектов", "дизайну не хватает изюминки", "чтобы сайт запомнился"]
+en = ["make a design memorable", "one bold thing on the page", "too many effects", "design lacks character"]
+
+[[parts]]
+name = "signature"
+side = "above"
+ru = "Смелая деталь. Здесь это номер: ради него человек и берёт талон."
+en = "The bold detail. Here it is the number: the very reason people take a ticket."
+pro = { ru = "Берите деталь из самого дела: номер у очереди, срез у сыра, шкала у прибора.", en = "Take it from the subject itself: the number of a queue, the cut of a cheese, the scale of an instrument." }
+
+[[parts]]
+name = "surroundings"
+side = "below"
+ru = "Спокойное окружение: один шрифт, один цвет, без эффектов."
+en = "Quiet surroundings: one typeface, one color, no effects."
+
+[[options]]
+name = "by size"
+ru = "Огромные цифра, слово или предмет рядом с мелким текстом."
+en = "A huge figure, word or object next to small text."
+
+[[options]]
+name = "by shape"
+ru = "Необычный контур: билет, ярлык, вырез, наклон."
+en = "An unusual outline: a ticket, a label, a cut-out, a slant."
+
+[[options]]
+name = "by motion"
+ru = "Одно движение со смыслом: стрелка прибора, поворот страницы."
+en = "One meaningful movement: a gauge needle, a page turn."
+
+[[options]]
+name = "opinion, not law"
+ru = "Это совет практиков, его пишут в руководствах Anthropic и OpenAI. Измерений за ним нет."
+en = "This is practitioners' advice found in guides by Anthropic and OpenAI. No measurement stands behind it."
+
+[[knobs]]
+id = "scale"
+ru = "Номер крупнее текста"
+en = "Number vs text size"
+unit = "×"
+value = 8
+min = 1
+max = 8
+step = 0.5
+
+[[knobs]]
+id = "decor"
+ru = "Украшений вокруг"
+en = "Decorations around"
+value = 0
+min = 0
+max = 5
+
+[tip]
+ru = "Сделайте главное хотя бы в 3 раза крупнее текста, а перед сдачей уберите одно украшение."
+en = "Make the main thing at least 3 times larger than the text, and remove one decoration before you ship."
+
+[[practice]]
+ru = "Спросите, ради чего человек пришёл, и назовите это одним словом."
+en = "Ask what the person came for and name it in one word."
+
+[[practice]]
+ru = "Усильте только это: размером, формой или движением."
+en = "Boost only that: with size, shape or movement."
+
+[[practice]]
+ru = "Остальному оставьте один шрифт, один цвет и пустое место."
+en = "Leave the rest one typeface, one color and empty space."
+
+[[practice]]
+ru = "Прищурьтесь: видно должно быть одно пятно, а не пять."
+en = "Squint: you should see one spot, not five."
+
+[prompt]
+ru = "Сделай экран талона электронной очереди. Запоминаться должен только номер: он в {scale} раз крупнее обычного текста, чёрный на белом. Украшений вокруг: {decor}. Окно и время ожидания дай обычным текстом, без градиентов, свечения и плашек. Контраст текста не ниже 4.5:1."
+en = "Build a queue ticket screen. Only the number should be memorable: {scale} times larger than the body text, black on white. Decorations around it: {decor}. Show the window and the waiting time as plain text, with no gradients, glow or badges. Text contrast of at least 4.5:1."
+
+[image]
+ru = "Бумажный талон очереди на гладком сером столе, вид строго сверху. На белой термобумаге одна огромная чёрная цифра почти во весь талон, под ней две мелкие строки. Рваный нижний край, мягкая короткая тень, много пустого места вокруг."
+en = "A paper queue ticket on a smooth gray table, seen straight from above. One huge black number fills almost the whole white thermal paper, with two small lines under it. Torn lower edge, soft short shadow, plenty of empty space around."
+
+[[confused]]
+name = "visual hierarchy"
+ru = "Порядок всех элементов по важности. Здесь речь об одном, самом смелом."
+en = "The order of all elements by importance. This is about the single boldest one."
+
+[[confused]]
+name = "hero"
+ru = "Первый экран страницы. Смелая деталь часто живёт в нём, но может быть и кнопкой, и иллюстрацией."
+en = "The first section of a page. The bold detail often lives there, but it can be a button or a drawing."
+
+[[confused]]
+name = "maximalism"
+ru = "Там громко всё сразу, и это стиль. Здесь громко одно."
+en = "There everything is loud at once, and that is the style. Here only one thing is."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="desk">
+  <div class="slip" data-decor="0">
+    <span class="sash" aria-hidden="true">[[Удобно!|Easy!]]</span>
+    <p class="place">[[Паспортный стол|Passport office]]</p>
+    <p class="number"><span data-is="signature">47</span></p>
+    <p class="calm"><b data-is="surroundings">[[Окно 3|Window 3]]</b><span data-is="surroundings">[[ждать 6 минут|6 min wait]]</span></p>
+    <svg class="stars" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 4q2 15 16 16-14 1-16 16-1-15-16-16 15-1 16-16zM46 34q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10z"/></svg>
+  </div>
+</div>
+<p class="verdict" role="status"></p>
+'''
+css = '''
+.slip { position: relative; display: grid; grid-template-rows: auto 1fr auto; height: 212px; padding: 12px 16px 22px; background: #fff; color: #111; font-size: 1rem; line-height: 1.25; mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 50% 100% / 12px 6px repeat-x; }
+.desk, .verdict { max-width: 300px; margin: 0 auto; }
+.desk { filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.25)); }
+.place { max-width: 6.2em; }
+.number { display: grid; place-items: center; }
+.number span { display: block; font-size: calc(var(--scale, 8) * 1rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.calm { display: flex; justify-content: space-between; }
+.sash, .stars { display: none; }
+.slip:is([data-decor="1"], [data-decor="2"], [data-decor="3"], [data-decor="4"], [data-decor="5"]) { background: linear-gradient(135deg, #ddd6fe, #fbcfe8 55%, #bae6fd); }
+.slip:is([data-decor="2"], [data-decor="3"], [data-decor="4"], [data-decor="5"]) .number span { text-shadow: 0 0 12px #fff, 0 0 22px #f0f; }
+.slip:is([data-decor="3"], [data-decor="4"], [data-decor="5"]) .sash { position: absolute; right: 10px; top: 38px; display: block; padding: 3px 10px; border-radius: 99px; background: #6d28d9; color: #fff; font-size: 0.8125rem; font-weight: 700; rotate: 10deg; }
+.slip:is([data-decor="4"], [data-decor="5"]) .stars { position: absolute; left: 8px; top: 104px; display: block; width: 52px; fill: #db2777; }
+.slip[data-decor="5"] .calm { padding: 6px 10px; border: 2px solid #6d28d9; border-radius: 12px; background: #fff; box-shadow: 0 0 14px #a78bfa; }
+.verdict { min-height: 2.6em; margin-top: 12px; padding-left: 68px; font-weight: 600; line-height: 1.3; }
+'''
+js = '''
+const slip = demo.querySelector(".slip"), verdict = demo.querySelector(".verdict");
+return ({ scale, decor }) => {
+  slip.style.setProperty("--scale", scale);
+  slip.dataset.decor = decor;
+  const big = scale >= 3, quiet = decor < 2;
+  kit.say(verdict, ...(big && quiet ? ["Запомнится одно: номер", "You will remember the number"] : big ? ["Номер спорит с украшениями", "The number fights the decorations"] : quiet ? ["Спокойно, но запомнить нечего", "Calm, but nothing to remember"] : ["Ярко везде, запомнить нечего", "Bright everywhere, nothing to remember"]));
+};
+'''

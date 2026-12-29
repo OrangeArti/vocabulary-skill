@@ -1,0 +1,163 @@
+term = "Pushable button"
+level = "base"
+kind = "trend"
+aliases = ["3D button", "raised button", "chunky button"]
+sources = [
+  "https://www.joshwcomeau.com/animation/3d-button/",
+]
+
+[what]
+ru = "Кнопка с видимой толщиной: снизу торчит тёмный край. При нажатии она проседает, как настоящая клавиша."
+en = "A button with visible thickness: a dark edge sticks out below. When pressed it sinks, like a real key."
+
+[search]
+ru = ["объёмная кнопка", "кнопка которая вдавливается", "кнопка как настоящая", "толстая кнопка с тёмным низом"]
+en = ["3D button that sinks", "button with thick bottom edge", "button that looks real"]
+
+[[parts]]
+name = "front"
+side = "above"
+ru = "Лицевая сторона с надписью. Двигается только она."
+en = "The face with the label. Only this part moves."
+pro = { ru = "Сдвигайте её через `transform`, а не `margin`: соседи не прыгают.", en = "Move it with `transform`, not `margin`, so nothing around it jumps." }
+
+[[parts]]
+name = "edge"
+side = "below"
+ru = "Тёмный бок. Он стоит на месте, его видно, пока лицевая сторона приподнята."
+en = "The dark side. It stays put and shows while the face is raised."
+pro = { ru = "Возьмите цвет лицевой стороны, только темнее. Серый край выглядит как грязь.", en = "Use the same color as the face, only darker. A gray edge looks like dirt." }
+
+[[parts]]
+name = "shadow"
+side = "below"
+ru = "Мягкая тень на поверхности. При нажатии она поджимается к кнопке."
+en = "The soft shadow on the surface. It pulls in when the button is pressed."
+
+[[options]]
+name = "rest"
+ru = "Лицевая сторона поднята на толщину края, например на 4 px."
+en = "The face is raised by the edge thickness, for example 4 px."
+
+[[options]]
+name = "hover"
+ru = "Чуть выше: 6 px вместо 4. Кнопка будто тянется навстречу."
+en = "A bit higher: 6 px instead of 4. The button seems to reach out."
+
+[[options]]
+name = "pressed"
+ru = "Остаётся 2 px. Если убрать край совсем, кнопка провалится в страницу."
+en = "2 px remain. If the edge disappears completely, the button falls into the page."
+
+[[options]]
+name = "best for"
+ru = "Игры, обучение, детские сервисы, одно главное действие на странице."
+en = "Games, learning, products for children, one main action on a page."
+
+[[knobs]]
+id = "edge"
+ru = "Толщина края"
+en = "Edge thickness"
+unit = "px"
+value = 8
+min = 0
+max = 14
+
+[[knobs]]
+id = "back"
+ru = "Возврат"
+en = "Return"
+unit = "ms"
+value = 600
+min = 0
+max = 1200
+step = 50
+
+[tip]
+ru = "Вниз быстро, обратно медленно: нажатие около 34 ms, возврат 600 ms. При одинаковой скорости кнопка кажется резиновой."
+en = "Down fast, back slow: about 34 ms to press, 600 ms to return. With equal speeds the button feels like rubber."
+
+[[practice]]
+ru = "Соберите кнопку из трёх слоёв: тень, край, лицевая сторона. Нажимается вся кнопка, двигается только верхний слой."
+en = "Build the button from three layers: shadow, edge, face. The whole button is clickable, only the face moves."
+
+[[practice]]
+ru = "Поднимите лицевую сторону на 4 px, при наведении на 6 px, при нажатии оставьте 2 px."
+en = "Raise the face by 4 px, by 6 px on hover, and leave 2 px when pressed."
+
+[[practice]]
+ru = "Задайте нажатию 34 ms, наведению 250 ms, возврату 600 ms."
+en = "Give the press 34 ms, the hover 250 ms and the return 600 ms."
+
+[[practice]]
+ru = "Проверьте Tab и пробел: кольцо фокуса видно, кнопка проседает и с клавиатуры."
+en = "Test Tab and Space: the focus ring is visible and the button sinks from the keyboard too."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите плавность, но оставьте сам сдвиг."
+en = "Under `prefers-reduced-motion` drop the easing but keep the shift itself."
+
+[prompt]
+ru = "Сделай главную кнопку объёмной (pushable button): три слоя, тень, тёмный край и лицевая сторона, край {edge} px. При наведении она поднимается в полтора раза выше, при нажатии опускается до половины за 34 ms, обратно идёт {back} ms. Двигай через transform. Остальные кнопки оставь плоскими."
+en = "Make the main button a pushable 3D button: three layers, shadow, dark edge and face, with a {edge} px edge. On hover the face rises half as high again, on press it drops to half in 34 ms and returns in {back} ms. Move it with transform. Keep the other buttons flat."
+
+[[confused]]
+name = "neubrutalism"
+ru = "Там тень плоская, сдвинута вбок и обведена чёрным. Здесь виден бок самой кнопки."
+en = "There the shadow is flat, shifted sideways and outlined in black. Here you see the side of the button itself."
+
+[[confused]]
+name = "press scale"
+ru = "Кнопка целиком сжимается на пару процентов, без толщины."
+en = "The whole button shrinks by a few percent, with no thickness."
+
+[[confused]]
+name = "glossy button"
+ru = "Объём там от блика, а не от края."
+en = "There the volume comes from shine, not from an edge."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="night">
+  <svg class="tower" viewBox="0 0 90 150" aria-hidden="true">
+    <g class="beam"><path d="M46 37 90 14v46zM42 37 0 18v38z"/></g>
+    <path class="rock" d="M0 150v-9q14-12 28-9 18-8 34 0 16-2 28 10v8z"/>
+    <path class="wall" d="M33 50h22l8 84H25z"/>
+    <path class="band" d="M31.500 66h25l1.700 17H29.900zM28.300 100h31.400l1.600 17H26.700z"/>
+    <path class="iron" d="M27 45h34v6H27zM32 24q12-16 24 0z"/><path class="lamp" d="M34 24h20v21H34z"/><path class="iron" d="M43 24h2v21h-2zM43 8h2v8h-2z"/>
+  </svg>
+  <button type="button" class="push" aria-pressed="false"><span class="cast" data-is="shadow"></span><span class="edge" data-is="edge"></span><span class="front" data-is="front">[[Зажечь|Light up]]</span></button>
+</div>
+'''
+css = '''
+.night { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 20px 0 12px; border-radius: 16px; background: linear-gradient(#12233f, #1f4a66 78%, #0d2f47 78%); overflow: hidden; }
+.tower { display: block; width: 100%; }
+.rock { fill: #0a1626; }
+.wall { fill: #f4efe4; }
+.band { fill: #c8372d; }
+.iron { fill: #0a1626; }
+.lamp { fill: #47607a; transition: fill 0.2s; }
+.beam { fill: #ffe9a3; opacity: 0; transition: opacity 0.3s; }
+.lit .lamp { fill: #fff3c4; }
+.lit .beam { opacity: 0.75; }
+.push { position: relative; justify-self: center; width: 100%; max-width: 260px; padding: 0; border: 0; border-radius: 14px; background: none; outline-offset: 6px; -webkit-tap-highlight-color: transparent; user-select: none; }
+.cast, .edge { position: absolute; inset: 0; border-radius: 14px; }
+.cast { background: rgb(0 0 0 / 0.55); filter: blur(4px); translate: 0 calc(var(--edge) * 0.5 + 2px); }
+.edge { background: linear-gradient(90deg, #7a3a00, #b65f00 8%, #b65f00 92%, #7a3a00); }
+.front { position: relative; display: block; padding: 16px 8px; border-radius: 14px; background: #ffb52e; color: #2b1600; font-size: 1.25rem; font-weight: 800; line-height: 1.2; translate: 0 calc(var(--edge) * -1); }
+.cast, .front { transition: translate var(--back) cubic-bezier(0.3, 0.7, 0.4, 1); }
+.push:hover .front { translate: 0 calc(var(--edge) * -1.5); transition: translate 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5); }
+.push:active .front { translate: 0 calc(var(--edge) * -0.5); transition: translate 34ms; }
+.push:active .cast { translate: 0 1px; transition: translate 34ms; }
+@media (prefers-reduced-motion: reduce) { .night *, .push:hover .front, .push:active * { transition: none; } }
+'''
+js = '''
+const night = demo.querySelector(".night"), push = demo.querySelector(".push"), front = demo.querySelector(".front");
+push.addEventListener("click", () => {
+  const lit = night.classList.toggle("lit");
+  push.ariaPressed = lit;
+  kit.say(front, ...(lit ? ["Погасить", "Put out"] : ["Зажечь", "Light up"]));
+});
+return (knobs) => { night.style.setProperty("--edge", knobs.edge + "px"); night.style.setProperty("--back", knobs.back + "ms"); };
+'''

@@ -53,6 +53,10 @@ value = 10
 min = 2
 max = 40
 
+[tip]
+ru = "Сделайте так, чтобы ошибка не вернулась молча: например, в Rails `strict_loading` запрещает ленивую подгрузку и сразу выдаёт ошибку."
+en = "Stop it from creeping back: in Rails, for example, `strict_loading` forbids lazy loading and raises an error right away."
+
 [prompt]
 ru = "Список из {n} заказов загружает клиента отдельным запросом для каждой строки. Убери N+1 через eager loading и добавь тест, который проверяет, что запросов не больше 2 и их число не растёт вместе со списком."
 en = "A list of {n} orders loads the customer with a separate query for each row. Remove the N+1 with eager loading and add a test that there are at most 2 queries and the number does not grow with the list."

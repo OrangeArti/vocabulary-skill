@@ -2,7 +2,11 @@ term = "Similarity"
 level = "base"
 kind = "heuristic"
 aliases = ["law of similarity", "similarity principle"]
-sources = ["https://www.nngroup.com/articles/gestalt-similarity/", "https://lawsofux.com/law-of-similarity/"]
+sources = [
+  "https://www.nngroup.com/articles/gestalt-similarity/",
+  "https://lawsofux.com/law-of-similarity/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+]
 
 [what]
 ru = "Похожее кажется связанным. Одинаковый цвет, форма или размер говорят: у этих элементов одна роль."
@@ -48,6 +52,10 @@ id = "by"
 ru = "Признак"
 en = "Trait"
 choices = ["color", "shape", "size"]
+
+[tip]
+ru = "Не различайте группы одним цветом: добавьте значок, подпись или форму."
+en = "Don’t tell groups apart by color alone: add an icon, a label or a shape."
 
 [prompt]
 ru = "Сделай элементы с одной ролью одинаковыми на вид. Вторую группу отличи одним признаком: {by}. Расстояния между элементами оставь равными."

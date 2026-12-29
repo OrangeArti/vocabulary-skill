@@ -5,6 +5,7 @@ aliases = ["distributed trace", "tracing"]
 sources = [
   "https://opentelemetry.io/docs/concepts/signals/traces/",
   "https://www.w3.org/TR/trace-context/",
+  "https://opentelemetry.io/docs/concepts/sampling/",
 ]
 
 [what]
@@ -65,6 +66,10 @@ value = 500
 min = 20
 max = 900
 step = 20
+
+[tip]
+ru = "Если храните не всё, оставляйте в первую очередь traces с ошибками и медленные, а обычные берите выборочно (tail sampling)."
+en = "If you can’t keep everything, keep traces with errors and slow ones first and only sample the normal ones (tail sampling)."
 
 [prompt]
 ru = "Подключи трассировку через OpenTelemetry: от входящего запроса до базы и внешних сервисов. Передавай trace ID между сервисами в заголовке `traceparent`. Найди запросы, где база отвечает дольше {db} ms, и покажи их самые медленные spans."

@@ -70,6 +70,10 @@ value = 255
 min = 0
 max = 359
 
+[tip]
+ru = "Углы на круге дают только оттенки. Яркость и насыщенность потом подгоните сами, а цвета проверьте на настоящем экране, не на кружках."
+en = "The wheel angles only give hues. Tune lightness and chroma yourself afterwards, and judge the colors on a real screen, not as swatches."
+
 [prompt]
 ru = "Подбери палитру по схеме {scheme} от оттенка {hue}° в OKLCH. Один цвет главный, остальные для мелких деталей. Проверь контраст текста отдельно."
 en = "Build a palette with a {scheme} scheme from hue {hue}° in OKLCH. One color leads, the others are for small details. Check text contrast separately."

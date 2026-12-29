@@ -1,0 +1,182 @@
+term = "Payment checkout"
+level = "base"
+kind = "standard"
+aliases = ["hosted checkout", "payment gateway"]
+sources = [
+  "https://docs.stripe.com/payments/checkout",
+  "https://docs.stripe.com/checkout/fulfillment",
+]
+
+[what]
+ru = "Оплата через готовый сервис: он сам принимает данные карты и сообщает вашему серверу, прошли ли деньги."
+en = "Payment through a ready-made service: it takes the card details and tells your server whether the money went through."
+
+[search]
+ru = ["принимать оплату на сайте", "подключить оплату картой", "деньги списались, а заказа нет", "страница оплаты"]
+en = ["accept payments on my site", "take card payments", "customer paid but got no order", "Stripe checkout"]
+
+[[parts]]
+name = "payment page"
+side = "above"
+ru = "Страница или форма платёжного сервиса. Номер карты вводят в ней, а не на вашем сайте."
+en = "A page or a form of the payment provider. The card number is typed there, not into your site."
+
+[[parts]]
+name = "webhook"
+side = "below"
+ru = "Сообщение от сервиса вашему серверу: «оплачено». Приходит, даже если покупатель закрыл вкладку."
+en = "A message from the provider to your server: “paid”. It arrives even if the buyer closed the tab."
+pro = { ru = "Сообщение может прийти дважды. Запоминайте id платежа и выдавайте заказ один раз.", en = "The message can arrive twice. Remember the payment id and hand over the order only once." }
+
+[[parts]]
+name = "order"
+side = "below"
+ru = "Заказ в вашей базе. Выдавать его пора, когда об оплате сообщил сервис."
+en = "The order in your database. Hand it over once the provider has confirmed the payment."
+
+[[options]]
+name = "hosted page"
+ru = "Покупателя отправляют на страницу сервиса и возвращают обратно. Меньше всего своей работы."
+en = "The buyer goes to the provider’s page and comes back. The least work on your side."
+
+[[options]]
+name = "embedded form"
+ru = "Готовая форма сервиса внутри вашей страницы."
+en = "The provider’s ready-made form inside your own page."
+
+[[options]]
+name = "elements"
+ru = "Отдельные поля от сервиса, а внешний вид собираете вы. Больше свободы и больше работы."
+en = "Separate fields from the provider while you build the look. More freedom and more work."
+
+[[options]]
+name = "test mode"
+ru = "Режим для проверки с ненастоящими картами. Деньги не списываются."
+en = "A mode for trying things out with fake cards. No money moves."
+
+[tip]
+ru = "Выдавайте заказ по webhook, а не по странице «Спасибо»: до неё покупатель может не дойти."
+en = "Hand over the order when the webhook arrives, not on the “Thank you” page: the buyer may never reach it."
+
+[[practice]]
+ru = "Начните с готовой страницы оплаты. Свою форму делайте, только если она правда нужна."
+en = "Start with the provider’s ready-made page. Build your own form only if you really need one."
+
+[[practice]]
+ru = "Создайте заказ до оплаты со статусом «ждёт оплаты»."
+en = "Create the order before payment with the status “awaiting payment”."
+
+[[practice]]
+ru = "Примите webhook, проверьте его подпись и отметьте заказ оплаченным."
+en = "Receive the webhook, verify its signature and mark the order as paid."
+
+[[practice]]
+ru = "Выдавайте один раз, даже если одно и то же сообщение пришло дважды."
+en = "Hand over once, even if the same message arrives twice."
+
+[[practice]]
+ru = "Проверьте в тестовом режиме: оплата, отказ карты, закрытая вкладка, повторный webhook."
+en = "Try it in test mode: a payment, a declined card, a closed tab, a repeated webhook."
+
+[prompt]
+ru = "Подключи оплату через готовую страницу платёжного сервиса. Создай заказ со статусом pending до оплаты, а выдавай его только по webhook с проверенной подписью. Повторный webhook не должен выдать заказ второй раз. Данные карты через наш сервер не проводи. Проверь в тестовом режиме случай, когда покупатель закрыл вкладку сразу после оплаты."
+en = "Add payments with the provider’s hosted checkout page. Create the order as pending before payment and fulfill it only on a webhook with a verified signature. A repeated webhook must not fulfill the order twice. Do not pass card data through our server. In test mode, try the case where the buyer closes the tab right after paying."
+
+[[confused]]
+name = "cart"
+ru = "Список выбранных товаров. Оплата начинается после неё."
+en = "The list of chosen goods. Checkout starts after it."
+
+[[confused]]
+name = "webhook"
+ru = "Способ сообщать о любом событии. В оплате он приносит новость, что деньги пришли."
+en = "A way to report any event. In a checkout it brings the news that the money has arrived."
+
+[[confused]]
+name = "subscription"
+ru = "Повторные списания по расписанию. Checkout может быть первым шагом к ней."
+en = "Repeated charges on a schedule. A checkout can be its first step."
+
+[demo]
+html = '''
+<div class="till" data-is="payment page">
+  <div class="url"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v8H3z"/><path class="arc" d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>pay.example</div>
+  <div class="body">
+    <svg class="jar" viewBox="0 0 40 48" aria-hidden="true"><path fill="#8a4b12" d="M7 2h26v8H7z"/><path fill="#f2a516" d="M5 12h30q3 3 3 8v20q0 6-6 6H8q-6 0-6-6V20q0-5 3-8z"/><path fill="#fff6dc" d="M8 22h24v14H8z"/><path fill="#8a4b12" d="M20 24l5 3v5l-5 3-5-3v-5z"/></svg>
+    <p><b>[[Мёд, 24 €|Honey, €24]]</b><span class="digits">•••• 4242</span></p>
+    <button type="button" class="pay">[[Оплатить|Pay]]</button>
+    <p class="gone" hidden></p>
+  </div>
+</div>
+<div class="ways">
+  <label><input type="checkbox" class="close" checked> [[Закрыть вкладку|Close the tab]]</label>
+  <label><input type="checkbox" class="hook" checked> [[Слушать webhook|Listen to webhook]]</label>
+</div>
+<div class="path">
+  <div class="node bank">[[Сервис|Provider]]</div>
+  <i class="wire" data-is="webhook"></i>
+  <div class="node server" data-is="order"><small>[[Ваш заказ|Your order]]</small><b class="status" role="status">[[ждёт|waiting]]</b></div>
+</div>
+'''
+css = '''
+.till { overflow: hidden; border-radius: 10px; background: #fff; color: #2c1a05; }
+.url { display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: #2c1a05; color: #fff; font-size: 0.875rem; }
+.url svg { width: 14px; fill: #fff; }
+.arc { fill: none; stroke: #fff; stroke-width: 2px; }
+.body { display: flex; align-items: center; gap: 8px; min-height: 72px; padding: 8px 10px; }
+.jar { flex: none; width: 30px; }
+.body p { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+.digits { font-variant-numeric: tabular-nums; }
+.pay { min-height: 40px; padding: 0 9px; font-size: 0.9375rem; border: 0; border-radius: 8px; background: #0a5a46; color: #fff; font-weight: 700; }
+.closed { background: none; color: #fff; outline: 2px dashed #fff; outline-offset: -2px; }
+.closed .url { visibility: hidden; }
+.closed .pay { background: #fff; color: var(--ink); }
+.closed .jar, .closed .digits { display: none; }
+.ways { display: grid; gap: 2px; margin: 8px 0; }
+.ways label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 600; }
+.ways input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #ffd23f; }
+.path { display: grid; grid-template-columns: 78px 1fr minmax(96px, auto); align-items: center; }
+.path .node { min-width: 0; min-height: 60px; padding: 8px 4px; }
+.bank { display: grid; place-items: center; font-size: 0.875rem; }
+.wire { height: 14px; background: linear-gradient(90deg, #fff 60%, #0000 0) 0 50% / 10px 3px repeat-x; }
+.off .wire { opacity: 0.35; }
+.server { display: grid; align-content: center; }
+.server small { font-size: 0.8125rem; font-weight: 400; }
+.server.ok { background: #ffd23f; }
+.server.lost { background: #ffcabf; }
+'''
+js = '''
+const till = demo.querySelector(".till"), pay = demo.querySelector(".pay"), close = demo.querySelector(".close"), hook = demo.querySelector(".hook");
+const bank = demo.querySelector(".bank"), server = demo.querySelector(".server"), status = demo.querySelector(".status"), card = demo.querySelector(".digits"), name = demo.querySelector(".body b");
+let stage = "new";
+const mark = (look, ...text) => { server.classList.remove("ok", "lost"); if (look) server.classList.add(look); kit.say(status, ...text); };
+function reset() {
+  stage = "new";
+  till.classList.remove("closed");
+  kit.say(name, "Мёд, 24 €", "Honey, €24");
+  card.textContent = "•••• 4242";
+  kit.say(pay, "Оплатить", "Pay");
+  mark("", "ждёт", "waiting");
+}
+for (const box of [close, hook]) box.addEventListener("change", () => { demo.querySelector(".path").classList.toggle("off", !hook.checked); reset(); });
+kit.run(pay, async () => {
+  if (stage === "lost") return reset();
+  if (stage === "paid") {
+    await kit.send(bank, server, "paid ×2");
+    if (stage === "paid") mark("ok", "уже выдан", "already sent");
+    stage = "again";
+    return;
+  }
+  if (stage === "again") return reset();
+  const shut = close.checked, heard = hook.checked;
+  if (shut) { till.classList.add("closed"); kit.say(name, "Вкладку закрыли", "Tab closed"); } else { kit.say(name, "Спасибо!", "Thank you!"); kit.say(card, "Деньги списаны", "You have paid"); }
+  if (heard) await kit.send(bank, server, "paid");
+  else if (!shut) await kit.send(till, server, "спасибо", "thank you");
+  else await kit.wait(600);
+  if (shut !== close.checked || heard !== hook.checked) return;
+  const lost = shut && !heard;
+  mark(lost ? "lost" : "ok", ...(lost ? ["потерян", "lost"] : ["выдан", "sent"]));
+  stage = heard ? "paid" : "lost";
+  kit.say(pay, ...(heard ? ["Ещё webhook", "Webhook again"] : ["Заново", "Reset"]));
+});
+'''

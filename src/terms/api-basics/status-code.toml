@@ -5,6 +5,7 @@ aliases = ["HTTP status code", "response code"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
   "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "https://www.rfc-editor.org/rfc/rfc9457.html",
 ]
 
 [what]
@@ -60,6 +61,10 @@ en = "Too many requests. Wait and try again."
 name = "500, 503"
 ru = "На сервере сломался код. Сервер временно не может ответить."
 en = "The code on the server broke. The server cannot answer for now."
+
+[tip]
+ru = "Кроме числа, дайте в теле ошибки понятную причину и поле, которое надо исправить. Внутренности сервера в ответ не кладите."
+en = "Besides the number, put a clear reason and the field to fix in the error body. Keep server internals out of the response."
 
 [prompt]
 ru = "Возвращай из API точные status code: 201 при создании, 401 без входа, 403 без прав, 404 если записи нет, 422 при неверных данных. Не отвечай 200 с текстом ошибки внутри."

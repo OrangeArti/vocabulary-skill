@@ -63,6 +63,10 @@ min = 0
 max = 0.05
 step = 0.005
 
+[tip]
+ru = "Возьмите один оттенок серого на весь проект. Тёплые и холодные серые рядом выглядят как ошибка."
+en = "Pick one gray hue for the whole project. Warm and cool grays side by side look like a mistake."
+
 [prompt]
 ru = "Замени чистые серые на tinted neutrals: оттенок {hue}, chroma {tint} в OKLCH, яркость ступеней не меняй. Это касается фона, рамок и текста. Контраст текста проверь заново."
 en = "Replace pure grays with tinted neutrals: hue {hue}, chroma {tint} in OKLCH, keep the lightness of each step. This covers backgrounds, borders and text. Check text contrast again."

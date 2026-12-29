@@ -1,0 +1,224 @@
+term = "Cyberpunk"
+level = "base"
+kind = "trend"
+aliases = ["high tech, low life"]
+sources = [
+  "https://en.wikipedia.org/wiki/Cyberpunk",
+]
+
+[what]
+ru = "Будущее, где техника ушла вперёд, а жизнь развалилась: тесный ночной город, вывески, протезы, всё чинено и перечинено."
+en = "A future where technology raced ahead and life fell apart: a cramped night city, signs, prosthetics, everything patched twice."
+
+[search]
+ru = ["город будущего ночью с вывесками", "грязное будущее с роботами", "протезы и провода", "мрачная фантастика про хакеров", "киберпанк"]
+en = ["dark future city at night", "gritty sci-fi street", "hackers and implants look", "neon noir city", "neon future city like Blade Runner"]
+
+[[parts]]
+name = "dense city"
+side = "above"
+ru = "Дом-муравейник: окна, кондиционеры и бельё без единого пустого места."
+en = "A human anthill: windows, air conditioners and laundry with no gap left."
+
+[[parts]]
+name = "new tech"
+side = "above"
+ru = "Экраны, антенны, дроны. Техники много, и она ничья."
+en = "Screens, antennas, drones. There is a lot of it and nobody owns it."
+
+[[parts]]
+name = "low life"
+side = "below"
+ru = "Провода, ржавчина, заплаты. Без этой половины получится реклама гаджетов."
+en = "Cables, rust, patches. Without this half you get a gadget ad."
+pro = { ru = "Покажите ремонт: изолента, чужая деталь, самодельная вывеска. Одна такая мелочь говорит больше десяти неоновых ламп.", en = "Show repairs: tape, a part from something else, a homemade sign. One such detail says more than ten neon tubes." }
+
+[[parts]]
+name = "human scale"
+side = "below"
+ru = "Маленькая лавка с тёплым светом: видно, кто тут живёт."
+en = "A small stall with warm light: you see who lives here."
+
+[[options]]
+name = "high tech"
+ru = "Импланты, искусственный интеллект, экраны. Одно это даёт чистую фантастику."
+en = "Implants, artificial intelligence, screens. Alone it gives clean science fiction."
+
+[[options]]
+name = "low life"
+ru = "Бедность, теснота, преступность. Одно это даёт просто трущобы."
+en = "Poverty, crowding, crime. Alone it gives just a slum."
+
+[[options]]
+name = "light"
+ru = "Много мелких источников вместо одного большого: лампы, окна, вывески."
+en = "Many small sources instead of one large: lamps, windows, signs."
+
+[[options]]
+name = "best for"
+ru = "Игры, обложки, кино, события про технологии. Для банка и медицины звучит как угроза."
+en = "Games, covers, film, tech events. For a bank or a clinic it sounds like a threat."
+
+[[knobs]]
+id = "tech"
+ru = "Техника"
+en = "Technology"
+unit = "%"
+value = 80
+min = 0
+max = 100
+
+[[knobs]]
+id = "decay"
+ru = "Упадок"
+en = "Decay"
+unit = "%"
+value = 75
+min = 0
+max = 100
+
+[tip]
+ru = "Покажите обе половины: технику и нищету. Вместо розово-синего неона возьмите жёлтую лампу, свой город и вывески с настоящими словами."
+en = "Show both halves: technology and poverty. Swap pink and blue neon for a yellow lamp, your own city and signs with real words."
+
+[[practice]]
+ru = "Выберите узнаваемое место: двор, рынок, переход у вашей станции."
+en = "Pick a place you know: a courtyard, a market, the underpass at your station."
+
+[[practice]]
+ru = "Добавьте одну технологию, которой пользуются бедные люди: протез, дрон, взломанный экран."
+en = "Add one technology used by poor people: a prosthesis, a drone, a hacked screen."
+
+[[practice]]
+ru = "Состарьте всё вокруг: заплаты, провода, ржавчина под кондиционерами."
+en = "Age everything around it: patches, cables, rust under the air conditioners."
+
+[[practice]]
+ru = "Осветите сцену множеством мелких ламп, а главное место сделайте самым тёплым."
+en = "Light the scene with many small lamps and make the main spot the warmest."
+
+[[practice]]
+ru = "Проверьте вывески: каждое слово должно читаться и что-то значить."
+en = "Check the signs: every word must be readable and mean something."
+
+[prompt]
+ru = "Сделай страницу игры в стиле cyberpunk: на первом экране ночной дом-муравейник, техники {tech}%, упадка {decay}%. Фон тёмный серо-зелёный, акцент один, цвет натриевой лампы. Рамки и вывески неровные, с заплатами. Текст крупный и чистый, без помех, контраст 4.5:1."
+en = "Make a game page in a cyberpunk style: the hero shows a crowded apartment block at night, technology {tech}%, decay {decay}%. Dark gray-green background, one accent, the color of a sodium lamp. Frames and signs uneven and patched. Text large and clean, with no noise effects, 4.5:1 contrast."
+
+[image]
+ru = "Узкая улица под многоэтажным домом-муравейником, старые кондиционеры, пучки проводов и заплаты из листового металла, одна мастерская под жёлтой натриевой лампой, у прилавка человек с потёртым протезом руки, серо-зелёные тени, лёгкая дымка, взгляд с высоты глаз, 35 мм."
+en = "A narrow street under a crowded apartment block, old air conditioners, bundles of cables and sheet-metal patches, one repair stall under a yellow sodium lamp, a person with a worn prosthetic hand at the counter, gray-green shadows, light haze, eye-level view, 35 mm."
+
+[[confused]]
+name = "synthwave"
+ru = "Чистая ностальгия: пустая дорога, сетка, закат. Ни грязи, ни толпы."
+en = "Clean nostalgia: an empty road, a grid, a sunset. No dirt and no crowd."
+
+[[confused]]
+name = "dark tech"
+ru = "Аккуратный тёмный вид продукта для разработчиков. Там всё новое и работает."
+en = "The tidy dark look of a developer product. Everything there is new and works."
+
+[[confused]]
+name = "film noir"
+ru = "Чёрно-белое кино 1940-х: жёсткие тени и сыщик. Настроение похоже, техники нет."
+en = "Black-and-white film of the 1940s: hard shadows and a detective. A similar mood, no technology."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="street">
+  <canvas width="600" height="420" role="img" aria-label="Cyberpunk"></canvas>
+  <p class="sign"></p>
+  <i class="spot a" data-is="dense city"></i><i class="spot b" data-is="new tech"></i><i class="spot c" data-is="low life"></i><i class="spot d" data-is="human scale"></i>
+</div>
+<p class="result" role="status"></p>
+'''
+css = '''
+.street { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; border-radius: 4px; background: #131c19; container-type: inline-size; }
+canvas { display: block; width: 100%; height: auto; }
+.sign { position: absolute; left: 24.5%; width: 51%; top: 63.2%; margin: 0; color: #ffd23c; font-size: clamp(0.8125rem, 6cqi, 1.5rem); font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; }
+.spot { position: absolute; width: 8%; height: 8%; }
+.a { left: 22%; top: 12%; }
+.b { left: 80%; top: 14%; }
+.c { left: 6%; top: 62%; }
+.d { left: 73%; top: 84%; }
+.result { width: 60%; margin: 8px 0 0 13%; min-height: 1.4em; font-size: 0.875rem; font-weight: 700; text-align: center; }
+'''
+js = '''
+const W = 600, H = 420, paint = demo.querySelector("canvas").getContext("2d");
+const sign = demo.querySelector(".sign"), result = demo.querySelector(".result");
+const mix = (a, b, t) => "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(" ") + ")";
+const box = (color, x, y, w, h) => { paint.fillStyle = color; paint.fillRect(x, y, w, h); };
+const lamp = (x, y, r, color) => { const g = paint.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, color.slice(0, 7) + "00"); paint.fillStyle = g; paint.fillRect(x - r, y - r, r * 2, r * 2); };
+const wire = (x1, y1, x2, y2, sag, color, wide) => { paint.strokeStyle = color; paint.lineWidth = wide; paint.beginPath(); paint.moveTo(x1, y1); paint.quadraticCurveTo((x1 + x2) / 2, Math.max(y1, y2) + sag, x2, y2); paint.stroke(); };
+return ({ tech, decay }) => {
+  let state = 77;
+  const random = () => { state = (state * 16807) % 2147483647; return state / 2147483647; };
+  const t = tech / 100, d = decay / 100, night = Math.min(1, 0.25 + (t + d) * 0.42);
+  paint.setTransform(1, 0, 0, 1, 0, 0); paint.setTransform(1.3, 0, 0, 1.3, -108, -110);
+  const wall = mix([158, 166, 150], [38, 52, 46], night);
+  box(wall, 0, 0, W, H);
+  // the block: eight flats across, five floors
+  for (let row = 0; row < 5; row++) for (let column = 0; column < 8; column++) {
+    const x = column * 75, y = row * 56 - 6, tone = random(), lit = random(), kind = random(), dirt = random(), extra = random(), drop = random();
+    box(mix([150, 158, 142], [28, 40, 36], Math.min(1, night + (tone - 0.5) * 0.5 * d)), x + 1, y + 1, 73, 54);
+    box(mix([120, 128, 114], [18, 27, 24], night), x, y + 50, 75, 6);
+    if (dirt < d) { paint.fillStyle = "#0a110e66"; for (let k = 0; k < 4; k++) paint.fillRect(x + 6 + k * 17 * drop + k * 4, y + 34, 3 + 4 * tone, 20 + 26 * drop); }
+    const broken = kind < d * 0.22, screen = !broken && lit < t * 0.4;
+    box(mix([90, 98, 90], [12, 19, 17], night), x + 12, y + 8, 40, 32);
+    const glass = broken ? "#0a0f0d" : screen ? ["#9dffd0", "#d8ff7a", "#7fe9ff"][Math.floor(extra * 3)] : lit < 0.72 ? ["#ffcf6b", "#f4b04e", "#ffe2a0"][Math.floor(extra * 3)] : mix([176, 196, 196], [34, 50, 48], night);
+    box(glass, x + 14, y + 10, 17, 28); box(glass, x + 33, y + 10, 17, 28);
+    if (screen) { paint.fillStyle = "#0b1a1677"; for (let k = 0; k < 7; k++) paint.fillRect(x + 14, y + 11 + k * 4, 36, 1.5); }
+    if (broken) { paint.save(); paint.translate(x + 32, y + 24); paint.rotate(tone - 0.5); box("#6b5138", -24, -10, 48, 6); box("#59432e", -24, 3, 48, 6); paint.restore(); }
+    else if (lit < 0.72 && !screen && extra > 0.55) box("#2a2418aa", x + 14 + 20 * tone, y + 20, 8, 18);
+    if (tone < 0.35 + d * 0.45) {
+      box(mix([214, 216, 206], [112, 116, 104], night), x + 54, y + 22, 18, 15); paint.strokeStyle = "#1a211e"; paint.lineWidth = 2; paint.beginPath(); paint.arc(x + 61, y + 29.5, 5, 0, 7); paint.stroke();
+      if (dirt < d) box("#8a4a22aa", x + 58, y + 37, 4, 8 + 22 * drop);
+    }
+    if (extra < d * 0.42) { box("#1a211e", x + 4, y + 42, 62, 1.5); for (let k = 0; k < 4; k++) box(["#a9b7a4", "#8c5a3c", "#c9bd94", "#5f7f78"][(k + column + row) % 4], x + 7 + k * 15, y + 43, 10, 9 + 9 * ((k * 7 + column) % 3) / 2); }
+    if (drop < d * 0.3) { box("#77502f", x + 44, y + 2, 28, 18); box("#93683f", x + 46, y + 4, 24, 14); }
+  }
+  // screens and antennas belong to nobody
+  if (t > 0.12) {
+    const size = 0.5 + t * 0.5;
+    paint.save(); paint.translate(468, 168); paint.scale(size * 0.72, size * 0.72); lamp(0, 0, 130, "#b8ff5c55");
+    box("#0c1512", -66, -58, 132, 116); box("#16301f", -60, -52, 120, 104); paint.strokeStyle = "#c8ff6a"; paint.lineWidth = 3;
+    paint.beginPath(); paint.moveTo(-46, 0); paint.quadraticCurveTo(0, -46, 46, 0); paint.quadraticCurveTo(0, 46, -46, 0); paint.stroke();
+    paint.beginPath(); paint.arc(0, 0, 16, 0, 7); paint.stroke(); box("#c8ff6a", -5, -5, 10, 10);
+    paint.fillStyle = "#0a140f88"; for (let k = -52; k < 52; k += 5) paint.fillRect(-60, k, 120, 2);
+    if (d > 0.4) { box("#0c1512", 22, 18, 24, 18); box("#0c1512", -60, -34, 16, 10); }
+    paint.restore();
+  }
+  for (let k = 0; k < Math.round(t * 5); k++) {
+    const x = [150, 352, 102, 262, 380][k], y = [128, 184, 210, 106, 112][k];
+    paint.strokeStyle = "#0b1210"; paint.fillStyle = mix([150, 158, 150], [86, 98, 92], night); paint.lineWidth = 3;
+    paint.beginPath(); paint.moveTo(x, y + 26); paint.lineTo(x + 6, y + 4); paint.stroke();
+    paint.beginPath(); paint.ellipse(x + 8, y, 17, 10, -0.8, 0, 7); paint.fill(); paint.stroke(); lamp(x + 14, y - 8, 9, "#ff5a3c");
+  }
+  for (let k = 0; k < Math.round(t * 3); k++) {
+    const x = [290, 190, 402][k], y = [178, 122, 236][k];
+    paint.fillStyle = "#e8ffb01c"; paint.beginPath(); paint.moveTo(x, y); paint.lineTo(x - 34, y + 120); paint.lineTo(x + 34, y + 120); paint.fill();
+    box("#0a100e", x - 14, y - 5, 28, 9); box("#0a100e", x - 26, y - 10, 18, 3); box("#0a100e", x + 8, y - 10, 18, 3); lamp(x, y + 3, 12, "#f4ffc8");
+  }
+  // cables: the older the house, the thicker the bundle
+  for (let k = 0; k < Math.round(d * 20); k++) wire(-10, 130 + random() * 150, W + 10, 120 + random() * 160, 20 + random() * 70, k % 5 ? "#080d0b" : "#3b2a1c", 1.5 + random() * 2.5);
+  // street level with one lit stall
+  box(mix([112, 118, 106], [20, 28, 25], night), 0, 274, W, 146); box(mix([150, 150, 138], [26, 34, 31], night), 0, 392, W, 28);
+  for (const x of [14, 104, 466]) { box(mix([134, 142, 138], [44, 56, 51], night), x, 296, x < 90 ? 76 : 80, 96); paint.fillStyle = "#0a110e44"; for (let y = 300; y < 392; y += 7) paint.fillRect(x, y, x < 90 ? 76 : 80, 2); if (d > 0.3) { box("#8a4a2277", x + 8, 346, 30, 46); box("#7b6a4a", x + 40, 318, 24, 18); } }
+  box("#231a0c", 196, 288, 236, 104); lamp(314, 330, 170, "#ffb52eee"); box("#0d1310", 196, 286, 236, 32);
+  for (let k = 0; k < 6; k++) {
+    const x = 214 + k * 17; paint.strokeStyle = "#2a1a08"; paint.lineWidth = 2; paint.beginPath(); paint.moveTo(x, 318); paint.lineTo(x, 326); paint.stroke(); paint.fillStyle = "#2a1a08";
+    if (t > 0.35) { box("#2a1a08", x - 5, 326, 10, 14); for (let f = 0; f < 4; f++) box("#2a1a08", x - 6 + f * 3.4, 339, 2.2, 10 - Math.abs(f - 1.5) * 2); lamp(x, 332, 4, "#c8ff6a"); }
+    else { box("#2a1a08", x - 4, 326, 7, 16); box("#2a1a08", x - 4, 338, 14, 6); }
+  }
+  paint.fillStyle = "#160e05";
+  for (const [x, lean] of [[352, 0], [420, 6]]) { paint.beginPath(); paint.arc(x - lean, 338, 11, 0, 7); paint.fill(); paint.beginPath(); paint.roundRect(x - 17, 350, 36, 56, 12); paint.fill(); }
+  wire(362, 366, 408, 366, 12, "#160e05", 9);
+  if (t > 0.35) { wire(362, 366, 408, 366, 12, "#d7e2d8", 4); lamp(385, 372, 12, "#c8ff6a"); }
+  box("#3a2509", 196, 372, 138, 20); box("#ffcf6b", 196, 370, 138, 3); lamp(314, 322, 30, "#fff2c0");
+  lamp(314, 400, 150, "#ffb52e44");
+  kit.say(sign, ...(t > 0.35 ? ["Починка рук", "Hands repaired"] : ["Починка обуви", "Shoes repaired"]));
+  kit.say(result, ...(t > 0.45 && d > 0.45 ? ["Вот cyberpunk", "This is cyberpunk"] : t > 0.45 ? ["Просто умный дом", "Just smart"] : d > 0.45 ? ["Просто старый дом", "Just old"] : ["Обычный дом", "An ordinary block"]));
+};
+'''

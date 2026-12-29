@@ -1,0 +1,146 @@
+term = "Default AI look"
+level = "base"
+kind = "trend"
+aliases = ["generic AI look", "AI slop design", "vibe-coded look"]
+sources = [
+  "https://www.adriankrebs.ch/blog/design-slop/",
+  "https://www.nngroup.com/articles/ai-prototyping/",
+  "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+]
+
+[what]
+ru = "Вид, к которому нейросеть скатывается, когда стиль никто не выбрал. Поэтому непохожие продукты выглядят одинаково."
+en = "The look a model falls back to when nobody chose a style. That is why unrelated products end up looking the same."
+
+[search]
+ru = ["сайт выглядит как сделанный нейросетью", "фиолетовый градиент как у всех", "как не сделать шаблонный дизайн", "все сайты от ИИ одинаковые"]
+en = ["site looks AI generated", "purple gradient like everyone", "avoid generic AI design"]
+
+[[parts]]
+name = "palette"
+side = "above"
+ru = "Цвета. У выбранной палитры есть причина: вывеска, товар, место."
+en = "Colors. A chosen palette has a reason: a sign, a product, a place."
+
+[[parts]]
+name = "headline"
+side = "above"
+ru = "Заголовок. Проверка простая: подойдёт ли он любому конкуренту?"
+en = "The headline. A simple test: would it fit any competitor?"
+pro = { ru = "Назовите дело, место и цифру. «Починим велосипед за день» работает лучше, чем «Раскройте потенциал».", en = "Name the job, the place and a number. “Your bike fixed in a day” beats “Unlock your potential”." }
+
+[[parts]]
+name = "blocks"
+side = "below"
+ru = "Блоки под заголовком. Три одинаковые карточки или то, что правда нужно посетителю."
+en = "Blocks under the headline. Three identical cards, or what the visitor really needs."
+
+[[options]]
+name = "purple wave"
+ru = "Фиолетово-синий градиент, стекло, свечение. Самый известный признак."
+en = "A purple and blue gradient, glass, glow. The best-known sign."
+
+[[options]]
+name = "cream wave"
+ru = "Кремовый фон, контрастный шрифт с засечками, терракотовый акцент. Сейчас встречается часто."
+en = "A cream background, a high-contrast serif, a terracotta accent. Common right now."
+
+[[options]]
+name = "neon wave"
+ru = "Почти чёрный фон и один кислотный цвет, салатовый или алый."
+en = "Near-black background with one acid color, lime or scarlet."
+
+[[options]]
+name = "how common"
+ru = "Из 1590 проектов с Show HN у 22% нашлось от четырёх типичных признаков. Это частота, а не доказательство, что сайт делал ИИ."
+en = "Of 1,590 Show HN projects, 22% had four or more typical patterns. That is how common they are, not proof that AI made the site."
+
+[tip]
+ru = "Запретов мало: уберёте фиолетовый — придёт кремовый. Назовите сами 4–6 цветов, до двух шрифтов и один акцент."
+en = "Bans are not enough: remove purple and cream arrives. Name 4–6 colors yourself, at most two typefaces and one accent."
+
+[[practice]]
+ru = "Напишите, что это за дело, кто придёт на страницу и что ему нужно сделать."
+en = "Write what the business is, who will open the page and what they need to do."
+
+[[practice]]
+ru = "Возьмите цвета и шрифт из самого предмета: вывески, упаковки, инструмента, места."
+en = "Take colors and type from the subject itself: a sign, packaging, a tool, a place."
+
+[[practice]]
+ru = "Дайте настоящие тексты, цифры и фотографии вместо заглушек."
+en = "Give real copy, numbers and photos instead of placeholders."
+
+[[practice]]
+ru = "Попросите сначала план: палитра, шрифты, сетка, одна запоминающаяся деталь. Код потом."
+en = "Ask for a plan first: palette, type, grid, one memorable detail. Code comes after."
+
+[[practice]]
+ru = "Посмотрите на снимок страницы и спросите: можно ли поменять логотип на чужой и ничего не заметить?"
+en = "Look at a screenshot and ask: could you swap the logo for another and notice nothing?"
+
+[prompt]
+ru = "Не делай вид по умолчанию. Это страница велосипедной мастерской у вокзала: люди приходят со сломанным велосипедом и хотят знать цену и срок. Сначала предложи 4–6 цветов с причиной каждого, не больше двух шрифтов, сетку и одну запоминающуюся деталь. Покажи план, потом пиши код."
+en = "Do not use a default look. This is a page for a bike workshop by the station: people come with a broken bike and want to know the price and the time. First propose 4–6 colors with a reason for each, at most two typefaces, a grid and one memorable detail. Show the plan, then write code."
+
+[[confused]]
+name = "minimalism"
+ru = "Там лишнее убрали намеренно. Здесь ничего не решали."
+en = "There the extra was removed on purpose. Here nothing was decided."
+
+[[confused]]
+name = "aurora gradient"
+ru = "Сам градиент не виноват. Слоп — это когда его никто не выбирал."
+en = "The gradient itself is not to blame. Slop is when nobody chose it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="page" data-look="purple">
+  <div class="sign"><b>[[Велодоктор|Bike Doctor]]</b><span class="colors" data-is="palette" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <p class="head" data-is="headline"></p>
+  <ul class="blocks" data-is="blocks"></ul>
+</div>
+<div class="looks" role="group" aria-label="Look">
+  <button type="button" value="purple" aria-pressed="true">[[Фиолетовый|Purple]]</button>
+  <button type="button" value="cream" aria-pressed="false">[[Кремовый|Cream]]</button>
+  <button type="button" value="neon" aria-pressed="false">[[Неоновый|Neon]]</button>
+  <button type="button" value="own" aria-pressed="false">[[По делу|On purpose]]</button>
+</div>
+'''
+css = '''
+.page { --bg: linear-gradient(135deg, #4338ca, #7c3aed 60%, #a21caf); --text: #fff; --box: rgb(255 255 255 / 0.16); --a: #4338ca; --b: #7c3aed; --c: #a21caf; --d: #ede9fe; display: grid; gap: 10px; align-content: start; min-height: 206px; padding: 14px; border-radius: 14px; background: var(--bg); color: var(--text); }
+.page[data-look="cream"] { --bg: #f4f0e6; --text: #3b2a20; --box: #fffdf8; --a: #f4f0e6; --b: #fffdf8; --c: #a8492b; --d: #3b2a20; font-family: Georgia, "Times New Roman", serif; }
+.page[data-look="neon"] { --bg: #0b0b0c; --text: #f4f4f5; --box: #1a1a1d; --a: #0b0b0c; --b: #1a1a1d; --c: #c6ff3d; --d: #f4f4f5; }
+.page[data-look="own"] { --bg: #ffd400; --text: #14213d; --box: #14213d; --a: #ffd400; --b: #14213d; --c: #fff; --d: #c1121f; border-radius: 0; }
+.sign { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.875rem; }
+.colors { display: flex; gap: 4px; }
+.colors i { width: 16px; height: 16px; border: 1px solid var(--text); border-radius: 50%; background: var(--a); }
+.colors i:nth-child(2) { background: var(--b); }
+.colors i:nth-child(3) { background: var(--c); }
+.colors i:nth-child(4) { background: var(--d); }
+.head { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.15; text-align: center; text-wrap: balance; }
+[data-look="own"] .head { font-size: 1.75rem; font-weight: 900; text-align: left; }
+.blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.25; }
+.blocks li { min-height: 68px; padding: 10px 2px; border-radius: 10px; background: var(--box); text-align: center; overflow-wrap: anywhere; }
+[data-look="own"] .blocks { grid-template-columns: 1fr; gap: 0; }
+[data-look="own"] .blocks li { display: flex; justify-content: space-between; min-height: 0; padding: 6px 10px; border-radius: 0; color: #fff; text-align: left; font-size: 0.9375rem; font-weight: 600; }
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 12px; }
+.looks button { min-height: 40px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.looks [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const page = demo.querySelector(".page"), head = demo.querySelector(".head"), blocks = demo.querySelector(".blocks");
+const buttons = [...demo.querySelectorAll(".looks button")];
+const EMPTY = [["Быстро", "Fast"], ["Надёжно", "Reliable"], ["Удобно", "Easy"]];
+const REAL = [["Прокол: 20 минут", "Flat tire: 20 min"], ["Тормоза: сегодня", "Brakes: today"], ["Рама: 3 дня", "Frame: 3 days"]];
+function show(look) {
+  page.dataset.look = look;
+  kit.say(head, ...(look === "own" ? ["Утром сломан, вечером едет", "Broken at nine, rolling by six"] : ["Раскройте потенциал вашего велосипеда", "Unlock the potential of your ride"]));
+  blocks.replaceChildren(...(look === "own" ? REAL : EMPTY).map((text) => { const item = document.createElement("li"); kit.say(item, ...text); return item; }));
+  for (const button of buttons) button.ariaPressed = button.value === look;
+}
+for (const button of buttons) button.addEventListener("click", () => show(button.value));
+show("purple");
+'''

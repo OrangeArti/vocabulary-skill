@@ -29,6 +29,7 @@ en = "What the person is trying to do."
 name = "decision"
 ru = "Ответ сервера: можно или нельзя. Его принимают на каждый запрос."
 en = "The server’s answer: yes or no. It is made for every request."
+pro = { ru = "Если нельзя выдавать даже то, что запись есть, отвечайте 404 вместо 403: стандарт это разрешает.", en = "If even the existence of a record is secret, answer 404 instead of 403: the standard allows it." }
 
 [[options]]
 name = "403 Forbidden"
@@ -54,6 +55,10 @@ en = "Everything is forbidden unless it is explicitly allowed."
 name = "least privilege"
 ru = "Каждому — только те права, без которых не обойтись."
 en = "Everyone gets only the permissions they cannot work without."
+
+[tip]
+ru = "Напишите тесты на отказ: чужой пользователь и слабая роль должны получить ошибку. Удачный вход по правам обычно проверяют, отказ забывают."
+en = "Write tests for refusal: another user and a weaker role must get an error. The allowed path usually gets tested, the denial is forgotten."
 
 [prompt]
 ru = "Добавь authorization на сервере: на каждый запрос проверяй право на действие и то, что запись принадлежит этому пользователю. Нет права — отвечай 403. По умолчанию всё запрещено."

@@ -1,7 +1,11 @@
 term = "API key"
 level = "base"
 kind = "standard"
-sources = ["https://docs.stripe.com/keys", "https://docs.cloud.google.com/docs/authentication/api-keys"]
+sources = [
+  "https://docs.stripe.com/keys",
+  "https://docs.cloud.google.com/docs/authentication/api-keys",
+  "https://docs.stripe.com/keys-best-practices",
+]
 
 [what]
 ru = "Длинная строка, по которой чужой сервис узнаёт вашу программу. Как пароль, только для программ."
@@ -50,6 +54,10 @@ en = "What the key may do and from where: read only, this address only."
 name = "revoke, rotate"
 ru = "Отключить ключ или заменить его новым. Делают сразу, если ключ утёк."
 en = "Turn a key off or replace it with a new one. Done at once if a key leaks."
+
+[tip]
+ru = "Выдавайте отдельный ключ на каждую задачу и только с нужными правами: если он утечёт, вред будет меньше и ясно, что менять."
+en = "Give each job its own key with only the permissions it needs: a leak then does less harm, and you know which key to replace."
 
 [prompt]
 ru = "Подключи сервис по API key. Ключ читай на сервере из переменной окружения, в браузер и в репозиторий он попасть не должен. Если ключа нет, при запуске покажи понятную ошибку."

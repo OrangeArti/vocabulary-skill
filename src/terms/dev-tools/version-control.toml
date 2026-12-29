@@ -6,6 +6,7 @@ sources = [
   "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
   "https://git-scm.com/docs/gitglossary",
   "https://docs.github.com/en/pull-requests/reference/pull-requests",
+  "https://google.github.io/eng-practices/review/developer/small-cls.html",
 ]
 
 [what]
@@ -63,6 +64,10 @@ en = "A new commit that undoes an old one. The history stays."
 name = "repository"
 ru = "Проект вместе со всей историей. Коротко — репозиторий или repo."
 en = "The project with its whole history. Repo for short."
+
+[tip]
+ru = "Держите pull request небольшим и об одном деле: около 100 строк проверить легко, 1000 обычно уже слишком много."
+en = "Keep a pull request small and about one thing: around 100 lines is easy to review, 1000 is usually too large."
 
 [prompt]
 ru = "Создай ветку от main, делай небольшие commit с понятным описанием и открой pull request. Напиши в нём, что изменилось и как это проверить. Прямо в main не отправляй."

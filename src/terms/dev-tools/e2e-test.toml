@@ -24,6 +24,7 @@ en = "A real browser, driven by the test and not by a person."
 name = "steps"
 ru = "Действия пользователя по порядку."
 en = "What the user does, step by step."
+pro = { ru = "Каждый тест должен сам готовить свои данные и вход: тогда один упавший не тянет за собой остальные.", en = "Each test should set up its own data and sign-in, so one failure does not drag down the rest." }
 
 [[parts]]
 name = "assertion"
@@ -49,6 +50,10 @@ en = "How a test finds an element. Role and text are the most reliable: the “L
 name = "flaky test"
 ru = "Тест, который то проходит, то падает без изменений в коде. Часто не дождался загрузки."
 en = "A test that passes one time and fails the next with no code change. Often it did not wait for loading."
+
+[tip]
+ru = "Вместо пауз ждите видимый результат: `await expect(locator).toBeVisible()` сам повторяет проверку, пока не получится или не выйдет время."
+en = "Wait for a visible result instead of pausing: `await expect(locator).toBeVisible()` retries until it passes or times out."
 
 [prompt]
 ru = "Напиши E2E-тест на Playwright для входа: открыть страницу, ввести почту и пароль, нажать «Войти», проверить приветствие. Элементы ищи по роли и тексту, фиксированных пауз не ставь."

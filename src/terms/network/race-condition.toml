@@ -29,6 +29,7 @@ name = "result"
 side = "below"
 ru = "То, что осталось на экране. Побеждает ответ, который пришёл последним."
 en = "What stays on screen. The answer that arrives last wins."
+pro = { ru = "Пока ждёте новый ответ, не выдавайте прежние данные за новые: приглушите их или покажите загрузку.", en = "While waiting for the new response, do not pass off old data as new: dim it or show a loading state." }
 
 [[options]]
 name = "ignore"
@@ -69,6 +70,10 @@ value = 1
 min = 0.5
 max = 3
 step = 0.5
+
+[tip]
+ru = "Проверяйте нарочно: сделайте первый ответ медленным, а второй быстрым и быстро переключитесь. На быстрой сети ошибку не увидеть."
+en = "Test it on purpose: make the first response slow and the second fast, then switch quickly. On a fast network the bug stays hidden."
 
 [prompt]
 ru = "При быстром переключении вкладок race condition: ответ первой идёт {first} s, второй — {second} s, и на экране остаются данные не той вкладки. Отменяй прежний запрос через AbortController и показывай только ответ на последний."

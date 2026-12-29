@@ -5,6 +5,7 @@ aliases = ["transparency"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/alpha-value",
+  "https://web.dev/articles/animations-guide",
 ]
 
 [what]
@@ -54,6 +55,10 @@ value = 45
 min = 0
 max = 100
 step = 5
+
+[tip]
+ru = "Для появления и ухода анимируйте `opacity` вместе с `transform`: эти свойства браузер двигает дешевле всего."
+en = "To show and hide things, animate `opacity` with `transform`: they are the cheapest for the browser to animate."
 
 [prompt]
 ru = "Сделай фон панели полупрозрачным: белый с alpha {opacity}%. Не ставь opacity на всю панель: текст и иконки должны остаться плотными. Проверь контраст текста."

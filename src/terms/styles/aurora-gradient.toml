@@ -6,6 +6,8 @@ sources = [
   "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient",
   "https://css-tricks.com/grainy-gradients/",
+  "https://web.dev/articles/animations-guide",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
 ]
 
 [what]
@@ -20,6 +22,7 @@ en = ["blurry colorful background", "northern lights background", "soft glowing 
 name = "color blob"
 ru = "Цветное пятно. Обычный круг или овал, который сильно размыли."
 en = "A color spot. A plain circle or oval, heavily blurred."
+pro = { ru = "Движение, которое идёт само дольше 5 секунд рядом с текстом, должно ставиться на паузу.", en = "Motion that starts by itself and runs over 5 seconds beside content needs a way to pause it." }
 
 [[parts]]
 name = "base color"
@@ -74,9 +77,33 @@ value = 160
 min = 0
 max = 360
 
+[tip]
+ru = "Двигайте готовые пятна через `transform`, а не меняйте размытие или градиент: так анимация не тормозит."
+en = "Move the ready-made blobs with `transform` instead of animating blur or the gradient, so it stays smooth."
+
+[[practice]]
+ru = "Возьмите цвета из темы страницы, а не фиолетово-синий набор по умолчанию."
+en = "Take colors from the subject of the page, not the default purple and blue set."
+
+[[practice]]
+ru = "Поставьте 2–3 пятна разного размера и дайте одному главенствовать."
+en = "Place 2–3 spots of different sizes and let one dominate."
+
+[[practice]]
+ru = "Проверьте контраст текста там, где пятно светлее всего."
+en = "Check text contrast where the spot is lightest."
+
+[[practice]]
+ru = "Оставьте эффект одному экрану: на каждом блоке он превращается в шаблон."
+en = "Keep the effect to one screen: on every block it turns into a template."
+
 [prompt]
 ru = "Сделай фон первого экрана как aurora gradient: тёмный base color, три размытых пятна с blur {blur} px, оттенки от {hue}° и дальше по кругу, поверх лёгкий grain. Текст ставь туда, где фон темнее, контраст не ниже 4.5:1."
 en = "Make the first screen background an aurora gradient: a dark base color, three spots with {blur} px blur, hues from {hue}° onward around the wheel, light grain on top. Put text where the background is darker, contrast 4.5:1 or higher."
+
+[image]
+ru = "Абстрактный фон: почти чёрная синева, поверх три больших размытых пятна света, изумрудное, бирюзовое и сиреневое, мягко перетекают друг в друга, как северное сияние. Лёгкое плёночное зерно, левый нижний угол тёмный и пустой под заголовок."
+en = "Abstract background: near-black blue with three large blurred pools of light, emerald, teal and lilac, melting into each other like northern lights. Light film grain, the lower left corner dark and empty for a headline."
 
 [[confused]]
 name = "linear gradient"

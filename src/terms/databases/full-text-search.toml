@@ -1,0 +1,193 @@
+term = "Full-text search"
+level = "advanced"
+kind = "standard"
+aliases = ["text search", "search index"]
+sources = [
+  "https://www.postgresql.org/docs/current/textsearch-intro.html",
+  "https://www.postgresql.org/docs/current/pgtrgm.html",
+]
+
+[what]
+ru = "Поиск, который понимает формы слова и ставит лучшее первым. Работает быстро, потому что слова заранее собраны в индекс."
+en = "Search that understands word forms and puts the best match first. It is fast because words are collected in an index beforehand."
+
+[search]
+ru = ["поиск по сайту не находит слово в другом падеже", "умный поиск по текстам", "поиск с опечатками", "сделать поиск по статьям"]
+en = ["site search misses word forms", "search through articles", "search that forgives typos", "sort results by relevance"]
+
+[[parts]]
+name = "query"
+side = "above"
+ru = "Что ввёл человек. Слова сводят к основе: «лодки» и «лодку» становятся одним и тем же."
+en = "What the person typed. Words are reduced to a stem: “boats” and “boat” become the same."
+
+[[parts]]
+name = "match"
+side = "below"
+ru = "Найденное слово подсвечено, даже если его форма другая."
+en = "The found word is highlighted even if its form differs."
+
+[[parts]]
+name = "rank"
+side = "below"
+ru = "Насколько результат подходит. По этой оценке список и сортируют."
+en = "How well a result fits. The list is sorted by this score."
+
+[[options]]
+name = "LIKE"
+ru = "Простой поиск куска текста в базе. Не знает форм слова, не ставит лучшее первым, на больших таблицах часто медленный."
+en = "A plain search for a piece of text in a database. No word forms, no ranking, often slow on large tables."
+
+[[options]]
+name = "stemming"
+ru = "Отсекает окончание и ищет по основе. Правила у каждого языка свои, язык нужно указать."
+en = "Cuts off the ending and searches by the stem. Every language has its own rules, so the language must be set."
+
+[[options]]
+name = "stop words"
+ru = "Частые слова вроде «и», «на», «the». В индекс их не берут."
+en = "Very common words such as “and”, “on”, “the”. They are left out of the index."
+
+[[options]]
+name = "trigram"
+ru = "Сравнивает слова по тройкам букв и так прощает опечатки. В PostgreSQL это расширение `pg_trgm`."
+en = "Compares words by groups of three letters, so it forgives typos. In PostgreSQL this is the `pg_trgm` extension."
+
+[[knobs]]
+id = "similarity"
+ru = "Сходство от"
+en = "Min similarity"
+value = 0.3
+min = 0.1
+max = 0.6
+step = 0.05
+
+[tip]
+ru = "Начните с того, что уже есть в вашей базе: PostgreSQL умеет и формы слов, и опечатки. Отдельный поисковый сервис подождёт."
+en = "Start with what your database already has: PostgreSQL handles word forms and typos. A separate search service can wait."
+
+[[practice]]
+ru = "Соберите 10–20 настоящих запросов и запишите, что должно найтись."
+en = "Collect 10–20 real queries and write down what should be found."
+
+[[practice]]
+ru = "Включите полнотекстовый поиск с языком ваших текстов."
+en = "Turn on full-text search with the language of your texts."
+
+[[practice]]
+ru = "Дайте заголовку больший вес, чем тексту."
+en = "Give the title more weight than the body."
+
+[[practice]]
+ru = "Добавьте поиск по сходству на случай опечаток, если точного совпадения нет."
+en = "Add similarity search for typos when there is no exact match."
+
+[[practice]]
+ru = "Прогоните список запросов снова и поправьте порядок."
+en = "Run the list of queries again and tune the order."
+
+[prompt]
+ru = "Сделай поиск по статьям на PostgreSQL full-text search: конфигурация russian, индекс GIN, заголовок весит больше текста, сортировка по ts_rank, найденные слова подсвечены. Если ничего не нашлось, ищи похожее через pg_trgm с порогом {similarity}. Проверь на запросах «лодки», «лодку» и «ладки»."
+en = "Build article search on PostgreSQL full-text search: the english configuration, a GIN index, titles weigh more than the body, sorting by ts_rank, matches highlighted. If nothing is found, look for similar words with pg_trgm and a threshold of {similarity}. Test with “boats”, “boat” and “boast”."
+
+[[confused]]
+name = "embedding"
+ru = "Ищет по смыслу: «судно» найдёт «лодку». Full-text search ищет те же слова в разных формах."
+en = "Searches by meaning: “vessel” finds “boat”. Full-text search looks for the same words in other forms."
+
+[[confused]]
+name = "database index"
+ru = "Ускоряет поиск точного значения. Здесь индекс построен по отдельным словам текста."
+en = "Speeds up looking for an exact value. Here the index is built from the separate words of a text."
+
+[[confused]]
+name = "filters"
+ru = "Сужают список по свойствам: год, автор. Поиск смотрит в сам текст."
+en = "Narrow a list by properties such as year or author. Search looks into the text itself."
+
+[demo]
+html = '''
+<div class="desk">
+  <div class="ask" data-is="query">
+    <label class="hidden" for="full-text-search-ru">Запрос</label><input class="field ru" id="full-text-search-ru" value="лодки" autocomplete="off" spellcheck="false">
+    <label class="hidden" for="full-text-search-en">Query</label><input class="field en" id="full-text-search-en" value="boats" autocomplete="off" spellcheck="false">
+    <button type="button" class="typo">[[Опечатка|Typo]]</button>
+  </div>
+  <div class="modes" role="group" aria-label="Search">
+    <button type="button" value="like">LIKE</button>
+    <button type="button" value="forms">Full-text</button>
+    <button type="button" value="fuzzy">Trigram</button>
+  </div>
+  <p class="found" role="status"></p>
+  <ol class="hits ru"><li><span data-is="match"></span><i class="rank" data-is="rank"></i></li></ol>
+  <ol class="hits en"></ol>
+</div>
+'''
+css = '''
+.desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border-radius: 12px; background: #fff; color: var(--ink); }
+.ask { display: flex; gap: 8px; }
+.ask .field { flex: 1; min-width: 0; min-height: 40px; font-weight: 600; }
+.typo { flex: none; min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 0.875rem; font-weight: 600; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 8px; background: var(--surface); }
+.modes button { min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; font-size: 0.875rem; font-weight: 600; }
+.modes [aria-pressed="true"] { background: #0a5a46; color: #fff; }
+.found { font-size: 0.875rem; }
+.hits { display: grid; align-content: start; min-height: 116px; margin: 0; padding: 0; list-style: none; }
+.hits li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; border-top: 1px solid #c6cedd; font-size: 0.875rem; line-height: 1.2; }
+.hits mark { border-radius: 3px; background: #ffd23f; color: var(--ink); }
+.rank { flex: none; width: 36px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #0a5a46 var(--score), #c6cedd 0); }
+'''
+js = '''
+const BOOKS = [["Маяки залива", "Lighthouses of the bay"], ["Ремонт деревянной лодки", "Repairing a wooden boat"], ["Узлы для рыбака", "Knots for a fisherman"], ["Лодки северных рек", "Boats of northern rivers"], ["Паромы и пристани", "Ferries and piers"], ["Как построить лодку", "How to build a boat"], ["Старая карта порта", "An old map of the port"], ["Лодка своими руками", "A boat made by hand"], ["Ночная рыбалка", "Fishing at night"], ["Байдарка в походе", "A kayak on a trip"], ["Вёсла и уключины", "Oars and oarlocks"], ["Рыбак и море", "The fisherman and the sea"]];
+const cut = [(word) => word.replace(/(ами|ями|ого|ему|ой|ей|ом|ем|ах|ях|ые|ие|ый|ий|ая|яя|ов|ев|[аяоеыиуюьй])$/, ""), (word) => word.replace(/(ies|ing|es|ed|s|y)$/, "")];
+const stem = (word, lang) => { const short = cut[lang](word); return short.length > 2 ? short : word; };
+const threes = (word) => new Set([...(" " + " " + word + " ")].map((_, at, all) => all.slice(at, at + 3).join("")).filter((part) => part.length === 3));
+function alike(one, two) {
+  const a = threes(one), b = threes(two), both = [...a].filter((part) => b.has(part)).length;
+  return both / (a.size + b.size - both);
+}
+const split = (text) => text.toLowerCase().replaceAll("ё", "е").match(/[a-zа-я]+/g) ?? [];
+const fields = [...demo.querySelectorAll(".field")], lists = [...demo.querySelectorAll(".hits")], modes = [...demo.querySelectorAll(".modes button")], found = demo.querySelector(".found");
+let mode = "forms", limit = 0.3, started = false;
+function look(lang) {
+  const typed = fields[lang].value.trim().toLowerCase().replaceAll("ё", "е"), asked = split(typed);
+  const rows = BOOKS.map((book) => {
+    const title = book[lang];
+    if (mode === "like") {
+      const at = typed ? title.toLowerCase().replaceAll("ё", "е").indexOf(typed) : -1;
+      return { score: at < 0 ? 0 : 1, bits: at < 0 ? [] : [title.slice(0, at), title.slice(at, at + typed.length), title.slice(at + typed.length)] };
+    }
+    const bits = title.split(/([a-zа-яё]+)/i), fit = bits.map((bit) => Math.max(0, ...split(bit).flatMap((word) => asked.map((want) => mode === "forms" ? Number(stem(word, lang) === stem(want, lang)) : alike(word, want)))));
+    const best = Math.max(...fit), at = fit.indexOf(best);
+    if (!best || (mode === "fuzzy" && best < limit)) return { score: 0 };
+    return { score: best * (1 - at * 0.09), bits: [bits.slice(0, at).join(""), bits[at], bits.slice(at + 1).join("")] };
+  }).filter((row) => row.score);
+  if (mode !== "like") rows.sort((a, b) => b.score - a.score);
+  lists[lang].replaceChildren(...(rows.length ? rows.slice(0, 4) : [{ score: 0, bits: [["Ничего не нашлось", "Nothing found"][lang], "", ""] }]).map(({ score, bits }, index, all) => {
+    const item = document.createElement("li"), title = document.createElement("span"), hit = document.createElement("mark"), rank = document.createElement("i");
+    hit.textContent = bits[1];
+    title.append(bits[0], hit, bits[2]);
+    rank.className = "rank";
+    rank.style.setProperty("--score", mode === "like" ? "0%" : Math.round(score * 100) + "%");
+    if (index === all.length - 1) { (rows.length ? hit : title).dataset.is = "match"; rank.dataset.is = "rank"; }
+    item.append(title, rank);
+    return item;
+  }));
+  return rows.length;
+}
+function draw() {
+  for (const button of modes) button.ariaPressed = button.value === mode;
+  const [ru, en] = [look(0), look(1)];
+  const why = { like: ["точный кусок текста", "exact piece of text"], forms: ["основа «" + split(fields[0].value).map((word) => stem(word, 0)).join(" ") + "»", "stem “" + split(fields[1].value).map((word) => stem(word, 1)).join(" ") + "”"], fuzzy: ["похожие слова", "similar words"] }[mode];
+  kit.say(found, "Нашлось " + ru + " из 12: " + why[0], "Found " + en + " of 12: " + why[1]);
+}
+for (const field of fields) field.addEventListener("input", draw);
+for (const button of modes) button.addEventListener("click", () => { mode = button.value; draw(); });
+demo.querySelector(".typo").addEventListener("click", () => {
+  const wrong = fields[0].value === "ладки";
+  fields[0].value = wrong ? "лодки" : "ладки";
+  fields[1].value = wrong ? "boats" : "boast";
+  draw();
+});
+return (knobs) => { limit = knobs.similarity; if (started) mode = "fuzzy"; started = true; draw(); };
+'''

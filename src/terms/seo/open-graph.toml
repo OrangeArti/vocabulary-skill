@@ -1,0 +1,130 @@
+term = "Open Graph"
+level = "base"
+kind = "standard"
+aliases = ["link preview", "social card", "og:image"]
+sources = [
+  "https://ogp.me/",
+  "https://www.linkedin.com/help/linkedin/answer/a521928",
+]
+
+[what]
+ru = "Теги в коде страницы, из которых мессенджер или соцсеть собирает превью ссылки: картинка, заголовок и описание."
+en = "Tags in the page code that a messenger or social network turns into a link preview: picture, title and description."
+
+[search]
+ru = ["превью ссылки", "картинка при отправке ссылки", "ссылка в телеграме без картинки", "как ссылка выглядит в соцсетях"]
+en = ["link preview image", "picture when I share a link", "link shows no picture in chat"]
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка из `og:image`. Её замечают первой."
+en = "The picture from `og:image`. People notice it first."
+pro = { ru = "Главное держите ближе к центру: разные сервисы обрезают края по-своему.", en = "Keep the main thing near the center: services crop the edges in their own ways." }
+
+[[parts]]
+name = "link"
+side = "above"
+ru = "Сама ссылка. Теги лежат на странице, в сообщение их никто не пишет."
+en = "The link itself. The tags live on the page, nobody types them into the message."
+
+[[parts]]
+name = "title and text"
+side = "below"
+ru = "Заголовок из `og:title` и фраза из `og:description`. Описание необязательно."
+en = "The title from `og:title` and a line from `og:description`. The description is optional."
+pro = { ru = "Имя сайта в заголовке лишнее: домен часто виден рядом.", en = "Leave the site name out of the title: the domain is often shown nearby." }
+
+[[options]]
+name = "og:title, og:type, og:image, og:url"
+ru = "Четыре обязательных тега протокола."
+en = "The four tags the protocol requires."
+
+[[options]]
+name = "og:image:alt"
+ru = "Описание картинки для тех, кто её не видит. Протокол просит его, если есть `og:image`."
+en = "A description of the picture for people who cannot see it. The protocol asks for it whenever `og:image` is set."
+
+[[options]]
+name = "1.91:1"
+ru = "Пропорция картинки для LinkedIn, не меньше 1200 × 627 px. У других сервисов бывают свои размеры."
+en = "The picture ratio for LinkedIn, at least 1200 × 627 px. Other services may ask for other sizes."
+
+[tip]
+ru = "Сделайте картинку 1200 × 627 px с одной крупной мыслью: в чате она размером со спичечный коробок, мелкий текст пропадёт."
+en = "Make a 1200 × 627 px picture with one big idea: in a chat it is the size of a matchbox, and small text disappears."
+
+[[practice]]
+ru = "Поставьте на каждую страницу четыре обязательных тега: `og:title`, `og:type`, `og:image`, `og:url`."
+en = "Put the four required tags on every page: `og:title`, `og:type`, `og:image`, `og:url`."
+
+[[practice]]
+ru = "Укажите полный адрес картинки, с `https://`, и её описание в `og:image:alt`."
+en = "Give the full picture address, with `https://`, and describe it in `og:image:alt`."
+
+[[practice]]
+ru = "Отдавайте теги сразу в HTML с сервера: многие сервисы не запускают скрипты страницы."
+en = "Send the tags in the HTML from the server: many services do not run the page scripts."
+
+[[practice]]
+ru = "Отправьте ссылку себе в чат и посмотрите. Старое превью может висеть в кэше сервиса."
+en = "Send the link to yourself in a chat and look. The service may keep an old preview in its cache."
+
+[prompt]
+ru = "Добавь на все публичные страницы Open Graph: og:title, og:type, og:image, og:url, ещё og:description и og:image:alt. Картинка 1200 × 627 px, адрес полный. Для каждой страницы свои заголовок и картинка, для остальных одна запасная. Теги должны быть в HTML с сервера."
+en = "Add Open Graph to all public pages: og:title, og:type, og:image, og:url, plus og:description and og:image:alt. The image is 1200 × 627 px with an absolute URL. Give each page its own title and image, with one fallback for the rest. The tags must be in the HTML sent by the server."
+
+[[confused]]
+name = "meta tags"
+ru = "`title` и `description` читают браузер и поисковик. Open Graph читают мессенджеры и соцсети."
+en = "`title` and `description` are for the browser and search engines. Open Graph is for messengers and social networks."
+
+[[confused]]
+name = "favicon"
+ru = "Маленький значок сайта во вкладке, а не картинка в сообщении."
+en = "The small site icon in a tab, not the picture in a message."
+
+[demo]
+html = '''
+<div class="chat">
+  <p class="bubble"><span>[[Едем в субботу?|Going on Saturday?]]</span><u data-is="link">parom.example/heron</u></p>
+  <div class="preview">
+    <div class="shot" data-is="image"><svg class="cover" viewBox="0 0 382 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ferry">
+      <path fill="#f6b45a" d="M0 0h382v160H0z"/><path fill="#f9d08b" d="M0 58h382v40H0z"/><circle cx="292" cy="78" r="30" fill="#fff1c9"/>
+      <path fill="#7a4a5c" d="M0 98q40-26 86-8t70 8z"/><path fill="#1f5a73" d="M0 98h382v62H0z"/><path fill="#fff1c9" opacity=".55" d="M262 104h60v3h-60zm8 10h46v3h-46zm10 10h26v3h-26z"/>
+      <path fill="#fff" d="M112 84h112l10 16H104z"/><path fill="#fff" d="M132 66h70v18h-70z"/><path fill="#c8372d" d="M162 46h18v20h-18z"/><path fill="#14303f" d="M90 100h158l-18 26H108z"/><path fill="#c8372d" d="M94 106h150l-3 5H98z"/>
+      <path fill="#1f5a73" d="M140 71h8v7h-8zm14 0h8v7h-8zm14 0h8v7h-8zm14 0h8v7h-8z"/><path fill="none" stroke="#bfe0e6" stroke-width="3" d="M70 128q12-7 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0"/>
+    </svg><span class="none">[[Картинки нет|No picture]]</span></div>
+    <div class="words" data-is="title and text"><b>[[Паром на остров Цапли|Ferry to Heron Island]]</b><span>[[Каждый час с 7:00, 40 минут в пути|Every hour from 7:00, 40 minutes]]</span></div>
+  </div>
+</div>
+<div class="keys" role="group" aria-label="Open Graph">
+  <button type="button" value="image" aria-pressed="true">og:image</button>
+  <button type="button" value="text" aria-pressed="true">og:title</button>
+</div>
+'''
+css = '''
+.chat { max-width: 340px; margin: 0 auto; padding: 10px; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.3; }
+.bubble { display: grid; justify-items: start; margin: 0 0 8px; }
+.bubble u { color: #1b4fa8; overflow-wrap: anywhere; }
+.preview { overflow: hidden; border-left: 4px solid #1f5a73; border-radius: 6px; background: var(--surface); }
+.cover { display: block; width: 100%; aspect-ratio: 2.6; }
+.words { display: grid; justify-items: start; gap: 2px; padding: 8px 10px; }
+.words b { font-size: 1rem; }
+.none { display: none; }
+.shot[data-off] .cover { display: none; }
+.shot[data-off] .none { display: block; padding: 6px 10px; border-bottom: 1px dashed var(--border); }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 340px; margin: 12px auto 0; }
+.keys button { min-height: 40px; padding: 0 8px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font: 600 0.8125rem ui-monospace, Menlo, Consolas, monospace; text-decoration: line-through; }
+.keys [aria-pressed="true"] { background: #fff; color: var(--ink); text-decoration: none; }
+'''
+js = '''
+const shot = demo.querySelector(".shot"), [title, about] = demo.querySelector(".words").children;
+for (const button of demo.querySelectorAll(".keys button")) button.addEventListener("click", () => {
+  const on = button.ariaPressed !== "true";
+  button.ariaPressed = on;
+  if (button.value === "image") return shot.toggleAttribute("data-off", !on);
+  kit.say(title, ...(on ? ["Паром на остров Цапли", "Ferry to Heron Island"] : ["parom.example", "parom.example"]));
+  kit.say(about, ...(on ? ["Каждый час с 7:00, 40 минут в пути", "Every hour from 7:00, 40 minutes"] : ["Без заголовка и описания", "No title, no description"]));
+});
+'''

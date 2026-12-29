@@ -1,0 +1,148 @@
+term = "Blur-up"
+level = "advanced"
+kind = "heuristic"
+aliases = ["blurred placeholder", "LQIP", "low quality image placeholder"]
+sources = [
+  "https://nextjs.org/docs/app/api-reference/components/image",
+  "https://web.dev/articles/optimize-cls",
+  "https://atlassian.design/foundations/motion/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Пока грузится настоящая картинка, на её месте стоит крошечная размытая копия. Потом резкая плавно проступает поверх."
+en = "While the real image loads, a tiny blurred copy holds its place. Then the sharp one fades in on top."
+
+[search]
+ru = ["размытая картинка пока грузится", "фото сначала мутное потом чёткое", "заглушка для изображения", "картинка проявляется после загрузки"]
+en = ["blurry image while loading", "photo goes from blurry to sharp", "image placeholder"]
+
+[[parts]]
+name = "full image"
+side = "above"
+ru = "Настоящая картинка. Проступает поверх копии, когда загрузится."
+en = "The real image. It fades in over the copy once it has loaded."
+
+[[parts]]
+name = "tiny copy"
+side = "below"
+ru = "Копия шириной в несколько пикселей. Весит мало и приходит вместе со страницей."
+en = "A copy a few pixels wide. It weighs little and arrives with the page."
+pro = { ru = "Берите 10 px или меньше. Большая копия сама начнёт тормозить страницу.", en = "Use 10 px or less. A larger copy starts slowing the page down itself." }
+
+[[options]]
+name = "10 px"
+ru = "Хватает и такой копии: её всё равно растянут и размоют."
+en = "Even this is enough: the copy gets stretched and blurred anyway."
+
+[[options]]
+name = "data URL"
+ru = "Копия записана прямо в HTML, отдельный запрос не нужен."
+en = "The copy is written straight into the HTML, with no extra request."
+
+[[options]]
+name = "dominant color"
+ru = "Проще: вместо копии один основной цвет картинки."
+en = "Simpler: one main color of the image instead of a copy."
+
+[[options]]
+name = "placeholder=blur"
+ru = "Готовая настройка в `next/image`. Для картинок, которые лежат в самом проекте, копия делается сама."
+en = "A built-in setting in `next/image`. For images stored in the project itself, the copy is made for you."
+
+[[knobs]]
+id = "blur"
+ru = "Размытие копии"
+en = "Copy blur"
+unit = "px"
+value = 12
+min = 0
+max = 30
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 0
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Копии хватит 10 px, прямо в коде страницы. Сразу задайте картинке `width` и `height`, чтобы текст под ней не прыгал."
+en = "A 10 px copy written into the page is enough. Set `width` and `height` at once so the text below does not jump."
+
+[[practice]]
+ru = "Задайте картинке `width` и `height`: место под неё займётся до загрузки."
+en = "Set `width` and `height` on the image: its space is taken before it loads."
+
+[[practice]]
+ru = "Сделайте копию шириной до 10 px и запишите её в HTML как data URL."
+en = "Make a copy up to 10 px wide and write it into the HTML as a data URL."
+
+[[practice]]
+ru = "Растяните копию на всё место и размойте. Чуть увеличьте её и обрежьте, иначе по краю пойдёт светлая кайма."
+en = "Stretch the copy over the whole space and blur it. Enlarge it slightly and crop, or a pale rim shows along the edge."
+
+[[practice]]
+ru = "Когда картинка загрузится, проявите её поверх за 150–400 ms."
+en = "Once the image has loaded, fade it in on top over 150–400 ms."
+
+[[practice]]
+ru = "Если картинка уже в кеше, покажите её сразу, без размытия."
+en = "If the image is already cached, show it at once, with no blur."
+
+[prompt]
+ru = "Добавь картинкам blur-up: копия шириной до 10 px в виде data URL, размытие {blur} px, настоящая картинка проступает поверх за {duration} ms после загрузки. Задай width и height, чтобы страница не прыгала. Из кеша показывай сразу."
+en = "Add blur-up to the images: a copy up to 10 px wide as a data URL, blurred by {blur} px, with the real image fading in on top over {duration} ms once loaded. Set width and height so the page does not jump. Show cached images at once."
+
+[[confused]]
+name = "skeleton"
+ru = "Серая заглушка в форме будущего блока. Blur-up показывает цвета самой картинки."
+en = "A gray stand-in shaped like the block to come. Blur-up shows the colors of the image itself."
+
+[[confused]]
+name = "lazy loading"
+ru = "Откладывает загрузку, пока до картинки не докрутят. Blur-up решает, что показать во время ожидания."
+en = "Delays loading until you scroll near the image. Blur-up decides what to show while you wait."
+
+[demo]
+html = '''
+<div class="col">
+  <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="blur-up-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><path fill="#bfe3f5" d="M0 0h320v180H0z"/><circle cx="236" cy="52" r="24" fill="#ffd23f"/><path fill="#5d86b8" d="M0 120l70-66 58 54 46-40 78 62 68-40v90H0z"/><path fill="#2f6b57" d="M0 136c60-28 110-8 160 4s110 6 160-14v54H0z"/></symbol></svg>
+  <div class="frame" data-is="full image">
+    <svg class="low" aria-hidden="true"><use href="#blur-up-scene"/></svg>
+    <svg class="full" aria-hidden="true"><use href="#blur-up-scene"/></svg>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Загрузить заново|Load again]]</button>
+    <span class="tiny" data-is="tiny copy"><svg aria-hidden="true"><use href="#blur-up-scene"/></svg></span>
+  </div>
+</div>
+'''
+css = '''
+.defs { position: absolute; }
+.frame { position: relative; width: min(100%, 320px); height: 148px; margin: 0 auto; overflow: hidden; border-radius: 10px; background: #fff; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.low { filter: blur(var(--blur)); scale: 1.2; }
+.row { justify-content: center; gap: 16px; margin-top: 8px; }
+.tiny { width: 44px; height: 36px; overflow: hidden; border: 2px solid #fff; border-radius: 6px; }
+.tiny svg { display: block; width: 100%; height: 100%; filter: blur(2px); }
+'''
+js = '''
+const full = demo.querySelector(".full");
+let set;
+demo.querySelector("button").addEventListener("click", () => {
+  for (const running of full.getAnimations()) running.cancel();
+  // Сначала «загрузка»: видна только размытая копия
+  const wait = 1000;
+  const total = wait + set.duration;
+  full.animate([{ opacity: 0 }, { opacity: 0, offset: wait / total, easing: "ease-out" }, { opacity: 1 }], total);
+});
+return (knobs) => {
+  set = knobs;
+  demo.style.setProperty("--blur", knobs.blur + "px");
+};
+'''

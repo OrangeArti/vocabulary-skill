@@ -2,7 +2,11 @@ term = "Flat design"
 level = "base"
 kind = "standard"
 aliases = ["flat UI"]
-sources = ["https://www.nngroup.com/articles/flat-design/", "https://www.nngroup.com/articles/flat-design-best-practices/"]
+sources = [
+  "https://www.nngroup.com/articles/flat-design/",
+  "https://www.nngroup.com/articles/flat-design-best-practices/",
+  "https://developer.apple.com/design/human-interface-guidelines/buttons",
+]
 
 [what]
 ru = "Стиль без объёма: ровные заливки, простые формы, никаких теней, бликов и текстур."
@@ -58,9 +62,29 @@ ru = "Вариант"
 en = "Version"
 choices = ["flat", "flat 2.0"]
 
+[tip]
+ru = "Без теней кнопку выдают цвет и отклик: сделайте заметные наведение, нажатие и фокус."
+en = "Without shadows, color and response give a button away: make hover, press and focus clearly visible."
+
+[[practice]]
+ru = "Соберите палитру из 4–6 цветов и дайте каждому роль."
+en = "Build a palette of 4–6 colors and give each a role."
+
+[[practice]]
+ru = "Отметьте всё, что нажимается, цветом и подписью."
+en = "Mark everything clickable with color and a label."
+
+[[practice]]
+ru = "Проверьте экран в оттенках серого: иерархия должна остаться."
+en = "Check the screen in grayscale: the hierarchy should survive."
+
 [prompt]
 ru = "Оформи интерфейс в стиле {style}: ровные заливки без градиентов, простые иконки из одного набора. Кнопки выделяй цветом и подписью, ссылки подчёркивай, чтобы было видно, что нажимается."
 en = "Style the interface as {style}: solid fills without gradients, simple icons from one set. Mark buttons with color and a label and underline links, so it is clear what is clickable."
+
+[image]
+ru = "Плоская иллюстрация велосипеда у киоска: простые геометрические формы, ровные заливки, пять цветов, одинаковая толщина деталей, вид строго сбоку, однотонный фон, без бликов и градиентов."
+en = "A flat illustration of a bicycle by a kiosk: simple geometric shapes, solid fills, five colors, consistent detail thickness, straight side view, plain background, no highlights or gradients."
 
 [[confused]]
 name = "Material Design"

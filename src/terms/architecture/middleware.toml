@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://expressjs.com/en/guide/using-middleware/",
   "https://expressjs.com/en/guide/writing-middleware/",
+  "https://expressjs.com/en/guide/error-handling/",
 ]
 
 [what]
@@ -53,6 +54,10 @@ en = "Where it applies: the whole app or only some addresses, such as `/api`."
 name = "error middleware"
 ru = "Ловит ошибки остальных шагов. В Express у него четыре аргумента: `err, req, res, next`."
 en = "Catches errors from the other steps. In Express it takes four arguments: `err, req, res, next`."
+
+[tip]
+ru = "Обработчик ошибок подключайте последним, после всех остальных `app.use()` и маршрутов."
+en = "Register the error handler last, after all other `app.use()` calls and routes."
 
 [prompt]
 ru = "Добавь middleware для всех адресов `/api`: сначала запись в журнал, потом проверка токена. Без токена сразу отвечай 401 и не вызывай handler. Не копируй проверку в каждый handler."

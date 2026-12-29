@@ -1,0 +1,153 @@
+term = "Transform origin"
+level = "base"
+kind = "standard"
+aliases = ["transform-origin", "scale origin", "pivot point"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://www.radix-ui.com/primitives/docs/components/popover",
+  "https://base-ui.com/react/handbook/animation",
+  "https://atlassian.design/foundations/motion/",
+]
+
+[what]
+ru = "Точка, из которой элемент растёт и вокруг которой крутится. По ней видно, откуда взялось меню: из своей кнопки или из пустоты."
+en = "The point an element grows from and turns around. It shows where a menu came from: its own button or thin air."
+
+[search]
+ru = ["меню вырастает из кнопки", "точка, вокруг которой крутится", "откуда растёт окно", "меню появляется не из того угла"]
+en = ["menu grows out of its button", "point an element rotates around", "popup opens from the wrong corner"]
+
+[[parts]]
+name = "origin"
+ru = "Точка опоры. При росте и повороте она стоит на месте, движется всё остальное."
+en = "The fixed point. It stays still while everything else grows or turns around it."
+pro = { ru = "Ставьте её на сторону кнопки. Значение по умолчанию, центр, для меню почти всегда неверно.", en = "Put it on the side of the button. The default, the center, is wrong for most menus." }
+
+[[parts]]
+name = "trigger"
+side = "above"
+ru = "Кнопка, которая открывает меню."
+en = "The button that opens the menu."
+
+[[parts]]
+name = "start size"
+side = "below"
+ru = "Размер, с которого начинается рост. Он прижат к точке origin."
+en = "The size the growth starts from. It sits against the origin point."
+
+[[options]]
+name = "center"
+ru = "По умолчанию, то же самое, что `50% 50%`. Подходит окну по центру экрана."
+en = "The default, the same as `50% 50%`. Fits a dialog in the middle of the screen."
+
+[[options]]
+name = "top right"
+ru = "Слова `top`, `right`, `bottom`, `left` и их пары. Так задают угол или сторону."
+en = "The words `top`, `right`, `bottom`, `left` and their pairs set a corner or a side."
+
+[[options]]
+name = "20px 100%"
+ru = "Точное место: сначала по горизонтали, потом по вертикали. Проценты считаются от размера самого элемента."
+en = "An exact spot: horizontal first, then vertical. Percentages refer to the size of the element itself."
+
+[[options]]
+name = "SVG"
+ru = "У фигур внутри SVG точка по умолчанию не в центре, а в `0 0`. Поэтому значок при повороте улетает в сторону."
+en = "Shapes inside an SVG start from `0 0`, not the center. That is why a rotating icon flies off to the side."
+
+[[knobs]]
+id = "origin"
+ru = "Точка"
+en = "Origin"
+choices = ["top right", "center", "top left", "bottom left"]
+
+[[knobs]]
+id = "start"
+ru = "Начальный размер"
+en = "Start scale"
+unit = "%"
+value = 90
+min = 0
+max = 100
+good = [90, 97]
+
+[tip]
+ru = "Меню и поповер должны расти от своей кнопки: кнопка справа сверху — `top right`. Из центра растёт только окно посреди экрана."
+en = "Grow menus and popovers from their button: a button at the top right means `top right`. Only a centered dialog grows from its center."
+
+[[practice]]
+ru = "Посмотрите, с какой стороны от меню стоит кнопка, и поставьте точку на эту сторону или угол."
+en = "Check which side of the menu the button is on and put the origin on that side or corner."
+
+[[practice]]
+ru = "Учтите, что у края экрана меню может открыться в другую сторону. Тогда должна переехать и точка."
+en = "Remember that near a screen edge the menu may open the other way. The origin has to move with it."
+
+[[practice]]
+ru = "Возьмите готовое значение, если меню из библиотеки: в Radix это `--radix-popover-content-transform-origin`, в Base UI — `--transform-origin`."
+en = "Use the ready value if the menu comes from a library: `--radix-popover-content-transform-origin` in Radix, `--transform-origin` in Base UI."
+
+[[practice]]
+ru = "Начинайте рост с 90% или больше и добавьте проявление. Для выпадающего меню хватает 150 ms."
+en = "Start the growth at 90% or more and add a fade. 150 ms is enough for a dropdown."
+
+[prompt]
+ru = "Сделай, чтобы меню росло от своей кнопки: transform-origin: {origin}, scale от {start}% до 100% вместе с opacity, 150 ms, ease-out. Если меню открылось в другую сторону, точка тоже меняется. При prefers-reduced-motion только opacity."
+en = "Make the menu grow from its button: transform-origin: {origin}, scale from {start}% to 100% together with opacity, 150 ms, ease-out. If the menu flips to another side, the origin flips too. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "transform"
+ru = "Само изменение: рост, поворот, сдвиг. Transform origin говорит, относительно какой точки оно происходит."
+en = "The change itself: growth, rotation, a shift. Transform origin says which point it happens around."
+
+[[confused]]
+name = "position"
+ru = "Где элемент стоит. Transform origin не двигает его, а влияет только на рост, поворот и наклон."
+en = "Where the element sits. Transform origin does not move it; it only affects scaling, rotation and skew."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="head"><b>[[Отпуск.pdf|Trip.pdf]]</b><button type="button" class="btn ghost" data-is="trigger"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="3" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="17" cy="10" r="2"/></svg><span class="hidden">[[Открыть меню|Open the menu]]</span></button></div>
+  <div class="place">
+    <div class="menu"><span>[[Открыть|Open]]</span><span>[[Поделиться|Share]]</span><span>[[Удалить|Delete]]</span></div>
+    <span class="start" data-is="start size"></span>
+    <span class="dot" data-is="origin"></span>
+  </div>
+  <button type="button" class="btn slow">[[Медленно|Slow motion]]</button>
+</div>
+'''
+css = '''
+.scene { display: grid; gap: 8px; max-width: 300px; margin: 0 auto; padding-right: 8px; }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head .btn { display: grid; place-items: center; min-width: 44px; padding: 0; }
+.place { position: relative; justify-self: end; width: 200px; }
+.menu { display: grid; padding: 4px 0 14px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; }
+.menu span { padding: 4px 0 4px 32px; }
+.menu > span:last-child { color: var(--design); }
+.menu span span { padding: 0; }
+.start { position: absolute; left: calc(var(--x) * (100% - var(--start))); top: calc(var(--y) * (100% - var(--start))); width: var(--start); height: var(--start); border: 2px dashed var(--movement); border-radius: 10px; pointer-events: none; }
+.dot { position: absolute; left: calc(var(--x) * 100% - 8px); top: calc(var(--y) * 100% - 8px); width: 16px; height: 16px; border: 3px solid var(--ink); border-radius: 50%; background: var(--point); }
+.slow { justify-self: end; }
+'''
+js = '''
+const menu = demo.querySelector(".menu");
+const places = { "top right": [1, 0], center: [0.5, 0.5], "top left": [0, 0], "bottom left": [0, 1] };
+let set;
+const play = (duration) => {
+  for (const running of menu.getAnimations()) running.cancel();
+  const frames = kit.calm.matches ? { opacity: [0, 1] } : { opacity: [0, 1], scale: [set.start / 100, 1] };
+  menu.animate(frames, { duration, easing: "cubic-bezier(0, 0, 0.3, 1)" });
+};
+demo.querySelector(".head button").addEventListener("click", () => play(150));
+demo.querySelector(".slow").addEventListener("click", () => play(1200));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  const [x, y] = places[knobs.origin];
+  menu.style.transformOrigin = knobs.origin;
+  for (const [name, value] of Object.entries({ "--x": x, "--y": y, "--start": Math.max(knobs.start, 6) + "%" })) demo.style.setProperty(name, value);
+  if (!first) play(600);
+};
+'''

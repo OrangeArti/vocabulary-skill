@@ -1,0 +1,133 @@
+term = "Canonical URL"
+level = "advanced"
+kind = "standard"
+aliases = ["rel=canonical", "canonical link"]
+sources = [
+  "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+]
+
+[what]
+ru = "Подсказка поисковику, какой адрес главный, если одна и та же страница открывается по нескольким: с фильтром, с рекламной меткой."
+en = "A hint that tells search engines which address is the main one when the same page opens at several: with a filter, with an ad tag."
+
+[search]
+ru = ["канонический адрес", "дубли страниц в поиске", "одна страница по разным ссылкам", "главный адрес страницы"]
+en = ["duplicate pages in search", "same page different links", "main address of a page"]
+
+[[parts]]
+name = "duplicate"
+side = "below"
+ru = "Адрес-двойник. Открывает ту же страницу, отличается только хвостом."
+en = "A twin address. It opens the same page and differs only in its tail."
+
+[[parts]]
+name = "main page"
+side = "above"
+ru = "Адрес, который вы хотите видеть в поиске."
+en = "The address you want to see in search."
+
+[[parts]]
+name = "canonical link"
+side = "above"
+ru = "Строка `<link rel=\"canonical\">` в `<head>` двойника. Указывает на главный адрес."
+en = "The `<link rel=\"canonical\">` line in the `<head>` of a twin. It points at the main address."
+pro = { ru = "Пишите адрес целиком, с `https://`. Относительный однажды уведёт на тестовый сайт.", en = "Write the whole address, with `https://`. A relative one can end up pointing at your test site." }
+
+[[options]]
+name = "redirect"
+ru = "Сильный сигнал. Подходит, если второй адрес больше не нужен."
+en = "A strong signal. Right when the second address is no longer needed."
+
+[[options]]
+name = "rel=canonical"
+ru = "Сильный сигнал. Оба адреса продолжают открываться."
+en = "A strong signal. Both addresses keep working."
+
+[[options]]
+name = "sitemap"
+ru = "Слабый сигнал: в карту сайта кладут только главные адреса."
+en = "A weak signal: list only the main addresses in the sitemap."
+
+[tip]
+ru = "Все сигналы должны указывать на один адрес: canonical, sitemap и внутренние ссылки. Если они спорят, поисковик решит сам."
+en = "Make every signal point at one address: canonical, sitemap and internal links. If they disagree, the search engine decides."
+
+[[practice]]
+ru = "Найдите двойников: фильтры, сортировка, метки `utm`, адреса с `www` и без."
+en = "Find the twins: filters, sorting, `utm` tags, addresses with and without `www`."
+
+[[practice]]
+ru = "Выберите главный адрес, обычно самый короткий и без параметров."
+en = "Choose the main address, usually the shortest one with no parameters."
+
+[[practice]]
+ru = "Поставьте на двойниках `rel=canonical` с полным адресом главной страницы."
+en = "Add `rel=canonical` with the full main address to every twin."
+
+[[practice]]
+ru = "Проверьте, что sitemap и меню ведут на тот же адрес."
+en = "Check that the sitemap and the menu lead to the same address."
+
+[prompt]
+ru = "Одна страница товара открывается по нескольким адресам: с цветом, сортировкой и utm-метками. Добавь в head link rel=\"canonical\" с полным https-адресом без параметров. В sitemap и внутренних ссылках оставь только этот адрес. Покажи список страниц и их canonical."
+en = "One product page opens at several addresses: with color, sorting and utm tags. Add link rel=\"canonical\" to the head with the full https address without parameters. Keep only that address in the sitemap and internal links. Show me the list of pages with their canonical."
+
+[[confused]]
+name = "redirect"
+ru = "Уводит на другой адрес самого посетителя. Canonical видят только поисковики."
+en = "Moves the visitor to another address. Only search engines look at canonical."
+
+[[confused]]
+name = "robots.txt and noindex"
+ru = "Noindex убирает страницу из поиска. Canonical выбирает, под каким адресом её показать."
+en = "Noindex removes a page from search. Canonical picks the address it is shown at."
+
+[demo]
+html = '''
+<div class="ways">
+  <button type="button" value="/hat" data-is="main page">/hat<svg viewBox="0 0 80 64" width="35" height="28" aria-hidden="true"><path d="M12 46q0-34 28-34t28 34z" fill="#c8372d"/><path d="M15 34l6-5 6 5 6-5 7 5 7-5 6 5 6-5 6 5" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="42" width="64" height="15" rx="7" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/><circle cx="40" cy="9" r="8" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/></svg></button>
+  <button type="button" value="/hat?color=red">/hat?color=red<svg viewBox="0 0 80 64" width="35" height="28" aria-hidden="true"><path d="M12 46q0-34 28-34t28 34z" fill="#c8372d"/><path d="M15 34l6-5 6 5 6-5 7 5 7-5 6 5 6-5 6 5" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="42" width="64" height="15" rx="7" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/><circle cx="40" cy="9" r="8" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/></svg></button>
+  <button type="button" value="/hat?sort=price">/hat?sort=price<svg viewBox="0 0 80 64" width="35" height="28" aria-hidden="true"><path d="M12 46q0-34 28-34t28 34z" fill="#c8372d"/><path d="M15 34l6-5 6 5 6-5 7 5 7-5 6 5 6-5 6 5" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="42" width="64" height="15" rx="7" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/><circle cx="40" cy="9" r="8" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/></svg></button>
+  <button type="button" value="/hat?utm=mail" data-is="duplicate">/hat?utm=mail<svg viewBox="0 0 80 64" width="35" height="28" aria-hidden="true"><path d="M12 46q0-34 28-34t28 34z" fill="#c8372d"/><path d="M15 34l6-5 6 5 6-5 7 5 7-5 6 5 6-5 6 5" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="42" width="64" height="15" rx="7" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/><circle cx="40" cy="9" r="8" fill="#f3e9d8" stroke="#8a7a5c" stroke-width="2"/></svg></button>
+  <svg class="lines" aria-hidden="true"></svg>
+  <span class="rope" data-is="canonical link"></span>
+</div>
+<div class="foot"><p class="result" role="status"></p><button type="button" class="link" aria-pressed="true">canonical</button></div>
+'''
+css = '''
+.ways { position: relative; display: grid; gap: 6px; padding-right: 56px; }
+.ways button { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 8px 0 12px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font: 600 0.875rem ui-monospace, Menlo, Consolas, monospace; text-align: left; }
+.ways [aria-pressed="true"] { background: var(--point); }
+.lines { position: absolute; right: 0; top: 0; width: 56px; height: 100%; }
+.lines path { fill: none; stroke: #fff; stroke-width: 2.5; }
+.rope { position: absolute; right: 8px; top: 16px; bottom: 16px; width: 20px; pointer-events: none; }
+.foot { display: grid; grid-template-columns: calc(75% - 54px) 1fr; align-items: center; gap: 24px; min-height: 52px; margin-top: 10px; }
+.result { margin: 0; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.link { min-height: 36px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font: 600 0.8125rem ui-monospace, Menlo, Consolas, monospace; text-decoration: line-through; }
+.link[aria-pressed="true"] { background: #fff; color: var(--ink); text-decoration: none; }
+'''
+js = '''
+const buttons = [...demo.querySelectorAll(".ways button")], lines = demo.querySelector(".lines"), link = demo.querySelector(".link"), result = demo.querySelector(".result");
+let main = buttons[0], on = true;
+function draw() {
+  const middle = (button) => button.offsetTop + button.offsetHeight / 2, end = middle(main);
+  link.ariaPressed = on;
+  for (const button of buttons) {
+    button.ariaPressed = on && button === main;
+    delete button.dataset.is;
+  }
+  main.dataset.is = "main page";
+  buttons.findLast((button) => button !== main).dataset.is = "duplicate";
+  const ways = buttons.filter((button) => button !== main).map((button) => {
+    const start = middle(button), turn = Math.sign(end - start) * 8;
+    return on ? "M4 " + start + "H26q8 0 8 " + turn + "V" + (end - turn) + "q0 " + turn + " -8 " + turn + "H10" : "M4 " + start + "H26";
+  });
+  lines.innerHTML = ways.map((way) => '<path d="' + way + '"' + (on ? "" : ' stroke-dasharray="3 5"') + "/>").join("") + (on ? '<path d="M14 ' + (end - 6) + "l-8 6 8 6" + '"/>' : "");
+  if (on) kit.say(result, "Просим показывать в поиске " + main.value, "We ask search to show " + main.value);
+  else kit.say(result, "Подсказки нет: поисковик выберет адрес сам", "No hint: the search engine picks one itself");
+}
+for (const button of buttons) button.addEventListener("click", () => { main = button; on = true; draw(); });
+link.addEventListener("click", () => { on = !on; draw(); });
+new ResizeObserver(draw).observe(demo.querySelector(".ways"));
+draw();
+'''

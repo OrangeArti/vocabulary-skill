@@ -1,0 +1,180 @@
+term = "Copy space"
+level = "base"
+kind = "standard"
+aliases = ["room for copy", "text-safe area"]
+sources = [
+  "https://create.stockphoto.com/news/copyspace-in-stock-photography/",
+  "https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/",
+]
+
+[what]
+ru = "Спокойный участок картинки, который нарочно оставили пустым, чтобы на него лёг заголовок или кнопка."
+en = "A calm area of a picture left empty on purpose so that a headline or a button can sit there."
+
+[search]
+ru = ["место под текст на картинке", "куда поставить заголовок на фото", "текст не читается на фотографии", "воздух под заголовок", "картинка для баннера с пустым местом"]
+en = ["room for text in a photo", "headline unreadable on image", "empty side for banner text", "where to put text on a picture"]
+
+[[parts]]
+name = "subject"
+side = "above"
+ru = "Герой кадра. Его сдвигают к краю, чтобы другая сторона освободилась."
+en = "The hero of the frame. It is moved to one side to free up the other."
+
+[[parts]]
+name = "quiet zone"
+side = "above"
+ru = "Пустое место без мелких деталей: небо, стена, вода, стол."
+en = "An empty area with no small detail: sky, a wall, water, a table."
+pro = { ru = "Проверяйте на телефоне: при обрезке по бокам пустое место пропадает первым.", en = "Check on a phone: when the sides are cropped, the empty area goes first." }
+
+[[parts]]
+name = "headline"
+side = "above"
+ru = "Настоящий текст поверх картинки, а не нарисованный внутри неё."
+en = "Real text over the picture, not painted inside it."
+
+[[options]]
+name = "left / right"
+ru = "Обычный выбор для широкого баннера: герой с одного края, текст с другого."
+en = "The usual choice for a wide banner: the hero on one side, the text on the other."
+
+[[options]]
+name = "top / bottom"
+ru = "Для вертикальных форматов: истории, афиши, экрана телефона."
+en = "For tall formats: a story, a poster, a phone screen."
+
+[[options]]
+name = "look room"
+ru = "Место перед тем, кто смотрит или движется. Туда же удобно ставить текст: взгляд сам ведёт к нему."
+en = "Room in front of someone who looks or moves. Text fits well there: the gaze leads to it."
+
+[[knobs]]
+id = "position"
+ru = "Паром от левого края"
+en = "Ferry from the left"
+unit = "%"
+value = 78
+min = 18
+max = 82
+
+[[knobs]]
+id = "detail"
+ru = "Деталей на фоне"
+en = "Background detail"
+unit = "%"
+value = 0
+min = 0
+max = 100
+step = 10
+
+[tip]
+ru = "Просите место, а не «минимализм»: «паром в правом нижнем углу, слева и сверху чистое небо под заголовок»."
+en = "Ask for a place, not “minimalism”: “the ferry in the lower right corner, clear sky on the left and above for a headline”."
+
+[[practice]]
+ru = "Сначала напишите заголовок. Его длина решает, сколько пустоты нужно."
+en = "Write the headline first. Its length decides how much room you need."
+
+[[practice]]
+ru = "Назовите угол для героя и чем заполнена остальная часть: небо, стена, ткань."
+en = "Name a corner for the hero and what fills the rest: sky, a wall, cloth."
+
+[[practice]]
+ru = "Оставьте место перед тем, кто движется или смотрит, а не за спиной."
+en = "Leave the room in front of whoever moves or looks, not behind their back."
+
+[[practice]]
+ru = "Поставьте текст поверх картинки в вёрстке: его можно перевести, исправить и прочитать скринридером."
+en = "Set the text over the picture in code: it can be translated, corrected and read by a screen reader."
+
+[[practice]]
+ru = "Проверьте узкий экран и выберите точку обрезки, чтобы герой не ушёл за край."
+en = "Check a narrow screen and choose the crop point so the hero stays in the frame."
+
+[prompt]
+ru = "Сделай первый экран для паромной линии с картинкой на всю ширину. Паром стоит на {position}% ширины, на свободной стороне заголовок и кнопка обычным HTML-текстом. Деталей под текстом не больше {detail}%. На телефоне сдвинь кадр через object-position, чтобы паром остался виден, а текст перенеси наверх, на небо. Контраст текста от 4.5:1."
+en = "Build a first screen for a ferry line with a full-width picture. The ferry sits at {position}% of the width, the headline and button go on the free side as ordinary HTML text. Keep detail under the text to {detail}% at most. On a phone, shift the crop with object-position so the ferry stays visible, and move the text up onto the sky. Text contrast at least 4.5:1."
+
+[image]
+ru = "Рекламный кадр 16:9: маленький красно-белый паром в правом нижнем углу идёт влево по спокойной воде. Вся левая половина и верх — ровное бледно-персиковое утреннее небо без облаков, место под заголовок. Мягкий рассеянный свет, приглушённые цвета, никаких надписей."
+en = "A 16:9 advertising shot: a small red and white ferry in the lower right corner sails left over calm water. The whole left half and the top are an even pale peach morning sky with no clouds, room for a headline. Soft diffused light, muted colors, no lettering."
+
+[[confused]]
+name = "white space"
+ru = "Пустота между блоками страницы. Copy space — пустота внутри самой картинки."
+en = "Emptiness between blocks of a page. Copy space is emptiness inside the picture itself."
+
+[[confused]]
+name = "negative space"
+ru = "Любая пустота вокруг героя. Copy space оставляют именно под текст."
+en = "Any emptiness around the hero. Copy space is kept for text."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="ad">
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <defs><linearGradient id="copy-space-sky" x2="0" y2="1"><stop offset="0" stop-color="#ffd9bd"/><stop offset="1" stop-color="#fff0dc"/></linearGradient></defs>
+    <path fill="url(#copy-space-sky)" d="M0 0h320v152H0z"/>
+    <g class="busy"></g>
+    <path fill="#9ccbd0" d="M0 150h320v50H0z"/><path fill="#b9dcdc" d="M0 150h320v5H0z"/>
+    <g class="waves" fill="none" stroke="#e9f7f5" stroke-width="2" stroke-linecap="round"><path d="M20 172h26M120 186h34M210 170h20M268 188h30M70 192h16"/></g>
+    <g class="ferry"><g class="hull">
+      <path fill="#e9f7f5" d="M-58 160q-14 3-6 6h124q10-3-4-6z"/>
+      <path fill="#fff" d="M-44 118h72l8 16h-84z"/><path fill="#f4e3cf" d="M-36 104h52l6 14h-60z"/>
+      <path fill="#d8432b" d="M-54 134h126l-30 28h-90z"/><path fill="#fff" d="M-53 139h120l-5 4H-52z"/>
+      <path fill="#16203a" d="M-38 122h8v7h-8zM-26 122h8v7h-8zM-14 122h8v7h-8zM-2 122h8v7h-8zM10 122h8v7h-8zM4 108h11l3 6H4z"/>
+      <path fill="#d8432b" d="M-28 84h14v20h-14z"/><path fill="#16203a" d="M-28 84h14v6h-14z"/>
+      <path stroke="#16203a" stroke-width="1.5" d="M20 118V88M20 92l24 40"/><path fill="#ffb52e" d="M20 88l13 4-13 4z"/>
+    </g><rect data-is="subject" x="-58" y="84" width="118" height="78" fill="none"/></g>
+  </svg>
+  <i class="zone" data-is="quiet zone"></i>
+  <div class="copy-block">
+    <b data-is="headline">[[На остров за сорок минут|The island in forty minutes]]</b>
+    <span>[[Первый паром в 6:40|First ferry at 6:40]]</span>
+  </div>
+</div>
+<div class="row"><button type="button" class="btn">[[Развернуть паром|Turn the ferry]]</button></div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.ad { position: relative; border-radius: 12px; overflow: hidden; container-type: inline-size; color: #10264a; }
+svg { display: block; width: 100%; }
+.copy-block { position: absolute; left: 5cqi; top: 6cqi; width: 45cqi; display: grid; gap: 1.5cqi; }
+.zone { position: absolute; left: 4cqi; top: 0; width: 92cqi; height: 5cqi; }
+.copy-block.right { left: 50cqi; }
+.copy-block b { font-size: clamp(1.125rem, 7.6cqi, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.copy-block > span { font-size: clamp(0.875rem, 4.4cqi, 1.5rem); font-weight: 600; line-height: 1.2; }
+.row { margin-top: 12px; }
+.note { min-height: 3em; margin-top: 8px; }
+.hull { transition: transform 0.4s; }
+@media (prefers-reduced-motion: reduce) { .hull { transition: none; } }
+'''
+js = '''
+const block = demo.querySelector(".copy-block"), ferry = demo.querySelector(".ferry"), hull = demo.querySelector(".hull"), busy = demo.querySelector(".busy");
+const colors = ["#f59b7c", "#7fc4c0", "#f3c15a", "#e8a5b8", "#a9c37a"];
+// Город, шары и чайки: чем больше деталей, тем их больше за текстом
+const items = [];
+for (let i = 0; i < 26; i++) {
+  const x = (i * 53) % 320 - 8, tall = 34 + (i * 37) % 92, color = colors[i % 5];
+  items.push('<path fill="' + color + '" d="M' + x + ' 150v-' + tall + 'l11-10 11 10v' + tall + 'z"/><path fill="#fff6e6" d="M' + (x + 4) + " " + (158 - tall) + 'h5v7h-5zM' + (x + 13) + " " + (158 - tall) + 'h5v7h-5zM' + (x + 4) + " " + (172 - tall) + 'h5v7h-5zM' + (x + 13) + " " + (172 - tall) + 'h5v7h-5z"/>');
+  if (i % 2) items.push('<path fill="none" stroke="#8a9bb0" stroke-width="2" d="M' + ((i * 71) % 300) + " " + (12 + (i * 23) % 50) + 'q5-6 9 0q5-6 9 0"/>');
+}
+let set, back = true;
+function draw() {
+  const x = set.position * 3.2, right = set.position < 50;
+  ferry.setAttribute("transform", "translate(" + x + " 0)");
+  hull.style.transform = back ? "scaleX(-1)" : "";
+  block.classList.toggle("right", right);
+  busy.innerHTML = items.slice(0, Math.round(items.length * set.detail / 100)).join("");
+  const hit = right ? x + 60 > 160 : x - 60 < 160, away = back === right;
+  const note = demo.querySelector(".note");
+  if (hit) kit.say(note, "Паром залез под текст: места мало.", "The ferry slips under the text: not enough room.");
+  else if (set.detail > 30) kit.say(note, "Место есть, но оно пёстрое: читать трудно.", "There is room, but it is busy: hard to read.");
+  else if (away) kit.say(note, "Паром уплывает из кадра, прочь от текста.", "The ferry sails out of the frame, away from the text.");
+  else kit.say(note, "Тихий фон, паром идёт к заголовку.", "A quiet background, the ferry sails to the headline.");
+}
+demo.querySelector("button").addEventListener("click", () => { back = !back; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

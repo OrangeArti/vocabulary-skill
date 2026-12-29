@@ -5,6 +5,7 @@ aliases = ["database sharding"]
 sources = [
   "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
   "https://www.mongodb.com/docs/manual/sharding/",
+  "https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/",
 ]
 
 [what]
@@ -68,6 +69,10 @@ en = "Shards"
 value = 3
 min = 2
 max = 4
+
+[tip]
+ru = "Берите ключ с множеством разных значений, который не растёт по порядку: иначе данные и новые записи соберутся на одном шарде."
+en = "Pick a key with many distinct values that does not just keep increasing, or data and new writes pile up on one shard."
 
 [prompt]
 ru = "Раздели таблицу заказов на шарды. Количество: {count}, shard key: user_id, стратегия: {strategy}. Заказы одного человека должны лежать в одном шарде. Перечисли запросы, которым придётся обходить все шарды."

@@ -71,6 +71,10 @@ value = 24
 min = 8
 max = 40
 
+[tip]
+ru = "Добавьте переход по первой букве: набрали «р» — focus прыгнул к следующему узлу на «р»."
+en = "Add type-ahead: press \"r\" and focus jumps to the next node whose name starts with \"r\"."
+
 [prompt]
 ru = "Сделай tree view для папок и файлов: indent {indent} px на уровень, indent guides, toggle слева от названия. Роли tree и treeitem, стрелки на клавиатуре раскрывают и сворачивают узлы. Запоминай, что раскрыто."
 en = "Build a tree view for folders and files: {indent} px indent per level, indent guides, toggle to the left of the name. Use tree and treeitem roles, with arrow keys opening and closing nodes. Remember what is open."

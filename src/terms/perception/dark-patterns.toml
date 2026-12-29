@@ -58,6 +58,26 @@ name = "nagging"
 ru = "Один и тот же вопрос снова и снова, пока не согласитесь."
 en = "The same question again and again until you agree."
 
+[tip]
+ru = "Пройдите отписку и отказ сами и посчитайте шаги: выйти должно быть не труднее, чем согласиться."
+en = "Go through cancelling and declining yourself and count the steps: getting out should be no harder than getting in."
+
+[[practice]]
+ru = "Пройдите покупку, подписку и отмену как новый пользователь."
+en = "Go through buying, subscribing and cancelling as a new user."
+
+[[practice]]
+ru = "Проверьте, что все галочки по умолчанию сняты."
+en = "Check that every box is unticked by default."
+
+[[practice]]
+ru = "Покажите полную цену до последнего шага."
+en = "Show the full price before the last step."
+
+[[practice]]
+ru = "Сделайте отказ таким же заметным, как согласие."
+en = "Make declining as visible as accepting."
+
 [prompt]
 ru = "Проверь форму на dark patterns: fake urgency, preselection, confirmshaming, hidden costs, hard to cancel. Галочки по умолчанию снимай, отказ делай таким же заметным, как согласие, отмену — такой же простой, как подписку."
 en = "Check the form for dark patterns: fake urgency, preselection, confirmshaming, hidden costs, hard to cancel. Leave checkboxes off by default, make refusing as visible as agreeing and cancelling as easy as signing up."

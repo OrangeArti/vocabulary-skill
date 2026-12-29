@@ -6,6 +6,7 @@ sources = [
   "https://legacy.reactjs.org/docs/faq-internals.html",
   "https://react.dev/learn/render-and-commit",
   "https://vuejs.org/guide/extras/rendering-mechanism.html",
+  "https://react.dev/reference/react/memo",
 ]
 
 [what]
@@ -45,6 +46,10 @@ en = "Moving the difference into the real DOM. React calls this step commit. In 
 name = "key"
 ru = "Постоянное имя пункта в списке. По нему библиотека понимает, что пункт переехал, а не появился заново."
 en = "A stable name for a list item. It tells the library that an item moved and is not a new one."
+
+[tip]
+ru = "Не лечите всё подряд через `memo`. Сначала найдите в React Profiler, что правда перерисовывается долго."
+en = "Don’t wrap everything in `memo`. First use React Profiler to find what is actually slow to re-render."
 
 [prompt]
 ru = "При вводе в поле перерисовывается весь список. Дай каждому пункту постоянный `key` из id, а не из номера, и сделай так, чтобы заново рендерились только изменившиеся пункты."

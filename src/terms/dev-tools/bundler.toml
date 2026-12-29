@@ -2,7 +2,11 @@ term = "Bundler"
 level = "base"
 kind = "standard"
 aliases = ["module bundler"]
-sources = ["https://webpack.js.org/concepts/", "https://vite.dev/guide/why.html"]
+sources = [
+  "https://webpack.js.org/concepts/",
+  "https://vite.dev/guide/why.html",
+  "https://vite.dev/config/build-options.html",
+]
 
 [what]
 ru = "Инструмент, который собирает десятки файлов проекта в один или несколько готовых для браузера."
@@ -51,6 +55,10 @@ en = "Drops code that nobody uses."
 name = "code splitting"
 ru = "Делит результат на части, чтобы страница грузила только нужное."
 en = "Splits the result so a page loads only what it needs."
+
+[tip]
+ru = "Открывайте отчёт о размерах после сборки: Vite предупреждает о файлах больше 500 kB, и причиной часто оказывается одна тяжёлая библиотека."
+en = "Read the size report after each build: Vite warns about chunks over 500 kB, and often a single heavy library is the cause."
 
 [prompt]
 ru = "Настрой сборку на Vite: минификация, tree shaking, отдельный файл для каждой страницы через динамический import. После сборки покажи размеры файлов и самые тяжёлые зависимости."

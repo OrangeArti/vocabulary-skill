@@ -53,6 +53,10 @@ ru = "ON DELETE"
 en = "ON DELETE"
 choices = ["RESTRICT", "CASCADE", "SET NULL"]
 
+[tip]
+ru = "Выбирайте по смыслу: CASCADE — для частей, которые без родителя не существуют (строки заказа), для самостоятельных вещей — RESTRICT."
+en = "Choose by meaning: CASCADE for parts that cannot exist without the parent (order lines), RESTRICT for things that stand on their own."
+
 [prompt]
 ru = "Свяжи `orders.customer_id` с `customers.id` через foreign key, ON DELETE {action}. Добавь index на `customer_id`: PostgreSQL сам его не создаёт."
 en = "Link `orders.customer_id` to `customers.id` with a foreign key, ON DELETE {action}. Add an index on `customer_id`: PostgreSQL does not create one for you."

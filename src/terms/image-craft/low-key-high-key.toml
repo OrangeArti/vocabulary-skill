@@ -1,0 +1,188 @@
+term = "Low key and high key"
+level = "advanced"
+kind = "standard"
+aliases = ["low-key lighting", "high-key lighting"]
+sources = [
+  "https://en.wikipedia.org/wiki/Low-key_lighting",
+  "https://en.wikipedia.org/wiki/High-key_lighting",
+  "https://www.nationalgallery.org.uk/paintings/glossary/chiaroscuro",
+]
+
+[what]
+ru = "Тон всего кадра. Low key почти весь тёмный, свет выхватывает главное. High key светлый, почти без теней."
+en = "The tone of the whole picture. Low key is mostly dark, light picks out the main thing. High key is bright with almost no shadows."
+
+[search]
+ru = ["мрачный кадр с одним пятном света", "светлая воздушная картинка", "низкий и высокий ключ", "светотень как в старой живописи", "кьяроскуро", "тёмное фото с одним источником света"]
+en = ["dark moody lighting", "bright airy photo", "chiaroscuro", "light like an old painting", "almost no shadows", "lighting ratio"]
+
+[[parts]]
+name = "lit side"
+side = "above"
+ru = "Сюда падает главный свет. В обоих тонах она остаётся светлой."
+en = "The key light falls here. It stays bright in both tones."
+
+[[parts]]
+name = "shadow side"
+side = "above"
+ru = "Насколько она тёмная, решает второй, заполняющий свет."
+en = "How dark it is depends on the second light, the fill."
+
+[[parts]]
+name = "histogram"
+side = "below"
+ru = "Сколько в кадре тёмных точек слева и светлых справа. Тон кадра виден сразу."
+en = "How many dark dots on the left and bright ones on the right. It shows the tone at a glance."
+pro = { ru = "В low key горка стоит слева, но справа должен остаться хвостик. Нет хвостика — снимок просто недосвечен.", en = "In low key the hill sits on the left, but a small tail must remain on the right. No tail means the shot is just underexposed." }
+
+[[options]]
+name = "8:1"
+ru = "Главный свет в 8 раз сильнее заполняющего. Типичный low key: тайна, драма, дорогой предмет в темноте."
+en = "The key is 8 times stronger than the fill. Typical low key: mystery, drama, a precious object in the dark."
+
+[[options]]
+name = "close to 1:1"
+ru = "Оба источника почти равны. High key: еда, косметика, открытость и лёгкость."
+en = "The two lights are almost equal. High key: food, beauty, openness and ease."
+
+[[options]]
+name = "chiaroscuro"
+ru = "Живописное имя резкой светотени: форму лепят светом и тьмой, как Леонардо и Караваджо."
+en = "The painter’s word for strong light and dark that model a form, as in Leonardo and Caravaggio."
+
+[[knobs]]
+id = "ratio"
+ru = "Главный к заполняющему"
+en = "Key to fill"
+unit = ": 1"
+value = 8
+min = 1
+max = 8
+step = 0.5
+
+[tip]
+ru = "Управляйте тенью, а не яркостью: около 8:1 для драмы, почти 1:1 для лёгкости. Самое светлое место оставьте светлым."
+en = "Control the shadow, not the brightness: about 8:1 for drama, near 1:1 for ease. Keep the brightest spot bright."
+
+[[practice]]
+ru = "Выберите чувство: тайна и вес или воздух и открытость."
+en = "Choose the feeling: mystery and weight, or air and openness."
+
+[[practice]]
+ru = "Подберите фон под тон: тёмный для low key, белый для high key."
+en = "Match the background to the tone: dark for low key, white for high key."
+
+[[practice]]
+ru = "Назовите отношение света и долю темноты: «8:1, две трети кадра в тени»."
+en = "Name the ratio and the dark share: “8:1, two thirds of the frame in shadow”."
+
+[[practice]]
+ru = "Проверьте края: у светлого предмета на белом нужна хотя бы бледная тень, иначе он растворится."
+en = "Check the edges: a light object on white needs at least a pale shadow, or it dissolves."
+
+[prompt]
+ru = "Сделай страницу керамики, где тон интерфейса совпадает со снимками. На снимках главный свет к заполняющему {ratio}:1. Если снимки тёмные, фон страницы почти чёрный тёплый, текст светлый; если светлые, фон почти белый, а тени бледные. Контраст текста в обоих случаях от 4.5:1."
+en = "Build a ceramics page where the tone of the interface matches the photos. The photos use a key to fill ratio of {ratio}:1. If the photos are dark, make the page a warm near-black with light text; if they are bright, a near-white page with pale shadows. Text contrast at least 4.5:1 in both cases."
+
+[image]
+ru = "Белый глиняный кувшин и два лимона на столе. Один мягкий источник слева, отношение главного света к заполняющему {ratio}:1. При 8:1 фон тонет в тёплой темноте, правая сторона кувшина уходит в тень, лимоны горят. При 1:1 фон белый, тени едва заметны. Натюрморт, матовые поверхности, лёгкое зерно."
+en = "A white clay jug and two lemons on a table. One soft light on the left, key to fill ratio {ratio}:1. At 8:1 the background sinks into warm darkness, the right side of the jug falls into shadow, the lemons glow. At 1:1 the background is white and the shadows barely show. A still life, matte surfaces, slight grain."
+
+[[confused]]
+name = "underexposure"
+ru = "Ошибка: темно всё, даже главное. В low key главное освещено хорошо."
+en = "A mistake: everything is dark, the main thing too. In low key the main thing is well lit."
+
+[[confused]]
+name = "dark theme"
+ru = "Тёмные цвета интерфейса. Low key — про свет в картинке."
+en = "Dark interface colors. Low key is about light in a picture."
+
+[[confused]]
+name = "key light"
+ru = "Главный источник света. Key в названии тона значит «тональность»."
+en = "The main light. In the name of a tone, key means the overall pitch."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="still">
+  <canvas class="picture" width="280" height="177" aria-hidden="true"></canvas>
+  <i class="lit" data-is="lit side"></i><i class="dim" data-is="shadow side"></i>
+</div>
+<div class="under"><p class="note" role="status"></p><canvas class="graph" data-is="histogram" width="240" height="80" aria-hidden="true"></canvas></div>
+'''
+css = '''
+.still { container-type: inline-size; position: relative; border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+.picture { filter: blur(0.12cqi); }
+.still i { position: absolute; top: 34%; width: 9%; height: 30%; }
+.lit { left: 37%; }
+.dim { left: 54%; }
+.under { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; margin-top: 10px; }
+.graph { border-radius: 6px; }
+.note { line-height: 1.3; }
+'''
+js = '''
+const canvas = demo.querySelector(".picture"), paint = canvas.getContext("2d"), graph = demo.querySelector(".graph").getContext("2d"), WIDE = canvas.width, HIGH = canvas.height;
+const unit = (a) => { const size = Math.hypot(...a); return a.map((n) => n / size); };
+const mix = (a, b, k) => { const h = Math.max(0, Math.min(1, 0.5 + (b - a) / k / 2)); return b + (a - b) * h - k * h * (1 - h); };
+// Кувшин: радиус по высоте, остальное считает сглаженная кривая
+const SHAPE = [[0, 0.42], [0.25, 0.58], [0.7, 0.72], [1.1, 0.66], [1.5, 0.4], [1.8, 0.31], [2.1, 0.36], [2.3, 0.46]];
+const radius = (y) => { const next = SHAPE.findIndex(([h]) => h > y), i = next < 0 ? SHAPE.length - 2 : Math.max(0, next - 1), [y0, r0] = SHAPE[i], [y1, r1] = SHAPE[i + 1], t = Math.max(0, Math.min(1, (y - y0) / (y1 - y0))), before = SHAPE[Math.max(0, i - 1)], after = SHAPE[Math.min(SHAPE.length - 1, i + 2)], m0 = (r1 - before[1]) / (y1 - before[0]) * (y1 - y0), m1 = (after[1] - r0) / (after[0] - y0) * (y1 - y0); return (2 * t ** 3 - 3 * t * t + 1) * r0 + (t ** 3 - 2 * t * t + t) * m0 + (3 * t * t - 2 * t ** 3) * r1 + (t ** 3 - t * t) * m1; };
+const TABLE = Array.from({ length: 240 }, (_, i) => radius(i / 100));
+function jug(x, y, z) {
+  const flat = Math.hypot(x, z), step = Math.max(0, Math.min(230, y * 100)), index = Math.floor(step), r = TABLE[index] + (TABLE[index + 1] - TABLE[index]) * (step - index), lip = Math.max(0, y - 1.7) * 0.4 * Math.max(0, 1 - Math.abs(z) * 3) * Math.max(0, Math.min(1, -x * 3));
+  const body = Math.max((flat - r - lip) * 0.75, -y, y - 2.3);
+  const ring = Math.hypot(Math.hypot((x - 0.55) / 0.85, y - 1.45) - 0.55, z) - 0.075;
+  return mix(body, Math.max(ring * 0.85, 0.34 - x), 0.08);
+}
+const LEMONS = [[-1.35, 0.36, -0.55, 0.5], [1.25, 0.36, -0.75, -0.8]].map(([x, y, z, turn]) => ({ x, y, z, cos: Math.cos(turn), sin: Math.sin(turn) }));
+function lemon({ x: cx, y: cy, z: cz, cos, sin }, px, py, pz) {
+  const x = (px - cx) * cos + (pz - cz) * sin, y = py - cy, z = (pz - cz) * cos - (px - cx) * sin;
+  return mix((Math.hypot(x / 0.5, y / 0.36, z / 0.36) - 1) * 0.34, Math.hypot(Math.abs(x) - 0.5, y, z) - 0.05, 0.14);
+}
+const scene = (x, y, z) => Math.min(jug(x, y, z), lemon(LEMONS[0], x, y, z), lemon(LEMONS[1], x, y, z));
+const LIGHT = unit([-0.78, 0.55, -0.42]), points = [];
+const model = () => {
+for (let row = 0; row < HIGH; row++) for (let column = 0; column < WIDE; column++) {
+  const ray = unit([(column - WIDE / 2) / HIGH * 3.3 + 0.03, (HIGH / 2 - row) / HIGH * 3.3 - 1.05, 8]), eye = [0, 2, -8];
+  const floor = ray[1] < 0 ? -eye[1] / ray[1] : Infinity, wall = 11 / ray[2], limit = Math.min(floor, wall);
+  let far = 6, gap = 1;
+  for (let i = 0; i < 60 && far < limit && gap > 0.004; i++) { gap = scene(ray[0] * far, eye[1] + ray[1] * far, eye[2] + ray[2] * far); far += gap * 0.9; }
+  const thing = far < limit && gap < 0.03;
+  if (!thing) far = limit;
+  const at = ray.map((n, i) => eye[i] + n * far), e = 0.006, here = thing ? scene(...at) : 0;
+  const normal = thing ? unit([scene(at[0] + e, at[1], at[2]) - here, scene(at[0], at[1] + e, at[2]) - here, scene(at[0], at[1], at[2] + e) - here]) : floor < wall ? [0, 1, 0] : [0, 0, -1];
+  const isJug = thing && jug(...at) < 0.03, near = scene(...at.map((n, i) => n + normal[i] * 0.2));
+  // Мягкая тень от главного источника
+  let clear = 1;
+  const face = Math.max(0, normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]);
+  if (face) for (let i = 0, step = 0.06; i < 22 && step < 5 && clear > 0.02; i++) { const free = scene(...at.map((n, k) => n + normal[k] * 0.02 + LIGHT[k] * step)); clear = Math.min(clear, 5 * free / step); step += Math.max(0.06, free); }
+  points.push({ back: !thing && floor >= wall, color: thing ? (isJug ? [0.86, 0.82, 0.75] : [0.92, 0.62, 0.06]) : null, key: face * Math.max(0, clear), open: Math.max(0.5, Math.min(1, near / 0.2)), glow: Math.exp(-((column / WIDE - 0.3) ** 2 + (row / HIGH - 0.35) ** 2) * 5), noise: Math.abs(Math.sin(row * 78.233 + column * 12.9898) * 43758.5453) % 1 - 0.5 });
+}
+};
+let ratio;
+const image = paint.createImageData(WIDE, HIGH);
+const draw = () => {
+  const high = 1 - Math.log2(ratio) / 3, fill = 1 / ratio, bars = Array(40).fill(0), room = [0.05, 0.035, 0.026].map((dark, c) => dark + ([0.86, 0.85, 0.83][c] - dark) * high ** 1.4);
+  points.forEach((point, i) => {
+    const light = point.back ? 0.25 + point.glow * 0.6 + high * 0.7 : (point.key * (1.15 - 0.45 * high) + fill * (0.28 + 0.42 * high) * point.open + 0.006), color = point.color ?? room;
+    let sum = 0;
+    for (let c = 0; c < 3; c++) { const value = Math.max(0, Math.min(1, (Math.min(1, light) * color[c]) ** 0.4545 + point.noise * 0.03)); image.data[i * 4 + c] = value * 255; sum += value * [0.3, 0.59, 0.11][c]; }
+    image.data[i * 4 + 3] = 255;
+    bars[Math.min(39, Math.floor(sum * 40))]++;
+  });
+  paint.putImageData(image, 0, 0);
+  const top = Math.max(...bars.toSorted((a, b) => b - a).slice(2, 3));
+  graph.fillStyle = "#16203a"; graph.fillRect(0, 0, 240, 80);
+  bars.forEach((count, i) => { const tone = 70 + i * 4.7; graph.fillStyle = "rgb(" + tone + " " + tone + " " + tone + ")"; const tall = Math.min(70, count ? 2 + count / top * 66 : 0); graph.fillRect(i * 6, 80 - tall, 5, tall); });
+  const note = demo.querySelector(".note");
+  if (ratio >= 5) kit.say(note, "Low key: темно, горит главное.", "Low key: dark, the main thing glows.");
+  else if (ratio > 1.5) kit.say(note, "Обычный тон: есть и свет, и тень.", "A normal tone: both light and shadow.");
+  else kit.say(note, "High key: светло, тени почти нет.", "High key: bright, hardly any shadow.");
+};
+// Поверхность считается один раз и небыстро: сначала показываем страницу
+setTimeout(() => { model(); draw(); });
+return (knobs) => { ratio = knobs.ratio; if (points.length) draw(); };
+'''

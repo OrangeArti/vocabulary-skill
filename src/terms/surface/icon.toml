@@ -6,6 +6,7 @@ sources = [
   "https://developers.google.com/fonts/docs/material_symbols",
   "https://lucide.dev/guide/react/basics/stroke-width",
   "https://www.nngroup.com/articles/icon-usability/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -26,6 +27,7 @@ name = "stroke"
 side = "above"
 ru = "Линия рисунка. У иконок одного набора она обычно одинаковой толщины."
 en = "The line of the drawing. Icons in one set usually share the same line width."
+pro = { ru = "Рядом с жирным текстом тонкий значок выглядит слабо: подберите толщину линии или размер под шрифт.", en = "Next to medium or bold text a thin icon looks weak: match its stroke or size to the font." }
 
 [[parts]]
 name = "label"
@@ -76,6 +78,10 @@ value = 2
 min = 1
 max = 3
 step = 0.5
+
+[tip]
+ru = "Подписывайте значки словом, особенно в навигации: подпись должна быть видна всегда, а не только при наведении."
+en = "Label icons with words, especially in navigation, and keep the label visible, not only on hover."
 
 [prompt]
 ru = "Добавь на кнопку «Сохранить» иконку-закладку из набора Lucide: размер {size} px, strokeWidth {stroke}, цвет как у текста, между иконкой и подписью 8 px. Когда сохранено, иконка залита. Не используй эмодзи вместо иконок."

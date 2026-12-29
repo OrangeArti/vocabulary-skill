@@ -1,0 +1,168 @@
+term = "Segment display"
+level = "base"
+kind = "heuristic"
+aliases = ["seven-segment display", "LED digits", "digital clock digits"]
+sources = ["https://en.wikipedia.org/wiki/Seven-segment_display"]
+
+[what]
+ru = "Цифры из семи отдельных полосок, как на электронных часах и духовке. Любая цифра — это набор включённых полосок."
+en = "Digits made of seven separate bars, as on a digital clock or an oven. Every digit is a set of lit bars."
+
+[search]
+ru = ["цифры как на электронных часах", "цифры из палочек", "шрифт как на калькуляторе", "светящееся табло"]
+en = ["digital clock numbers", "calculator digits", "glowing red timer digits"]
+
+[[parts]]
+name = "lit segment"
+side = "above"
+ru = "Включённая полоска. Их семь, и у каждой своя буква, от `a` до `g`."
+en = "A bar that is on. There are seven, each with a letter from `a` to `g`."
+
+[[parts]]
+name = "unlit segment"
+side = "above"
+ru = "Выключенная полоска, едва заметная. По ней видно, что это прибор, а не шрифт."
+en = "A bar that is off, barely visible. It says device rather than font."
+pro = { ru = "Оставьте выключенным полоскам немного яркости. При нуле цифры повисают в пустоте.", en = "Leave unlit bars a little brightness. At zero the digits float in a void." }
+
+[[options]]
+name = "LED"
+ru = "Светится само: красные, янтарные или зелёные цифры на чёрном."
+en = "Glows by itself: red, amber or green digits on black."
+
+[[options]]
+name = "LCD"
+ru = "Не светится: тёмные цифры на серо-зелёном, как в калькуляторе."
+en = "Does not glow: dark digits on gray-green, as on a calculator."
+
+[[options]]
+name = "slant"
+ru = "Наклон вправо. Он часто встречается в настоящих приборах и, возможно, помогает читать."
+en = "A lean to the right. Common on real devices, and it may help reading."
+
+[[options]]
+name = "letters"
+ru = "Букв хватает не на всё: `B` не отличить от `8`, `D` от `0`, поэтому их пишут строчными."
+en = "Not every letter works: `B` looks like `8` and `D` like `0`, so they are shown in lowercase."
+
+[[knobs]]
+id = "unlit"
+ru = "Яркость выключенных"
+en = "Unlit brightness"
+unit = "%"
+value = 12
+min = 0
+max = 40
+
+[[knobs]]
+id = "slant"
+ru = "Наклон"
+en = "Slant"
+unit = "deg"
+value = 8
+min = 0
+max = 16
+
+[tip]
+ru = "Показывайте так только цифры: таймер, счёт, цену. Выключенные полоски оставьте едва видными."
+en = "Use it only for digits: a timer, a score, a price. Keep unlit bars barely visible."
+
+[[practice]]
+ru = "Нарисуйте одну цифру из семи полосок в SVG и храните для каждой цифры список включённых."
+en = "Draw one digit of seven bars in SVG and keep a list of lit bars for each number."
+
+[[practice]]
+ru = "Отведите под каждую цифру одинаковое место, чтобы табло не прыгало при смене чисел."
+en = "Give every digit the same width, so the display does not jump when numbers change."
+
+[[practice]]
+ru = "Возьмите один цвет на тёмном фоне, свечение сделайте слабым."
+en = "Take one color on a dark background and keep the glow weak."
+
+[[practice]]
+ru = "Скройте полоски от скринридера и рядом дайте обычное число текстом."
+en = "Hide the bars from screen readers and give the plain number as text."
+
+[prompt]
+ru = "Сделай таймер с цифрами seven-segment display: SVG, семь полосок на цифру, красные на чёрном, наклон {slant}deg, выключенные полоски видны на {unlit}%. Ширина цифр одинаковая. Полоски скрой от скринридера и дай время обычным текстом. Подписи набери обычным шрифтом."
+en = "Build a timer with seven-segment digits: SVG, seven bars per digit, red on black, slanted {slant}deg, unlit bars visible at {unlit}%. All digits have equal width. Hide the bars from screen readers and give the time as plain text. Set labels in an ordinary font."
+
+[[confused]]
+name = "tabular numbers"
+ru = "Цифры одинаковой ширины в обычном шрифте. Полосок и свечения там нет."
+en = "Digits of equal width in an ordinary font, without bars or glow."
+
+[[confused]]
+name = "number ticker"
+ru = "Это движение: число прокручивается до нового. Segment display — вид цифр."
+en = "That is motion: a number rolls to its new value. A segment display is how digits look."
+
+[[confused]]
+name = "pixel art"
+ru = "Там всё собрано из квадратных точек, а не из длинных полосок."
+en = "There everything is built of square dots, not long bars."
+
+[demo]
+html = '''
+<div class="oven">
+  <div class="glass">
+    <p class="hidden time"></p>
+    <svg viewBox="0 0 282 116" aria-hidden="true"><g class="lean"><g class="digits"></g><circle cx="141" cy="38" r="6"/><circle cx="141" cy="78" r="6"/><rect class="mark" data-is="lit segment"/><rect class="mark" data-is="unlit segment"/></g></svg>
+  </div>
+  <p class="dish">[[Вишнёвый пирог, 180 °C|Cherry pie, 180 °C]]</p>
+  <div class="keys">
+    <button type="button" value="-60">[[−1 мин|−1 min]]</button>
+    <button type="button" value="60">[[+1 мин|+1 min]]</button>
+    <button type="button" class="go">[[Старт|Start]]</button>
+  </div>
+</div>
+'''
+css = '''
+--unlit: 0.12; --slant: 8deg;
+.oven { padding: 14px; border-radius: 12px; background: linear-gradient(#3b4046, #23272b); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25); }
+.dish { margin: 10px 0 12px; font-size: 0.9375rem; font-weight: 600; text-align: center; }
+.glass { padding: 14px 8px; border-radius: 8px; background: #0a0505; box-shadow: inset 0 2px 8px #000; }
+svg { display: block; width: 100%; max-width: 340px; margin: 0 auto; overflow: visible; }
+.lean { transform: skewX(calc(var(--slant) * -1)); transform-origin: 141px 58px; }
+polygon { fill: #ff4326; opacity: var(--unlit); }
+polygon.lit, circle { fill: #ff4326; opacity: 1; filter: drop-shadow(0 0 5px rgb(255 67 38 / 0.7)); }
+.mark { fill: none; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keys button { min-height: 40px; padding: 0 2px; border: 1px solid #8b939b; border-radius: 8px; background: #14171a; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.keys .go { background: #fff; color: #14171a; }
+'''
+js = '''
+// Полоски a–g: горизонтальные a, g, d и вертикальные f, b, e, c
+const BARS = { a: [8, 8, 1], b: [50, 8, 0], c: [50, 58, 0], d: [8, 108, 1], e: [8, 58, 0], f: [8, 8, 0], g: [8, 58, 1] };
+const DIGITS = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+const LEFT = [6, 70, 154, 218];
+const group = demo.querySelector(".digits"), go = demo.querySelector(".go"), marks = demo.querySelectorAll(".mark");
+let seconds = 1475, running = false;
+const bars = LEFT.map((left) => Object.entries(BARS).map(([name, [x, y, flat]]) => {
+  const bar = document.createElementNS(group.namespaceURI, "polygon"), long = flat ? 42 : 50;
+  const shape = [[2, 0], [8, -6], [long - 8, -6], [long - 2, 0], [long - 8, 6], [8, 6]];
+  bar.setAttribute("points", shape.map(([p, q]) => (left + x + (flat ? p : q)) + "," + (y + (flat ? q : p))).join(" "));
+  bar.dataset.name = name;
+  bar.box = flat ? [left + x + 2, y - 6, long - 4, 12] : [left + x - 6, y + 2, 12, long - 4];
+  group.append(bar);
+  return bar;
+}));
+const frame = (mark, bar) => ["x", "y", "width", "height"].forEach((key, index) => mark.setAttribute(key, bar.box[index]));
+function draw() {
+  const text = String(Math.floor(seconds / 60)).padStart(2, "0") + String(seconds % 60).padStart(2, "0");
+  bars.forEach((digit, index) => { for (const bar of digit) bar.classList.toggle("lit", DIGITS[text[index]].includes(bar.dataset.name)); });
+  const pick = (names, lit, order) => { for (const digit of order) for (const name of names) { const bar = digit.find((one) => one.dataset.name === name); if (bar.classList.contains("lit") === lit) return bar; } };
+  frame(marks[0], pick("abf", true, [...bars].reverse()));
+  const off = pick("fabgced", false, bars);
+  if (off) frame(marks[1], off);
+  demo.querySelector(".time").textContent = text.slice(0, 2) + ":" + text.slice(2);
+}
+for (const key of demo.querySelectorAll(".keys button[value]")) key.addEventListener("click", () => { seconds = Math.min(5999, Math.max(0, seconds + Number(key.value))); draw(); });
+go.addEventListener("click", () => { running = !running; kit.say(go, ...(running ? ["Пауза", "Pause"] : ["Старт", "Start"])); });
+const clock = setInterval(() => {
+  if (!demo.isConnected) return clearInterval(clock);
+  if (running && seconds) { seconds--; draw(); }
+}, 1000);
+draw();
+return (knobs) => { demo.style.setProperty("--unlit", knobs.unlit / 100); demo.style.setProperty("--slant", knobs.slant + "deg"); };
+'''

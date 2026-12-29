@@ -68,6 +68,10 @@ value = 9
 min = 3
 max = 20
 
+[tip]
+ru = "Проверьте готовый ряд глазами и в сером: разные оттенки при одной яркости в нём сливаются."
+en = "Look at the finished set in grayscale as well: different hues at the same lightness merge into one."
+
 [prompt]
 ru = "Сгенерируй {count} цветов для меток: oklch(70% 0.13 h), где h = номер × {angle}°. Порядок закрепи за id метки, чтобы цвет не менялся. Рядом с цветом всегда показывай название."
 en = "Generate {count} label colors: oklch(70% 0.13 h), where h = index × {angle}°. Tie the index to the label id so its color never changes. Always show the name next to the color."

@@ -65,6 +65,26 @@ value = 5
 min = 1
 max = 100
 
+[tip]
+ru = "Сравнивайте новую версию со старой за одно и то же время, а не со вчерашними цифрами: нагрузка меняется сама по себе."
+en = "Compare the new version with the old one over the same period, not with yesterday’s numbers: traffic changes on its own."
+
+[[practice]]
+ru = "Выберите 2–3 показателя и пороги отката заранее."
+en = "Choose 2–3 metrics and rollback thresholds in advance."
+
+[[practice]]
+ru = "Выпустите версию на малую долю."
+en = "Release to a small share."
+
+[[practice]]
+ru = "Сравните её с прежней версией."
+en = "Compare it with the old version."
+
+[[practice]]
+ru = "Увеличьте долю или верните всех назад."
+en = "Increase the share or send everyone back."
+
 [prompt]
 ru = "Выпусти новую версию через canary release: сначала на {percent}% посетителей. Сравни долю ошибок и время ответа с прежней версией. Стало хуже — верни всех обратно, всё хорошо — увеличивай долю ступенями до 100%."
 en = "Ship the new version as a canary release: start with {percent}% of visitors. Compare error rate and response time with the previous version. If it is worse, send everyone back; if it is fine, raise the share in steps up to 100%."

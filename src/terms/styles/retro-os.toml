@@ -1,0 +1,184 @@
+term = "Retro OS"
+level = "base"
+kind = "trend"
+aliases = ["Windows 95 style", "Win98 UI", "old desktop look"]
+sources = [
+  "https://jdan.github.io/98.css/",
+  "https://en.wikipedia.org/wiki/Windows_95",
+  "https://www.setproduct.com/blog/retro-brutalist-ui-design-2026",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+]
+
+[what]
+ru = "Сайт, одетый как рабочий стол 1990-х: серые окна с объёмными краями, цветной заголовок окна, панель задач внизу."
+en = "A site dressed as a 1990s desktop: gray windows with raised edges, a colored title bar, a taskbar at the bottom."
+
+[search]
+ru = ["сайт как старая винда", "серые окна из девяностых", "кнопка пуск и панель задач", "интерфейс как в Windows 98"]
+en = ["looks like old Windows", "gray 90s windows", "website with a start button"]
+
+[[parts]]
+name = "title bar"
+side = "above"
+ru = "Цветная полоса сверху: имя окна и кнопки, чтобы его свернуть или закрыть."
+en = "The colored strip on top: the window name and buttons to minimize or close it."
+
+[[parts]]
+name = "bevel"
+side = "below"
+ru = "Объёмный край: светлый сверху и слева, тёмный снизу и справа. При нажатии стороны меняются местами."
+en = "A raised edge: light at the top and left, dark at the bottom and right. On press the sides swap."
+pro = { ru = "Свет у всего экрана один, слева сверху. Кнопки и окна выпуклые, поля и списки вдавленные.", en = "The whole screen shares one light, from the top left. Buttons and windows are raised, fields and lists are sunken." }
+
+[[parts]]
+name = "taskbar"
+side = "below"
+ru = "Панель внизу: меню «Пуск», открытые окна и часы."
+en = "The bar at the bottom: the Start menu, open windows and a clock."
+
+[[options]]
+name = "raised"
+ru = "Выпуклый край: можно нажать."
+en = "A raised edge: you can press it."
+
+[[options]]
+name = "sunken"
+ru = "Вдавленный край: нажатая кнопка, поле ввода или список."
+en = "A sunken edge: a pressed button, a text field or a list."
+
+[[options]]
+name = "dotted focus"
+ru = "Пунктирная рамка внутри кнопки, в 4 px от края: здесь клавиатура."
+en = "A dotted frame inside the button, 4 px from the edge: the keyboard is here."
+
+[[options]]
+name = "button size"
+ru = "В Windows 98 кнопка — 75 × 23 px. Для пальца этого мало, на сайте увеличьте."
+en = "In Windows 98 a button is 75 × 23 px. Too small for a finger, so enlarge it on a site."
+
+[[options]]
+name = "best for"
+ru = "Портфолио, игры, музыка, промо с юмором. Банку и клинике не подойдёт."
+en = "Portfolios, games, music, playful promos. A poor fit for a bank or a clinic."
+
+[[knobs]]
+id = "bevel"
+ru = "Объём края"
+en = "Bevel depth"
+unit = "px"
+value = 2
+min = 0
+max = 4
+
+[tip]
+ru = "Повторите логику, а не картинку: свет слева сверху, при нажатии край вдавливается. Кнопки сделайте крупнее, чем были: от 24 px."
+en = "Copy the logic, not the picture: light from the top left, the edge sinks on press. Make buttons larger than they were: 24 px or more."
+
+[[practice]]
+ru = "Задайте четыре серых: фон, светлый край, тёмный край и почти чёрный."
+en = "Set four grays: surface, light edge, dark edge and near black."
+
+[[practice]]
+ru = "Соберите из них два состояния, raised и sunken, и используйте только их."
+en = "Build two states from them, raised and sunken, and use nothing else."
+
+[[practice]]
+ru = "Оживите окна: их можно свернуть, открыть с панели задач и закрыть с клавиатуры."
+en = "Make windows work: minimize them, reopen from the taskbar, close from the keyboard."
+
+[[practice]]
+ru = "Текст ставьте от 16 px. Мелкий пиксельный шрифт оставьте для подписей к значкам."
+en = "Set text at 16 px or more. Keep tiny pixel type for icon captions."
+
+[[practice]]
+ru = "На телефоне покажите одно окно на весь экран: таскать окна пальцем неудобно."
+en = "On a phone show one full-width window: dragging windows with a finger is awkward."
+
+[prompt]
+ru = "Оформи запись в шахматный клуб в стиле retro OS: бирюзовый рабочий стол, серое окно с синим title bar, bevel {bevel} px (светлый сверху и слева, тёмный снизу и справа), список вдавлен, при нажатии кнопки край переворачивается. Панель задач с «Пуск» и часами. Окно сворачивается и возвращается. Кнопки от 32 px, фокус пунктиром."
+en = "Style the chess club sign-up as a retro OS: teal desktop, gray window with a blue title bar, a {bevel} px bevel (light at top and left, dark at bottom and right), a sunken list, button edges flip on press. A taskbar with Start and a clock. The window minimizes and comes back. Buttons from 32 px, dotted focus."
+
+[image]
+ru = "Снимок экрана настольного компьютера 1996 года: ровный бирюзовый фон, два серых окна внахлёст с синими заголовками и объёмными краями в 2 пикселя, крупные значки в 16 цветов, серая панель снизу. Жёсткие пиксельные края, без сглаживания, прямой вид, формат 4:3."
+en = "A 1996 desktop computer screen: flat teal background, two overlapping gray windows with blue title bars and 2-pixel raised edges, chunky 16-color icons, a gray bar at the bottom. Hard pixel edges with no smoothing, straight-on view, 4:3 format."
+
+[[confused]]
+name = "Web 1.0"
+ru = "Любительская страничка той же поры: фон плиткой, счётчик, гостевая книга. Здесь подражают самой системе."
+en = "An amateur home page of the same years: tiled background, counter, guestbook. Here the system itself is imitated."
+
+[[confused]]
+name = "pixel UI"
+ru = "Всё из крупных квадратов, как в старой игре. У retro OS линии тонкие, а объём рисует bevel."
+en = "Everything is made of big squares, like an old game. A retro OS has thin lines and gets depth from the bevel."
+
+[[confused]]
+name = "neumorphism"
+ru = "Тоже свет и тень по краям, но мягкие и размытые."
+en = "Also light and shadow at the edges, but soft and blurred."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="desk">
+  <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#000" d="M12 3h8v2h2v6h-2v2h2v2h-2v7h2v3h3v5H7v-5h3v-3h2v-7h-2v-2h2v-2h-2V5h2z"/><path fill="#fff" d="M12 5h8v6h-8zM14 15h4v8h-4zM9 27h14v1H9zM12 13h8v2h-8z"/></svg></div>
+  <div class="window up">
+    <div class="caption" data-is="title bar"><b>[[Шахматы - Запись|Chess - Sign up]]</b><button type="button" class="up mini"><span class="hidden">[[Свернуть|Minimize]]</span><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 8h7v2H2z"/></svg></button></div>
+    <div class="body">
+      <div class="box down" role="group" aria-label="Boards">
+        <button type="button" aria-pressed="true"><span>[[Стол 1: Нина|Board 1: Nina]]</span><span>18:00</span></button>
+        <button type="button" aria-pressed="false"><span>[[Стол 2: Пётр|Board 2: Peter]]</span><span>18:30</span></button>
+        <button type="button" aria-pressed="false"><span>[[Стол 3: Ида|Board 3: Ida]]</span><span>19:15</span></button>
+      </div>
+      <div class="foot"><p role="status"></p><button type="button" class="up ok" data-is="bevel">[[Сыграть|Play]]</button></div>
+    </div>
+  </div>
+  <div class="dock up" data-is="taskbar"><button type="button" class="up start"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h2v1h1v2H7v1h1v1H7v2h1v1h1v2H3V9h1V8h1V6H4V5h1V4H4V2h1z"/></svg>[[Пуск|Start]]</button><button type="button" class="up task">[[Шахматы|Chess]]</button><span class="down clock">17:42</span></div>
+</div>
+'''
+css = '''
+--b: 2px;
+.desk { position: relative; padding: 14px 12px 0; background: #008080; color: #000; font: 0.9375rem/1.25 Tahoma, Geneva, Verdana, sans-serif; }
+.up { background: #c3c3c3; box-shadow: inset calc(-1 * var(--b) / 2) calc(-1 * var(--b) / 2) #000, inset calc(var(--b) / 2) calc(var(--b) / 2) #fff, inset calc(-1 * var(--b)) calc(-1 * var(--b)) #808080, inset var(--b) var(--b) #dfdfdf; }
+.down, .up:is(button):active, .up[aria-pressed="true"], .up[aria-expanded="true"] { box-shadow: inset calc(-1 * var(--b) / 2) calc(-1 * var(--b) / 2) #fff, inset calc(var(--b) / 2) calc(var(--b) / 2) #808080, inset calc(-1 * var(--b)) calc(-1 * var(--b)) #dfdfdf, inset var(--b) var(--b) #000; }
+.icon { position: absolute; right: 14px; bottom: 54px; width: 40px; }
+.icon svg { display: block; width: 40px; }
+.window { position: relative; max-width: 380px; margin: 0 auto; padding: 5px; }
+.away .window { visibility: hidden; }
+.away .caption, .away .ok { display: none; }
+.caption { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 2px 8px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; }
+.caption b { font-size: 0.875rem; }
+.mini { width: 26px; height: 24px; padding: 0; border: 0; }
+.mini svg { display: block; width: 14px; margin: auto; }
+.body { padding: 10px 6px 6px; }
+.box { display: grid; padding: 4px; background: #fff; }
+.box button { display: flex; justify-content: space-between; gap: 8px; min-height: 28px; padding: 3px 6px; border: 0; background: none; text-align: left; font-size: 0.875rem; }
+.box [aria-pressed="true"] { background: #000080; color: #fff; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.foot p { font-size: 0.875rem; }
+.ok { flex: none; min-width: 92px; min-height: 36px; padding: 0 12px; border: 0; }
+.ok:active { padding: 2px 11px 0 13px; }
+button:focus-visible { outline: 1px dotted currentcolor; outline-offset: -5px; }
+.caption button:focus-visible { outline-offset: -4px; outline-color: #000; }
+.dock { display: flex; align-items: center; gap: 5px; margin: 14px -12px 0; padding: 5px; }
+.dock button, .clock { min-height: 32px; padding: 0 8px; border: 0; font-size: 0.875rem; }
+.start { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+.start svg { width: 16px; }
+.task { flex: 0 1 140px; text-align: left; }
+.clock { display: grid; place-items: center; margin-left: auto; }
+'''
+js = '''
+const desk = demo.querySelector(".desk"), status = demo.querySelector("[role=status]"), ok = demo.querySelector(".ok"), task = demo.querySelector(".task"), start = demo.querySelector(".start");
+const rows = [...demo.querySelectorAll(".box button")];
+const frame = demo.querySelector(".window");
+const show = (open) => { frame.style.minHeight = open ? "" : frame.offsetHeight + "px"; desk.classList.toggle("away", !open); task.ariaPressed = open; };
+const pick = (row) => { for (const other of rows) other.ariaPressed = other === row; kit.say(status, "Место свободно", "Seat is free"); };
+for (const row of rows) row.addEventListener("click", () => pick(row));
+ok.addEventListener("click", () => kit.say(status, "Вы записаны!", "You are in!"));
+demo.querySelector(".mini").addEventListener("click", () => { show(false); task.focus(); });
+task.addEventListener("click", () => show(true));
+start.addEventListener("click", () => { show(true); pick(rows[0]); });
+pick(rows[0]);
+show(true);
+return (knobs) => demo.style.setProperty("--b", knobs.bevel + "px");
+'''

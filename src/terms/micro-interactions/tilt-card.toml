@@ -1,0 +1,168 @@
+term = "Tilt card"
+level = "advanced"
+kind = "trend"
+aliases = ["3D tilt", "parallax tilt", "tilt effect"]
+sources = [
+  "https://github.com/micku7zu/vanilla-tilt.js",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Карточка наклоняется в объёме вслед за курсором, как открытка в руке. Курсор ушёл, и она снова лежит ровно."
+en = "The card tilts in 3D after the cursor, like a postcard in your hand. When the cursor leaves, it lies flat again."
+
+[search]
+ru = ["карточка наклоняется за курсором", "3D наклон при наведении", "объёмная карточка", "карточка поворачивается за мышкой"]
+en = ["card tilts with the mouse", "3d hover card", "card leans towards the cursor"]
+
+[[parts]]
+name = "card"
+side = "below"
+ru = "Карточка. Угол зависит от того, как далеко курсор от её центра."
+en = "The card. The angle depends on how far the cursor is from its center."
+
+[[parts]]
+name = "glare"
+side = "above"
+ru = "Блик, который сдвигается вместе с наклоном. Без него объём виден хуже."
+en = "A highlight that moves with the tilt. Depth is harder to see without it."
+
+[[options]]
+name = "max angle"
+ru = "Наибольший наклон, в градусах. В библиотеке Vanilla Tilt по умолчанию 15°."
+en = "The largest tilt, in degrees. The Vanilla Tilt library defaults to 15°."
+
+[[options]]
+name = "perspective"
+ru = "Расстояние до зрителя, в px. Чем оно меньше, тем сильнее искажение."
+en = "The distance to the viewer, in px. The smaller it is, the stronger the distortion."
+
+[[options]]
+name = "reverse"
+ru = "Наклон в обратную сторону: край под курсором не поднимается, а уходит вглубь."
+en = "The opposite tilt: the edge under the cursor sinks instead of rising."
+
+[[options]]
+name = "reset"
+ru = "Возврат в ровное положение, когда курсор ушёл."
+en = "The return to flat when the cursor leaves."
+
+[[knobs]]
+id = "angle"
+ru = "Наибольший угол"
+en = "Max angle"
+unit = "°"
+value = 15
+min = 0
+max = 35
+good = [15, 15]
+
+[[knobs]]
+id = "depth"
+ru = "Перспектива"
+en = "Perspective"
+unit = "px"
+value = 1000
+min = 300
+max = 2000
+step = 100
+good = [1000, 1000]
+
+[tip]
+ru = "Наклоняйте не больше чем на 15° при перспективе 1000 px. Приём хорош для одной-двух карточек, а не для целого каталога."
+en = "Tilt by 15° at most with a 1000 px perspective. It suits one or two cards, not a whole catalog."
+
+[[practice]]
+ru = "Слушайте курсор на неподвижной обёртке и ей же задайте `perspective`. Наклоняйте карточку внутри."
+en = "Listen to the cursor on a still wrapper and set `perspective` on it. Tilt the card inside."
+
+[[practice]]
+ru = "Считайте угол от центра карточки: в центре 0°, у края наибольший."
+en = "Count the angle from the center of the card: 0° in the middle, the maximum at the edge."
+
+[[practice]]
+ru = "Когда курсор ушёл, верните карточку в ровное положение. В Vanilla Tilt это занимает 300 ms."
+en = "Lay the card flat again when the cursor leaves. In Vanilla Tilt this takes 300 ms."
+
+[[practice]]
+ru = "Включайте наклон только для мыши: `@media (hover: hover) and (pointer: fine)`."
+en = "Turn the tilt on only for a mouse: `@media (hover: hover) and (pointer: fine)`."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` не наклоняйте, хватит тени или рамки."
+en = "Under `prefers-reduced-motion` do not tilt; a shadow or a border is enough."
+
+[prompt]
+ru = "Сделай карточке tilt: наклон в 3D за курсором, не больше {angle}° от центра к краю, perspective {depth} px на неподвижной обёртке, лёгкий блик. После ухода курсора верни в ровное положение за 300 ms. Только для мыши. При prefers-reduced-motion без наклона."
+en = "Give the card a tilt: it leans in 3D after the cursor, up to {angle}° from center to edge, with a {depth} px perspective on a still wrapper and a soft glare. Return to flat in 300 ms when the cursor leaves. Mouse only. No tilt under prefers-reduced-motion."
+
+[[confused]]
+name = "card flip"
+ru = "Карточка переворачивается целиком и показывает оборот. Tilt только наклоняет."
+en = "The card turns over and shows its back. A tilt only leans it."
+
+[[confused]]
+name = "parallax"
+ru = "Слои едут с разной скоростью при прокрутке. Tilt отвечает на курсор."
+en = "Layers move at different speeds on scroll. A tilt answers the cursor."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="holder" data-is="card">
+    <div class="ticket">
+      <span class="cover"></span>
+      <span class="info"><b>[[Концерт|Concert]]</b><span>[[12 мая, 19:00|May 12, 7 pm]]</span></span>
+      <span class="shine"></span>
+    </div>
+  </div>
+  <span class="mark" data-is="glare"></span>
+  <svg class="cursor" viewBox="0 0 16 20" width="20" height="25" aria-hidden="true"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#16203a" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+'''
+css = '''
+.scene { position: relative; width: min(100%, 300px); margin: 0 auto; padding: 14px 20px 34px; overflow: clip; perspective: var(--depth); touch-action: pan-y; }
+.ticket { position: relative; display: grid; border-radius: 14px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 10px 20px rgb(0 0 0 / 0.35); transition: transform 0.1s ease-out; }
+.back .ticket { transition: transform 0.3s ease-out; }
+.cover { height: 100px; background: linear-gradient(135deg, var(--logic), var(--visual)); }
+.info { display: grid; padding: 12px 16px; }
+.shine { position: absolute; inset: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.5), transparent 55%); pointer-events: none; }
+.mark { position: absolute; left: 70%; top: 36px; width: 32px; height: 32px; border-radius: 50%; pointer-events: none; }
+.cursor { position: absolute; left: 78%; top: 52px; pointer-events: none; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+const ticket = demo.querySelector(".ticket");
+let angle = 0;
+// До первого движения показываем застывший момент: курсор у края, карточка наклонена
+let x = 0.56;
+let y = -0.4;
+const tilt = () => {
+  ticket.style.transform = kit.calm.matches ? "" : "rotateX(" + y * angle + "deg) rotateY(" + -x * angle + "deg)";
+  ticket.style.setProperty("--gx", 50 + x * 50 + "%");
+  ticket.style.setProperty("--gy", 50 + y * 50 + "%");
+};
+const follow = (event) => {
+  const box = scene.getBoundingClientRect();
+  x = ((event.clientX - box.left) / box.width) * 2 - 1;
+  y = ((event.clientY - box.top) / box.height) * 2 - 1;
+  demo.querySelector(".cursor").style.display = "none";
+  scene.classList.remove("back");
+  if (!kit.calm.matches) tilt();
+};
+scene.addEventListener("pointermove", follow);
+scene.addEventListener("pointerdown", follow);
+for (const name of ["pointerleave", "pointercancel"]) scene.addEventListener(name, () => {
+  x = y = 0;
+  scene.classList.add("back");
+  tilt();
+});
+return (knobs) => {
+  angle = knobs.angle;
+  scene.style.setProperty("--depth", knobs.depth + "px");
+  tilt();
+};
+'''

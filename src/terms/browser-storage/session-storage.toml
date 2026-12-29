@@ -40,6 +40,10 @@ name = "opener"
 ru = "Если страница сама открыла новую вкладку, та может начать с копии памяти. Дальше они меняются отдельно."
 en = "If a page opens a new tab itself, that tab may start with a copy of the memory. After that they change separately."
 
+[tip]
+ru = "Не считайте новую вкладку всегда пустой: открытая самой страницей может получить копию памяти. Проверьте этот путь."
+en = "Do not assume a new tab always starts empty: one opened by your page may get a copy of the storage. Test that path."
+
 [prompt]
 ru = "Сохраняй шаги оформления заказа в sessionStorage: после обновления страницы человек продолжает с того же шага, а в двух вкладках можно оформлять два разных заказа. После оплаты запись удаляй."
 en = "Keep the checkout steps in sessionStorage: after a refresh the person continues from the same step, and two tabs can hold two different orders. Remove the record after payment."

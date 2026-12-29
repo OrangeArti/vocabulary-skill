@@ -2,7 +2,12 @@ term = "Dark tech"
 level = "base"
 kind = "trend"
 aliases = ["Linear style", "linear design"]
-sources = ["https://blog.logrocket.com/ux-design/linear-design/", "https://linear.app/now/how-we-redesigned-the-linear-ui"]
+sources = [
+  "https://blog.logrocket.com/ux-design/linear-design/",
+  "https://linear.app/now/how-we-redesigned-the-linear-ui",
+  "https://vercel.com/design/guidelines",
+  "https://interfaces.rauno.me/",
+]
 
 [what]
 ru = "Тёмный строгий стиль сервисов для разработчиков: почти чёрный фон, тонкие линии и мягкое свечение."
@@ -16,6 +21,7 @@ en = ["dark startup website", "glow follows the cursor", "looks like Linear or V
 name = "glow"
 ru = "Мягкое цветное пятно. Часто следует за курсором и подсвечивает рамки."
 en = "A soft spot of color. It often follows the cursor and lights up the borders."
+pro = { ru = "Свечение за курсором включайте только для мыши: `@media (hover: hover) and (pointer: fine)`.", en = "Turn the cursor glow on only for a mouse: `@media (hover: hover) and (pointer: fine)`." }
 
 [[parts]]
 name = "hairline border"
@@ -76,9 +82,33 @@ value = 14
 min = 0
 max = 50
 
+[tip]
+ru = "Глубину показывайте светлотой: чем выше слой, тем чуть светлее фон и тонкая полупрозрачная рамка."
+en = "Show depth with lightness: the higher the layer, the slightly lighter its background, plus a thin translucent border."
+
+[[practice]]
+ru = "Постройте 3–4 ступени тёмного и поднимайте слои светлотой, а не тенью."
+en = "Build 3–4 steps of dark and raise layers with lightness, not shadow."
+
+[[practice]]
+ru = "Оставьте одно свечение на экран, у главного."
+en = "Keep one glow per screen, next to the main thing."
+
+[[practice]]
+ru = "Покажите настоящий интерфейс продукта вместо отвлечённых линий и шаров."
+en = "Show the real product interface in place of abstract lines and orbs."
+
+[[practice]]
+ru = "Проверьте серый текст: на почти чёрном он часто не дотягивает до 4.5:1."
+en = "Check gray text: on near black it often falls short of 4.5:1."
+
 [prompt]
 ru = "Оформи страницу в тёмном стиле как у Linear: фон #08090b, карточки чуть светлее, hairline border 1 px белым с opacity {line}%, за курсором следует glow диаметром {glow} px. Один accent color, контраст текста не ниже 4.5:1."
 en = "Style the page in a dark look like Linear: background #08090b, slightly lighter cards, 1 px hairline borders in white at {line}% opacity, a {glow} px glow that follows the cursor. One accent color, text contrast 4.5:1 or higher."
+
+[image]
+ru = "Тёмная сцена продукта: чёрный матовый корпус сервера на почти чёрном фоне, края прорисованы тонкой холодной линией света, одно мягкое синее свечение за предметом, едва заметная сетка из тонких линий, большая пустая область сверху."
+en = "A dark product scene: a matte black server case on a near-black background, its edges drawn by a thin cool line of light, one soft blue glow behind it, a barely visible grid of hairlines, a large empty area at the top."
 
 [[confused]]
 name = "dark mode"

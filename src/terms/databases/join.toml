@@ -62,6 +62,10 @@ ru = "Вид join"
 en = "Type of join"
 choices = ["INNER", "LEFT", "RIGHT", "FULL"]
 
+[tip]
+ru = "В LEFT JOIN условие на правую таблицу пишите в `ON`. В `WHERE` оно выбросит строки без пары, и получится обычный INNER JOIN."
+en = "In a LEFT JOIN, put conditions on the right table in `ON`. In `WHERE` they drop unmatched rows, turning it into an inner join."
+
 [prompt]
 ru = "Собери список одним запросом: customers {type} JOIN orders ON `orders.customer_id = customers.id`. Проверь на клиенте без заказов и на заказе без клиента, что строки появляются или пропадают как задумано."
 en = "Build the list with one query: customers {type} JOIN orders ON `orders.customer_id = customers.id`. Test it with a customer who has no orders and an order with no customer, so rows appear or drop out as intended."

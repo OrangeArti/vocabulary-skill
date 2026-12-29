@@ -1,0 +1,141 @@
+term = "Embedding"
+level = "advanced"
+kind = "standard"
+aliases = ["vector embedding", "semantic vector"]
+sources = [
+  "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+  "https://github.com/pgvector/pgvector",
+  "https://www.anthropic.com/research/contextual-retrieval",
+]
+
+[what]
+ru = "Смысл текста или картинки, записанный рядом чисел. У близких по смыслу ряды похожи, поэтому находится и то, что названо другими словами."
+en = "The meaning of a text or image written as a row of numbers. Similar meanings get similar rows, so search works across different words."
+
+[search]
+ru = ["поиск по смыслу, а не по словам", "найти похожие тексты", "векторная база", "эмбеддинг"]
+en = ["search by meaning", "find similar texts", "vector database"]
+
+[[parts]]
+name = "vector"
+side = "above"
+ru = "Ряд чисел. По сути это адрес слова на карте смыслов."
+en = "A row of numbers. In effect, the word’s address on a map of meaning."
+pro = { ru = "Запрос и документы кодируйте одной моделью: адреса с разных карт сравнивать нельзя.", en = "Encode queries and documents with the same model: addresses from different maps cannot be compared." }
+
+[[parts]]
+name = "neighbors"
+side = "below"
+ru = "Ближайшие точки. Их и отдаёт поиск."
+en = "The nearest points. These are what the search returns."
+
+[[options]]
+name = "dimensions"
+ru = "Сколько чисел в ряду. На карте их два, у настоящих моделей намного больше."
+en = "How many numbers are in the row. A map has two, real models have many more."
+
+[[options]]
+name = "cosine distance"
+ru = "Частый способ сравнить два ряда: насколько совпадает их направление."
+en = "A common way to compare two rows: how closely their directions match."
+
+[[options]]
+name = "vector database"
+ru = "База, которая хранит такие ряды и быстро ищет соседей."
+en = "A database that stores such rows and finds neighbors fast."
+
+[[options]]
+name = "best for"
+ru = "Поиск по смыслу, похожие товары, рекомендации, подбор кусков для RAG."
+en = "Search by meaning, similar products, recommendations, picking pieces for RAG."
+
+[[knobs]]
+id = "near"
+ru = "Сколько соседей"
+en = "Neighbors"
+value = 2
+min = 1
+max = 6
+
+[tip]
+ru = "Не заводите отдельную векторную базу сразу: если уже есть PostgreSQL, часто хватает расширения pgvector."
+en = "Do not add a separate vector database right away: if you already run PostgreSQL, the pgvector extension is often enough."
+
+[[practice]]
+ru = "Соберите настоящие запросы и ответы, которые должны найтись."
+en = "Collect real queries and the results they should find."
+
+[[practice]]
+ru = "Закодируйте документы и запросы одной моделью."
+en = "Encode documents and queries with the same model."
+
+[[practice]]
+ru = "Добавьте обычный поиск по словам: артикулы и имена по смыслу находятся плохо."
+en = "Add ordinary word search: part numbers and names are hard to find by meaning."
+
+[[practice]]
+ru = "Отсекайте далёких соседей: ближайший ещё не значит подходящий."
+en = "Cut off distant neighbors: nearest does not always mean relevant."
+
+[prompt]
+ru = "Сделай поиск рецептов по смыслу. Храни embedding каждого рецепта в PostgreSQL через pgvector, сравнивай по косинусному расстоянию и показывай ближайшие, не больше {near}. Слишком далёкие отсекай. Рядом оставь поиск по точным словам. При правке рецепта пересчитывай его embedding."
+en = "Build recipe search by meaning. Store an embedding for each recipe in PostgreSQL with pgvector, compare by cosine distance and show the nearest, at most {near}. Drop matches that are too far away. Keep exact word search next to it. Recompute the embedding when a recipe changes."
+
+[[confused]]
+name = "token"
+ru = "Кусочек текста. Embedding описывает смысл куска числами."
+en = "A piece of text. An embedding describes meaning in numbers."
+
+[[confused]]
+name = "full-text search"
+ru = "Ищет те же слова, а не смысл: по запросу «машина» не найдёт «автомобиль»."
+en = "Looks for the same words, not the meaning: “car” will not find “automobile”."
+
+[demo]
+html = '''
+<p class="vector" data-is="vector"><b></b> <code></code></p>
+<div class="map" role="group" aria-label="Embedding map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<p class="fine">[[Карта нарисована вручную|The map is drawn by hand]]</p>
+<p class="near" data-is="neighbors" role="status"></p>
+'''
+css = '''
+.vector { width: fit-content; padding: 4px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+.vector code { background: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875rem; }
+.map { position: relative; height: 184px; margin: 10px 0 6px; border-radius: 12px; background: #06323f radial-gradient(circle, #2b6b7c 1px, transparent 1.5px) 0 0 / 16px 16px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+line { stroke: var(--point); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.map button { position: absolute; min-height: 28px; padding: 0 7px; border: 1px solid #6fb2c4; border-radius: 99px; background: #06323f; color: #fff; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; transform: translate(-50%, -50%); }
+.map .close { border: 2px solid var(--point); }
+.map [aria-pressed="true"] { border-color: var(--point); background: var(--point); color: var(--ink); }
+.fine { color: #c5ebf4; font-size: 0.8125rem; }
+.near { width: fit-content; font-weight: 600; line-height: 1.35; }
+'''
+js = '''
+const WORDS = [["кошка", "cat", 13, 11], ["собака", "dog", 39, 14], ["хомяк", "hamster", 18, 35], ["трамвай", "tram", 68, 11], ["паром", "ferry", 85, 27], ["автобус", "bus", 65, 38], ["суп", "soup", 9, 64], ["пирог", "pie", 13, 88], ["хот-дог", "hot dog", 36, 76], ["дождь", "rain", 66, 67], ["снег", "snow", 87, 60], ["ветер", "wind", 83, 88]];
+const map = demo.querySelector(".map"), svg = demo.querySelector("svg"), near = demo.querySelector(".near");
+let picked = 8, amount = 2;
+const buttons = WORDS.map(([ru, en, x, y], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.style.left = x + "%";
+  button.style.top = y + "%";
+  kit.say(button, ru, en);
+  button.addEventListener("click", () => { picked = index; show(); });
+  return button;
+});
+map.append(...buttons);
+function show() {
+  const [ru, en, x, y] = WORDS[picked];
+  const close = WORDS.map((word, index) => ({ word, index, far: Math.hypot(word[2] - x, (word[3] - y) * 0.7) })).filter(({ index }) => index !== picked).sort((a, b) => a.far - b.far).slice(0, amount);
+  svg.replaceChildren(...close.map(({ word }) => {
+    const line = document.createElementNS(svg.namespaceURI, "line");
+    for (const [name, value] of [["x1", x], ["y1", y], ["x2", word[2]], ["y2", word[3]]]) line.setAttribute(name, value);
+    return line;
+  }));
+  buttons.forEach((button, index) => { button.ariaPressed = index === picked; button.classList.toggle("close", close.some((item) => item.index === index)); });
+  kit.say(demo.querySelector(".vector b"), ru, en);
+  demo.querySelector(".vector code").textContent = "[" + (x / 100).toFixed(2) + ", " + (y / 100).toFixed(2) + "]";
+  kit.say(near, "Рядом: " + close.map(({ word }) => word[0]).join(", "), "Nearby: " + close.map(({ word }) => word[1]).join(", "));
+}
+return (knobs) => { amount = knobs.near; show(); };
+'''

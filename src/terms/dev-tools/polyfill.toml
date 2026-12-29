@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at",
   "https://developer.mozilla.org/en-US/docs/Glossary/Shim",
   "https://github.com/zloirock/core-js",
+  "https://blog.cloudflare.com/polyfill-io-now-available-on-cdnjs-reduce-your-supply-chain-risk/",
 ]
 
 [what]
@@ -45,6 +46,10 @@ en = "The list of browsers you support. It decides which polyfills you need."
 name = "weight"
 ru = "Лишний код скачивают все, даже те, у кого новый браузер. Поэтому берут только нужное."
 en = "Everyone downloads the extra code, even people with a new browser. So take only what you need."
+
+[tip]
+ru = "Не подключайте polyfill с чужого адреса: домен polyfill.io сменил владельца и стал риском. Включайте нужное в свою сборку."
+en = "Do not load polyfills from someone else's address: the polyfill.io domain changed hands and became a risk. Bundle what you need."
 
 [prompt]
 ru = "Проверь, каких методов нет в браузерах, которые мы поддерживаем, и подключи polyfill из core-js только для них. Покажи, на сколько вырос размер сборки."

@@ -5,6 +5,7 @@ aliases = ["variants", "component set"]
 sources = [
   "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
   "https://storybook.js.org/docs/writing-stories",
+  "https://atlassian.design/foundations/motion/",
 ]
 
 [what]
@@ -20,6 +21,7 @@ name = "variant"
 side = "above"
 ru = "Вид по важности. Названия бывают разные: primary, secondary, ghost, danger."
 en = "The look by importance. Names vary: primary, secondary, ghost, danger."
+pro = { ru = "Одинаковые состояния hover и pressed у всех видов делайте короткими: обычно 50–150 ms.", en = "Keep hover and press transitions short and the same across variants: usually 50–150 ms." }
 
 [[parts]]
 name = "size"
@@ -57,6 +59,10 @@ en = "Deleting and other things you cannot undo. Often red."
 name = "state"
 ru = "Состояния: hover, pressed, focus, disabled, loading. Они нужны каждому виду."
 en = "States: hover, pressed, focus, disabled, loading. Every look needs them."
+
+[tip]
+ru = "Соберите все виды и состояния на одной странице: там сразу видно, что где-то забыт `focus` или `disabled`."
+en = "Put every variant and state on one page: a missing `focus` or `disabled` style shows up at once."
 
 [prompt]
 ru = "Сделай компонент Button: variant — primary, secondary, ghost, danger; size — S, M, L; плюс disabled и loading. По умолчанию secondary и M. Все стили бери из токенов, новых видов не добавляй."
@@ -101,6 +107,7 @@ css = '''
 .off { display: flex; align-items: center; gap: 8px; }
 .off input { width: 18px; height: 18px; accent-color: var(--ink); }
 .props { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const box = demo.querySelector("input");

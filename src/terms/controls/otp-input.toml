@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
   "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
   "https://ui.shadcn.com/docs/components/input-otp",
+  "https://web.dev/articles/sms-otp-form",
 ]
 
 [what]
@@ -80,6 +81,10 @@ unit = "px"
 value = 8
 min = 0
 max = 20
+
+[tip]
+ru = "В конце СМС добавьте строку вида `@example.com #123456`: код привяжется к вашему домену, и браузеры надёжнее предложат его."
+en = "End the SMS with a line like `@example.com #123456`: it ties the code to your domain so browsers can offer it reliably."
 
 [prompt]
 ru = 'Добавь OTP input на {length} цифр: один настоящий input под клетками, inputmode="numeric", autocomplete="one-time-code", border-radius клеток {radius} px. Код можно вставить целиком, Backspace стирает назад, после последней цифры форма отправляется сама. При ошибке подсвети все клетки и напиши причину.'

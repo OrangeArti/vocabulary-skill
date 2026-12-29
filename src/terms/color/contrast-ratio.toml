@@ -74,6 +74,10 @@ value = 97
 min = 0
 max = 100
 
+[tip]
+ru = "Проверяйте не только обычный вид: подсказка в поле и текст при наведении и фокусе тоже должны проходить порог."
+en = "Check more than the resting view: placeholder text and text shown on hover or focus have to pass the threshold too."
+
 [prompt]
 ru = "Поставь текст hsl(0 0% {text}%) на фон hsl(0 0% {back}%) и посчитай contrast ratio по WCAG. Обычному тексту нужно не меньше 4.5:1, крупному 3:1. Если не хватает, меняй яркость, а не оттенок."
 en = "Set text hsl(0 0% {text}%) on background hsl(0 0% {back}%) and calculate the WCAG contrast ratio. Normal text needs at least 4.5:1, large text 3:1. If it falls short, change lightness, not hue."

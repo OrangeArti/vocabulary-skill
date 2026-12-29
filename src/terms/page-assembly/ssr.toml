@@ -45,6 +45,10 @@ name = "streaming"
 ru = "Сервер отдаёт HTML частями и не ждёт самых медленных данных."
 en = "The server sends the HTML in parts and does not wait for the slowest data."
 
+[tip]
+ru = "Независимые запросы запускайте разом через `Promise.all`, а не по очереди: сервер не отдаст HTML, пока ждёт."
+en = "Start independent requests together with `Promise.all`, not one by one: the server holds the HTML while it waits."
+
 [prompt]
 ru = "Страницу товара сделай с SSR: цена и наличие должны быть свежими при каждом открытии, а текст — уже в HTML. Код, которому нужны `window` или `localStorage`, запускай только в браузере."
 en = "Build the product page with SSR: price and stock must be fresh on every visit, and the text must be in the HTML. Run code that needs `window` or `localStorage` in the browser only."

@@ -51,6 +51,10 @@ name = "production mode"
 ru = "Лишний код убирают в сборке для посетителей. При разработке он может оставаться."
 en = "Extra code is removed in the build for visitors. It may stay during development."
 
+[tip]
+ru = "Перед тем как ставить библиотеку, узнайте, сколько она весит и есть ли у неё версия на ES modules: без неё лишнее вырезается плохо."
+en = "Before adding a library, check how much it weighs and whether it ships ES modules: without them unused code is hard to cut."
+
 [prompt]
 ru = "Из библиотеки дат нам нужны две функции, а в bundle попадает она вся. Проверь tree shaking: именованные import, версия с ES modules, sideEffects в package.json. Покажи размер bundle до и после."
 en = "We need two functions from the date library, but all of it lands in the bundle. Check tree shaking: named imports, an ES modules version, sideEffects in package.json. Show the bundle size before and after."

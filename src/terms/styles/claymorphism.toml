@@ -12,7 +12,7 @@ ru = "Стиль, где кнопки и карточки пухлые, как �
 en = "A style where buttons and cards look puffy, like modeling clay: round, pastel, with shadows on the inside."
 
 [search]
-ru = ["кнопки как из пластилина", "пухлые надутые карточки", "мягкий детский 3D стиль"]
+ru = ["кнопки как из пластилина", "пухлые надутые карточки", "мягкий детский 3D стиль", "клейморфизм"]
 en = ["puffy buttons", "looks like clay", "inflated soft 3D shapes"]
 
 [[parts]]
@@ -73,9 +73,29 @@ value = 8
 min = 0
 max = 16
 
+[tip]
+ru = "Уравновесьте детскую пухлость спокойным шрифтом, сильным акцентным цветом и хорошим контрастом."
+en = "Balance the childlike puffiness with a plain typeface, a strong accent color and good contrast."
+
+[[practice]]
+ru = "Выберите один источник света и поверните все внутренние тени под него."
+en = "Choose one light source and turn every inner shadow to match it."
+
+[[practice]]
+ru = "Лепите только то, что нажимают или что должно радовать. Текст и таблицы оставьте плоскими."
+en = "Mold only what people press or what should delight. Keep text and tables flat."
+
+[[practice]]
+ru = "Добавьте к пастели один тёмный цвет для текста и кнопок."
+en = "Add one dark color to the pastels for text and buttons."
+
 [prompt]
 ru = "Сделай карточку выбора настроения в стиле claymorphism: радиус {radius} px, две inner shadows по {depth} px, светлая сверху слева и тёмная снизу справа, одна мягкая внешняя тень, пастельные цвета. При нажатии кнопка слегка сплющивается."
 en = "Make a mood picker card in a claymorphism style: radius {radius} px, two inner shadows of {depth} px, light at the top left and dark at the bottom right, one soft outer shadow, pastel colors. A pressed button squishes slightly."
+
+[image]
+ru = "Чайник и две чашки, слепленные из матового пластилина: пухлые круглые формы, видны мягкие вмятины от пальцев, пастельные персиковый и мятный. Большой рассеянный свет слева сверху, мягкая тень, однотонный сиреневый фон."
+en = "A teapot and two cups modeled from matte clay: puffy round shapes, soft finger dents, pastel peach and mint. Large diffused light from the upper left, a soft shadow, plain lilac background."
 
 [[confused]]
 name = "neumorphism"
@@ -121,6 +141,7 @@ button { flex: 0 1 60px; aspect-ratio: 1; padding: 0; box-shadow: inset calc(var
 button:active { scale: 1.08 0.88; }
 svg { display: block; width: 40px; max-width: 100%; margin: auto; fill: none; stroke: #2d2356; stroke-width: 3.5; stroke-linecap: round; }
 .below { position: absolute; left: 20%; right: 20%; bottom: -16px; height: 14px; pointer-events: none; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const text = demo.querySelector(".big");

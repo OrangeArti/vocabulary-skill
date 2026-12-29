@@ -5,6 +5,7 @@ aliases = ["DnD", "drag & drop"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API",
   "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+  "https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines",
 ]
 
 [what]
@@ -20,6 +21,7 @@ name = "draggable"
 side = "above"
 ru = "Предмет, который можно тащить. Пока его несут, он приподнят или полупрозрачен."
 en = "The thing you can drag. While it is carried it is lifted or see-through."
+pro = { ru = "Копию под курсором держите простой: до трёх сведений о предмете, без наклона.", en = "Keep the copy under the pointer simple: at most three pieces of information, no tilt." }
 
 [[parts]]
 name = "drag handle"
@@ -62,6 +64,10 @@ en = "Browser events. You need them to accept a file from the computer."
 name = "WCAG 2.5.7"
 ru = "Уровень AA: то же самое должно получаться и без перетаскивания, простым нажатием."
 en = "Level AA: the same must be possible without dragging, with a simple press."
+
+[tip]
+ru = "После отпускания на секунду подсветите фон перенесённого предмета: сразу видно, куда он встал."
+en = "After the drop, briefly flash the background of the moved item: it is instantly clear where it landed."
 
 [prompt]
 ru = "Добавь drag and drop задач между колонками: берут за drag handle, drop zone подсвечивается, на месте вставки drop indicator. Работает пальцем и мышью. Для клавиатуры и простого нажатия сделай меню «Переместить в…». Порядок сохраняй сразу."

@@ -7,6 +7,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/hsl",
   "https://developer.mozilla.org/en-US/docs/Glossary/Color_space",
+  "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
 ]
 
 [what]
@@ -86,6 +87,10 @@ unit = "%"
 value = 80
 min = 0
 max = 100
+
+[tip]
+ru = "Палитру с оттенками удобно строить в `oklch()`: одинаковая светлота там и на глаз одинаковая, в `hsl()` нет."
+en = "Build shade palettes in `oklch()`: equal lightness there looks equal to the eye, unlike in `hsl()`."
 
 [prompt]
 ru = "Возьми цвет акцента hsl({hue} {saturation}% {light}%). Сохрани его в CSS-переменной и сделай вариант для hover чуть темнее, меняя только светлоту."

@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
   "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select",
+  "https://design-system.service.gov.uk/components/select/",
 ]
 
 [what]
@@ -71,6 +72,10 @@ unit = "px"
 value = 36
 min = 28
 max = 48
+
+[tip]
+ru = "Если вариантов мало, покажите их сразу через radio или segmented control: выпадающий список прячет выбор и многим неудобен."
+en = "With only a few options show them all as radios or a segmented control: a select hides the choices and many find it hard."
 
 [prompt]
 ru = "Добавь select «Когда привезти» с тремя вариантами. Высота option {height} px, у выбранного галочка. Список закрывается после выбора, по Escape и по нажатию мимо, стрелки на клавиатуре меняют вариант."

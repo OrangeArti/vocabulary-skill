@@ -2,7 +2,11 @@ term = "Transition"
 level = "base"
 kind = "standard"
 aliases = ["CSS transition"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition",
+  "https://vercel.com/design/guidelines",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
 
 [what]
 ru = "Плавный переход от одного вида к другому. Без него элемент меняется рывком."
@@ -51,6 +55,7 @@ value = 500
 min = 0
 max = 2000
 step = 50
+good = [100, 500]
 
 [[knobs]]
 id = "delay"
@@ -61,6 +66,10 @@ value = 0
 min = 0
 max = 1000
 step = 50
+
+[tip]
+ru = "Не пишите `transition: all`. Перечислите свойства поимённо, иначе однажды плавно поедет то, что должно меняться сразу."
+en = "Don’t write `transition: all`. List the properties by name, or something meant to change instantly will start animating."
 
 [prompt]
 ru = "Добавь кнопке transition на background-color и transform: {duration} ms, ease-out, задержка {delay} ms. При prefers-reduced-motion меняй вид сразу, без движения."

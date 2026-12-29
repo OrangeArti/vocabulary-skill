@@ -70,6 +70,10 @@ min = 35
 max = 70
 step = 5
 
+[tip]
+ru = "Системная кнопка или жест «Назад» должны закрывать панель, а не уводить со страницы. Не открывайте одну bottom sheet поверх другой."
+en = "The system Back button or gesture should close the sheet, not leave the page. Never stack one bottom sheet on top of another."
+
 [prompt]
 ru = "На телефоне открывай фильтры в bottom sheet: snap points {half}% и 90%, сверху handle, под ним backdrop. Тянется пальцем, вниз — закрывается. Добавь и обычную кнопку «Закрыть». На широком экране покажи то же самое в modal."
 en = "On phones open the filters in a bottom sheet: snap points at {half}% and 90%, a handle on top, a backdrop behind. It follows the finger and closes when dragged down. Add a regular “Close” button too. On wide screens show the same content in a modal."

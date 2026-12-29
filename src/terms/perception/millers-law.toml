@@ -6,6 +6,7 @@ sources = [
   "https://lawsofux.com/millers-law/",
   "https://www.nngroup.com/articles/chunking/",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -21,6 +22,7 @@ name = "chunk"
 side = "above"
 ru = "Группа, которую память хранит как один кусочек."
 en = "A group that memory keeps as one piece."
+pro = { ru = "Цифрам, которые сравнивают в столбик или которые меняются, задайте `font-variant-numeric: tabular-nums`: они не прыгают.", en = "For digits compared in columns or changing in place, set `font-variant-numeric: tabular-nums` so they don’t jump." }
 
 [[parts]]
 name = "recall"
@@ -58,6 +60,10 @@ en = "Digits in total"
 value = 12
 min = 4
 max = 12
+
+[tip]
+ru = "Принимайте номер в любом виде: с пробелами, дефисами или без них. Убирает лишнее программа, а не человек."
+en = "Accept a number in any form: with spaces, dashes or none. The program strips the extras, not the person."
 
 [prompt]
 ru = "Номер из {digits} цифр показывай группами по {chunk}. При вводе расставляй пробелы сам, при копировании и отправке убирай."

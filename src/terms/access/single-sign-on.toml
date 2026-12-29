@@ -5,6 +5,7 @@ aliases = ["SSO"]
 sources = [
   "https://csrc.nist.gov/glossary/term/single_sign_on",
   "https://openid.net/specs/openid-connect-core-1_0.html",
+  "https://openid.net/developers/certified-openid-connect-implementations/",
 ]
 
 [what]
@@ -50,6 +51,10 @@ en = "Signing out everywhere at once. It needs its own setup and does not come f
 name = "SCIM"
 ru = "Протокол, по которому компания сама создаёт и удаляет аккаунты сотрудников в вашем сервисе."
 en = "A protocol that lets a company create and remove its staff accounts in your service."
+
+[tip]
+ru = "Не пишите проверку входа сами: возьмите библиотеку из списка сертифицированных на сайте OpenID Foundation."
+en = "Do not write the login checks yourself: take a library from the certified list on the OpenID Foundation site."
 
 [prompt]
 ru = "Добавь вход через SSO по OpenID Connect. При первом входе создавай аккаунт, связывай его по паре iss и sub, а не по email. Проверяй у ID token подпись, iss, aud, exp и nonce."

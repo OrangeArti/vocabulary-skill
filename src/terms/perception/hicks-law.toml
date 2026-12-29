@@ -2,7 +2,12 @@ term = "Hick’s law"
 level = "base"
 kind = "heuristic"
 aliases = ["Hick-Hyman law"]
-sources = ["https://lawsofux.com/hicks-law/", "https://www.nngroup.com/videos/hicks-law-long-menus/", "https://en.wikipedia.org/wiki/Hick%27s_law"]
+sources = [
+  "https://lawsofux.com/hicks-law/",
+  "https://www.nngroup.com/videos/hicks-law-long-menus/",
+  "https://en.wikipedia.org/wiki/Hick%27s_law",
+  "https://developer.apple.com/design/human-interface-guidelines/buttons",
+]
 
 [what]
 ru = "Чем больше вариантов и чем они сложнее, тем дольше человек выбирает. Лишнее убирают или прячут."
@@ -55,6 +60,10 @@ en = "Options"
 value = 12
 min = 2
 max = 15
+
+[tip]
+ru = "Выделяйте на экране одно главное действие, остальные делайте тише: тогда выбирать почти не приходится."
+en = "Make one action on the screen the primary one and tone the rest down, so there is hardly a choice to make."
 
 [prompt]
 ru = "Сейчас действий на этом экране: {count}, это много. Оставь на виду самые нужные, одно выдели как главное, остальные убери в меню «Ещё»."

@@ -1,0 +1,170 @@
+term = "Confetti"
+level = "base"
+kind = "trend"
+aliases = ["celebration burst", "confetti burst"]
+sources = [
+  "https://github.com/catdad/canvas-confetti",
+  "https://developer.apple.com/design/human-interface-guidelines/motion",
+  "https://emilkowal.ski/ui/great-animations",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Залп цветных бумажек в честь редкого и важного события: первая продажа, закрытая цель, конец обучения."
+en = "A burst of colored paper to mark a rare and important event: a first sale, a goal met, a course finished."
+
+[search]
+ru = ["салют из бумажек", "праздничный залп", "эффект поздравления", "разлетаются цветные кусочки"]
+en = ["celebration effect", "colored paper burst", "party animation on success"]
+
+[[parts]]
+name = "particle"
+side = "above"
+ru = "Одна бумажка: летит вверх, крутится, падает и исчезает."
+en = "One piece of paper: it flies up, spins, falls and disappears."
+
+[[parts]]
+name = "origin"
+side = "below"
+ru = "Место залпа. Обычно кнопка или значок, с которыми связано событие."
+en = "Where the burst starts. Usually the button or icon tied to the event."
+
+[[options]]
+name = "particleCount"
+ru = "Сколько бумажек в залпе. В библиотеке canvas-confetti по умолчанию 50."
+en = "How many pieces are in a burst. The canvas-confetti library defaults to 50."
+
+[[options]]
+name = "spread"
+ru = "Ширина разлёта в градусах. По умолчанию 45°, при 360° летит во все стороны."
+en = "How wide they fly, in degrees. The default is 45°; at 360° they go every way."
+
+[[options]]
+name = "angle"
+ru = "Направление залпа. 90° — прямо вверх."
+en = "The direction of the burst. 90° is straight up."
+
+[[options]]
+name = "side cannons"
+ru = "Два залпа навстречу друг другу от левого и правого края экрана."
+en = "Two bursts towards each other from the left and right edges of the screen."
+
+[[knobs]]
+id = "count"
+ru = "Бумажек"
+en = "Pieces"
+value = 80
+min = 10
+max = 200
+step = 10
+good = [50, 150]
+
+[[knobs]]
+id = "spread"
+ru = "Разлёт"
+en = "Spread"
+unit = "°"
+value = 70
+min = 10
+max = 180
+step = 5
+
+[tip]
+ru = "Один залп на 50–150 бумажек и только на редкое событие. На каждую галочку в списке он быстро надоест."
+en = "One burst of 50–150 pieces, only for a rare event. On every ticked task it gets old fast."
+
+[[practice]]
+ru = "Выберите событие, которое случается с человеком раз или несколько раз, а не каждый день."
+en = "Pick an event that happens to a person once or a few times, not every day."
+
+[[practice]]
+ru = "Запускайте залп после того, как действие удалось, а не по самому нажатию."
+en = "Fire after the action has succeeded, not on the click itself."
+
+[[practice]]
+ru = "Не перекрывайте работу: слой с бумажками не ловит нажатия, `pointer-events: none`."
+en = "Do not block the work: the layer with the pieces ignores clicks, `pointer-events: none`."
+
+[[practice]]
+ru = "Скажите о событии и текстом. Без конфетти смысл не должен пропасть."
+en = "Say it in text too. The meaning must survive without the confetti."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` не запускайте. В canvas-confetti для этого есть `disableForReducedMotion`."
+en = "Do not fire under `prefers-reduced-motion`. In canvas-confetti use `disableForReducedMotion`."
+
+[prompt]
+ru = "После первой продажи запусти confetti: один залп вверх от кнопки, {count} бумажек, разлёт {spread}°, поверх страницы с pointer-events: none. Покажи и текст поздравления. Срабатывает один раз на событие. При prefers-reduced-motion не запускай."
+en = "Fire confetti after the first sale: one burst upwards from the button, {count} pieces, {spread}° spread, above the page with pointer-events: none. Show a congratulation text too. Once per event. Do not fire under prefers-reduced-motion."
+
+[[confused]]
+name = "success state"
+ru = "Спокойное «готово»: галочка и текст. Хватает почти для всех действий."
+en = "A calm “done”: a check mark and text. Enough for almost every action."
+
+[[confused]]
+name = "particles"
+ru = "Любые мелкие частицы на экране, часто фон. Confetti срабатывает один раз по поводу."
+en = "Any small bits on screen, often a background. Confetti fires once for a reason."
+
+[demo]
+html = '''
+<div class="panel scene">
+  <div class="frozen" aria-hidden="true"><i class="bit" data-is="particle"></i></div>
+  <div class="layer" aria-hidden="true"></div>
+  <p role="status">[[Заказ оплачен|Order paid]]</p>
+  <span class="from" data-is="origin"><button type="button" class="btn">[[Первая продажа|First sale]]</button></span>
+</div>
+'''
+css = '''
+.scene { position: relative; display: grid; justify-items: center; align-content: end; gap: 12px; min-height: 210px; max-width: 420px; margin: 0 auto; overflow: clip; }
+.scene p { position: relative; font-size: 1.125rem; font-weight: 700; text-align: center; }
+.from { position: relative; }
+.frozen, .layer { position: absolute; inset: 0; pointer-events: none; }
+.frozen { transition: opacity 0.2s; }
+.bit { position: absolute; width: 9px; height: 14px; border-radius: 2px; }
+'''
+js = '''
+const colors = ["--point", "--visual", "--design", "--backend", "--logic"];
+const frozen = demo.querySelector(".frozen");
+const layer = demo.querySelector(".layer");
+const from = demo.querySelector(".from");
+let set;
+let shot = 0;
+// Застывший залп: доля ширины, отступ сверху и поворот каждой бумажки
+const places = [[50, 14, 20], [36, 26, 70], [64, 30, -35], [24, 48, 15], [76, 46, 50], [44, 52, -60], [57, 66, 35], [33, 76, -20], [68, 80, 75], [14, 78, 40], [86, 74, -15], [48, 92, 10]];
+places.forEach(([x, y, turn], index) => {
+  const bit = frozen.children[index] ?? frozen.appendChild(Object.assign(document.createElement("i"), { className: "bit" }));
+  Object.assign(bit.style, { left: x + "%", top: y + "px", rotate: turn + "deg", background: "var(" + colors[index % colors.length] + ")" });
+});
+const fire = async () => {
+  const mine = ++shot;
+  kit.say(demo.querySelector("[role=status]"), "Первая продажа. Поздравляем!", "Your first sale. Congrats!");
+  layer.replaceChildren();
+  if (kit.calm.matches) return;
+  frozen.style.opacity = 0;
+  const left = from.offsetLeft + from.offsetWidth / 2;
+  const top = from.offsetTop;
+  const flights = Array.from({ length: set.count }, (_, index) => {
+    const bit = Object.assign(document.createElement("i"), { className: "bit" });
+    Object.assign(bit.style, { left: left - 4 + "px", top: top + "px", background: "var(" + colors[index % colors.length] + ")" });
+    layer.append(bit);
+    const angle = ((Math.random() - 0.5) * set.spread * Math.PI) / 180;
+    const speed = 260 + Math.random() * 280;
+    const spin = (Math.random() - 0.5) * 1080;
+    const time = 1.3 + Math.random() * 0.5;
+    // Бросок вверх и падение: 900 px/s² вниз
+    const frames = Array.from({ length: 13 }, (_, step) => {
+      const t = (step / 12) * time;
+      return { translate: Math.sin(angle) * speed * t + "px " + (450 * t * t - Math.cos(angle) * speed * t) + "px", rotate: spin * t + "deg", opacity: step < 9 ? 1 : (12 - step) / 3 };
+    });
+    return bit.animate(frames, { duration: time * 1000, fill: "forwards" }).finished;
+  });
+  await Promise.all(flights);
+  if (mine !== shot) return;
+  layer.replaceChildren();
+  frozen.style.opacity = 1;
+};
+demo.querySelector("button").addEventListener("click", fire);
+return (knobs) => { set = knobs; };
+'''

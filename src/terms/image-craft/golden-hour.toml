@@ -1,0 +1,192 @@
+term = "Golden hour"
+level = "base"
+kind = "heuristic"
+aliases = ["magic hour"]
+sources = [
+  "https://www.photopills.com/articles/mastering-golden-hour-blue-hour-magic-hours-and-twilights",
+  "https://www.timeanddate.com/astronomy/golden-hour.html",
+  "https://www.adobe.com/creativecloud/photography/technique/golden-hour.html",
+]
+
+[what]
+ru = "Время у восхода и заката: солнце стоит низко, свет тёплый, тени длинные."
+en = "The time near sunrise and sunset when the sun is low, the light is warm and the shadows are long."
+
+[search]
+ru = ["золотой час", "закатный свет на фото", "тёплый свет низкого солнца", "режимное время", "длинные тени на закате"]
+en = ["sunset light", "warm low sun", "best light for photos outside", "long evening shadows"]
+
+[[parts]]
+name = "low sun"
+side = "above"
+ru = "Солнце у самого горизонта. От его высоты зависит всё остальное."
+en = "The sun right at the horizon. Everything else depends on its height."
+
+[[parts]]
+name = "glowing edge"
+side = "above"
+ru = "Светлая кромка на предмете, если солнце у него за спиной."
+en = "A bright edge on an object when the sun is behind it."
+
+[[parts]]
+name = "long shadow"
+side = "above"
+ru = "Чем ниже солнце, тем длиннее тень. По ней видно, что закат настоящий."
+en = "The lower the sun, the longer the shadow. It is what proves the sunset is real."
+
+[[options]]
+name = "from 6° to −4°"
+ru = "Высота солнца, при которой свет золотой, по PhotoPills. Точной границы нет: timeanddate считает от 6° до −6°."
+en = "The sun height with golden light, according to PhotoPills. There is no official limit: timeanddate counts from 6° to −6°."
+
+[[options]]
+name = "blue hour"
+ru = "От −4° до −6°: солнце село, небо густо-синее, теней нет. Хорошо для города с огнями."
+en = "From −4° to −6°: the sun is down, the sky is deep blue, there are no shadows. Good for a city with its lights on."
+
+[[options]]
+name = "sun behind"
+ru = "Силуэты и светлая кромка."
+en = "Silhouettes and a bright edge."
+
+[[options]]
+name = "sun from the side"
+ru = "Рельеф и фактура: трава, ткань, кожа, камень."
+en = "Relief and texture: grass, cloth, skin, stone."
+
+[[knobs]]
+id = "sun"
+ru = "Высота солнца"
+en = "Sun height"
+unit = "°"
+value = 5
+min = -8
+max = 40
+
+[tip]
+ru = "Кроме «золотого часа» назовите место солнца и тени: «солнце низко за спиной, длинные тени к камере». Один цвет похож на фильтр."
+en = "Besides “golden hour”, place the sun and shadows: “low sun behind her, long shadows toward the camera”. Color alone looks like a filter."
+
+[[practice]]
+ru = "Решите, где солнце: за героем для светлой кромки, сбоку для фактуры."
+en = "Decide where the sun is: behind the hero for a glowing edge, to the side for texture."
+
+[[practice]]
+ru = "Опишите тени: длинные, мягкие, в какую сторону падают."
+en = "Describe the shadows: long, soft, and which way they fall."
+
+[[practice]]
+ru = "Оставьте холод в тенях и на небе. Рядом с ним тёплый свет выглядит тёплым."
+en = "Keep the shadows and the sky cool. Next to them, warm light looks warm."
+
+[[practice]]
+ru = "Проверьте время по месту: у экватора золотой час короткий, на севере летом тянется долго."
+en = "Check the time for the place: near the equator the golden hour is short, in a northern summer it lasts long."
+
+[prompt]
+ru = "Подбери для первого экрана фото на закате: солнце на высоте около {sun}° и позади героя, тени длинные, падают к зрителю. Не крась дневной снимок оранжевым слоем. Цвет текста и кнопок возьми из теней кадра, холодный тёмно-синий, контраст от 4.5:1."
+en = "Choose a sunset photo for the first screen: the sun at about {sun}° and behind the subject, long shadows falling toward the viewer. Do not tint a midday shot with an orange layer. Take the text and button color from the shadows of the shot, a cool dark blue, contrast at least 4.5:1."
+
+[image]
+ru = "Скошенное поле с круглыми тюками соломы, солнце на высоте {sun}° прямо за ними, у горизонта. Длинные синеватые тени тянутся к камере, по верху тюков горит тонкая золотая кромка, стерня светится. Небо от бледно-голубого до персикового, лёгкая дымка вдали. Фотография, широкий кадр."
+en = "A mown field with round straw bales, the sun at {sun}° right behind them, near the horizon. Long bluish shadows stretch toward the camera, a thin golden edge burns along the top of the bales, the stubble glows. The sky runs from pale blue to peach, light haze in the distance. A photograph, wide frame."
+
+[[confused]]
+name = "blue hour"
+ru = "Соседние минуты, когда солнце уже ниже −4°. Свет синий и ровный, теней нет."
+en = "The neighboring minutes when the sun is already below −4°. The light is blue and even, with no shadows."
+
+[[confused]]
+name = "orange filter"
+ru = "Красит весь кадр одинаково. Тени остаются короткими, и глаз замечает подвох."
+en = "Tints the whole frame evenly. The shadows stay short, and the eye notices the trick."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="field-view">
+  <svg viewBox="0 0 320 190" aria-hidden="true">
+    <defs>
+      <linearGradient id="golden-hour-sky" x2="0" y2="1"><stop class="s0"/><stop class="s1" offset="1"/></linearGradient>
+      <linearGradient id="golden-hour-land" x2="0" y2="1"><stop class="l0"/><stop class="l1" offset="1"/></linearGradient>
+      <radialGradient id="golden-hour-glow"><stop stop-color="#fff3c4"/><stop offset=".25" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb054" stop-opacity="0"/></radialGradient>
+      <filter id="golden-hour-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    </defs>
+    <path fill="url(#golden-hour-sky)" d="M0 0h320v110H0z"/>
+    <g class="sun"><circle class="halo" r="70" fill="url(#golden-hour-glow)"/><circle r="11" fill="#fff8dc"/><rect data-is="low sun" x="-12" y="-12" width="24" height="24" fill="none"/></g>
+    <path class="far" d="M0 104q40-14 90-8t90-6 80 4 60-4v20H0z"/>
+    <path class="tree" d="M34 104V86q-16 1-15-12 1-9 9-10 1-13 14-12 13 1 12 13 9 3 6 13-4 9-20 8v18z"/>
+    <path fill="url(#golden-hour-land)" d="M0 102h320v90H0z"/>
+    <g class="stubble" fill="none"></g>
+    <g class="shadows" filter="url(#golden-hour-soft)"></g>
+    <g class="bales"></g>
+    <path class="filter" fill="#ff8a1e" d="M0 0h320v190H0z"/>
+    <rect data-is="glowing edge" x="88" y="102" width="40" height="30" fill="none"/>
+    <rect data-is="long shadow" x="12" y="158" width="44" height="24" fill="none"/>
+  </svg>
+</div>
+<div class="scale" aria-hidden="true"><i class="gold"></i><i class="blue"></i><b></b></div>
+<div class="under"><button type="button" class="btn" aria-pressed="false">[[Подделать фильтром|Fake it with a filter]]</button><p class="note" role="status"></p></div>
+'''
+css = '''
+.field-view { border-radius: 12px; overflow: hidden; }
+svg { display: block; width: 100%; }
+.filter { opacity: 0; mix-blend-mode: multiply; }
+.fake .filter { opacity: 0.75; }
+.scale { position: relative; height: 12px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, #9fd0ee, #cfe4ea 70%, #ffc062 71%); overflow: hidden; }
+.scale i { position: absolute; inset: 0 auto 0 70.8%; width: 20.9%; background: linear-gradient(90deg, #ffc62e, #ef7b3a); }
+.scale .blue { left: 91.7%; width: 8.3%; background: #22376b; }
+.scale b { position: absolute; top: 0; width: 6px; height: 12px; margin-left: -3px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.under { display: grid; gap: 8px; margin-top: 12px; justify-items: start; }
+.note { min-height: 3em; }
+'''
+js = '''
+const find = (name) => demo.querySelector(name);
+// Высота солнца, верх неба, низ неба, даль, поле вдали, поле вблизи, тюк, тень, кромка
+const DAY = [
+  [40, "#4f9bd6", "#cfe6f2", "#8fb0a4", "#e3c877", "#d3ae58", "#e8c874", "#8a6f3a", "#fff0b8"],
+  [14, "#6aa3cf", "#f4e2bd", "#94a596", "#e8c26c", "#cf9f4c", "#d9ae5c", "#75593c", "#ffe9a0"],
+  [5, "#7d93b8", "#ffc27a", "#9b8488", "#f0ae52", "#b97836", "#99693a", "#4d3b4c", "#ffdf7a"],
+  [0, "#5a6b9c", "#ff9a5c", "#76637f", "#c97f4c", "#7d5340", "#614639", "#41344a", "#ffb765"],
+  [-4, "#33477f", "#d98a7c", "#4c4d77", "#7f6260", "#4a4050", "#3f3644", "#3a3244", "#b98a80"],
+  [-8, "#141f47", "#3d5590", "#26315c", "#3b4468", "#232a47", "#1d2440", "#1d2440", "#4a5c92"],
+];
+const mix = (a, b, part) => "#" + [1, 3, 5].map((at) => Math.round(parseInt(a.slice(at, at + 2), 16) * (1 - part) + parseInt(b.slice(at, at + 2), 16) * part).toString(16).padStart(2, "0")).join("");
+// Поле в перспективе: метры в точки картинки
+const at = (x, z) => [160 + x * 260 / z, 102 + 400 / z];
+const SUN = 232, SIDE = (SUN - 160) / 260, BALES = [[3.4, 15], [-0.2, 24], [-2, 7.5]];
+let height = 5, fake = false;
+function draw() {
+  const sun = fake ? 40 : height, low = DAY.findIndex(([edge]) => sun >= edge), index = Math.max(1, low), from = DAY[index - 1], to = DAY[index];
+  const part = (from[0] - sun) / (from[0] - to[0]);
+  const [top, bottom, far, deep, close, bale, dark, edge] = from.slice(1).map((color, i) => mix(color, to[i + 1], part));
+  find(".s0").setAttribute("stop-color", top); find(".s1").setAttribute("stop-color", bottom);
+  find(".l0").setAttribute("stop-color", deep); find(".l1").setAttribute("stop-color", close);
+  find(".far").setAttribute("fill", far); find(".tree").setAttribute("fill", mix(far, dark, 0.7));
+  find(".sun").setAttribute("transform", "translate(" + SUN + " " + (102 - sun * 2.2) + ")");
+  find(".halo").setAttribute("opacity", sun < -3 ? 0 : sun > 20 ? 0.35 : 1);
+  let straw = "";
+  for (let i = 0; i < 90; i++) { const z = 3.9 + (i * 37 % 90) / 5, x = ((i * 61) % 100 - 50) / 100 * z * 1.3, [px, py] = at(x, z); straw += "M" + px.toFixed(1) + " " + py.toFixed(1) + "l" + (8 / z).toFixed(1) + " " + (-26 / z).toFixed(1); }
+  find(".stubble").innerHTML = '<path stroke="' + mix(edge, close, 0.35) + '" d="' + straw + '"/>';
+  let shadows = "", bales = "";
+  for (const [x, z] of BALES) {
+    const long = sun > 0.2 ? Math.min(z - 2, 1.5 / Math.tan(sun * Math.PI / 180)) : z - 2, ends = [[x - 0.75, z], [x + 0.75, z], [x + 0.75 - long * SIDE, z - long], [x - 0.75 - long * SIDE, z - long]];
+    shadows += '<path fill="' + dark + '" opacity="' + (sun < -2 ? 0 : sun < 1 ? 0.15 * (sun + 2) : 0.55) + '" d="M' + ends.map(([a, b]) => at(a, b).map((n) => n.toFixed(1)).join(" ")).join("L") + 'z"/>';
+    const [cx, base] = at(x, z), r = 0.75 * 260 / z, cy = base - r;
+    const rings = [0.78, 0.56, 0.34, 0.14].map((k) => '<circle cx="' + cx + '" cy="' + cy + '" r="' + r * k + '" fill="none" stroke="' + mix(bale, dark, 0.45) + '" stroke-width="' + r * 0.05 + '"/>').join("");
+    bales += '<path fill="' + mix(bale, edge, sun > -3 ? 0.45 : 0.1) + '" d="M' + cx + " " + (cy - r) + "h" + r * 0.55 + "a" + r * 0.9 + " " + r * 0.95 + " 0 0 1 0 " + r * 1.9 + "h-" + r * 0.55 + 'z"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + bale + '"/>' + rings;
+    bales += '<path fill="none" stroke-linecap="round" stroke="' + edge + '" stroke-width="' + (sun > 20 || sun < -4 ? 0.5 : r * 0.15) + '" d="M' + (cx - r * 0.9) + " " + (cy - r * 0.43) + "A" + r + " " + r + " 0 0 1 " + cx + " " + (cy - r) + "h" + r * 0.55 + "a" + r * 0.9 + " " + r * 0.95 + " 0 0 1 " + r * 0.85 + " " + r * 0.7 + '"/>';
+  }
+  find(".shadows").innerHTML = shadows;
+  find(".bales").innerHTML = bales;
+  find(".field-view").classList.toggle("fake", fake);
+  find(".scale b").style.left = (40 - sun) / 48 * 100 + "%";
+  const note = find(".note");
+  if (fake) kit.say(note, "Всё рыжее, но солнце высоко, а тени короткие.", "All orange, but the sun is high and the shadows short.");
+  else if (sun > 6) kit.say(note, "День: свет белый, тени короче.", "Day: white light, shorter shadows.");
+  else if (sun >= -4) kit.say(note, sun > 0 ? "Золотой час: тёплый свет, длинные тени." : "Золотой час: солнце село, небо ещё тёплое.", sun > 0 ? "Golden hour: warm light, long shadows." : "Golden hour: the sun is down, the sky is still warm.");
+  else kit.say(note, "Синий час: теней нет, всё холодное.", "Blue hour: no shadows, everything is cool.");
+}
+find("button").addEventListener("click", (event) => { fake = !fake; event.currentTarget.ariaPressed = fake; draw(); });
+return ({ sun }) => { height = sun; fake = false; find("button").ariaPressed = false; draw(); };
+'''

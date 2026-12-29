@@ -1,0 +1,218 @@
+term = "Shared element transition"
+level = "advanced"
+kind = "heuristic"
+aliases = ["container transform", "hero animation"]
+sources = [
+  "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md#container-transform",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/MaterialContainerTransform.java",
+  "https://motion.dev/docs/react-layout-animations",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name",
+]
+
+[what]
+ru = "Нажатая карточка сама вырастает в страницу, а при возврате сжимается на своё место. Видно, откуда страница взялась."
+en = "The card you tap grows into the page itself, and shrinks back into its place on return. You see where the page came from."
+
+[search]
+ru = ["карточка вырастает в целую страницу", "карточка раскрывается на весь экран", "плитка превращается в экран", "картинка из списка увеличивается до шапки страницы"]
+en = ["card grows into a full page", "card expands to full screen", "thumbnail turns into the page header"]
+
+[[parts]]
+name = "container"
+side = "above"
+ru = "Общая рамка. Маленькая карточка и большая страница для глаза один и тот же предмет."
+en = "The shared frame. To the eye, the small card and the big page are one and the same object."
+pro = { ru = "Ведите от начала до конца и размер, и скругление: у карточки углы круглые, у страницы прямые.", en = "Animate the corner radius along with the size: the card has round corners, the page has square ones." }
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка есть и там и там. Она растёт вместе с container и не мигает."
+en = "The image is in both states. It grows together with the container and never blinks."
+
+[[parts]]
+name = "text"
+side = "below"
+ru = "Содержимое, которое в двух состояниях разное. Его не растягивают, а подменяют на ходу через прозрачность."
+en = "Content that differs between the two states. It is not stretched but swapped on the way with a fade."
+pro = { ru = "Меняйте текст в первой четверти движения, пока рамка ещё маленькая. Так по умолчанию делает Material.", en = "Swap the text in the first quarter of the motion, while the frame is still small. This is the Material default." }
+
+[[options]]
+name = "container transform"
+ru = "Растёт вся карточка целиком. Название из Material Design."
+en = "The whole card grows. The name comes from Material Design."
+
+[[options]]
+name = "single element"
+ru = "Перелетает только картинка или заголовок, остальное растворяется."
+en = "Only the image or the title flies over, the rest fades."
+
+[[options]]
+name = "view-transition-name"
+ru = "Способ без библиотек: одинаковое имя у карточки и у страницы, браузер сам анимирует переход."
+en = "The way without libraries: give the card and the page the same name and the browser animates the change."
+
+[[options]]
+name = "layoutId"
+ru = "То же в React с библиотекой Motion: одинаковый `layoutId` у двух элементов."
+en = "The same in React with Motion: one `layoutId` on both elements."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 400
+min = 100
+max = 1500
+step = 50
+good = [300, 500]
+
+[tip]
+ru = "Открывайте за 300–500 ms, закрывайте чуть быстрее. Страница должна вернуться ровно в ту карточку, из которой выросла."
+en = "Open in 300–500 ms and close a little faster. The page must return to exactly the card it grew from."
+
+[[practice]]
+ru = "Измерьте карточку и страницу до начала движения: место, размер, скругление."
+en = "Measure the card and the page before the motion starts: position, size, corner radius."
+
+[[practice]]
+ru = "Поставьте страницу поверх карточки в её размере и отпустите расти через `transform`."
+en = "Put the page over the card at the card's size, then let it grow with `transform`."
+
+[[practice]]
+ru = "Сохраните пропорции картинки, лишнее обрежьте. Растянутое фото заметно сразу."
+en = "Keep the image proportions and crop the excess. A stretched photo is noticed at once."
+
+[[practice]]
+ru = "Подмените текст в первой четверти движения, пока рамка маленькая."
+en = "Swap the text in the first quarter of the motion, while the frame is small."
+[[practice]]
+ru = "Закрывайте быстрее, чем открываете: в Material 3 это 500 и 400 ms, без его темы 300 и 250 ms."
+en = "Close faster than you open: Material 3 uses 500 and 400 ms, or 300 and 250 ms without its theme."
+
+[[practice]]
+ru = "Дайте передумать: кнопка «Назад» посреди движения разворачивает его с того же места."
+en = "Let people change their mind: Back in the middle of the motion turns it around from the same spot."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте короткое проявление без роста."
+en = "Under `prefers-reduced-motion` keep a short fade without growth."
+
+[prompt]
+ru = "Сделай shared element transition: по нажатию карточка вырастает в страницу за {duration} ms, картинка увеличивается вместе с ней без искажений, текст сменяется через прозрачность в начале. «Назад» сжимает страницу в ту же карточку чуть быстрее, движение можно прервать. При prefers-reduced-motion только проявление."
+en = "Add a shared element transition: on tap the card grows into the page in {duration} ms, the image scales with it undistorted, the text swaps with a fade at the start. Back shrinks the page into the same card a little faster, and the motion can be interrupted. Under prefers-reduced-motion use a fade only."
+
+[[confused]]
+name = "view transition"
+ru = "Возможность браузера, которой этот приём можно сделать. Сам приём есть и в мобильных приложениях."
+en = "A browser feature that can produce this effect. The effect itself also exists in mobile apps."
+
+[[confused]]
+name = "scale in"
+ru = "Окно чуть подрастает на своём месте и ни с чем не связано. Здесь рост начинается от конкретной карточки."
+en = "A window grows slightly in place and is tied to nothing. Here the growth starts from a specific card."
+
+[[confused]]
+name = "lightbox"
+ru = "Просмотр картинки поверх страницы. Может открываться этим переходом, а может и без него."
+en = "An image viewer on top of the page. It may open with this transition or without it."
+[demo]
+html = '''
+<div class="screen">
+  <div class="page" data-is="container" hidden>
+    <span class="photo" data-is="image"></span>
+    <button type="button" class="back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>[[Назад|Back]]</span></button>
+    <div class="about"><b data-is="text"></b><span class="line"></span><span class="line short"></span></div>
+  </div>
+  <div class="list">
+    <span class="find"></span>
+    <div class="tiles">
+      <button type="button" class="tile" data-is="container"><span class="photo" data-is="image"></span><b data-is="text">[[Озеро|Lake]]</b></button>
+      <button type="button" class="tile"><span class="photo forest"></span><b>[[Лес|Forest]]</b></button>
+    </div>
+    <span class="line"></span><span class="line"></span><span class="line short"></span>
+  </div>
+</div>
+'''
+css = '''
+.screen { position: relative; max-width: 320px; margin: 0 auto; border-radius: 12px; background: #fff; color: var(--ink); overflow: hidden; }
+.list { display: grid; gap: 10px; padding: 12px; }
+.find { height: 32px; border-radius: 99px; background: var(--surface); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { display: grid; padding: 0; border: 0; border-radius: 10px; background: var(--surface); text-align: left; overflow: hidden; }
+.tile:focus-visible, .back:focus-visible { outline-color: var(--visual); }
+.tile b { justify-self: start; margin: 6px 10px 8px; }
+.photo { display: block; width: 100%; aspect-ratio: 5 / 2; background: radial-gradient(9% 22.5% at 74% 36%, var(--point) 96%, transparent), linear-gradient(#ffb4a8 58%, var(--visual) 0); }
+.photo.forest { background: radial-gradient(22% 60% at 30% 74%, var(--backend) 98%, transparent), radial-gradient(26% 44% at 68% 80%, var(--backend) 98%, transparent), linear-gradient(#b9c5e6 72%, var(--backend) 0); }
+.page { position: absolute; inset: 0; z-index: 1; background: var(--surface); transform-origin: 0 0; }
+.about { display: grid; gap: 8px; padding: 10px 12px; }
+.about b { justify-self: start; font-size: 1.25rem; line-height: 1.2; }
+.back { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; min-height: 36px; padding: 0 12px 0 6px; border: 0; border-radius: 99px; background: #fff; font-weight: 600; }
+.short { width: 60%; }
+'''
+js = '''
+const [page, back, about, list] = [".page", ".back", ".about", ".list"].map((name) => demo.querySelector(name));
+const photo = page.querySelector(".photo");
+let duration = 400;
+let opened = false;
+let from;
+let moves = [];
+const stop = () => {
+  for (const move of moves) move.cancel();
+  moves = [];
+};
+const settle = () => {
+  stop();
+  page.hidden = !opened;
+  demo.dispatchEvent(new Event("transitionend"));
+};
+// Страница, ужатая до размера карточки: масштаб по ширине, лишняя высота обрезана
+const small = () => {
+  const [card, full] = [from, page].map((element) => element.getBoundingClientRect());
+  const scale = card.width / full.width;
+  return {
+    transform: "translate(" + (card.left - full.left) + "px, " + (card.top - full.top) + "px) scale(" + scale + ")",
+    clipPath: "inset(0px 0px " + (full.height - card.height / scale) + "px 0px round " + 10 / scale + "px)",
+  };
+};
+const play = () => {
+  page.hidden = false;
+  list.inert = opened;
+  (opened ? back : from).focus({ preventScroll: true });
+  // Передумали на полпути: едем обратно с того же места
+  if (moves.length) return moves.forEach((move) => move.reverse());
+  const order = (frames) => (opened ? frames : frames.reverse());
+  const time = { duration: opened ? duration : duration * 0.8, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "both" };
+  if (kit.calm.matches) moves = [page.animate({ opacity: order([0, 1]) }, { duration: 150, fill: "both" })];
+  else {
+    const fade = opened ? [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: 0.9 }, { opacity: 0 }];
+    moves = [
+      page.animate(order([small(), { transform: "none", clipPath: "inset(0px 0px 0px 0px round 0px)" }]), time),
+      ...[about, back].map((element) => element.animate(fade, { ...time, easing: "linear" })),
+      // Под страницей лежит та же карточка: на её размере одно незаметно сменяет другое
+      page.animate(opened ? [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { ...time, easing: "linear" }),
+    ];
+  }
+  moves[0].onfinish = settle;
+};
+for (const tile of demo.querySelectorAll(".tile")) {
+  tile.addEventListener("click", () => {
+    if (opened) return;
+    if (tile !== from) {
+      stop();
+      from = tile;
+      photo.className = tile.querySelector(".photo").className;
+      about.querySelector("b").replaceChildren(...tile.querySelector("b").cloneNode(true).childNodes);
+    }
+    opened = true;
+    play();
+  });
+}
+back.addEventListener("click", () => {
+  if (!opened) return;
+  opened = false;
+  play();
+});
+return (knobs) => { duration = knobs.duration; };
+'''

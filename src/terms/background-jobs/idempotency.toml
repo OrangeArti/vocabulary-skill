@@ -49,6 +49,30 @@ name = "unique constraint"
 ru = "Запрет одинаковых значений в базе. Ловит дубль, даже если два запроса пришли одновременно."
 en = "A database rule against equal values. It catches a duplicate even when two requests arrive together."
 
+[tip]
+ru = "Сохраняйте вместе с ключом параметры запроса. Если с тем же ключом пришли другие данные, верните ошибку, а не старый ответ. Так делает Stripe."
+en = "Store the request parameters with the key. If the same key arrives with different data, return an error, not the old response. Stripe does this."
+
+[[practice]]
+ru = "Создайте на клиенте случайный ключ, один на действие, а не на каждую попытку."
+en = "Create a random key on the client, one per action, not per attempt."
+
+[[practice]]
+ru = "Запишите ключ в базу с unique constraint до того, как списывать деньги."
+en = "Save the key to the database under a unique constraint before charging."
+
+[[practice]]
+ru = "Сохраните ответ рядом с ключом."
+en = "Store the response next to the key."
+
+[[practice]]
+ru = "Верните на повтор сохранённый ответ."
+en = "Return the stored response on a repeat."
+
+[[practice]]
+ru = "Отправьте два одинаковых запроса одновременно и проверьте, что списание одно."
+en = "Send two identical requests at once and check there is only one charge."
+
 [prompt]
 ru = "Сделай создание платежа идемпотентным: клиент присылает Idempotency-Key, сервер сохраняет его вместе с ответом, с unique constraint. На повтор с тем же ключом верни сохранённый ответ и ничего не списывай."
 en = "Make payment creation idempotent: the client sends an Idempotency-Key, the server stores it with the response under a unique constraint. For a repeat with the same key return the stored response and charge nothing."

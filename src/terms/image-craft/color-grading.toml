@@ -1,0 +1,188 @@
+term = "Color grading"
+level = "advanced"
+kind = "standard"
+aliases = ["color grading", "grade", "look"]
+sources = [
+  "https://en.wikipedia.org/wiki/Color_grading",
+]
+
+[what]
+ru = "Сдвиг цвета и контраста всей картинки, чтобы задать настроение или собрать серию в одном тоне."
+en = "Shifting the color and contrast of a whole picture to set a mood or give a series one tone."
+
+[search]
+ru = ["цвета как в кино", "сделать фото теплее или холоднее", "все фото в одном тоне", "тонировка фото", "цвет как в кино"]
+en = ["movie colors on a photo", "make photos look like one series", "warm or cold photo look", "cinematic colors"]
+
+[[parts]]
+name = "highlights"
+side = "above"
+ru = "Света: самые яркие места, лампы и небо."
+en = "Highlights: the brightest areas, lamps and sky."
+
+[[parts]]
+name = "midtones"
+side = "above"
+ru = "Средние тона: кожа, стены, дорога. По ним глаз судит, верный ли цвет."
+en = "Midtones: skin, walls, road. The eye judges by them whether the color is right."
+pro = { ru = "Кожу и еду сдвигайте осторожно: там фальшь заметна сразу.", en = "Shift skin and food with care: anything false shows there at once." }
+
+[[parts]]
+name = "shadows"
+side = "above"
+ru = "Тени: самые тёмные места."
+en = "Shadows: the darkest areas."
+
+[[parts]]
+name = "before / after"
+side = "below"
+ru = "Граница: слева исходник, справа обработка."
+en = "The divider: the original on the left, the grade on the right."
+
+[[options]]
+name = "correction"
+ru = "Сначала убирают ошибку камеры: зелень ламп, вялый контраст."
+en = "First the camera error goes: green from lamps, weak contrast."
+
+[[options]]
+name = "grade"
+ru = "Потом добавляют настроение: холодные тени, тёплый свет."
+en = "Then the mood goes in: cool shadows, warm light."
+
+[[options]]
+name = "orange and teal"
+ru = "Бирюзовые тени и оранжевая кожа. Частый приём в кино с 2010 года, легко сходит за шаблон."
+en = "Teal shadows and orange skin. Common in films since 2010 and easily reads as a cliche."
+
+[[options]]
+name = "one grade per set"
+ru = "Одна обработка на всю серию связывает разные снимки."
+en = "One grade for the whole set ties different shots together."
+
+[[knobs]]
+id = "shadows"
+ru = "Тени: холод — тепло"
+en = "Shadows: cool to warm"
+value = -60
+min = -100
+max = 100
+step = 10
+
+[[knobs]]
+id = "highlights"
+ru = "Света: холод — тепло"
+en = "Lights: cool to warm"
+value = 50
+min = -100
+max = 100
+step = 10
+
+[tip]
+ru = "Вместо «кинематографично» опишите три зоны: «тени холодные синие, света тёплые, зелень приглушённая»."
+en = "Instead of “cinematic”, describe three zones: “cool blue shadows, warm highlights, muted greens”."
+
+[[practice]]
+ru = "Исправьте цвет: белое должно быть белым, чёрное — почти чёрным."
+en = "Correct the color: white should be white and black nearly black."
+
+[[practice]]
+ru = "Задайте цвет теней и светов по отдельности."
+en = "Set the color of the shadows and the highlights separately."
+
+[[practice]]
+ru = "Проверьте лица, еду и цвета бренда."
+en = "Check faces, food and brand colors."
+
+[[practice]]
+ru = "Сохраните обработку и примените ко всей серии."
+en = "Save the grade and apply it to the whole set."
+
+[prompt]
+ru = "Приведи фото на странице к одному тону. Сделай SVG-фильтр с feComponentTransfer: сдвиг теней {shadows}, сдвиг светов {highlights}, где −100 — холодный, 100 — тёплый. Применяй один фильтр ко всем снимкам через CSS filter. Лица и товары исключи классом, логотипы не трогай. Текст поверх фото проверь на контраст 4.5:1."
+en = "Give the photos on the page one tone. Build an SVG filter with feComponentTransfer: shadow shift {shadows}, highlight shift {highlights}, where −100 is cool and 100 is warm. Apply one filter to all shots through CSS filter. Exclude faces and products with a class and leave logos alone. Check text over photos for 4.5:1 contrast."
+
+[image]
+ru = "Придорожная заправка в сумерках, под навесом горят лампы, у колонки старый пикап, асфальт мокрый. Цвет: тени холодные сине-зелёные, света тёплые янтарные, зелень приглушённая, белый навес остаётся белым. Средний контраст, в тенях видны детали, лёгкое плёночное зерно."
+en = "A roadside petrol station at dusk, lamps lit under the canopy, an old pickup by the pump, wet asphalt. Color: cool blue-green shadows, warm amber highlights, muted greens, the white canopy stays white. Medium contrast, detail visible in the shadows, light film grain."
+
+[[confused]]
+name = "color correction"
+ru = "Убирает ошибку и делает цвет верным. Grading после этого добавляет настроение."
+en = "Fixes an error and makes color true. Grading then adds the mood."
+
+[[confused]]
+name = "palette"
+ru = "Набор цветов, выбранных заранее для дизайна. Grading меняет готовый снимок."
+en = "A set of colors chosen in advance for a design. Grading changes a finished shot."
+
+[[confused]]
+name = "duotone"
+ru = "Вся картинка в двух красках. При grading остаются все цвета."
+en = "The whole picture in two inks. Grading keeps all the colors."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="photo">
+  <svg viewBox="0 0 320 170" role="img" aria-label="Petrol station at dusk">
+    <defs>
+      <linearGradient id="color-grading-sky" x2="0" y2="1"><stop stop-color="#5a6a92"/><stop offset=".65" stop-color="#c9a5a0"/><stop offset="1" stop-color="#f0cfa8"/></linearGradient>
+      <filter id="color-grading-raw" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values=".62 .1 .04 0 .12  .06 .72 .06 0 .15  .04 .14 .5 0 .12  0 0 0 1 0"/></filter>
+      <filter id="color-grading-look" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .5 1"/><feFuncG type="table" tableValues="0 .5 1"/><feFuncB type="table" tableValues="0 .5 1"/></feComponentTransfer></filter>
+      <clipPath id="color-grading-left"><rect class="left" width="112" height="170"/></clipPath>
+      <g id="color-grading-scene">
+        <rect width="320" height="170" fill="url(#color-grading-sky)"/><path d="M0 92l40-26 34 18 44-34 50 34 38-22 52 30 62-20v50H0z" fill="#4a4f66"/><path d="M0 108l30-10 60 8 80-10 70 10 80-12v26H0z" fill="#38473c"/>
+        <rect y="116" width="320" height="54" fill="#55565c"/><path d="M0 116h320v4H0z" fill="#77787c"/>
+        <path d="M70 122h190l40 48H44z" fill="#e9dcb4" opacity=".4"/>
+        <path d="M150 62h112v54H150z" fill="#8d8f94"/><path d="M160 72h42v36h-42z" fill="#ffeeb8"/><path d="M181 72v36M160 90h42" stroke="#6b6d72" stroke-width="2"/><path d="M212 72h20v44h-20z" fill="#7c3b32"/><path d="M238 76h18v20h-18z" fill="#ffeeb8"/>
+        <path d="M60 36h216v16H60z" fill="#f4f3ef"/><path d="M60 47h216v5H60z" fill="#c23b30"/><path d="M66 52h204l-10 5H76z" fill="#fff8dc"/><path d="M82 57h8v60h-8zM244 57h8v60h-8z" fill="#d9d8d4"/>
+        <path d="M90 57l-22 60h70l-20-60zM170 57l-18 60h70l-22-60z" fill="#fff4c8" opacity=".3"/>
+        <path d="M206 82h18v36h-18z" fill="#c23b30"/><path d="M209 86h12v9h-12z" fill="#f4f3ef"/><path d="M224 90q8 2 5 16" fill="none" stroke="#1c1d22" stroke-width="2"/><path d="M203 117h24v4h-24z" fill="#9a9ba0"/>
+        <ellipse cx="146" cy="143" rx="58" ry="6" fill="#16171c" opacity=".7"/><path d="M92 120h42l8-18h28q5 0 8 6l7 13 14 3q6 2 6 8v9H92z" fill="#4e8f94"/><path d="M146 106h12v13h-17zM162 106h7q3 0 5 4l5 9h-17z" fill="#22303a"/><path d="M92 126h113" stroke="#e8e4d8" stroke-width="2"/><circle cx="112" cy="141" r="9" fill="#141519"/><circle cx="183" cy="141" r="9" fill="#141519"/><circle cx="112" cy="141" r="3.500" fill="#c9cacc"/><circle cx="183" cy="141" r="3.500" fill="#c9cacc"/><path d="M200 127h5v5h-5z" fill="#fff8dc"/>
+        <path d="M70 97q0-5 4.500-5t4.500 5l3 22H67z" fill="#b5653a"/><circle cx="74.500" cy="87" r="5" fill="#dba987"/><path d="M69 86q0-6 6-6t5 5z" fill="#2a2320"/><path d="M71 119v18M78 119v18" stroke="#2c3550" stroke-width="5"/>
+        <path d="M22 26h5v94h-5z" fill="#2b2c33"/><path d="M6 18h38v28H6z" fill="#f4f3ef"/><path d="M25 21l3 7h7l-5.500 5 2 7-6.500-4-6.500 4 2-7-5.500-5h7z" fill="#c23b30"/>
+        <path d="M0 138q12-26 26-4q10-14 18 4v32H0zM286 134q14-30 34-10v46h-40z" fill="#1d2620"/>
+      </g>
+    </defs>
+    <use href="#color-grading-scene" filter="url(#color-grading-look)"/>
+    <g clip-path="url(#color-grading-left)"><use href="#color-grading-scene" filter="url(#color-grading-raw)"/></g>
+    <path class="line-now" d="M112 0v170" stroke="#fff" stroke-width="2.500"/>
+  </svg>
+  <i class="light" data-is="highlights"></i><i class="mid" data-is="midtones"></i><i class="dark" data-is="shadows"></i>
+</div>
+<label class="fix"><input type="checkbox" checked> [[Сначала исправить цвет|Correct the color first]]</label>
+<div class="slide" data-is="before / after"><span>[[До|Before]]</span><input type="range" min="0" max="100" value="35" aria-label="Before / after"><span>[[После|After]]</span></div>
+'''
+css = '''
+.photo { position: relative; overflow: hidden; border-radius: 10px; }
+svg { display: block; width: 100%; }
+.photo i { position: absolute; width: 6%; height: 10%; }
+.light { left: 47%; top: 21%; }
+.mid { left: 73%; top: 78%; }
+.dark { right: 1%; top: 82%; }
+.slide { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600; }
+.slide input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); }
+.fix { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 6px; font-size: 0.875rem; font-weight: 600; }
+.fix input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+'''
+js = '''
+const slide = demo.querySelector(".slide input"), fix = demo.querySelector(".fix input"), left = demo.querySelector(".left"), edge = demo.querySelector(".line-now");
+const matrix = demo.querySelector("#color-grading-look feColorMatrix"), curves = [...demo.querySelectorAll("#color-grading-look feComponentTransfer > *")];
+const RAW = demo.querySelector("#color-grading-raw feColorMatrix").getAttribute("values"), TRUE = "1.08 0 0 0 -.03  0 1.08 0 0 -.03  0 0 1.08 0 -.03  0 0 0 1 0";
+let look = { shadows: -60, highlights: 50 };
+function show() {
+  const dark = look.shadows / 100, light = look.highlights / 100;
+  matrix.setAttribute("values", fix.checked ? TRUE : RAW);
+  // Четыре точки кривой: тени, тёмные, светлые, света. Тепло добавляет красный и убирает синий
+  const curve = [[dark * 0.13, 0.33 + dark * 0.11, 0.67 + light * 0.09, 1 + Math.min(0, light) * 0.24], [0.02 - dark * 0.02, 0.33 - dark * 0.02, 0.67 + light * 0.015, 1 - Math.abs(light) * 0.05], [-dark * 0.19, 0.33 - dark * 0.13, 0.67 - light * 0.14, 1 - Math.max(0, light) * 0.36]];
+  curves.forEach((node, i) => node.setAttribute("tableValues", curve[i].map((v) => Math.max(0, v).toFixed(3)).join(" ")));
+}
+function split() {
+  left.setAttribute("width", slide.value * 3.2);
+  edge.setAttribute("d", `M${slide.value * 3.2} 0v170`);
+}
+slide.addEventListener("input", split);
+fix.addEventListener("change", show);
+split();
+return (knobs) => { look = knobs; show(); };
+'''

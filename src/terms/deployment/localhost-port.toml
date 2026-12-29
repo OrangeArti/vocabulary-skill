@@ -8,6 +8,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/Port",
   "https://vite.dev/config/server-options",
   "https://nodejs.org/api/errors.html",
+  "https://docs.docker.com/engine/network/port-publishing/",
 ]
 
 [what]
@@ -63,6 +64,10 @@ en = "The program accepts requests from other devices too. This is how you open 
 name = "EADDRINUSE"
 ru = "Ошибка Node.js: порт уже занят другой программой."
 en = "A Node.js error: another program already uses the port."
+
+[tip]
+ru = "В Docker публикуйте базу как `-p 127.0.0.1:5432:5432`. Без `127.0.0.1` порт виден и с других компьютеров."
+en = "In Docker, publish a database as `-p 127.0.0.1:5432:5432`. Without `127.0.0.1` other machines can reach the port too."
 
 [prompt]
 ru = "Запусти проект на localhost:3000. Если порт занят, скажи, какая программа его держит, и не останавливай её без моего согласия. Номер порта бери из переменной `PORT`."

@@ -1,0 +1,186 @@
+term = "Forward and back"
+level = "base"
+kind = "heuristic"
+aliases = ["shared axis", "directional slide"]
+sources = [
+  "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md#shared-axis",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/MaterialSharedAxis.java",
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/res/values/dimens.xml",
+  "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+  "https://atlassian.design/foundations/motion/",
+]
+
+[what]
+ru = "Вперёд новый экран приезжает справа, назад слева. По стороне движения понятно, куда вы идёте."
+en = "Going forward, the new screen comes from the right; going back, from the left. The direction tells you which way you are heading."
+
+[search]
+ru = ["экран приезжает справа", "вперёд и назад с разных сторон", "анимация шагов оформления заказа", "страницы сдвигаются при переходе"]
+en = ["screen slides in from the right", "next and previous move in different directions", "animated wizard steps"]
+
+[[parts]]
+name = "screen"
+side = "above"
+ru = "Меняется только он. Панель с кнопками и номер шага стоят на месте."
+en = "Only this part changes. The buttons and the step number stay put."
+
+[[parts]]
+name = "back"
+side = "below"
+ru = "Назад: старый экран уходит вправо, прошлый возвращается слева."
+en = "Back: the old screen leaves to the right, the previous one returns from the left."
+pro = { ru = "Возврат должен быть зеркалом: та же длина сдвига и то же время, только в другую сторону.", en = "Make the return a mirror image: the same distance and time, only the other way." }
+
+[[parts]]
+name = "forward"
+side = "below"
+ru = "Вперёд: старый экран уходит влево, следующий приезжает справа."
+en = "Forward: the old screen leaves to the left, the next one arrives from the right."
+
+[[options]]
+name = "x"
+ru = "Влево и вправо: шаги, вкладки, страницы одна за другой."
+en = "Left and right: steps, tabs, pages in a row."
+
+[[options]]
+name = "y"
+ru = "Вверх и вниз: вертикальный список шагов."
+en = "Up and down: a vertical list of steps."
+
+[[options]]
+name = "z"
+ru = "Вглубь: экран чуть увеличивается или уменьшается. Для перехода от раздела к его содержимому."
+en = "In depth: the screen grows or shrinks slightly. For moving from a section to what is inside it."
+
+[[options]]
+name = "full slide"
+ru = "Экран проезжает всю ширину и как бы толкает старый. Заметнее, чем короткий сдвиг."
+en = "The screen travels the full width as if pushing the old one out. More noticeable than a short shift."
+
+[[knobs]]
+id = "distance"
+ru = "Сдвиг"
+en = "Distance"
+unit = "px"
+value = 30
+min = 0
+max = 240
+step = 10
+good = [30, 30]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 50
+max = 1500
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Хватает сдвига на 30 px с проявлением за 300 ms, ехать через весь экран не нужно. Назад всегда в обратную сторону."
+en = "A 30 px shift with a fade over 300 ms is enough, no need to cross the whole screen. Back always goes the opposite way."
+
+[[practice]]
+ru = "Определите направление по номеру шага: новый больше старого — вперёд, меньше — назад."
+en = "Work out the direction from the step number: higher than the old one is forward, lower is back."
+
+[[practice]]
+ru = "Сдвиньте старый экран на 30 px и погасите его в первой трети, это около 90 ms из 300."
+en = "Shift the old screen by 30 px and fade it out in the first third, about 90 ms of 300."
+
+[[practice]]
+ru = "Новый проявите за оставшиеся 210 ms, он едет в ту же сторону."
+en = "Fade the new one in over the remaining 210 ms, moving the same way."
+
+[[practice]]
+ru = "Оставьте шапку, номер шага и кнопки на месте, двигайте только содержимое."
+en = "Keep the header, step number and buttons in place and move only the content."
+
+[[practice]]
+ru = "Для языков с письмом справа налево отразите стороны."
+en = "Mirror the sides for right-to-left languages."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите сдвиг, оставьте проявление."
+en = "Under `prefers-reduced-motion` drop the shift and keep the fade."
+
+[prompt]
+ru = "Анимируй переход между шагами по направлению (shared axis, ось X): вперёд новый экран приезжает справа, назад слева. Сдвиг {distance} px, {duration} ms, старый гаснет в первой трети, новый проявляется следом. Шапка и кнопки стоят на месте. При prefers-reduced-motion без сдвига."
+en = "Animate the steps by direction (shared axis, X): going forward the new screen comes from the right, going back from the left. Shift {distance} px, {duration} ms; the old one fades out in the first third, then the new one fades in. The header and buttons stay put. No shift under prefers-reduced-motion."
+
+[[confused]]
+name = "carousel"
+ru = "Элемент, который листают. Здесь речь о том, с какой стороны приходит новый экран."
+en = "A component you flip through. This is about which side a new screen comes from."
+
+[[confused]]
+name = "fade through"
+ru = "Без стороны: для разделов, у которых нет порядка. Forward and back — для шагов, идущих друг за другом."
+en = "Has no side: for sections with no order. Forward and back is for steps that follow one another."
+
+[demo]
+html = '''
+<div class="phone">
+  <b role="status"></b>
+  <div class="steps" data-is="screen">
+    <div class="step"><b>[[Корзина|Cart]]</b><p><i></i><span class="line"></span></p><p><i></i><span class="line short"></span></p></div>
+    <div class="step"><b>[[Адрес|Address]]</b><span class="box"></span><span class="box half"></span></div>
+    <div class="step"><b>[[Оплата|Payment]]</b><span class="bank"></span></div>
+  </div>
+  <div class="bar">
+    <button type="button" class="btn ghost" data-is="back">[[Назад|Back]]</button>
+    <button type="button" class="btn" data-is="forward">[[Далее|Next]]</button>
+  </div>
+</div>
+'''
+css = '''
+.phone { display: grid; gap: 10px; max-width: 320px; margin: 0 auto; padding: 12px; border-radius: 12px; background: #fff; color: var(--ink); }
+.phone > b { font-weight: 600; color: var(--muted); }
+.steps { display: grid; border-radius: 8px; background: var(--surface); overflow: hidden; }
+.step { grid-area: 1 / 1; display: grid; align-content: start; gap: 8px; min-height: 116px; padding: 12px; visibility: hidden; }
+.step.now { visibility: visible; }
+.step > b { font-size: 1.25rem; line-height: 1.2; }
+.step p { display: flex; align-items: center; gap: 10px; }
+.step i { flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--movement); }
+.short { width: 60%; }
+.box { height: 26px; border: 2px solid var(--border); border-radius: 6px; background: #fff; }
+.half { width: 50%; }
+.bank { width: 104px; height: 60px; border-radius: 8px; background: linear-gradient(transparent 14px, var(--ink) 0 26px, transparent 0), var(--visual); }
+.bar { display: flex; justify-content: space-between; gap: 8px; }
+.btn:focus-visible { outline-color: var(--visual); }
+.btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+'''
+js = '''
+const steps = [...demo.querySelectorAll(".step")];
+const [back, next] = demo.querySelectorAll("button");
+const status = demo.querySelector("[role=status]");
+let at = 1;
+let set;
+const draw = () => {
+  steps.forEach((step, index) => step.classList.toggle("now", index === at));
+  back.setAttribute("aria-disabled", at === 0);
+  next.setAttribute("aria-disabled", at === steps.length - 1);
+  kit.say(status, "Шаг " + (at + 1) + " из 3", "Step " + (at + 1) + " of 3");
+};
+const go = (side) => {
+  if (!steps[at + side]) return;
+  const old = steps[at];
+  at += side;
+  for (const step of steps) for (const running of step.getAnimations()) running.cancel();
+  draw();
+  const shift = kit.calm.matches ? 0 : set.distance * side;
+  const easing = "cubic-bezier(0.4, 0, 0.2, 1)";
+  const time = { duration: set.duration };
+  old.animate({ translate: ["0px", -shift + "px"], visibility: ["visible", "visible"] }, { ...time, easing });
+  old.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], time);
+  steps[at].animate({ translate: [shift + "px", "0px"] }, { ...time, easing });
+  steps[at].animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], time);
+};
+back.addEventListener("click", () => go(-1));
+next.addEventListener("click", () => go(1));
+draw();
+return (knobs) => { set = knobs; };
+'''

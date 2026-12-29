@@ -6,6 +6,8 @@ sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
   "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
   "https://www.radix-ui.com/primitives/docs/components/tooltip",
+  "https://vercel.com/design/guidelines",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
 ]
 
 [what]
@@ -73,6 +75,10 @@ id = "side"
 ru = "Сторона"
 en = "Side"
 choices = ["top", "bottom"]
+
+[tip]
+ru = "Задержку делайте только перед первой подсказкой: соседние открывайте сразу и без анимации."
+en = "Delay only the first tooltip: open its neighbors at once and without animation."
 
 [prompt]
 ru = "Добавь tooltip к кнопкам с иконками: название действия и сочетание клавиш, side {side}, пауза {delay} ms. Появляется при наведении и при фокусе с клавиатуры, прячется по Escape. Самим кнопкам дай aria-label."

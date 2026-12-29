@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://mui.com/material-ui/react-timeline/",
   "https://ant.design/components/timeline/",
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time",
 ]
 
 [what]
@@ -77,6 +78,10 @@ unit = "px"
 value = 16
 min = 4
 max = 32
+
+[tip]
+ru = "Каждую дату оборачивайте в `<time datetime=\"…\">`: на экране «вчера», а в коде точное время."
+en = "Wrap each date in `<time datetime=\"…\">`: the screen can say \"yesterday\" while the code keeps the exact time."
 
 [prompt]
 ru = "Покажи историю заказа как вертикальный timeline: слева timestamp, marker на линии, справа content. Между событиями {gap} px. Сейчас идёт событие {now}: оно выделено, прошедшие markers залиты, будущие пустые."

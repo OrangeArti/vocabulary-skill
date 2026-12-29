@@ -5,6 +5,8 @@ aliases = ["code snippet"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre",
   "https://docusaurus.io/docs/markdown-features/code-blocks",
+  "https://raw.githubusercontent.com/jakubkrehel/make-interfaces-feel-better/main/skills/make-interfaces-feel-better/animations.md",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -24,6 +26,7 @@ en = "The file name or the language."
 name = "copy button"
 ru = "Копирует код целиком, без номеров строк."
 en = "Copies all of the code, without the line numbers."
+pro = { ru = "Значки меняйте с коротким проявлением и ростом: старый гаснет, новый вырастает на том же месте.", en = "Swap the icons with a short fade and scale: the old one fades out as the new one grows in the same spot." }
 
 [[parts]]
 name = "line number"
@@ -80,6 +83,10 @@ id = "long"
 ru = "Длинные строки"
 en = "Long lines"
 choices = ["scroll", "wrap"]
+
+[tip]
+ru = "После копирования покажите на месте значка галочку на пару секунд: сразу понятно, что код уже в буфере."
+en = "After copying, swap the icon for a check mark for a couple of seconds, so it is clear the code is on the clipboard."
 
 [prompt]
 ru = "Сделай code block на <pre><code>: title с именем файла, copy button, syntax highlighting, номера строк, которые не попадают в копию. Выдели строку {line}. Длинные строки: {long}."

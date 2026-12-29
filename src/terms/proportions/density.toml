@@ -61,6 +61,10 @@ min = 28
 max = 64
 step = 4
 
+[tip]
+ru = "Плотный вид не должен быть единственным: начинайте с обычного, а compact предлагайте тем, кто работает с таблицей подолгу."
+en = "Do not make the dense view the only one: start with the normal one and offer compact to people who live in the table."
+
 [prompt]
 ru = "Сделай переключатель density для таблицы: compact, default, comfortable. Default: строка {row} px. Меняй только высоту строк и отступы, шрифт не трогай. Область нажатия не меньше 24 × 24 px, выбор человека запоминай."
 en = "Add a density switch to the table: compact, default, comfortable. Default: {row} px rows. Change only row height and padding, not the font. Keep click targets at least 24 × 24 px and remember the user’s choice."

@@ -1,0 +1,189 @@
+term = "Number ticker"
+level = "base"
+kind = "heuristic"
+aliases = ["rolling number", "odometer", "animated counter"]
+sources = [
+  "https://number-flow.barvian.me/",
+  "https://motion.dev/docs/react-animate-number",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Число меняется не рывком: каждая цифра прокручивается до нового значения, как на счётчике пробега."
+en = "The number does not snap to a new value. Each digit rolls to it, like an odometer in a car."
+
+[search]
+ru = ["цифры прокручиваются", "число плавно меняется", "анимация суммы в корзине", "счётчик крутится до нового значения"]
+en = ["numbers roll to a new value", "animated price change", "counter with spinning digits"]
+
+[[parts]]
+name = "digit"
+side = "above"
+ru = "Одна цифра. Внутри лента от 0 до 9, видно только нужное место."
+en = "One digit. Inside is a strip from 0 to 9 and only the needed spot shows."
+pro = { ru = "Все цифры одной ширины: `font-variant-numeric: tabular-nums`. Иначе число дрожит, пока крутится.", en = "Make all digits equally wide with `font-variant-numeric: tabular-nums`. Otherwise the number jitters as it rolls." }
+
+[[parts]]
+name = "value"
+side = "above"
+ru = "Всё число. Единица измерения стоит на месте и не крутится."
+en = "The whole number. The unit next to it stays still."
+
+[[options]]
+name = "roll"
+ru = "Цифры едут по вертикали. Подходит для сумм, счётчиков и показателей."
+en = "Digits travel vertically. Good for totals, counters and metrics."
+
+[[options]]
+name = "count up"
+ru = "Число быстро перебирает промежуточные значения: 1, 2, 3 и так до итога."
+en = "The number runs through the values in between: 1, 2, 3 and on to the total."
+
+[[options]]
+name = "slide"
+ru = "Старое число целиком уезжает, новое приезжает. Хватает для коротких счётчиков."
+en = "The old number slides out as a whole and the new one slides in. Enough for short counters."
+
+[[options]]
+name = "tabular-nums"
+ru = "Цифры одинаковой ширины. Нужны любому числу, которое меняется на глазах."
+en = "Digits of equal width. Any number that changes on screen needs them."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 600
+min = 0
+max = 2000
+step = 50
+good = [400, 750]
+
+[[knobs]]
+id = "delay"
+ru = "Задержка между цифрами"
+en = "Delay between digits"
+unit = "ms"
+value = 30
+min = 0
+max = 200
+step = 10
+
+[tip]
+ru = "Крутите только те цифры, что изменились, и уложитесь в 400–750 ms. Цифры берите одной ширины: `tabular-nums`."
+en = "Roll only the digits that changed and finish in 400–750 ms. Use equal-width digits: `tabular-nums`."
+
+[[practice]]
+ru = "Разбейте число на разряды и сравнивайте их справа налево: единицы с единицами, десятки с десятками."
+en = "Split the number into places and match them from the right: ones with ones, tens with tens."
+
+[[practice]]
+ru = "Включите `tabular-nums`, чтобы соседние цифры не сдвигались."
+en = "Turn on `tabular-nums` so neighboring digits stay put."
+
+[[practice]]
+ru = "Двигайте ленту цифр через `transform` или `translate`, лишнее прячьте через `overflow`."
+en = "Move the strip of digits with `transform` or `translate` and hide the rest with `overflow`."
+
+[[practice]]
+ru = "Если число изменилось снова, продолжайте с того места, где цифры сейчас, а не с начала."
+en = "If the number changes again, continue from where the digits are now, not from the start."
+
+[[practice]]
+ru = "Программе экранного доступа отдавайте готовое число одной строкой, а ленты от неё спрячьте."
+en = "Give screen readers the final number as one string and hide the strips from them."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` меняйте число сразу."
+en = "Under `prefers-reduced-motion` change the number at once."
+
+[prompt]
+ru = "Сделай для суммы number ticker: изменившиеся цифры прокручиваются до нового значения за {duration} ms, задержка между разрядами {delay} ms справа налево. Включи tabular-nums. Если значение меняется на ходу, продолжай с текущего места. При prefers-reduced-motion меняй сразу."
+en = "Add a number ticker to the total: changed digits roll to the new value in {duration} ms, with a {delay} ms delay between places from right to left. Use tabular-nums. If the value changes midway, continue from the current spot. Under prefers-reduced-motion change it at once."
+
+[[confused]]
+name = "progress bar"
+ru = "Показывает, какая часть работы сделана. Number ticker показывает, что само число изменилось."
+en = "Shows how much of a job is done. A number ticker shows that the number itself changed."
+
+[[confused]]
+name = "marquee"
+ru = "Бегущая строка едет без остановки. Цифры останавливаются на новом значении."
+en = "A marquee keeps moving. Digits stop at the new value."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="total">
+    <span>[[Итого|Total]]</span>
+    <span class="value" data-is="value"><span class="digits" aria-hidden="true"><span class="cell" data-is="digit"></span></span><span>[[₽|$]]</span></span>
+  </div>
+  <div class="item">
+    <b>[[Кофе|Coffee]]</b>
+    <div class="step" role="group" aria-label="Number ticker">
+      <button type="button" class="btn ghost"><span class="hidden">[[Меньше|Fewer]]</span><span aria-hidden="true">−</span></button>
+      <span class="count">2</span>
+      <button type="button" class="btn"><span class="hidden">[[Больше|More]]</span><span aria-hidden="true">+</span></button>
+    </div>
+  </div>
+  <span class="hidden" role="status"></span>
+</div>
+'''
+css = '''
+.panel { gap: 16px; max-width: 320px; margin: 0 auto; }
+.item, .total { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.item { padding-top: 16px; border-top: 1px solid #c6cedd; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step .btn { width: 40px; min-height: 40px; padding: 0; font-size: 1.25rem; line-height: 1; }
+.count { min-width: 28px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.value { display: flex; gap: 6px; font-size: 2rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.digits { display: flex; }
+.cell { height: 1.25em; overflow: clip; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.cell:nth-last-child(4) { margin-right: 0.2em; }
+.strip { display: block; translate: 0 calc(var(--digit) * -10%); transition: translate var(--duration) cubic-bezier(0.2, 0, 0, 1) var(--wait); }
+.strip span { display: block; }
+@media (prefers-reduced-motion: reduce) { .strip { transition: none; } }
+'''
+js = '''
+const digits = demo.querySelector(".digits");
+const [less, more] = demo.querySelectorAll("button");
+let count = 2;
+let set;
+const fill = (cell) => {
+  const strip = document.createElement("span");
+  strip.className = "strip";
+  strip.style.setProperty("--digit", 0);
+  for (let digit = 0; digit < 10; digit++) strip.append(Object.assign(document.createElement("span"), { textContent: digit }));
+  cell.append(strip);
+  return cell;
+};
+fill(digits.firstElementChild);
+const show = () => {
+  const text = String(count * 1287);
+  while (digits.children.length > text.length) digits.firstElementChild.remove();
+  while (digits.children.length < text.length) digits.prepend(fill(Object.assign(document.createElement("span"), { className: "cell" })));
+  // Новый разряд должен успеть встать на ноль, иначе он появится без прокрутки
+  digits.getBoundingClientRect();
+  [...digits.children].forEach((cell, index) => {
+    const strip = cell.firstElementChild;
+    strip.style.setProperty("--wait", (text.length - 1 - index) * set.delay + "ms");
+    strip.style.setProperty("--digit", text[index]);
+  });
+  demo.querySelector(".count").textContent = count;
+  demo.querySelector("[role=status]").textContent = text;
+};
+const change = (step) => { count = Math.min(9, Math.max(1, count + step)); show(); };
+less.addEventListener("click", () => change(-1));
+more.addEventListener("click", () => change(1));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  demo.style.setProperty("--duration", first ? "0ms" : knobs.duration + "ms");
+  if (!first) return;
+  show();
+  digits.getBoundingClientRect();
+  demo.style.setProperty("--duration", knobs.duration + "ms");
+};
+'''

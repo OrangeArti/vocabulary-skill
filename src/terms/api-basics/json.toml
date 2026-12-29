@@ -65,6 +65,10 @@ name = "nesting"
 ru = "Внутри значения может лежать ещё один object или array."
 en = "A value can hold another object or array."
 
+[tip]
+ru = "Большие id передавайте строкой: целые числа за пределами ±(2^53−1) разные программы могут прочитать по-разному, например JavaScript."
+en = "Send large ids as strings: integers beyond ±(2^53−1) may be read differently by different programs, JavaScript included."
+
 [prompt]
 ru = "Отвечай в JSON: `id` — number, `name` — string, `tags` — array из string, `deleted_at` — string с датой ISO 8601 или null. Покажи пример ответа и проверь входящий JSON по схеме."
 en = "Answer in JSON: `id` is a number, `name` a string, `tags` an array of strings, `deleted_at` a string with an ISO 8601 date or null. Show a sample response and validate incoming JSON against a schema."

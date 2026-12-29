@@ -5,6 +5,7 @@ aliases = ["HMR", "hot module replacement"]
 sources = [
   "https://webpack.js.org/concepts/hot-module-replacement/",
   "https://vite.dev/guide/features.html",
+  "https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md",
 ]
 
 [what]
@@ -50,6 +51,10 @@ en = "A program on your computer that watches the files and serves them to the b
 name = "development only"
 ru = "Работает только при разработке. Посетители сайта этого не видят."
 en = "Works only during development. Visitors of the site never see it."
+
+[tip]
+ru = "Если после сохранения пропадает state в React, вынесите из файла компонента всё, что не компонент: функции и константы."
+en = "If React state resets on save, move everything that is not a component, such as functions and constants, out of the component file."
 
 [prompt]
 ru = "Настрой dev server с hot reload: при сохранении файла обновляется только изменённый модуль, а состояние страницы остаётся. Сейчас страница перезагружается целиком, найди почему."

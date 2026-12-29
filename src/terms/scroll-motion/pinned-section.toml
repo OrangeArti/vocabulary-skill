@@ -1,0 +1,150 @@
+term = "Pinned section"
+level = "advanced"
+kind = "trend"
+aliases = ["scrollytelling", "sticky graphic", "scroll pinning"]
+sources = [
+  "https://pudding.cool/process/scrollytelling-sticky/",
+  "https://www.nngroup.com/articles/scrolljacking-101/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+]
+
+[what]
+ru = "Блок замирает на экране, а прокрутка меняет картинку внутри него шаг за шагом. История кончилась — страница едет дальше."
+en = "A block freezes on screen while scrolling changes the picture inside it step by step. When the story ends, the page moves on."
+
+[search]
+ru = ["блок замирает при прокрутке", "история при прокрутке", "картинка стоит, а текст едет", "презентация товара как у apple"]
+en = ["section freezes while scrolling", "story told by scrolling", "picture stays while text moves"]
+
+[[parts]]
+name = "pinned block"
+side = "above"
+ru = "Картинка, которая стоит на месте, пока идут шаги."
+en = "The picture that stays in place while the steps go by."
+
+[[parts]]
+name = "step"
+side = "above"
+ru = "Шаг истории. Доехал до середины — картинка сменилась."
+en = "One step of the story. When it reaches the middle, the picture changes."
+pro = { ru = "Одна короткая мысль на шаг: длинный текст на ходу не читают.", en = "One short idea per step: people struggle with long text on the move." }
+
+[[options]]
+name = "side by side"
+ru = "Картинка сбоку, шаги едут рядом. Удобно на широком экране."
+en = "The picture on one side, steps moving next to it. Works on wide screens."
+
+[[options]]
+name = "overlay"
+ru = "Картинка на весь экран, шаги проезжают поверх неё."
+en = "A full-screen picture with steps passing over it."
+
+[[options]]
+name = "position: sticky"
+ru = "Блок прилипает внутри своего раздела и сам отпускается в его конце. Скрипт нужен только для смены шагов."
+en = "The block sticks inside its section and lets go at the end. A script is only needed to switch steps."
+
+[[options]]
+name = "step length"
+ru = "Сколько листать до следующего шага. Слишком мало — шаг проскочат, слишком много — решат, что страница зависла."
+en = "How far to scroll to the next step. Too short and people miss it, too long and the page seems stuck."
+
+[[knobs]]
+id = "length"
+ru = "Прокрутка на шаг"
+en = "Scroll per step"
+unit = "%"
+value = 70
+min = 50
+max = 150
+step = 10
+
+[tip]
+ru = "Меняйте картинку уже после одного-двух движений пальцем и не делайте такой всю страницу: люди теряются."
+en = "Change the picture within one or two swipes, and do not build the whole page this way: people get lost."
+
+[[practice]]
+ru = "Проверьте, что картинка и правда объясняет по шагам. Ради красоты замирание только мешает."
+en = "Check that the picture really explains something step by step. As decoration, pinning only gets in the way."
+
+[[practice]]
+ru = "Закрепите блок через `position: sticky` внутри высокого раздела."
+en = "Pin the block with `position: sticky` inside a tall section."
+
+[[practice]]
+ru = "Не меняйте скорость и направление прокрутки: страница едет вниз, как обычно."
+en = "Keep the speed and direction of scrolling unchanged: the page goes down as usual."
+
+[[practice]]
+ru = "Оставьте до и после обычные разделы, чтобы человек понимал, где он."
+en = "Leave ordinary sections before and after it so people know where they are."
+
+[[practice]]
+ru = "Проверьте на телефоне. Если тесно, покажите шаги обычным списком с картинками."
+en = "Test it on a phone. If it is cramped, show the steps as a plain list with pictures."
+
+[prompt]
+ru = "Сделай pinned section: картинка закреплена через position: sticky, рядом едут короткие шаги, каждый меняет картинку, когда доходит до середины экрана. На шаг {length}% высоты экрана. Скорость прокрутки не меняй. При prefers-reduced-motion меняй картинку без движения."
+en = "Build a pinned section: the picture is held with position: sticky while short steps scroll next to it, each changing the picture when it reaches mid-screen. Allow {length}% of the screen height per step. Do not alter the scroll speed. Under prefers-reduced-motion change the picture without motion."
+
+[[confused]]
+name = "scrolljacking"
+ru = "Сайт сам меняет скорость или направление прокрутки. Здесь прокрутка обычная, просто один блок стоит."
+en = "The site alters the speed or direction of scrolling. Here scrolling is normal and one block simply stays put."
+
+[[confused]]
+name = "stacking cards"
+ru = "Замирают сами карточки и копятся стопкой. Здесь блок один, меняется его содержимое."
+en = "The cards themselves freeze and pile up. Here there is one block and its content changes."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="scroller" tabindex="0" role="region" aria-labelledby="pinned-section-hint">
+    <b class="around">[[Наш кофе|Our coffee]]</b>
+    <div class="story">
+      <div class="view" data-is="pinned block"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path fill="none" stroke="#16203a" stroke-width="4" d="M58 32h8a8 8 0 0 1 0 18h-8"/><clipPath id="pinned-section-cup"><path d="M14 22h44v32a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z"/></clipPath><g clip-path="url(#pinned-section-cup)"><path fill="#fff" d="M0 0h80v80H0z"/><path class="fill" fill="#84450a" d="M0 22h80v60H0z"/></g><path fill="none" stroke="#16203a" stroke-width="4" d="M14 22h44v32a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z"/></svg></div>
+      <div class="steps">
+        <div class="step"><b data-is="step">[[1. Чашка|1. Cup]]</b></div>
+        <div class="step"><b>[[2. Эспрессо|2. Espresso]]</b></div>
+        <div class="step"><b>[[3. Вода|3. Water]]</b></div>
+      </div>
+    </div>
+    <div class="around end"><b>[[Где купить|Where to buy]]</b><span class="line"></span></div>
+  </div>
+  <p class="note" id="pinned-section-hint">[[Прокрутите историю|Scroll the story]]</p>
+</div>
+'''
+css = '''
+.scroller { position: relative; height: 208px; border-radius: 10px; overflow: hidden auto; background: #fff; color: var(--ink); }
+.around { display: grid; gap: 12px; padding: 10px 16px; background: var(--surface); }
+.end { padding-bottom: 20px; }
+.story { display: grid; grid-template-columns: 1fr 1fr; }
+.view { position: sticky; top: 0; display: grid; place-items: center; height: 160px; background: #f3e4d6; }
+.step { height: calc(var(--length) * 208px); padding: 60px 8px 0 12px; }
+.step b { display: block; padding: 6px 0; color: var(--muted); }
+.step.now b { color: var(--movement); }
+.fill { transform: translateY(var(--level)); transition: transform 0.3s cubic-bezier(0, 0, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const steps = [...demo.querySelectorAll(".step")];
+const levels = ["44px", "28px", "8px"];
+const watch = () => {
+  const middle = scroller.scrollTop + scroller.clientHeight * 0.6;
+  const now = Math.max(0, steps.findLastIndex((step) => step.offsetTop + 60 <= middle));
+  steps.forEach((step, index) => {
+    step.classList.toggle("now", index === now);
+    const label = step.firstElementChild;
+    if (index !== now) delete label.dataset.is;
+    else if (!label.dataset.is) label.dataset.is = "step";
+  });
+  demo.style.setProperty("--level", levels[now]);
+};
+scroller.addEventListener("scroll", watch);
+return (knobs) => {
+  demo.style.setProperty("--length", knobs.length / 100);
+  watch();
+};
+'''

@@ -1,0 +1,237 @@
+term = "Three-point lighting"
+level = "advanced"
+kind = "standard"
+aliases = ["key, fill and back light", "studio lighting setup"]
+sources = [
+  "https://en.wikipedia.org/wiki/Three-point_lighting",
+  "https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/",
+]
+
+[what]
+ru = "Классическая схема студии: главный свет лепит форму, слабый открывает тени, задний отрывает героя от фона."
+en = "The classic studio setup: a main light shapes the form, a weak one opens the shadows, a back one lifts the subject off the background."
+
+[search]
+ru = ["студийный свет для портрета", "трёхточечная схема света", "рисующий и заполняющий свет", "как поставить свет", "три лампы"]
+en = ["studio portrait lights", "how to set up lights", "main light and fill", "three lamps around a person"]
+
+[[parts]]
+name = "key light"
+side = "below"
+ru = "Рисующий: главный и самый сильный. Он решает, где свет, а где тень."
+en = "The main and strongest light. It decides where the light and the shadow fall."
+pro = { ru = "Начинайте всегда с него. Остальные два включайте, только когда устроила тень от первого.", en = "Always start with it. Switch on the other two only when you like the shadow from the first." }
+
+[[parts]]
+name = "fill light"
+side = "below"
+ru = "Заполняющий: слабый, с другой стороны. Делает тени светлее, но не убирает их."
+en = "A weak light from the other side. It lightens the shadows without removing them."
+
+[[parts]]
+name = "back light"
+side = "above"
+ru = "Контровой: сзади. Проводит светлую линию по волосам и плечам."
+en = "A light from behind. It draws a bright line along hair and shoulders."
+
+[[parts]]
+name = "camera"
+side = "below"
+ru = "Камера. Углы ламп считают от неё."
+en = "The camera. Lamp angles are counted from it."
+
+[[options]]
+name = "key only"
+ru = "Половина лица в темноте. Драма."
+en = "Half the face is in the dark. Drama."
+
+[[options]]
+name = "key + fill"
+ru = "Лицо читается целиком, но волосы могут слиться с фоном."
+en = "The whole face reads, but the hair may merge with the background."
+
+[[options]]
+name = "reflector"
+ru = "Белый картон вместо второй лампы. Свет от него мягче и незаметнее."
+en = "White card instead of the second lamp. Its light is softer and subtler."
+
+[[options]]
+name = "four-point"
+ru = "Четвёртая лампа светит на фон и убирает с него тени."
+en = "A fourth lamp lights the background and removes shadows from it."
+
+[[knobs]]
+id = "side"
+ru = "Key light сбоку"
+en = "Key light to the side"
+unit = "°"
+value = 40
+min = 0
+max = 90
+step = 5
+good = [30, 45]
+
+[[knobs]]
+id = "fill"
+ru = "Сила fill light"
+en = "Fill light power"
+unit = "%"
+value = 30
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Ставьте главный свет на 30–45° вбок от камеры и на 30–45° выше. Прямо от камеры лицо станет плоским."
+en = "Place the main light 30–45° to the side of the camera and 30–45° above. Straight from the camera the face goes flat."
+
+[[practice]]
+ru = "Включите один главный свет и двигайте его, пока не понравится тень от носа."
+en = "Turn on the main light alone and move it until you like the shadow of the nose."
+
+[[practice]]
+ru = "Добавьте слабый с другой стороны: тень должна стать светлее, а не исчезнуть."
+en = "Add a weak one on the other side: the shadow should lighten, not vanish."
+
+[[practice]]
+ru = "Поставьте третий сзади и проверьте, что он не светит в объектив."
+en = "Put the third one behind and check that it does not shine into the lens."
+
+[[practice]]
+ru = "В запросе опишите все три: где стоит, насколько сильный, мягкий или жёсткий."
+en = "In a prompt describe all three: where it stands, how strong it is, soft or hard."
+
+[prompt]
+ru = "Поставь трёхточечный свет в сцене three.js с бюстом: главный источник на {side}° сбоку от камеры и на 40° выше, заполняющий с другой стороны с силой {fill}% от главного, контровой сзади сверху. Тени включи только у главного. Добавь три выключателя, чтобы видеть вклад каждого."
+en = "Set up three-point lighting in a three.js scene with a bust: the key light {side}° to the side of the camera and 40° above, a fill on the other side at {fill}% of the key, a back light behind and above. Enable shadows only for the key. Add three switches to see what each one does."
+
+[image]
+ru = "Гипсовый бюст на тёмно-сером фоне, вид спереди. Главный мягкий источник слева, {side}° от камеры и выше глаз. Справа слабый заполняющий свет, около {fill}% от главного: тени прозрачные. Сзади сверху контровой, тонкая светлая линия по волосам и плечу. Студийная фотография, матовая фактура гипса."
+en = "A plaster bust on a dark gray background, front view. A soft key light on the left, {side}° from the camera and above eye level. A weak fill on the right, about {fill}% of the key, keeps the shadows open. A back light from behind and above draws a thin bright line along the hair and shoulder. A studio photograph, matte plaster texture."
+
+[[confused]]
+name = "rim light"
+ru = "Только один из трёх источников, задний."
+en = "Only one of the three, the one behind."
+
+[[confused]]
+name = "low key and high key"
+ru = "Общий тон снимка. Его меняют силой заполняющего света в этой же схеме."
+en = "The overall tone of a shot. You change it with the strength of the fill in this same setup."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="note" role="status"></p>
+<div class="set"><div class="pair">
+  <canvas width="170" height="200" aria-hidden="true"></canvas>
+  <div class="plan">
+    <svg viewBox="0 0 140 165" aria-hidden="true"><path class="ray key" d=""/><path class="ray fill" d="M118 130L62 74l20-8z"/><path class="ray rear" d="M70 16L52 60h36z"/><ellipse cx="70" cy="70" rx="24" ry="9" fill="#d9d4ca"/><circle cx="70" cy="68" r="11" fill="#fffdf6"/><path fill="#fffdf6" d="M66 77h8l-4 6z"/></svg>
+    <button type="button" class="rear" aria-pressed="true" data-is="back light"><span class="hidden">[[Задний свет|Back light]]</span></button>
+    <button type="button" class="key" aria-pressed="true" data-is="key light"><span class="hidden">[[Главный свет|Key light]]</span></button>
+    <button type="button" class="fill" aria-pressed="true" data-is="fill light"><span class="hidden">[[Заполняющий свет|Fill light]]</span></button>
+    <svg class="camera" viewBox="0 0 30 24" aria-hidden="true" data-is="camera"><path fill="#fff" d="M2 8h7l3-5h6l3 5h7v14H2z"/><circle cx="15" cy="14" r="5" fill="#22252d"/></svg>
+  </div>
+</div></div>
+'''
+css = '''
+.set { container-type: inline-size; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; overflow: hidden; background: #22252d; }
+canvas { display: block; width: 100%; height: 100%; filter: blur(0.12cqi); }
+.plan { position: relative; aspect-ratio: 140 / 165; background: #343946; }
+.plan > svg:first-child { display: block; width: 100%; }
+.ray { fill: #ffe08a; opacity: 0; }
+.plan button { position: absolute; width: 34px; height: 34px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #22252d; transform: translate(-50%, -50%); }
+.plan button::after { content: ""; position: absolute; inset: 7px; border: 2px solid #fff; border-radius: 50%; }
+.plan [aria-pressed="true"] { background: #ffd23f; border-color: #16203a; box-shadow: 0 0 0 2px #ffd23f; }
+.plan [aria-pressed="true"]::after { border-color: #16203a; background: #fff; }
+.plan .rear { left: 50%; top: 13%; }
+.plan .key { left: var(--x); top: var(--y); }
+.plan .fill { left: 84%; top: 79%; }
+.camera { position: absolute; left: 41%; bottom: 3%; width: 18%; }
+.note { display: grid; align-content: end; width: 68%; min-height: 4.2em; margin-bottom: 8px; line-height: 1.4; }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), paint = canvas.getContext("2d"), WIDE = canvas.width, HIGH = canvas.height;
+const lamps = Object.fromEntries(["key", "fill", "rear"].map((name) => [name, demo.querySelector("button." + name)]));
+const mix = (a, b, k) => { const h = Math.max(0, Math.min(1, 0.5 + (b - a) / k / 2)); return b + (a - b) * h - k * h * (1 - h); };
+const ball = (x, y, z, rx, ry, rz) => { const k = Math.hypot(x / rx, y / ry, z / rz); return (k - 1) * Math.min(rx, ry, rz); };
+const TURN = 0.38, COS = Math.cos(TURN), SIN = Math.sin(TURN);
+// Бюст: расстояние от точки до поверхности. Лицо смотрит в минус z
+function bust(px, y, pz) {
+  const body = mix(ball(px, y + 1.6, pz - 0.14, 1.25, 0.6, 0.5), ball(px, y + 0.85, pz - 0.14, 0.38, 0.62, 0.38), 0.3);
+  const x = px * COS + pz * SIN, z = pz * COS - px * SIN, a = Math.abs(x);
+  if (Math.hypot(x, y - 0.2, z) > 1.7) return Math.min(body, Math.hypot(x, y - 0.2, z) - 1.2);
+  let head = mix(ball(x, y - 0.38, z - 0.05, 0.58, 0.68, 0.68), ball(x, y + 0.12, z + 0.16, 0.42, 0.52, 0.46), 0.22);
+  head = mix(head, ball(x, y + 0.45, z + 0.46, 0.15, 0.12, 0.13), 0.16);
+  head = mix(head, ball(a - 0.2, y - 0.38, z + 0.56, 0.2, 0.05, 0.09), 0.1);
+  head = -mix(-head, ball(a - 0.22, y - 0.24, z + 0.72, 0.14, 0.09, 0.13), 0.1);
+  head = mix(head, ball(a - 0.215, y - 0.22, z + 0.5, 0.11, 0.085, 0.11), 0.02);
+  head = mix(head, ball(a - 0.27, y - 0.02, z + 0.36, 0.16, 0.13, 0.14), 0.2);
+  const down = Math.max(0, Math.min(1, (0.34 - y) / 0.38));
+  head = mix(head, Math.hypot(x, y - 0.34 + down * 0.38, z + 0.6 + down * 0.19) - 0.05 - down * 0.045, 0.07);
+  head = mix(head, ball(a - 0.075, y + 0.05, z + 0.68, 0.06, 0.045, 0.07), 0.04);
+  head = mix(head, ball(x, y + 0.2, z + 0.6, 0.13, 0.032, 0.06), 0.05);
+  head = mix(head, ball(x, y + 0.28, z + 0.585, 0.1, 0.04, 0.06), 0.06);
+  head = mix(head, ball(a - 0.59, y - 0.18, z - 0.06, 0.05, 0.16, 0.1), 0.04);
+  const curls = 0.045 * Math.sin(x * 15 + Math.sin(y * 9) * 1.4) * Math.sin(y * 13 + z * 6) * Math.sin(z * 14 + 1);
+  let hair = ball(x, y - 0.56, z - 0.16, 0.7, 0.64, 0.74) + curls;
+  hair = Math.max(hair, -(z + 0.42 + Math.max(0, 0.62 - y) * 1.15));
+  return Math.min(mix(body, head, 0.12), hair);
+}
+const unit = (a) => { const size = Math.hypot(...a); return a.map((n) => n / size); };
+// Поверхность считаем один раз, свет — при каждом изменении
+const points = [];
+const model = () => {
+for (let row = 0; row < HIGH; row++) for (let column = 0; column < WIDE; column++) {
+  const u = (column - WIDE / 2) / HIGH * 3.1, v = (HIGH / 2 - row) / HIGH * 3.1 - 0.3, ray = unit([u, v, 6]);
+  let far = 4.6, gap = 1;
+  for (let i = 0; i < 48 && far < 8 && gap > 0.004; i++) { gap = bust(ray[0] * far, ray[1] * far, -6 + ray[2] * far); far += gap * 0.85; }
+  if (gap > 0.03) { points.push(null); continue; }
+  const at = [ray[0] * far, ray[1] * far, -6 + ray[2] * far], e = 0.006, here = bust(...at);
+  const normal = unit([bust(at[0] + e, at[1], at[2]) - here, bust(at[0], at[1] + e, at[2]) - here, bust(at[0], at[1], at[2] + e) - here]);
+  const open = Math.max(0.25, Math.min(1, bust(at[0] + normal[0] * 0.14, at[1] + normal[1] * 0.14, at[2] + normal[2] * 0.14) / 0.14));
+  points.push({ at, normal, open });
+}
+};
+const shade = (light, soft) => points.map((point) => {
+  if (!point) return 0;
+  const { at, normal } = point, face = normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2];
+  if (face <= 0) return 0;
+  let clear = 1;
+  for (let i = 0, far = 0.05; i < 26 && far < 1.8 && clear > 0.02; i++) { const gap = bust(at[0] + normal[0] * 0.02 + light[0] * far, at[1] + normal[1] * 0.02 + light[1] * far, at[2] + normal[2] * 0.02 + light[2] * far); clear = Math.min(clear, soft * gap / far); far += Math.max(0.025, gap * 0.8); }
+  return face * Math.max(0, clear);
+});
+const from = (side, high) => { const s = side * Math.PI / 180, h = high * Math.PI / 180; return [Math.sin(s) * Math.cos(h), Math.sin(h), -Math.cos(s) * Math.cos(h)]; };
+let fillMap, rearMap, otherRear;
+let keyMap, state;
+const image = paint.createImageData(WIDE, HIGH);
+function draw() {
+  const on = (name) => lamps[name].ariaPressed === "true", key = on("key") ? 0.92 : 0, fill = on("fill") ? 0.6 * state.fill / 100 : 0, rear = on("rear") ? 1.5 : 0;
+  points.forEach((point, i) => {
+    const y = Math.floor(i / WIDE) / HIGH, x = i % WIDE / WIDE - 0.5, noise = (Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1 - 0.5) * 0.02;
+    const light = point ? (keyMap[i] * key + fillMap[i] * fill + Math.max(rearMap[i], otherRear[i] * 0.6) * rear + 0.012) * point.open : 0.028 * (1.3 - Math.hypot(x, y - 0.5));
+    [1, 0.95, 0.87].forEach((tint, c) => { image.data[i * 4 + c] = 255 * Math.min(1, (light * (point ? tint : [0.9, 1, 1.25][c])) ** 0.4545 + noise); });
+    image.data[i * 4 + 3] = 255;
+  });
+  paint.putImageData(image, 0, 0);
+  const rays = { key, fill, rear };
+  for (const name in rays) demo.querySelector(".ray." + name).style.opacity = Math.min(0.75, rays[name] * (name === "rear" ? 0.4 : 0.6));
+  const lit = Object.keys(rays).filter(on).join(), note = demo.querySelector(".note");
+  const half = state.side > 60 && state.fill < 60, flat = state.side < 15;
+  const [ru, en] = lit === "key,fill,rear" && (half || flat) ? (flat ? ["Главный свет прямо от камеры: лицо плоское.", "The key light is right at the camera: a flat face."] : ["Главный свет сбоку: половина лица в тени.", "The key light is at the side: half the face is dark."]) : { "key,fill,rear": ["Лицо объёмное, тени мягкие, волосы не слились с фоном.", "A shaped face, open shadows, hair clear of the background."], "key,fill": ["Без заднего света волосы тонут в фоне.", "Without the back light the hair sinks into the background."], "key,rear": ["Без заполняющего тень глухая.", "Without the fill the shadow goes black."], key: ["Одна лампа: полная драма.", "One lamp: full drama."], "fill,rear": ["Нет главного света, лицу не хватает формы.", "No key light, the face lacks shape."], fill: ["Только заполняющий: тускло и плоско.", "Only the fill: dull and flat."], rear: ["Только задний: светлый контур, лица нет.", "Only the back light: an edge and no face."] }[lit] ?? ["Все лампы выключены. Нажмите на любую.", "All lamps are off. Press any of them."];
+  kit.say(note, ru, en);
+}
+for (const lamp of Object.values(lamps)) lamp.addEventListener("click", () => { lamp.ariaPressed = lamp.ariaPressed !== "true"; if (points.length) draw(); });
+const relight = () => { keyMap = shade(from(-state.side, 38), 9); draw(); };
+// Бюст считается дольше остального: сначала показываем страницу
+setTimeout(() => { model(); fillMap = shade(from(48, 12), 4); rearMap = shade(from(158, 42), 8); otherRear = shade(from(-150, 35), 8); relight(); });
+return (knobs) => {
+  state = knobs;
+  const angle = knobs.side * Math.PI / 180, x = 70 - Math.sin(angle) * 54, y = 70 + Math.cos(angle) * 48;
+  demo.querySelector(".plan").style.setProperty("--x", x / 1.4 + "%");
+  demo.querySelector(".plan").style.setProperty("--y", y / 1.65 + "%");
+  demo.querySelector(".ray.key").setAttribute("d", "M" + x + " " + y + "L" + (70 - Math.cos(angle) * 14) + " " + (70 - Math.sin(angle) * 14) + "L" + (70 + Math.cos(angle) * 14) + " " + (70 + Math.sin(angle) * 14) + "z");
+  if (points.length) relight();
+};
+'''

@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/CDN",
   "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
 ]
 
 [what]
@@ -50,6 +51,10 @@ en = "`app.3f9a.js`: a changed file gets a new name. The old copy is no trouble 
 name = "static files"
 ru = "Картинки, шрифты, CSS и JS кэшируют почти всегда. HTML и JSON — осторожно: Cloudflare по умолчанию их не кэширует."
 en = "Images, fonts, CSS and JS are almost always cached. Be careful with HTML and JSON: Cloudflare does not cache them by default."
+
+[tip]
+ru = "Для файлов с hash в имени ставьте долгий кэш, а HTML отдавайте с `Cache-Control: no-cache`: браузер проверит, не вышла ли новая версия."
+en = "Cache hashed files for a long time, but serve HTML with `Cache-Control: no-cache`, so the browser checks whether a new version is out."
 
 [prompt]
 ru = "Раздавай картинки, шрифты, CSS и JS через CDN. Добавь hash в имена файлов и заголовок `Cache-Control: public, max-age=31536000, immutable`. HTML и ответы с личными данными в CDN не кэшируй."

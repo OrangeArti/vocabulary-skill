@@ -6,6 +6,7 @@ sources = [
   "https://fluent2.microsoft.design/elevation",
   "https://material-web.dev/components/elevation/",
   "https://m3.material.io/styles/elevation/applying-elevation",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -33,6 +34,7 @@ name = "shadow"
 side = "below"
 ru = "Чем больше высота, тем тень шире и размытее."
 en = "The greater the height, the wider and blurrier the shadow."
+pro = { ru = "Тень часто складывают из двух слоёв: короткого чёткого и длинного мягкого. Так она похожа на настоящую.", en = "Shadows are often built from two layers, a tight sharp one and a wide soft one. That looks more real." }
 
 [[parts]]
 name = "surface"
@@ -75,6 +77,10 @@ en = "On hover"
 value = 2
 min = 0
 max = 5
+
+[tip]
+ru = "Поднимайте при наведении на один уровень, не больше, и только то, на что можно нажать."
+en = "Raise on hover by one level, no more, and only things that can be clicked."
 
 [prompt]
 ru = "Заведи шкалу elevation из шести уровней, от 0 до 5, и для каждого свою тень-токен. Карточка в покое на уровне {rest}, при наведении на уровне {hover}. Меню и окна ставь выше карточек."
@@ -119,6 +125,7 @@ css = '''
 @media (prefers-reduced-motion: no-preference) {
   .front, .side > span { transition: box-shadow 0.2s, bottom 0.2s, height 0.2s, left 0.2s, right 0.2s; }
 }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const front = demo.querySelector(".front");

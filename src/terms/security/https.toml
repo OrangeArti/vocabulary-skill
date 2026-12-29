@@ -5,6 +5,7 @@ aliases = ["HTTP over TLS"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS",
   "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
+  "https://hstspreload.org/",
 ]
 
 [what]
@@ -49,6 +50,26 @@ en = "A header that tells the browser to open the site over HTTPS only, for as l
 name = "mixed content"
 ru = "Страница по HTTPS, а картинки или скрипты в ней — по HTTP. Браузер такое блокирует или исправляет."
 en = "A page over HTTPS with images or scripts over HTTP. The browser blocks or upgrades them."
+
+[tip]
+ru = "HSTS включайте ступенями: сначала на 5 минут, потом на неделю и месяц, и лишь затем на год. Ошибку с долгим сроком быстро не отменить."
+en = "Roll out HSTS in stages: 5 minutes, then a week, a month, and only then a year. A mistake with a long duration cannot be undone quickly."
+
+[[practice]]
+ru = "Переведите все страницы и файлы на HTTPS."
+en = "Move every page and file to HTTPS."
+
+[[practice]]
+ru = "Включите HSTS с `max-age=300` и проверьте сайт."
+en = "Turn on HSTS with `max-age=300` and test the site."
+
+[[practice]]
+ru = "Увеличьте до недели, затем до месяца, проверяя на каждом шаге."
+en = "Raise it to a week, then a month, checking at each step."
+
+[[practice]]
+ru = "Поставьте год или больше: `max-age=31536000`."
+en = "Set a year or more: `max-age=31536000`."
 
 [prompt]
 ru = "Переведи сайт на HTTPS: сертификат с автоматическим продлением, redirect 301 с HTTP, заголовок HSTS. Проверь, что нет mixed content."

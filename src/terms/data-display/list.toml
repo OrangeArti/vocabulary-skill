@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul",
   "https://mui.com/material-ui/react-list/",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -85,6 +86,10 @@ id = "divider"
 ru = "Линия между строками"
 en = "Divider"
 choices = ["line", "none"]
+
+[tip]
+ru = "Не оставляйте между нажимаемыми строками мёртвых промежутков: вместо зазора увеличьте padding самих строк."
+en = "Leave no dead gaps between clickable rows: increase the padding inside each row instead of spacing them apart."
 
 [prompt]
 ru = "Сделай list сообщений: leading — avatar, headline — имя, supporting text — начало письма в одну строку с многоточием, trailing — время. Отступ сверху и снизу {padding} px, divider: {divider}. Нажимается вся строка."

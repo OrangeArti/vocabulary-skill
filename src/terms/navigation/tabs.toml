@@ -2,7 +2,12 @@ term = "Tabs"
 level = "base"
 kind = "standard"
 aliases = ["tab group", "tabbed interface"]
-sources = ["https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+  "https://www.nngroup.com/articles/tabs-used-right/",
+  "https://atlassian.design/foundations/motion/",
+  "https://web.dev/articles/animations-guide",
+]
 
 [what]
 ru = "Вкладки: несколько разделов делят одно место, виден только выбранный. Страница при этом не меняется."
@@ -28,6 +33,7 @@ name = "indicator"
 side = "below"
 ru = "Черта или фон, который показывает, что выбрано. Переезжает вместе с выбором."
 en = "The line or background that shows what is chosen. It moves with the choice."
+pro = { ru = "Двигайте indicator через `transform` за 150–250 ms, а саму панель меняйте сразу, без ожидания.", en = "Slide the indicator with `transform` in 150–250 ms and swap the panel immediately, without waiting." }
 
 [[parts]]
 name = "tab panel"
@@ -69,6 +75,10 @@ id = "look"
 ru = "Вид"
 en = "Look"
 choices = ["underline", "pill", "box"]
+
+[tip]
+ru = "Оставляйте один ряд вкладок: в два ряда уже непонятно, к какой панели относится выбранная."
+en = "Keep a single row of tabs: with two rows it is unclear which one the panel belongs to."
 
 [prompt]
 ru = "Сделай tabs в стиле {look}: «Обзор», «Размеры», «Отзывы». Indicator плавно переезжает к выбранной вкладке. Переключение стрелками, роли tablist, tab и tabpanel. Выбранную вкладку храни в адресе страницы."

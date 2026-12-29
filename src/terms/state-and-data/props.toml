@@ -47,6 +47,10 @@ name = "variant"
 ru = "Частый prop для готовых видов: `primary`, `secondary`."
 en = "A common prop for ready-made looks: `primary`, `secondary`."
 
+[tip]
+ru = "Значение по умолчанию сработает, только если prop не передали или он `undefined`. `null` и `0` его не включают: проверьте эти случаи."
+en = "A default applies only when the prop is missing or `undefined`. `null` and `0` do not trigger it, so test those cases."
+
 [prompt]
 ru = "Сделай компонент Button с props: label, size (small, medium, large, по умолчанию medium), disabled и onClick. Опиши типы props в TypeScript."
 en = "Create a Button component with these props: label, size (small, medium, large, medium by default), disabled and onClick. Describe the prop types in TypeScript."

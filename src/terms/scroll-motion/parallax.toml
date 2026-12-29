@@ -1,0 +1,111 @@
+term = "Parallax"
+level = "base"
+kind = "trend"
+aliases = ["parallax scrolling"]
+sources = [
+  "https://www.nngroup.com/articles/parallax-usability/",
+  "https://developer.chrome.com/blog/performant-parallaxing",
+]
+
+[what]
+ru = "При прокрутке дальний фон движется медленнее, чем ближние предметы. Возникает ощущение глубины."
+en = "While you scroll, the far background moves slower than things up close. It gives a sense of depth."
+
+[search]
+ru = ["фон движется медленнее при прокрутке", "эффект глубины при скролле", "слои с разной скоростью"]
+en = ["background moves slower on scroll", "depth effect while scrolling"]
+
+[[parts]]
+name = "background"
+ru = "Дальний слой. Отстаёт от прокрутки, поэтому кажется далёким."
+en = "The far layer. It lags behind the scroll, so it seems distant."
+
+[[parts]]
+name = "foreground"
+side = "below"
+ru = "Ближний слой. Едет вместе со страницей."
+en = "The near layer. It moves with the page."
+
+[[options]]
+name = "speed"
+ru = "Доля от скорости прокрутки. 1 — эффекта нет, 0 — слой стоит на месте."
+en = "A share of the scroll speed. 1 means no effect, 0 means the layer stands still."
+
+[[options]]
+name = "layers"
+ru = "Сколько слоёв. Обычно хватает двух или трёх."
+en = "How many layers. Two or three are usually enough."
+
+[[options]]
+name = "reduced motion"
+ru = "От параллакса некоторых людей укачивает. При `prefers-reduced-motion` его выключают."
+en = "Parallax makes some people dizzy. Turn it off under `prefers-reduced-motion`."
+
+[[options]]
+name = "text"
+ru = "Не двигайте так текст: его не успевают прочитать."
+en = "Do not move text this way: people run out of time to read it."
+
+[[knobs]]
+id = "speed"
+ru = "Скорость фона"
+en = "Background speed"
+value = 0.3
+min = 0
+max = 1
+step = 0.1
+
+[tip]
+ru = "Делайте эффект едва заметным и только на декоре. На телефоне тонкий parallax часто не видно, поэтому без него всё должно выглядеть цельно."
+en = "Keep the effect subtle and on decoration only. On phones subtle parallax is often missed, so the page must look complete without it."
+
+[prompt]
+ru = "Добавь на первый экран parallax: фон движется со скоростью {speed} от прокрутки, передний план — как обычно. Двигай через transform, при prefers-reduced-motion отключи."
+en = "Add parallax to the first screen: the background moves at {speed} of the scroll speed, the foreground as usual. Move it with transform and turn it off under prefers-reduced-motion."
+
+[[confused]]
+name = "fixed background"
+ru = "Фон просто стоит на месте: `background-attachment: fixed`. Это parallax со скоростью 0."
+en = "The background simply stays put: `background-attachment: fixed`. It is parallax at speed 0."
+
+[[confused]]
+name = "scroll reveal"
+ru = "Элементы появляются при прокрутке, а не движутся с разной скоростью."
+en = "Elements appear as you scroll, instead of moving at different speeds."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="scroller" tabindex="0" role="region" aria-labelledby="parallax-hint">
+    <div class="world">
+      <div class="far">
+        <span class="sun" data-is="background"></span>
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#8fa5f0" d="M0 120V70L50 20l45 45 50-60 70 75 35-35 50 45v30z"/></svg>
+      </div>
+      <div class="near">
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#16203a" d="M0 60V30Q80 0 160 24T300 14v46z"/></svg>
+        <span class="house" data-is="foreground"></span>
+      </div>
+    </div>
+  </div>
+  <p class="note" id="parallax-hint">[[Прокрутите картинку|Scroll the picture]]</p>
+</div>
+'''
+css = '''
+.scroller { height: 176px; border-radius: 10px; overflow: hidden auto; background: #d5defa; }
+.world { position: relative; height: 272px; overflow: hidden; }
+.far { position: absolute; inset: 0; translate: 0 var(--shift, 0); }
+.far svg { position: absolute; left: 0; top: 56px; width: 100%; height: 100px; }
+.far::after { content: ""; position: absolute; left: 0; right: 0; top: 155px; bottom: -200px; background: #8fa5f0; }
+.sun { position: absolute; left: 18%; top: 24px; width: 48px; height: 48px; border-radius: 50%; background: #ffd23f; }
+.near { position: absolute; left: 0; right: 0; top: 116px; bottom: 0; background: linear-gradient(transparent 59px, var(--ink) 0); }
+.near svg { display: block; width: 100%; height: 60px; }
+.house { position: absolute; right: 20%; top: -8px; width: 36px; height: 40px; background: #ffb4a8; clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+let speed = 1;
+const move = () => demo.style.setProperty("--shift", (kit.calm.matches ? 0 : scroller.scrollTop * (1 - speed)) + "px");
+scroller.addEventListener("scroll", move);
+return (knobs) => { speed = knobs.speed; move(); };
+'''

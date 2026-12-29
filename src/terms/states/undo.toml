@@ -1,0 +1,174 @@
+term = "Undo"
+level = "base"
+kind = "standard"
+aliases = ["undo and redo", "reversible action"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo",
+  "https://www.nngroup.com/articles/user-control-and-freedom/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+]
+
+[what]
+ru = "Возможность вернуть всё как было после действия. Часто удобнее, чем каждый раз спрашивать «Вы уверены?»."
+en = "A way to put things back after an action. Often better than asking “Are you sure?” every time."
+
+[search]
+ru = ["отменить удаление", "вернуть как было", "кнопка вернуть после удаления", "шаг назад", "случайно удалил"]
+en = ["bring back a deleted item", "undo button after delete", "step back", "deleted by accident"]
+
+[[parts]]
+name = "action"
+side = "above"
+ru = "Действие. Срабатывает сразу, без вопроса."
+en = "The action. It happens at once, with no question."
+
+[[parts]]
+name = "message"
+side = "below"
+ru = "Что произошло и с чем. Без названия непонятно, что именно вернётся."
+en = "What happened and to what. Without the name it is unclear what will come back."
+
+[[parts]]
+name = "undo button"
+side = "below"
+ru = "Возвращает последнее действие. Нажали ещё раз — вернулось предыдущее."
+en = "Takes back the last action. Press again and the one before it comes back too."
+
+[[options]]
+name = "redo"
+ru = "Обратный ход: повторить то, что только что отменили."
+en = "The way forward again: repeat what was just undone."
+
+[[options]]
+name = "history"
+ru = "Сколько шагов помнит программа. Люди часто нажимают отмену много раз подряд."
+en = "How many steps the app remembers. People often press undo many times in a row."
+
+[[options]]
+name = "⌘Z, Ctrl+Z"
+ru = "Привычные клавиши. Одних клавиш мало: на телефоне их нет, нужна видимая кнопка."
+en = "The familiar keys. Keys alone are not enough: a phone has none, so show a button."
+
+[[options]]
+name = "trash"
+ru = "Корзина: удалённое ждёт там, пока его не сотрут совсем. Отмена, у которой есть запас времени."
+en = "A bin: deleted things wait there until they are erased for good. An undo with time to spare."
+
+[[options]]
+name = "WCAG 3.3.4"
+ru = "Уровень AA: оплату, договор и удаление данных можно отменить, проверить или подтвердить."
+en = "Level AA: payments, contracts and data deletion can be reversed, checked or confirmed."
+
+[[knobs]]
+id = "history"
+ru = "Помнит шагов"
+en = "Steps remembered"
+value = 4
+min = 1
+max = 4
+
+[tip]
+ru = "Обратимое делайте сразу и давайте undo. Вопрос «Вы уверены?» оставьте тому, что не вернуть: оплате, письму, удалению навсегда."
+en = "Do reversible things at once and offer undo. Keep “Are you sure?” for what cannot come back: a payment, a sent email, erasing for good."
+
+[[practice]]
+ru = "Выполните действие сразу, а в базе только пометьте запись удалённой."
+en = "Act at once, but only mark the record as deleted in the database."
+
+[[practice]]
+ru = "Назовите в сообщении предмет: «Мята убрана», а не «Готово»."
+en = "Name the thing in the message: “Mint removed”, not “Done”."
+
+[[practice]]
+ru = "Помните несколько шагов и возвращайте по одному, с последнего."
+en = "Remember several steps and bring them back one at a time, latest first."
+
+[[practice]]
+ru = "Верните предмет на прежнее место и подсветите его."
+en = "Return the item to its old place and highlight it."
+
+[[practice]]
+ru = "Оставьте другой путь к удалённому, например корзину: сообщение легко пропустить."
+en = "Leave another way to deleted things, such as a bin: a message is easy to miss."
+
+[prompt]
+ru = "Добавь undo вместо окна «Вы уверены?»: строка удаляется сразу, внизу сообщение с её названием и кнопкой «Вернуть». Помни шагов: {history}, возвращай с последнего. Вернувшаяся строка встаёт на прежнее место и подсвечивается. Работает ⌘Z и Ctrl+Z, сообщение не исчезает, пока на нём фокус. Стирай совсем только из корзины."
+en = "Replace the “Are you sure?” dialog with undo: the row is deleted at once, and a message below shows its name and an Undo button. Steps to remember: {history}, latest first. The restored row returns to its old place and is highlighted. Support ⌘Z and Ctrl+Z, and keep the message while it has focus. Erase for good only from the trash."
+
+[[confused]]
+name = "alert dialog"
+ru = "Спрашивает до действия. Undo возвращает после."
+en = "Asks before the action. Undo takes it back afterwards."
+
+[[confused]]
+name = "rollback"
+ru = "Возвращает прошлую версию всего сайта. Это делает команда, а не посетитель."
+en = "Brings back the previous version of the whole site. The team does it, not a visitor."
+
+[[confused]]
+name = "cancel"
+ru = "Бросить то, что ещё не закончено. Undo — для уже сделанного."
+en = "Drops something not finished yet. Undo is for what is already done."
+
+[demo]
+html = '''
+<div class="shelf">
+  <ul>
+    <li><i style="--leaf: #2f8f4e"></i><b>[[Базилик|Basil]]</b><button type="button"><span class="hidden">[[Убрать базилик|Remove basil]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></li>
+    <li><i style="--leaf: #7a8f2f"></i><b>[[Тимьян|Thyme]]</b><button type="button" data-is="action"><span class="hidden">[[Убрать тимьян|Remove thyme]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></li>
+    <li><i style="--leaf: #1f9d8a"></i><b>[[Мята|Mint]]</b><button type="button"><span class="hidden">[[Убрать мяту|Remove mint]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></li>
+    <li><i style="--leaf: #7b5ea7"></i><b>[[Шалфей|Sage]]</b><button type="button"><span class="hidden">[[Убрать шалфей|Remove sage]]</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></li>
+  </ul>
+  <div class="bar"><span role="status" data-is="message"></span><button type="button" class="back" data-is="undo button">[[Вернуть|Undo]]</button></div>
+</div>
+'''
+css = '''
+.shelf { display: grid; gap: 8px; max-width: 360px; margin: 0 auto; }
+ul { display: grid; align-content: start; min-height: 172px; padding: 4px 6px 4px 12px; border-radius: 12px; background: #f3f8ee; color: var(--ink); }
+li { display: grid; grid-template-columns: 24px 1fr 40px; align-items: center; gap: 10px; height: 41px; border-radius: 8px; }
+li:not([hidden]) + li, li:not([hidden]) ~ li { border-top: 1px solid #cfdcc2; }
+i { width: 24px; height: 24px; border-radius: 0 70% 0 70%; background: linear-gradient(135deg, transparent 48%, rgb(255 255 255 / 0.7) 48% 53%, transparent 53%), var(--leaf); }
+li button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.restored { background: #ffe27a; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 4px 4px 4px 14px; border-radius: 12px; background: var(--ink); color: #fff; }
+.back { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--point); color: var(--ink); font-weight: 700; }
+.back[aria-disabled="true"] { background: #48557a; color: #fff; }
+'''
+js = '''
+const rows = [...demo.querySelectorAll("li")], back = demo.querySelector(".back"), text = demo.querySelector(".bar span");
+const NAMES = [["Базилик убран", "Basil removed"], ["Тимьян убран", "Thyme removed"], ["Мята убрана", "Mint removed"], ["Шалфей убран", "Sage removed"]];
+let past = [], limit = 4;
+function draw(done) {
+  back.ariaDisabled = !past.length;
+  for (const button of demo.querySelectorAll("li button")) delete button.dataset.is;
+  const first = rows.filter((row) => !row.hidden);
+  if (first.length) (first[1] ?? first[0]).querySelector("button").dataset.is = "action";
+  if (past.length) kit.say(text, ...NAMES[past.at(-1)]);
+  else if (done) kit.say(text, "Всё на месте", "Everything is back");
+  else if (rows.some((row) => row.hidden)) kit.say(text, "История пуста", "Nothing to undo");
+}
+function remove(index) {
+  if (rows[index].hidden) return;
+  rows[index].hidden = true;
+  for (const row of rows) row.classList.remove("restored");
+  past = [...past, index].slice(-limit);
+  draw();
+}
+function undo() {
+  if (!past.length) return;
+  const row = rows[past.pop()];
+  for (const other of rows) other.classList.toggle("restored", other === row);
+  row.hidden = false;
+  draw(rows.every((other) => !other.hidden));
+}
+rows.forEach((row, index) => row.querySelector("button").addEventListener("click", () => { remove(index); back.focus({ preventScroll: true }); }));
+back.addEventListener("click", undo);
+demo.addEventListener("keydown", (event) => {
+  if (event.code !== "KeyZ" || event.shiftKey || !(event.metaKey || event.ctrlKey)) return;
+  event.preventDefault();
+  undo();
+});
+remove(2);
+return ({ history }) => { limit = Number(history); past = past.slice(-limit); draw(rows.every((row) => !row.hidden)); };
+'''

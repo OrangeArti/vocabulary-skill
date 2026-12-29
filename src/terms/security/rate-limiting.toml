@@ -5,6 +5,8 @@ aliases = ["rate limit"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/Rate_limit",
   "https://www.rfc-editor.org/rfc/rfc6585.html",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+  "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
 ]
 
 [what]
@@ -24,6 +26,7 @@ en = "How many requests fit in one period."
 name = "response"
 ru = "Ответ сервера. Сверх лимита — код `429 Too Many Requests`."
 en = "The server’s answer. Over the limit it is `429 Too Many Requests`."
+pro = { ru = "Клиенту: после 429 ждите `Retry-After`, а без него увеличивайте паузу и добавляйте случайную добавку, чтобы все не вернулись разом.", en = "On the client, after a 429 honor `Retry-After`; without it, grow the pause and add randomness so clients do not all return at once." }
 
 [[parts]]
 name = "window"
@@ -70,6 +73,10 @@ en = "Window, seconds"
 value = 10
 min = 3
 max = 60
+
+[tip]
+ru = "Для входа считайте неудачи по аккаунту, а не только по IP: перебирать один аккаунт могут с тысяч адресов."
+en = "For login, count failures per account, not only per IP: one account can be attacked from thousands of addresses."
 
 [prompt]
 ru = "Добавь rate limiting: не больше {limit} запросов за {window} секунд с одного пользователя. Лишним отвечай 429 с заголовком Retry-After. Для входа в аккаунт сделай лимит строже."

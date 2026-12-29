@@ -47,6 +47,10 @@ name = "denormalization"
 ru = "Обратный шаг: повтор оставляют нарочно, чтобы читать быстрее. За совпадением следит ваш код."
 en = "The reverse: a repeat is kept on purpose to read faster. Your code has to keep the copies equal."
 
+[tip]
+ru = "Сначала приведите таблицы к 3NF. Повтор добавляйте, только если замер показал медленное чтение, и решите, кто его обновляет."
+en = "Normalize to 3NF first. Add duplication only when measurements show slow reads, and decide what keeps the copy up to date."
+
 [prompt]
 ru = "Приведи таблицу `orders` к 3NF: имя и город клиента вынеси в `customers`, в заказе оставь `customer_id`. Перенеси данные в migration и покажи клиентов, у которых сейчас записаны разные города. Цену на момент покупки оставь в заказе."
 en = "Bring the `orders` table to 3NF: move the customer’s name and city to `customers` and keep `customer_id` in the order. Move the data in a migration and list customers who now have different cities. Keep the price at the time of purchase in the order."

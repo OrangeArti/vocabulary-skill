@@ -1,0 +1,182 @@
+term = "Object storage"
+level = "base"
+kind = "standard"
+aliases = ["S3", "bucket", "blob storage"]
+sources = [
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+  "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+]
+
+[what]
+ru = "Хранилище для файлов: фото, видео, документов. В базе данных остаётся только ключ, по которому файл находят."
+en = "Storage for files: photos, videos, documents. The database keeps only the key by which a file is found."
+
+[search]
+ru = ["где хранить фотографии пользователей", "хранилище файлов", "загрузить файлы в облако", "ссылка на файл, которая перестаёт работать"]
+en = ["where to keep user photos", "store uploaded files", "file storage in the cloud", "link that expires"]
+
+[[parts]]
+name = "bucket"
+side = "above"
+ru = "Контейнер для файлов. У него своё имя и свои права доступа."
+en = "A container for files with its own name and access rights."
+
+[[parts]]
+name = "object"
+side = "above"
+ru = "Один файл вместе с его описанием: тип, размер, дата."
+en = "One file together with its description: type, size, date."
+
+[[parts]]
+name = "key"
+side = "below"
+ru = "Имя файла внутри bucket. Косая черта похожа на папку, но это просто часть имени."
+en = "The name of a file inside the bucket. The slash looks like a folder but is just part of the name."
+pro = { ru = "Имя придумывайте сами, случайное. Имя от пользователя бывает длинным, чужим или опасным.", en = "Generate a random name yourself. A name from the user can be too long, taken or dangerous." }
+
+[[parts]]
+name = "signed link"
+side = "below"
+ru = "Временная ссылка на закрытый файл. Срок вышел — она не открывается."
+en = "A temporary link to a private file. Once the time is up it no longer opens."
+
+[[options]]
+name = "private"
+ru = "Файл видят только те, кому дали доступ. В Amazon S3 так по умолчанию."
+en = "Only those who were given access can see a file. This is the default in Amazon S3."
+
+[[options]]
+name = "public"
+ru = "Файл открывает любой, у кого есть адрес. Годится для логотипа, не для паспорта."
+en = "Anyone with the address can open a file. Fine for a logo, not for a passport scan."
+
+[[options]]
+name = "direct upload"
+ru = "Браузер отправляет файл прямо в bucket по временной ссылке, минуя ваш сервер."
+en = "The browser sends a file straight to the bucket with a temporary link, bypassing your server."
+
+[[options]]
+name = "versioning"
+ru = "Хранит прежние версии файла: случайно удалённое можно вернуть."
+en = "Keeps earlier versions of a file, so something deleted by accident can be restored."
+
+[[knobs]]
+id = "hours"
+ru = "Ссылка живёт"
+en = "Link lasts"
+unit = "h"
+value = 1
+min = 1
+max = 168
+
+[tip]
+ru = "Держите bucket закрытым и выдавайте ссылки на время. В Amazon S3 предел — 7 дней, для просмотра обычно хватает часа."
+en = "Keep the bucket private and hand out temporary links. Amazon S3 allows up to 7 days; an hour is usually enough for viewing."
+
+[[practice]]
+ru = "Создайте закрытый bucket и дайте доступ только своему серверу."
+en = "Create a private bucket and give access only to your server."
+
+[[practice]]
+ru = "Проверяйте тип и размер файла до загрузки."
+en = "Check the type and size of a file before the upload."
+
+[[practice]]
+ru = "Назовите файл сами случайным именем и запишите ключ в базу."
+en = "Give the file a random name of your own and save the key in the database."
+
+[[practice]]
+ru = "Перед выдачей ссылки проверьте, вправе ли человек видеть этот файл."
+en = "Before handing out a link, check that the person may see this file."
+
+[prompt]
+ru = "Храни фотографии в object storage, совместимом с S3, а в базе только ключ. Bucket закрытый. Имя файла создавай случайное, принимай JPEG, PNG и WebP до 10 МБ. Для просмотра выдавай presigned URL на {hours} h, но сначала проверь, что фото принадлежит этому пользователю."
+en = "Keep photos in S3-compatible object storage and only the key in the database. The bucket is private. Generate a random file name, accept JPEG, PNG and WebP up to 10 MB. For viewing issue a presigned URL valid for {hours} h, but first check that the photo belongs to this user."
+
+[[confused]]
+name = "database"
+ru = "Хранит записи и умеет искать по ним. Тяжёлые файлы обычно держат отдельно."
+en = "Keeps records and can search through them. Heavy files usually live elsewhere."
+
+[[confused]]
+name = "CDN"
+ru = "Держит копии файлов ближе к посетителям. Оригинал лежит в object storage."
+en = "Keeps copies of files closer to visitors. The original stays in object storage."
+
+[[confused]]
+name = "server disk"
+ru = "Папка на одном сервере. Заменили сервер — файлы могут пропасть."
+en = "A folder on one server. Replace the server and the files may be gone."
+
+[demo]
+html = '''
+<div class="bucket" data-is="bucket">
+  <b class="label">photos</b>
+  <ul class="shelf"><li data-is="object"></li></ul>
+</div>
+<button type="button" class="btn ghost up">[[Загрузить IMG_2041.jpg|Upload IMG_2041.jpg]]</button>
+<div class="two">
+  <div class="base" data-is="key"><small>[[В базе|In the database]]</small><code class="path" role="status"></code></div>
+  <button type="button" class="link" data-is="signed link"><span class="say-link"></span><i class="time"></i></button>
+</div>
+'''
+css = '''
+.bucket { display: flex; align-items: center; gap: 10px; padding: 10px; border: 3px solid #fff; border-top-width: 10px; border-radius: 6px 6px 22px 22px; background: rgb(0 0 0 / 0.25); }
+.label { writing-mode: vertical-rl; rotate: 180deg; font-size: 0.875rem; }
+.shelf { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 72px; }
+.shelf li { overflow: hidden; border: 3px solid #fff; border-radius: 4px; background: #fff; }
+.shelf svg { display: block; width: 100%; height: 66px; }
+.up { width: 100%; margin: 10px 0; padding: 0 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.base, .link { position: relative; display: grid; align-content: center; min-height: 66px; padding: 8px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); text-align: left; }
+.base small { font-size: 0.8125rem; }
+.path { padding: 0; background: none; font-size: 0.875rem; line-height: 1.2; }
+.link { overflow: hidden; background: #ffd23f; font-size: 0.875rem; font-weight: 700; line-height: 1.25; }
+.time { position: absolute; left: 0; bottom: 0; width: 100%; height: 8px; background: var(--ink); transform-origin: 0 50%; scale: 0 1; }
+.dead { background: #ffcabf; }
+'''
+js = '''
+const SKY = [["#f6b26b", "#c44d34", "#4a2b3f"], ["#9fd3ea", "#f4f1e6", "#1f5673"], ["#1c2a56", "#f0e2a8", "#0c1430"], ["#c9d9b8", "#b4452f", "#3f6b52"], ["#f3c9d3", "#fff", "#6d4a78"]];
+const NAMES = ["7f3a91", "c21e08", "e90b47", "15ddf2", "a84c6e"];
+const shelf = demo.querySelector(".shelf"), link = demo.querySelector(".link"), text = demo.querySelector(".say-link"), time = demo.querySelector(".time");
+let photo = 0, hours = 1, run = 0;
+function add() {
+  const [sky, tower, sea] = SKY[photo % 5], lean = photo * 9 % 24, item = document.createElement("li");
+  item.innerHTML = '<svg viewBox="0 0 60 66" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="' + sky + '" d="M0 0h60v66H0z"/><path fill="#fff" opacity=".45" d="M' + (22 + lean) + ' 18L0 6v18z"/><path fill="' + tower + '" d="M' + (17 + lean) + ' 52l3-30h6l3 30z"/><path fill="#ffd23f" d="M' + (19 + lean) + ' 14h8v7h-8z"/><path fill="' + sea + '" d="M' + (18 + lean) + ' 14l5-6 5 6zM0 50q15-6 30 0t30 0v16H0z"/></svg>';
+  for (const old of shelf.children) delete old.dataset.is;
+  item.dataset.is = "object";
+  if (shelf.children.length === 3) shelf.firstChild.remove();
+  shelf.append(item);
+  demo.querySelector(".path").textContent = "photos/ " + NAMES[photo % 5] + ".jpg";
+  photo++;
+  idle();
+  return item;
+}
+const last = () => hours < 24 ? [hours + "\xa0ч", hours + "\xa0h"] : [Math.round(hours / 24) + "\xa0дн.", Math.round(hours / 24) + "\xa0d"];
+function idle() {
+  run++;
+  link.classList.remove("dead");
+  for (const move of time.getAnimations()) move.cancel();
+  kit.say(text, "Дать ссылку на " + last()[0], "Link for " + last()[1]);
+}
+shelf.replaceChildren();
+add();
+add();
+demo.querySelector(".up").addEventListener("click", () => {
+  const item = add();
+  if (!kit.calm.matches) item.animate({ translate: ["0 60px", "0 0"], scale: [0.6, 1] }, { duration: 350, easing: "ease-out" });
+});
+link.addEventListener("click", async () => {
+  if (link.classList.contains("dead")) return idle();
+  idle();
+  const mine = run, life = 1500 + hours * 15;
+  kit.say(text, "Открывается, срок идёт", "Opens, time is running");
+  time.animate({ scale: ["1 1", "0 1"] }, { duration: life, easing: kit.calm.matches ? "steps(4)" : "linear" });
+  await kit.wait(life);
+  if (mine !== run) return;
+  link.classList.add("dead");
+  kit.say(text, "Срок вышел, не открыть", "Expired, will not open");
+});
+return (knobs) => { hours = knobs.hours; idle(); };
+'''

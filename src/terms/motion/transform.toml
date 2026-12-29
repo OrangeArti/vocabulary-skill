@@ -2,7 +2,11 @@ term = "Transform"
 level = "base"
 kind = "standard"
 aliases = ["CSS transform"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
+]
 
 [what]
 ru = "Сдвигает, поворачивает, увеличивает или наклоняет элемент. Соседи при этом остаются на месте."
@@ -29,6 +33,7 @@ name = "transform-origin"
 side = "below"
 ru = "Точка, вокруг которой элемент крутится и растёт. По умолчанию центр."
 en = "The point the element turns and grows around. The center by default."
+pro = { ru = "Меню и popover растите от кнопки, которая их открыла: ставьте `transform-origin` на её сторону, а не в центр.", en = "Grow menus and popovers from the button that opened them: set `transform-origin` to its side, not the center." }
 
 [[options]]
 name = "translate"
@@ -83,6 +88,10 @@ value = 40
 min = 0
 max = 48
 step = 4
+
+[tip]
+ru = "Дайте кнопке лёгкое нажатие: `scale(0.97)` на `:active`. Интерфейс сразу ощущается отзывчивым."
+en = "Give buttons a slight press: `scale(0.97)` on `:active`. The interface immediately feels responsive."
 
 [prompt]
 ru = "Сдвинь элемент через transform: translateX({x}px) rotate({rotate}deg) scale({scale}). Не меняй margin, left и width, чтобы соседние блоки остались на месте."

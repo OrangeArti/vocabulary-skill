@@ -1,0 +1,199 @@
+term = "Synthwave"
+level = "base"
+kind = "trend"
+aliases = ["outrun", "retrowave"]
+sources = [
+  "https://en.wikipedia.org/wiki/Synthwave",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Современная мечта о 1980-х: светящаяся сетка уходит к горизонту, над ней полосатое солнце, вокруг розовый и голубой неон."
+en = "A modern dream of the 1980s: a glowing grid runs to the horizon, a striped sun hangs over it, pink and cyan neon all around."
+
+[search]
+ru = ["неоновая сетка до горизонта", "закат в стиле 80-х", "полосатое солнце", "ретро неон 80-х", "синтвейв"]
+en = ["neon grid horizon", "80s sunset with stripes", "retro neon night drive"]
+
+[[parts]]
+name = "striped sun"
+side = "above"
+ru = "Низкое солнце, разрезанное полосами. Книзу полосы шире."
+en = "A low sun cut by bands. The bands get wider toward the bottom."
+
+[[parts]]
+name = "neon title"
+side = "above"
+ru = "Название как светящаяся трубка: светлая середина, цветной ореол."
+en = "The name like a glowing tube: a pale core with a colored halo."
+
+[[parts]]
+name = "grid floor"
+side = "below"
+ru = "Сетка в перспективе. Линии сходятся в одной точке на горизонте."
+en = "A grid in perspective. The lines meet at one point on the horizon."
+pro = { ru = "К горизонту линии темнеют и тают. Ровная яркость до самого края делает пол плоским.", en = "Lines get dimmer and melt toward the horizon. Even brightness all the way flattens the floor." }
+
+[[options]]
+name = "grid"
+ru = "Самый узнаваемый признак. Годится для фона, заставки, пола под товаром."
+en = "The best-known sign. Good for a background, a title screen or a floor under a product."
+
+[[options]]
+name = "sun"
+ru = "От жёлтого к розовому. Держит центр картинки, поэтому текст ставят выше или ниже."
+en = "From yellow to pink. It holds the center, so text goes above or below it."
+
+[[options]]
+name = "VHS noise"
+ru = "Лёгкие полосы и дрожание видеокассеты. Чуть-чуть."
+en = "Light bands and jitter of a video tape. Just a little."
+
+[[options]]
+name = "best for"
+ru = "Игры, музыка, вечерние события, ретрореклама. Длинный текст на таком фоне читать трудно."
+en = "Games, music, evening events, retro ads. Long text is hard to read on such a background."
+
+[[knobs]]
+id = "grid"
+ru = "Линий сетки"
+en = "Grid lines"
+value = 14
+min = 0
+max = 32
+step = 2
+
+[[knobs]]
+id = "bands"
+ru = "Полос на солнце"
+en = "Sun bands"
+value = 6
+min = 0
+max = 10
+
+[tip]
+ru = "Возьмите два мотива, а не все сразу: например, сетку и солнце. Вместо машины и пальм поставьте свой товар или место."
+en = "Take two motifs, not all of them: say, the grid and the sun. Replace the car and the palms with your own product or place."
+
+[[practice]]
+ru = "Проведите линию горизонта и выберите точку, где сходятся все линии."
+en = "Draw the horizon and choose the point where all the lines meet."
+
+[[practice]]
+ru = "Залейте небо тёмно-синим, не чёрным: неон на нём мягче."
+en = "Fill the sky with dark blue, not black: neon looks softer on it."
+
+[[practice]]
+ru = "Поставьте на горизонт одно солнце и разрежьте его полосами снизу."
+en = "Put one sun on the horizon and cut its lower part with bands."
+
+[[practice]]
+ru = "Добавьте свой предмет тёмным силуэтом с тонким светящимся краем."
+en = "Add your own object as a dark silhouette with a thin glowing edge."
+
+[[practice]]
+ru = "Свечение дайте только сетке и названию. Дату и кнопку наберите без ореола."
+en = "Give glow only to the grid and the title. Set the date and the button without a halo."
+
+[prompt]
+ru = "Сделай первый экран в стиле synthwave: сетка в перспективе из {grid} линий уходит к горизонту и тает, над ней солнце с {bands} полосами, тёмно-синее небо, название неоном через text-shadow. Сетка медленно едет, а при prefers-reduced-motion стоит. Кнопка и мелкий текст без свечения."
+en = "Make a synthwave hero: a perspective grid of {grid} lines runs to the horizon and fades, a sun with {bands} bands above it, a dark blue sky, a neon title with text-shadow. The grid moves slowly and stands still under prefers-reduced-motion. Button and small text without glow."
+
+[image]
+ru = "Ночное море как светящаяся малиновая сетка из {grid} линий в перспективе, на горизонте одно низкое солнце от жёлтого к розовому, разрезанное {bands} полосами, перед ним тёмный силуэт парома с жёлтыми окнами, тёмно-синее небо, лёгкие помехи видеокассеты, сверху пустое место для названия."
+en = "A night sea drawn as a glowing magenta perspective grid of {grid} lines, one low sun from yellow to pink on the horizon cut by {bands} horizontal bands, the dark silhouette of a ferry with yellow windows in front of it, dark indigo sky, light VHS noise, empty space at the top for a title."
+
+[[confused]]
+name = "vaporwave"
+ru = "Ирония про 1990-е: статуи, старые окна, бледные цвета. Synthwave серьёзен, тёмный и ярко светится."
+en = "Irony about the 1990s: statues, old windows, washed-out colors. Synthwave is sincere, dark and glowing."
+
+[[confused]]
+name = "cyberpunk"
+ru = "Тесный грязный город будущего. Здесь пустой простор и чистые линии."
+en = "A cramped dirty city of the future. Here it is open space and clean lines."
+
+[[confused]]
+name = "Memphis"
+ru = "Настоящий дизайн 1980-х: плоские яркие фигуры без неона и сетки."
+en = "Real design of the 1980s: flat bright shapes with no neon and no grid."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="night">
+  <canvas width="600" height="420" role="img" aria-label="Synthwave"></canvas>
+  <p class="neon"><span data-is="neon title">[[Последний паром|Last ferry]]</span></p>
+  <i class="spot a" data-is="striped sun"></i><i class="spot b" data-is="grid floor"></i>
+</div>
+<button type="button" class="btn">[[Поплыли|Set sail]]</button>
+'''
+css = '''
+.night { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; border-radius: 4px; background: #0d0a2b; container-type: inline-size; }
+canvas { display: block; width: 100%; height: auto; }
+.neon { position: absolute; left: 0; right: 0; top: 5%; margin: 0; padding-left: 5%; color: #fff0fb; font-size: clamp(1rem, 7cqi, 1.875rem); font-weight: 700; font-style: italic; line-height: 1.1; text-shadow: 0 0 4px #ff3fb4, 0 0 14px #ff3fb4, 0 0 30px #d3128a; }
+.spot { position: absolute; width: 10%; height: 8%; }
+.a { left: 65%; top: 35%; }
+.b { left: 7%; top: 80%; }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+'''
+js = '''
+const W = 600, H = 420, SEA = 250, X = 330;
+const paint = demo.querySelector("canvas").getContext("2d"), button = demo.querySelector("button");
+let set = { grid: 14, bands: 6 }, sailed = 0, moving = false, last = 0;
+const fade = (y0, y1, ...stops) => { const g = paint.createLinearGradient(0, y0, 0, y1); stops.forEach((c, k) => g.addColorStop(k / (stops.length - 1), c)); return g; };
+const glow = (color, size) => { paint.shadowColor = color; paint.shadowBlur = size; };
+function sun() {
+  glow("#ff3f8e", 50);
+  paint.save();
+  paint.beginPath(); paint.rect(0, 0, W, SEA); paint.clip();
+  paint.fillStyle = fade(70, SEA, "#ffe45c", "#ff9a3d", "#ff2f86");
+  paint.beginPath(); paint.arc(X, 194, 122, 0, 7); paint.fill();
+  glow("#0000", 0);
+  paint.fillStyle = fade(120, SEA, "#2a0f4d", "#4d1458");
+  for (let k = 0; k < set.bands; k++) { const t = (k + 1) / (set.bands + 0.5), tall = 2 + 11 * t; paint.fillRect(X - 130, 118 + (SEA - 118) * t - tall, 260, tall); }
+  paint.restore();
+}
+function floor() {
+  paint.fillStyle = fade(SEA, H, "#3a0f55", "#12093a", "#0a0726"); paint.fillRect(0, SEA, W, H - SEA);
+  if (!set.grid) return;
+  paint.lineWidth = 2; paint.strokeStyle = fade(SEA, H, "#ff3fb422", "#ff3fb4", "#ff7fd0"); glow("#ff3fb4", 10);
+  for (let k = -set.grid * 2; k <= set.grid * 2; k++) { paint.beginPath(); paint.moveTo(X + k * 6, SEA); paint.lineTo(X + (k + 0.5) * 2100 / set.grid, H + 30); paint.stroke(); }
+  const rows = Math.max(3, Math.round(set.grid * 0.7));
+  for (let k = 0; k < rows * 3; k++) {
+    const far = (k + 1 - sailed % 1) / rows, y = SEA + 26 / Math.max(far, 0.05);
+    if (y < H + 4 && y > SEA + 5) { paint.globalAlpha = Math.min(1, (y - SEA) / 45); paint.beginPath(); paint.moveTo(0, y); paint.lineTo(W, y); paint.stroke(); }
+  }
+  paint.globalAlpha = 1;
+  glow("#ff8fd8", 14); paint.strokeStyle = "#ffb3e4"; paint.beginPath(); paint.moveTo(0, SEA); paint.lineTo(W, SEA); paint.stroke();
+  glow("#0000", 0);
+}
+function ferry() {
+  paint.save(); paint.translate(X, SEA + 14 + (moving ? Math.sin(sailed * 1.6) * 2 : 0)); paint.scale(0.8, 0.8);
+  paint.fillStyle = "#0b0720"; paint.strokeStyle = "#46e6ff"; paint.lineWidth = 2; paint.lineJoin = "round"; glow("#46e6ff", 9);
+  for (const path of ["M-150-34H142L166-40 144 4H-134z", "M-122-34V-58H104L112-34z", "M-96-58V-80H62L72-58z", "M-8-80L-4-110H24L30-80z", "M44-80V-98H60L66-80"]) { const shape = new Path2D(path); paint.fill(shape); paint.stroke(shape); }
+  glow("#ffc64d", 8); paint.fillStyle = "#ffd76e";
+  for (let k = 0; k < 13; k++) paint.fillRect(-112 + k * 16, -51, 9, 9);
+  for (let k = 0; k < 8; k++) if (k !== 4) paint.fillRect(-86 + k * 18, -74, 11, 8);
+  paint.restore();
+}
+function draw() {
+  paint.fillStyle = fade(0, SEA, "#0d0a2b", "#22104a", "#5b1660"); paint.fillRect(0, 0, W, SEA);
+  paint.fillStyle = "#cfd6ff";
+  for (let k = 0; k < 46; k++) { const s = k % 7 ? 1.5 : 2.5; paint.fillRect((k * 197) % W, (k * 71) % 150, s, s); }
+  sun(); floor(); ferry();
+  paint.fillStyle = "#05031a30"; for (let y = 0; y < H; y += 4) paint.fillRect(0, y, W, 1.5);
+}
+function tick(now) {
+  if (!moving || !demo.isConnected) return;
+  sailed += Math.max(0, Math.min(now - last, 50)) / 700; last = now;
+  draw(); requestAnimationFrame(tick);
+}
+button.addEventListener("click", () => {
+  if (kit.calm.matches) { sailed += 0.5; draw(); return; }
+  moving = !moving; last = performance.now();
+  kit.say(button, ...(moving ? ["Стоп", "Stop"] : ["Поплыли", "Set sail"]));
+  requestAnimationFrame(tick);
+});
+return (knobs) => { set = knobs; draw(); };
+'''

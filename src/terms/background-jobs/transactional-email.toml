@@ -1,0 +1,164 @@
+term = "Transactional email"
+level = "advanced"
+kind = "standard"
+aliases = ["service email", "triggered email"]
+sources = [
+  "https://support.google.com/mail/answer/81126",
+]
+
+[what]
+ru = "Письмо в ответ на действие человека: чек, подтверждение, сброс пароля. Чтобы дойти, оно должно доказать, что пришло от вас."
+en = "An email sent because of a person’s action: a receipt, a confirmation, a password reset. To arrive, it must prove it comes from you."
+
+[search]
+ru = ["письма с сайта попадают в спам", "отправить чек на почту", "письмо для сброса пароля не приходит", "служебные письма"]
+en = ["emails from my site go to spam", "send a receipt by email", "password reset email not arriving", "SPF DKIM DMARC"]
+
+[[parts]]
+name = "trigger"
+side = "above"
+ru = "Действие, после которого уходит письмо: оплата, регистрация, забытый пароль."
+en = "The action that sends the email: a payment, a sign-up, a forgotten password."
+
+[[parts]]
+name = "domain records"
+side = "above"
+ru = "Записи в настройках домена. По ним почта получателя проверяет, вправе ли отправитель писать от вашего имени."
+en = "Entries in the settings of your domain. The recipient’s mail service uses them to check that the sender may write in your name."
+
+[[parts]]
+name = "inbox"
+side = "below"
+ru = "Письмо дошло, его увидят."
+en = "The email arrived and will be seen."
+
+[[parts]]
+name = "spam"
+side = "below"
+ru = "Письмо не доказало, от кого оно. Некоторые почтовые службы такое и вовсе не примут."
+en = "The email did not prove who sent it. Some mail services refuse it altogether."
+
+[[options]]
+name = "SPF"
+ru = "Список серверов, которым разрешено слать почту от вашего домена."
+en = "The list of servers allowed to send mail for your domain."
+
+[[options]]
+name = "DKIM"
+ru = "Цифровая подпись письма. Видно, что его отправил ваш домен и по пути не подменили."
+en = "A digital signature on the email. It shows that your domain sent it and nobody altered it on the way."
+
+[[options]]
+name = "DMARC"
+ru = "Указание, что делать с письмами, которые не прошли SPF и DKIM: пропустить, в спам или отклонить."
+en = "Instructions for mail that fails SPF and DKIM: let it through, send it to spam or reject it."
+
+[[options]]
+name = "spam complaints"
+ru = "Записей мало, важны и жалобы: Gmail требует держать их долю ниже 0,3%, а советует ниже 0,1%."
+en = "Records are not everything, complaints count too: Gmail requires a rate below 0.3% and advises below 0.1%."
+
+[[knobs]]
+id = "volume"
+ru = "Писем в день"
+en = "Emails a day"
+value = 200
+min = 100
+max = 10000
+step = 100
+
+[tip]
+ru = "Настройте SPF, DKIM и DMARC до запуска. Gmail требует от всех SPF или DKIM, а от 5000 писем в день на Gmail — все три."
+en = "Set up SPF, DKIM and DMARC before launch. Gmail requires SPF or DKIM from everyone and all three from 5,000 emails a day to Gmail."
+
+[[practice]]
+ru = "Выберите почтовый сервис вместо отправки со своего сервера."
+en = "Choose an email service instead of sending from your own server."
+
+[[practice]]
+ru = "Добавьте в настройки домена записи SPF, DKIM и DMARC, которые даст сервис."
+en = "Add the SPF, DKIM and DMARC records the service gives you to the domain settings."
+
+[[practice]]
+ru = "Отправляйте письмо в фоне, через очередь: сбой почты не должен ломать оплату."
+en = "Send the email in the background through a queue: a mail failure must not break the payment."
+
+[[practice]]
+ru = "Держите рекламные рассылки отдельно, чтобы жалобы на них не задели чеки."
+en = "Keep marketing mail separate so that complaints about it do not hurt receipts."
+
+[[practice]]
+ru = "Пошлите пробные письма в разные почтовые службы и проверьте папку «Спам»."
+en = "Send test emails to different mail services and check the spam folder."
+
+[prompt]
+ru = "После оплаты отправляй билет письмом через почтовый сервис. Ставь отправку в очередь, при сбое повторяй, одно письмо не шли дважды. Мы шлём около {volume} писем в день. Напиши, какие записи SPF, DKIM и DMARC добавить в домен, и как проверить, что письма не попадают в спам."
+en = "After payment send the ticket by email through an email service. Put sending in a queue, retry on failure and never send the same email twice. We send about {volume} emails a day. Tell me which SPF, DKIM and DMARC records to add to the domain and how to check that emails do not land in spam."
+
+[[confused]]
+name = "marketing email"
+ru = "Рассылка многим сразу. На неё нужны согласие и заметная отписка."
+en = "One message to many people. It needs consent and a clear way to unsubscribe."
+
+[[confused]]
+name = "push notification"
+ru = "Сообщение на экран телефона или компьютера. Почтовый адрес ему не нужен."
+en = "A message on the screen of a phone or computer. It needs no email address."
+
+[demo]
+html = '''
+<div class="start">
+  <svg viewBox="0 0 64 44" aria-hidden="true"><path fill="#1a2350" d="M2 2h60v40H2z"/><path fill="#ffd23f" d="M46 9a9 9 0 1 0 8 13A11 11 0 0 1 46 9z"/><path fill="#fff" d="M8 14h24v4H8zM8 23h18v4H8z"/><path stroke="#fff" stroke-width="2" stroke-dasharray="3 3" d="M37 4v36"/></svg>
+  <button type="button" class="buy" data-is="trigger">[[Купить билет N7|Buy N7 ticket]]</button>
+</div>
+<div class="gates" role="group" aria-label="DNS" data-is="domain records">
+  <button type="button" aria-pressed="true">SPF</button>
+  <button type="button" aria-pressed="true">DKIM</button>
+  <button type="button" aria-pressed="false">DMARC</button>
+</div>
+<p class="why" role="status">[[Упрощённо: смотрим только на записи|Simplified: only the records count]]</p>
+<div class="boxes">
+  <div class="inbox" data-is="inbox"><b>[[Входящие|Inbox]]</b><span></span></div>
+  <div class="junk" data-is="spam"><b>[[Спам|Spam]]</b><span></span></div>
+</div>
+'''
+css = '''
+.start { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.start svg { flex: none; width: 50px; border: 2px solid #fff; border-radius: 4px; }
+.buy { min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #ffd23f; color: var(--ink); font-weight: 700; }
+.gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.gates button { min-height: 52px; padding: 14px 0 0; border: 2px dashed #fff; border-bottom: 0; border-radius: 28px 28px 0 0; background: none; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.gates [aria-pressed="true"] { border-style: solid; background: #fff; color: var(--ink); }
+.why { display: grid; align-content: center; min-height: 52px; padding: 4px 0; border-top: 3px solid #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; }
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.boxes div { min-height: 72px; padding: 8px 10px; border-radius: 8px; background: #fff; color: var(--ink); line-height: 1.25; }
+.boxes span { display: block; font-size: 0.875rem; }
+.boxes .got { background: #ffd23f; }
+.junk.got { background: #ffcabf; }
+'''
+js = '''
+const gates = demo.querySelector(".gates"), records = [...gates.children], buy = demo.querySelector(".buy"), why = demo.querySelector(".why");
+const boxes = [demo.querySelector(".inbox"), demo.querySelector(".junk")];
+let volume = 200;
+const on = (index) => records[index].ariaPressed === "true";
+function clear() { for (const box of boxes) { box.classList.remove("got"); box.lastChild.replaceChildren(); } }
+function hint() {
+  clear();
+  if (volume >= 5000) kit.say(why, "От 5000 в день на Gmail нужны все три", "From 5,000 a day to Gmail you need all three");
+  else kit.say(why, "Меньше 5000 в день: нужна SPF или DKIM", "Under 5,000 a day: SPF or DKIM is needed");
+}
+for (const record of records) record.addEventListener("click", () => { record.ariaPressed = record.ariaPressed !== "true"; hint(); });
+kit.run(buy, async () => {
+  clear();
+  const signed = on(0) || on(1), fine = volume < 5000 ? signed : on(0) && on(1) && on(2);
+  await kit.send(buy, gates, "билет N7", "ticket N7");
+  const box = boxes[fine ? 0 : 1];
+  await kit.send(gates, box, "билет N7", "ticket N7", fine ? "" : "bad");
+  clear();
+  box.classList.add("got");
+  kit.say(box.lastChild, "Билет N7, 23:40", "Ticket N7, 23:40");
+  kit.say(why, ...(fine ? ["Домен подтвердил: письмо от вас", "The domain confirms it is from you"] : signed ? ["Для 5000 в день записей не хватает", "Not enough records for 5,000 a day"] : ["Непонятно, кто отправил письмо", "No proof of who sent the email"]));
+});
+let begun = false;
+return (knobs) => { volume = knobs.volume; if (begun) hint(); begun = true; };
+'''

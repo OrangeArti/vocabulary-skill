@@ -1,0 +1,142 @@
+term = "Press scale"
+level = "base"
+kind = "heuristic"
+aliases = ["scale on press", "tap scale"]
+sources = [
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://interfaces.rauno.me/",
+  "https://atlassian.design/foundations/motion/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Пока кнопку держат, она чуть меньше обычного размера. Отпустили, и она вернулась. Рука чувствует, что нажатие прошло."
+en = "A button gets slightly smaller while it is held and returns when released. You feel that the press went through."
+
+[search]
+ru = ["кнопка сжимается при нажатии", "кнопка чуть уменьшается под пальцем", "эффект вдавливания кнопки", "кнопка пружинит при клике"]
+en = ["button shrinks when pressed", "button gets smaller under the finger", "tap feedback on a button"]
+
+[[parts]]
+name = "full size"
+side = "above"
+ru = "Обычный размер кнопки, 100%."
+en = "The normal size of the button, 100%."
+
+[[parts]]
+name = "pressed size"
+side = "below"
+ru = "Размер, до которого кнопка сжимается под пальцем."
+en = "The size the button shrinks to under a finger."
+pro = { ru = "Для обычной кнопки хватает 96–97%. До 80% не сжимайте: кнопка будто проваливается.", en = "For a normal button 96–97% is enough. Do not go down to 80%: the button seems to fall away." }
+
+[[options]]
+name = "0.97"
+ru = "Едва заметно, но кнопка уже кажется отзывчивой. Хорошее значение для начала."
+en = "Barely visible, yet the button already feels responsive. A good value to start with."
+
+[[options]]
+name = "0.9"
+ru = "Заметное сжатие. Подходит скорее для маленьких кнопок с иконкой."
+en = "A visible squeeze. Better suited to small icon buttons."
+
+[[options]]
+name = ":active"
+ru = "Состояние в CSS, пока кнопку держат. Срабатывает от мыши, пальца и клавиши Space."
+en = "The CSS state while a button is held. It works for a mouse, a finger and the Space key."
+
+[[options]]
+name = "scale"
+ru = "Меняет только вид. Соседи не сдвигаются, в отличие от `width` и `padding`."
+en = "Changes only the look. Neighbors stay put, unlike with `width` or `padding`."
+
+[[knobs]]
+id = "scale"
+ru = "Сжать до"
+en = "Shrink to"
+unit = "%"
+value = 97
+min = 70
+max = 100
+good = [96, 97]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 120
+min = 0
+max = 600
+step = 10
+good = [50, 150]
+
+[tip]
+ru = "Сжимайте кнопку до 96–97%, а не до 80%, за 50–150 ms. Чем крупнее элемент, тем меньше сжатие."
+en = "Shrink a button to 96–97%, not 80%, in 50–150 ms. The larger the element, the smaller the squeeze."
+
+[[practice]]
+ru = "Добавьте `scale: 0.97` в `:active`, а `transition` поставьте на саму кнопку. Тогда она плавно и сжимается, и возвращается."
+en = "Put `scale: 0.97` in `:active` and the `transition` on the button itself, so it moves smoothly both ways."
+
+[[practice]]
+ru = "Проверьте крупные элементы отдельно: у широкой карточки те же 3% — это много пикселей."
+en = "Check large elements separately: on a wide card the same 3% is a lot of pixels."
+
+[[practice]]
+ru = "Не ждите конца движения: действие выполняйте сразу."
+en = "Do not wait for the motion to end: run the action at once."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` меняйте только цвет."
+en = "Under `prefers-reduced-motion` change only the color."
+
+[prompt]
+ru = "Добавь кнопкам press scale: в :active scale до {scale}%, transition {duration} ms ease-out на самой кнопке. Действие запускай сразу, не дожидаясь анимации. При prefers-reduced-motion меняй только цвет."
+en = "Add press scale to the buttons: scale to {scale}% in :active, with a {duration} ms ease-out transition on the button itself. Run the action at once, without waiting for the animation. Under prefers-reduced-motion change only the color."
+
+[[confused]]
+name = "pressed"
+ru = "Любой вид нажатой кнопки: темнее, ниже, меньше. Press scale — один из способов."
+en = "Any look of a held button: darker, lower, smaller. Press scale is one way to do it."
+
+[[confused]]
+name = "ripple"
+ru = "Круг расходится от точки касания, размер кнопки не меняется."
+en = "A circle spreads from the touch point; the button keeps its size."
+
+[demo]
+html = '''
+<div class="col">
+  <span class="size" data-is="full size"></span>
+  <button type="button" class="key">[[В корзину|Add to cart]]</button>
+  <span class="size small" data-is="pressed size"></span>
+  <button type="button" class="key much">[[80%: слишком|80%: too much]]</button>
+  <p class="note" role="status">[[В корзине: 0|In cart: 0]]</p>
+</div>
+'''
+css = '''
+.col { justify-items: center; max-width: 340px; margin: 0 auto; }
+.size { width: 100%; height: 10px; border: solid var(--on-plate); border-width: 0 2px; background: linear-gradient(var(--on-plate), var(--on-plate)) center / 100% 2px no-repeat; }
+.small { width: calc(var(--scale) * 100%); }
+.key { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; user-select: none; touch-action: manipulation; transition: scale var(--time) ease-out, background var(--time); }
+.key:active { scale: var(--scale); background: #f3dfc9; }
+/* Слева остаётся место для выноски */
+.much { justify-self: end; width: 76%; margin-top: 12px; }
+.note { justify-self: end; }
+.much:active { scale: 0.8; }
+@media (prefers-reduced-motion: reduce) { .key, .key:active { scale: none; transition: none; } }
+'''
+js = '''
+let count = 0;
+for (const button of demo.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    count++;
+    kit.say(demo.querySelector(".note"), "В корзине: " + count, "In cart: " + count);
+  });
+}
+return (knobs) => {
+  demo.style.setProperty("--scale", knobs.scale / 100);
+  demo.style.setProperty("--time", knobs.duration + "ms");
+};
+'''

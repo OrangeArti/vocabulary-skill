@@ -1,0 +1,155 @@
+term = "Gradient text"
+level = "base"
+kind = "trend"
+aliases = ["text gradient", "gradient heading"]
+sources = [
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/gradients/gradient-text-fill",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip",
+  "https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c",
+]
+
+[what]
+ru = "Буквы залиты плавным переходом цветов. Красиво в крупном заголовке, в мелком тексте мешает читать."
+en = "Letters filled with a smooth blend of colors. Lovely in a large heading, hard to read in small text."
+
+[search]
+ru = ["буквы с переливом", "градиент в тексте", "разноцветный заголовок", "залить текст двумя цветами", "разноцветный текст"]
+en = ["text with color fade", "two color heading", "gradient fill letters"]
+
+[[parts]]
+name = "blend"
+side = "above"
+ru = "Переход цвета внутри букв. Фон вокруг остаётся ровным."
+en = "The color change inside the letters. The background around them stays plain."
+pro = { ru = "Обрежьте градиент по самому слову, а не по всей строке: иначе в буквы попадёт только его начало.", en = "Clip the gradient to the word, not the full row, or the letters will show only its first part." }
+
+[[parts]]
+name = "contrast"
+side = "below"
+ru = "Контраст самого бледного места перехода. По нему и судят, читается ли слово."
+en = "Contrast at the palest point of the blend. That point decides whether the word is readable."
+
+[[options]]
+name = "neighbors"
+ru = "Соседние тона: оранжевый и малиновый, синий и бирюзовый. Середина остаётся чистой."
+en = "Neighboring hues: orange and crimson, blue and teal. The middle stays clean."
+
+[[options]]
+name = "opposites"
+ru = "Противоположные тона, например красный и зелёный. В обычном градиенте середина сереет."
+en = "Opposite hues such as red and green. In an ordinary gradient the middle turns gray."
+
+[[options]]
+name = "purple to blue"
+ru = "Сочетание, которое модели ставят по умолчанию. Берите, только если это цвета вашей марки."
+en = "The pair models pick by default. Use it only if those are your brand colors."
+
+[[options]]
+name = "minimum"
+ru = "Контраст 3:1 для букв от 24 px или жирных примерно от 19 px. Мельче — 4.5:1."
+en = "Contrast of 3:1 for letters from 24 px, or bold from about 19 px. Smaller text needs 4.5:1."
+
+[[knobs]]
+id = "size"
+ru = "Размер букв"
+en = "Letter size"
+unit = "px"
+value = 44
+min = 12
+max = 56
+
+[[knobs]]
+id = "angle"
+ru = "Угол перехода"
+en = "Blend angle"
+unit = "deg"
+value = 100
+min = 0
+max = 180
+step = 5
+
+[tip]
+ru = "Залейте одно крупное слово двумя соседними цветами марки. Контраст меряйте в самом светлом месте: от 3:1."
+en = "Fill one large word with two neighboring brand colors. Measure contrast at the lightest point: 3:1 or more."
+
+[[practice]]
+ru = "Возьмите цвет из самого предмета и второй рядом с ним на цветовом круге."
+en = "Take one color from the subject itself and a second one next to it on the color wheel."
+
+[[practice]]
+ru = "Залейте только главное слово, остальной заголовок оставьте одноцветным."
+en = "Fill only the key word and leave the rest of the heading in one color."
+
+[[practice]]
+ru = "Проверьте контраст обоих концов и середины с фоном."
+en = "Check both ends and the middle against the background."
+
+[[practice]]
+ru = "Задайте обычный `color` как запасной: он сработает там, где обрезка по тексту недоступна."
+en = "Set a normal `color` as a fallback for places where clipping to text is unavailable."
+
+[prompt]
+ru = "Залей ключевое слово заголовка градиентом из двух соседних цветов нашей палитры под углом {angle}deg через background-clip: text, размер {size} px, начертание 800. Самая светлая точка должна иметь контраст с фоном не ниже 3:1, для букв мельче 24 px не ниже 4.5:1. Добавь запасной color. Не бери фиолетово-синий по умолчанию и не заливай остальной текст."
+en = "Fill the key word of the heading with a gradient of two neighboring colors from our palette at {angle}deg using background-clip: text, size {size} px, weight 800. The lightest point must have at least 3:1 contrast with the background, or 4.5:1 for letters under 24 px. Add a fallback color. Do not default to purple and blue, and do not fill the rest of the text."
+
+[[confused]]
+name = "gradient"
+ru = "Переход цвета на фоне или кнопке. Здесь он виден только внутри букв."
+en = "A color blend on a background or a button. Here it shows only inside the letters."
+
+[[confused]]
+name = "knockout text"
+ru = "Сквозь буквы видна картинка или узор, а не просто переход цвета."
+en = "A picture or pattern shows through the letters, not just a color blend."
+
+[demo]
+html = '''
+<div class="sheet">
+  <p class="word"><span data-is="blend">[[Мандарины|Tangerines]]</span></p>
+  <p class="over">[[Ярмарка у вокзала|Fair by the station]]</p>
+  <p class="sum" role="status" data-is="contrast"></p>
+</div>
+<div class="picks">
+  <label>[[Начало|Start]] <input type="color" value="#c2410c"></label>
+  <label>[[Конец|End]] <input type="color" value="#be0f4a"></label>
+  <button type="button" value="#7c3aed #3b82f6">[[Как у всех|The default]]</button>
+  <button type="button" value="#f97316 #facc15">[[Лимон|Lemon]]</button>
+  <button type="button" value="#0f766e #4d7c0f">[[Лайм|Lime]]</button>
+  <button type="button" value="#c2410c #be0f4a">[[Мандарин|Tangerine]]</button>
+</div>
+'''
+css = '''
+--from: #c2410c; --to: #be0f4a;
+.sheet { display: grid; align-content: center; min-height: 128px; padding: 14px; border-radius: 12px; background: #fff; color: var(--ink); }
+.over { font-size: 0.9375rem; font-weight: 600; }
+.word { display: grid; align-items: center; min-height: 60px; line-height: 1.2; }
+.word span span { padding-bottom: 0.08em; }
+.word > span { width: fit-content; color: var(--from); font-size: min(var(--size), 15.5cqi); font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(var(--angle), var(--from), var(--to)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.sum { margin-top: 10px; padding: 2px 8px; text-align: center; border-radius: 6px; background: #d9f2e1; color: #0c4a26; font-size: 0.875rem; font-weight: 600; }
+.sum.bad { background: #ffdcd6; color: #8a1206; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 12px; }
+.picks label { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.picks input { width: 44px; height: 36px; padding: 2px; border: 2px solid #fff; border-radius: 8px; background: none; }
+.picks button { min-height: 36px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+container-type: inline-size;
+'''
+js = '''
+const inputs = [...demo.querySelectorAll("input")], sum = demo.querySelector(".sum");
+let size = 44;
+const rgb = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const light = (color) => { const [r, g, b] = color.map((c) => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+function draw() {
+  const [from, to] = inputs.map((input) => rgb(input.value));
+  demo.style.setProperty("--from", inputs[0].value);
+  demo.style.setProperty("--to", inputs[1].value);
+  let lowest = 21;
+  for (let step = 0; step <= 10; step++) lowest = Math.min(lowest, 1.05 / (light(from.map((c, i) => c + (to[i] - c) * step / 10)) + 0.05));
+  const need = size * 0.75 >= 14 ? 3 : 4.5, value = (Math.floor(lowest * 10) / 10).toFixed(1), fine = lowest >= need;
+  sum.classList.toggle("bad", !fine);
+  kit.say(sum, value + ":1, " + (fine ? "хватает" : "мало") + ", нужно " + need + ":1", value + ":1, " + (fine ? "enough" : "too low") + ", needs " + need + ":1");
+}
+for (const input of inputs) input.addEventListener("input", draw);
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => { button.value.split(" ").forEach((color, i) => { inputs[i].value = color; }); draw(); });
+return (knobs) => { size = knobs.size; demo.style.setProperty("--size", size + "px"); demo.style.setProperty("--angle", knobs.angle + "deg"); draw(); };
+'''

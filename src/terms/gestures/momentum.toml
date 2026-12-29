@@ -1,0 +1,230 @@
+term = "Momentum"
+level = "advanced"
+kind = "heuristic"
+aliases = ["inertia", "kinetic scrolling", "momentum scrolling"]
+sources = [
+  "https://developer.apple.com/videos/play/wwdc2018/803/",
+  "https://motion.dev/docs/react-transitions",
+  "https://motion.dev/docs/react-drag",
+]
+
+[what]
+ru = "Палец уже отпустил, а лента ещё едет: сначала с той же скоростью, потом всё медленнее, пока не остановится."
+en = "The finger has let go but the strip keeps going: first at the same speed, then slower and slower until it stops."
+
+[search]
+ru = ["лента катится после броска", "инерция прокрутки", "движение затухает само", "продолжает ехать после свайпа"]
+en = ["keeps moving after swipe", "inertia scrolling", "flick and it slows down"]
+
+[[parts]]
+name = "content"
+side = "above"
+ru = "Лента, которую бросают."
+en = "The strip you throw."
+pro = { ru = "Пусть её можно поймать на лету: нажатие сразу останавливает движение.", en = "Let people catch it in flight: a press stops the motion at once." }
+
+[[parts]]
+name = "drag"
+side = "below"
+ru = "Путь, пока палец на экране."
+en = "The distance covered while the finger is down."
+
+[[parts]]
+name = "glide"
+side = "below"
+ru = "Путь после отпускания. Засечки стоят через равное время: чем они ближе, тем медленнее лента."
+en = "The distance after release. Marks are set at equal time steps: the closer they are, the slower the strip."
+
+[[options]]
+name = "velocity"
+ru = "Скорость пальца в момент отпускания. Чем резче бросок, тем дальше уедет."
+en = "The finger speed at release. The sharper the throw, the longer the glide."
+
+[[options]]
+name = "timeConstant"
+ru = "Как долго гаснет скорость. В библиотеке Motion по умолчанию `700` ms."
+en = "How long the speed takes to fade. The Motion library defaults to `700` ms."
+
+[[options]]
+name = "projection"
+ru = "Точку остановки считают заранее и подменяют ближайшей удобной: например, краем карточки."
+en = "Work out the stopping point in advance and swap it for the nearest useful one, such as the edge of a card."
+
+[[options]]
+name = "native scroll"
+ru = "У обычной прокрутки на телефоне инерция уже есть. Своя нужна, только когда вы двигаете элемент сами."
+en = "Normal scrolling on a phone already has it. Write your own only when you move the element yourself."
+
+[[knobs]]
+id = "time"
+ru = "Время затухания"
+en = "Time constant"
+unit = "ms"
+value = 350
+min = 0
+max = 1000
+step = 50
+
+[tip]
+ru = "Начинайте скольжение ровно с той скоростью, с какой палец отпустил. Если она прыгнет, бросок ощущается сломанным."
+en = "Start the glide at exactly the speed the finger had on release. If the speed jumps, the throw feels broken."
+
+[[practice]]
+ru = "Сначала проверьте, не хватит ли обычной прокрутки: в ней инерция готова."
+en = "First check whether normal scrolling will do: its momentum is built in."
+
+[[practice]]
+ru = "Измеряйте скорость по последним мгновениям жеста, а не по всему пути. Часто берут около 100 ms."
+en = "Measure speed over the last moments of the gesture, not the whole path. People often use about 100 ms."
+
+[[practice]]
+ru = "Гасите скорость плавно, по экспоненте, без резкой остановки в конце."
+en = "Let the speed fade smoothly and exponentially, without a sudden stop at the end."
+
+[[practice]]
+ru = "Останавливайте движение, как только человек снова коснулся экрана."
+en = "Stop the motion the moment the person touches the screen again."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставляйте содержимое там, где его отпустили."
+en = "Under `prefers-reduced-motion` leave the content where it was released."
+
+[prompt]
+ru = "Добавь ленте momentum: после отпускания она продолжает движение со скоростью пальца и затухает по экспоненте, time constant {time} ms. Скорость считай по последним 100 ms жеста. Касание останавливает ленту. У краёв не выезжай за границы. При prefers-reduced-motion без инерции."
+en = "Add momentum to the strip: after release it keeps the finger speed and slows down exponentially, time constant {time} ms. Measure speed over the last 100 ms of the gesture. A touch stops it. Do not run past the ends. No inertia under prefers-reduced-motion."
+
+[[confused]]
+name = "easing"
+ru = "Кривая, заданная заранее. У momentum путь зависит от того, как бросили."
+en = "A curve fixed in advance. With momentum the distance depends on how you threw it."
+
+[[confused]]
+name = "rubber banding"
+ru = "Сопротивление у края. Momentum довозит до края, rubber banding там удерживает."
+en = "Resistance at the edge. Momentum carries you to the edge, rubber banding holds you there."
+
+[[confused]]
+name = "scroll snap"
+ru = "Останавливает прокрутку на нужном месте. Momentum сам не знает, где остановиться красиво."
+en = "Stops scrolling at a chosen place. Momentum alone does not know where a good stop is."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="window" data-is="content"><div class="strip"></div></div>
+  <div class="row"><span>[[Бросьте ленту|Throw the strip]]</span><button type="button" class="btn ghost">[[Бросок|Throw]]</button></div>
+  <div class="path">
+    <span class="drag" data-is="drag"></span>
+    <span class="glide" data-is="glide"></span>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.window { padding: 10px 0; border-radius: 12px; overflow: hidden; background: #fff; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.window:active { cursor: grabbing; }
+.strip { display: flex; gap: 8px; width: max-content; padding: 0 10px; }
+.strip span { display: grid; place-items: center; width: 64px; height: 72px; border-radius: 8px; color: var(--ink); font-weight: 700; }
+.row { justify-content: space-between; font-weight: 600; }
+.path { display: grid; gap: 4px; margin-top: 4px; }
+.path span { height: 16px; border-radius: 4px; }
+.drag { background: #fff; }
+.glide { position: relative; background: rgb(255 255 255 / 0.25); }
+.glide i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -3px; background: var(--point); }
+.note { order: -1; }
+.row { order: -2; }
+.window { order: -3; }
+'''
+js = '''
+const view = demo.querySelector(".window");
+const strip = demo.querySelector(".strip");
+const path = demo.querySelector(".path");
+const glide = demo.querySelector(".glide");
+const note = demo.querySelector(".note");
+let set, x = 0, held = null, turn = 0, trail = [];
+
+for (let number = 1; number <= 24; number++) {
+  const cover = document.createElement("span");
+  cover.textContent = number;
+  cover.style.background = "hsl(" + number * 47 + " 70% 82%)";
+  strip.append(cover);
+}
+const move = (to) => {
+  x = Math.max(view.clientWidth - strip.offsetWidth, Math.min(0, to));
+  strip.style.translate = x + "px";
+};
+const measure = (dragged, slid) => {
+  path.style.gridTemplateColumns = "minmax(52px, " + Math.max(1, dragged) + "fr) minmax(56px, " + Math.max(1, slid) + "fr)";
+  // Где лента была бы через равные промежутки времени
+  glide.replaceChildren(...(slid ? [1, 2, 3, 4, 5, 6, 7] : []).map((tick) => {
+    const mark = document.createElement("i");
+    mark.style.left = (1 - Math.exp(-tick * 0.5)) * 100 + "%";
+    return mark;
+  }));
+  kit.say(note, "Палец " + dragged + " px, дальше сама " + slid + " px", "Finger " + dragged + " px, then " + slid + " px alone");
+};
+const stop = () => ++turn;
+// speed в px/ms. Путь = скорость × time constant, поэтому в момент отпускания лента не дёргается
+const release = (dragged, speed) => {
+  const mine = stop();
+  const from = x;
+  const length = kit.calm.matches ? 0 : speed * set.time;
+  move(from + length);
+  measure(Math.round(Math.abs(dragged)), Math.round(Math.abs(x - from)));
+  move(from);
+  if (Math.abs(length) < 1) return;
+  const begin = performance.now();
+  const step = (now) => {
+    if (mine !== turn) return;
+    const left = Math.exp(-Math.max(0, now - begin) / set.time);
+    move(from + length * (1 - left));
+    if (Math.abs(length * left) > 0.5) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+view.addEventListener("pointerdown", (event) => {
+  if (event.button) return;
+  stop();
+  view.setPointerCapture(event.pointerId);
+  held = { from: event.clientX - x, start: event.clientX };
+  trail = [[event.timeStamp, event.clientX]];
+});
+view.addEventListener("pointermove", (event) => {
+  if (!held) return;
+  move(event.clientX - held.from);
+  trail.push([event.timeStamp, event.clientX]);
+});
+view.addEventListener("pointerup", (event) => {
+  if (!held) return;
+  const recent = trail.filter(([time]) => event.timeStamp - time < 100);
+  const speed = recent.length > 1 ? (event.clientX - recent[0][1]) / Math.max(1, event.timeStamp - recent[0][0]) : 0;
+  const dragged = event.clientX - held.start;
+  held = null;
+  release(dragged, speed);
+});
+view.addEventListener("pointercancel", () => { held = null; });
+
+demo.querySelector("button").addEventListener("click", () => {
+  const mine = stop();
+  const speed = 0.6;
+  // Впереди мало места: бросаем обратно
+  const side = x - 60 - speed * set.time < view.clientWidth - strip.offsetWidth ? 1 : -1;
+  if (kit.calm.matches) return measure(60, 0);
+  const from = x;
+  const begin = performance.now();
+  const step = (now) => {
+    if (mine !== turn) return;
+    const gone = Math.min(60, Math.max(0, now - begin) * speed);
+    move(from + side * gone);
+    if (gone < 60) requestAnimationFrame(step);
+    else release(60, side * speed);
+  };
+  requestAnimationFrame(step);
+});
+return (knobs) => {
+  stop();
+  set = knobs;
+  measure(60, kit.calm.matches ? 0 : Math.round(0.6 * set.time));
+};
+'''

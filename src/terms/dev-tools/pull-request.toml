@@ -1,0 +1,184 @@
+term = "Pull request"
+level = "base"
+kind = "standard"
+aliases = ["PR", "merge request"]
+sources = [
+  "https://docs.github.com/en/pull-requests/reference/pull-requests",
+  "https://google.github.io/eng-practices/review/developer/small-cls.html",
+]
+
+[what]
+ru = "Предложение внести правки в проект. До слияния видно, что изменилось, можно обсудить это и дождаться проверок."
+en = "A proposal to add changes to a project. Before merging you can see what changed, discuss it and wait for the checks."
+
+[search]
+ru = ["показать правки до слияния", "проверка кода перед публикацией", "пул-реквест", "посмотреть, что изменил агент"]
+en = ["review code before it goes live", "see what the agent changed", "propose changes to a project", "code review"]
+
+[[parts]]
+name = "state"
+side = "above"
+ru = "Стадия: черновик, открыт, влит или закрыт."
+en = "The stage: draft, open, merged or closed."
+
+[[parts]]
+name = "diff"
+side = "above"
+ru = "Разница со старой версией. Красные строки с минусом убрали, зелёные с плюсом добавили."
+en = "The difference from the old version. Red lines with a minus were removed, green lines with a plus were added."
+pro = { ru = "Не читаете код? Смотрите, какие файлы затронуты. Лишний файл — повод спросить, зачем он здесь.", en = "Cannot read code? Look at which files were touched. An unexpected file is a reason to ask why it is there." }
+
+[[parts]]
+name = "comment"
+side = "below"
+ru = "Вопрос или замечание прямо у строки. На него отвечают словами или новой правкой."
+en = "A question or remark right next to a line. It is answered with words or with another change."
+
+[[parts]]
+name = "checks"
+side = "below"
+ru = "Автоматические проверки: тесты, сборка, стиль кода."
+en = "Automatic checks: tests, the build, code style."
+
+[[options]]
+name = "draft"
+ru = "Черновик: показать работу можно, влить нельзя."
+en = "Work in progress: it can be shown but not merged."
+
+[[options]]
+name = "review"
+ru = "Отзыв другого человека: одобрить, спросить или попросить исправить."
+en = "Another person’s verdict: approve, ask or request changes."
+
+[[options]]
+name = "merge"
+ru = "Слияние: правки попадают в главную ветку."
+en = "The changes go into the main branch."
+
+[[options]]
+name = "description"
+ru = "Что изменилось, зачем и как это проверить. Без описания проверяющий гадает."
+en = "What changed, why and how to check it. Without it the reviewer has to guess."
+
+[[knobs]]
+id = "lines"
+ru = "Строк в правке"
+en = "Lines changed"
+value = 100
+min = 20
+max = 1000
+step = 20
+good = [20, 100]
+
+[tip]
+ru = "Один pull request — одно дело. Около 100 строк проверить посильно, 1000 обычно слишком много: просите агента разбить."
+en = "One pull request, one topic. About 100 lines is reasonable to review, 1000 is usually too large: ask the agent to split it."
+
+[[practice]]
+ru = "Попросите агента работать в отдельной ветке и открыть pull request, а не менять main."
+en = "Ask the agent to work in a separate branch and open a pull request instead of changing main."
+
+[[practice]]
+ru = "Прочтите описание: что изменилось, зачем, как проверить."
+en = "Read the description: what changed, why, how to check it."
+
+[[practice]]
+ru = "Просмотрите список файлов: нет ли среди них посторонних."
+en = "Go through the list of files and look for ones that do not belong."
+
+[[practice]]
+ru = "Дождитесь зелёных проверок и ответов на все вопросы."
+en = "Wait for green checks and an answer to every question."
+
+[[practice]]
+ru = "Попробуйте результат сами, потом вливайте."
+en = "Try the result yourself, then merge."
+
+[prompt]
+ru = "Сделай это в отдельной ветке и открой pull request об одном деле, не больше {lines} строк. Если выходит больше, раздели на несколько. В описании напиши, что изменилось, зачем и как проверить, приложи снимок экрана. Не вливай сам."
+en = "Do this in a separate branch and open a pull request about one thing, at most {lines} lines. If it grows larger, split it. In the description say what changed, why and how to check it, and attach a screenshot. Do not merge it yourself."
+
+[[confused]]
+name = "commit"
+ru = "Один сохранённый шаг. В pull request их обычно несколько."
+en = "One saved step. A pull request usually holds several."
+
+[[confused]]
+name = "branch"
+ru = "Отдельная линия работы. Pull request просит влить её в главную."
+en = "A separate line of work. A pull request asks to merge it into the main one."
+
+[[confused]]
+name = "release"
+ru = "Выпуск для пользователей. Влитый pull request ещё не всегда выпущен."
+en = "Shipping to users. A merged pull request is not always released yet."
+
+[demo]
+html = '''
+<div class="request">
+  <div class="title"><b>[[Летний рейс парома|Summer ferry times]]</b><span class="state" data-is="state"></span></div>
+  <div class="diff" data-is="diff">
+    <div class="code"><del>− 08:40 [[Маяк|Beacon]]</del><ins>+ 09:10 [[Маяк|Beacon]]</ins><ins class="extra" hidden>+ 11:00 [[сб, вс|Sat, Sun]]</ins><span class="load"></span></div>
+    <canvas width="44" height="96" aria-hidden="true"></canvas>
+  </div>
+  <div class="talk" data-is="comment"><b class="face" aria-hidden="true">[[В|V]]</b><p>[[А в субботу?|And on Saturday?]]</p><button type="button" class="fix">[[Исправить|Fix]]</button></div>
+  <div class="foot"><span class="checks" data-is="checks" role="status"></span><button type="button" class="merge">Merge</button></div>
+</div>
+'''
+css = '''
+.request { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border-radius: 12px; background: #fff; color: #17212b; }
+.title { display: flex; justify-content: space-between; align-items: center; gap: 12px; line-height: 1.2; }
+.state { flex: none; padding: 4px 10px; border-radius: 99px; background: #17693a; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.merged .state { background: #6b3fa8; }
+.diff { display: flex; gap: 8px; min-height: 96px; }
+.code { flex: 1; display: grid; align-content: start; min-width: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875rem; }
+.code del, .code ins { padding: 2px 6px; text-decoration: none; white-space: nowrap; overflow: hidden; }
+.code del { background: #ffdcd7; color: #7c1408; }
+.code ins { background: #d3f3dc; color: #0c4a24; }
+.load { padding: 6px 0 0; font-family: system-ui, sans-serif; font-weight: 600; line-height: 1.25; }
+canvas { flex: none; width: 44px; height: 96px; border: 1px solid #6d7885; border-radius: 4px; }
+.talk { display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid #6d7885; border-radius: 8px; font-size: 0.875rem; }
+.talk p { flex: 1; min-width: 0; line-height: 1.2; }
+.talk .fix { padding: 0 6px; font-size: 0.875rem; }
+.face { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #0d5c75; color: #fff; line-height: 28px; text-align: center; }
+.fix, .merge { min-height: 36px; padding: 0 10px; border: 2px solid #17212b; border-radius: 8px; background: #fff; color: #17212b; font-weight: 600; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.875rem; }
+.checks { font-weight: 600; line-height: 1.25; }
+.merge { background: #17693a; border-color: #17693a; color: #fff; }
+.merged .merge { background: #6b3fa8; border-color: #6b3fa8; }
+'''
+js = '''
+const box = demo.querySelector(".request"), state = demo.querySelector(".state"), checks = demo.querySelector(".checks"), fix = demo.querySelector(".fix"), merge = demo.querySelector(".merge");
+const paper = demo.querySelector("canvas").getContext("2d");
+let fixed = false, merged = false;
+function draw() {
+  box.classList.toggle("merged", merged);
+  demo.querySelector(".extra").hidden = !fixed;
+  kit.say(state, ...(merged ? ["Влит", "Merged"] : ["Открыт", "Open"]));
+  kit.say(fix, ...(fixed ? ["Вернуть", "Undo"] : ["Исправить", "Fix"]));
+  kit.say(demo.querySelector(".talk p"), ...(fixed ? ["Теперь понятно!", "Clear now!"] : ["А в субботу?", "And on Saturday?"]));
+}
+kit.say(checks, "✓ Тесты: 3/3", "✓ Tests: 3/3");
+draw();
+fix.addEventListener("click", () => {
+  fixed = !fixed;
+  merged = false;
+  draw();
+  kit.say(checks, "✓ Тесты: 3/3", "✓ Tests: 3/3");
+});
+merge.addEventListener("click", () => {
+  if (!fixed) return kit.say(checks, "Сначала ответ", "Answer first");
+  merged = true;
+  draw();
+  kit.say(checks, "✓ Уже в main", "✓ Now in main");
+});
+return ({ lines }) => {
+  const rows = lines / 5, step = 96 / Math.max(rows, 16);
+  paper.clearRect(0, 0, 44, 96);
+  for (let row = 0; row < rows; row++) {
+    paper.fillStyle = row * 7 % 5 < 2 ? "#c23b2a" : "#1f8a4c";
+    paper.fillRect(4, row * step + 1, 12 + (row * row * 7 + row * 3) % 23, Math.max(step * 0.6, 0.3));
+  }
+  kit.say(demo.querySelector(".load"), ...(lines <= 100 ? ["Проверить легко", "Easy to review"] : lines < 500 ? ["Нужно больше времени", "Takes more time"] : ["Много: ошибку легко пропустить", "A lot: easy to miss a bug"]));
+};
+'''

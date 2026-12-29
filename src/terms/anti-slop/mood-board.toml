@@ -1,0 +1,192 @@
+term = "Mood board"
+level = "base"
+kind = "heuristic"
+aliases = ["moodboard", "reference board", "inspiration board"]
+sources = [
+  "https://www.nngroup.com/articles/mood-boards/",
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+]
+
+[what]
+ru = "Коллаж из картинок, цветов, шрифтов и фактур. Он показывает, что значит «тихо» или «ярко», пока ничего ещё не нарисовано."
+en = "A collage of images, colors, type and textures. It shows what “quiet” or “loud” means before anything is designed."
+
+[search]
+ru = ["мудборд", "доска настроения", "коллаж референсов", "как показать нейросети стиль", "подборка картинок для дизайна"]
+en = ["collage of references", "show AI the style I want", "inspiration collage", "visual direction board"]
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка: сюжет, свет, кадр."
+en = "A picture: subject, light, framing."
+
+[[parts]]
+name = "palette"
+side = "above"
+ru = "Цвета, которые повторяются в подборке."
+en = "The colors that keep coming back in the references."
+
+[[parts]]
+name = "type"
+side = "above"
+ru = "Образец шрифта: тонкий, грубый, старинный."
+en = "A type sample: fine, rough, old-fashioned."
+
+[[parts]]
+name = "texture"
+side = "above"
+ru = "Поверхность: бумага, ткань, печатный растр."
+en = "A surface: paper, cloth, printed dots."
+
+[[options]]
+name = "note"
+ru = "Подпись к каждой картинке, что из неё взять: цвет, ритм или кадр. Без неё возьмут не то."
+en = "A line on each picture saying what to take: the color, the rhythm or the crop. Without it people take the wrong thing."
+
+[[options]]
+name = "tone words"
+ru = "4–5 слов о настроении. NN/g советует начинать с них."
+en = "4–5 words for the mood. NN/g suggests starting here."
+
+[[options]]
+name = "several boards"
+ru = "По доске на каждое направление, чтобы было что сравнить."
+en = "One board per direction, so there is something to compare."
+
+[[options]]
+name = "screenshots"
+ru = "Чужие экраны можно, но немного: они тянут обсуждать функции, а не вид."
+en = "Other products' screens are fine, but few: they pull the talk to features instead of looks."
+
+[tip]
+ru = "Одна доска — одно настроение. Нравятся два, сделайте две доски. К каждой картинке подпишите, что из неё взять."
+en = "One board, one mood. If you like two, make two boards. Next to each picture write what to take from it."
+
+[[practice]]
+ru = "Назовите настроение 4–5 словами и допишите, чего в нём точно нет."
+en = "Name the mood in 4–5 words, and add what it is definitely not."
+
+[[practice]]
+ru = "Соберите картинки не только из своей отрасли: афиши, упаковку, ткани, места."
+en = "Collect pictures from outside your field too: posters, packaging, fabrics, places."
+
+[[practice]]
+ru = "Уберите всё, что спорит с остальным."
+en = "Remove whatever argues with the rest."
+
+[[practice]]
+ru = "Подпишите, что взять из каждой: цвет, кадр, шрифт, фактуру."
+en = "Write what to take from each: color, crop, type, texture."
+
+[[practice]]
+ru = "Отдайте доску агенту вместе с этими подписями и попросите пересказать направление словами до начала работы."
+en = "Give the agent the board with these notes and ask it to describe the direction in words before it starts."
+
+[prompt]
+ru = "Прикладываю мудборд для сайта вечернего парома: туман, серо-синие цвета, тонкий шрифт с засечками, зерно бумаги. Возьми с первой картинки кадр, со второй цвета, с третьей шрифт. Сначала перескажи направление словами и предложи палитру, шрифты и отступы. Состав и тексты чужих сайтов не копируй."
+en = "Attached is a mood board for an evening ferry site: fog, gray-blue, a fine serif, paper grain. Take the framing from the first picture, the colors from the second, the type from the third. First describe the direction in words and propose a palette, fonts and spacing. Do not copy the structure or text of other sites."
+
+[image]
+ru = "Мудборд на светлом столе, вид сверху: снимок парома в тумане, четыре образца краски от белёсого до тёмно-синего, карточка с тонкими буквами с засечками, лоскут серого льна, лист зернистой бумаги. Мягкий свет из окна слева, предметы лежат с воздухом, одна спокойная гамма."
+en = "A mood board on a pale table seen from above: a photo of a ferry in fog, four paint chips from off-white to deep blue, a card with fine serif letters, a scrap of gray linen, a sheet of grainy paper. Soft window light from the left, air between the objects, one calm range of color."
+
+[[confused]]
+name = "style guide"
+ru = "Готовые правила после того, как решение принято. Мудборд помогает его принять."
+en = "Finished rules after the decision. A mood board helps to make it."
+
+[[confused]]
+name = "design brief"
+ru = "Там слова: для кого, зачем, какие рамки. Здесь — как это выглядит."
+en = "That is words: for whom, why, within which limits. This is what it looks like."
+
+[[confused]]
+name = "copying"
+ru = "Взять один сайт и повторить. На доске много источников, и из каждого берут одно."
+en = "Taking one site and repeating it. A board has many sources and takes one thing from each."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="cork" role="group" aria-label="Mood board">
+  <button type="button" data-is="image"></button><button type="button" data-is="palette"></button><button type="button" data-is="type"></button><button type="button" data-is="texture"></button>
+  <button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>
+</div>
+<div class="result">
+  <div class="poster" aria-hidden="true">
+    <svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMax slice"></svg><i class="skin"></i>
+    <p class="name">[[Последний паром|The last ferry]]</p><p class="time">22:40</p>
+  </div>
+  <div class="read"><p class="unity" role="status"></p><p class="words"></p></div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.cork { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; padding: 14px 10px; border-radius: 4px; background: #d9c3a0; }
+.cork button { position: relative; height: clamp(54px, 15cqi, 92px); padding: 0; border: 3px solid #fff; border-radius: 1px; background: #fff; box-shadow: 0 2px 4px rgb(60 40 10 / 0.35); }
+.cork button:nth-child(odd) { rotate: -2deg; }
+.cork button:nth-child(3n + 2) { rotate: 2.500deg; }
+.cork [aria-pressed="true"] { outline: 3px solid #14213d; }
+.cork [aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; top: -9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9d8f, #c1121f 55%); box-shadow: 1px 3px 2px rgb(0 0 0 / 0.35); }
+.cork button:focus-visible { outline: 3px solid #1d3fbb; outline-offset: 3px; }
+.cork svg, .cork i { display: block; width: 100%; height: 100%; }
+.cork .letters { display: grid; place-items: center; height: 100%; color: #14213d; font-size: 1.500rem; line-height: 1; }
+.serif { font-family: Didot, "Bodoni 72", Georgia, serif; font-weight: 400; }
+.fat { font-family: Impact, "Arial Black", sans-serif; font-weight: 900; }
+.result { display: grid; grid-template-columns: minmax(118px, 45%) 1fr; gap: 14px; margin-top: 12px; }
+.poster { position: relative; overflow: hidden; height: 158px; padding: 10px; background: var(--c1); color: var(--c4); }
+.poster svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; }
+.poster p { position: relative; line-height: 1.050; }
+.name { font-size: 1.125rem; }
+.time { margin-top: 2px; font-size: 1.375rem; }
+.poster.fat .name { text-transform: uppercase; }
+.skin { position: absolute; inset: 0; }
+.grain { background: repeating-linear-gradient(8deg, rgb(20 33 61 / 0.1) 0 1px, transparent 1px 4px), repeating-linear-gradient(97deg, rgb(20 33 61 / 0.09) 0 1px, transparent 1px 5px); }
+.halftone { background: radial-gradient(circle, rgb(120 10 30 / 0.28) 1.300px, transparent 1.700px) 0 0 / 6px 6px; }
+.cork .grain { background-color: #e6e8e4; }
+.cork .halftone { background-color: #ffe08a; }
+.read { display: grid; align-content: start; gap: 8px; }
+.unity { font-size: 1.0625rem; font-weight: 700; line-height: 1.200; }
+.words { font-size: 0.9375rem; line-height: 1.350; }
+'''
+js = '''
+const FERRY = '<path d="M34 66h52l-6 10H42z" fill="var(--c4)"/><path d="M42 58h34v8H42z" fill="#fff"/><path d="M46 60h4v3h-4zM54 60h4v3h-4zM62 60h4v3h-4zM70 60h3v3h-3z" fill="var(--c4)"/><path d="M58 48h8v10h-8z" fill="var(--c3)"/>';
+const ART = [
+  '<path d="M0 34q24-14 50-4t70-8v62H0z" fill="var(--c2)" opacity="0.450"/><path d="M0 50q34-10 60-2t60-4v40H0z" fill="var(--c2)" opacity="0.700"/><circle cx="94" cy="20" r="9" fill="#fff" opacity="0.900"/>' + FERRY + '<path d="M0 74h120v10H0z" fill="var(--c3)"/><path d="M10 68h50M66 71h44M0 62h28" stroke="#fff" stroke-width="3" opacity="0.450" stroke-linecap="round"/>',
+  '<g fill="var(--c2)"><path d="M60 62L-10 40V22zM60 62L4 0h20zM60 62L48 0h24zM60 62L96 0h20zM60 62l70-40v18zM60 62l-70 0V54zM60 62h70V54z"/></g><circle cx="60" cy="58" r="24" fill="var(--c3)"/>' + FERRY + '<path d="M0 74q10-10 20 0t20 0 20 0 20 0 20 0 20 0v10H0z" fill="var(--c3)"/><path d="M0 80q10-8 20 0t20 0 20 0 20 0 20 0 20 0v6H0z" fill="var(--c4)"/>',
+];
+const COLORS = [["#e3eae8", "#8ca3a9", "#4a6a74", "#1b2e37"], ["#ffd23f", "#ff9440", "#d92b1c", "#2d0f3d"]];
+const TILES = [
+  { name: ["Туман над водой", "Fog on the water"], take: ["туман", "fog"] }, { name: ["Серо-синие цвета", "Gray-blue colors"], take: ["серо-синий", "gray-blue"] }, { name: ["Тонкий шрифт", "Fine type"], take: ["тонкие засечки", "fine serif"] }, { name: ["Зернистая бумага", "Grainy paper"], take: ["зерно бумаги", "paper grain"] },
+  { name: ["Солнце с лучами", "Sun with rays"], take: ["лучи", "sun rays"] }, { name: ["Жёлтый и красный", "Yellow and red"], take: ["жёлтый с красным", "yellow and red"] }, { name: ["Жирный шрифт", "Heavy type"], take: ["жирные буквы", "heavy letters"] }, { name: ["Печатный растр", "Printed dots"], take: ["печатная точка", "printed dots"] },
+];
+const paint = (mood) => COLORS[mood].map((color, index) => "--c" + (index + 1) + ":" + color).join(";");
+const slots = demo.querySelectorAll(".cork button"), poster = demo.querySelector(".poster"), picked = [0, 0, 0, 0];
+const buttons = TILES.map((tile, index) => {
+  const kind = index % 4, mood = index < 4 ? 0 : 1, button = slots[index];
+  button.innerHTML = [
+    '<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" style="' + paint(mood) + ';background:var(--c1)">' + ART[mood] + "</svg>",
+    '<i style="background:linear-gradient(90deg,' + COLORS[mood].map((color, at) => color + " " + at * 25 + "% " + (at + 1) * 25 + "%").join(",") + ')"></i>',
+    '<span class="letters ' + (mood ? "fat" : "serif") + '" aria-hidden="true">Rr</span>', '<i class="' + (mood ? "halftone" : "grain") + '"></i>',
+  ][kind];
+  const label = document.createElement("span");
+  label.className = "hidden";
+  kit.say(label, ...tile.name);
+  button.append(label);
+  button.addEventListener("click", () => { picked[kind] = mood; draw(); });
+  return button;
+});
+function draw() {
+  buttons.forEach((button, index) => { button.ariaPressed = picked[index % 4] === (index < 4 ? 0 : 1); });
+  const [image, palette, type, texture] = picked, loud = picked.reduce((sum, one) => sum + one, 0);
+  poster.style.cssText = paint(palette);
+  poster.className = "poster " + (type ? "fat" : "serif");
+  poster.querySelector("svg").innerHTML = ART[image];
+  poster.querySelector(".skin").className = "skin " + (texture ? "halftone" : "grain");
+  kit.say(demo.querySelector(".unity"), ...(loud === 0 ? ["Одно настроение: тишина", "One mood: quiet"] : loud === 4 ? ["Одно настроение: праздник", "One mood: festive"] : ["Доска спорит: " + (4 - loud) + " тихих, " + loud + " громких", "The board argues: " + (4 - loud) + " quiet, " + loud + " loud"]));
+  const taken = picked.map((mood, kind) => TILES[kind + mood * 4].take);
+  kit.say(demo.querySelector(".words"), "Взять: " + taken.map(([ru]) => ru).join(", "), "Take: " + taken.map(([, en]) => en).join(", "));
+}
+draw();
+'''

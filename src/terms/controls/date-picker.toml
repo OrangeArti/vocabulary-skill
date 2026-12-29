@@ -74,6 +74,10 @@ ru = "Первый день недели"
 en = "First day of the week"
 choices = ["Monday", "Sunday"]
 
+[tip]
+ru = "Для даты, которую помнят наизусть (например, дня рождения), дайте поля для ввода: листать календарь на годы назад долго."
+en = "For a date people know by heart, such as a birthday, offer typed fields: paging a calendar back years is slow."
+
 [prompt]
 ru = "Добавь date picker: поле, в которое можно печатать, и календарь под ним. Первый день недели: {first}. Прошедшие дни недоступны, сегодня обведено. Дату храни в формате yyyy-mm-dd, показывай по-местному. Работает с клавиатуры."
 en = "Add a date picker: a field you can type in and a calendar below it. First day of the week: {first}. Disable past days and outline today. Store the date as yyyy-mm-dd and show it in the local format. Support the keyboard."
@@ -115,6 +119,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 button:not(.field):hover { background: var(--surface); }
 .days .now { box-shadow: inset 0 0 0 1px var(--visual); }
 .days [aria-pressed="true"] { background: var(--visual); color: #fff; font-weight: 700; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const field = demo.querySelector(".field");

@@ -2,7 +2,11 @@ term = "Derived state"
 level = "advanced"
 kind = "standard"
 aliases = ["computed value", "computed property"]
-sources = ["https://react.dev/learn/choosing-the-state-structure", "https://vuejs.org/guide/essentials/computed.html"]
+sources = [
+  "https://react.dev/learn/choosing-the-state-structure",
+  "https://vuejs.org/guide/essentials/computed.html",
+  "https://react.dev/learn/you-might-not-need-an-effect",
+]
 
 [what]
 ru = "Значение, которое не хранят, а вычисляют из state: сумма, число найденных. Поэтому оно никогда не устаревает."
@@ -48,6 +52,10 @@ en = "Yes or no worked out from other data: `isValid`, `isEmpty`."
 name = "computed"
 ru = "Так это называется во Vue. В React просто считают в теле компонента, а долгий расчёт оборачивают в `useMemo`."
 en = "The Vue name for it. In React you calculate in the component body and wrap slow work in `useMemo`."
+
+[tip]
+ru = "Заметили `useEffect`, который только копирует один state в другой, — удалите оба и вычисляйте значение прямо при отрисовке."
+en = "Spot a `useEffect` that only copies one state into another? Remove both and compute the value right during render."
 
 [prompt]
 ru = "Сделай сумму корзины и число товаров derived state: вычисляй их из списка товаров при каждой перерисовке. Отдельный state для суммы и useEffect, который его обновляет, убери."

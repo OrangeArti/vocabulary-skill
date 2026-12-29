@@ -1,0 +1,146 @@
+term = "Smooth scroll"
+level = "base"
+kind = "standard"
+aliases = ["smooth scrolling", "scroll-behavior: smooth"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-behavior",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-margin-top",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+  "https://www.nngroup.com/articles/in-page-links/",
+  "https://www.nngroup.com/articles/scrolljacking-101/",
+]
+
+[what]
+ru = "Нажали на ссылку в оглавлении — страница плавно едет к нужному разделу, а не перескакивает. Видно, куда вы попали."
+en = "Click a link in the contents and the page glides to that section instead of jumping, so you see where you ended up."
+
+[search]
+ru = ["плавная прокрутка к разделу", "плавный переход к якорю", "страница едет к месту по ссылке", "кнопка наверх плавно"]
+en = ["page glides to a section", "smooth jump to an anchor", "animated scroll to top"]
+
+[[parts]]
+name = "anchor link"
+side = "above"
+ru = "Ссылка на место внутри той же страницы."
+en = "A link to a place on the same page."
+
+[[parts]]
+name = "target"
+side = "below"
+ru = "Место, куда приедет заголовок раздела."
+en = "The place where the section heading arrives."
+pro = { ru = "Дайте заголовку `scroll-margin-top` чуть больше высоты шапки, иначе она его закроет.", en = "Give the heading a `scroll-margin-top` slightly larger than the header, or the header will cover it." }
+
+[[options]]
+name = "smooth"
+ru = "Едет плавно. Скорость и длительность выбирает браузер, настроить их нельзя."
+en = "Glides. The browser picks the speed and duration, and you cannot change them."
+
+[[options]]
+name = "auto"
+ru = "Перескакивает сразу. Так страница ведёт себя без настройки."
+en = "Jumps at once. This is what a page does by default."
+
+[[options]]
+name = "scroll-margin-top"
+ru = "Запас над разделом: на сколько не доехать до верхнего края."
+en = "Spare room above a section: how far short of the top edge to stop."
+
+[[options]]
+name = "scrollIntoView()"
+ru = "То же из скрипта: `element.scrollIntoView({ behavior: \"smooth\" })`."
+en = "The same from a script: `element.scrollIntoView({ behavior: \"smooth\" })`."
+
+[[knobs]]
+id = "behavior"
+ru = "Прокрутка"
+en = "Behavior"
+choices = ["smooth", "auto"]
+
+[[knobs]]
+id = "offset"
+ru = "Отступ сверху"
+en = "Top offset"
+unit = "px"
+value = 56
+min = 0
+max = 72
+step = 4
+
+[tip]
+ru = "Проверьте, не закрывает ли шапка заголовок после перехода: `scroll-margin-top` делают чуть больше её высоты."
+en = "Check that the header does not cover the heading after the jump: make `scroll-margin-top` slightly larger than the header."
+
+[[practice]]
+ru = "Сделайте обычную ссылку `<a href=\"#prices\">`: она работает и без скрипта, и её можно отправить."
+en = "Use an ordinary link, `<a href=\"#prices\">`: it works without a script and can be shared."
+
+[[practice]]
+ru = "Включите `scroll-behavior: smooth` на `html` внутри `@media (prefers-reduced-motion: no-preference)`."
+en = "Turn on `scroll-behavior: smooth` on `html` inside `@media (prefers-reduced-motion: no-preference)`."
+
+[[practice]]
+ru = "Задайте разделам `scroll-margin-top` по высоте шапки плюс небольшой запас."
+en = "Give sections a `scroll-margin-top` equal to the header height plus a little room."
+
+[[practice]]
+ru = "Не трогайте колесо и свайп: плавность нужна только при переходе по ссылке. Чужая скорость прокрутки сбивает людей с толку."
+en = "Leave the wheel and swipes alone: smoothness is only for link jumps. A changed scroll speed disorients people."
+
+[prompt]
+ru = "Включи плавный переход по ссылкам внутри страницы: scroll-behavior: {behavior} на html и scroll-margin-top: {offset} px у разделов, чтобы шапка не закрывала заголовок. Только при prefers-reduced-motion: no-preference. Обычную прокрутку колесом не перехватывай."
+en = "Set up in-page link jumps: scroll-behavior: {behavior} on html and scroll-margin-top: {offset} px on sections so the header does not cover the heading. Only under prefers-reduced-motion: no-preference. Do not intercept normal wheel scrolling."
+
+[[confused]]
+name = "scrolljacking"
+ru = "Сайт меняет скорость или направление обычной прокрутки. Людей это сбивает и раздражает."
+en = "The site changes the speed or direction of normal scrolling. It disorients and annoys people."
+
+[[confused]]
+name = "scroll snap"
+ru = "Поправляет место остановки, когда человек листает сам."
+en = "Adjusts where scrolling stops when the person scrolls by hand."
+
+[demo]
+html = '''
+<div class="page">
+  <div class="menu" role="group" aria-label="Smooth scroll">
+    <button type="button" data-is="anchor link">[[Меню|Menu]]</button><button type="button">[[Цены|Prices]]</button><button type="button">[[Адрес|Address]]</button>
+  </div>
+  <div class="scroller" tabindex="0" role="region" aria-labelledby="smooth-scroll-name">
+    <p class="hidden" id="smooth-scroll-name">[[Страница кафе|Cafe page]]</p>
+    <div class="part"><b>[[Меню|Menu]]</b><span class="pic"></span><span class="line"></span><span class="line short"></span></div>
+    <div class="part"><b>[[Цены|Prices]]</b><span class="line"></span><span class="line"></span><span class="line short"></span><span class="pic"></span></div>
+    <div class="part"><b>[[Адрес|Address]]</b><span class="pic"></span><span class="line"></span><span class="line short"></span></div>
+  </div>
+  <span class="pin" data-is="target"></span>
+</div>
+'''
+css = '''
+.page { position: relative; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.menu { position: absolute; z-index: 1; left: 0; right: 0; top: 0; display: flex; justify-content: space-around; height: 48px; padding: 4px; background: var(--ink); color: #fff; }
+.menu button { min-height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.menu button[aria-current] { background: #fff; color: var(--ink); text-decoration: none; }
+.scroller { position: relative; height: 216px; padding: 56px 16px 0; overflow: hidden auto; }
+.part { display: grid; align-content: start; gap: 12px; min-height: 176px; }
+.part:last-child { min-height: 216px; }
+.part b { font-size: 1.25rem; line-height: 28px; }
+.short { width: 60%; }
+.pin { position: absolute; left: 0; top: var(--offset); width: 6px; height: 28px; background: var(--movement); pointer-events: none; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const links = [...demo.querySelectorAll(".menu button")];
+const parts = demo.querySelectorAll(".part");
+let set;
+const go = (index) => {
+  for (const link of links) link.toggleAttribute("aria-current", link === links[index]);
+  const smooth = set.behavior === "smooth" && !kit.calm.matches;
+  scroller.scrollTo({ top: parts[index].offsetTop - set.offset, behavior: smooth ? "smooth" : "instant" });
+};
+links.forEach((link, index) => link.addEventListener("click", () => go(index)));
+return (knobs) => {
+  set = knobs;
+  demo.style.setProperty("--offset", knobs.offset + "px");
+};
+'''

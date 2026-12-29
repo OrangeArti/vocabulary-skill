@@ -5,6 +5,7 @@ aliases = ["aspect-ratio", "proportions"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit",
+  "https://web.dev/articles/optimize-cls",
 ]
 
 [what]
@@ -63,6 +64,11 @@ name = "object-fit: contain"
 ru = "Картинка видна целиком, по краям остаются пустые полосы."
 en = "The whole image is visible, with empty bars at the edges."
 
+[[options]]
+name = "in image generators"
+ru = "Соотношение задают в запросе или настройке. Midjourney понимает только целые числа: `--ar 3:2`, а без настройки делает квадрат."
+en = "Set the ratio in the prompt or a setting. Midjourney takes whole numbers only: `--ar 3:2`, and makes a square by default."
+
 [[knobs]]
 id = "ratio"
 ru = "Соотношение"
@@ -78,6 +84,10 @@ value = 150
 min = 60
 max = 150
 
+[tip]
+ru = "Картинкам и видео всегда задавайте `width` и `height` или `aspect-ratio`, чтобы страница не прыгала при загрузке."
+en = "Always give images and video `width` and `height` or an `aspect-ratio`, so the page does not jump while loading."
+
 [prompt]
 ru = "Задай картинкам aspect-ratio: {ratio} и object-fit: cover. Ширина {width} px, высоту не указывай: она посчитается сама. Место под картинку останется и до её загрузки."
 en = "Give the images aspect-ratio: {ratio} and object-fit: cover. Width {width} px, no height: it is worked out automatically. The space is reserved before the image loads."
@@ -91,6 +101,11 @@ en = "How many pixels the image has: 1920 × 1080. Different resolutions can sha
 name = "scale"
 ru = "Масштаб: всё больше или меньше, форма та же."
 en = "Makes the whole thing larger or smaller while the shape stays."
+
+[[confused]]
+name = "image crop"
+ru = "Решает, какая часть картинки останется в рамке. Соотношение задаёт только форму самой рамки."
+en = "Decides which part of the picture stays in the frame. The ratio only sets the shape of the frame."
 
 [demo]
 html = '''

@@ -5,6 +5,7 @@ aliases = ["placeholder text"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder",
   "https://www.w3.org/WAI/tutorials/forms/instructions/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -51,6 +52,10 @@ en = "Key rules, such as those for a password, go below the field. There they st
 name = "contrast"
 ru = "Слишком бледный текст не все прочитают. WCAG просит контраст 4.5:1."
 en = "Not everyone can read very pale text. WCAG asks for a contrast of 4.5:1."
+
+[tip]
+ru = "Образец показывайте ровно в том формате, который поле принимает, и не запрещайте вставку из буфера."
+en = "Show the example in exactly the format the field accepts, and never block pasting."
 
 [prompt]
 ru = "Каждому полю сделай видимый label сверху. В placeholder оставь только пример формата, вроде name@example.com, с контрастом не ниже 4.5:1. Требования к вводу напиши под полем."

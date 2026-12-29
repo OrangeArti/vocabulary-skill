@@ -1,0 +1,162 @@
+term = "AI agent"
+level = "base"
+kind = "trend"
+aliases = ["coding agent", "autonomous agent"]
+sources = [
+  "https://www.anthropic.com/research/building-effective-agents",
+]
+
+[what]
+ru = "Модель, которая сама решает, что делать дальше: выбирает инструмент, смотрит на результат и повторяет, пока задача не решена."
+en = "A model that decides its own next step: it picks a tool, looks at the result and repeats until the task is done."
+
+[search]
+ru = ["ИИ, который сам выполняет задачу", "агент для кода", "нейросеть делает шаги сама", "чем агент отличается от чат-бота"]
+en = ["AI that does the task itself", "difference between a chatbot and an agent", "AI that works in a loop"]
+
+[[parts]]
+name = "think"
+side = "above"
+ru = "Решает, какой шаг сделать следующим."
+en = "Decides which step to take next."
+
+[[parts]]
+name = "act"
+side = "above"
+ru = "Пользуется инструментом: читает файл, правит код, запускает тесты."
+en = "Uses a tool: reads a file, edits code, runs tests."
+
+[[parts]]
+name = "observe"
+side = "above"
+ru = "Смотрит, что вышло, и с этим идёт на новый круг."
+en = "Looks at the outcome and takes it into the next round."
+pro = { ru = "Дайте агенту то, что отвечает «да» или «нет»: тест, сборку, сравнение снимков. Иначе ему не на что смотреть.", en = "Give the agent something that answers yes or no: a test, a build, a screenshot comparison. Otherwise it has nothing to look at." }
+
+[[parts]]
+name = "round limit"
+side = "below"
+ru = "Сколько кругов можно сделать. Потом агент останавливается и зовёт человека."
+en = "How many rounds are allowed. After that the agent stops and calls a person."
+
+[[options]]
+name = "agent"
+ru = "Шаги выбирает модель. Подходит, когда путь заранее неизвестен."
+en = "The model chooses the steps. Fits when the path is not known in advance."
+
+[[options]]
+name = "workflow"
+ru = "Шаги заранее записаны в коде. Предсказуемее и проще проверить."
+en = "The steps are written in code in advance. More predictable and easier to check."
+
+[[options]]
+name = "single call"
+ru = "Один запрос и один ответ. Для многих задач этого хватает."
+en = "One request, one answer. Enough for many tasks."
+
+[[options]]
+name = "subagent"
+ru = "Помощник, которому агент отдаёт часть работы со своим отдельным окном контекста."
+en = "A helper that takes part of the work and has its own context window."
+
+[[knobs]]
+id = "rounds"
+ru = "Предел кругов"
+en = "Round limit"
+value = 4
+min = 1
+max = 6
+
+[tip]
+ru = "Начните с простого: многим задачам хватает одного запроса. Агенту сразу задайте предел шагов и признак «готово»."
+en = "Start simple: one request is enough for many tasks. Give an agent a step limit and a clear sign of “done” from the start."
+
+[[practice]]
+ru = "Опишите цель и признак готовности: «заказ проходит, тесты зелёные»."
+en = "Describe the goal and the sign of done: “an order goes through, tests are green”."
+
+[[practice]]
+ru = "Дайте только нужные инструменты и доступ."
+en = "Give only the tools and access it needs."
+
+[[practice]]
+ru = "Поставьте предел кругов и скажите, что делать на пределе."
+en = "Set a round limit and say what to do when it is reached."
+
+[[practice]]
+ru = "Попросите план до правок, если задача большая."
+en = "Ask for a plan before any edits if the task is big."
+
+[[practice]]
+ru = "Просмотрите изменения сами: зелёные тесты не говорят, что сделано то, что нужно."
+en = "Review the changes yourself: green tests do not prove it is the right thing."
+
+[prompt]
+ru = "Найди, почему форма заказа не принимает телефон с пробелами, и исправь. После каждой правки запускай npm test. Готово, когда все тесты проходят и есть новый тест на этот случай. Предел кругов: {rounds}. Если за это время не вышло, остановись и напиши, что пробовал. Платёжный код не трогай."
+en = "Find out why the order form rejects phone numbers with spaces and fix it. Run npm test after every edit. Done when all tests pass and there is a new test for this case. Round limit: {rounds}. If it is not solved by then, stop and write what you tried. Do not touch the payment code."
+
+[[confused]]
+name = "chatbot"
+ru = "Отвечает словами. Агент ещё и действует: открывает файлы, запускает команды."
+en = "Answers in words. An agent also acts: opens files, runs commands."
+
+[[confused]]
+name = "workflow"
+ru = "Там порядок шагов задал программист, здесь его выбирает модель."
+en = "There a programmer fixed the order of steps, here the model chooses it."
+
+[[confused]]
+name = "worker"
+ru = "Фоновая программа, которая делает заданное без размышлений."
+en = "A background program that does what it was told without deciding anything."
+
+[demo]
+html = '''
+<div class="ring">
+  <span class="step" data-is="think">[[Думает|Thinks]]</span>
+  <span class="step" data-is="act">[[Делает|Acts]]</span>
+  <span class="step" data-is="observe">[[Смотрит|Looks]]</span>
+</div>
+<div class="screen">
+  <p class="goal"><small>[[Цель|Goal]]</small> [[Форма пекарни не принимает телефон с пробелами. Почини.|The bakery form rejects phone numbers with spaces. Fix it.]]</p>
+  <p class="now" role="status"></p>
+</div>
+<div class="acts"><button type="button" class="btn ghost">[[Следующий шаг|Next step]]</button><span class="fine">[[Ход записан заранее|Scripted in advance]]</span></div>
+<div class="rounds" data-is="round limit"></div>
+'''
+css = '''
+.ring { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+.ring::after { content: ""; position: absolute; left: 16%; right: 16%; top: 100%; height: 14px; border: 2px solid #9fd6e4; border-top: 0; border-radius: 0 0 14px 14px; }
+.step { position: relative; padding: 10px 0; border-radius: 99px; background: #06323f; box-shadow: inset 0 0 0 2px #9fd6e4; font-size: 0.875rem; font-weight: 700; text-align: center; }
+.step + .step::before { content: ""; position: absolute; right: calc(100% + 6px); top: 50%; width: 8px; height: 8px; border: solid #9fd6e4; border-width: 2px 2px 0 0; rotate: 45deg; translate: 0 -50%; }
+.step.now { background: var(--point); box-shadow: none; color: var(--ink); }
+.screen { padding: 12px 14px; border-radius: 10px; background: #fff; color: var(--ink); line-height: 1.35; }
+.goal { padding-bottom: 8px; border-bottom: 1px solid #c6cedd; font-size: 0.875rem; }
+.goal small { padding: 1px 6px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 700; }
+.screen .now { min-height: 50px; padding-top: 8px; font-weight: 600; }
+.acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 12px 0; }
+.acts .btn { min-height: 40px; }
+.fine { font-size: 0.8125rem; }
+.rounds { display: flex; gap: 6px; width: fit-content; }
+.rounds i { width: 26px; height: 10px; border: 2px solid #fff; border-radius: 99px; }
+.rounds .used { background: var(--point); border-color: var(--point); }
+'''
+js = '''
+const steps = [...demo.querySelectorAll(".step")], now = demo.querySelector(".screen .now"), button = demo.querySelector("button"), rounds = demo.querySelector(".rounds");
+const RUN = [
+  ["Посмотрю, как проверяется телефон", "See how the phone is checked"], ["Открываю order/phone.js", "Open order/phone.js"], ["Правило пускает только цифры", "The rule allows digits only"],
+  ["Уберу пробелы до проверки", "Strip spaces before the check"], ["Правлю одну строку, запускаю тесты", "Edit one line, run the tests"], ["Упал 1 тест из 12: номер с дефисом", "1 test of 12 failed: a number with a dash"],
+  ["Дефис тоже уберу", "Strip the dash too"], ["Правлю ту же строку, запускаю тесты", "Edit the same line, run the tests"], ["Прошли 12 из 12", "12 of 12 passed"],
+  ["Нужен тест на пробелы", "A test for spaces is missing"], ["Добавляю тест", "Add the test"], ["Прошли 13 из 13. Готово", "13 of 13 passed. Done"],
+];
+let at = 0, limit = 4;
+function show() {
+  const stopped = at === limit * 3 && at < RUN.length, done = at >= RUN.length - 1;
+  kit.say(now, ...(stopped ? ["Предел кругов. Останавливаюсь и пишу человеку, что пробовал", "Round limit. I stop and tell a person what I tried"] : RUN[at]));
+  steps.forEach((step, index) => step.classList.toggle("now", !stopped && index === at % 3));
+  rounds.replaceChildren(...Array.from({ length: limit }, (_, index) => { const dot = document.createElement("i"); dot.classList.toggle("used", index <= at / 3); return dot; }));
+  kit.say(button, ...(stopped || done ? ["Сначала", "Start over"] : ["Следующий шаг", "Next step"]));
+}
+button.addEventListener("click", () => { at = at === limit * 3 || at === RUN.length - 1 ? 0 : at + 1; show(); });
+return (knobs) => { limit = knobs.rounds; at = 0; show(); };
+'''

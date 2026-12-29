@@ -70,6 +70,10 @@ ru = "Уровень"
 en = "Level"
 choices = ["atoms", "molecules", "organisms", "templates", "pages"]
 
+[tip]
+ru = "Проверяйте шаблоны настоящими данными: длинное имя, пустой список, сотня строк."
+en = "Test templates with real data: a long name, an empty list, a hundred rows."
+
 [prompt]
 ru = "Разложи компоненты проекта по atomic design: atoms, molecules, organisms, templates, pages. Начни с уровня {level}. Мелкие уровни не должны ничего знать о крупных. Если границу провести трудно, спроси меня."
 en = "Sort the project’s components by atomic design: atoms, molecules, organisms, templates, pages. Start with {level}. Smaller levels must know nothing about larger ones. If a boundary is hard to draw, ask me."
@@ -121,6 +125,7 @@ css = '''
 .pages .goods .line { display: none; }
 .atoms :is(label, input, .btn, .logo), .molecules .find, .organisms .roof, .organisms .goods, .templates.site, .pages.site { box-shadow: 0 0 0 3px var(--point); }
 .atoms .logo { border-radius: 4px; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 return ({ level }) => { demo.firstElementChild.className = "site " + level; };

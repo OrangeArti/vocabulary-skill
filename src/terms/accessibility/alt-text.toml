@@ -51,6 +51,10 @@ name = "image as a link"
 ru = "Если картинка — ссылка или кнопка, в alt пишут, что произойдёт: `alt=\"На главную\"`."
 en = "If the image is a link or a button, alt says what it does: `alt=\"Home page\"`."
 
+[tip]
+ru = "Если рядом уже есть тот же текст, ставьте пустой `alt=\"\"`: иначе скринридер прочтёт одно и то же дважды."
+en = "If the same text is already next to the image, use an empty `alt=\"\"`: otherwise a screen reader says it twice."
+
 [prompt]
 ru = "Проставь alt всем картинкам. Содержательным — короткое описание того, что на них важно, декоративным — пустой alt=\"\", картинкам-ссылкам — куда они ведут."
 en = "Add alt to every image. Meaningful ones get a short description of what matters in them, decorative ones an empty alt=\"\", linked ones say where they lead."

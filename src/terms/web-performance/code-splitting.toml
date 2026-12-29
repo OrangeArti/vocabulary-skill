@@ -52,6 +52,10 @@ name = "prefetch"
 ru = "Скачать следующую часть заранее, пока браузер свободен."
 en = "Download the next piece early, while the browser is idle."
 
+[tip]
+ru = "Не режьте то, что нужно на первом экране: лишний запрос только задержит его. Следующую страницу подгружайте, когда на ссылку навели."
+en = "Don’t split off what the first screen needs: the extra request only delays it. Prefetch the next page when its link is hovered."
+
 [prompt]
 ru = "Раздели код по маршрутам: каждая страница в своём chunk через import(). Редактор графиков вынеси отдельно и грузи при открытии, на время загрузки покажи skeleton. Сравни размер main chunk до и после."
 en = "Split the code by route: each page in its own chunk with import(). Move the chart editor to a separate chunk, load it when opened and show a skeleton meanwhile. Compare the main chunk size before and after."

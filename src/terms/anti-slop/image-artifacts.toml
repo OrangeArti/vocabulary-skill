@@ -1,0 +1,169 @@
+term = "Image artifacts"
+level = "base"
+kind = "heuristic"
+aliases = ["AI glitches", "implausible details", "extra fingers"]
+sources = [
+  "https://insight.kellogg.northwestern.edu/article/ai-photos-identification",
+  "https://arxiv.org/html/2502.11989v1",
+  "https://developers.openai.com/api/docs/guides/image-prompting",
+]
+
+[what]
+ru = "Детали, которых не бывает: шестой палец, каша вместо букв, тень к солнцу. Модель рисует похожее, но не знает, как устроены вещи."
+en = "Details that cannot be: a sixth finger, mush for letters, a shadow pointing at the sun. The model draws what looks likely, not what works."
+
+[search]
+ru = ["шесть пальцев на картинке", "нейросеть портит буквы", "ошибки на картинке от ии", "как проверить картинку от нейросети", "странные руки на фото"]
+en = ["six fingers in AI picture", "garbled text in image", "how to check an AI image", "weird hands"]
+
+[[parts]]
+name = "anatomy"
+side = "above"
+ru = "Тело: число пальцев, суставы, зубы, длина шеи и рук."
+en = "The body: number of fingers, joints, teeth, length of neck and arms."
+pro = { ru = "Лишний палец не приговор: шесть пальцев бывают и у живых людей. Ищите несколько странностей сразу.", en = "One extra finger is not a verdict: real people can have six. Look for several oddities at once." }
+
+[[parts]]
+name = "lettering"
+side = "above"
+ru = "Надписи: лишние, зеркальные или несуществующие буквы."
+en = "Signs and labels: extra, mirrored or invented letters."
+
+[[parts]]
+name = "function"
+side = "above"
+ru = "Устройство вещей: предметы срослись или не могли бы работать. Ферзь не растёт из часов."
+en = "How things work: objects have merged or could not be used. A queen does not grow out of a clock."
+
+[[options]]
+name = "physics"
+ru = "Свет, тени, отражения и вес. От одного солнца тени идут в одну сторону."
+en = "Light, shadows, reflections and weight. With one sun, shadows go one way."
+
+[[options]]
+name = "culture"
+ru = "Так не принято: не та форма, не тот жест, предмет не из того времени."
+en = "People do not do that: the wrong uniform, the wrong gesture, an object from another era."
+
+[[options]]
+name = "time"
+ru = "В опыте с 50 444 участниками ИИ узнавали верно в 72% случаев за 1 секунду и в 82% за 20 секунд. Картинки были 2024 года."
+en = "In a test with 50,444 people, AI images were spotted 72% of the time in 1 second and 82% in 20 seconds. The images were from 2024."
+
+[[options]]
+name = "not proof"
+ru = "Чистая картинка не доказывает, что её снял человек, а странная — что её сделал ИИ."
+en = "A clean picture does not prove a person took it, and an odd one does not prove AI made it."
+
+[tip]
+ru = "Не верьте первому взгляду: дайте картинке 20 секунд и приблизьте руки, буквы, тени и места, где предметы касаются друг друга."
+en = "Do not trust the first glance: give a picture 20 seconds and zoom in on hands, letters, shadows and places where objects touch."
+
+[[practice]]
+ru = "Пересчитайте пальцы и проследите каждую руку до плеча."
+en = "Count the fingers and follow every arm to its shoulder."
+
+[[practice]]
+ru = "Прочитайте все надписи по буквам, даже на заднем плане."
+en = "Read every sign letter by letter, even in the background."
+
+[[practice]]
+ru = "Найдите источник света и проверьте, что все тени идут от него."
+en = "Find the light source and check that every shadow points away from it."
+
+[[practice]]
+ru = "Спросите о каждом предмете: смог бы он работать?"
+en = "Ask of every object: could it work?"
+
+[[practice]]
+ru = "Исправьте только плохое место, а нужный текст лучше наберите поверх картинки в HTML."
+en = "Fix only the bad area, and set important text over the picture in HTML."
+
+[prompt]
+ru = "Проверь картинки на сайте перед публикацией. Для каждой приблизь руки, надписи, тени и стыки предметов и составь список: где ошибка, какая, как исправить. Надписи не оставляй внутри картинки: убери их и набери в HTML поверх. Сам ничего не заменяй, сначала покажи список."
+en = "Check the site's pictures before we publish. For each one zoom in on hands, lettering, shadows and places where objects meet, then list where the error is, what it is and how to fix it. Do not leave text inside pictures: remove it and set it in HTML on top. Replace nothing yet, show me the list first."
+
+[image]
+ru = "Исправь только поднятую руку: пять пальцев, естественный изгиб, ладонь к зрителю. Лицо, одежду, фон, свет и кадр оставь как есть. На вывеске один раз напиши дословно «ШАХМАТЫ», ровным шрифтом без засечек, других надписей нет."
+en = "Fix only the raised hand: five fingers, a natural bend, palm to the viewer. Keep the face, clothes, background, light and framing as they are. On the sign write exactly “CHESS CLUB” once in an even sans-serif, with no other text."
+
+[[confused]]
+name = "AI sheen"
+ru = "Там всё возможно, но слишком гладко. Здесь деталь просто не могла бы существовать."
+en = "There everything is possible but too smooth. Here a detail simply could not exist."
+
+[[confused]]
+name = "compression"
+ru = "Квадратики и грязь вокруг букв появляются от сильного сжатия JPEG. Содержание снимка при этом верное."
+en = "Blocks and dirt around letters come from heavy JPEG compression. The content of the photo is still right."
+
+[[confused]]
+name = "surrealism"
+ru = "Там невозможное придумал автор, и оно что-то значит."
+en = "There an author invented the impossible, and it means something."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="scene">
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <path d="M0 0H320V126H0z" fill="#bfe0e6"/><circle cx="290" cy="26" r="15" fill="#ffcf3f"/><path d="M290 3V-2M267 26h-7M273 9l-5-5M273 43l-5 5M307 43l5 5" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 96q18-30 44-20 14-26 42-14 26-18 48 8 30-14 48 10 28-18 50 4 30-16 48 6 22-10 40 4v40H0z" fill="#6fa287"/><path d="M0 116H320V200H0z" fill="#a9c874"/><path d="M0 116H320v5H0z" fill="#8fb45f"/>
+    <path d="M254 176L196 184 200 188 262 178z" fill="#7f9f4d"/><path d="M60 178L0 184V192L92 180z" fill="#7f9f4d"/>
+    <path class="bad" d="M112 180L206 180 292 190 190 192z" fill="#7f9f4d"/><path class="good-one" d="M112 180L206 180 126 192 24 190z" fill="#7f9f4d"/>
+    <path d="M255 78h6v100h-6z" fill="#6b4a2f"/><rect x="206" y="58" width="104" height="34" rx="3" fill="#1f4d3f" stroke="#6b4a2f" stroke-width="3"/>
+    <path d="M44 150h54v7H44zM50 157h6v22h-6zM86 157h6v22h-6z" fill="#7a5636"/><path d="M62 150h36l8 28h-9l-12-20-10 20h-9z" fill="#2f3b57"/>
+    <path d="M58 152Q52 98 70 90H94Q110 98 106 152z" fill="#b9472f"/><path d="M98 98Q118 100 124 72" stroke="#b9472f" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M66 104Q66 128 104 122" stroke="#9c3722" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="110" cy="121" r="6" fill="#e0a884"/>
+    <path d="M76 82h12v10q-6 5-12 0z" fill="#c98f6d"/><ellipse cx="83" cy="68" rx="14" ry="17" fill="#e0a884"/><path d="M68 66Q64 46 84 46 102 46 98 62 88 56 76 58 72 60 68 66z" fill="#4a3528"/><path d="M66 56q18-9 36 0l4 2q-20-5-42 0z" fill="#3a5a7a"/><path d="M69 55q0-15 15-15t15 15q-15-6-30 0z" fill="#3a5a7a"/><circle cx="80" cy="67" r="1.6"/><circle cx="91" cy="67" r="1.6"/><path d="M81 76q6 4 10-1M86 68l2 5h-3" stroke="#7a4630" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <g stroke="#e0a884" stroke-linecap="round" fill="none"><path d="M125 62v-6" stroke-width="17"/><path d="M118 56l-9-7" stroke-width="5.6"/><g class="bad" stroke-width="4.4"><path d="M118.500 50l-3-17M122.500 48l-1.500-19M126.500 48v-20M130.500 49l2-18M133 52l5-14"/></g><g class="good-one" stroke-width="5"><path d="M119 50l-3-17M124 48l-1-20M129 49l2-18M133 52l5-13"/></g></g>
+    <path d="M98 128h126v8H98z" fill="#8a5a34"/><path d="M108 136h7v46h-7zM204 136h7v46h-7z" fill="#6b4425"/><path d="M130 122h44l4 6h-52z" fill="#f3e6c8" stroke="#3a2a1c"/><path d="M137 122h7l-1 6h-7zM151 122h6v6h-7zM165 122h6l2 6h-7z" fill="#3a2a1c"/>
+    <path d="M136 122v-8h-2v-5h9v5h-2v8zM148 122l1-9a3.500 3.500 0 1 1 4 0l1 9z" fill="#fff" stroke="#3a2a1c"/><path d="M160 122l1-9a3.500 3.500 0 1 1 4 0l1 9z" fill="#3a2a1c"/>
+    <path d="M180 112h24v16h-24z" fill="#caa15a" stroke="#3a2a1c"/><circle cx="186.500" cy="120" r="4.500" fill="#fff" stroke="#3a2a1c"/><circle cx="197.500" cy="120" r="4.500" fill="#fff" stroke="#3a2a1c"/><path d="M186.500 120v-3M197.500 120l2-2" stroke="#3a2a1c"/>
+    <g fill="#fff" stroke="#3a2a1c"><path class="bad" d="M194 116q2-3 0-8-3-3 0-6l1-3h-2v-2h2v-2h2v2h2v2h-2l1 3q3 3 0 6-1 5 2 8z"/><path class="good-one" d="M168 122q2-5 0-10-3-3 0-6l1-3h-2v-2h2v-2h2v2h2v2h-2l1 3q3 3 0 6-1 5 1 10z"/></g>
+    <path d="M211 114h12v14h-12z" fill="#2f6f9f"/><path class="bad" d="M230 104q8 0 8 5t-8 5" fill="none" stroke="#2f6f9f" stroke-width="3"/><path class="good-one" d="M223 116q7 0 7 5t-7 5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+  </svg>
+  <p class="board bad"><span lang="ru" class="ru">ШХАМƎТЬІ</span><span lang="en" class="en">CHƎƧS CUIB</span></p><p class="board good-one">[[ШАХМАТЫ|CHESS CLUB]]</p>
+  <button type="button" class="hit" style="left:33%;top:11%;width:12%;height:22%" data-is="anatomy"><span class="hidden">[[Рука|The hand]]</span></button>
+  <button type="button" class="hit" style="left:65%;top:28%;width:31%;height:19%" data-is="lettering"><span class="hidden">[[Вывеска|The sign]]</span></button>
+  <button type="button" class="hit" style="left:67%;top:86%;width:25%;height:13%"><span class="hidden">[[Трава под столом|Grass by the table]]</span></button>
+  <button type="button" class="hit" style="left:55%;top:47%;width:10%;height:18%" data-is="function"><span class="hidden">[[Шахматные часы|The chess clock]]</span></button>
+  <button type="button" class="hit" style="left:65.500%;top:50%;width:11%;height:16%"><span class="hidden">[[Кружка|The mug]]</span></button>
+</div>
+<div class="below"><p class="found" role="status">[[Найдите пять ошибок|Find five mistakes]]</p><button type="button" class="btn fix" aria-pressed="false">[[Исправить|Fix it]]</button></div>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 6px; container-type: inline-size; }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene:not(.fixed) .good-one, .scene.fixed .bad { display: none; }
+.board { position: absolute; left: 64.400%; top: 29%; width: 32.500%; height: 17%; display: grid; place-items: center; color: #f6ecd0; font-size: 4.7cqi; font-weight: 700; line-height: 1; white-space: nowrap; }
+.board.bad { font-family: Georgia, serif; }
+.hit { position: absolute; min-width: 24px; min-height: 24px; padding: 0; border: 0; border-radius: 40%; background: none; }
+.hit.seen { border: 3px solid #c1121f; background: rgb(255 255 255 / 0.18); }
+.fixed .hit.seen { border-color: #14603f; }
+.scene .hit:focus-visible { outline: 3px solid #14213d; }
+.below { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 10px; }
+.found { min-height: 4.05em; display: grid; align-content: center; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+.fix { min-height: 44px; }
+'''
+js = '''
+const scene = demo.querySelector(".scene"), found = demo.querySelector(".found"), fix = demo.querySelector(".fix"), hits = [...demo.querySelectorAll(".hit")];
+const WHY = [
+  ["Анатомия: шесть пальцев вместо пяти", "Anatomy: six fingers instead of five"],
+  ["Надпись: буквы перепутаны и отражены", "Lettering: letters swapped and mirrored"],
+  ["Физика: солнце справа, а тень стола идёт к нему", "Physics: the sun is on the right, yet the table shadow points at it"],
+  ["Устройство: ферзь торчит из часов", "Function: a queen grows out of the clock"],
+  ["Устройство: ручка висит отдельно от кружки", "Function: the handle floats apart from the mug"],
+];
+hits.forEach((hit, index) => hit.addEventListener("click", () => {
+  hit.classList.add("seen");
+  const count = hits.filter((one) => one.classList.contains("seen")).length;
+  kit.say(found, ...WHY[index].map((text) => text + ". " + count + "/5"));
+}));
+fix.addEventListener("click", () => {
+  const fixed = scene.classList.toggle("fixed");
+  fix.ariaPressed = fixed;
+  for (const hit of hits) hit.classList.add("seen");
+  kit.say(fix, ...(fixed ? ["Вернуть", "Undo"] : ["Исправить", "Fix it"]));
+  kit.say(found, ...(fixed ? ["Та же сцена, пять правок. Остальное не тронули", "Same scene, five fixes. The rest is untouched"] : ["Все пять ошибок обведены", "All five mistakes are circled"]));
+});
+'''

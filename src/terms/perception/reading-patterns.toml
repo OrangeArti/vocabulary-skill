@@ -59,6 +59,10 @@ ru = "Как смотрят"
 en = "Pattern"
 choices = ["F-pattern", "layer-cake", "spotted", "commitment"]
 
+[tip]
+ru = "Главное ставьте в первые два абзаца, а подзаголовок начинайте со слов, по которым понятно, о чём блок."
+en = "Put the key points in the first two paragraphs, and start each subheading with words that say what the block is about."
+
 [prompt]
 ru = "Проверь, поймут ли статью, если её просматривают так: {pattern}. Главное поставь в первые два абзаца, каждому блоку дай понятный подзаголовок, важные слова ставь в начало строк, перечисления оформи списком."
 en = "Check that the article still makes sense to people who scan it this way: {pattern}. Put key points in the first two paragraphs, give every block a clear subheading, start lines with the important words and turn enumerations into lists."

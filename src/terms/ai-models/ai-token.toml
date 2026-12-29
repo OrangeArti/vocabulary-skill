@@ -1,0 +1,153 @@
+term = "Token (LLM)"
+level = "base"
+kind = "standard"
+aliases = ["LLM token", "text token"]
+sources = [
+  "https://platform.claude.com/docs/en/about-claude/glossary",
+  "https://platform.claude.com/docs/en/about-claude/pricing",
+]
+
+[what]
+ru = "Кусочек текста, которым модель читает и пишет: слово, часть слова или знак. В токенах считают длину и обычно цену."
+en = "A small piece of text a model reads and writes: a word, part of a word or a single character. Length, and usually price, is counted in tokens."
+
+[search]
+ru = ["за что платят в нейросетях", "токены модели", "сколько токенов в тексте", "почему ИИ считает не слова"]
+en = ["what am I paying for in AI", "how many tokens in my text", "why AI does not count words"]
+
+[[parts]]
+name = "token"
+side = "above"
+ru = "Один кусочек. Короткое слово часто целиком, длинное делится."
+en = "One piece. A short word is often whole, a long one is split."
+
+[[parts]]
+name = "count"
+side = "below"
+ru = "Сколько всего кусочков и какой предел."
+en = "How many pieces there are and what the limit is."
+pro = { ru = "Вход и выход считают отдельно. У многих сервисов ответ стоит дороже запроса.", en = "Input and output are counted separately. With many services the answer costs more than the request." }
+
+[[options]]
+name = "input tokens"
+ru = "Всё, что вы отправили: указания, файлы, переписка."
+en = "Everything you sent: instructions, files, the chat."
+
+[[options]]
+name = "output tokens"
+ru = "То, что модель написала в ответ."
+en = "What the model wrote back."
+
+[[options]]
+name = "max tokens"
+ru = "Предел длины ответа. Дошли до него — текст обрывается на полуслове."
+en = "The cap on answer length. Once reached, the text stops mid-sentence."
+
+[[options]]
+name = "language"
+ru = "Число знаков в токене зависит от модели и языка."
+en = "How many characters fit in a token depends on the model and the language."
+
+[[knobs]]
+id = "limit"
+ru = "Предел токенов"
+en = "Token limit"
+value = 16
+min = 4
+max = 40
+
+[tip]
+ru = "Не прикидывайте по числу слов: у каждой модели свой счёт. Возьмите счётчик токенов поставщика и выберите в нём свою модель."
+en = "Do not estimate from the word count: every model splits differently. Use the provider’s token counter set to your exact model."
+
+[[practice]]
+ru = "Посчитайте токены на настоящих текстах, а не на одной фразе."
+en = "Count tokens on real texts, not on one phrase."
+
+[[practice]]
+ru = "Попросите модель о длине словами: «до 50 слов». Предел токенов оставьте как страховку."
+en = "Ask the model for length in words: “up to 50 words”. Keep the token limit as a safety net."
+
+[[practice]]
+ru = "Проверьте, не оборвался ли ответ на пределе."
+en = "Check whether the answer was cut off at the limit."
+
+[prompt]
+ru = "Перед отправкой посчитай токены описания товара счётчиком поставщика для нашей модели. Если больше {limit}, не обрезай молча: покажи человеку, на сколько превышен предел. Число токенов запроса и ответа пиши в лог."
+en = "Before sending, count the tokens of the product description with the provider’s counter for our model. If there are more than {limit}, do not cut it silently: show how far over the limit it is. Log input and output tokens."
+
+[[confused]]
+name = "JWT"
+ru = "Тоже зовут токеном, но это пропуск для входа."
+en = "Also called a token, but it is a pass for signing in."
+
+[[confused]]
+name = "design tokens"
+ru = "Именованные цвета и отступы в дизайне."
+en = "Named colors and spacing in design."
+
+[demo]
+html = '''
+<p class="bits"><span data-is="token"></span></p>
+<label class="hidden" for="ai-token-text">[[Описание товара|Product description]]</label>
+<input class="field" id="ai-token-text" maxlength="70" autocomplete="off">
+<div class="acts">
+  <button type="button" class="btn ghost" value="ru">Русский</button>
+  <button type="button" class="btn ghost" value="en">English</button>
+  <button type="button" class="btn ghost" value="code">[[Код|Code]]</button>
+</div>
+<p class="fine">[[Деление примерное: у каждой модели своё|An approximate split: every model has its own]]</p>
+<div class="count" data-is="count"><span class="track"><span class="fill"></span></span><b role="status"></b></div>
+'''
+css = '''
+.field { min-height: 40px; }
+.bits { display: flex; flex-wrap: wrap; gap: 4px 8px; align-content: start; min-height: 58px; margin-bottom: 12px; }
+.bits .word { display: flex; gap: 2px; }
+.bits .bit { padding: 0 5px; border-radius: 5px; background: #ffe08a; color: var(--ink); font: 600 0.9375rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
+.bits .c1 { background: #a9e3f5; }
+.bits .c2 { background: #ffc3b0; }
+.bits .c3 { background: #c9ecb4; }
+.bits .cut.bit { background: none; box-shadow: inset 0 0 0 1px #fff; color: #fff; text-decoration: line-through; }
+.count { display: flex; align-items: center; gap: 12px; }
+.track { flex: 1; height: 12px; border: 2px solid #fff; border-radius: 99px; overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--point); }
+.over .fill { background: #ff8d7a; }
+.count b { font-variant-numeric: tabular-nums; }
+.acts { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 8px; margin: 8px 0; }
+.acts .btn { min-height: 40px; padding: 0 2px; font-size: 0.875rem; }
+.fine { margin-bottom: 8px; font-size: 0.8125rem; line-height: 1.3; }
+'''
+js = '''
+const input = demo.querySelector("input"), bits = demo.querySelector(".bits"), count = demo.querySelector(".count");
+const SAMPLES = { ru: "Керамическая кружка ручной работы, 350 мл", en: "Handmade ceramic mug, holds 350 ml", code: "mug.price = 1200 * 0.9;" };
+let limit = 16;
+function split(text) {
+  return (text.match(/[a-z]+|[а-яё]+|[0-9]+|[^ ]/giu) || ["…"]).map((word) => {
+    const size = /[0-9]/.test(word) ? 3 : /[а-яё]/i.test(word) ? 4 : word.length > 7 ? 5 : 7;
+    return word.match(new RegExp(".{1," + size + "}", "gu"));
+  });
+}
+function show() {
+  let total = 0;
+  bits.replaceChildren(...split(input.value).map((pieces) => {
+    const word = document.createElement("span");
+    word.className = "word";
+    word.append(...pieces.map((text) => {
+      const bit = document.createElement("span");
+      bit.textContent = text;
+      bit.className = "bit c" + total % 4 + (total++ >= limit ? " cut" : "");
+      return bit;
+    }));
+    return word;
+  }));
+  if (!input.value.trim()) total = 0;
+  bits.querySelector(".bit").dataset.is = "token";
+  count.classList.toggle("over", total > limit);
+  demo.querySelector(".fill").style.width = Math.min(100, total / limit * 100) + "%";
+  demo.querySelector(".count b").textContent = total + " / " + limit;
+}
+input.addEventListener("input", show);
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => { input.value = SAMPLES[button.value]; show(); });
+input.value = SAMPLES[document.documentElement.lang] || SAMPLES.en;
+return (knobs) => { limit = knobs.limit; show(); };
+'''

@@ -12,6 +12,8 @@
 | **3. Фронтенд невизуальный** (ждёт просмотра владельца) | То же, со схемами и симуляциями | То же |
 | **4. Бэкенд** (ждёт просмотра владельца) | То же, вход через вопросы простым языком | То же; неэксперт находит нужный подраздел по вопросу |
 | **5. Дизайн** (ждёт просмотра владельца) | Основы, цвет, оптика, стили, дизайн-системы | То же; у каждого стиля есть образец и список свойств |
+| **5а. Движение и советы профи** (ждёт просмотра владельца) | [spec.md](intent/002-motion-and-practices/spec.md), [plan.md](intent/002-motion-and-practices/plan.md): раздел «Движение и анимация», лучшие практики в карточках | У каждого числа в советах есть источник; проверка проходит; владелец посмотрел |
+| **5б. Стили, картинки, слоп и пробелы** (ждёт просмотра владельца) | [spec.md](intent/003-design-and-gaps/spec.md), [plan.md](intent/003-design-and-gaps/plan.md): стили для веба, компонентов и картинок, советы против слопа, раздел «Работа с ИИ», закрытые пробелы | Стиль узнаётся по одному примеру; у стиля есть фраза и для агента, и для генератора картинок; проверка проходит; владелец посмотрел |
 | **6. Релиз** | Проверка доступности и адаптивности, инструкция по установке | Установка с нуля по README работает в обоих инструментах |
 | **Позже. Геймдев** | Отдельный intent | — |
 
@@ -36,8 +38,20 @@
 | Данные | card, table, list, badge, chip, avatar, accordion |
 | Состояния | hover, focus, active, disabled, loading, skeleton, empty state, error |
 | Текст | font size, weight, line height, letter spacing, truncation |
-| Движение | transition, easing, duration, keyframes, stagger, parallax |
 | Единицы | px, rem, em, %, vw и vh, fr, ch, clamp |
+| Картинки и видео | responsive images, image formats, image crop, video player, sprite sheet |
+
+### Движение и анимация
+
+| Подраздел | Примеры терминов |
+|---|---|
+| Основы движения | transition, easing, duration, spring, transform origin, motion tokens |
+| Микровзаимодействия | sliding indicator, press scale, icon morph, loading button, number ticker |
+| Появление и исчезновение | scale in, mask reveal, text reveal, stagger, exit animation |
+| Переходы и перестановки | shared element, layout animation, fade through, view transition |
+| Движение при прокрутке | parallax, hide on scroll, scroll snap, scroll-driven animation |
+| Жесты | swipe to dismiss, rubber banding, momentum, snap points |
+| Постоянное движение | marquee, shimmer, pulse |
 
 ### 2. Фронтенд невизуальный
 
@@ -48,6 +62,7 @@
 | Состояние и данные | state, props, store, side effect, optimistic update |
 | Связь с сервером | fetch, cache, polling, debounce, throttle, CORS |
 | Скорость | LCP, INP, CLS, lazy loading, code splitting |
+| Поиск и превью ссылок | open graph, title и meta description, redirect, favicon, robots.txt |
 | Хранение в браузере | cookie, localStorage, IndexedDB, service worker |
 | Доступность | semantic HTML, ARIA, focus trap, screen reader |
 | Инструменты | bundler, transpiler, linter, type checking, source map |
@@ -72,15 +87,27 @@
 
 | Подраздел | База | Продвинутое |
 |---|---|---|
+| От идеи к задаче | user flow, wireframe, prototype, acceptance criteria | information architecture, A/B test |
 | Цвет | палитра, контраст, акцент, 60-30-10 | OKLCH, тональные шкалы, выбор акцента, золотое сечение |
 | Пропорции и отступы | сетка, шаг 8 px, иерархия | модульная шкала, ряд Фибоначчи, золотое сечение |
 | Типографика | начертания, пары шрифтов, длина строки | модульная шкала, tabular numbers, variable fonts |
 | Оптические поправки | визуальное выравнивание, оптический центр | overshoot, концентрический радиус, kerning |
 | Восприятие и UX | принципы гештальта, эвристики Нильсена | законы Фиттса и Хика, progressive disclosure |
 | Дизайн-системы | токены, компоненты, варианты | семантические токены, темы, Material, Apple HIG |
-| Стили | минимализм, flat, material, скевоморфизм, швейцарский стиль | glassmorphism, Liquid Glass, нейморфизм, необрутализм, bento |
+| Стили сайтов и приложений | минимализм, flat, швейцарский стиль, сайт как газета | glassmorphism, Liquid Glass, необрутализм, bento, Frutiger Aero, пиксельный интерфейс |
+| Стили компонентов | ghost button, pill, наклейка, билет, чек | gradient border, фольга, вырез, светящаяся кромка |
+| Стили для картинок и рекламы | ASCII-арт, пиксель-арт, поп-арт, акварель, line art | ризограф, гравюра, ар-деко, глитч, synthwave, двойная экспозиция |
+| Как описать картинку | план, ракурс, свет, место под текст, референс | фокусное расстояние, схема света, inpainting, seed |
+| Без ИИ-слопа | вид по умолчанию, пустые слова, настоящие данные, бриф | цикл критики, design.md, происхождение картинки |
 
 У стиля показываем: образец интерфейса, узнаваемые свойства, где уместен (сайт, веб-приложение, другое приложение), слабые места, статус — в тренде, классика или ушёл.
+
+### 5. Работа с ИИ
+
+| Подраздел | Примеры терминов |
+|---|---|
+| Модели и запросы | prompt, context window, token, system prompt, hallucination, RAG |
+| Агенты | AI agent, agent instructions, tool calling, MCP, human in the loop, prompt injection |
 
 ### Позже: геймдев
 

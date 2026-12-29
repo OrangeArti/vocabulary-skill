@@ -70,6 +70,10 @@ value = 10
 min = 7
 max = 50
 
+[tip]
+ru = "Не показывайте pagination, когда страница одна, а устаревший номер в адресе ведите на первую."
+en = "Hide pagination when there is only one page, and send an outdated page number in the URL to the first one."
+
 [prompt]
 ru = "Добавь под списком pagination: previous, номера, ellipsis, next. Страниц всего {pages}. Всегда показывай первую, последнюю и текущую страницу. Номер храни в адресе: ?page=4. При смене фильтра возвращай на первую."
 en = "Add pagination for {pages} pages under the list: previous, numbers, ellipsis, next. Always show the first, last and current page. Keep the number in the URL: ?page=4. Go back to page one when a filter changes."

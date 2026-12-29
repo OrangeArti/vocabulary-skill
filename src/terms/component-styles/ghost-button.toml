@@ -1,0 +1,145 @@
+term = "Ghost button"
+level = "base"
+kind = "heuristic"
+aliases = ["outline button", "hollow button", "transparent button"]
+sources = [
+  "https://cxl.com/blog/ghost-buttons/",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/border-as-ghost-button",
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+]
+
+[what]
+ru = "Кнопка из одной рамки и надписи, без заливки: сквозь неё виден фон. Обычно это второе действие рядом с залитой кнопкой."
+en = "A button with only a border and a label, no fill, so the background shows through. Usually the second action next to a filled one."
+
+[search]
+ru = ["прозрачная кнопка с рамкой", "кнопка без заливки", "контурная кнопка", "второстепенная кнопка рядом с главной"]
+en = ["transparent button with border", "button without fill", "outlined secondary button"]
+
+[[parts]]
+name = "border"
+side = "below"
+ru = "Тонкая линия по краю. Только она говорит, что это кнопка."
+en = "The thin line around it. It alone says this is a button."
+pro = { ru = "Держите контраст линии с фоном от 3:1. На фотографии берите 2 px вместо 1.", en = "Keep the line at 3:1 contrast with the background or better. On a photo use 2 px instead of 1." }
+
+[[parts]]
+name = "main button"
+side = "below"
+ru = "Залитая соседка для главного действия. Рядом с ней роль контурной понятна сразу."
+en = "The filled neighbor for the main action. Next to it, the role of the ghost is clear at once."
+
+[[options]]
+name = "on hover"
+ru = "Заливается цветом рамки, а надпись меняет цвет. Так видно, что она нажимается."
+en = "Fills with the border color and the label switches color. This shows it can be clicked."
+
+[[options]]
+name = "on a photo"
+ru = "Подложите лёгкую тень или полупрозрачный тёмный фон, иначе надпись теряется."
+en = "Add a light shade or a half-transparent dark fill, or the label gets lost."
+
+[[options]]
+name = "border + text only"
+ru = "Вид. А роль называется secondary: её можно оформить и по-другому."
+en = "This is the look. The role is called secondary and can be styled in other ways."
+
+[[options]]
+name = "in numbers"
+ru = "В одном тесте CXL контурные кнопки получили на 20% меньше кликов, в другом на нажатие уходило примерно на секунду больше. Это подсказка, а не закон."
+en = "In one CXL test ghost buttons got 20% fewer clicks; in another, people took about a second longer to click them. A hint, not a law."
+
+[[knobs]]
+id = "border"
+ru = "Рамка"
+en = "Border"
+unit = "px"
+value = 2
+min = 1
+max = 4
+[[knobs]]
+id = "fill"
+ru = "Заливка"
+en = "Fill"
+unit = "%"
+value = 0
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Контур отдайте второму действию, главное залейте цветом. Две контурные кнопки рядом не говорят, куда нажимать."
+en = "Give the outline to the second action and fill the main one. Two ghosts side by side do not say where to click."
+
+[[practice]]
+ru = "Решите, какое действие на экране главное, и залейте только его."
+en = "Decide which action on the screen is the main one and fill only that."
+
+[[practice]]
+ru = "Сделайте вторую кнопку того же размера и радиуса, но с прозрачным фоном."
+en = "Make the second button the same size and radius, but with a transparent background."
+
+[[practice]]
+ru = "Учтите рамку в размере: у залитой кнопки задайте такую же, иначе они разойдутся на пару пикселей."
+en = "Count the border in the size: give the filled button the same one, or they will differ by a couple of pixels."
+
+[[practice]]
+ru = "Проверьте надпись на самом светлом и самом пёстром месте фона."
+en = "Check the label on the lightest and the busiest spot of the background."
+
+[[practice]]
+ru = "Добавьте заливку при наведении и заметное кольцо фокуса."
+en = "Add a fill on hover and a visible focus ring."
+
+[prompt]
+ru = "Рядом с залитой кнопкой «Билеты» сделай ghost button «Рейсы»: рамка {border} px цветом текста, заливка {fill}%, те же высота и радиус. При наведении и фокусе она заливается белым, текст темнеет. Контраст текста с фото не ниже 4.5:1, рамки не ниже 3:1."
+en = "Next to the filled Tickets button add a ghost button Timetable: a {border} px border in the text color, {fill}% fill, the same height and radius. On hover and focus it fills with white and the text turns dark. Text contrast on the photo at least 4.5:1, border at least 3:1."
+
+[[confused]]
+name = "disabled"
+ru = "Бледная и не нажимается. Контурная кнопка рабочая, поэтому не делайте её серой."
+en = "Pale and does not respond. A ghost button works, so do not make it gray."
+
+[[confused]]
+name = "link"
+ru = "Ведёт на другую страницу и выглядит как текст. Кнопка выполняет действие."
+en = "Leads to another page and looks like text. A button performs an action."
+
+[[confused]]
+name = "pill shape"
+ru = "Это форма концов. Контурной может быть кнопка любой формы."
+en = "That is the shape of the ends. A button of any shape can be a ghost."
+
+[demo]
+html = '''
+<div class="harbor">
+  <svg class="view" viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="#f2a65a" d="M0 0h320v96H0z"/><path fill="#f7c98b" d="M0 60h320v36H0z"/><circle cx="110" cy="56" r="20" fill="#fff1d0"/>
+    <path fill="#7b5a6b" d="M0 92q40-30 84-18 34-22 70 6 30-10 60 12z"/>
+    <path fill="#12384f" d="M0 90h320v120H0z"/><path fill="#2b617d" d="M180 98h80v2h-80zM206 106h46v2h-46zM250 150h50v2h-50zM230 176h40v2h-40z"/>
+    <path fill="#fff" d="M186 68h62v12h-62zM196 56h40v12h-40z"/><path fill="#b8322a" d="M174 80h90l-10 14h-70zM218 43h10v13h-10z"/><path fill="#12384f" d="M192 72h50v3h-50zM201 61h30v3h-30z"/>
+  </svg>
+  <div class="words"><p class="told" role="status">[[Последний паром в 21:40|Last ferry at 21:40]]</p><p class="route">[[На остров|To the island]]</p>
+  <div class="pair"><button type="button" class="main" data-is="main button">[[Билеты|Tickets]]</button><button type="button" class="hollow" data-is="border">[[Рейсы|Timetable]]</button></div>
+  </div>
+</div>
+'''
+css = '''
+.harbor { position: relative; min-height: 220px; border-radius: 14px; overflow: hidden; display: grid; align-items: end; }
+.view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.words { position: relative; padding: 0 14px 16px; color: #fff; }
+.route { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.told { font-size: 0.875rem; font-weight: 600; }
+.pair { display: flex; gap: 10px; margin-top: 10px; }
+.pair button { min-height: 44px; padding: 0 14px; border: var(--border-width) solid #fff; border-radius: 8px; font-weight: 700; }
+.main { background: #fff; color: #0c2a3d; }
+.hollow { background: rgb(4 18 28 / var(--fill)); color: #fff; transition: background 0.15s, color 0.15s; }
+.hollow:hover, .hollow:focus-visible { background: #fff; color: #0c2a3d; }
+@media (prefers-reduced-motion: reduce) { .hollow { transition: none; } }
+'''
+js = '''
+const harbor = demo.querySelector(".harbor"), told = demo.querySelector(".told");
+demo.querySelector(".main").addEventListener("click", () => kit.say(told, "Билет в корзине", "Ticket in the basket"));
+demo.querySelector(".hollow").addEventListener("click", () => kit.say(told, "18:10, 19:55, 21:40", "18:10, 19:55, 21:40"));
+return (knobs) => { harbor.style.setProperty("--border-width", knobs.border + "px"); harbor.style.setProperty("--fill", knobs.fill / 100); };
+'''

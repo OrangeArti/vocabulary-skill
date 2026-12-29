@@ -59,6 +59,10 @@ name = "role=\"alertdialog\""
 ru = "Роль, по которой программа чтения с экрана понимает, что сообщение важное."
 en = "The role that tells a screen reader the message is important."
 
+[tip]
+ru = "Спрашивайте только перед серьёзным и необратимым и называйте, что пропадёт: «Удалить 3 файла?». Частые вопросы подтверждают не читая."
+en = "Ask only before serious, irreversible actions and name what will be lost: \"Delete 3 files?\". Frequent prompts get confirmed unread."
+
 [prompt]
 ru = "Перед удалением проекта показывай alert dialog: в title — название проекта, в description — что вернуть его нельзя. Кнопки «Отмена» и красная «Удалить», фокус на «Отмена». Нажатие на backdrop не закрывает. Для мелких действий вместо вопроса дай отмену в toast."
 en = "Before deleting a project show an alert dialog: the project name in the title, a description that it cannot be undone. Buttons “Cancel” and a red “Delete”, focus on “Cancel”. A backdrop click does not close it. For small actions offer undo in a toast instead of asking."

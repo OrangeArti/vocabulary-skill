@@ -5,6 +5,8 @@ aliases = ["toggle", "toggle switch"]
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
   "https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-switch.scss",
+  "https://vercel.com/design/guidelines",
+  "https://www.nngroup.com/articles/animation-duration/",
 ]
 
 [what]
@@ -24,6 +26,7 @@ en = "The name of the setting. It stays the same in both positions: “Dark them
 name = "thumb"
 ru = "Кружок, который переезжает с края на край."
 en = "The circle that slides from side to side."
+pro = { ru = "Переезд делайте коротким, около 100 ms: это простой отклик, а не представление.", en = "Keep the slide short, about 100 ms: it is simple feedback, not a show." }
 
 [[parts]]
 name = "track"
@@ -68,6 +71,10 @@ unit = "px"
 value = 4
 min = 0
 max = 8
+
+[tip]
+ru = "Переключайте сразу, не дожидаясь сервера. Если сохранить не вышло, верните назад и объясните, что случилось."
+en = "Flip it at once without waiting for the server. If saving fails, flip it back and say what happened."
 
 [prompt]
 ru = 'Добавь switch «Тёмная тема»: track высотой {height} px и вдвое шире, thumb с отступом {gap} px, role="switch". Настройка применяется сразу и запоминается. Label не меняется при переключении.'

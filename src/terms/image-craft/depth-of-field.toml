@@ -1,0 +1,169 @@
+term = "Depth of field"
+level = "base"
+kind = "standard"
+aliases = ["DoF", "shallow focus"]
+sources = [
+  "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm",
+  "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/bokeh-for-beginners",
+  "https://orbitvu.com/blog/packshot-photography-quick-guide",
+]
+
+[what]
+ru = "Глубина резкости: какая полоса расстояний в кадре чёткая. Всё, что ближе и дальше, постепенно размывается."
+en = "Which band of distances in the frame looks sharp. Everything nearer and farther gradually blurs."
+
+[search]
+ru = ["размытый фон", "глубина резкости", "ГРИП", "боке", "фон не в фокусе", "огоньки кружочками", "размытый фон на фото"]
+en = ["blurred background", "bokeh", "background out of focus", "blurry light circles", "portrait mode", "blurry background photo"]
+
+[[parts]]
+name = "bokeh"
+side = "above"
+ru = "Вид размытой части. Огни вдали превращаются в круги."
+en = "The look of the blurred part. Distant lights turn into circles."
+
+[[parts]]
+name = "foreground"
+side = "above"
+ru = "Предмет ближе точки фокуса. Он тоже размыт, и это даёт глубину."
+en = "Something nearer than the focus point. It blurs too, and that adds depth."
+
+[[parts]]
+name = "sharp zone"
+side = "below"
+ru = "Полоса, где всё чёткое. Малое число f делает её узкой."
+en = "The band where everything is crisp. A small f-number makes it narrow."
+pro = { ru = "Чем ближе камера к предмету, тем полоса уже. Поэтому макросъёмка вся в размытии.", en = "The closer the camera is to the subject, the narrower the band. That is why macro shots are mostly blur." }
+
+[[options]]
+name = "f/1.4 – f/2.8"
+ru = "Узкая полоса: портрет, настроение, один предмет среди пёстрого фона. Nikon для боке советует f/2.8 или число ещё меньше."
+en = "A narrow band: a portrait, a mood, one object on a busy background. For bokeh Nikon advises f/2.8 or faster."
+
+[[options]]
+name = "f/8 – f/11"
+ru = "Предмет чёткий целиком. Обычная точка отсчёта для товара."
+en = "The whole object is sharp. A usual starting point for product shots."
+
+[[options]]
+name = "deep focus"
+ru = "Чётко всё, от травинки до гор: пейзаж, интерьер, архитектура."
+en = "Everything is sharp, from the grass to the mountains: landscapes, interiors, architecture."
+
+[[knobs]]
+id = "f"
+ru = "Число f"
+en = "f-number"
+value = 1.8
+min = 1.4
+max = 16
+step = 0.2
+
+[tip]
+ru = "Для размытого фона просите f/2.8 или меньше и фон подальше от предмета. Для товара наоборот: f/8–f/11."
+en = "For a blurred background ask for f/2.8 or lower and a backdrop far behind. For a product do the opposite: f/8–f/11."
+
+[[practice]]
+ru = "Решите, что должно читаться: только предмет или предмет вместе с местом."
+en = "Decide what should be readable: only the object, or the object with its place."
+
+[[practice]]
+ru = "Назовите точку фокуса: «резкость на ближнем глазу», «на этикетке»."
+en = "Name the focus point: “focus on the near eye”, “on the label”."
+
+[[practice]]
+ru = "Разнесите слои: что-то близко, предмет в середине, огни далеко."
+en = "Spread out the layers: something close, the subject in the middle, lights far away."
+
+[[practice]]
+ru = "Проверьте переход: размытие должно расти с расстоянием. Ровное пятно вокруг чёткого контура выглядит вырезанным."
+en = "Check the transition: blur should grow with distance. An even smear around a crisp outline looks cut out."
+
+[prompt]
+ru = "Покажи товар на первом экране в три слоя: ветка спереди, кружка в фокусе, огни города позади. Размытие как у объектива на f/{f}: чем дальше слой от кружки, тем сильнее blur, саму кружку не размывай. Сделай слои готовыми картинками, а не живым filter: blur на весь экран, чтобы страница не тормозила."
+en = "Show the product on the first screen in three layers: a branch in front, a mug in focus, city lights behind. Blur as a lens at f/{f} would: the farther a layer is from the mug, the stronger the blur, and keep the mug itself sharp. Ship the layers as ready images, not a live full-screen filter: blur, so the page stays fast."
+
+[image]
+ru = "Красная эмалированная кружка с паром на перилах балкона, вечер. Резкость на кружке, f/{f}. На переднем плане у края кадра размытые листья, далеко внизу огни города стали крупными мягкими кругами янтарного и голубого цвета. Размытие нарастает с расстоянием. Фотография, тёплый свет из окна слева."
+en = "A red enamel mug with steam on a balcony railing in the evening. Focus on the mug, f/{f}. Blurred leaves in the foreground at the edge of the frame, city lights far below turned into large soft circles of amber and blue. The blur grows with distance. A photograph, warm window light from the left."
+
+[[confused]]
+name = "bokeh"
+ru = "Характер размытия: круги, шестигранники, мягкость. Глубина резкости говорит, сколько чёткого."
+en = "The character of the blur: circles, hexagons, softness. Depth of field is about how much is sharp."
+
+[[confused]]
+name = "motion blur"
+ru = "Смаз от движения, в одну сторону. Здесь размывает расстояние."
+en = "A smear from movement, in one direction. Here it is distance that blurs."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="photo">
+  <svg viewBox="0 0 320 196" aria-hidden="true">
+    <defs>
+      <linearGradient id="depth-of-field-sky" x2="0" y2="1"><stop stop-color="#101a3a"/><stop offset=".7" stop-color="#3c4a78"/><stop offset="1" stop-color="#b0707a"/></linearGradient>
+      <linearGradient id="depth-of-field-mug" x2="1" y2="0"><stop stop-color="#ff8a66"/><stop offset=".22" stop-color="#d93424"/><stop offset=".75" stop-color="#a81d18"/><stop offset="1" stop-color="#6d1012"/></linearGradient>
+      <linearGradient id="depth-of-field-rail" x2="0" y2="1"><stop stop-color="#7c5b48"/><stop offset=".25" stop-color="#4b352d"/><stop offset="1" stop-color="#2a1e1d"/></linearGradient>
+      <filter id="depth-of-field-city" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0"/></filter>
+      <filter id="depth-of-field-cup" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0"/></filter>
+      <filter id="depth-of-field-leaf" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="0"/></filter>
+    </defs>
+    <path fill="url(#depth-of-field-sky)" d="M0 0h320v196H0z"/>
+    <g filter="url(#depth-of-field-city)"><path fill="#1a2342" d="M-10 200V92h26V74h20v22h18V58h24v30h14V70h10V52l5-14 5 14v40h22V80h26v-26h26v34h16V66h30v26h14V48h22v40h16V72h24v26h22v102z"/><path class="windows" fill="none" stroke="#ffd98c" stroke-width="3" stroke-dasharray="3 5" d="M62 66v80M70 66v60M180 62v70M190 62v50M228 74v60M238 74v40M266 56v80M274 56v60M20 84v50M302 82v50M130 92v40M10 100v40"/></g>
+    <g class="lights"></g>
+    <g filter="url(#depth-of-field-cup)">
+      <path fill="url(#depth-of-field-rail)" d="M-10 160h340v50H-10z"/><path fill="#c79270" d="M-10 159h340v2.5H-10z"/><ellipse cx="172" cy="164" rx="42" ry="5" fill="#000" opacity=".45"/>
+      <path fill="none" stroke="#a81d18" stroke-width="8" d="M192 108q28-4 26 18-2 20-30 20"/>
+      <path fill="url(#depth-of-field-mug)" d="M126 94h70l-3 62q-1 8-9 8h-46q-8 0-9-8z"/><path fill="#fff" opacity=".55" d="M134 102h5l2 50h-4z"/>
+      <ellipse cx="161" cy="94" rx="35" ry="7.5" fill="#f7ead8"/><ellipse cx="161" cy="95.5" rx="31" ry="5.2" fill="#3b1c12"/><path fill="none" stroke="#1b2a55" stroke-width="2.5" d="M126 94a35 7.5 0 0 0 70 0"/>
+      <path fill="#f7ead8" d="M161 114l4 8 9 1-6.5 6 1.5 9-8-4-8 4 1.5-9-6.5-6 9-1z"/>
+      <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".25" d="M150 84q-8-12 0-22t0-22M170 82q-8-11 1-20t1-20"/>
+    </g>
+    <g filter="url(#depth-of-field-leaf)"><path fill="none" stroke="#28452c" stroke-width="4" d="M-6 206Q30 150 62 96"/><g fill="#4f8a45"><path d="M62 96q-22-10-18-40 26 10 18 40zM48 122q-34 4-46-24 32-10 46 24zM46 126q30 12 46-10-24-20-46 10zM28 156q-30 6-42-18 28-12 42 18zM26 160q32 10 48-14-28-16-48 14zM8 188q28 12 48-8-26-18-48 8z"/></g><path fill="none" stroke="#a9cf7c" stroke-width="1.2" d="M62 94q-10-14-16-34M46 121q-20-6-40-20M48 126q22 0 40-8M28 159q22 2 42-10M10 188q20 2 42-7"/></g>
+    <rect data-is="bokeh" x="246" y="44" width="44" height="40" fill="none"/><rect data-is="foreground" x="14" y="80" width="50" height="60" fill="none"/>
+  </svg>
+</div>
+<p class="note" role="status"></p>
+<div class="focus" role="group"><button type="button" aria-pressed="false">[[Листья|Leaves]]</button><button type="button" aria-pressed="true">[[Кружка|Mug]]</button><button type="button" aria-pressed="false">[[Город|City]]</button></div>
+<div class="ruler"><i data-is="sharp zone"></i></div>
+'''
+css = '''
+.photo { border-radius: 12px; overflow: hidden; }
+svg { display: block; width: 100%; }
+.focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+.focus button { min-height: 36px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 600; }
+.focus [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ruler { position: relative; height: 10px; margin-top: 8px; border-radius: 5px; background: repeating-linear-gradient(90deg, #aeb7c8 0 2px, #d6dce7 2px 8px); }
+.ruler i { position: absolute; top: 0; bottom: 0; min-width: 10px; border-radius: 5px; background: var(--accent); }
+.note { margin-top: 8px; line-height: 1.3; }
+'''
+js = '''
+// Расстояния в метрах: листья, кружка, город
+const FAR = [0.7, 1.2, 60], NAMES = ["leaf", "cup", "city"], buttons = [...demo.querySelectorAll("button")];
+const lights = Array.from({ length: 46 }, (_, i) => [(i * 73) % 330 - 4, 62 + (i * 47) % 92, ["#ffc46b", "#ffe2a8", "#ff8f5a", "#9fd0ff", "#ffb3c0"][i % 5]]);
+let f = 1.8, focus = 1;
+// Размер пятна размытия растёт с расстоянием от точки фокуса и падает с числом f
+const spot = (meters) => 26 * Math.abs(1 / FAR[focus] - 1 / meters) / f;
+// Линейка: листья на 1/6, кружка на 1/2, город на 5/6
+const place = (meters) => {
+  const scale = [[0.35, 0], [0.7, 1 / 6], [1.2, 0.5], [60, 5 / 6], [400, 1]], index = Math.max(1, scale.findIndex(([edge]) => meters <= edge));
+  const [from, to] = [scale[index - 1], scale[index]];
+  return from[1] + (to[1] - from[1]) * Math.log(meters / from[0]) / Math.log(to[0] / from[0]);
+};
+function draw() {
+  FAR.forEach((meters, i) => demo.querySelector("#depth-of-field-" + NAMES[i] + " feGaussianBlur").setAttribute("stdDeviation", spot(meters) < 1 ? 0 : spot(meters) * 0.55));
+  const size = spot(60);
+  demo.querySelector(".lights").innerHTML = lights.map(([x, y, color]) => '<circle cx="' + x + '" cy="' + y + '" r="' + (1.3 + size) + '" fill="' + color + '" fill-opacity="' + Math.max(0.3, 1 - size / 9) + '" stroke="' + color + '" stroke-opacity=".6"/>').join("");
+  const limit = 1.7 * f / 26, near = 1 / (1 / FAR[focus] + limit), back = 1 / Math.max(0.0026, 1 / FAR[focus] - limit);
+  const left = place(Math.max(0.35, near)), right = place(Math.min(400, back)), zone = demo.querySelector(".ruler i");
+  zone.style.left = left * 100 + "%"; zone.style.width = (right - left) * 100 + "%";
+  const sharp = FAR.filter((meters) => meters >= near && meters <= back).length, note = demo.querySelector(".note");
+  if (sharp === 3) kit.say(note, "Чётко всё сразу.", "Everything is sharp at once.");
+  else if (sharp === 2) kit.say(note, "Чётко два слоя из трёх.", "Two layers of three are sharp.");
+  else kit.say(note, "Чёток только один слой.", "Only one layer is sharp.");
+}
+buttons.forEach((button, index) => button.addEventListener("click", () => { focus = index; for (const other of buttons) other.ariaPressed = other === button; draw(); }));
+return (knobs) => { f = knobs.f; draw(); };
+'''

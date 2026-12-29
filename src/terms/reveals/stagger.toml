@@ -1,0 +1,135 @@
+term = "Stagger"
+level = "advanced"
+kind = "standard"
+aliases = ["staggered animation"]
+sources = [
+  "https://gsap.com/resources/getting-started/Staggers/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+  "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
+]
+
+[what]
+ru = "Элементы списка появляются не разом, а по очереди, с маленькой паузой между соседями."
+en = "List items appear one after another, with a short pause between neighbors, not all at once."
+
+[search]
+ru = ["элементы появляются по очереди", "список выезжает по одному", "анимация друг за другом"]
+en = ["items appear one by one", "list animates in sequence"]
+
+[[parts]]
+name = "item"
+ru = "Один элемент списка. Все двигаются одинаково, только начинают в разное время."
+en = "One item in the list. They all move the same way but start at different times."
+
+[[parts]]
+name = "stagger"
+ru = "Пауза между началом соседних элементов."
+en = "The pause between the starts of two neighbors."
+
+[[parts]]
+name = "duration"
+side = "above"
+ru = "Сколько двигается один элемент."
+en = "How long one item moves."
+
+[[options]]
+name = "each"
+ru = "Пауза между соседями. Часто от 30 до 100 ms, чтобы последний не заставлял ждать."
+en = "The pause between neighbors. Often 30 to 100 ms, so the last one does not keep people waiting."
+
+[[options]]
+name = "amount"
+ru = "Общее время на всех. Чем больше элементов, тем меньше пауза между ними. Так это называет GSAP."
+en = "The total time shared by all. More items means a smaller pause. GSAP uses this name."
+
+[[options]]
+name = "from"
+ru = "С какого элемента начать: с первого, с последнего или из центра."
+en = "Which item goes first: the first, the last or the center one."
+
+[[options]]
+name = "CSS"
+ru = "В CSS это `animation-delay`, разный для каждого элемента."
+en = "In CSS this is an `animation-delay` that differs for each item."
+
+[[knobs]]
+id = "stagger"
+ru = "Пауза"
+en = "Stagger"
+unit = "ms"
+value = 50
+min = 20
+max = 300
+step = 10
+good = [30, 80]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 100
+max = 1000
+step = 50
+
+[tip]
+ru = "Ставьте паузу 30–80 ms и только там, где список видят изредка. В меню, которое открывают постоянно, очередь начинает раздражать."
+en = "Use a 30–80 ms gap, and only on lists seen occasionally. In a menu people open all the time, the cascade gets annoying."
+
+[prompt]
+ru = "Покажи карточки списка со stagger {stagger} ms: каждая появляется за {duration} ms, снизу вверх на 12 px. Задержку считай только для первых 6 карточек, остальные покажи сразу с шестой."
+en = "Reveal the list cards with a {stagger} ms stagger: each takes {duration} ms and moves up 12 px. Count the delay only for the first 6 cards and show the rest together with the sixth."
+
+[[confused]]
+name = "delay"
+ru = "Одна пауза перед началом. Stagger — это растущая пауза: у каждого следующего больше."
+en = "One pause before the start. A stagger is a growing pause: longer for each next item."
+
+[[confused]]
+name = "keyframes"
+ru = "Шаги внутри движения одного элемента."
+en = "Steps inside the movement of a single item."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel rows">
+    <span class="item" style="--i: 0" data-is="item"></span><span class="time" style="--i: 0"><span class="bar" data-is="duration"></span></span>
+    <span class="item" style="--i: 1"></span><span class="time" style="--i: 1"><span class="wait"></span><span class="bar"></span></span>
+    <span class="item" style="--i: 2"></span><span class="time" style="--i: 2"><span class="wait"></span><span class="bar"></span></span>
+    <span class="item" style="--i: 3"></span><span class="time" style="--i: 3"><span class="wait" data-is="stagger"></span><span class="bar"></span></span>
+  </div>
+  <button type="button" class="btn ghost">[[Ещё раз|Play again]]</button>
+</div>
+'''
+css = '''
+.btn { justify-self: start; }
+.rows { display: grid; grid-template-columns: 2fr 3fr; gap: 8px 16px; }
+.item { height: 24px; border-radius: 6px; background: var(--visual); }
+.time { position: relative; }
+.bar, .wait { position: absolute; top: 4px; height: 16px; }
+.bar { left: calc(var(--i) * var(--step)); width: var(--long); border-radius: 4px; background: #8fa5f0; }
+.wait { left: calc((var(--i) - 1) * var(--step)); width: var(--step); background: repeating-linear-gradient(135deg, #8fa5f0 0 2px, #fff 2px 6px); }
+'''
+js = '''
+let set;
+demo.querySelector("button").addEventListener("click", () => {
+  if (kit.calm.matches) return;
+  for (const [selector, frames] of [
+    [".item", { opacity: [0, 1], translate: ["0 12px", "0 0"] }],
+    [".bar", { clipPath: ["inset(0 100% 0 0)", "inset(0)"] }],
+  ]) {
+    demo.querySelectorAll(selector).forEach((element, index) => {
+      element.getAnimations().forEach((animation) => animation.cancel());
+      element.animate(frames, { duration: set.duration, delay: index * set.stagger, easing: selector === ".item" ? "ease-out" : "linear", fill: "backwards" });
+    });
+  }
+});
+return (knobs) => {
+  set = knobs;
+  const total = 3 * knobs.stagger + knobs.duration;
+  demo.style.setProperty("--step", (knobs.stagger / total) * 100 + "%");
+  demo.style.setProperty("--long", (knobs.duration / total) * 100 + "%");
+};
+'''

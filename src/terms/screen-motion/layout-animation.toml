@@ -1,0 +1,169 @@
+term = "Layout animation"
+level = "advanced"
+kind = "heuristic"
+aliases = ["FLIP", "reorder animation"]
+sources = [
+  "https://aerotwist.com/blog/flip-your-animations/",
+  "https://motion.dev/docs/react-layout-animations",
+  "https://atlassian.design/foundations/motion/",
+  "https://vuejs.org/guide/built-ins/transition-group.html",
+]
+
+[what]
+ru = "Один элемент сменил место, и соседи плавно переезжают на новые места, а не перескакивают. Глаз успевает проследить, кто куда делся."
+en = "One item changes place and its neighbors glide to their new spots instead of jumping. The eye can follow who went where."
+
+[search]
+ru = ["элементы плавно меняются местами", "плитки переезжают при сортировке", "соседи плавно сдвигаются", "анимация перестановки карточек"]
+en = ["items smoothly swap places", "tiles glide when sorted", "neighbors shift smoothly"]
+
+[[parts]]
+name = "moved item"
+ru = "Элемент, который переставили. Он едет поверх остальных."
+en = "The item that was moved. It travels above the others."
+pro = { ru = "Поднимите его над соседями через `z-index` на время движения, иначе он проедет под ними.", en = "Raise it above its neighbors with `z-index` while it moves, or it will slide underneath them." }
+
+[[parts]]
+name = "neighbor"
+ru = "Сосед. Его никто не трогал, но место занято, и он уступает."
+en = "A neighbor. Nobody touched it, but its place is taken, so it gives way."
+[[options]]
+name = "FLIP"
+ru = "First, Last, Invert, Play: запомнить старое место, поставить на новое, сдвинуть обратно и отпустить."
+en = "First, Last, Invert, Play: note the old place, put the item in the new one, shift it back and let go."
+
+[[options]]
+name = "layout"
+ru = "Свойство в библиотеке Motion для React. Она делает FLIP сама."
+en = "A prop in the Motion library for React. It does FLIP for you."
+
+[[options]]
+name = "v-move"
+ru = "Класс в Vue: `<TransitionGroup>` вешает его на переезжающие элементы."
+en = "A Vue class: `<TransitionGroup>` puts it on the items that move."
+
+[[options]]
+name = "View Transitions"
+ru = "Встроено в браузер: дайте каждому элементу своё `view-transition-name`. Прервать такое движение нельзя."
+en = "Built into the browser: give each item its own `view-transition-name`. This motion cannot be interrupted."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 0
+max = 1500
+step = 50
+good = [150, 400]
+[tip]
+ru = "Переставляйте за 150–400 ms и двигайте через `transform`, а не `left` и `top`. Все соседи едут одновременно."
+en = "Reorder in 150–400 ms and move items with `transform`, not `left` and `top`. All neighbors travel at the same time."
+
+[[practice]]
+ru = "Запомните место каждого элемента: `getBoundingClientRect()`. Это First."
+en = "Record where every item is with `getBoundingClientRect()`. That is First."
+
+[[practice]]
+ru = "Переставьте элементы в разметке и измерьте ещё раз. Это Last."
+en = "Reorder the items in the markup and measure again. That is Last."
+
+[[practice]]
+ru = "Верните каждый на старое место через `transform`. Это Invert: на экране пока ничего не изменилось."
+en = "Shift each one back to its old place with `transform`. That is Invert: nothing has changed on screen yet."
+
+[[practice]]
+ru = "Уберите сдвиг с плавным переходом, например 300 ms с ease-out. Это Play."
+en = "Remove the shift with a smooth transition, for example 300 ms with ease-out. That is Play."
+
+[[practice]]
+ru = "Если меняется и размер, следите за текстом: `scale` его растягивает. Надёжнее анимировать только место."
+en = "If the size changes too, watch the text: `scale` stretches it. Animating only the position is safer."
+
+[[practice]]
+ru = "Новое нажатие начинайте с того места, где элементы сейчас, а не с конца прошлого движения."
+en = "Start a new move from where the items are right now, not from the end of the previous one."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` переставляйте сразу."
+en = "Under `prefers-reduced-motion` reorder at once."
+
+[prompt]
+ru = "Добавь layout animation: при перестановке элементов сетки все плавно переезжают на новые места за {duration} ms с ease-out. Используй FLIP и transform, движение можно прервать новым нажатием. При prefers-reduced-motion переставляй сразу."
+en = "Add a layout animation: when grid items are reordered, all of them glide to their new places in {duration} ms with ease-out. Use FLIP and transform, and let a new click interrupt the motion. Under prefers-reduced-motion reorder at once."
+
+[[confused]]
+name = "drag and drop"
+ru = "Способ переставить элемент рукой. Layout animation показывает, как расступаются соседи."
+en = "A way to move an item by hand. A layout animation shows how the neighbors make room."
+
+[[confused]]
+name = "shared element transition"
+ru = "Один элемент превращается в другой на новом экране. Здесь экран тот же, меняется порядок."
+en = "One element turns into another on a new screen. Here the screen is the same and the order changes."
+
+[[confused]]
+name = "stagger"
+ru = "Элементы появляются по очереди. Здесь они уже на экране и едут вместе."
+en = "Items appear one after another. Here they are already on screen and move together."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="grid">
+    <button type="button" data-is="moved item"><i style="--c: var(--visual)"></i>[[Почта|Mail]]</button>
+    <button type="button" data-is="neighbor"><i style="--c: var(--backend)"></i>[[Карты|Maps]]</button>
+    <button type="button"><i style="--c: var(--point)"></i>[[Фото|Photos]]</button>
+    <button type="button"><i style="--c: var(--design)"></i>[[Банк|Bank]]</button>
+    <button type="button"><i style="--c: var(--logic)"></i>[[Книги|Books]]</button>
+    <button type="button"><i style="--c: var(--border)"></i>[[Часы|Clock]]</button>
+  </div>
+  <p class="hint">[[Нажмите на плитку, она встанет первой|Press a tile to move it to the front]]</p>
+  <div class="row">
+    <button type="button" class="btn">[[Перемешать|Shuffle]]</button>
+    <button type="button" class="btn ghost">[[Рывком|Jump]]</button>
+  </div>
+</div>
+'''
+css = '''
+.hint { margin: 0 0 4px; font-weight: 600; line-height: 1.3; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grid button { position: relative; display: grid; justify-items: center; gap: 4px; min-height: 68px; padding: 8px 2px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; }
+.grid [data-is="moved item"] { z-index: 1; }
+.grid i { width: 26px; height: 26px; border-radius: 8px; background: var(--c); }
+.row { justify-content: center; }
+.row .btn { padding: 0 12px; }
+'''
+js = '''
+const grid = demo.querySelector(".grid");
+const [mix, jump] = demo.querySelectorAll(".row button");
+let duration = 300;
+const reorder = (order, moved, smooth = true) => {
+  const first = new Map(order.map((tile) => [tile, tile.getBoundingClientRect()]));
+  for (const tile of order) for (const running of tile.getAnimations()) running.cancel();
+  grid.replaceChildren(...order);
+  for (const tile of order) delete tile.dataset.is;
+  moved.dataset.is = "moved item";
+  order.find((tile) => tile !== moved).dataset.is = "neighbor";
+  if (!smooth || kit.calm.matches || !duration) return;
+  for (const tile of order) {
+    const last = tile.getBoundingClientRect();
+    const shift = (first.get(tile).left - last.left) + "px " + (first.get(tile).top - last.top) + "px";
+    tile.animate({ translate: [shift, "0px 0px"] }, { duration, easing: "cubic-bezier(0.2, 0, 0, 1)" }).onfinish = () => demo.dispatchEvent(new Event("transitionend"));
+  }
+};
+const shuffled = () => {
+  const tiles = [...grid.children];
+  return [4, 2, 5, 0, 3, 1].map((index) => tiles[index]);
+};
+for (const tile of grid.children) {
+  tile.addEventListener("click", () => {
+    reorder([tile, ...[...grid.children].filter((other) => other !== tile)], tile);
+    tile.focus({ preventScroll: true });
+  });
+}
+mix.addEventListener("click", () => reorder(shuffled(), grid.children[4]));
+jump.addEventListener("click", () => reorder(shuffled(), grid.children[4], false));
+return (knobs) => { duration = knobs.duration; };
+'''

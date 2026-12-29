@@ -1,0 +1,228 @@
+term = "Quiet luxury"
+level = "base"
+kind = "trend"
+aliases = ["understated luxury", "old money look", "stealth wealth"]
+sources = [
+  "https://en.wikipedia.org/wiki/Quiet_luxury",
+  "https://trends.daisyui.com/trend/quiet-luxury/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+]
+
+[what]
+ru = "Дорого, но без крика: много воздуха, приглушённые цвета, тонкий шрифт и отличная съёмка вместо золота и крупных логотипов."
+en = "Expensive without shouting: plenty of air, muted color, refined type and excellent photography instead of gold and big logos."
+
+[search]
+ru = ["дорогой сдержанный сайт", "премиальный стиль без золота", "тихая роскошь", "сайт дорогого бренда", "старые деньги"]
+en = ["expensive looking website", "premium but understated", "old money style", "luxury brand site"]
+
+[[parts]]
+name = "wide margins"
+side = "below"
+ru = "Пустые поля вокруг одного предмета. Место говорит: его можно не экономить."
+en = "Empty margins around a single object. The space says nothing here is being squeezed."
+
+[[parts]]
+name = "material"
+side = "above"
+ru = "Крупно показан материал: зерно кожи, шов, мягкая тень. Он убеждает вместо логотипа."
+en = "The material shown large: leather grain, a seam, a soft shadow. It persuades instead of a logo."
+
+[[parts]]
+name = "refined serif"
+side = "above"
+ru = "Тонкий шрифт с засечками обычной толщины. Без капса и восклицательных знаков."
+en = "A refined serif in regular weight. No all caps, no exclamation marks."
+
+[[parts]]
+name = "hairline"
+side = "below"
+ru = "Линия в 1 px вместо рамок и плашек."
+en = "A 1 px line instead of boxes and banners."
+
+[[options]]
+name = "palette"
+ru = "Два-три приглушённых тона от самого товара: камень, табак, графит. Чистые чёрный и белый не обязательны."
+en = "Two or three muted tones taken from the product: stone, tobacco, graphite. Pure black and white are optional."
+
+[[options]]
+name = "copy"
+ru = "Факты вместо восторгов: какая кожа, кто шил, сколько служит."
+en = "Facts instead of praise: which leather, who sewed it, how long it lasts."
+
+[[options]]
+name = "motion"
+ru = "Редкое и медленное: снимок мягко проявляется, и всё."
+en = "Rare and slow: a photo fades in, and that is all."
+
+[[options]]
+name = "best for"
+ru = "Дорогие вещи, отели, архитектура, частная медицина, финансы."
+en = "Costly goods, hotels, architecture, private medicine, finance."
+
+[[options]]
+name = "loud luxury"
+ru = "Противоположность: чёрный с золотом, монограммы, всё капсом."
+en = "The opposite: black and gold, monograms, everything in caps."
+
+[[knobs]]
+id = "air"
+ru = "Поля"
+en = "Margins"
+unit = "px"
+value = 28
+min = 4
+max = 40
+
+[[knobs]]
+id = "voice"
+ru = "Голос"
+en = "Voice"
+choices = ["quiet", "loud"]
+
+[tip]
+ru = "Стиль держится на снимке и полях: без них выйдет пустой бежевый шаблон. Бледный серый текст проверьте, нужно хотя бы 4.5:1."
+en = "Photo and margins carry this style; without them you get an empty beige template. Check pale gray text: it needs at least 4.5:1."
+
+[[practice]]
+ru = "Снимите один предмет крупно, при мягком боковом свете, на фоне в его же тонах."
+en = "Shoot one object large, in soft side light, on a background in its own tones."
+
+[[practice]]
+ru = "Возьмите из снимка два-три цвета и постройте на них всю страницу."
+en = "Pick two or three colors from the photo and build the whole page on them."
+
+[[practice]]
+ru = "Оставьте на экране один предмет, название, цену и одно действие."
+en = "Leave one object, a name, a price and one action on the screen."
+
+[[practice]]
+ru = "Уберите ярлыки «хит» и «премиум», напишите, из чего и как сделана вещь."
+en = "Drop the “bestseller” and “premium” labels; say what it is made of and how."
+
+[[practice]]
+ru = "Проверьте контраст мелкого текста и видимость кнопки: тихо не значит незаметно."
+en = "Check the contrast of small text and that the button is visible: quiet does not mean hidden."
+
+[prompt]
+ru = "Сделай страницу кожаной сумки в стиле quiet luxury, голос {voice}: один крупный снимок, поля от {air} px на телефоне и заметно шире на компьютере, фон и текст в тонах самой кожи, тонкий serif обычной толщины, линии 1 px, одно действие. Вместо похвал факты о материале. Контраст мелкого текста не ниже 4.5:1."
+en = "Build a page for a leather bag in a quiet luxury style, {voice} voice: one large photo, margins from {air} px on a phone and much wider on a desktop, background and text in the tones of the leather, a refined regular-weight serif, 1 px lines, one action. Facts about the material instead of praise. Small text contrast at least 4.5:1."
+
+[image]
+ru = "Предметная съёмка кожаной сумки без логотипа: каштановая гладкая кожа, виден ручной шов, предмет занимает треть кадра, вокруг пустой серо-каменный фон, мягкий боковой свет из окна слева, длинная нежная тень, приглушённые тона, малая глубина резкости, спокойная симметричная композиция."
+en = "Product photo of a leather bag with no logo: smooth chestnut leather, visible hand stitching, the object fills a third of the frame, an empty stone-gray background around it, soft side light from a window on the left, a long gentle shadow, muted tones, shallow depth of field, calm symmetrical composition."
+
+[[confused]]
+name = "minimalism"
+ru = "Убирает лишнее ради ясности, хоть в калькуляторе. Quiet luxury убирает лишнее, чтобы вещь казалась дорогой."
+en = "Removes the extra for clarity, even in a calculator. Quiet luxury removes it so the object feels expensive."
+
+[[confused]]
+name = "editorial style"
+ru = "Журнальная страница: крупные заголовки, колонки, рассказ. Здесь почти нет текста."
+en = "A magazine page with large headlines, columns and a story. Here there is almost no text."
+
+[[confused]]
+name = "earthy organic"
+ru = "Тоже спокойные тона, но с бумагой, листьями и неровным краем. Здесь всё гладко и точно."
+en = "Calm tones too, but with paper, leaves and uneven edges. Here everything is smooth and exact."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shop">
+  <span class="space" data-is="wide margins"></span>
+  <p class="title"><span id="quiet-luxury-name" data-is="refined serif"></span></p>
+  <div class="shot">
+    <svg viewBox="0 0 160 150" role="img" aria-labelledby="quiet-luxury-name">
+      <defs>
+        <linearGradient id="quiet-luxury-hide" x1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#fff" stop-opacity="0.34"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#000" stop-opacity="0.42"/></linearGradient>
+        <radialGradient id="quiet-luxury-fall"><stop offset="0" stop-color="#000" stop-opacity="0.5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <filter id="quiet-luxury-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.5 0 0 0 -0.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      </defs>
+      <ellipse cx="92" cy="139" rx="68" ry="8" fill="url(#quiet-luxury-fall)"/>
+      <path class="strap" d="M52 62C50 6 108 6 108 62"/>
+      <path class="strap back" d="M59 56C59 18 101 18 101 56"/>
+      <g data-is="material">
+        <path class="hide" d="M28 54Q80 49 132 54L141 132Q142 139 134 139H26Q18 139 19 132Z"/>
+        <path fill="url(#quiet-luxury-hide)" d="M28 54Q80 49 132 54L141 132Q142 139 134 139H26Q18 139 19 132Z"/>
+        <path filter="url(#quiet-luxury-grain)" opacity="0.35" d="M28 54Q80 49 132 54L141 132Q142 139 134 139H26Q18 139 19 132Z"/>
+      </g>
+      <path class="fold" d="M27 64Q80 59 133 64"/>
+      <path class="seam" d="M27 67Q80 62 133 67M24 133H136M31 58L24 130M129 58L136 130"/>
+      <path class="tab" d="M46 55h12v24q-6 5-12 0zM102 55h12v24q-6 5-12 0z"/>
+      <g class="crest" aria-hidden="true"><circle cx="80" cy="102" r="23"/><text x="80" y="111" text-anchor="middle">OR</text></g>
+    </svg>
+  </div>
+  <div class="words">
+    <p class="fact"></p>
+    <div class="buy"><i data-is="hairline"></i><span class="tones" role="group" aria-label="Leather">
+      <button type="button" value="#7a4b2e" aria-pressed="true"><span class="hidden">[[Каштан|Chestnut]]</span></button><button type="button" value="#59604f" aria-pressed="false"><span class="hidden">[[Шалфей|Sage]]</span></button><button type="button" value="#34383d" aria-pressed="false"><span class="hidden">[[Графит|Graphite]]</span></button></span>
+      <button type="button" class="order"></button></div>
+  </div>
+</div>
+'''
+css = '''
+--hide: #7a4b2e;
+container-type: inline-size;
+.shop { position: relative; display: grid; background: #cfcdc7; color: #2a2826; font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; transition: background 0.4s; }
+.shot { padding: 0 var(--air); }
+.space { position: absolute; left: 0; bottom: 0; width: var(--air); height: 30%; }
+svg { display: block; width: 100%; height: 146px; }
+.hide, .tab { fill: var(--hide); transition: fill 0.4s; }
+.strap { fill: none; stroke: var(--hide); stroke-width: 6; transition: stroke 0.4s; }
+.back { stroke-width: 4; filter: brightness(0.6); }
+.tab { stroke: rgb(0 0 0 / 0.35); stroke-width: 0.8; }
+.fold { fill: none; stroke: rgb(0 0 0 / 0.45); stroke-width: 1.2; }
+.seam { fill: none; stroke: #e9dcc6; stroke-width: 0.8; stroke-dasharray: 2.6 1.6; opacity: 0.75; }
+.crest { display: none; }
+.words { display: grid; align-content: center; gap: 4px; padding: 8px var(--air) max(var(--air) - 12px, 4px); }
+.title { padding: var(--air) var(--air) 0; font-size: 1.375rem; line-height: 1.15; }
+.fact { font-size: 0.875rem; line-height: 1.35; }
+.buy i { position: absolute; left: 46%; top: -1px; width: 8%; height: 1px; }
+.buy { position: relative; margin-top: 8px; padding-top: 4px; border-top: 1px solid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.tones { display: flex; margin-left: -6px; }
+.tones button { width: 28px; height: 32px; padding: 0; border: 0; background: none; }
+.tones button::before { content: ""; display: block; width: 14px; height: 14px; margin: auto; border-radius: 50%; background: var(--tone); }
+.tones [aria-pressed="true"]::before { outline: 1px solid currentcolor; outline-offset: 3px; }
+.order { min-height: 40px; padding: 0; border: 0; background: none; font-size: 1rem; text-decoration: underline 1px; text-underline-offset: 5px; }
+[data-voice="loud"] { background: radial-gradient(circle at 50% 30%, #3a2d0c, #050505 70%); color: #ffd257; text-transform: uppercase; }
+[data-voice="loud"] .title { font-weight: 900; }
+[data-voice="loud"] .fact { font-weight: 700; }
+[data-voice="loud"] .buy { border-top-width: 4px; }
+[data-voice="loud"] .order { padding: 0 12px; background: linear-gradient(#ffe9a3, #d79a1f); color: #1a1204; font-size: 0.875rem; font-weight: 900; text-decoration: none; }
+[data-voice="loud"] .crest { display: block; fill: none; stroke: #ffd257; stroke-width: 3; }
+[data-voice="loud"] .crest text { fill: #ffd257; stroke: none; font-size: 21px; font-weight: 900; letter-spacing: -2px; }
+[data-voice="loud"] :is(.seam, .fold) { stroke: #ffd257; stroke-width: 2; stroke-dasharray: none; opacity: 1; }
+@container (min-width: 460px) {
+  .shop { grid-template: "shot title" 1fr "shot words" 1fr / 1.15fr 1fr; --air2: calc(var(--air) * 1.4); }
+  .shot { grid-area: shot; padding: var(--air2); }
+  svg { height: 210px; }
+  .title { align-self: end; padding: 0 var(--air2) 0 0; font-size: 1.75rem; }
+  .words { align-content: start; padding: 8px var(--air2) 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+'''
+js = '''
+const shop = demo.querySelector(".shop"), order = demo.querySelector(".order"), tones = [...demo.querySelectorAll(".tones button")];
+let voice = "quiet", booked = false;
+function write() {
+  const loud = voice === "loud";
+  kit.say(demo.querySelector(".title span"), ...(loud ? ["Элит-сумка!", "Elite bag!"] : ["Сумка Нора", "Nora bag"]));
+  kit.say(demo.querySelector(".fact"), ...(loud ? ["Хит! Премиум VIP", "Hot! Premium VIP"] : ["Телячья кожа, ручной шов", "Calf leather, sewn by hand"]));
+  kit.say(order, ...(booked ? ["Отложена", "Reserved"] : loud ? ["Купить!", "Buy now!"] : ["Отложить", "Reserve"]));
+}
+for (const tone of tones) {
+  tone.style.setProperty("--tone", tone.value);
+  tone.addEventListener("click", () => {
+    demo.style.setProperty("--hide", tone.value);
+    for (const other of tones) other.ariaPressed = other === tone;
+  });
+}
+order.addEventListener("click", () => { booked = !booked; write(); });
+return (knobs) => {
+  voice = shop.dataset.voice = knobs.voice;
+  shop.style.setProperty("--air", knobs.air + "px");
+  write();
+};
+'''

@@ -1,0 +1,149 @@
+term = "Scale in"
+level = "base"
+kind = "heuristic"
+aliases = ["pop in", "grow in", "zoom in"]
+sources = [
+  "https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/transition/MaterialFade.java",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
+
+[what]
+ru = "Окно или меню появляется, чуть увеличиваясь до своего размера. Одновременно оно проступает из прозрачного."
+en = "A window or menu appears by growing slightly to its full size. At the same time it fades in from transparent."
+
+[search]
+ru = ["окно появляется с увеличением", "меню вырастает при открытии", "элемент увеличивается при появлении", "ревил с увеличением"]
+en = ["window grows as it opens", "menu pops up with a zoom", "reveal with scale"]
+
+[[parts]]
+name = "start scale"
+side = "above"
+ru = "Размер, с которого начинается рост. Пунктир показывает его."
+en = "The size the growth starts from. The dashed frame shows it."
+pro = { ru = "Чем меньше элемент, тем ближе к 100%: окно с 80%, меню с 90–95%, подсказка с 97%.", en = "The smaller the element, the closer to 100%: a dialog from 80%, a menu from 90–95%, a tooltip from 97%." }
+
+[[parts]]
+name = "final size"
+side = "below"
+ru = "Обычный размер, на нём движение заканчивается."
+en = "The normal size, where the motion ends."
+
+[[options]]
+name = "from 0%"
+ru = "Элемент вылетает из точки. Выглядит так, будто он взялся ниоткуда."
+en = "The element shoots out of a point. It looks as if it came from nowhere."
+
+[[options]]
+name = "from 80%"
+ru = "Так появляются диалоги в Material Design."
+en = "This is how dialogs appear in Material Design."
+
+[[options]]
+name = "from 90–97%"
+ru = "Меню, поповеры и подсказки: рост едва заметен, но окно не выскакивает рывком."
+en = "Menus, popovers and tooltips: the growth is barely visible, yet nothing snaps into place."
+
+[[options]]
+name = "opacity"
+ru = "Рост почти всегда идёт вместе с проявлением: `opacity` от 0 до 1."
+en = "Growth almost always comes with a fade: `opacity` from 0 to 1."
+
+[[knobs]]
+id = "start"
+ru = "Начальный размер"
+en = "Start scale"
+unit = "%"
+value = 80
+min = 0
+max = 100
+good = [80, 97]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 50
+max = 1000
+step = 50
+good = [150, 300]
+
+[tip]
+ru = "Не начинайте с нуля: окно растёт с 80%, меню с 90–95%, и сразу проступает из прозрачного. Закрывайте быстрее, чем открываете."
+en = "Do not start from zero: grow a dialog from 80%, a menu from 90–95%, with a fade. Close faster than you open."
+
+[[practice]]
+ru = "Выберите начальный размер: 80% для окна, 90–95% для меню, 97% для подсказки."
+en = "Pick the start size: 80% for a dialog, 90–95% for a menu, 97% for a tooltip."
+
+[[practice]]
+ru = "Добавьте `opacity` от 0 до 1, чтобы не было видно, как элемент возник."
+en = "Add `opacity` from 0 to 1 so nobody sees the element pop into existence."
+
+[[practice]]
+ru = "Меню и поповер растут от кнопки, которая их открыла: `transform-origin` на стороне кнопки. Окно по центру экрана растёт из своего центра."
+en = "Menus and popovers grow from the button that opened them: set `transform-origin` to that side. A centered dialog grows from its own center."
+
+[[practice]]
+ru = "Открывайте 150–300 ms с ease-out. Закрывайте немного быстрее, например 300 ms и 200 ms."
+en = "Open in 150–300 ms with ease-out. Close a little faster, for example 300 ms and then 200 ms."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте только проявление, без роста."
+en = "Under `prefers-reduced-motion` keep only the fade, without growth."
+
+[prompt]
+ru = "Сделай появление окна через scale-in: scale от {start}% до 100% вместе с opacity от 0 до 1, {duration} ms, ease-out. Закрытие быстрее открытия. При prefers-reduced-motion только opacity."
+en = "Open the dialog with a scale-in: scale from {start}% to 100% together with opacity from 0 to 1, {duration} ms, ease-out. Closing is faster than opening. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "fade in"
+ru = "Только проявление, размер не меняется."
+en = "Only the fade; the size stays the same."
+
+[[confused]]
+name = "spring"
+ru = "Способ движения с отскоком. Scale in может быть с пружиной и без неё."
+en = "A way of moving with a bounce. A scale-in can use a spring or not."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="place" data-is="final size">
+    <div class="panel col"><b>[[Удалить файл?|Delete the file?]]</b><span class="line"></span><span class="line short"></span></div>
+    <span class="start" data-is="start scale"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Показать|Play]]</button>
+    <button type="button" class="btn ghost">[[С нуля|From zero]]</button>
+  </div>
+</div>
+'''
+css = '''
+.place { position: relative; width: min(100%, 280px); margin: 0 auto; }
+.panel { align-content: center; justify-items: center; min-height: 120px; }
+.line { width: 60%; }
+.short { width: 40%; }
+.start { position: absolute; inset: 0; margin: auto; width: calc(var(--start) * 100%); height: calc(var(--start) * 100%); border: 2px dashed var(--movement); border-radius: 10px; pointer-events: none; }
+.row { justify-content: space-between; width: 100%; max-width: 280px; margin: 8px auto 0; }
+'''
+js = '''
+const panel = demo.querySelector(".panel");
+const [again, zero] = demo.querySelectorAll("button");
+let set;
+const play = (start) => {
+  for (const running of panel.getAnimations()) running.cancel();
+  const frames = kit.calm.matches ? { opacity: [0, 1] } : { opacity: [0, 1], scale: [start / 100, 1] };
+  panel.animate(frames, { duration: set.duration, easing: "cubic-bezier(0, 0, 0.3, 1)" });
+};
+again.addEventListener("click", () => play(set.start));
+zero.addEventListener("click", () => play(0));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  demo.style.setProperty("--start", Math.max(knobs.start, 4) / 100);
+  if (!first) play(knobs.start);
+};
+'''

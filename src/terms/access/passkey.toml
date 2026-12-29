@@ -1,0 +1,167 @@
+term = "Passkey"
+level = "base"
+kind = "standard"
+aliases = ["WebAuthn credential", "passwordless sign-in"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys",
+  "https://fidoalliance.org/passkeys/",
+]
+
+[what]
+ru = "Вход без пароля. Секретный ключ хранится у вас, а сайт получает подпись после отпечатка, лица или PIN."
+en = "Sign-in without a password. The secret key stays with you, and the site gets a signature after a fingerprint, a face or a PIN."
+
+[search]
+ru = ["вход по отпечатку без пароля", "войти через Face ID", "ключ доступа", "вход, который нельзя украсть поддельным сайтом"]
+en = ["sign in with Face ID", "log in without a password", "fingerprint login", "sign-in that a fake site cannot steal"]
+
+[[parts]]
+name = "private key"
+side = "above"
+ru = "Секретный ключ. Лежит в устройстве или менеджере паролей, сайту его не показывают."
+en = "The secret key. It lives in a device or a password manager and is never shown to the site."
+
+[[parts]]
+name = "site address"
+side = "above"
+ru = "Ключ привязан к одному сайту. На похожем адресе он не сработает."
+en = "The key is tied to one site. It will not work on a look-alike address."
+
+[[parts]]
+name = "public key"
+side = "below"
+ru = "Всё, что хранит сайт. Им проверяют подпись, но войти с ним нельзя, поэтому красть его бесполезно."
+en = "All the site stores. It checks signatures but cannot sign anyone in, so stealing it is useless."
+
+[[options]]
+name = "synced"
+ru = "Копируется между вашими устройствами через аккаунт или менеджер паролей."
+en = "Copied between your devices through an account or a password manager."
+
+[[options]]
+name = "device-bound"
+ru = "Живёт только в одном устройстве, например в аппаратном ключе."
+en = "Lives in one device only, such as a hardware security key."
+
+[[options]]
+name = "autofill"
+ru = "Браузер предлагает passkey прямо в поле логина: `autocomplete=\"username webauthn\"`."
+en = "The browser offers the passkey right in the login field: `autocomplete=\"username webauthn\"`."
+
+[[options]]
+name = "WebAuthn"
+ru = "Веб-стандарт, через который сайт создаёт и проверяет passkey."
+en = "The web standard a site uses to create and check passkeys."
+
+[tip]
+ru = "Дайте завести на аккаунт два passkey: один на каждый день, второй про запас, на случай потери телефона."
+en = "Let people add two passkeys to an account: one for every day and a spare in case the phone is lost."
+
+[[practice]]
+ru = "Предложите создать passkey после обычного входа, а не заставляйте всех сразу."
+en = "Offer to create a passkey after a normal sign-in instead of forcing everyone at once."
+
+[[practice]]
+ru = "Подключите автозаполнение, чтобы passkey появлялся в поле логина сам."
+en = "Turn on autofill so that the passkey shows up in the login field by itself."
+
+[[practice]]
+ru = "Дайте добавить второй passkey и показать список всех."
+en = "Let people add a second passkey and see the list of all of them."
+
+[[practice]]
+ru = "Разрешите удалить ключ потерянного устройства."
+en = "Let people delete the key of a lost device."
+
+[[practice]]
+ru = "Продумайте восстановление: слабый запасной вход сводит защиту на нет."
+en = "Plan account recovery: a weak fallback cancels the protection."
+
+[prompt]
+ru = "Добавь вход по passkey через WebAuthn, возьми готовую серверную библиотеку. Предлагай создать passkey после обычного входа, включи автозаполнение в поле логина. В настройках покажи список ключей, дай добавить второй и удалить потерянный. Опиши, как человек вернёт доступ без устройства."
+en = "Add passkey sign-in with WebAuthn using an established server library. Offer to create a passkey after a normal sign-in and turn on autofill in the login field. In settings list the keys, let people add a second one and delete a lost one. Describe how someone regains access without the device."
+
+[[confused]]
+name = "biometrics"
+ru = "Отпечаток только открывает ключ на устройстве. На сайт он не уходит."
+en = "A fingerprint only unlocks the key on the device. It is not sent to the site."
+
+[[confused]]
+name = "MFA"
+ru = "Обычно это пароль и второе доказательство. Passkey заменяет пароль, а с PIN или лицом сам даёт два фактора."
+en = "Usually a password plus a second proof. A passkey replaces the password, and with a PIN or a face it is two factors by itself."
+
+[[confused]]
+name = "password manager"
+ru = "Хранит пароли, а с ними и passkey. Пароль из него всё ещё можно ввести на поддельном сайте."
+en = "Stores passwords and often passkeys too. A password from it can still be typed into a fake site."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="phone">
+    <svg class="key" data-is="private key" viewBox="0 0 48 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 8.5 12H27v5h5v-5h4v4h5v-4h4V9H20.5A9 9 0 0 0 12 3zm0 5.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg>
+    <svg class="finger" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 17a15 15 0 0 1 27 2M8 27q1-3 1-5M39 24q1 8-1 14M14 36q3-7 2-13a8 8 0 0 1 16 0q1 9-2 18M24 23q1 10-4 18"/></svg>
+  </div>
+  <div class="site">
+    <div class="url" data-is="site address"><span class="host">pech5.example</span></div>
+    <p class="body" role="status">[[Пекарня «Печь № 5». Войдите, чтобы заказать хлеб|Oven No. 5 bakery. Sign in to order bread]]</p>
+    <div class="store" data-is="public key"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 8.5 12H27v5h5v-5h4v4h5v-4h4V9H20.5A9 9 0 0 0 12 3zm0 5.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg></div>
+  </div>
+</div>
+<div class="pair" role="group" aria-label="Site">
+  <button type="button" value="real" aria-pressed="true">[[Настоящий|Real site]]</button>
+  <button type="button" value="fake" aria-pressed="false">[[Поддельный|Fake site]]</button>
+</div>
+<div class="pair">
+  <button type="button" class="go" value="key">[[По passkey|Use passkey]]</button>
+  <button type="button" class="go" value="pass">[[По паролю|Use password]]</button>
+</div>
+'''
+css = '''
+.scene { display: grid; grid-template-columns: 30% 1fr; gap: 8%; align-items: center; }
+.phone { display: grid; justify-items: center; align-content: space-evenly; height: 136px; max-width: 84px; width: 100%; margin: 0 auto; border: 4px solid #fff; border-radius: 16px; background: #10203a; }
+.phone svg { width: 48px; }
+.key { fill: #ffd23f; }
+.finger { fill: none; stroke: #fff; stroke-width: 2.5px; stroke-linecap: round; }
+.phone.off .finger { stroke: #ff9d8c; }
+.site { overflow: hidden; border-radius: 10px; background: #fff8ea; color: #35210f; }
+.url { padding: 6px 8px; background: #35210f; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.url i { padding: 0 2px; background: #ffd23f; color: #35210f; font-style: normal; }
+.body { min-height: 88px; padding: 8px; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.fake .body { background: #ffe1da; }
+.store { height: 24px; background: #e9d9bd; }
+.store svg { display: block; height: 24px; margin: 0 8px 0 auto; padding: 4px 0; fill: none; stroke: #35210f; stroke-width: 2.5px; }
+.fake .store svg { visibility: hidden; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+.pair button { min-height: 40px; padding: 0 2px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.pair [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.pair .go { border-color: #ffd23f; background: #ffd23f; color: var(--ink); }
+'''
+js = '''
+const phone = demo.querySelector(".phone"), site = demo.querySelector(".site"), body = demo.querySelector(".body");
+const places = [...demo.querySelectorAll("[aria-pressed]")];
+let fake = false;
+for (const place of places) place.addEventListener("click", () => {
+  fake = place.value === "fake";
+  for (const other of places) other.ariaPressed = other === place;
+  site.classList.toggle("fake", fake);
+  phone.classList.remove("off");
+  const dash = document.createElement("i");
+  dash.textContent = "-";
+  demo.querySelector(".host").replaceChildren(...(fake ? ["pech", dash, "5.example"] : ["pech5.example"]));
+  kit.say(body, ...(fake ? ["С виду та же пекарня. Другой только адрес", "It looks like the same bakery. Only the address differs"] : ["Пекарня «Печь № 5». Войдите, чтобы заказать хлеб", "Oven No. 5 bakery. Sign in to order bread"]));
+});
+const act = { key: async () => {
+  phone.classList.toggle("off", fake);
+  if (fake) return kit.say(body, "Ключа для этого адреса нет, красть нечего", "No key for this address, nothing to steal");
+  await kit.send(phone, site, "подпись", "signature");
+  if (!fake) kit.say(body, "Вы вошли. Ключ остался в телефоне", "You are in. The key never left the phone");
+}, pass: async () => {
+  phone.classList.remove("off");
+  const trap = fake;
+  await kit.send(phone, site, "baton77", "baton77", trap ? "bad" : "");
+  if (fake === trap) kit.say(body, ...(trap ? ["Пароль baton77 теперь у мошенников", "The thieves now have the password baton77"] : ["Вы вошли. Но этот пароль можно выманить", "You are in. But this password can be tricked out of you"]));
+} };
+for (const go of demo.querySelectorAll(".go")) kit.run(go, act[go.value]);
+'''

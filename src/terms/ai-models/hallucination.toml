@@ -1,0 +1,124 @@
+term = "Hallucination"
+level = "base"
+kind = "standard"
+aliases = ["confabulation", "made-up facts"]
+sources = [
+  "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+]
+
+[what]
+ru = "Уверенный ответ, который неверен или ничем не подтверждён: несуществующая функция, выдуманная ссылка или цитата."
+en = "A confident answer that is wrong or backed by nothing: a function that does not exist, an invented link or quote."
+
+[search]
+ru = ["нейросеть выдумывает факты", "ИИ врёт", "придуманные ссылки и цитаты", "галлюцинация модели"]
+en = ["AI makes things up", "fake links from AI", "why AI lies"]
+
+[[parts]]
+name = "source"
+side = "above"
+ru = "Текст, на который должен опираться ответ."
+en = "The text the answer should rest on."
+
+[[parts]]
+name = "invented detail"
+side = "below"
+ru = "Выдумка. Написана тем же уверенным тоном, что и правда."
+en = "The invention. Written in the same confident tone as the truth."
+pro = { ru = "Первым делом проверяйте то, что легко выдумать: имена, цифры, ссылки, названия функций.", en = "Check what is easy to invent first: names, numbers, links, function names." }
+
+[[options]]
+name = "contradicts source"
+ru = "В источнике одно, в ответе другое."
+en = "The source says one thing, the answer another."
+
+[[options]]
+name = "not in source"
+ru = "В источнике этого нет вообще. Заметить труднее."
+en = "The source does not mention it at all. Harder to notice."
+
+[[options]]
+name = "fake reference"
+ru = "Ссылка, книга или функция, которых не существует."
+en = "A link, a book or a function that does not exist."
+
+[tip]
+ru = "Разрешите ответ «не знаю» и попросите к каждому утверждению дословную цитату. Нет цитаты — утверждение убрать."
+en = "Allow “I don’t know” and ask for a word-for-word quote behind every claim. No quote, no claim."
+
+[[practice]]
+ru = "Дайте источник: документ, страницу, код."
+en = "Give a source: a document, a page, code."
+
+[[practice]]
+ru = "Разрешите ответить «в источнике этого нет»."
+en = "Allow the answer “the source does not say”."
+
+[[practice]]
+ru = "Попросите сначала выписать дословные цитаты, потом отвечать по ним."
+en = "Ask for word-for-word quotes first, then an answer based on them."
+
+[[practice]]
+ru = "Откройте ссылки и запустите код сами: эти приёмы снижают число выдумок, но не до нуля."
+en = "Open the links and run the code yourself: these steps reduce inventions but do not remove them all."
+
+[prompt]
+ru = "Ответь только по приложенному документу. Сначала выпиши дословные цитаты, потом сделай вывод и к каждому утверждению поставь номер цитаты. Если в документе ответа нет, так и напиши. Утверждения без цитаты убери."
+en = "Answer only from the attached document. First copy the word-for-word quotes, then draw the conclusion and put a quote number after each claim. If the document has no answer, say so. Remove claims without a quote."
+
+[[confused]]
+name = "bug"
+ru = "Ошибка в коде обычно повторяется при тех же условиях. Выдумка может появиться в одном ответе и пропасть в другом."
+en = "A bug usually repeats under the same conditions. An invention may show up in one answer and not in the next."
+
+[[confused]]
+name = "prompt injection"
+ru = "Там модель сбил чужой текст. Здесь она ошиблась сама."
+en = "There someone else’s text misled the model. Here it went wrong on its own."
+
+[demo]
+html = '''
+<div class="sheet">
+<blockquote data-is="source"><small>[[Из путеводителя|From the guidebook]]</small><span class="q">[[Маяк построен в 1898 году.|The lighthouse was built in 1898.]]</span> [[Высота башни 24 метра.|The tower is 24 meters high.]] [[Открыт с мая по сентябрь.|Open from May to September.]]</blockquote>
+<div class="acts">
+  <button type="button" class="check" aria-pressed="false">[[Сверить|Check]]</button>
+  <button type="button" class="allow" aria-pressed="false">[[Можно «не знаю»|“I don’t know” is OK]]</button>
+</div>
+<p class="fine">[[Ответ модели, подготовлен заранее|The model’s answer, prepared in advance]]</p>
+<ul class="claims">
+  <li class="yes"><i aria-hidden="true"></i><span>[[Маяк стоит с 1898 года.|The lighthouse dates from 1898.]] <small>[[есть цитата|quote found]]</small></span></li>
+  <li class="builder"><i aria-hidden="true"></i><span><span class="who"></span> <small class="proof"></small></span></li>
+  <li class="no" data-is="invented detail"><i aria-hidden="true"></i><span>[[Вход стоит 5 евро.|Entry costs 5 euros.]] <small>[[цитаты нет|no quote]]</small></span></li>
+</ul>
+</div>
+'''
+css = '''
+blockquote { margin: 0; padding: 10px 14px; border-left: 6px solid #e0a526; background: #fbf3dc; color: #33270c; font: 0.9375rem/1.45 Georgia, "Times New Roman", serif; }
+blockquote small { display: block; font-size: 0.8125rem; font-style: italic; }
+.checked .q { background: #bfe8c4; box-shadow: 0 0 0 2px #bfe8c4; }
+.acts { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; margin: 10px 0 6px; }
+button { min-height: 44px; padding: 2px 4px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.fine { margin-bottom: 6px; color: #c5ebf4; font-size: 0.8125rem; }
+.claims { padding: 6px 0; border-radius: 12px; background: #fff; color: var(--ink); font-size: 0.9375rem; line-height: 1.3; }
+.claims li { display: flex; align-items: baseline; gap: 8px; padding: 5px 12px; }
+.claims i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.claims small { display: none; padding: 1px 6px; border-radius: 4px; background: #d9f2dc; color: #14532d; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.checked .claims small { display: inline-block; }
+.checked .claims .no { background: #ffe5e0; }
+.checked .no small { background: #a3200f; color: #fff; }
+.checked .no i { background: #a3200f; border-radius: 0; rotate: 45deg; }
+.checked .yes i { background: #1c7a3a; }
+'''
+js = '''
+const sheet = demo.querySelector(".sheet"), check = demo.querySelector(".check"), allow = demo.querySelector(".allow"), builder = demo.querySelector(".builder");
+let honest = false;
+function show() {
+  builder.className = "builder " + (honest ? "yes" : "no");
+  kit.say(builder.querySelector(".who"), ...(honest ? ["Кто его проектировал, в тексте не сказано.", "The text does not name the architect."] : ["Его проектировал Карл Линд.", "It was designed by Karl Lind."]));
+  kit.say(builder.querySelector(".proof"), ...(honest ? ["честно", "honest"] : ["цитаты нет", "no quote"]));
+}
+check.addEventListener("click", () => { check.ariaPressed = sheet.classList.toggle("checked"); });
+allow.addEventListener("click", () => { honest = !honest; allow.ariaPressed = honest; show(); });
+show();
+'''

@@ -69,6 +69,10 @@ value = 140
 min = 4
 max = 240
 
+[tip]
+ru = "Берите отступы и размеры из короткой шкалы, например 4, 8, 16, 24, 32, а не подбирайте каждый раз новое число."
+en = "Take spacing and sizes from a short scale such as 4, 8, 16, 24, 32 instead of a new number each time."
+
 [prompt]
 ru = "Сделай блок шириной {size} px. Px оставь для рамок и мелких отступов, а размер текста задай в rem, чтобы он рос вместе с настройками пользователя."
 en = "Make the block {size} px wide. Keep px for borders and small gaps, and set text size in rem so it follows the user’s settings."

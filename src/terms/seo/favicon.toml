@@ -1,0 +1,146 @@
+term = "Favicon"
+level = "base"
+kind = "standard"
+aliases = ["site icon", "tab icon"]
+sources = [
+  "https://developers.google.com/search/docs/appearance/favicon-in-search",
+]
+
+[what]
+ru = "Маленький значок сайта: во вкладке браузера, в закладках и рядом с адресом в поиске."
+en = "The small icon of a site: in the browser tab, in bookmarks and next to the address in search results."
+
+[search]
+ru = ["значок на вкладке", "иконка сайта", "фавикон", "маленький логотип в браузере", "вместо значка глобус"]
+en = ["icon in the browser tab", "small site logo", "globe instead of my icon"]
+
+[[parts]]
+name = "tab icon"
+side = "above"
+ru = "Так значок выглядит на деле: 16 px во вкладке."
+en = "The icon as people see it: 16 px in a tab."
+
+[[parts]]
+name = "dark tab"
+side = "above"
+ru = "Та же вкладка в тёмной теме. Тёмный знак без подложки здесь пропадает."
+en = "The same tab in a dark theme. A dark mark without a backing disappears here."
+
+[[parts]]
+name = "pixels"
+side = "below"
+ru = "Тот же значок под лупой: видно, сколько квадратиков досталось рисунку."
+en = "The same icon under a magnifier: you see how few squares the drawing gets."
+
+[[options]]
+name = "square"
+ru = "Файл квадратный, 1:1. Google просит не меньше 8 × 8 px, а советует больше 48 × 48 px."
+en = "The file is square, 1:1. Google requires at least 8 × 8 px and recommends more than 48 × 48 px."
+
+[[options]]
+name = "PNG, ICO"
+ru = "Эти форматы Google показывает в поиске. SVG в его списке нет, поэтому рядом с SVG положите PNG."
+en = "Formats Google shows in search. SVG is not on its list, so ship a PNG next to the SVG."
+
+[[options]]
+name = "stable URL"
+ru = "Адрес файла лучше не менять: Google просит держать его постоянным."
+en = "Do not keep changing the file address: Google asks for a stable one."
+
+[[knobs]]
+id = "size"
+ru = "Размер под лупой"
+en = "Magnified size"
+unit = "px"
+value = 16
+min = 16
+max = 96
+step = 8
+
+[tip]
+ru = "Не уменьшайте логотип, а нарисуйте знак заново: одна фигура, два цвета, своя подложка. И смотрите на него в 16 px."
+en = "Do not shrink the logo, redraw it: one shape, two colors, its own backing. Then judge it at 16 px."
+
+[[practice]]
+ru = "Выберите одну деталь логотипа: букву, силуэт, предмет."
+en = "Pick one detail of the logo: a letter, a silhouette, an object."
+
+[[practice]]
+ru = "Нарисуйте её в квадрате почти до краёв, без надписей и тонких линий."
+en = "Draw it in a square almost edge to edge, with no words or thin lines."
+
+[[practice]]
+ru = "Проверьте в 16 px на светлой и на тёмной вкладке."
+en = "Check it at 16 px on a light tab and on a dark one."
+
+[[practice]]
+ru = "Сохраните PNG крупнее 48 × 48 px и подключите через `<link rel=\"icon\">`."
+en = "Export a PNG larger than 48 × 48 px and connect it with `<link rel=\"icon\">`."
+
+[prompt]
+ru = "Сделай favicon: не уменьшенный логотип, а один простой знак из двух цветов на своей подложке, квадрат 1:1. Нужны SVG и PNG 96 × 96 px, подключи через link rel=\"icon\". Покажи знак в {size} px на светлой и тёмной вкладке, чтобы я проверил, читается ли он."
+en = "Make a favicon: not a shrunken logo but one simple two-color mark on its own backing, square 1:1. I need an SVG and a 96 × 96 px PNG, connected with link rel=\"icon\". Show the mark at {size} px on a light and a dark tab so I can check that it reads."
+
+[[confused]]
+name = "logo"
+ru = "Полный знак компании, часто с названием. В 16 px он превращается в кашу."
+en = "The full company mark, often with its name. At 16 px it turns to mush."
+
+[[confused]]
+name = "icon"
+ru = "Значок внутри интерфейса: лупа, корзина. Favicon обозначает весь сайт."
+en = "A sign inside the interface: a magnifier, a bin. A favicon stands for the whole site."
+
+[demo]
+html = '''
+<div class="tabs">
+  <span class="tab"><canvas width="16" height="16" data-is="tab icon"></canvas><span>[[Ладья|Rook Club]]</span></span>
+  <span class="tab night" data-is="dark tab"><canvas width="16" height="16"></canvas><span>[[Ладья|Rook Club]]</span></span>
+</div>
+<div class="desk">
+  <canvas class="big" data-is="pixels" role="img" aria-label="Favicon"></canvas>
+  <div class="marks" role="group" aria-label="Favicon">
+    <button type="button" value="logo" aria-pressed="false">[[Весь логотип|Whole logo]]</button>
+    <button type="button" value="bare" aria-pressed="false">[[Без подложки|No backing]]</button>
+    <button type="button" value="mark" aria-pressed="true">[[Простой знак|Simple mark]]</button>
+  </div>
+</div>
+'''
+css = '''
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 8px 0; border-radius: 12px 12px 0 0; background: #aab4c8; }
+.tab { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 10px; border-radius: 8px 8px 0 0; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.2; }
+.tab canvas { flex: none; width: 16px; height: 16px; }
+.night { background: #1d2230; color: #fff; }
+.desk { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 14px; border-radius: 0 0 12px 12px; background: #fff; }
+.big { width: 124px; height: 124px; background: #e6e9f0; image-rendering: pixelated; }
+.marks { display: grid; gap: 6px; max-width: 200px; }
+.marks button { min-height: 38px; padding: 0 6px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.1; }
+.marks [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const [light, dark] = demo.querySelectorAll(".tab canvas"), big = demo.querySelector(".big"), buttons = [...demo.querySelectorAll(".marks button")];
+const rook = new Path2D("M18 14h12v9h9v-9h22v9h9v-9h12v24l-9 8v22l11 12v10H16V80l11-12V46l-9-8z");
+const shield = new Path2D("M50 3l42 12v36c0 24-20 38-42 46C28 89 8 75 8 51V15z");
+let look = "mark", size = 16;
+function paint(canvas, pixels) {
+  canvas.width = canvas.height = pixels;
+  const pen = canvas.getContext("2d");
+  pen.scale(pixels / 100, pixels / 100);
+  if (look === "mark") { pen.fillStyle = "#1f6b4a"; pen.beginPath(); pen.roundRect(0, 0, 100, 100, 18); pen.fill(); pen.fillStyle = "#fff"; pen.fill(rook); return; }
+  if (look === "bare") { pen.fillStyle = "#16203a"; pen.fill(rook); return; }
+  pen.fillStyle = "#1f6b4a"; pen.fill(shield);
+  pen.save(); pen.clip(shield);
+  for (let row = 0; row < 12; row++) for (let column = row % 2; column < 12; column += 2) { pen.fillStyle = "#d9b45a"; pen.fillRect(column * 8.5, row * 8.5, 8.5, 8.5); }
+  pen.restore();
+  pen.strokeStyle = "#16203a"; pen.lineWidth = 3; pen.stroke(shield);
+  pen.save(); pen.translate(27, 16); pen.scale(0.46, 0.46); pen.fillStyle = "#fff"; pen.fill(rook); pen.lineWidth = 4; pen.stroke(rook); pen.restore();
+  pen.fillStyle = "#fff"; pen.fillRect(6, 62, 88, 17); pen.strokeRect(6, 62, 88, 17);
+  pen.fillStyle = "#16203a"; pen.font = "700 11px Georgia, serif"; pen.textAlign = "center"; pen.fillText("ROOK CLUB 1924", 50, 74.5, 82);
+}
+function draw() {
+  paint(light, 16); paint(dark, 16); paint(big, size);
+  for (const button of buttons) button.ariaPressed = button.value === look;
+}
+for (const button of buttons) button.addEventListener("click", () => { look = button.value; draw(); });
+return (knobs) => { size = knobs.size; draw(); };
+'''

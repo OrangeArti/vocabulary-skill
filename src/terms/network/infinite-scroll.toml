@@ -5,6 +5,7 @@ aliases = ["endless scrolling"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
   "https://www.w3.org/WAI/ARIA/apg/patterns/feed/",
+  "https://www.nngroup.com/articles/infinite-scrolling-tips/",
 ]
 
 [what]
@@ -31,6 +32,7 @@ name = "loader"
 side = "below"
 ru = "Строка, по которой видно, что новая порция в пути."
 en = "The line that shows the next batch is on its way."
+pro = { ru = "Если загрузка не удалась, оставьте на месте индикатора кнопку «Повторить», а уже показанный список не убирайте.", en = "If loading fails, put a Retry button where the loader was and keep the items already shown." }
 
 [[options]]
 name = "rootMargin"
@@ -66,6 +68,10 @@ value = 80
 min = 0
 max = 200
 step = 10
+
+[tip]
+ru = "Где ищут конкретную вещь или сравнивают варианты, чаще берите страницы или кнопку «Показать ещё», а не бесконечную ленту."
+en = "Where people look for something specific or compare options, prefer pagination or a Load more button over an endless feed."
 
 [prompt]
 ru = "Сделай infinite scroll через IntersectionObserver: грузи по 20 записей, начинай за {zone} px до конца. Покажи loader, конец списка и ошибку с кнопкой «Повторить». При возврате назад сохрани место прокрутки."

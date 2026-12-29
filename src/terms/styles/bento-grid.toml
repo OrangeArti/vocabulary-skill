@@ -6,6 +6,8 @@ sources = [
   "https://www.freecodecamp.org/news/bento-grids-in-web-design/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
   "https://bentogrids.com/",
+  "https://vercel.com/design/guidelines",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -17,8 +19,7 @@ ru = [
   "плитки разного размера",
   "сетка карточек как у Apple",
   "блоки как в коробке для еды",
-  "одна большая плитка и маленькие вокруг",
-]
+  "одна большая плитка и маленькие вокруг", "бенто"]
 en = ["tiles of different sizes", "Apple style feature grid", "one big card with small ones around"]
 
 [[parts]]
@@ -79,9 +80,33 @@ value = 16
 min = 0
 max = 28
 
+[tip]
+ru = "Если плитка нажимается, делайте кликабельной всю плитку, а при наведении часто чуть приподнимают её."
+en = "If a tile is clickable, make the whole tile clickable; on hover it is often lifted slightly."
+
+[[practice]]
+ru = "Выпишите факты и решите, какой главный: он получит большую плитку."
+en = "List the facts and decide which one leads: it gets the large tile."
+
+[[practice]]
+ru = "Дайте каждой плитке одну мысль и разный вид: число, картинка, график."
+en = "Give each tile one idea and its own form: a number, a picture, a chart."
+
+[[practice]]
+ru = "Уберите плитки, которые добавлены только для ровного края."
+en = "Drop tiles that exist only to square off the edge."
+
+[[practice]]
+ru = "Проверьте порядок на телефоне: плитки встанут в один столбец."
+en = "Check the order on a phone: tiles fall into one column."
+
 [prompt]
 ru = "Собери блок возможностей как bento grid: CSS Grid из 3 колонок, одна hero tile 2 на 2, остальные меньше, gap {gap} px, радиус {radius} px у всех плиток. В каждой плитке одна мысль. На телефоне — один столбец, hero tile первой."
 en = "Build the features section as a bento grid: a 3-column CSS Grid, one 2 by 2 hero tile, the rest smaller, gap {gap} px, radius {radius} px on every tile. One idea per tile. On a phone use one column with the hero tile first."
+
+[image]
+ru = "Рекламная композиция из шести плиток разного размера с одинаковыми зазорами и скруглёнными углами. В самой большой наушники крупным планом, в остальных одна деталь на плитку: шов, кнопка, чехол, цифра. Ровный светлый фон, спокойный студийный свет."
+en = "An ad composition of six tiles of different sizes with equal gaps and rounded corners. The largest shows headphones close up, each other tile holds one detail: a seam, a button, the case, a number. Plain light background, calm studio light."
 
 [[confused]]
 name = "card grid"

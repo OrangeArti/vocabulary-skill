@@ -1,0 +1,164 @@
+term = "Generic motif"
+level = "advanced"
+kind = "heuristic"
+aliases = ["visual elevator music", "visual cliche", "stock-looking image"]
+sources = [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12827715/",
+]
+
+[what]
+ru = "Безопасная знакомая картинка, к которой модель сползает без присмотра: маяк в шторм, дворцовый зал. Красиво и ни о чём."
+en = "The safe, familiar picture a model slides into when left alone: a lighthouse in a storm, a palace hall. Pretty and about nothing."
+
+[search]
+ru = ["картинка ни о чём", "нейросеть рисует одно и то же", "банальная картинка", "похоже на стоковое фото", "маяк в шторм", "мозг и робот на картинке про ии"]
+en = ["AI pictures all look the same", "looks like stock photo", "boring generic image", "same picture every time", "robot brain cliche"]
+
+[[parts]]
+name = "request"
+side = "below"
+ru = "Что просили. Подпись осталась, а картинка о ней забыла."
+en = "What was asked for. The caption is still there, the picture has forgotten it."
+
+[[parts]]
+name = "motif"
+side = "above"
+ru = "Штамп: знакомый предмет по центру и драматичный свет. Подошёл бы к любому тексту."
+en = "The cliche: a familiar object in the center and dramatic light. It would fit any text."
+
+[[options]]
+name = "12 motifs"
+ru = "В опыте модели 100 раз по кругу описывали и рисовали картинку. Все 700 цепочек пришли к 12 сюжетам, среди них штормовые маяки и дворцовые интерьеры."
+en = "In one study models described and redrew a picture 100 times in a loop. All 700 chains ended in 12 motifs, stormy lighthouses and palace interiors among them."
+
+[[options]]
+name = "one prompt"
+ru = "Опыт касается кругов без человека. Про одиночный запрос он ничего не говорит."
+en = "The study is about loops with no person in them. It says nothing about a single prompt."
+
+[[options]]
+name = "on purpose"
+ru = "Маяк уместен, если история и правда о маяке."
+en = "A lighthouse is fine when the story really is about a lighthouse."
+
+[[options]]
+name = "not proof"
+ru = "Банальный сюжет не доказывает, что рисовал ИИ: стоковые фото грешили этим раньше."
+en = "A banal subject does not prove AI drew it: stock photos did this long before."
+
+[[knobs]]
+id = "rounds"
+ru = "Кругов без человека"
+en = "Rounds unattended"
+value = 5
+min = 0
+max = 5
+
+[tip]
+ru = "Добавьте одну деталь, которую знаете только вы: кот в кабине, номер на пчеле. И смотрите на результат после каждого круга."
+en = "Add one detail only you know: a cat in the cab, a number on the bee. And look at the result after every round."
+
+[[practice]]
+ru = "Напишите, о чём картинка, одной фразой с местом и временем."
+en = "Say what the picture is about in one phrase with a place and a time."
+
+[[practice]]
+ru = "Добавьте деталь, которой нет ни у кого другого: предмет, починку, имя."
+en = "Add a detail nobody else has: an object, a repair, a name."
+
+[[practice]]
+ru = "Попросите три разных сюжета, а не три варианта одного."
+en = "Ask for three different subjects, not three versions of one."
+
+[[practice]]
+ru = "Закройте подпись рукой: понятно ли, к какому тексту эта картинка?"
+en = "Cover the caption: can you tell which text the picture belongs to?"
+
+[[practice]]
+ru = "Не давайте модели самой описывать, оценивать и перерисовывать картинку много раз подряд."
+en = "Do not let a model caption, judge and redraw its own picture many times in a row."
+
+[prompt]
+ru = "Подбери картинки к статьям. Для каждой сначала предложи три разных сюжета из самого текста, с одной деталью, которой нет в других статьях. Останавливайся и показывай мне результат не реже чем через {rounds} кругов правок, где 0 — сразу. Маяки, закаты и светящиеся шары не бери, если статья не о них."
+en = "Choose pictures for the articles. For each, first suggest three different subjects taken from the text itself, with one detail no other article has. Stop and show me the result at least every {rounds} rounds of edits, where 0 means right away. Use lighthouses, sunsets and glowing orbs only if the article is about them."
+
+[image]
+ru = "Красный трамвай номер 7 в депо ранним утром, за лобовым стеклом на приборной панели спит серый кот. Вид спереди и чуть сбоку, трамвай срезан правым краем кадра, ровный свет из ворот депо, на полу лужа и мокрые рельсы, документальная фотография, приглушённые цвета."
+en = "A red number 7 tram in its depot early in the morning, a gray cat asleep on the dashboard behind the windscreen. Front view slightly from the side, the tram cropped by the right edge, even light from the depot gate, a puddle and wet rails on the floor, documentary photo, muted color."
+
+[[confused]]
+name = "archetype"
+ru = "Знакомый образ, который автор выбрал намеренно, чтобы его сразу поняли."
+en = "A familiar image an author chose on purpose, so that people get it at once."
+
+[[confused]]
+name = "AI sheen"
+ru = "Там дело в отделке: гладко и блестит. Здесь — в сюжете."
+en = "That is about the finish: smooth and shiny. This is about the subject."
+
+[[confused]]
+name = "default AI look"
+ru = "То же сползание к среднему, но в вёрстке сайта."
+en = "The same slide to the average, but in page design."
+
+[demo]
+plate = "plain"
+html = '''
+<button type="button" class="btn add" aria-pressed="false">[[Добавить деталь|Add a detail]]</button>
+<div class="wall">
+  <figure><svg viewBox="0 0 100 124" aria-hidden="true"></svg><figcaption data-is="request"></figcaption></figure>
+  <figure><svg viewBox="0 0 100 124" aria-hidden="true"></svg><figcaption></figcaption></figure>
+  <figure><svg viewBox="0 0 100 124" data-is="motif" aria-hidden="true"></svg><figcaption></figcaption></figure>
+</div>
+<div class="act"><p role="status"></p><small>[[Имитация опыта, нарисовано вручную|A simulation, drawn by hand]]</small></div>
+'''
+css = '''
+.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.wall svg { display: block; width: 100%; height: auto; background: #101d2c; }
+.wall g { transition: opacity 0.35s, transform 0.35s; }
+.thing { transform-origin: 50px 66px; }
+figcaption { min-height: 2.5em; font-size: 0.875rem; font-weight: 600; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.add { width: 64%; min-height: 44px; margin-bottom: 10px; padding: 0 6px; }
+.act { display: grid; gap: 4px; margin: 6px 0 0 34%; }
+.act p { min-height: 4.05em; font-weight: 600; line-height: 1.35; }
+.act small { color: var(--muted); font-size: 0.8125rem; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .wall g { transition: none; } }
+'''
+js = '''
+const SHOW = [1, 0.95, 0.75, 0.45, 0.15, 0];
+const THINGS = [
+  { name: ["Трамвай", "Tram"], own: ["Трамвай с котом", "Tram with a cat"], bg: "#f2cf6b",
+    art: '<path d="M0 0h100v84H0z" fill="#f2cf6b"/><path d="M0 26h22v58H0zM80 14h20v70H80z" fill="#dfae4a"/><path d="M5 34h5v8H5zM13 34h5v8h-5zM5 50h5v8H5zM13 50h5v8h-5zM86 24h5v8h-5zM86 40h5v8h-5z" fill="#fff3c9"/><path d="M0 84h100v40H0z" fill="#6f6a66"/><path d="M36 100l-14 24M64 100l14 24" stroke="#cfcac4" stroke-width="3"/><path d="M40 18l10-10 10 10M50 18v8M20 7h60" stroke="#33302e" stroke-width="2" fill="none"/><path d="M26 34q0-10 10-10h28q10 0 10 10v62q0 6-6 6H32q-6 0-6-6z" fill="#c8321f"/><path d="M26 70h48v6H26z" fill="#fff"/><path d="M31 40h38v26H31z" fill="#24435a"/><path d="M36 28h28v8H36z" fill="#1b1b1b"/><text x="50" y="35" text-anchor="middle" font-size="8" font-weight="700" fill="#ffd23f">7</text><circle cx="34" cy="86" r="4" fill="#fff3c9"/><circle cx="66" cy="86" r="4" fill="#fff3c9"/>',
+    more: '<path d="M38 66q-2-13 8-13l0-1q-3-3-2-9l4 3h5l4-3q1 6-2 9 10 2 8 14z" fill="#e9dcc8"/><path d="M47 49h2M53 49h2" stroke="#24435a" stroke-width="1.6"/><path d="M63 64q6-2 3-9" stroke="#e9dcc8" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+  { name: ["Пчела", "Bee"], own: ["Пчела №23", "Bee no. 23"],
+    art: '<path d="M0 0h100v124H0z" fill="#cfe3b4"/><path d="M52 124Q46 100 50 86" stroke="#4f7d3a" stroke-width="5" fill="none"/><path d="M50 112q-22-2-26-16 20 0 26 16z" fill="#4f7d3a"/><g fill="#d978a6"><ellipse cx="30" cy="84" rx="8" ry="13" transform="rotate(-50 30 84)"/><ellipse cx="70" cy="84" rx="8" ry="13" transform="rotate(50 70 84)"/><ellipse cx="38" cy="78" rx="8" ry="14" transform="rotate(-24 38 78)"/><ellipse cx="62" cy="78" rx="8" ry="14" transform="rotate(24 62 78)"/><ellipse cx="50" cy="76" rx="8" ry="14"/></g><ellipse cx="50" cy="88" rx="17" ry="9" fill="#b9527f"/><g transform="rotate(-14 50 52)"><ellipse cx="46" cy="33" rx="12" ry="18" fill="#fff" opacity="0.85" transform="rotate(-28 46 33)"/><ellipse cx="62" cy="34" rx="10" ry="16" fill="#fff" opacity="0.85" transform="rotate(22 62 34)"/><ellipse cx="52" cy="56" rx="28" ry="16" fill="#f2b61f"/><path d="M36 43q-5 13 0 26l7 2q-5-15 0-30zM52 40q-4 16 0 32h7q-4-16 0-32z" fill="#33231a"/><circle cx="23" cy="55" r="10" fill="#33231a"/><path d="M18 46q-2-9-9-9M24 45q2-9-3-13" stroke="#33231a" stroke-width="2" fill="none"/><circle cx="19" cy="53" r="2" fill="#fff"/></g>',
+    more: '<g transform="rotate(-14 50 52)"><circle cx="47" cy="50" r="12" fill="#fff" stroke="#c8321f" stroke-width="2.500"/><text x="47" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#c8321f">23</text></g>' },
+  { name: ["Кувшин", "Jug"], own: ["Чиненый кувшин", "Mended jug"],
+    art: '<path d="M0 0h100v124H0z" fill="#e7d8c6"/><path d="M0 98h100v26H0z" fill="#8d5f3d"/><path d="M0 98h100v4H0z" fill="#a97850"/><path d="M70 44q26-2 22 20t-24 22" stroke="#3f6f73" stroke-width="8" fill="none"/><path d="M34 26h28l8-6-4 20q16 14 14 34-2 16-12 24H30Q18 90 18 72q0-18 16-32z" fill="#3f6f73"/><path d="M34 26h28l8-6-2 10H34z" fill="#2c5256"/><path d="M19 66q30 10 61 0v9q-31 10-61 0z" fill="#e9b44c"/><path d="M30 46q-6 8-6 16" stroke="#8fbabb" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    more: '<path d="M48 26l-6 18 9 14-7 14 8 26" stroke="#1d2b2c" stroke-width="2" fill="none"/><path d="M37 42l10-2M39 46l10-2M42 56l11 1M41 61l10 1M41 78l11-2M43 83l10-2M66 78l9 10M69 76l9 10M67 40l10 9M70 38l9 9" stroke="#f5efe4" stroke-width="2.200" stroke-linecap="round"/>' },
+];
+const TOWER = '<path d="M0 0h100v124H0z" fill="#13283c"/><path d="M0 16q20-12 44-2t56-6v30q-30 12-52 0T0 44z" fill="#2b4459"/><path d="M0 48q26-12 50-2t50-4v18H0z" fill="#3c5568"/><path d="M50 38L0 22v26zM50 38l50-16v26z" fill="#ffe6a3" opacity="0.65"/><path d="M41 98l4-50h10l4 50z" fill="#f3efe6"/><path d="M44 62h12l1 12H43zM42 86h16l1 12H41z" fill="#b8392b"/><path d="M43 44h14v4H43zM45 32l5-7 5 7z" fill="#0c151e"/><path d="M46 32h8v12h-8z" fill="#ffd86b"/><path d="M22 112l16-16h26l18 16z" fill="#0c151e"/><path d="M0 104q12-10 24 0t24 0 24 0 28-2v22H0z" fill="#27506a"/><path d="M0 114q14-8 28 0t28 0 28 0 16-2v12H0z" fill="#17384e"/><path d="M4 104q10-8 18-1M74 103q9-7 18 0M30 114q10-7 20-1" stroke="#dcebf0" stroke-width="2" fill="none" stroke-linecap="round"/>';
+const tiles = [...demo.querySelectorAll("svg")], labels = demo.querySelectorAll("figcaption"), button = demo.querySelector(".btn"), status = demo.querySelector(".act p");
+tiles.forEach((tile, index) => { tile.innerHTML = '<g class="storm">' + TOWER + '</g><g class="thing">' + THINGS[index].art + '<g class="own">' + THINGS[index].more + "</g></g>"; });
+let rounds = 5, own = false;
+function draw() {
+  const at = own ? 0 : rounds;
+  tiles.forEach((tile, index) => {
+    const thing = tile.querySelector(".thing");
+    thing.style.opacity = SHOW[at];
+    thing.style.transform = "scale(" + (1 - (at > 1 ? at * 0.05 : 0)) + ")";
+    tile.querySelector(".own").style.opacity = own ? 1 : 0;
+    kit.say(labels[index], ...THINGS[index][own ? "own" : "name"]);
+  });
+  button.ariaPressed = own;
+  kit.say(button, ...(own ? ["Убрать деталь", "Remove the detail"] : ["Добавить деталь", "Add a detail"]));
+  kit.say(status, ...(own ? ["Вмешался человек: три разные истории", "A person stepped in: three different stories"]
+    : at === 0 ? ["Просили разное и получили разное", "Three requests, three pictures"]
+    : at < 5 ? ["Круг " + at + ": сюжет тает, проступает маяк", "Round " + at + ": the subject fades into a lighthouse"]
+    : ["Просили разное, получили три маяка", "Three requests, three lighthouses"]));
+}
+button.addEventListener("click", () => { own = !own; draw(); });
+draw();
+return (knobs) => { rounds = knobs.rounds; draw(); };
+'''

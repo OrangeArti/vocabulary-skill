@@ -5,6 +5,7 @@ aliases = ["microservice architecture"]
 sources = [
   "https://martinfowler.com/articles/microservices.html",
   "https://microservices.io/patterns/microservices.html",
+  "https://martinfowler.com/bliki/MicroservicePremium.html",
 ]
 
 [what]
@@ -44,6 +45,10 @@ en = "A service is updated without touching the others. This is one of the main 
 name = "eventual consistency"
 ru = "Данные в разных базах сходятся не сразу, а через какое-то время."
 en = "Data in different databases does not match at once, only after a while."
+
+[tip]
+ru = "Не начинайте с микросервисов: у них своя цена в сложности. Делите, когда с одним приложением уже правда тяжело работать."
+en = "Don’t start with microservices: they carry their own complexity cost. Split when one application has become truly hard to manage."
 
 [prompt]
 ru = "Вынеси оплату из монолита в отдельный микросервис: свой код, своя база, свой деплой. Заказы обращаются к нему по HTTP API с timeout и retry. Если оплата недоступна, каталог и корзина должны работать."

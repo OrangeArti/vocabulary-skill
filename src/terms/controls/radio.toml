@@ -5,6 +5,8 @@ aliases = ["radio"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
   "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+  "https://www.nngroup.com/articles/radio-buttons-default-selection/",
+  "https://design-system.service.gov.uk/components/radios/",
 ]
 
 [what]
@@ -75,6 +77,10 @@ unit = "%"
 value = 50
 min = 20
 max = 80
+
+[tip]
+ru = "Решите, нужен ли вариант по умолчанию: NN/g обычно советует его выбрать, а GOV.UK нет, чтобы вопрос не пропустили."
+en = "Decide on a default: NN/g usually advises preselecting one, GOV.UK advises against it so the question is not skipped."
 
 [prompt]
 ru = "Сделай radio group «Доставка» с тремя вариантами: кружок {size} px, точка {dot}% от него. Первый вариант выбран заранее, нажимается вся строка, цена обновляется сразу."

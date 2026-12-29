@@ -1,0 +1,142 @@
+term = "Floating label"
+level = "base"
+kind = "heuristic"
+aliases = ["float label", "adaptive placeholder"]
+sources = [
+  "https://www.nngroup.com/articles/form-design-placeholders/",
+  "https://adamsilver.io/blog/the-problem-with-float-labels-and-what-to-do-instead/",
+  "https://github.com/mui/material-ui/blob/master/packages/mui-material/src/InputLabel/InputLabel.js",
+  "https://github.com/mui/material-ui/blob/master/packages/mui-material/src/styles/createTransitions.js",
+  "https://atlassian.design/foundations/motion/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Подпись лежит внутри пустого поля. Когда в него встают, она уменьшается и уезжает наверх, освобождая место для ввода."
+en = "The label sits inside the empty field. When you enter the field, it shrinks and moves up to make room for typing."
+
+[search]
+ru = ["подпись поля уезжает наверх", "название поля внутри, потом сверху", "плавающая подпись", "плейсхолдер поднимается при вводе"]
+en = ["label moves up when typing", "placeholder turns into a label", "label inside the input floats"]
+
+[[parts]]
+name = "floated label"
+side = "above"
+ru = "Подпись заполненного поля. Уменьшилась и стоит над текстом."
+en = "The label of a filled field. It has shrunk and sits above the text."
+pro = { ru = "Делайте не мельче 75%: при тексте 16 px это 12 px. Такой размер в MUI, мельче уже трудно читать.", en = "Go no smaller than 75%: with 16 px text that is 12 px. MUI uses this size; smaller is hard to read." }
+
+[[parts]]
+name = "resting label"
+side = "below"
+ru = "Подпись пустого поля. Стоит на месте будущего текста."
+en = "The label of an empty field. It sits where the text will be."
+
+[[options]]
+name = "resting"
+ru = "Поле пустое и не выбрано: подпись внутри, обычного размера."
+en = "The field is empty and not focused: the label is inside at normal size."
+
+[[options]]
+name = "floated"
+ru = "В поле стоит курсор или есть текст: подпись наверху."
+en = "The field is focused or has text: the label is at the top."
+
+[[options]]
+name = "outlined"
+ru = "Подпись встаёт в разрыв рамки. Так бывает в Material Design."
+en = "The label sits in a gap in the border. Seen in Material Design."
+
+[[options]]
+name = "label above"
+ru = "Обычная подпись над полем. Ничего не двигается, и есть место для подсказки."
+en = "A regular label above the field. Nothing moves and there is room for a hint."
+
+[[knobs]]
+id = "scale"
+ru = "Размер наверху"
+en = "Size at the top"
+unit = "%"
+value = 75
+min = 50
+max = 100
+step = 5
+good = [75, 75]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 200
+min = 0
+max = 1000
+step = 50
+good = [150, 300]
+
+[tip]
+ru = "Для длинных и важных форм берите обычную подпись над полем: она крупнее и не двигается. Плавающую оставьте для коротких."
+en = "For long or important forms use a regular label above the field: it is larger and still. Keep floating ones for short forms."
+
+[[practice]]
+ru = "Сделайте подпись настоящим `<label>`, а не `placeholder`: она не должна пропадать."
+en = "Use a real `<label>`, not a `placeholder`: it must never vanish."
+
+[[practice]]
+ru = "Заранее оставьте место сверху, чтобы поле не росло, когда подпись поедет."
+en = "Leave room at the top in advance so the field does not grow when the label moves."
+
+[[practice]]
+ru = "Двигайте и уменьшайте подпись через `transform` с `transform-origin` в левом углу, 150–300 ms."
+en = "Move and shrink the label with `transform` and a left `transform-origin`, in 150–300 ms."
+
+[[practice]]
+ru = "Проверьте автозаполнение: если браузер сам вписал адрес, подпись должна быть наверху."
+en = "Check autofill: if the browser fills in the address, the label must be at the top."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` переставляйте подпись сразу."
+en = "Under `prefers-reduced-motion` move the label at once."
+
+[prompt]
+ru = "Сделай поля формы с floating label: настоящий label лежит внутри пустого поля, при фокусе или наличии текста уезжает наверх и уменьшается до {scale}% через transform за {duration} ms, ease-out. Высота поля не меняется. Проверь автозаполнение и контраст 4.5:1. При prefers-reduced-motion без движения."
+en = "Build form fields with a floating label: a real label sits inside the empty field; on focus or when there is text it moves up and shrinks to {scale}% with transform in {duration} ms, ease-out. The field height stays the same. Check autofill and 4.5:1 contrast. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "placeholder"
+ru = "Серый пример внутри поля. Пропадает, когда начали печатать, а floating label остаётся."
+en = "A gray sample inside the field. It vanishes when you type, while a floating label stays."
+
+[[confused]]
+name = "helper text"
+ru = "Подсказка под полем: что вписать и в каком виде. Подпись она не заменяет."
+en = "A hint under the field about what to enter and how. It does not replace the label."
+
+[demo]
+html = '''
+<div class="panel col">
+  <div class="slot"><input id="floating-label-mail" type="text" inputmode="email" value="anna@example.com" placeholder=" " autocomplete="off"><label for="floating-label-mail" data-is="floated label">[[Почта|Email]]</label></div>
+  <div class="slot"><input id="floating-label-city" type="text" placeholder=" " autocomplete="off"><label for="floating-label-city" data-is="resting label">[[Город доставки|Delivery city]]</label></div>
+  <button type="button" class="btn ghost">[[Очистить поля|Clear fields]]</button>
+</div>
+'''
+css = '''
+.panel { gap: 12px; max-width: 340px; margin: 0 auto; }
+.btn { justify-self: end; }
+.slot { position: relative; }
+input { width: 100%; height: 56px; padding: 22px 12px 4px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); }
+label { position: absolute; left: 13px; top: 16px; color: var(--muted); line-height: 24px; white-space: nowrap; pointer-events: none; transform-origin: left top; transition: transform var(--duration) ease-out; }
+input:focus + label, input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(var(--scale)); }
+input:focus + label { color: var(--movement); }
+@media (prefers-reduced-motion: reduce) { label { transition: none; } }
+'''
+js = '''
+demo.querySelector("button").addEventListener("click", () => {
+  for (const input of demo.querySelectorAll("input")) input.value = "";
+});
+return ({ scale, duration }) => {
+  demo.style.setProperty("--scale", scale / 100);
+  demo.style.setProperty("--duration", duration + "ms");
+};
+'''

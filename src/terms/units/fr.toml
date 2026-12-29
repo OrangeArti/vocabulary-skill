@@ -71,6 +71,10 @@ value = 1
 min = 1
 max = 4
 
+[tip]
+ru = "Точную ширину задавайте только тому, что не должно тянуться (боковое меню, колонка значков), а тексту отдавайте `fr`."
+en = "Give a fixed width only to what must not stretch, such as a sidebar or icon column, and give text `fr`."
+
 [prompt]
 ru = "Сделай grid с тремя колонками: grid-template-columns: {first}fr {second}fr 56px. Для долей используй minmax(0, …), чтобы длинный текст не ломал ширину."
 en = "Make a grid with three columns: grid-template-columns: {first}fr {second}fr 56px. Use minmax(0, …) for the shares so long text does not break the widths."

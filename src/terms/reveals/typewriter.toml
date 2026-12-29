@@ -1,0 +1,179 @@
+term = "Typewriter"
+level = "base"
+kind = "heuristic"
+aliases = ["typing effect", "streaming text"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+  "https://web.dev/articles/optimize-cls",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Текст появляется по буквам или словам, будто его печатают. Так же, по кусочкам, приходит ответ ИИ в чате."
+en = "Text appears letter by letter or word by word, as if being typed. An AI answer arrives in a chat in pieces the same way."
+
+[search]
+ru = ["текст печатается по буквам", "эффект печатной машинки", "ответ чата появляется постепенно", "бегущий курсор в тексте"]
+en = ["text types itself out", "chat answer appears gradually", "ai text streaming effect"]
+
+[[parts]]
+name = "typed text"
+side = "below"
+ru = "Текст, который уже напечатан. Новое добавляется в конец, прежнее не двигается."
+en = "Text that is already typed. New characters are added at the end and nothing before them moves."
+
+[[parts]]
+name = "cursor"
+side = "below"
+ru = "Курсор в конце текста: видно, что продолжение ещё идёт."
+en = "The cursor at the end of the text: it shows that more is coming."
+pro = { ru = "Когда текст закончился, уберите курсор или хотя бы не мигайте им: иначе кажется, что ответ ещё идёт.", en = "When the text is complete, remove the cursor or at least stop it blinking, or it looks as if more is coming." }
+
+[[options]]
+name = "letters"
+ru = "По буквам: похоже на машинку, для короткой фразы."
+en = "By letters: like a real typewriter, for a short phrase."
+
+[[options]]
+name = "words"
+ru = "По словам: читать легче, похоже на ответ ИИ."
+en = "By words: easier to read, closer to an AI answer."
+
+[[options]]
+name = "streaming"
+ru = "Текст показывают по мере того, как он приходит с сервера. Это не украшение, а способ не ждать весь ответ."
+en = "Text is shown as it arrives from the server. Not decoration but a way to avoid waiting for the whole answer."
+
+[[options]]
+name = "skip"
+ru = "Кнопка или нажатие, которое сразу показывает весь текст."
+en = "A button or a tap that shows the whole text at once."
+
+[[knobs]]
+id = "by"
+ru = "Печатать"
+en = "Type by"
+choices = ["letters", "words"]
+
+[[knobs]]
+id = "speed"
+ru = "Пауза на букву"
+en = "Time per letter"
+unit = "ms"
+value = 30
+min = 10
+max = 100
+step = 5
+
+[tip]
+ru = "Дайте способ увидеть весь текст сразу. Готовый текст не печатайте ради красоты: читателю приходится ждать конца фразы."
+en = "Give people a way to see the full text at once. Do not type out ready text for show: it makes the reader wait."
+
+[[practice]]
+ru = "Решите, нужен ли эффект. Ответ ИИ показывайте по мере поступления, готовый текст — сразу."
+en = "Decide whether you need it. Show an AI answer as it arrives, and ready text at once."
+
+[[practice]]
+ru = "Займите место под весь текст, если длина известна. Иначе блок растёт и толкает всё, что ниже."
+en = "Reserve space for the whole text if you know its length. Otherwise the block grows and pushes what is below."
+
+[[practice]]
+ru = "Поставьте рядом «Показать сразу» для печати и «Остановить» для ответа ИИ."
+en = "Offer “Show all” for typing and “Stop” for an AI answer."
+
+[[practice]]
+ru = "Поставьте `aria-busy`, пока текст идёт: скринридер прочитает его целиком, а не по буквам."
+en = "Set `aria-busy` while text is coming, so a screen reader can read it whole, not letter by letter."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` покажите текст сразу."
+en = "Under `prefers-reduced-motion` show the text at once."
+
+[prompt]
+ru = "Выводи ответ эффектом typewriter: {by}, примерно {speed} ms на букву, с курсором в конце. Место под текст займи заранее, рядом поставь кнопку «Показать сразу». Скринридеру отдай текст целиком. При prefers-reduced-motion без печати."
+en = "Show the answer with a typewriter effect: by {by}, about {speed} ms per letter, with a cursor at the end. Reserve the space for the text and add a “Show all” button. Give screen readers the full text. No typing under prefers-reduced-motion."
+
+[[confused]]
+name = "text reveal"
+ru = "Слова поднимаются из-под края целиком. Здесь текст стоит на месте и прибавляется с конца."
+en = "Whole words rise from behind an edge. Here text stays in place and grows at the end."
+
+[[confused]]
+name = "typing indicator"
+ru = "Три точки «собеседник печатает». Самого текста ещё нет."
+en = "The three dots that say someone is typing. There is no text yet."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="row">
+    <button type="button" class="btn">[[Спросить|Ask]]</button>
+    <button type="button" class="btn ghost">[[Показать сразу|Show all]]</button>
+  </div>
+  <div class="chat">
+    <p class="ask">[[Как стать бодрее?|How do I wake up?]]</p>
+    <div class="answer" data-is="typed text">
+      <p class="hidden">[[Откройте шторы, выпейте стакан воды и пройдитесь десять минут.|Open the curtains, drink a glass of water and walk for ten minutes.]]</p>
+      <p class="typed" aria-hidden="true">[[Откройте шторы, выпейте стакан воды и пройдитесь десять минут.|Open the curtains, drink a glass of water and walk for ten minutes.]]</p>
+      <span class="cursor" data-is="cursor"></span>
+    </div>
+  </div>
+</div>
+'''
+css = '''
+.chat { display: grid; gap: 12px; width: min(100%, 320px); margin: 0 auto; padding: 12px; border-radius: 16px; background: #fff; color: var(--ink); }
+.chat p { margin: 0; }
+.ask { justify-self: end; padding: 6px 12px; border-radius: 14px 14px 4px 14px; background: var(--movement); color: #fff; }
+.answer { position: relative; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--surface); }
+.cursor { position: absolute; left: 0; top: 0; width: 3px; height: 1.2em; border-radius: 2px; background: var(--movement); }
+.row { justify-content: center; margin-bottom: 8px; }
+'''
+js = '''
+const answer = demo.querySelector(".answer");
+const cursor = demo.querySelector(".cursor");
+const letters = [...demo.querySelectorAll(".typed > span")].map((text) => {
+  const list = [...text.textContent].map((letter) => Object.assign(document.createElement("span"), { textContent: letter }));
+  text.replaceChildren(...list);
+  return list;
+});
+const visible = () => letters.find((list) => list[0].offsetWidth);
+const after = (letter) => "translate(" + (letter.offsetLeft + letter.offsetWidth + 1) + "px, " + (letter.offsetTop + 1) + "px)";
+let set;
+const stop = () => { for (const running of answer.getAnimations({ subtree: true })) running.cancel(); };
+const rest = () => {
+  const list = visible();
+  if (list) cursor.style.transform = after(list.at(-1));
+};
+const play = () => {
+  stop();
+  rest();
+  if (kit.calm.matches) return;
+  const list = visible();
+  const total = list.length * set.speed;
+  // Слово целиком ждёт свою первую букву
+  let start = 0;
+  const times = list.map((letter, index) => {
+    if (set.by === "letters" || list[index - 1]?.textContent === " ") start = index;
+    return start * set.speed;
+  });
+  list.forEach((letter, index) => letter.animate({ opacity: [0, 0] }, { duration: times[index], easing: "linear" }));
+  const path = [{ transform: "translate(" + (list[0].offsetLeft - 2) + "px, " + (list[0].offsetTop + 1) + "px)", offset: 0, easing: "step-end" }];
+  list.forEach((letter, index) => {
+    if (times[index + 1] !== times[index]) path.push({ transform: after(letter), offset: times[index] / total, easing: "step-end" });
+  });
+  cursor.animate(path, total);
+};
+const [ask, all] = demo.querySelectorAll("button");
+ask.addEventListener("click", play);
+all.addEventListener("click", stop);
+// Вопрос меняет ширину вместе с языком: курсор переезжает к концу нового текста
+const watch = new ResizeObserver(() => { stop(); rest(); });
+watch.observe(answer);
+watch.observe(demo.querySelector(".ask"));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  if (!first) play();
+};
+'''

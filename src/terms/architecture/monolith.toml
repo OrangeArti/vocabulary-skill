@@ -5,6 +5,7 @@ aliases = ["monolithic architecture"]
 sources = [
   "https://microservices.io/patterns/monolithic.html",
   "https://martinfowler.com/bliki/MonolithFirst.html",
+  "https://shopify.engineering/enforcing-modularity-rails-apps-packwerk",
 ]
 
 [what]
@@ -44,6 +45,10 @@ en = "Martin Fowler’s advice: start with a monolith and split it once it gets 
 name = "single deploy"
 ru = "Обновление всегда целиком. Просто, но мелкая правка перезапускает всё."
 en = "An update always covers everything. Simple, but a small fix restarts the whole app."
+
+[tip]
+ru = "Проверяйте границы модулей автоматически, а не на словах: например, Shopify делает это в Rails инструментом Packwerk."
+en = "Check module boundaries automatically, not by agreement: Shopify, for instance, uses a tool called Packwerk for its Rails code."
 
 [prompt]
 ru = "Сделай приложение монолитом: один сервер, одна база, один деплой. Внутри раздели код на модули catalog, orders и payments. Модули вызывают друг друга через публичные функции и не лезут в чужие таблицы."

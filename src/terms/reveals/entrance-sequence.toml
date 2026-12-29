@@ -1,0 +1,169 @@
+term = "Entrance sequence"
+level = "advanced"
+kind = "heuristic"
+aliases = ["orchestrated entrance", "page load sequence"]
+sources = [
+  "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/main/skills/make-interfaces-feel-better/animations.md",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/RECIPES.md",
+  "https://atlassian.design/foundations/motion/",
+  "https://web.dev/articles/lcp",
+]
+
+[what]
+ru = "Первый экран собирается по порядку: заголовок, пояснение, кнопка. Одна короткая постановка вместо россыпи отдельных эффектов."
+en = "The first screen comes together in order: heading, description, button. One short scene instead of scattered effects."
+
+[search]
+ru = ["первый экран появляется по порядку", "анимация загрузки страницы", "элементы собираются друг за другом", "красивое появление лендинга"]
+en = ["first screen appears in order", "page load animation", "hero elements come in one by one"]
+
+[[parts]]
+name = "1 heading"
+side = "above"
+ru = "Приходит первым: с него начинают читать."
+en = "Comes first: it is where reading starts."
+pro = { ru = "Не прячьте заголовок надолго. Пока у него `opacity: 0`, Chrome не учитывает его в LCP, и оценка скорости может ухудшиться.", en = "Do not hide the heading for long. While it has `opacity: 0`, Chrome leaves it out of LCP, and the speed score may suffer." }
+
+[[parts]]
+name = "2 details"
+side = "above"
+ru = "Пояснение. Приходит чуть позже заголовка, одной группой."
+en = "The description. Comes slightly after the heading, as one group."
+
+[[parts]]
+name = "3 action"
+side = "below"
+ru = "Кнопка. Замыкает постановку, но нажимается сразу."
+en = "The button. It closes the scene but works from the start."
+
+[[options]]
+name = "order"
+ru = "Порядок появления совпадает с порядком чтения."
+en = "Things appear in the order they are read."
+
+[[options]]
+name = "groups"
+ru = "Две–четыре группы, а не каждая мелочь отдельно."
+en = "Two to four groups, not every small thing on its own."
+
+[[options]]
+name = "100 ms"
+ru = "Обычный шаг между группами."
+en = "A usual step between groups."
+
+[[options]]
+name = "scattered"
+ru = "Всё летит с разных сторон в разное время. Глаз не знает, куда смотреть."
+en = "Everything flies in from different sides at different times. The eye does not know where to look."
+
+[[knobs]]
+id = "step"
+ru = "Шаг между группами"
+en = "Step between groups"
+unit = "ms"
+value = 100
+min = 0
+max = 500
+step = 20
+good = [100, 100]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 400
+min = 100
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Соберите экран в несколько групп и показывайте их с шагом 100 ms в порядке чтения, все в одну сторону."
+en = "Put the screen into a few groups and show them 100 ms apart in reading order, all moving the same way."
+
+[[practice]]
+ru = "Разбейте экран на несколько групп: заголовок, пояснение, кнопки."
+en = "Split the screen into a few groups: heading, description, buttons."
+
+[[practice]]
+ru = "Дайте всем одно движение: сдвиг 12 px снизу и проявление."
+en = "Give them all one motion: a 12 px shift from below with a fade."
+
+[[practice]]
+ru = "Запускайте группы с шагом 100 ms, каждая длится до 400 ms."
+en = "Start the groups 100 ms apart, each lasting up to 400 ms."
+
+[[practice]]
+ru = "Сделайте кнопку рабочей сразу. Постановка не должна никого задерживать."
+en = "Make the button work at once. The scene must not hold anyone up."
+
+[[practice]]
+ru = "Играйте её один раз, при первом заходе. На рабочих экранах, куда ходят весь день, она не нужна."
+en = "Play it once, on the first visit. Work screens people open all day do not need it."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` покажите всё сразу."
+en = "Under `prefers-reduced-motion` show everything at once."
+
+[prompt]
+ru = "Сделай entrance sequence для первого экрана: заголовок, пояснение, кнопка. Каждая группа сдвигается на 12 px снизу и проявляется за {duration} ms, шаг между группами {step} ms, ease-out. Кнопка нажимается сразу, постановка играет один раз. При prefers-reduced-motion без движения."
+en = "Build an entrance sequence for the first screen: heading, description, button. Each group moves up 12 px and fades in over {duration} ms, {step} ms between groups, ease-out. The button works at once and the scene plays only once. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "stagger"
+ru = "Одинаковый шаг для одинаковых элементов, например карточек. Здесь группы разные, и важен их порядок."
+en = "The same delay for similar elements such as cards. Here the groups differ and their order matters."
+
+[[confused]]
+name = "scroll reveal"
+ru = "Запускается, когда до блока докрутили. Entrance sequence играет сразу при открытии."
+en = "Starts when you scroll to a block. An entrance sequence plays right when the page opens."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="site">
+    <b class="title" data-is="1 heading"><span>[[Йога дома|Home yoga]]</span></b>
+    <span class="details" data-is="2 details">[[10 минут в день, без коврика|10 minutes a day, no mat]]</span>
+    <span class="action" data-is="3 action">[[Начать|Start]]</span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[По порядку|In order]]</button>
+    <button type="button" class="btn ghost">[[Хаос|Chaos]]</button>
+  </div>
+</div>
+'''
+css = '''
+.site { display: grid; justify-items: center; gap: 8px; width: min(100%, 320px); margin: 0 auto; padding: 24px 12px; overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); text-align: center; line-height: 1.3; }
+.title { font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+.action { margin-top: 8px; padding: 8px 24px; border-radius: 99px; background: var(--movement); color: #fff; font-weight: 600; }
+.row { justify-content: center; gap: 16px; margin-top: 8px; }
+'''
+js = '''
+const groups = [...demo.querySelector(".site").children];
+let set;
+const play = (plan) => {
+  groups.forEach((group, index) => {
+    for (const running of group.getAnimations()) running.cancel();
+    if (kit.calm.matches) return;
+    const { from, delay, duration } = plan(index);
+    group.animate({ opacity: [0, 1], translate: [from, "0 0"] }, { duration, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" });
+  });
+};
+const inOrder = () => play((index) => ({ from: "0 12px", delay: index * set.step, duration: set.duration }));
+const chaos = [
+  { from: "-120% 0", delay: 500, duration: 900 },
+  { from: "0 -90px", delay: 0, duration: 500 },
+  { from: "160% 0", delay: 250, duration: 1200 },
+];
+const [good, bad] = demo.querySelectorAll("button");
+good.addEventListener("click", inOrder);
+bad.addEventListener("click", () => play((index) => chaos[index]));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  if (!first) inOrder();
+};
+'''

@@ -1,0 +1,177 @@
+term = "Ukiyo-e"
+level = "base"
+kind = "historical"
+aliases = ["Japanese woodblock print", "nishiki-e"]
+sources = [
+  "https://en.wikipedia.org/wiki/Ukiyo-e",
+  "https://en.wikipedia.org/wiki/Woodblock_printing_in_Japan",
+]
+
+[what]
+ru = "Японская гравюра на дереве: тёмный контур, ровные пятна цвета и смелая обрезка. Для каждой краски своя доска."
+en = "The Japanese woodblock print: a dark outline, flat areas of color and bold cropping. Every color has its own block."
+
+[search]
+ru = ["японская гравюра", "как волна Хокусая", "японский рисунок с контуром и плоским цветом", "старинная японская картинка", "гравюра на дереве япония", "укиё-э"]
+en = ["japanese woodblock print", "like the great wave", "flat color with dark outline japan", "old japanese print style"]
+
+[[parts]]
+name = "key line"
+side = "below"
+ru = "Контурная доска. Её линия держит все остальные цвета."
+en = "The outline block. Its line holds all the other colors."
+
+[[parts]]
+name = "bokashi"
+side = "above"
+ru = "Плавный переход цвета. Его делал печатник вручную."
+en = "A smooth fade of color, made by the printer by hand."
+pro = { ru = "Хватит одного перехода на лист, часто по верху неба. Если градиент везде, гравюра исчезает.", en = "One fade per sheet is enough, often along the top of the sky. With gradients everywhere the print look is gone." }
+
+[[parts]]
+name = "cropped object"
+side = "above"
+ru = "Предмет обрезан краем листа, будто взгляд случайный."
+en = "An object cut by the edge of the sheet, as if glimpsed by chance."
+
+[[options]]
+name = "blocks"
+ru = "До дюжины досок на один лист. Многоцветная печать пошла с 1765 года."
+en = "Up to a dozen separate blocks per sheet. Full-color prints took off from 1765."
+
+[[options]]
+name = "view"
+ru = "Часто сверху или под необычным углом, композиция асимметричная, фигуры в одном плане, без глубины."
+en = "Often from above or at an unusual angle, asymmetrical, with a single plane of depth."
+
+[[options]]
+name = "colors"
+ru = "Берлинская лазурь стала особенно заметна в пейзажах Хокусая и Хиросигэ."
+en = "Prussian blue became especially prominent in the landscapes of Hokusai and Hiroshige."
+
+[[options]]
+name = "best for"
+ru = "Чай, рыба, путешествия, афиши, обложки, игры, открытки."
+en = "Tea, fish, travel, posters, covers, games, postcards."
+
+[[knobs]]
+id = "blocks"
+ru = "Досок в печати"
+en = "Blocks printed"
+value = 6
+min = 1
+max = 6
+
+[[knobs]]
+id = "bokashi"
+ru = "Переход bokashi"
+en = "Bokashi fade"
+unit = "%"
+value = 80
+min = 0
+max = 100
+
+[tip]
+ru = "Обойдитесь без волны, Фудзи и красного солнца. Возьмите сегодняшний предмет, покажите его сверху и обрежьте краем листа."
+en = "Do without the wave, Mount Fuji and a red sun. Take an object of today, show it from above and let the edge crop it."
+
+[[practice]]
+ru = "Выберите обычную сцену: паром, остановка, рынок под дождём."
+en = "Pick an everyday scene: a ferry, a bus stop, a market in the rain."
+
+[[practice]]
+ru = "Поднимите точку взгляда и сдвиньте главное к краю."
+en = "Raise the viewpoint and push the main thing to the edge."
+
+[[practice]]
+ru = "Проведите контур одним тёмно-синим или чёрным."
+en = "Draw the outline in one dark blue or black."
+
+[[practice]]
+ru = "Залейте ровными цветами, которые легко пересчитать, без светотени."
+en = "Fill in flat colors, few enough to count, with no light and shade."
+
+[[practice]]
+ru = "Добавьте один переход bokashi и лёгкую фактуру дерева."
+en = "Add one bokashi fade and a light wood grain."
+
+[[practice]]
+ru = "Уберите поддельные иероглифы и печати."
+en = "Remove fake characters and seals."
+
+[prompt]
+ru = "Нарисуй на SVG вечерний паром в духе укиё-э: контур одного тёмно-синего цвета, ровные заливки, всего досок {blocks}, вид сверху, корпус обрезан краем. По верху неба переход bokashi силой {bokashi}%. Без волны, Фудзи, красного солнца, иероглифов и печатей."
+en = "Draw an evening ferry in SVG in the spirit of ukiyo-e: an outline in one dark blue, flat fills, {blocks} blocks in total, a view from above, the hull cropped by the edge. A bokashi fade at {bokashi}% along the top of the sky. No wave, Fuji, red sun, characters or seals."
+
+[image]
+ru = "Японская гравюра на дереве: вечерний паром, вид сверху, корпус обрезан левым краем листа, тёмно-синий контур, ровные пятна берлинской лазури, бледной охры и серо-зелёного, маленькие красные зонты пассажиров, мягкий переход bokashi по верху неба, ветка сосны в углу, видимая фактура дерева, поля бумаги."
+en = "A Japanese woodblock print: an evening ferry seen from above, the hull cropped by the left edge, a dark-blue key line, flat areas of Prussian blue, pale ochre and gray-green, small red umbrellas of passengers, a soft bokashi fade along the top of the sky, a pine branch in the corner, visible wood grain, paper margins."
+
+[[confused]]
+name = "engraving"
+ru = "Западная гравюра: тон набран штрихами, а не ровной краской."
+en = "The Western print: tone is built from hatching, not from flat color."
+
+[[confused]]
+name = "screen print"
+ru = "Тоже плоские краски по одной, но через сетку и без тонкого контура."
+en = "Also flat inks one at a time, but through a mesh and without a fine outline."
+
+[[confused]]
+name = "flat design"
+ru = "Плоский цвет без контура, бумаги и обрезки."
+en = "Flat color with no outline, paper or cropping."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Гравюра: паром с пассажирами под зонтами, вид сверху, ветка сосны|A print: a ferry with passengers under umbrellas seen from above, a pine branch]]</p>
+<svg viewBox="0 0 300 226" aria-hidden="true">
+  <defs><linearGradient id="ukiyo-e-fade" x2="0" y2="1"><stop stop-color="#12335f"/><stop offset=".85" stop-color="#12335f" stop-opacity="0"/></linearGradient>
+  <filter id="ukiyo-e-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .32" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .96 0 0 0 0 .92 0 0 0 0 .82 0 0 0 1.6 -.72"/></filter>
+  <path id="ukiyo-e-dome" d="M-12 0C-10-13 10-13 12 0L6-2 0 0-6-2z"/><path id="ukiyo-e-robe" d="M-4-1C-6 4-5 9-6 13H6C5 9 6 4 4-1z"/><path id="ukiyo-e-ribs" d="M0-10v-3M0-10L-6-2M0-10V0M0-10L6-2"/>
+  <clipPath id="ukiyo-e-sheet"><path d="M10 10h280v206H10z"/></clipPath></defs>
+  <path d="M0 0h300v226H0z" fill="#f4ecd8"/>
+  <g clip-path="url(#ukiyo-e-sheet)">
+    <g data-block="2"><path d="M10 10h280v66H10z" fill="#eccf9f"/><path class="fade" d="M10 10h280v52H10z" fill="url(#ukiyo-e-fade)"/></g>
+    <path data-block="3" d="M10 74h280v142H10z" fill="#8fb5c0"/>
+    <path data-block="2" fill="#eccf9f" d="M10 122l110-20 62-8 42 6c0 6-4 10-38 16l-60 30-96 12H10z"/><path data-block="2" fill="#f8efdc" d="M10 134V112l98-20 32 4v18l-98 22z"/>
+    <path data-block="4" fill="#1d4b7c" d="M10 158h20l96-12 60-30 24-2 14-14c0 22-10 34-26 44l-84 48-60 24H10zM10 74h280v5c-40 6-80 0-130 3S60 78 10 82zM226 150c20-6 40 4 64-4v10c-24 6-44-2-64-6zM196 190c30-8 60 4 94-4v12c-34 6-62-4-94-8z"/>
+    <path data-block="5" fill="#5e7f6b" d="M10 74V58c14-10 30-12 44-4 14-8 30-4 40 8l18 12zM196 74c14-12 30-14 42-6 18-8 34-6 52-2v8zM290 10v34c-14 2-18-8-32-4-14 6-22-2-32 4-10-2-8-12 2-14-14-4-10-14 2-12-2-4 0-6 2-8z"/>
+    <path data-block="6" fill="#c8432f" d="M84 92l12-5 14 5-1 22-24 6z"/>
+    <g data-block="5" class="crowd" data-shape="robe" fill="#5e7f6b"></g><g data-block="6" class="crowd" data-shape="dome" fill="#c8432f"></g>
+    <g fill="none" stroke="#14233f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 74V58c14-10 30-12 44-4 14-8 30-4 40 8l18 12M196 74c14-12 30-14 42-6 18-8 34-6 52-2M10 75h72M112 75h178"/>
+      <path class="deck" stroke-width="2.6" d="M10 122l110-20 62-8 42 6c0 22-10 34-26 44l-84 48-60 24M10 158l20 0 96-12 60-30 38-16"/>
+      <path class="cabin" d="M10 112l98-20 32 4v18l-98 22-32 4M140 96l-98 20v20M42 116l-32-2"/>
+      <path d="M84 92l12-5 14 5-1 22-24 6zM84 99c8 3 18 2 26-1"/>
+      <path d="M52 121l12-3v8l-12 3zM72 116l12-2v8l-12 3zM116 106l12-2v8l-12 3z"/>
+      <g class="crowd" data-shape="robe" stroke-width="1.5"></g><g class="crowd" data-shape="dome" stroke-width="1.6"></g><g class="crowd" data-shape="ribs" stroke-width="1"></g>
+      <path d="M292 22c-20 10-38 4-60 18M262 32c-6 6-8 10-18 12" stroke-width="3.5"/><path class="needles" stroke-width="1.3"/>
+      <path class="ripples" stroke-width="1.4"/>
+    </g>
+    <path d="M10 10h280v206H10z" filter="url(#ukiyo-e-grain)" opacity=".22"/>
+  </g>
+  <path d="M10 10h280v206H10z" fill="none" stroke="#14233f" stroke-width="1.5"/>
+  <path data-is="key line" d="M150 150h50v14h-50z" fill="none"/><path data-is="bokashi" d="M120 12h70v30h-70z" fill="none"/><path data-is="cropped object" d="M12 112h50v40H12z" fill="none"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, 520px); margin: 0 auto; }
+'''
+js = '''
+let needles = "", ripples = "";
+for (const [x, y] of [[284, 26], [268, 30], [252, 32], [238, 38], [250, 43], [278, 40]]) for (let a = 0; a <= 180; a += 20) needles += "M" + x + " " + y + "l" + (12 * Math.cos(a * Math.PI / 180)).toFixed(1) + " " + (-9 * Math.sin(a * Math.PI / 180)).toFixed(1);
+for (let y = 92, row = 0; y < 214; y += 11 + row, row++) for (let x = 14 + row % 2 * 26; x < 290; x += 52) {
+  const inHull = y < 152 ? x < 236 : x < (y < 200 ? 204 - (y - 152) * 1.75 : 120 - (y - 200) * 2.5);
+  if (!inHull) ripples += "M" + x + " " + y + "q9-6 18 0t18 0";
+}
+demo.querySelector(".needles").setAttribute("d", needles);
+demo.querySelector(".ripples").setAttribute("d", ripples);
+for (const crowd of demo.querySelectorAll(".crowd")) crowd.innerHTML = [[62, 141], [92, 139], [122, 133], [156, 113], [186, 100]].map(([x, y]) => '<use href="#ukiyo-e-' + crowd.dataset.shape + '" transform="translate(' + x + " " + y + ')"/>').join("");
+const colors = [...demo.querySelectorAll("[data-block]")], fade = demo.querySelector(".fade");
+return ({ blocks, bokashi }) => {
+  for (const color of colors) color.style.display = color.dataset.block > blocks ? "none" : "";
+  fade.style.opacity = bokashi / 100;
+};
+'''

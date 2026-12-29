@@ -5,6 +5,7 @@ aliases = ["container", "containerization"]
 sources = [
   "https://docs.docker.com/learn/content/what-is-a-container/",
   "https://docs.docker.com/reference/dockerfile/",
+  "https://docs.docker.com/build/building/best-practices/",
 ]
 
 [what]
@@ -61,6 +62,10 @@ en = "`-p 8080:3000`: port 8080 of the computer leads to port 3000 of the contai
 name = "Docker Compose"
 ru = "Запускает несколько контейнеров одной командой: сайт, базу, кэш."
 en = "Starts several containers with one command: site, database, cache."
+
+[tip]
+ru = "Не запускайте программу в контейнере от root: добавьте в Dockerfile отдельного пользователя и строку `USER`."
+en = "Don’t run the app as root inside the container: create a separate user in the Dockerfile and switch with `USER`."
 
 [prompt]
 ru = "Упакуй приложение в контейнер: напиши Dockerfile с Python 3.13 и точными версиями библиотек. Секреты передавай переменными окружения и не клади в image. Данные базы храни в volume."

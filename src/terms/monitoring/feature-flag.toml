@@ -56,6 +56,10 @@ name = "default value"
 ru = "Что показать, если сервис с флагами не ответил. Обычно старое поведение."
 en = "What to show if the flag service does not answer. Usually the old behaviour."
 
+[tip]
+ru = "Тестируйте оба положения флага: перед выпуском проверьте и новое поведение, и запасное, когда флаг выключен."
+en = "Test both positions of the flag: before a release, check the new behaviour and the fallback with the flag off."
+
 [prompt]
 ru = "Спрячь новую оплату за feature flag `new_checkout`. По умолчанию он выключен, сначала включим команде, потом всем. Переключение должно работать без нового выпуска. Запиши задачу удалить флаг и старый код через месяц после запуска."
 en = "Put the new checkout behind a feature flag named `new_checkout`. It is off by default; we turn it on for the team first, then for everyone. Switching must work without a new release. Add a task to remove the flag and the old code a month after launch."

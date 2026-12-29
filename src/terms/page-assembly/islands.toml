@@ -42,6 +42,10 @@ name = "server island"
 ru = "Блок с `server:defer`: сервер собирает его отдельно и присылает позже. Например, аватар пользователя."
 en = "A block with `server:defer`: the server builds it separately and sends it later. The user’s avatar, for example."
 
+[tip]
+ru = "Начинайте с нуля JavaScript и добавляйте остров только там, где без него нельзя. Всему ниже первого экрана давайте `client:visible`."
+en = "Start with zero JavaScript and add an island only where nothing else works. Give anything below the first screen `client:visible`."
+
 [prompt]
 ru = "Сделай лендинг с islands architecture на Astro: вся страница — статичный HTML, а калькулятор и форма — острова. Калькулятор грузи с `client:load`, форму внизу — с `client:visible`."
 en = "Build the landing page with islands architecture in Astro: the page is static HTML, the calculator and the form are islands. Load the calculator with `client:load` and the form at the bottom with `client:visible`."

@@ -6,6 +6,7 @@ sources = [
   "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
   "https://vercel.com/docs/instant-rollback",
   "https://git-scm.com/docs/git-revert",
+  "https://martinfowler.com/bliki/ParallelChange.html",
 ]
 
 [what]
@@ -57,6 +58,10 @@ en = "A return without a person when errors grow after a release."
 name = "database migration"
 ru = "Код вернётся, а база нет. Если новая версия поменяла таблицы, старая может с ними не справиться."
 en = "The code goes back, the database does not. If the new version changed tables, the old one may fail on them."
+
+[tip]
+ru = "Меняйте базу в три шага: добавить новое, перевести код, позже удалить старое. Тогда откат кода ничего не сломает (expand and contract)."
+en = "Change the database in three steps: add the new, move the code, remove the old later. Rolling back code then stays safe (expand and contract)."
 
 [prompt]
 ru = "Верни в production прошлую рабочую версию. Сначала проверь, меняла ли новая версия структуру базы, и скажи, справится ли с ней старый код. После возврата проверь главную страницу и оплату, а потом найди причину сбоя."

@@ -1,0 +1,164 @@
+term = "Raster and vector"
+level = "base"
+kind = "standard"
+aliases = ["bitmap", "SVG"]
+sources = [
+  "https://web.dev/learn/images/vector-images",
+  "https://developer.mozilla.org/en-US/docs/Glossary/Raster_image",
+]
+
+[what]
+ru = "Растр — сетка цветных точек, при увеличении она мутнеет. Вектор — инструкция, как рисовать, и он чёткий в любом размере."
+en = "Raster is a grid of colored dots that goes soft when enlarged. Vector is a set of drawing instructions and stays sharp at any size."
+
+[search]
+ru = ["логотип размытый при увеличении", "картинка из пикселей", "чем svg отличается от png", "чёткая иконка в любом размере"]
+en = ["logo gets blurry when enlarged", "svg or png", "icon sharp at any size"]
+
+[[parts]]
+name = "raster"
+side = "above"
+ru = "Растр: у каждой точки свой цвет, и точек ровно столько, сколько сохранили."
+en = "Raster: every dot has its color, and there are only as many dots as were saved."
+
+[[parts]]
+name = "vector"
+side = "above"
+ru = "Вектор: линии считаются заново под каждый размер."
+en = "Vector: the lines are worked out again for every size."
+
+[[parts]]
+name = "pixel"
+side = "below"
+ru = "Одна точка растра. Мельче неё в файле ничего нет."
+en = "One dot of the raster. The file holds nothing smaller."
+
+[[parts]]
+name = "anchor point"
+side = "below"
+ru = "Опорная точка. Между точками программа проводит линию или кривую."
+en = "The program draws a line or a curve between such points."
+
+[[options]]
+name = "raster"
+ru = "Фото, рисунки с мазками, скриншоты. Файлы: JPEG, PNG, WebP, AVIF."
+en = "Photos, painterly pictures, screenshots. Files: JPEG, PNG, WebP, AVIF."
+
+[[options]]
+name = "vector"
+ru = "Логотипы, иконки, схемы, карты. Файл: SVG."
+en = "Logos, icons, diagrams, maps. File: SVG."
+
+[[options]]
+name = "tracing"
+ru = "Превращение растра в вектор. С простым знаком выходит хорошо, с фотографией обычно нет."
+en = "Turning raster into vector. It works for a simple mark and usually fails for a photo."
+
+[[knobs]]
+id = "zoom"
+ru = "Увеличение"
+en = "Zoom"
+unit = "x"
+value = 2
+min = 1
+max = 10
+
+[[knobs]]
+id = "size"
+ru = "Точек в растре"
+en = "Raster size"
+unit = "px"
+value = 32
+min = 16
+max = 128
+step = 8
+
+[tip]
+ru = "Логотип, иконки и схемы просите в SVG, фотографии в растре. «Переведи фото в SVG» — обычно не та просьба."
+en = "Ask for SVG for logos, icons and diagrams, raster for photos. “Turn the photo into SVG” is usually the wrong request."
+
+[[practice]]
+ru = "Спросите у дизайнера исходный SVG логотипа, а не картинку с сайта."
+en = "Ask the designer for the original SVG of the logo, not a picture from the site."
+
+[[practice]]
+ru = "Откройте файл в браузере и увеличьте: внутри SVG тоже может лежать растр."
+en = "Open the file in a browser and zoom in: an SVG can have a raster image inside."
+
+[[practice]]
+ru = "Нет исходника? Перерисуйте простой знак заново по точкам."
+en = "No original? Redraw a simple mark point by point."
+
+[[practice]]
+ru = "Для соцсетей и писем сохраните из вектора PNG нужного размера."
+en = "For social networks and emails export a PNG of the right size from the vector."
+
+[prompt]
+ru = "Замени растровые иконки и логотип на SVG: чистые контуры, viewBox, цвет через currentColor, без вложенных картинок внутри. Проверь чёткость при увеличении {zoom}x. Для писем сохрани из того же SVG копию PNG {size} × {size} px. Фотографии не трогай."
+en = "Replace raster icons and the logo with SVG: clean paths, a viewBox, color through currentColor, no embedded pictures inside. Check sharpness at {zoom}x zoom. For emails export a {size} × {size} px PNG from the same SVG. Leave photos alone."
+
+[image]
+ru = "Плоский знак в виде улитки для перевода в вектор: одна сплошная тёмно-зелёная заливка на белом, крупные ровные кривые, чёткие края, спираль раковины одной толстой линией, вид сбоку, пустой фон, много места вокруг."
+en = "A flat snail mark ready for vector tracing: a single solid dark green fill on white, large smooth curves, crisp edges, the shell spiral as one thick line, side view, empty background, plenty of space around."
+
+[[confused]]
+name = "image formats"
+ru = "Формат — вид файла. Растр и вектор — два устройства картинки внутри него."
+en = "A format is a kind of file. Raster and vector are two ways the picture inside is built."
+
+[[confused]]
+name = "pixel art"
+ru = "Стиль, где крупные точки задуманы. У растра они видны, только если его растянуть."
+en = "A style where big dots are intended. In a raster they show only when it is stretched."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="pane" data-is="raster"><canvas></canvas><span class="mesh"></span><span class="cell" data-is="pixel"></span></div>
+  <div class="pane" data-is="vector"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"></svg><span class="cell knot" data-is="anchor point"></span></div>
+</div>
+<div class="row center"><button type="button" class="btn ghost" aria-pressed="false">[[Устройство|Structure]]</button></div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 10px; background: #f6f3e7; }
+canvas, .art, .mesh { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 54% 50%; scale: var(--zoom, 1); }
+canvas { image-rendering: pixelated; }
+.mesh { background: repeating-linear-gradient(#c2185b 0 var(--thin), #0000 0 var(--step)), repeating-linear-gradient(90deg, #c2185b 0 var(--thin), #0000 0 var(--step)); opacity: 0.6; }
+.mesh[data-off] { display: none; }
+.cell { position: absolute; outline: 2px solid #c2185b; }
+.knot { left: 54%; width: 10px; height: 10px; margin: -5px; background: #fff; }
+.center { justify-content: center; margin-top: 12px; }
+.center .btn { padding: 0 8px; font-size: 0.875rem; }
+.center [aria-pressed="true"] { background: var(--point); }
+'''
+js = '''
+const BODY = "M8 84C24 88 60 90 80 86C94 82 94 62 92 46C91 36 80 36 79 46C78 58 76 68 66 70L30 72C20 74 14 80 8 84Z";
+const SHELL = "M20 50C20 30 34 18 50 18C68 18 78 32 78 46C78 62 66 74 50 74C32 74 20 64 20 50Z";
+const SPIRAL = "M66 56C60 66 42 66 36 54C30 40 42 28 54 32C64 36 64 50 54 52C48 53 46 48 48 44";
+const HORNS = "M82 40L76 24M89 40L94 25";
+const KNOTS = [[20, 50], [50, 18], [78, 46], [50, 74], [66, 56], [36, 54], [54, 32], [54, 52], [48, 44], [92, 46], [79, 46], [66, 70], [80, 86], [76, 24], [94, 25], [82, 40], [89, 40]];
+const [left, right] = demo.querySelectorAll(".pane"), canvas = demo.querySelector("canvas"), mesh = demo.querySelector(".mesh"), art = demo.querySelector(".art"), button = demo.querySelector("button"), [cell, knot] = demo.querySelectorAll(".cell");
+let open = false, set = { zoom: 3, size: 32 };
+const paths = '<path fill="#e8a33a" d="' + BODY + '"/><path fill="#1d5c4b" d="' + SHELL + '"/><g fill="none" stroke-linecap="round"><path stroke="#f6f3e7" stroke-width="5" d="' + SPIRAL + '"/><path stroke="#e8a33a" stroke-width="4" d="' + HORNS + '"/></g>';
+function draw() {
+  const zoom = set.zoom * 0.55, size = set.size, pen = canvas.getContext("2d");
+  canvas.width = canvas.height = size;
+  pen.scale(size / 100, size / 100);
+  pen.fillStyle = "#e8a33a"; pen.fill(new Path2D(BODY));
+  pen.fillStyle = "#1d5c4b"; pen.fill(new Path2D(SHELL));
+  pen.lineCap = "round"; pen.lineWidth = 5; pen.strokeStyle = "#f6f3e7"; pen.stroke(new Path2D(SPIRAL));
+  pen.lineWidth = 4; pen.strokeStyle = "#e8a33a"; pen.stroke(new Path2D(HORNS));
+  const thin = 1.2 / zoom, dot = 5 / zoom;
+  art.innerHTML = paths + (open ? '<g fill="none" stroke="#c2185b" stroke-width="' + thin + '"><path d="' + BODY + SHELL + SPIRAL + HORNS + '"/></g>' + KNOTS.map(([x, y]) => '<rect x="' + (x - dot / 2) + '" y="' + (y - dot / 2) + '" width="' + dot + '" height="' + dot + '" fill="#fff" stroke="#c2185b" stroke-width="' + thin + '"/>').join("") : "");
+  for (const pane of [left, right]) pane.style.setProperty("--zoom", zoom);
+  const at = (part, center) => center + (Math.floor(part * size) / size * 100 - center) * zoom + "%";
+  Object.assign(cell.style, { left: at(0.54, 54), top: at(0.52, 50), width: 100 / size * zoom + "%", height: 100 / size * zoom + "%" });
+  knot.style.top = 50 + 2 * zoom + "%";
+  mesh.toggleAttribute("data-off", !open);
+  mesh.style.setProperty("--step", 100 / size + "%");
+  mesh.style.setProperty("--thin", 1 / zoom + "px");
+}
+button.addEventListener("click", () => { open = !open; button.ariaPressed = open; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

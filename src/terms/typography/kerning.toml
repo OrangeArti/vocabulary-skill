@@ -47,6 +47,10 @@ name = "manual kerning"
 ru = "Подвинуть пару вручную. Имеет смысл в логотипе или крупной надписи."
 en = "Shift a pair by hand. Worth it in a logo or a large headline."
 
+[tip]
+ru = "Не раздвигайте буквы вручную в обычном тексте. Ручной kerning оставьте для логотипа и очень крупных надписей."
+en = "Do not nudge letters by hand in body text. Keep manual kerning for logos and very large lettering."
+
 [prompt]
 ru = "Включи font-kerning: normal для заголовков. В логотипе проверь пары с A, V, T и Y и подвинь вручную те, где видны дыры, но не меняй letter-spacing всего слова."
 en = "Set font-kerning: normal on headings. In the logo check pairs with A, V, T and Y and shift the ones with visible holes by hand, without changing letter-spacing for the whole word."

@@ -1,0 +1,202 @@
+term = "Tooltip delay"
+level = "advanced"
+kind = "heuristic"
+aliases = ["hover delay", "hover intent", "delay group"]
+sources = [
+  "https://www.nngroup.com/articles/timing-exposing-content/",
+  "https://www.radix-ui.com/primitives/docs/components/tooltip",
+  "https://base-ui.com/react/components/tooltip",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://vercel.com/design/guidelines",
+]
+
+[what]
+ru = "Первая подсказка появляется не сразу, чтобы не мелькать под курсором. Когда она открылась, соседние показываются без ожидания."
+en = "The first tooltip waits a moment so it does not flash under a passing cursor. Once it is open, its neighbors appear at once."
+
+[search]
+ru = ["подсказка с задержкой", "подсказки мелькают при движении мыши", "соседние подсказки сразу", "пауза перед подсказкой"]
+en = ["tooltip shows after a pause", "tooltips flash while moving the mouse", "next tooltip opens instantly"]
+
+[[parts]]
+name = "trigger"
+side = "above"
+ru = "Кнопка, на которую навели курсор."
+en = "The button the cursor is on."
+
+[[parts]]
+name = "tooltip"
+side = "above"
+ru = "Подсказка. Пунктир остаётся на месте закрытой."
+en = "The tooltip. A dashed frame marks a closed one."
+pro = { ru = "Первая проявляется с 97% размера, соседние меняются совсем без анимации.", en = "The first grows from 97% of its size; neighbors swap with no animation at all." }
+
+[[parts]]
+name = "delay"
+side = "below"
+ru = "Сколько курсор должен простоять, чтобы подсказка открылась."
+en = "How long the cursor has to stay before the tooltip opens."
+
+[[options]]
+name = "open delay"
+ru = "Пауза перед первой подсказкой. В Base UI 600 ms, в Radix 700 ms."
+en = "The pause before the first tooltip. 600 ms in Base UI, 700 ms in Radix."
+
+[[options]]
+name = "skip window"
+ru = "Сколько после закрытия соседние ещё открываются сразу. В Radix 300 ms, в Base UI 400 ms."
+en = "How long after closing the neighbors still open at once. 300 ms in Radix, 400 ms in Base UI."
+
+[[options]]
+name = "close delay"
+ru = "Пауза перед закрытием. Для простой подсказки часто 0."
+en = "The pause before closing. Often 0 for a simple tooltip."
+
+[[options]]
+name = "focus"
+ru = "С клавиатуры подсказка открывается сразу: человек уже остановился на кнопке."
+en = "From the keyboard the tooltip opens at once: the person has already stopped on the button."
+
+[[knobs]]
+id = "delay"
+ru = "Задержка первой"
+en = "First delay"
+unit = "ms"
+value = 600
+min = 0
+max = 1500
+step = 100
+good = [300, 700]
+
+[[knobs]]
+id = "skip"
+ru = "Окно без задержки"
+en = "No-delay window"
+unit = "ms"
+value = 300
+min = 0
+max = 1000
+step = 100
+good = [300, 400]
+
+[tip]
+ru = "Первую подсказку задержите на 300–700 ms, соседние открывайте сразу и без анимации. По фокусу с клавиатуры не ждите."
+en = "Delay the first tooltip by 300–700 ms, open its neighbors at once with no animation. Do not wait on keyboard focus."
+
+[[practice]]
+ru = "Объедините подсказки одной панели в группу с общим таймером. В Radix и Base UI это Provider."
+en = "Put the tooltips of one toolbar in a group with a shared timer. In Radix and Base UI it is the Provider."
+
+[[practice]]
+ru = "Ждите 300–700 ms перед первой подсказкой. Если курсор ушёл раньше, отмените таймер."
+en = "Wait 300–700 ms before the first tooltip. If the cursor leaves earlier, cancel the timer."
+
+[[practice]]
+ru = "Открывайте соседнюю сразу и без анимации, пока прошлая открыта или закрылась 300–400 ms назад."
+en = "Open a neighbor at once and without animation while the last one is open or closed within 300–400 ms."
+
+[[practice]]
+ru = "Показывайте подсказку сразу по фокусу с клавиатуры и закрывайте по Escape."
+en = "Show the tooltip at once on keyboard focus and close it on Escape."
+
+[[practice]]
+ru = "Не прячьте в подсказку важное: на сенсорном экране наведения нет."
+en = "Do not hide anything important in a tooltip: touch screens have no hover."
+
+[prompt]
+ru = "Настрой подсказки в панели: первая открывается через {delay} ms после наведения, соседние сразу и без анимации, если прошлая закрылась меньше {skip} ms назад. По фокусу с клавиатуры без задержки, Escape закрывает. Используй общий Provider."
+en = "Set up toolbar tooltips: the first opens {delay} ms after hover, neighbors open at once with no animation if the last one closed under {skip} ms ago. No delay on keyboard focus, Escape closes. Use a shared Provider."
+
+[[confused]]
+name = "tooltip"
+ru = "Сама подсказка. Tooltip delay — правило, когда её показывать."
+en = "The tooltip itself. The delay is the rule for when to show it."
+
+[[confused]]
+name = "debounce"
+ru = "Ждёт паузы в частых событиях, например в печати. Задержка подсказки ждёт, пока курсор постоит на месте."
+en = "Waits for a break in frequent events such as typing. A tooltip delay waits for the cursor to stay put."
+
+[demo]
+html = '''
+<div class="panel">
+  <div class="bar" role="group" aria-label="Tooltip delay">
+    <span class="slot"><button type="button" class="btn ghost" data-is="trigger" aria-describedby="tooltip-delay-1"><span aria-hidden="true">B</span><span class="hidden">[[Жирный|Bold]]</span></button><span class="hint last open" role="tooltip" id="tooltip-delay-1" data-is="tooltip">[[Жирный|Bold]]</span></span>
+    <span class="slot"><button type="button" class="btn ghost" aria-describedby="tooltip-delay-2"><i aria-hidden="true">I</i><span class="hidden">[[Курсив|Italic]]</span></button><span class="hint" role="tooltip" id="tooltip-delay-2">[[Курсив|Italic]]</span></span>
+    <span class="slot"><button type="button" class="btn ghost" aria-describedby="tooltip-delay-3"><u aria-hidden="true">U</u><span class="hidden">[[Черта|Line]]</span></button><span class="hint" role="tooltip" id="tooltip-delay-3">[[Черта|Line]]</span></span>
+  </div>
+  <p class="state" role="status">[[Наведите и подождите|Point and wait]]</p>
+  <span class="track" data-is="delay"><span class="fill"></span></span>
+</div>
+'''
+css = '''
+.panel { max-width: 320px; margin: 0 auto; }
+.bar { display: flex; justify-content: center; gap: 32px; padding-bottom: 44px; }
+.slot { position: relative; display: grid; justify-items: center; }
+.slot:first-child { justify-items: start; }
+.btn { width: 48px; min-height: 44px; padding: 0; font-size: 1.125rem; }
+.hint { position: absolute; top: calc(100% + 8px); visibility: hidden; padding: 2px 10px; border: 2px dashed transparent; border-radius: 6px; line-height: 1.5; white-space: nowrap; pointer-events: none; }
+.hint.last { visibility: visible; border-color: var(--border); color: transparent; }
+.hint.last.open { border-color: var(--ink); background: var(--ink); color: #fff; }
+.state { min-height: 24px; margin: 8px 0; text-align: center; font-weight: 600; }
+.track { display: block; height: 10px; border-radius: 5px; overflow: hidden; background: #c6cedd; }
+.fill { display: block; height: 100%; background: var(--movement); transform-origin: left; }
+'''
+js = '''
+const slots = [...demo.querySelectorAll(".slot")];
+const state = demo.querySelector(".state");
+const fill = demo.querySelector(".fill");
+let set;
+let timer;
+let shown = false;
+let warmUntil = 0;
+const stop = () => {
+  clearTimeout(timer);
+  for (const running of fill.getAnimations()) running.cancel();
+};
+const close = () => {
+  stop();
+  for (const { lastElementChild: hint } of slots) hint.classList.remove("open");
+  if (shown) warmUntil = performance.now() + set.skip;
+  shown = false;
+};
+const open = (slot, instant) => {
+  close();
+  for (const { firstElementChild: button, lastElementChild: hint } of slots) {
+    hint.classList.remove("last");
+    delete button.dataset.is;
+    delete hint.dataset.is;
+  }
+  const { firstElementChild: button, lastElementChild: hint } = slot;
+  button.dataset.is = "trigger";
+  hint.dataset.is = "tooltip";
+  hint.classList.add("last", "open");
+  shown = true;
+  fill.style.scale = instant ? "0 1" : "1 1";
+  if (instant) return kit.say(state, "Сразу, без ожидания", "At once, no wait");
+  kit.say(state, "Ждали " + set.delay + " ms", "Waited " + set.delay + " ms");
+  if (!kit.calm.matches) hint.animate({ opacity: [0, 1], scale: [0.97, 1] }, { duration: 125, easing: "ease-out" });
+};
+const enter = (slot) => {
+  if (shown || performance.now() < warmUntil) return open(slot, true);
+  close();
+  kit.say(state, "Ждём…", "Waiting…");
+  fill.style.scale = "0 1";
+  if (!kit.calm.matches) fill.animate({ scale: ["0 1", "1 1"] }, { duration: set.delay });
+  timer = setTimeout(() => open(slot), set.delay);
+};
+for (const slot of slots) {
+  const button = slot.firstElementChild;
+  button.addEventListener("pointerenter", () => enter(slot));
+  // На сенсорном экране палец уходит сразу после касания, поэтому подсказку оставляем
+  button.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    if (!shown) kit.say(state, "Ушли раньше срока", "Left too early");
+    close();
+  });
+  button.addEventListener("focus", () => button.matches(":focus-visible") && open(slot, true));
+  button.addEventListener("blur", close);
+  button.addEventListener("keydown", (event) => event.key === "Escape" && close());
+}
+return (knobs) => { set = knobs; };
+'''

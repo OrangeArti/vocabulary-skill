@@ -2,7 +2,11 @@ term = "Easing"
 level = "base"
 kind = "standard"
 aliases = ["timing function", "easing function"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
+]
 
 [what]
 ru = "Как меняется скорость по ходу движения: разгон, торможение или ровный ход."
@@ -69,6 +73,7 @@ id = "easing"
 ru = "Кривая"
 en = "Curve"
 choices = ["ease-out","ease-in","ease-in-out","ease","linear"]
+good = ["ease-out"]
 
 [[knobs]]
 id = "duration"
@@ -79,6 +84,10 @@ value = 1200
 min = 200
 max = 3000
 step = 100
+
+[tip]
+ru = "Не берите `ease-in` для меню и окон: вялый старт читается как задержка. Начните с `ease-out`."
+en = "Avoid `ease-in` for menus and dialogs: the slow start reads as lag. Start with `ease-out`."
 
 [prompt]
 ru = "Поставь анимации easing {easing} и длительность {duration} ms. Linear оставь только для бесконечных движений, например для spinner."

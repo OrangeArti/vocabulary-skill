@@ -1,0 +1,193 @@
+term = "Soft and hard light"
+level = "base"
+kind = "standard"
+aliases = ["light quality", "diffused light", "direct light"]
+sources = [
+  "https://www.cambridgeincolour.com/tutorials/portrait-lighting.htm",
+  "https://en.wikipedia.org/wiki/Softbox",
+]
+
+[what]
+ru = "У мягкого света край тени плавный, у жёсткого резкий. Решает не яркость, а то, каким большим источник виден от предмета."
+en = "Soft light gives a gradual shadow edge, hard light a crisp one. What counts is not power but how large the source looks from the subject."
+
+[search]
+ru = ["мягкий свет", "резкие тени на фото", "жёсткий свет", "софтбокс", "рассеянный свет", "как убрать резкую тень"]
+en = ["soft light", "harsh shadows", "softbox", "diffused light", "crisp shadow on photo"]
+
+[[parts]]
+name = "light source"
+side = "above"
+ru = "Окно, лампа, небо. Чем больше и ближе, тем мягче свет."
+en = "A window, a lamp, the sky. The larger and closer, the softer the light."
+pro = { ru = "Лампа жёсткая? Поставьте перед ней белую ткань или направьте её в стену: светить станет большая поверхность.", en = "Is the lamp hard? Hang white cloth in front of it or aim it at a wall: now a large surface does the lighting." }
+
+[[parts]]
+name = "highlight"
+side = "above"
+ru = "Самое светлое место. От маленького источника это точка, от большого широкое пятно."
+en = "The brightest spot. A small source makes a dot, a large one a wide patch."
+
+[[parts]]
+name = "shadow edge"
+side = "above"
+ru = "Граница тени. По ней сразу видно, какой был свет."
+en = "The border of the shadow. It tells you at once what the light was."
+
+[[options]]
+name = "direct sun"
+ru = "Жёсткий. Солнце огромное, но так далеко, что кажется точкой."
+en = "Hard. The sun is huge but so far away that it looks like a dot."
+
+[[options]]
+name = "overcast sky, shade"
+ru = "Мягкий: светит всё небо сразу."
+en = "Soft: the whole sky does the lighting."
+
+[[options]]
+name = "softbox"
+ru = "Короб с белой тканью перед лампой. Делает из маленькой лампы большую светящуюся поверхность."
+en = "A box with white cloth in front of a lamp. It turns a small lamp into a large glowing surface."
+
+[[options]]
+name = "bare flash"
+ru = "Жёсткий свет в лоб: вечеринка, репортаж, дерзкая мода."
+en = "Hard light straight on: a party, reportage, bold fashion."
+
+[[knobs]]
+id = "size"
+ru = "Размер источника"
+en = "Source size"
+unit = "cm"
+value = 8
+min = 2
+max = 160
+step = 2
+
+[[knobs]]
+id = "distance"
+ru = "До предмета"
+en = "Distance"
+unit = "cm"
+value = 100
+min = 60
+max = 300
+step = 10
+
+[tip]
+ru = "Пишите, что светит и откуда: «большое окно слева, пасмурно». «Красивый свет» ничего не говорит о тенях."
+en = "Write what gives the light and from where: “large window on the left, overcast”. “Beautiful lighting” says nothing about shadows."
+
+[[practice]]
+ru = "Решите, что показать: форму и характер — жёстче, кожу и спокойствие — мягче."
+en = "Decide what to show: shape and character want harder light, skin and calm want softer."
+
+[[practice]]
+ru = "Назовите источник, его сторону и размер: «голая лампа справа», «окно во всю стену слева»."
+en = "Name the source, its side and its size: “bare bulb on the right”, “wall-sized window on the left”."
+
+[[practice]]
+ru = "Опишите тень отдельно: «длинная, с чётким краем» или «едва заметная, размытая»."
+en = "Describe the shadow separately: “long, crisp-edged” or “barely visible, blurred”."
+
+[[practice]]
+ru = "Проверьте, что все тени в кадре одинаковые и падают в одну сторону."
+en = "Check that all shadows in the frame match and fall the same way."
+
+[prompt]
+ru = "Собери карточки товаров так, чтобы свет на снимках и в интерфейсе совпадал. На фото источник {size} см в {distance} см от предмета, слева сверху. Повтори край тени в box-shadow: резкий при маленьком источнике, размытый в несколько слоёв при большом. Сдвиг тени везде вправо и вниз."
+en = "Build product cards so that the light in the photos matches the light in the interface. The photos use a {size} cm source {distance} cm from the object, from the upper left. Repeat the shadow edge in box-shadow: crisp for a small source, blurred in several layers for a large one. Shift every shadow right and down."
+
+[image]
+ru = "Два куриных яйца, белое и коричневое, на матовом тёмно-бирюзовом столе. Свет один, слева сверху, источник {size} см в {distance} см от предмета. Край тени соответствует размеру источника, фактура скорлупы видна, фон того же цвета, что стол. Фотография, предметная съёмка, спокойная композиция."
+en = "Two hen eggs, one white and one brown, on a matte dark teal table. A single light from the upper left, a {size} cm source {distance} cm from the subject. The shadow edge matches the source size, the shell texture is visible, the background is the color of the table. A photograph, still life, calm composition."
+
+[[confused]]
+name = "bright and dim light"
+ru = "Это сила света. Слабая свечка даёт жёсткую тень, яркое пасмурное небо мягкую."
+en = "That is intensity. A weak candle casts a hard shadow, a bright overcast sky a soft one."
+
+[[confused]]
+name = "low key and high key"
+ru = "Сколько в кадре тёмного. Мягкость — только про край тени."
+en = "How much of the frame is dark. Softness is only about the shadow edge."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="table">
+  <canvas width="280" height="175" aria-hidden="true"></canvas>
+  <i class="lamp" data-is="light source"></i>
+  <i class="glint" data-is="highlight"></i><i class="edge" data-is="shadow edge"></i>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.table { container-type: inline-size; position: relative; border-radius: 12px; overflow: hidden; background: #24545c; }
+canvas { display: block; width: 100%; filter: blur(0.12cqi); }
+.table i { position: absolute; }
+.lamp { left: 2%; top: 3%; width: var(--lamp, 10%); aspect-ratio: 1; border-radius: 18%; background: radial-gradient(#fff 35%, #ffeec2); box-shadow: 0 0 0 2px #fff, 0 0 calc(4px + var(--lamp, 10%)) 3px #ffe9b0; }
+.glint { left: 30%; top: 46%; width: 12%; height: 16%; }
+.edge { left: 68%; top: 60%; width: 12%; height: 12%; }
+.note { min-height: 3em; margin-top: 10px; }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), paint = canvas.getContext("2d"), WIDE = 280, HIGH = 175, SAMPLES = 22;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a) => { const size = Math.hypot(...a); return a.map((n) => n / size); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+// Яйца: центр, поворот, длина и толщина. Единица — 4 см
+const EGGS = [{ at: [-0.15, 0.58, -0.35], turn: 0.5, long: 0.78, wide: 0.58, color: [0.92, 0.86, 0.76] }, { at: [-1.45, 0.5, 0.75], turn: -0.6, long: 0.68, wide: 0.5, color: [0.62, 0.32, 0.18] }].map((egg) => ({ ...egg, cos: Math.cos(egg.turn), sin: Math.sin(egg.turn) }));
+const local = (egg, x, y, z) => [(x * egg.cos + z * egg.sin) / egg.long, y / egg.wide, (z * egg.cos - x * egg.sin) / egg.wide];
+function hit(egg, from, dx, dy, dz) {
+  const o = local(egg, from[0] - egg.at[0], from[1] - egg.at[1], from[2] - egg.at[2]), d = local(egg, dx, dy, dz);
+  const a = dot(d, d), b = dot(o, d), root = b * b - a * (dot(o, o) - 1);
+  return root < 0 ? -1 : (-b - Math.sqrt(root)) / a;
+}
+// Что видно в каждой точке картинки: считаем один раз
+const EYE = [0.25, 2.6, -5.4], ahead = unit([0, -2.02, 5.4]), side = unit(cross([0, 1, 0], ahead)), up = cross(ahead, side), points = [];
+for (let y = 0; y < HIGH; y++) for (let x = 0; x < WIDE; x++) {
+  const u = (x - WIDE / 2) / HIGH * 2, v = (HIGH / 2 - y) / HIGH * 2, ray = unit([0, 1, 2].map((i) => ahead[i] * 3.3 + side[i] * u + up[i] * v));
+  const floor = ray[1] < 0 ? -EYE[1] / ray[1] : Infinity, wall = (4 - EYE[2]) / ray[2];
+  let far = Math.min(floor, wall), normal = floor < wall ? [0, 1, 0] : [0, 0, -1], color = [0.05, 0.17, 0.2], own = null;
+  for (const egg of EGGS) {
+    const t = hit(egg, EYE, ...ray);
+    if (t > 0 && t < far) {
+      far = t; own = egg; color = egg.color;
+      const p = local(egg, ...ray.map((n, i) => EYE[i] + n * t - egg.at[i]));
+      const nx = p[0] / egg.long, nz = p[2] / egg.wide;
+      normal = unit([nx * egg.cos - nz * egg.sin, p[1] / egg.wide, nx * egg.sin + nz * egg.cos]);
+    }
+  }
+  points.push({ at: ray.map((n, i) => EYE[i] + n * far), normal, color, own, ray, noise: Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 });
+}
+const LIGHT = unit([-0.72, 0.46, -0.3]), LEFT = unit(cross(LIGHT, [0, 1, 0])), TOP = cross(LEFT, LIGHT);
+const image = paint.createImageData(WIDE, HIGH);
+function render(radius, away) {
+  points.forEach((point, index) => {
+    const { at, normal, own, ray } = point;
+    let sum = 0, shine = 0;
+    for (let i = 0; i < SAMPLES; i++) {
+      const ring = radius * Math.sqrt((i + 0.5) / SAMPLES), angle = i * 2.39996 + point.noise * 6.283, a = ring * Math.cos(angle), b = ring * Math.sin(angle);
+      const x = LIGHT[0] * away + LEFT[0] * a + TOP[0] * b - at[0], y = LIGHT[1] * away + LEFT[1] * a + TOP[1] * b - at[1], z = LIGHT[2] * away + LEFT[2] * a + TOP[2] * b - at[2];
+      const size = Math.hypot(x, y, z), face = (normal[0] * x + normal[1] * y + normal[2] * z) / size;
+      if (face <= 0 || EGGS.some((egg) => egg !== own && hit(egg, at, x, y, z) > 0.001)) continue;
+      sum += face;
+      if (own) shine += Math.max(0, (normal[0] * (x / size - ray[0]) + normal[1] * (y / size - ray[1]) + normal[2] * (z / size - ray[2])) / Math.hypot(x / size - ray[0], y / size - ray[1], z / size - ray[2])) ** 90;
+    }
+    const light = sum / SAMPLES * 1.05 + 0.07 + (own ? 0.05 * (1 - normal[1]) : 0), grain = 1 + (point.noise - 0.5) * 0.05;
+    for (let c = 0; c < 3; c++) image.data[index * 4 + c] = 255 * Math.min(1, (point.color[c] * light + shine / SAMPLES * 0.3) * grain) ** 0.4545;
+    image.data[index * 4 + 3] = 255;
+  });
+  paint.putImageData(image, 0, 0);
+}
+let next;
+return ({ size, distance }) => {
+  cancelAnimationFrame(next);
+  next = requestAnimationFrame(() => render(size / 8, distance / 4));
+  const angle = 2 * Math.atan(size / 2 / distance) * 180 / Math.PI, note = demo.querySelector(".note");
+  demo.querySelector(".lamp").style.setProperty("--lamp", 3 + angle * 0.21 + "%");
+  if (angle < 8) kit.say(note, "Источник кажется точкой: край тени резкий.", "The source looks like a dot: a crisp shadow edge.");
+  else if (angle < 35) kit.say(note, "Источник заметный: край тени уже плывёт.", "The source has size: the shadow edge starts to melt.");
+  else kit.say(note, "Источник огромный: тень едва видна.", "The source looks huge: the shadow barely shows.");
+};
+'''

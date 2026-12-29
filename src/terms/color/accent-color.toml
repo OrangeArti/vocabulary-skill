@@ -5,6 +5,7 @@ sources = [
   "https://m3.material.io/styles/color/roles",
   "https://atlassian.design/foundations/color",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -72,6 +73,10 @@ unit = "%"
 value = 50
 min = 30
 max = 85
+
+[tip]
+ru = "Наведение и нажатие делайте контрастнее обычного вида: пусть кнопка темнеет на светлом фоне, а не бледнеет."
+en = "Make hover and pressed states higher in contrast than the resting one: darken the button on a light page rather than fade it."
 
 [prompt]
 ru = "Возьми accent color oklch({light}% 0.17 {hue}). Крась им только главную кнопку, ссылки и выбранный пункт, остальное оставь нейтральным. Проверь контраст текста на кнопке: не меньше 4.5:1."

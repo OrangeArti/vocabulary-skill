@@ -47,6 +47,10 @@ name = "code ligatures"
 ru = "Шрифты для кода, например Fira Code, рисуют =>, != и >= одним знаком. Нравится не всем."
 en = "Code fonts such as Fira Code draw =>, != and >= as one shape. Not everyone likes it."
 
+[tip]
+ru = "Если задаёте `letter-spacing`, проверьте слова с fi и fl: слитный знак среди разреженных букв бросается в глаза."
+en = "If you set `letter-spacing`, check words with fi and fl: a joined glyph among spaced-out letters stands out."
+
 [prompt]
 ru = "В заголовках оставь обычные лигатуры (common-ligatures), декоративные не включай. В блоках кода и там, где показаны ключи и пароли, отключи все: font-variant-ligatures: none."
 en = "Keep common-ligatures in headings and leave decorative ones off. In code blocks and wherever keys or passwords are shown, turn them all off with font-variant-ligatures: none."

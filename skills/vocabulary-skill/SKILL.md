@@ -1,6 +1,6 @@
 ---
 name: vocabulary-skill
-description: Opens an interactive visual dictionary of frontend, backend and design terms. Use when the user asks to open the vocabulary or the dictionary of development terms.
+description: Opens an interactive visual dictionary of frontend, backend, design and AI terms. Use when the user asks to open the vocabulary or the dictionary of development terms.
 allowed-tools: Bash(open "${CLAUDE_SKILL_DIR}/index.html")
 ---
 
