@@ -1,0 +1,200 @@
+term = "Hand-drawn UI"
+level = "base"
+kind = "trend"
+aliases = ["sketch style", "doodle style", "handmade look"]
+sources = [
+  "https://www.nngroup.com/articles/handmade-designs/",
+  "https://roughjs.com/",
+  "https://stacker.com/stories/technology/biggest-web-design-trends-2026",
+]
+
+[what]
+ru = "Интерфейс будто нарисован ручкой: рамки дрожат, вместо заливки штрихи, рядом пометки от руки."
+en = "An interface that looks drawn with a pen: wobbly outlines, hatching instead of fills, handwritten notes in the margin."
+
+[search]
+ru = ["сайт как будто нарисован от руки", "кривые рамки как карандашом", "стиль наброска в блокноте", "дудлы на сайте"]
+en = ["website that looks sketched", "wobbly hand drawn boxes", "notebook doodle style"]
+
+[[parts]]
+name = "callout"
+side = "above"
+ru = "Пометка от руки со стрелкой. Говорит то, что автор сказал бы вслух."
+en = "A handwritten note with an arrow. It says what the author would say out loud."
+
+[[parts]]
+name = "hatching"
+side = "below"
+ru = "Штрихи вместо сплошной заливки. Чем гуще, тем темнее."
+en = "Pen strokes instead of a solid fill. The denser, the darker."
+pro = { ru = "У штриха три настройки: угол, шаг и толщина. Задайте их один раз на весь сайт, будто рисовали одной ручкой.", en = "Hatching has three settings: angle, gap and weight. Set them once for the whole site, as if one pen drew it all." }
+
+[[parts]]
+name = "rough outline"
+side = "below"
+ru = "Рамка с дрожью, часто в два прохода, как обводят ручкой."
+en = "A shaky border, often drawn twice, the way a pen goes over a line."
+
+[[options]]
+name = "roughness"
+ru = "Сила дрожи. Ноль даёт обычную ровную рамку."
+en = "How much the line shakes. Zero gives an ordinary straight border."
+
+[[options]]
+name = "bowing"
+ru = "Насколько длинная линия прогибается посередине."
+en = "How much a long line bends in the middle."
+
+[[options]]
+name = "Rough.js"
+ru = "Библиотека, которая рисует такие фигуры на canvas и SVG."
+en = "A library that draws such shapes on canvas and SVG."
+
+[[options]]
+name = "SVG filter"
+ru = "Дрожь без библиотеки: `feTurbulence` и `feDisplacementMap` на рамке, но не на тексте."
+en = "Wobble with no library: `feTurbulence` and `feDisplacementMap` on the border, not on the text."
+
+[[options]]
+name = "best for"
+ru = "Детские и учебные проекты, маленькие мастерские, личные блоги."
+en = "Projects for kids and learning, small workshops, personal blogs."
+
+[[knobs]]
+id = "rough"
+ru = "Дрожь линий"
+en = "Line wobble"
+value = 4
+min = 0
+max = 10
+
+[[knobs]]
+id = "fill"
+ru = "Заливка"
+en = "Fill"
+choices = ["hatching", "solid"]
+
+[tip]
+ru = "От руки рисуйте рамки, заголовок и 1–2 пометки. Текст, поля и меню оставьте ровными, а слова напишите живым языком."
+en = "Hand-draw borders, the headline and 1–2 notes. Keep text, fields and menus straight, and write copy that sounds like a person."
+
+[[practice]]
+ru = "Проверьте, есть ли у проекта настоящий автор с рукой: мастер, учитель, художник. Если нет, стиль покажется маской."
+en = "Check that the project has a real person behind it: a maker, a teacher, an artist. Without one the style looks like a mask."
+
+[[practice]]
+ru = "Нарисуйте свои фигуры настоящей ручкой и отсканируйте: рамку, стрелку, подчёркивание, галочку."
+en = "Draw your own shapes with a real pen and scan them: a box, an arrow, an underline, a tick."
+
+[[practice]]
+ru = "Возьмите одну толщину линии и один-два цвета чернил."
+en = "Use one line weight and one or two ink colors."
+
+[[practice]]
+ru = "Сделайте соседние рамки разными: одинаковая «кривизна» выдаёт подделку."
+en = "Make neighboring boxes differ: identical wobble gives the fake away."
+
+[[practice]]
+ru = "Наберите основной текст обычным шрифтом и проверьте контраст."
+en = "Set body text in a plain typeface and check the contrast."
+
+[prompt]
+ru = "Оформи дневник пасеки в стиле hand-drawn UI: рамки кнопок и блоков дрожат через SVG-фильтр (feDisplacementMap, scale {rough}), заливка {fill}, заголовок и одна пометка со стрелкой от руки. Фильтр только на рамках и рисунках, текст ровный. Соседние рамки разные. Кнопки не меньше 44 px."
+en = "Style a beekeeping journal as hand-drawn UI: button and block borders wobble through an SVG filter (feDisplacementMap, scale {rough}), {fill} fill, a handwritten headline and one note with an arrow. Filter only borders and drawings, keep text straight. Neighboring boxes differ. Buttons at least 44 px."
+
+[image]
+ru = "Разворот блокнота: три улья чёрной гелевой ручкой, линия дрожит и местами проведена дважды, тени косой штриховкой, медовый маркер выходит за контур. Рядом стрелка и короткая пометка печатными буквами. Белая бумага в еле видную точку, вид сверху, ровный дневной свет."
+en = "A notebook spread: three beehives in black gel pen, the line shakes and is drawn twice in places, shadows in slanted hatching, honey-colored marker spilling past the outline. An arrow and a short note in block letters. White paper with barely visible dots, seen from above, even daylight."
+
+[[confused]]
+name = "wireframe"
+ru = "Черновик, чтобы договориться о структуре. Hand-drawn UI — готовый вид для посетителей."
+en = "A draft for agreeing on structure. Hand-drawn UI is the finished look visitors see."
+
+[[confused]]
+name = "scrapbook collage"
+ru = "Собирают из вырезок и наклеек. Здесь всё нарисовано одной ручкой."
+en = "Assembled from cutouts and stickers. Here one pen draws everything."
+
+[[confused]]
+name = "corporate illustration"
+ru = "Гладкие векторные человечки. Здесь линия неровная, и видно руку."
+en = "Smooth vector people. Here the line is uneven and you can see the hand."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="paper">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><filter id="hand-drawn-ui-a" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="hand-drawn-ui-b" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="title"><p class="hidden">[[Мои ульи|My hives]]</p><span class="ink ru" data-word="МОИ УЛЬИ"></span><span class="ink en" data-word="MY HIVES"></span>
+    <span class="hey" data-is="callout"><span class="ink small ru" data-word="ТУТ МЁД!"></span><span class="ink small en" data-word="HONEY!"></span><svg class="arrow" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 3c16 0 26 7 27 22M23 18l8 8 5-10"/></svg></span></div>
+  <div class="shelf"><div class="hives" role="group" aria-label="Hives"></div><i class="spot" data-is="hatching"></i></div>
+  <div class="foot"><p class="text" role="status"></p><button type="button" class="done" data-is="rough outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l16-1 1 16-17 1z"/><path class="tick" d="M7 11l5 6L23 1"/></svg>[[Осмотрен|Checked]]</button></div>
+</div>
+'''
+css = '''
+--pen: #26242e;
+.paper { padding: 14px 14px 16px; background: radial-gradient(#26242e2e 1px, #0000 1.2px) 0 0 / 14px 14px, #fffefa; color: var(--pen); box-shadow: 0 2px 10px #0003; }
+.defs { position: absolute; }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; max-width: 420px; margin: 0 auto; }
+.ink svg, .arrow { display: block; overflow: visible; fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: url(#hand-drawn-ui-a); }
+.ink svg { height: 25px; }
+.hey { margin: 5px 6px 0 auto; display: flex; align-items: flex-start; gap: 2px; color: #b3261e; }
+.hey svg { stroke: #b3261e; }
+.small svg { height: 13px; stroke-width: 3; }
+.arrow { width: 26px; height: 22px; margin-top: 6px; stroke-width: 3; }
+.shelf { position: relative; max-width: 420px; margin: 0 auto; }
+.spot { position: absolute; left: 38%; top: 56%; width: 16%; height: 24%; pointer-events: none; }
+.hives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.hives button { min-width: 0; padding: 2px 0; border: 0; background: none; }
+.hives svg { display: block; width: 100%; height: 88px; overflow: visible; fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; filter: url(#hand-drawn-ui-a); }
+.hives button:nth-child(2) svg { filter: url(#hand-drawn-ui-b); }
+.hives .fill { stroke: #d98a00; stroke-width: 2.4; }
+.solid .hives .fill { stroke: none; fill: #f5b32e; }
+.hives .ring { stroke: #b3261e; stroke-width: 2.4; opacity: 0; }
+.hives [aria-pressed="true"] .ring { opacity: 1; }
+.foot { max-width: 420px; margin-inline: auto !important; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.text { font-size: 0.9375rem; line-height: 1.3; }
+.done { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font-weight: 600; }
+.done::before, .done::after { content: ""; position: absolute; inset: 2px; border: 2px solid var(--pen); border-radius: 5px; filter: url(#hand-drawn-ui-b); pointer-events: none; }
+.done::after { inset: 1px 3px 3px 1px; border-width: 1.2px; rotate: -0.8deg; filter: url(#hand-drawn-ui-a); }
+.straight .done::after { display: none; }
+.done svg { width: 18px; overflow: visible; fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; }
+.done .tick { stroke: #b3261e; stroke-width: 3.5; opacity: 0; }
+.done[aria-pressed="true"] .tick { opacity: 1; }
+'''
+js = '''
+// Буквы печатным почерком: поле 20 × 26, штрихи в одну линию
+const PEN = { М: "M2 25L4 2l7 13 7-13 1 23", О: "M11 2C4 2 1 8 2 15s5 10 10 9 8-6 7-13-4-9-9-8", И: "M3 2v22L18 3v22", У: "M2 2l9 13M19 1L6 25", Л: "M1 25C7 23 8 14 9 3l9 22", Ь: "M4 2v22c9 1 14-1 14-6s-7-7-14-5", Т: "M1 3h18M10 3v22", Ё: "M17 7H4v18h14M4 15h11M7 0v1M14 0v1", Д: "M5 21C8 16 8 9 9 3h7v18M1 26v-5h18v5", "!": "M9 2v15M9 24v1", Y: "M2 2l8 11L18 1M10 13v12", H: "M3 2v23M17 1v24M3 13h14", I: "M10 2v23", V: "M2 2l8 23L18 1", E: "M17 2H4v23h14M4 13h11", S: "M17 5C12 0 4 2 4 7c0 7 14 5 14 12 0 6-10 8-16 2", N: "M3 25V2l14 22V1" };
+for (const word of demo.querySelectorAll("[data-word]")) {
+  const signs = [...word.dataset.word.replaceAll("M", "М").replaceAll("O", "О")];
+  word.innerHTML = '<svg aria-hidden="true" viewBox="0 0 ' + signs.length * 23 + ' 27">' + signs.map((sign, at) => PEN[sign] ? '<path transform="translate(' + at * 23 + " " + (at % 3 - 1) + ')" d="' + PEN[sign] + '"/>' : "").join("") + "</svg>";
+}
+const paper = demo.querySelector(".paper"), hives = demo.querySelector(".hives"), text = demo.querySelector(".text"), done = demo.querySelector(".done");
+const HIVES = [{ honey: 0.35, frames: 4 }, { honey: 0.6, frames: 7 }, { honey: 0.95, frames: 10 }];
+let chosen = 2;
+const strokes = (honey) => { let d = ""; for (let x = 0; x < 48 + 40 * honey; x += 6) { const h = 40 * honey, a = Math.max(0, x - 48), b = Math.min(h, x); d += "M" + (16 + x - a) + " " + (78 - a) + "L" + (16 + x - b) + " " + (78 - b); } return d; };
+HIVES.forEach((hive, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.innerHTML = '<span class="hidden"></span><svg viewBox="0 0 80 96" aria-hidden="true"><path class="ring" d="M40 5C12 4 2 24 3 52s14 41 40 40 35-18 34-44S66 5 36 8"/><path class="fill"/><path d="M16 38h48v40H16zM11 38l5-14h48l5 14zM16 58h48M32 70h16M20 78v7M60 78v7"/></svg>';
+  kit.say(button.firstChild, "Улей " + (index + 1), "Hive " + (index + 1));
+  button.addEventListener("click", () => { chosen = index; show(); });
+  hives.append(button);
+});
+function show() {
+  const { frames } = HIVES[chosen], n = chosen + 1;
+  kit.say(text, "Улей " + n + ": рамок с мёдом " + frames, "Hive " + n + ": " + frames + " honey frames");
+  [...hives.children].forEach((button, index) => { button.ariaPressed = index === chosen; });
+  done.ariaPressed = Boolean(HIVES[chosen].done);
+}
+done.addEventListener("click", () => { HIVES[chosen].done = !HIVES[chosen].done; show(); });
+show();
+return (knobs) => {
+  for (const map of demo.querySelectorAll("feDisplacementMap")) map.setAttribute("scale", knobs.rough * 1.4);
+  const solid = knobs.fill === "solid";
+  paper.classList.toggle("solid", solid);
+  paper.classList.toggle("straight", !knobs.rough);
+  demo.querySelectorAll(".fill").forEach((path, index) => { const h = 40 * HIVES[index].honey; path.setAttribute("d", solid ? "M16 78v-" + h + "h48v" + h + "z" : strokes(HIVES[index].honey)); });
+};
+'''

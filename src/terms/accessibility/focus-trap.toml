@@ -57,6 +57,10 @@ en = "After closing, focus goes back to the button that opened the window."
 name = "Escape"
 ru = "Закрывает окно. Без выхода с клавиатуры ловушка превращается в ошибку."
 en = "Closes the window. With no way out by keyboard, a trap becomes a bug."
+[tip]
+ru = "Дайте окну видимую кнопку закрытия и название: свяжите его заголовок через `aria-labelledby`."
+en = "Give the dialog a visible close button and a name: link its heading with `aria-labelledby`."
+
 [prompt]
 ru = "Сделай модальное окно на <dialog> и showModal(), чтобы Tab не уходил на страницу под ним. Escape закрывает окно, после закрытия верни фокус на кнопку, которая его открыла."
 en = "Build the modal with <dialog> and showModal() so Tab does not leave for the page behind it. Escape closes it, and focus then returns to the button that opened it."

@@ -1,0 +1,221 @@
+term = "Inflated 3D"
+level = "base"
+kind = "trend"
+aliases = ["puffy 3D", "balloon type", "inflatable letters"]
+sources = [
+  "https://visualflood.com/post/tavos-puffy-numbers-series",
+  "https://www.freeforfonts.com/blog/inflated-3d-typography-the-dimensional-font-trend-of-2025",
+]
+
+[what]
+ru = "Буквы и предметы, будто накачанные воздухом: пухлые, со швами по краю и складками, как у надувного матраса."
+en = "Letters and objects that look pumped with air: plump, with seams along the edge and wrinkles, like a pool float."
+
+[search]
+ru = ["надутые буквы", "цифры как воздушные шары", "пухлый объёмный текст", "надувной логотип"]
+en = ["puffy balloon letters", "numbers like foil balloons", "blown up 3d text"]
+
+[[parts]]
+name = "highlight"
+side = "above"
+ru = "Мягкий широкий блик. Он показывает, где поверхность выпуклая."
+en = "A soft wide highlight. It shows where the surface bulges."
+pro = { ru = "Свет один на все буквы и с одной стороны. Разные блики сразу выдают подделку.", en = "One light for all the letters, from one side. Mismatched highlights give the trick away." }
+
+[[parts]]
+name = "seam"
+side = "above"
+ru = "Плоский край, где склеены две половины."
+en = "The flat edge where the two halves are welded."
+
+[[parts]]
+name = "wrinkles"
+side = "below"
+ru = "Короткие складки поперёк шва: оболочку распирает воздух."
+en = "Short folds across the seam: air is stretching the skin."
+
+[[parts]]
+name = "valve"
+side = "below"
+ru = "Клапан. Маленькая деталь, по которой веришь, что вещь настоящая."
+en = "The air valve. A small detail that makes the thing believable."
+
+[[options]]
+name = "matte vinyl"
+ru = "Как круг для плавания: сплошной цвет, мягкий блик."
+en = "Like a swim ring: solid color, soft highlight."
+
+[[options]]
+name = "foil"
+ru = "Как шарик-цифра на день рождения: зеркальный блеск, мелкие частые складки."
+en = "Like a birthday number balloon: mirror shine, small dense wrinkles."
+
+[[options]]
+name = "quilted nylon"
+ru = "Как пуховик: стёжка делит форму на подушки."
+en = "Like a puffer jacket: stitching splits the form into pillows."
+
+[[options]]
+name = "best for"
+ru = "Цифры и короткие слова: скидка, дата, возраст, номер. Реклама еды, спорта, детских вещей."
+en = "Numbers and short words: a discount, a date, an age. Ads for food, sport, kids' things."
+
+[[knobs]]
+id = "pressure"
+ru = "Давление"
+en = "Pressure"
+unit = "%"
+value = 85
+min = 0
+max = 100
+
+[[knobs]]
+id = "skin"
+ru = "Материал"
+en = "Skin"
+choices = ["vinyl", "foil"]
+
+[tip]
+ru = "Просите швы, складки и клапан: без них выходит гладкий пластик. Назовите материал и один источник света, а фон оставьте ровным."
+en = "Ask for seams, wrinkles and a valve: without them you get smooth plastic. Name the material and one light, and keep the background flat."
+
+[[practice]]
+ru = "Возьмите цифру или слово до пяти букв с толстыми круглыми линиями."
+en = "Take a number or a word of up to five letters with thick rounded strokes."
+
+[[practice]]
+ru = "Назовите оболочку: матовый винил, фольга, стёганый нейлон."
+en = "Name the skin: matte vinyl, foil, quilted nylon."
+
+[[practice]]
+ru = "Проведите шов по краю и пустите от него складки, гуще на поворотах."
+en = "Run a seam along the edge and let wrinkles grow from it, denser at the bends."
+
+[[practice]]
+ru = "Поставьте один большой мягкий свет сверху и тень под предметом."
+en = "Put one large soft light above and a shadow under the object."
+
+[[practice]]
+ru = "Проверьте издалека: цифра должна читаться по силуэту."
+en = "Check from a distance: the number must read by its silhouette."
+
+[prompt]
+ru = "Сделай на баннере крупную цифру в стиле inflated 3D: материал {skin}, давление {pressure}%, шов по краю, складки, один мягкий свет сверху. Готовый рендер вставь картинкой с прозрачным фоном и описанием, а подпись набери обычным текстом поверх ровного цвета."
+en = "Put a large inflated 3D number on the banner: {skin} skin, {pressure}% pressure, a seam along the edge, wrinkles, one soft light from above. Use a finished render as an image with a transparent background and a text description, and set the caption as real text on a flat color."
+
+[image]
+ru = "Цифра 25 как надувная игрушка для бассейна из матового томатно-красного винила, давление {pressure}%, тугие складки вдоль сварных швов, маленький клапан, один большой софтбокс сверху, ровный бледно-бирюзовый фон, мягкая тень, вид спереди."
+en = "The number 25 as an inflatable pool toy in matte tomato-red vinyl, {pressure}% pressure, tight wrinkles along welded seams, a small air valve, one large softbox from above, flat pale turquoise background, soft shadow, frontal view."
+
+[[confused]]
+name = "claymorphism"
+ru = "Мягкие карточки и кнопки интерфейса, будто из пластилина. Швов и воздуха нет."
+en = "Soft interface cards and buttons that look like clay. No seams, no air."
+
+[[confused]]
+name = "chrome type"
+ru = "Жёсткое зеркало с резкими полосами. Надутая форма мягкая и обычно матовая."
+en = "A hard mirror with sharp bands. An inflated form is soft and usually matte."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="poster">
+  <div class="number">
+    <canvas width="480" height="290" role="img" aria-label="25"></canvas>
+    <i class="spot a" data-is="highlight"></i><i class="spot b" data-is="seam"></i><i class="spot c" data-is="wrinkles"></i><i class="spot d" data-is="valve"></i>
+  </div>
+  <p class="pool"><b>[[метров под небом|meters of open sky]]</b><span>[[Открыто с 1 июня|Opens 1 June]]</span></p>
+</div>
+<button type="button" class="btn">[[Сдуть|Let air out]]</button>
+'''
+css = '''
+.poster { overflow: hidden; max-width: 400px; margin: 0 auto; border-radius: 6px; background: linear-gradient(#a5dcd8 0 0) 0 0 / 100% 2px, repeating-linear-gradient(90deg, #a5dcd8 0 2px, #0000 2px 40px), repeating-linear-gradient(#a5dcd8 0 2px, #0000 2px 40px), #bfe9e5; color: #06343a; container-type: inline-size; }
+.number { position: relative; width: 92%; margin: 0 auto -2%; }
+canvas { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 7px rgb(0 70 80 / 0.4)); }
+.spot { position: absolute; width: 8%; height: 8%; }
+.a { left: 25%; top: 12%; }
+.b { left: 85%; top: 18%; }
+.c { left: 6%; top: 74%; }
+.d { left: 87%; top: 82%; }
+.pool { display: grid; margin: 0; padding: 2px 14px 8px; background: #bfe9e5; text-align: center; font-size: 0.875rem; line-height: 1.3; }
+.pool b { font-size: clamp(1.0625rem, 6.5cqi, 1.5rem); line-height: 1.15; }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+'''
+js = '''
+const W = 480, H = 290, R = 35;
+const paint = demo.querySelector("canvas").getContext("2d"), image = paint.createImageData(W, H), button = demo.querySelector("button");
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const arc = (cx, cy, r, from, to) => Array.from({ length: 13 }, (_, k) => { const a = (from + (to - from) * k / 12) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+const lines = [[...arc(130, 100, 56, 195, 385), [78, 228], [192, 228]], [[398, 56], [312, 56], [303, 130], ...arc(340, 172, 58, 232, 505)]];
+const strokes = [];
+for (const line of lines) {
+  let run = strokes.length * 50;
+  for (let k = 1; k < line.length; k++) {
+    const [ax, ay] = line[k - 1], qx = line[k][0] - ax, qy = line[k][1] - ay, size = Math.hypot(qx, qy);
+    strokes.push({ ax, ay, qx, qy, size, run });
+    run += size;
+  }
+}
+// for each pixel: distance to the stroke, place along it, direction of the stroke
+const field = new Float32Array(W * H), along = new Float32Array(W * H), dirX = new Float32Array(W * H), dirY = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) {
+  let near = 1000, best = 1000;
+  const x = i % W, y = Math.floor(i / W);
+  for (const s of strokes) {
+    const px = x - s.ax, py = y - s.ay, t = clamp((px * s.qx + py * s.qy) / (s.size * s.size));
+    const d = Math.hypot(px - s.qx * t, py - s.qy * t) - R, blend = Math.max(8 - Math.abs(near - d), 0) / 8;
+    if (d < best) {
+      best = d;
+      const flip = px * s.qy - py * s.qx > 0 ? 0 : 40;
+      along[i] = s.run + t * s.size + flip; dirX[i] = s.qx / s.size; dirY[i] = s.qy / s.size;
+    }
+    near = Math.min(near, d) - blend * blend * 2;
+  }
+  field[i] = near;
+}
+let set = { pressure: 85, skin: "vinyl" }, air = 0.85, full = true, frame = 0;
+function draw() {
+  const foil = set.skin === "foil", base = foil ? [240, 62, 84] : [232, 56, 34];
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x, f = field[i] + 5, o = i * 4;
+    image.data[o + 3] = 255 * clamp(0.5 - field[i]);
+    if (field[i] > 1) continue;
+    let tone = 0.8, shine = 0;
+    if (f < 0) {
+      const slope = (1 - clamp(-f / (R - 5))) * (0.15 + 0.85 * air) * (air > 0.02 ? 1 : 0), s = along[i];
+      const often = foil ? 0.75 : 0.5, wave = Math.cos(s * often + 2.2 * Math.sin(s * 0.06) + 1.3 * Math.sin(s * 0.17));
+      const fold = wave * slope * slope * (0.25 + 0.75 * Math.abs(Math.sin(s * 0.045 + 1))) * (foil ? 0.75 : 0.55) * air;
+      const nx = (field[i + 1] - field[i - 1]) / 2 * slope + dirX[i] * fold, ny = (field[i + W] - field[i - W]) / 2 * slope + dirY[i] * fold;
+      const nz = Math.sqrt(Math.max(0.02, 1 - nx * nx - ny * ny)), light = nx * -0.35 + ny * -0.65 + nz * 0.68;
+      tone = 0.42 + 0.68 * clamp(light) + 0.16 * clamp(ny) * (1 - nz);
+      if (foil) {
+        const up = -2 * nz * ny - 0.7 * nx;
+        tone = 0.35 + 0.75 * clamp((up + 0.15) * 4) - 0.35 * clamp((up - 0.75) * 6) + 0.3 * clamp((-up - 0.6) * 5);
+      }
+      shine = clamp((light - (foil ? 0.9 : 0.93)) * 14) * (foil ? 0.95 : 0.6) * clamp(air * 2);
+      if (air < 0.03) { tone = 1; shine = 0; }
+    } else if (f < 1.6) tone = 0.55;
+    base.forEach((c, k) => { image.data[o + k] = c * tone + (255 - c * tone) * shine; });
+  }
+  paint.putImageData(image, 0, 0);
+  paint.lineWidth = 2; paint.strokeStyle = "#8d1a0c"; paint.fillStyle = "#fff3e6";
+  paint.beginPath(); paint.roundRect(420, 246, 26, 13, 4); paint.fill(); paint.stroke();
+  paint.beginPath(); paint.roundRect(441, 241, 10, 23, 4); paint.fill(); paint.stroke();
+}
+function pump(to) {
+  cancelAnimationFrame(frame);
+  if (kit.calm.matches) { air = to; draw(); return; }
+  const from = air, start = performance.now();
+  const tick = (now) => {
+    const t = clamp((now - start) / 600);
+    air = from + (to - from) * (1 - (1 - t) ** 3);
+    draw();
+    if (t < 1) frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+const label = () => kit.say(button, ...(full ? ["Сдуть", "Let air out"] : ["Надуть", "Pump up"]));
+button.addEventListener("click", () => { full = !full; label(); pump(full ? Math.max(0.3, set.pressure / 100) : 0); });
+return (knobs) => { set = knobs; full = true; air = set.pressure / 100; cancelAnimationFrame(frame); label(); draw(); };
+'''

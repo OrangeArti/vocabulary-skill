@@ -50,6 +50,10 @@ min = 5
 max = 60
 step = 5
 
+[tip]
+ru = "Если пришёл уже использованный refresh token, отзывайте не только его, а всю цепочку: неизвестно, у кого копия, у вора или у хозяина."
+en = "If an already used refresh token shows up, revoke the whole chain: you cannot tell whether the thief or the owner holds the copy."
+
 [prompt]
 ru = "Сделай access token на {life} минут и refresh token на 30 дней с rotation. На ответ 401 один раз обнови токен и повтори запрос. Refresh token храни в cookie с HttpOnly и Secure."
 en = "Issue an access token for {life} minutes and a refresh token for 30 days with rotation. On a 401, refresh once and repeat the request. Keep the refresh token in an HttpOnly, Secure cookie."

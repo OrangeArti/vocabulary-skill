@@ -1,0 +1,186 @@
+term = "Leading lines"
+level = "base"
+kind = "heuristic"
+aliases = ["guiding lines", "converging lines"]
+sources = ["https://www.adobe.com/creativecloud/photography/technique/leading-lines.html"]
+
+[what]
+ru = "Дорога, забор, грядки или край тени, по которым взгляд сам идёт к герою кадра."
+en = "A road, a fence, rows in a field or the edge of a shadow that carry the eye to the subject."
+
+[search]
+ru = ["линии ведут взгляд", "дорога уходит вдаль на фото", "как направить взгляд на картинке", "глубина в кадре", "направляющие линии в композиции"]
+en = ["lines that guide the eye", "road leading into the picture", "make a photo feel deep", "draw attention to the subject"]
+
+[[parts]]
+name = "leading line"
+side = "above"
+ru = "Длинный край, который начинается у зрителя и уходит вглубь."
+en = "A long edge that starts near the viewer and runs into the depth."
+pro = { ru = "Начинайте линию от нижнего края или угла кадра: взгляду нужно место, чтобы войти.", en = "Start the line at the bottom edge or a corner: the eye needs a place to enter." }
+
+[[parts]]
+name = "convergence"
+side = "above"
+ru = "Точка, где линии сходятся. Сюда взгляд попадает сам."
+en = "The point where the lines meet. The eye lands here on its own."
+
+[[parts]]
+name = "subject"
+side = "above"
+ru = "Герой. Работает, когда стоит там, куда ведут линии."
+en = "The hero. It works when it stands where the lines lead."
+
+[[options]]
+name = "converging"
+ru = "Рельсы, аллея, грядки. Сходятся вдали и дают глубину."
+en = "Rails, an avenue, rows in a field. They meet far away and give depth."
+
+[[options]]
+name = "diagonal"
+ru = "Склон, лестница, перила. Добавляют движение."
+en = "A slope, a staircase, a handrail. They add movement."
+
+[[options]]
+name = "horizontal"
+ru = "Горизонт, берег, стена. Спокойны, но легко уводят взгляд за край кадра."
+en = "A horizon, a shore, a wall. Calm, but they easily carry the eye off the page."
+
+[[knobs]]
+id = "mill"
+ru = "Мельница"
+en = "Windmill"
+unit = "%"
+value = 66
+min = 14
+max = 86
+
+[[knobs]]
+id = "meet"
+ru = "Где сходятся ряды"
+en = "Where the rows meet"
+unit = "%"
+value = 66
+min = 14
+max = 86
+
+[tip]
+ru = "Называйте предмет, из которого сделана линия, и её цель: «ряды тюльпанов сходятся у мельницы»."
+en = "Name the thing that makes the line and where it ends: “rows of tulips meet at the windmill”."
+
+[[practice]]
+ru = "Найдите в сюжете готовую линию: дорогу, перила, край стола, луч света."
+en = "Find a line the scene already has: a road, a handrail, a table edge, a beam of light."
+
+[[practice]]
+ru = "Опустите камеру ниже: передний план вырастет, и линии станут длиннее."
+en = "Lower the camera: the foreground grows and the lines get longer."
+
+[[practice]]
+ru = "Поставьте героя или кнопку в точку, где линии сходятся."
+en = "Put the hero or the button where the lines meet."
+
+[[practice]]
+ru = "Проверьте края: если линия уходит за кадр, взгляд уйдёт следом."
+en = "Check the edges: if a line leaves the frame, the eye leaves with it."
+
+[prompt]
+ru = "На первом экране поставь широкое фото, где ряды поля сходятся на {meet}% ширины, а мельница стоит на {mill}%. Задай object-position так, чтобы эта точка не обрезалась на телефоне. Заголовок и кнопку размести в небе рядом с ней, а не поверх линий."
+en = "Put a wide photo on the first screen where the rows of a field meet at {meet}% of the width and the windmill stands at {mill}%. Set object-position so this point is not cropped on a phone. Place the headline and the button in the sky next to it, not over the lines."
+
+[image]
+ru = "Поле тюльпанов, камера низко над землёй. Ряды красных, жёлтых и розовых цветов начинаются у нижнего края, сходятся вдали и упираются в одинокую ветряную мельницу справа от центра. Низкий горизонт, чистое бледно-голубое небо, мягкий утренний свет, резкость по всей глубине."
+en = "A tulip field, the camera low above the ground. Rows of red, yellow and pink flowers start at the bottom edge, meet in the distance and end at a lone windmill right of center. Low horizon, clear pale blue sky, soft morning light, sharp from front to back."
+
+[[confused]]
+name = "rule of thirds"
+ru = "Подсказывает, где поставить героя. Линии подсказывают, как взгляд до него дойдёт."
+en = "Suggests where to put the hero. Lines decide how the eye gets there."
+
+[[confused]]
+name = "reading patterns"
+ru = "Привычный путь глаз по странице с текстом. Линии в кадре прокладывают свой."
+en = "The usual path of the eye over a page of text. Lines in a picture lay their own."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="view">
+  <canvas width="960" height="600" aria-hidden="true"></canvas>
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <g class="mill">
+      <path fill="#7d3b2a" d="M-11 92l4-40H7l4 40z"/><path fill="#5d2a1e" d="M3 52h4l4 40H4z"/><path fill="#2d3b45" d="M-9 53q9-18 18 0z"/><path fill="#fff3dc" d="M-3 78h6v14h-6zM-2 62h4v6h-4z"/>
+      <g transform="translate(0 48) rotate(18)"><path class="sails" stroke="#2d3b45" stroke-width="1.6" fill="#fff8ea" d="M0-34h7V-6L0 0zM34 0v7H6L0 0zM0 34h-7V6L0 0zM-34 0v-7h28L0 0z"/></g>
+      <rect data-is="subject" x="-30" y="16" width="60" height="76" fill="none"/>
+    </g>
+    <g class="meet"><circle r="6" fill="none" stroke="#16203a" stroke-width="4"/><circle r="6" data-is="convergence" fill="none" stroke="#ffd23f" stroke-width="2"/></g>
+    <path class="path" fill="none" stroke="#16203a" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <circle class="eye" r="7" fill="#16203a" stroke="#fff" stroke-width="2.5"/>
+    <rect class="start" data-is="leading line" y="122" width="40" height="28" fill="none"/>
+  </svg>
+</div>
+<div class="under"><button type="button" class="btn">[[Пустить взгляд|Send the eye]]</button><p class="note" role="status"></p></div>
+'''
+css = '''
+.view { position: relative; border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eye { opacity: 0; }
+.under { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; margin-top: 12px; line-height: 1.25; }
+.under .btn { padding: 4px 12px; }
+'''
+js = '''
+const canvas = demo.querySelector("canvas"), paint = canvas.getContext("2d");
+const find = (name) => demo.querySelector(name), eye = find(".eye"), path = find(".path"), note = find(".note");
+const HORIZON = 94, COLORS = ["#d92f3a", "#f7b718", "#ef6f9a", "#fff2e0", "#8c3f8f"];
+let vx = 211, hit = true;
+const shape = (color, points) => { paint.fillStyle = color; paint.beginPath(); for (const [x, y] of points) paint.lineTo(x, y); paint.fill(); };
+function tulip(x, y, size, color) {
+  shape("#2c5a2d", [[x - size * 0.12, y], [x + size * 0.12, y], [x + size * 0.12, y + size * 1.3], [x - size * 0.12, y + size * 1.3]]);
+  paint.fillStyle = color;
+  paint.beginPath(); paint.moveTo(x - size * 0.6, y - size * 0.7); paint.quadraticCurveTo(x - size * 0.8, y + size * 0.6, x, y + size * 0.6); paint.quadraticCurveTo(x + size * 0.8, y + size * 0.6, x + size * 0.6, y - size * 0.7);
+  paint.lineTo(x + size * 0.25, y - size * 0.2); paint.lineTo(x, y - size * 0.8); paint.lineTo(x - size * 0.25, y - size * 0.2); paint.fill();
+  paint.fillStyle = "rgb(0 0 0 / 0.16)"; paint.beginPath(); paint.ellipse(x + size * 0.3, y, size * 0.22, size * 0.5, 0, 0, 7); paint.fill();
+}
+function field() {
+  paint.setTransform(3, 0, 0, 3, 0, 0);
+  const sky = paint.createLinearGradient(0, 0, 0, HORIZON);
+  sky.addColorStop(0, "#9cc9e6"); sky.addColorStop(1, "#eef5ee");
+  paint.fillStyle = sky; paint.fillRect(0, 0, 320, HORIZON);
+  paint.fillStyle = "#7f9f86";
+  for (let i = 0; i < 38; i++) { paint.beginPath(); paint.arc(i * 9 - 5, HORIZON, 5 + (i * 7) % 4, 0, 7); paint.fill(); }
+  paint.fillStyle = "#3f7a3c"; paint.fillRect(0, HORIZON, 320, 110);
+  for (let row = -14; row <= 14; row++) {
+    const at = 160 - (vx - 160) * 0.4 + row * 62, color = COLORS[(row + 15) % 5];
+    shape("#2c5a2d", [[vx, HORIZON], [at - 23, 200], [at + 23, 200]]);
+    shape(color, [[vx, HORIZON], [at - 17, 200], [at + 17, 200]]);
+    // Цветы: чем ближе к зрителю, тем крупнее
+    for (let deep = 26; deep > 0; deep--) {
+      const near = 1 / (1 + deep * 0.17), y = HORIZON + 112 * near, x = vx + (at - vx) * near;
+      for (const side of [-1, 1, 0]) tulip(x + side * 11 * near, y + (side ? 0 : 3 * near), 6.5 * near, color);
+    }
+  }
+}
+kit.run(find("button"), async () => {
+  const stops = [[160 - (vx - 160) * 0.35, 196], [vx, HORIZON]];
+  if (!hit) stops.push([vx > 160 ? 330 : -10, HORIZON - 14]);
+  path.setAttribute("d", "M" + stops.join("L"));
+  if (!kit.calm.matches) {
+    await eye.animate(stops.map(([x, y], index) => ({ transform: "translate(" + x + "px," + y + "px) scale(" + (index ? 0.7 : 1.3) + ")", opacity: 1 })), { duration: hit ? 900 : 1500, easing: "ease-in-out" }).finished;
+    if (hit) find(".sails").animate({ rotate: ["0deg", "180deg"] }, { duration: 1400, easing: "ease-out" });
+  }
+  if (hit) kit.say(note, "Взгляд пришёл к мельнице.", "The eye reached the mill.");
+  else kit.say(note, "Взгляд ушёл за край кадра.", "The eye left the frame.");
+});
+return ({ mill, meet }) => {
+  vx = meet * 3.2;
+  hit = Math.abs(mill - meet) < 7;
+  field();
+  path.setAttribute("d", "");
+  find(".mill").setAttribute("transform", "translate(" + mill * 3.2 + " 6)");
+  find(".meet").setAttribute("transform", "translate(" + vx + " " + HORIZON + ")");
+  find(".start").setAttribute("x", vx > 160 ? 24 : 250);
+  if (hit) kit.say(note, "Ряды ведут к мельнице.", "The rows lead to the mill.");
+  else kit.say(note, "Ряды ведут мимо.", "The rows miss the mill.");
+};
+'''

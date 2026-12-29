@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://www.designtokens.org/tr/2025.10/format/",
   "https://spectrum.adobe.com/page/design-tokens/",
+  "https://carbondesignsystem.com/elements/motion/overview/",
 ]
 
 [what]
@@ -74,6 +75,10 @@ unit = "px"
 value = 12
 min = 4
 max = 20
+
+[tip]
+ru = "Кладите в токены и движение: две-три длительности и кривые. Тогда всё приложение двигается одинаково."
+en = "Put motion into tokens too: two or three durations and easing curves. Then the whole app moves the same way."
 
 [prompt]
 ru = "Заведи design tokens как CSS-переменные: --color-accent, --radius-m: {radius} px, --space-m: {space} px. В компонентах используй только их. Найди цвета и числа, записанные напрямую, и замени на токены."

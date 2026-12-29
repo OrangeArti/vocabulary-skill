@@ -58,6 +58,26 @@ min = 1
 max = 6
 step = 0.5
 
+[tip]
+ru = "Сначала узнайте, на что уходит время: на ответ сервера, ожидание картинки, её загрузку или отрисовку. Чинить начинайте с самой большой части."
+en = "First find where the time goes: server response, waiting to start the image, downloading it or rendering. Fix the biggest part first."
+
+[[practice]]
+ru = "Найдите LCP element в DevTools."
+en = "Find the LCP element in DevTools."
+
+[[practice]]
+ru = "Сделайте так, чтобы картинка была видна прямо в HTML, а не добавлялась скриптом."
+en = "Make the image discoverable in the HTML, not injected by a script."
+
+[[practice]]
+ru = "Сожмите её и отдайте в размере экрана."
+en = "Compress it and serve it at the screen’s size."
+
+[[practice]]
+ru = "Уберите CSS и скрипты, которые задерживают отрисовку."
+en = "Remove CSS and scripts that block rendering."
+
 [prompt]
 ru = "Главная картинка появляется через {image} s. Доведи LCP до 2,5 s или меньше: сохрани её в AVIF или WebP, убери с неё loading=\"lazy\", добавь fetchpriority=\"high\". Замерь LCP в Lighthouse до и после."
 en = "The main image appears after {image} s. Bring LCP down to 2.5 s or less: save it as AVIF or WebP, remove loading=\"lazy\" from it, add fetchpriority=\"high\". Measure LCP in Lighthouse before and after."

@@ -1,0 +1,189 @@
+term = "Motion tokens"
+level = "advanced"
+kind = "heuristic"
+aliases = ["animation tokens", "duration tokens", "easing tokens"]
+sources = [
+  "https://atlassian.design/foundations/motion/",
+  "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+  "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md",
+  "https://www.designtokens.org/tr/drafts/format/",
+]
+
+[what]
+ru = "Общий набор длительностей и кривых с именами. Все окна, меню и уведомления берут значения из него и движутся одинаково."
+en = "A shared set of named durations and curves. Every dialog, menu and toast takes its values from it, so they all move alike."
+
+[search]
+ru = ["одинаковая скорость анимаций во всём приложении", "анимации вразнобой", "переменные для анимаций", "набор длительностей"]
+en = ["same animation speed across the app", "animations feel inconsistent", "variables for animation"]
+
+[[parts]]
+name = "token"
+side = "above"
+ru = "Имя по смыслу: `enter` — появление. В коде пишут его, а не число."
+en = "A name with a meaning: `enter` is for appearing. Code uses the name, not the number."
+pro = { ru = "Называйте по задаче, а не по числу: `enter`, а не `250ms`. Число потом поменяется, имя останется.", en = "Name it after the job, not the number: `enter`, not `250ms`. The number may change later, the name stays." }
+
+[[parts]]
+name = "duration"
+side = "above"
+ru = "Сколько длится движение."
+en = "How long the motion takes."
+
+[[parts]]
+name = "easing"
+side = "above"
+ru = "Кривая: как меняется скорость по пути."
+en = "The curve: how the speed changes on the way."
+
+[[parts]]
+name = "component"
+side = "below"
+ru = "Элемент, который берёт значения из токена. Поменяли токен — поменялись все."
+en = "An element that takes its values from the token. Change the token and they all change."
+
+[[options]]
+name = "fast"
+ru = "Отклик: кнопка, переключатель, наведение. В Carbon это 70 и 110 ms, в Atlassian 50–150 ms."
+en = "Feedback: a button, a toggle, hover. Carbon uses 70 and 110 ms, Atlassian 50–150 ms."
+
+[[options]]
+name = "moderate"
+ru = "Меню, уведомление, небольшое раскрытие. В Carbon 150 и 240 ms."
+en = "A menu, a toast, a small expansion. 150 and 240 ms in Carbon."
+
+[[options]]
+name = "slow"
+ru = "Крупная панель или затемнение фона. В Carbon 400 и 700 ms."
+en = "A large panel or a dimmed background. 400 and 700 ms in Carbon."
+
+[[options]]
+name = "easing tokens"
+ru = "Обычно три кривые: `standard` для движения по экрану, `decelerate` для появления, `accelerate` для ухода."
+en = "Usually three curves: `standard` for moves on the screen, `decelerate` for entering, `accelerate` for leaving."
+
+[[options]]
+name = "semantic token"
+ru = "Готовая связка под случай. `motion.popup.enter` в Atlassian хранит длительность, кривую и то, что именно меняется."
+en = "A ready bundle for one case. `motion.popup.enter` in Atlassian holds the duration, the curve and what changes."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 50
+max = 1000
+step = 50
+good = [150, 400]
+
+[[knobs]]
+id = "easing"
+ru = "Кривая"
+en = "Easing"
+choices = ["decelerate", "standard", "accelerate"]
+good = ["decelerate"]
+
+[tip]
+ru = "Хватит нескольких длительностей и трёх кривых: для появления, ухода и движения по экрану. Число прямо в компоненте — ошибка."
+en = "A few durations and three curves are enough: entering, leaving and moving. A raw number inside a component is a mistake."
+
+[[practice]]
+ru = "Выпишите все длительности и кривые, которые уже есть в проекте. Обычно находится много почти одинаковых."
+en = "List every duration and curve already in the project. There are usually many that are almost the same."
+
+[[practice]]
+ru = "Сведите их к короткой шкале. Например: 100 ms для отклика, 250 ms для меню и окон, 400 ms для больших панелей."
+en = "Reduce them to a short scale. For example: 100 ms for feedback, 250 ms for menus and dialogs, 400 ms for large panels."
+
+[[practice]]
+ru = "Добавьте три кривые: появление замедляется к концу, уход ускоряется, движение по экрану плавное с обеих сторон."
+en = "Add three curves: entering slows down at the end, leaving speeds up, moving across the screen is smooth on both ends."
+
+[[practice]]
+ru = "Дайте токенам имена по смыслу и сделайте уход короче появления."
+en = "Name the tokens after their meaning and make leaving shorter than entering."
+
+[[practice]]
+ru = "Замените числа в компонентах на токены и попросите агента не писать новые числа руками."
+en = "Replace the numbers in components with tokens and tell your agent not to write new raw numbers."
+
+[[practice]]
+ru = "Уменьшайте движение при `prefers-reduced-motion` в одном месте, там же, где лежат токены."
+en = "Handle `prefers-reduced-motion` in one place, right where the tokens live."
+
+[prompt]
+ru = "Заведи motion tokens в CSS-переменных: --motion-enter-duration: {duration}ms и --motion-enter-easing с кривой {easing}, такие же пары для ухода (короче) и для отклика кнопок. Замени на них все длительности и кривые в компонентах, новых чисел не добавляй."
+en = "Set up motion tokens as CSS variables: --motion-enter-duration: {duration}ms and --motion-enter-easing with a {easing} curve, plus matching pairs for leaving (shorter) and for button feedback. Replace every duration and curve in the components with them and add no new raw numbers."
+
+[[confused]]
+name = "design tokens"
+ru = "Весь набор решений: цвета, отступы, шрифты. Motion tokens — его часть про движение."
+en = "The whole set of decisions: colors, spacing, fonts. Motion tokens are the part about movement."
+
+[[confused]]
+name = "easing"
+ru = "Одна кривая скорости. Токен даёт ей имя и делает общей для всего продукта."
+en = "A single speed curve. A token gives it a name and shares it across the product."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="token"><b data-is="token">enter</b><span data-is="duration"></span><span data-is="easing"></span></div>
+  <div class="tiles" role="status">
+    <div class="tile"><div class="field-of"><div class="thing menu"><span class="line"></span><span class="line"></span><span class="line"></span></div></div><b>[[Меню|Menu]]</b><span class="from"></span></div>
+    <div class="tile"><div class="field-of"><div class="thing window"><span class="line"></span><span class="ok"></span></div></div><b>[[Окно|Dialog]]</b><span class="from"></span></div>
+    <div class="tile" data-is="component"><div class="field-of"><div class="thing toast"><span class="line"></span></div></div><b>[[Тост|Toast]]</b><span class="from"></span></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[С токеном|Token]]</button>
+    <button type="button" class="btn ghost">[[Вразнобой|No token]]</button>
+  </div>
+</div>
+'''
+css = '''
+.col { max-width: 440px; margin: 0 auto; }
+.token { display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-radius: 8px; background: #fff; color: var(--ink); }
+.apart .token { background: none; color: #fff; text-decoration: line-through; box-shadow: inset 0 0 0 2px #fff; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { display: grid; justify-items: center; line-height: 1.3; }
+.field-of { display: grid; place-items: center; width: 100%; height: 72px; margin-bottom: 4px; overflow: hidden; border-radius: 8px; background: rgb(0 0 0 / 0.3); }
+.thing { display: grid; gap: 6px; padding: 8px; border-radius: 6px; background: #fff; }
+.menu { width: 44px; }
+.window { width: 58px; }
+.toast { width: 58px; padding: 10px 8px; border-radius: 99px; }
+.line { height: 6px; }
+.ok { justify-self: end; width: 20px; height: 10px; border-radius: 3px; background: var(--ink); }
+.from { font-variant-numeric: tabular-nums; }
+.row { margin-top: 4px; }
+'''
+js = '''
+const things = [...demo.querySelectorAll(".thing")];
+const curves = { decelerate: "cubic-bezier(0.05, 0.7, 0.1, 1)", standard: "cubic-bezier(0.2, 0, 0, 1)", accelerate: "cubic-bezier(0.3, 0, 0.8, 0.15)" };
+const own = [[100, "linear"], [900, "ease-in"], [450, "ease"]];
+let set;
+const show = (shared) => {
+  demo.querySelector(".col").classList.toggle("apart", !shared);
+  demo.querySelectorAll(".from").forEach((from, index) => { from.textContent = shared ? "enter" : own[index][0] + " ms"; });
+};
+const play = (shared) => {
+  show(shared);
+  things.forEach((thing, index) => {
+    for (const running of thing.getAnimations()) running.cancel();
+    const [duration, easing] = shared ? [set.duration, curves[set.easing]] : own[index];
+    thing.animate(kit.calm.matches ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 28px", "0 0"] }, { duration, easing });
+  });
+};
+const [shared, apart] = demo.querySelectorAll("button");
+shared.addEventListener("click", () => play(true));
+apart.addEventListener("click", () => play(false));
+show(true);
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  demo.querySelector("[data-is=duration]").textContent = knobs.duration + " ms";
+  demo.querySelector("[data-is=easing]").textContent = knobs.easing;
+  if (!first) play(true);
+};
+'''

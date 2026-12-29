@@ -1,0 +1,184 @@
+term = "Seed"
+level = "advanced"
+kind = "standard"
+aliases = ["random seed", "noise seed"]
+sources = [
+  "https://huggingface.co/docs/diffusers/using-diffusers/reusing_seeds",
+  "https://huggingface.co/docs/diffusers/main/using-diffusers/reproducibility",
+  "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/generate-deterministic-images",
+]
+
+[what]
+ru = "Число, с которого начинается случайность. Тот же seed с тем же запросом и настройками вернёт ту же или почти ту же картинку."
+en = "The number that randomness starts from. The same seed with the same prompt and settings brings back the same or nearly the same picture."
+
+[search]
+ru = ["повторить ту же генерацию", "получить такую же картинку ещё раз", "число для случайности", "почему каждый раз разная картинка"]
+en = ["repeat the same generation", "get the same AI image again", "why is every result different"]
+
+[[parts]]
+name = "seed"
+side = "above"
+ru = "Само число. Запишите его, если картинка понравилась."
+en = "The number itself. Write it down if you like the picture."
+
+[[parts]]
+name = "starting noise"
+side = "below"
+ru = "Случайный шум, из которого вырастает картинка. Его и задаёт seed."
+en = "Random noise the picture grows from. This is what the seed sets."
+
+[[parts]]
+name = "result"
+side = "above"
+ru = "Картинка. Она зависит от шума, запроса и настроек вместе."
+en = "The picture. It depends on the noise, the prompt and the settings together."
+
+[[options]]
+name = "fixed"
+ru = "Число задано: удобно сравнивать запросы и повторять удачное."
+en = "The number is set: good for comparing prompts and repeating a hit."
+
+[[options]]
+name = "random"
+ru = "Каждый раз новое число: удобно искать идеи."
+en = "A new number each time: good for looking for ideas."
+
+[[options]]
+name = "range"
+ru = "У Imagen от 1 до 2147483647, и для него нужно отключить водяной знак."
+en = "In Imagen it is 1 to 2147483647, and the watermark must be turned off to use it."
+
+[[options]]
+name = "not a promise"
+ru = "На другой видеокарте или в новой версии модели картинка может отличаться."
+en = "On another graphics card or a new model version the picture may differ."
+
+[[knobs]]
+id = "seed"
+ru = "Seed"
+en = "Seed"
+value = 42
+min = 1
+max = 99
+
+[[knobs]]
+id = "prompt"
+ru = "Запрос"
+en = "Prompt"
+choices = ["dawn", "night", "winter"]
+
+[tip]
+ru = "Зафиксируйте seed и меняйте в запросе одно слово за раз. Тогда видно, что сделало слово, а что случайность."
+en = "Fix the seed and change one word of the prompt at a time. Then you see what the word did and what was chance."
+
+[[practice]]
+ru = "Сгенерируйте несколько вариантов со случайным seed."
+en = "Generate several versions with random seeds."
+
+[[practice]]
+ru = "Запишите seed, запрос, модель и настройки лучшего."
+en = "Write down the seed, prompt, model and settings of the best one."
+
+[[practice]]
+ru = "Зафиксируйте seed и меняйте по одному слову."
+en = "Fix the seed and change one word at a time."
+
+[[practice]]
+ru = "Сохраните сам файл: повтор через год никто не обещает."
+en = "Save the file itself: nobody promises a repeat a year later."
+
+[prompt]
+ru = "Сделай обложки статей генератором на canvas: холмы и воздушные шары, вся случайность только от seed, без Math.random. По умолчанию seed {seed}, палитра {prompt}. Один seed всегда даёт одну и ту же картинку. Добавь кнопки «Другой seed» и «Скопировать ссылку», seed храни в адресе страницы."
+en = "Make article covers with a canvas generator: hills and hot-air balloons, all randomness from the seed only, no Math.random. Default seed {seed}, palette {prompt}. One seed always gives the same picture. Add “New seed” and “Copy link” buttons and keep the seed in the page address."
+
+[image]
+ru = "Воздушные шары над грядами холмов на рассвете, вид издалека: пять полосатых шаров разного размера, три слоя холмов в дымке, низкое солнце, редкие ели на переднем плане. Плоская графика, тёплая палитра. Seed 42 — оставь его тем же и меняй только время суток."
+en = "Hot-air balloons over ridges of hills at dawn, seen from afar: five striped balloons of different sizes, three layers of hazy hills, a low sun, a few firs in front. Flat graphics, warm palette. Seed 42: keep it the same and change only the time of day."
+
+[[confused]]
+name = "character consistency"
+ru = "Держит героя в разных сценах. Seed повторяет только ту же самую картинку."
+en = "Keeps a character across scenes. A seed only repeats the very same picture."
+
+[[confused]]
+name = "film grain"
+ru = "Зерно видно на готовом фото. Шум от seed до результата не доживает."
+en = "Grain is visible in a finished photo. Noise from a seed does not survive to the result."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="frame"><div class="view"></div><b class="number" data-is="seed">42</b><i data-is="result"></i></div>
+<div class="under">
+<canvas width="18" height="18" data-is="starting noise" role="img" aria-label="Random noise"></canvas>
+<div class="bar"><p class="verdict" role="status"></p><button type="button" class="again">[[Повторить|Repeat]]</button><button type="button" class="other">[[Другой seed|New seed]]</button></div>
+</div>
+'''
+css = '''
+.frame { position: relative; }
+.frame i { position: absolute; right: 8%; top: 0; width: 40%; height: 40%; }
+.under { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; }
+.number { position: absolute; left: 8px; top: 8px; padding: 0 12px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 1.125rem; font-variant-numeric: tabular-nums; line-height: 1.3; text-align: center; }
+canvas { width: 100%; border-radius: 8px; image-rendering: pixelated; }
+.view { overflow: hidden; border-radius: 10px; }
+.view svg { display: block; width: 100%; }
+.bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.verdict { grid-column: 1 / -1; min-height: 54px; margin: 0; font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
+.bar button { min-height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.75rem; font-weight: 600; }
+'''
+js = '''
+const number = demo.querySelector(".number"), canvas = demo.querySelector("canvas"), view = demo.querySelector(".view"), verdict = demo.querySelector(".verdict");
+// Маленький генератор случайных чисел: одно начальное число — всегда один и тот же ряд
+const random = (state) => () => { state = (state + 0x6d2b79f5) | 0; let t = Math.imul(state ^ (state >>> 15), 1 | state); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const LOOK = {
+  dawn: { sky: ["#f7b27a", "#fde7bd"], sun: "#fff6d6", hills: ["#d98e73", "#a85d5a", "#5a3548"], tree: "#33203a", balloons: ["#c8322b", "#1f6f78", "#e9a21b"], light: "#fff3dc" },
+  night: { sky: ["#0d1633", "#33447a"], sun: "#f3efda", hills: ["#2a3b6b", "#1c2a52", "#101a38"], tree: "#070c1e", balloons: ["#ff9d3c", "#e4574c", "#ffd36b"], light: "#ffe9b8" },
+  winter: { sky: ["#9fc3d6", "#e8f1f4"], sun: "#ffffff", hills: ["#d3e2ea", "#eef5f8", "#ffffff"], tree: "#2f5750", balloons: ["#c8322b", "#24508c", "#2e8b6b"], light: "#fff" },
+};
+let seed = 42, prompt = "dawn", tries = 0;
+function paint() {
+  const next = random(seed * 7919), look = LOOK[prompt], paper = canvas.getContext("2d");
+  const noise = random(seed * 104729);
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 18; x++) { const v = Math.floor(noise() * 256); paper.fillStyle = `rgb(${v} ${Math.floor(noise() * 256)} ${Math.floor(noise() * 256)})`; paper.fillRect(x, y, 1, 1); }
+  let out = `<defs><linearGradient id="seed-sky" x2="0" y2="1"><stop stop-color="${look.sky[0]}"/><stop offset="1" stop-color="${look.sky[1]}"/></linearGradient></defs><rect width="200" height="150" fill="url(#seed-sky)"/><circle cx="${20 + next() * 160}" cy="${26 + next() * 44}" r="${9 + next() * 9}" fill="${look.sun}"/>`;
+  const ridge = (base, swing, color) => {
+    const a = next() * 6, b = next() * 6, wide = 22 + next() * 26;
+    let d = "M0 150";
+    for (let x = 0; x <= 200; x += 8) d += `L${x} ${(base + Math.sin(x / wide + a) * swing + Math.sin(x / 11 + b) * swing * 0.25).toFixed(1)}`;
+    out += `<path d="${d}L200 150z" fill="${color}"/>`;
+  };
+  ridge(92, 13, look.hills[0]);
+  const spots = [0, 1, 2, 3, 4].map((i) => [16 + i * 40 + next() * 20, 24 + next() * 62, 7 + next() * 12, Math.floor(next() * 3)]).sort((a, b) => a[2] - b[2]);
+  for (const [x, y, r, color] of spots) out += `<g transform="translate(${x} ${y}) scale(${r / 10})"><path d="M-4 12l1 7h6l1-7" fill="none" stroke="${look.tree}" stroke-width=".8"/><path d="M0-10q10 0 10 9q0 6-6 13h-8q-6-7-6-13q0-9 10-9z" fill="${look.balloons[color]}"/><path d="M0-10q5 2 4 9q0 7-2 13h-4q-2-6-2-13q-1-7 4-9z" fill="${look.light}"/><rect x="-3" y="18" width="6" height="4.500" rx="1" fill="${look.tree}"/></g>`;
+  ridge(112, 9, look.hills[1]);
+  ridge(130, 6, look.hills[2]);
+  for (let i = 0; i < 6; i++) { const x = next() * 196, h = 14 + next() * 20, y = 128; out += `<path d="M${x} ${y - h}l${h * 0.3} ${h}h-${h * 0.6}z" fill="${look.tree}"/>`; }
+  number.textContent = seed;
+  view.innerHTML = `<svg viewBox="0 8 200 116" role="img" aria-label="Balloons over hills">${out}</svg>`;
+}
+function grow() {
+  if (kit.calm.matches) return;
+  view.firstChild.animate([{ filter: "blur(14px) contrast(3) saturate(0)" }, { filter: "blur(5px)" }, { filter: "none" }], 700);
+}
+demo.querySelector(".again").addEventListener("click", () => {
+  tries++;
+  paint();
+  grow();
+  kit.say(verdict, `Повтор ${tries}: seed тот же, и каждый шар на месте.`, `Repeat ${tries}: same seed, every balloon in place.`);
+});
+demo.querySelector(".other").addEventListener("click", () => {
+  seed = (seed * 31 + 17) % 9973;
+  tries = 0;
+  paint();
+  grow();
+  kit.say(verdict, "Запрос тот же, seed другой: всё встало иначе.", "Same prompt, new seed: everything moved.");
+});
+return (knobs) => {
+  seed = Number(knobs.seed);
+  prompt = knobs.prompt;
+  tries = 0;
+  paint();
+  kit.say(verdict, `Seed ${seed} всегда расставит шары именно так.`, `Seed ${seed} always places the balloons this way.`);
+};
+'''

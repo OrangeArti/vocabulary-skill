@@ -5,6 +5,7 @@ aliases = ["functional tokens", "alias tokens"]
 sources = [
   "https://spectrum.adobe.com/page/design-tokens/",
   "https://primer.style/product/primitives/token-names/",
+  "https://developer.android.com/develop/ui/compose/designsystems/material3",
 ]
 
 [what]
@@ -52,6 +53,10 @@ en = "For a single piece: `button-background`. Not always needed."
 name = "theme"
 ru = "В тёмной теме те же роли указывают на другие краски."
 en = "In a dark theme the same roles point to other paints."
+
+[tip]
+ru = "Называйте цвета фона и текста парами, как `primary` и `on-primary`, и проверяйте контраст сразу для пары."
+en = "Name background and text colors in pairs, like `primary` and `on-primary`, and check contrast per pair."
 
 [prompt]
 ru = "Раздели цвета на два уровня: base (blue-600, gray-100) и semantic (color-action, color-danger, surface, text). Компоненты используют только semantic. Для тёмной темы меняй, на какие base они ссылаются."

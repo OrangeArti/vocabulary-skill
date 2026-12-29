@@ -1,0 +1,136 @@
+term = "Title and meta description"
+level = "base"
+kind = "standard"
+aliases = ["page title", "SEO title", "meta tags", "snippet"]
+sources = [
+  "https://developers.google.com/search/docs/appearance/title-link",
+  "https://developers.google.com/search/docs/appearance/snippet",
+]
+
+[what]
+ru = "Имя страницы и её краткий пересказ в коде. Имя видно во вкладке браузера, а поисковик может взять и то и другое в выдачу."
+en = "The page’s name and short summary in its code. The browser tab shows the name, and a search engine may use both in its results."
+
+[search]
+ru = ["название вкладки браузера", "заголовок в поиске", "описание сайта в гугле", "что написать для поисковика"]
+en = ["text in the browser tab", "headline in search results", "site description on Google"]
+
+[[parts]]
+name = "browser tab"
+side = "above"
+ru = "Вкладка. Места мало, видно только начало `title`."
+en = "The tab. There is little room, so only the start of `title` shows."
+
+[[parts]]
+name = "title"
+ru = "Заголовок результата. Обычно берётся из `title`, но поисковик может составить свой."
+en = "The headline of a result. It usually comes from `title`, though a search engine may write its own."
+
+[[parts]]
+name = "description"
+side = "below"
+ru = "Пересказ под заголовком. Поисковик берёт `meta description` или кусок текста страницы."
+en = "The summary under the headline. A search engine takes `meta description` or a piece of the page text."
+
+[[options]]
+name = "title"
+ru = "Тег `<title>`. У каждой страницы свой: «Главная» или «Товар» ничего не говорит."
+en = "The `<title>` tag. Every page needs its own: “Home” or “Product” says nothing."
+
+[[options]]
+name = "meta description"
+ru = "Одна-две фразы о том, что человек найдёт на странице: цена, срок, место."
+en = "One or two sentences on what a person will find here: price, time, place."
+
+[[options]]
+name = "length"
+ru = "Предела длины Google не называет, но лишнее обрезает по ширине экрана."
+en = "Google states no length limit but cuts the text to fit the screen width."
+
+[[knobs]]
+id = "chars"
+ru = "Видно знаков"
+en = "Visible characters"
+value = 36
+min = 16
+max = 64
+
+[tip]
+ru = "Начинайте `title` с того, чем страница отличается от соседних, а имя сайта ставьте в конец: обрежут его, а не суть."
+en = "Start `title` with what sets this page apart and put the site name last: then the cut takes the name, not the point."
+
+[[practice]]
+ru = "Выпишите `title` всех страниц в один список и найдите одинаковые."
+en = "List the `title` of every page and look for duplicates."
+
+[[practice]]
+ru = "Поставьте отличие в начало: что это, для кого, где."
+en = "Put the difference first: what it is, for whom, where."
+
+[[practice]]
+ru = "Напишите `description` как ответ человеку, а не набор ключевых слов."
+en = "Write `description` as an answer to a person, not a pile of keywords."
+
+[[practice]]
+ru = "Откройте пять вкладок своего сайта рядом: отличите ли вы их друг от друга?"
+en = "Open five tabs of your site side by side: can you tell them apart?"
+
+[prompt]
+ru = "Напиши для каждой страницы свой title и meta description. Суть страницы умести в первые {chars} знаков title, имя сайта поставь в конец. Description: одна-две фразы с конкретикой, без повторов между страницами. Покажи таблицей: адрес, title, description."
+en = "Write a distinct title and meta description for every page. Fit the point of the page into the first {chars} characters of the title and put the site name last. Description: one or two specific sentences, no repeats between pages. Show a table: address, title, description."
+
+[[confused]]
+name = "heading"
+ru = "`h1` стоит на самой странице. `title` живёт во вкладке и в поиске, тексты могут отличаться."
+en = "`h1` is on the page itself. `title` lives in the tab and in search, and the wording may differ."
+
+[[confused]]
+name = "Open Graph"
+ru = "Отдельные теги для превью ссылки в чатах и соцсетях."
+en = "Separate tags for the link preview in chats and social networks."
+
+[demo]
+html = '''
+<div class="window">
+  <div class="tabs"><span class="tab" data-is="browser tab"><i></i><span class="short"></span></span></div>
+  <div class="found">
+    <span class="site"><i></i>glina.example</span>
+    <b class="name" data-is="title"></b>
+    <span class="about" data-is="description">[[Три часа, фартук и глина включены. Обжиг и доставка через две недели.|Three hours, apron and clay included. Firing and delivery in two weeks.]]</span>
+  </div>
+</div>
+<div class="order" role="group" aria-label="title">
+  <button type="button" value="first" aria-pressed="false">[[Суть в начале|Point first]]</button>
+  <button type="button" value="last" aria-pressed="true">[[Суть в конце|Point last]]</button>
+</div>
+'''
+css = '''
+.window { overflow: hidden; max-width: 460px; margin: 0 auto; border-radius: 10px; background: #fff; color: var(--ink); }
+.tabs { padding: 8px 8px 0; background: #cfd6e4; }
+.tab { display: flex; align-items: center; gap: 6px; width: 150px; padding: 7px 10px; border-radius: 8px 8px 0 0; background: #fff; font-size: 0.8125rem; line-height: 1.2; }
+.tab i, .site i { flex: none; width: 14px; height: 14px; border-radius: 50% 50% 4px 4px; background: #b4522d; }
+.short { overflow: hidden; white-space: nowrap; }
+.found { display: grid; justify-items: start; gap: 4px; padding: 14px; }
+.site { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; }
+.name { min-height: 2.5em; color: #1a3fae; font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.about { font-size: 0.875rem; line-height: 1.35; }
+.order { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 460px; margin: 12px auto 0; }
+.order button { min-height: 40px; padding: 0 6px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.order [aria-pressed="true"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const name = demo.querySelector(".name"), short = demo.querySelector(".short"), buttons = [...demo.querySelectorAll(".order button")];
+const TEXT = {
+  first: ["Гончарный круг для новичков, занятие в субботу | Студия «Глина»", "Pottery wheel for beginners, Saturday class | Clay Studio"],
+  last: ["Студия «Глина» | Официальный сайт | Гончарный круг для новичков", "Clay Studio | Official website | Pottery wheel for beginners"],
+};
+let order = "last", chars = 36;
+const cut = (text, size) => (text.length > size ? text.slice(0, size).trimEnd() + "…" : text);
+function draw() {
+  kit.say(name, ...TEXT[order].map((text) => cut(text, chars)));
+  kit.say(short, ...TEXT[order].map((text) => cut(text, 14)));
+  for (const button of buttons) button.ariaPressed = button.value === order;
+}
+for (const button of buttons) button.addEventListener("click", () => { order = button.value; draw(); });
+return (knobs) => { chars = knobs.chars; draw(); };
+'''

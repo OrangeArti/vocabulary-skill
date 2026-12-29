@@ -48,6 +48,10 @@ name = "innerHTML"
 ru = "Содержимое узла как HTML. С чужим текстом опасно: в нём может оказаться скрипт."
 en = "The content of a node as HTML. Risky with text from strangers: it may carry a script."
 
+[tip]
+ru = "Не дописывайте список через `innerHTML +=`: браузер соберёт всё содержимое заново, и пропадут введённый текст и обработчики."
+en = "Don’t extend a list with `innerHTML +=`: the browser rebuilds all of the content, losing typed text and event listeners."
+
 [prompt]
 ru = "Когда товар добавлен, вставь новый `li` в конец списка через `append()` и не пересобирай остальные узлы DOM. Название товара клади в `textContent`, а не в `innerHTML`."
 en = "When an item is added, put a new `li` at the end of the list with `append()` and leave the other DOM nodes alone. Set the item name with `textContent`, not `innerHTML`."

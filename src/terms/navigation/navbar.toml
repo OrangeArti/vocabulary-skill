@@ -5,6 +5,7 @@ aliases = ["navigation bar", "top navigation", "nav bar"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
   "https://getbootstrap.com/docs/5.3/components/navbar/",
+  "https://www.nngroup.com/articles/sticky-headers/",
 ]
 
 [what]
@@ -76,6 +77,10 @@ value = 56
 min = 48
 max = 80
 
+[tip]
+ru = "Если прячете шапку при прокрутке вниз, возвращайте её сразу, как только потянули вверх, и без долгой анимации."
+en = "If the header hides on scroll down, bring it back as soon as the user scrolls up, with minimal animation."
+
 [prompt]
 ru = "Сделай navbar высотой {height} px, position: {position}. Слева логотип, рядом ссылки на разделы, справа кнопка «Войти». Текущий раздел выдели и отметь aria-current. На узком экране убери ссылки в hamburger menu."
 en = "Build a navbar {height} px tall, position: {position}. Logo on the left, section links next to it, a “Log in” button on the right. Highlight the current section and mark it with aria-current. On narrow screens move the links into a hamburger menu."
@@ -122,6 +127,7 @@ a { padding: 4px; border-radius: 4px; text-decoration: none; }
 a[aria-current] { color: var(--visual); font-weight: 700; box-shadow: 0 2px 0 var(--visual); }
 .btn { padding: 0 10px; }
 .body { display: grid; gap: 12px; padding: 12px 8px; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const links = [...demo.querySelectorAll("a")];

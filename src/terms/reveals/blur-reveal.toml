@@ -1,0 +1,148 @@
+term = "Blur reveal"
+level = "advanced"
+kind = "trend"
+aliases = ["blur in", "focus in"]
+sources = [
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/main/skills/make-interfaces-feel-better/animations.md",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/TECHNIQUES.md",
+  "https://atlassian.design/foundations/motion/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Элемент проступает из размытия, будто камера наводит резкость. Размытие уходит вместе с прозрачностью."
+en = "The element comes out of a blur, as if a camera were finding focus. The blur clears together with the transparency."
+
+[search]
+ru = ["появляется из размытия", "текст становится резким", "эффект наведения фокуса", "размытое становится чётким"]
+en = ["appears out of a blur", "text comes into focus", "blurry to sharp animation"]
+
+[[parts]]
+name = "content"
+side = "above"
+ru = "То, что появляется. В конце оно полностью резкое."
+en = "What appears. It ends up perfectly sharp."
+
+[[parts]]
+name = "blur steps"
+side = "below"
+ru = "Три кадра анимации: сильное размытие, половина и резкость."
+en = "Three frames of the animation: full blur, half of it, and sharp."
+pro = { ru = "Начинайте с 4–8 px. При большем размытии видно не предмет, а пятно.", en = "Start from 4–8 px. With more blur you see a smudge, not the thing itself." }
+
+[[options]]
+name = "blur 2 px"
+ru = "Почти незаметно. Сглаживает смену одного состояния другим."
+en = "Barely visible. It smooths the change from one state to another."
+
+[[options]]
+name = "blur 4–8 px"
+ru = "Значки, заголовки и карточки: эффект виден, но не мешает читать."
+en = "Icons, headings and cards: the effect shows but does not get in the way of reading."
+
+[[options]]
+name = "blur 20 px +"
+ru = "Тяжело для браузера, особенно для Safari. Анимация может дёргаться."
+en = "Heavy for the browser, Safari above all. The animation may stutter."
+
+[[options]]
+name = "blur + slide"
+ru = "Часто добавляют сдвиг на 8 px, и элемент всплывает на место."
+en = "Often paired with an 8 px shift, so the element floats into place."
+
+[[knobs]]
+id = "blur"
+ru = "Начальное размытие"
+en = "Start blur"
+unit = "px"
+value = 8
+min = 0
+max = 20
+good = [4, 8]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 400
+min = 0
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Начинайте с 4–8 px и всегда добавляйте `opacity`. Больше 20 px не берите: анимация начнёт дёргаться, особенно в Safari."
+en = "Start from 4–8 px and always add `opacity`. Stay under 20 px, or the animation will stutter, above all in Safari."
+
+[[practice]]
+ru = "Оставьте приём для важного: заголовка первого экрана, результата, смены значка. Не для каждого блока."
+en = "Save it for what matters: a hero heading, a result, an icon swap. Not for every block."
+
+[[practice]]
+ru = "Начните с `filter: blur(8px)` и `opacity: 0`. Для мелкого значка хватит 4 px."
+en = "Start from `filter: blur(8px)` and `opacity: 0`. For a small icon 4 px is enough."
+
+[[practice]]
+ru = "Закончите на `blur(0)`: текст должен стать полностью резким."
+en = "End at `blur(0)`: the text must become perfectly sharp."
+
+[[practice]]
+ru = "Проверьте на слабом телефоне. Если дёргается, уменьшите размытие или оставьте только fade."
+en = "Test on a slow phone. If it stutters, lower the blur or keep only the fade."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте одно проявление."
+en = "Under `prefers-reduced-motion` keep the fade alone."
+
+[prompt]
+ru = "Покажи заголовок через blur reveal: filter от blur({blur}px) до 0 вместе с opacity от 0 до 1, {duration} ms, ease-out, один раз. При prefers-reduced-motion только opacity."
+en = "Show the heading with a blur reveal: filter from blur({blur}px) to 0 together with opacity from 0 to 1, {duration} ms, ease-out, once. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "blur-up"
+ru = "Приём загрузки: размытая копия ждёт, пока скачается настоящая картинка. Blur reveal ничего не ждёт, это только эффект."
+en = "A loading technique: a blurry copy waits for the real image. A blur reveal waits for nothing, it is only an effect."
+
+[[confused]]
+name = "backdrop blur"
+ru = "Размывает фон за элементом, а не сам элемент."
+en = "Blurs what is behind the element, not the element itself."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel frame"><div class="hero" data-is="content"><span>[[Готово|Done]]</span><strong>+24%</strong><span>[[к продажам за месяц|sales this month]]</span></div></div>
+  <button type="button" class="btn">[[Показать ещё раз|Play again]]</button>
+  <div class="steps" data-is="blur steps" aria-hidden="true"><span><b>+24%</b></span><span><b>+24%</b></span><span><b>+24%</b></span></div>
+</div>
+'''
+css = '''
+.frame { width: min(100%, 320px); margin: 0 auto; overflow: hidden; }
+.hero { display: grid; justify-items: center; gap: 4px; line-height: 1.2; }
+.hero strong { font-size: 2.75rem; font-weight: 800; line-height: 1.1; color: var(--movement); }
+.btn { justify-self: center; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 320px); margin: 8px auto 0; }
+.steps span { display: grid; place-items: center; height: 44px; overflow: hidden; border-radius: 8px; background: #fff; color: var(--movement); font-size: 1.25rem; }
+.steps b { filter: blur(var(--blur)); }
+.steps span:nth-child(2) b { filter: blur(calc(var(--blur) / 2)); }
+.steps span:nth-child(3) b { filter: none; }
+'''
+js = '''
+const hero = demo.querySelector(".hero");
+let set;
+const play = () => {
+  for (const running of hero.getAnimations()) running.cancel();
+  const frames = { opacity: [0, 1] };
+  if (!kit.calm.matches) frames.filter = ["blur(" + set.blur + "px)", "blur(0px)"];
+  hero.animate(frames, { duration: set.duration, easing: "ease-out" });
+};
+demo.querySelector("button").addEventListener("click", play);
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  demo.style.setProperty("--blur", knobs.blur + "px");
+  if (!first) play();
+};
+'''

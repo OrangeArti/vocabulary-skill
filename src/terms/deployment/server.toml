@@ -1,7 +1,10 @@
 term = "Server"
 level = "base"
 kind = "standard"
-sources = ["https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+  "https://ubuntu.com/server/docs/how-to/software/automatic-updates/",
+]
 
 [what]
 ru = "Компьютер, который всегда включён и отвечает на запросы. На нём работает программа вашего сайта."
@@ -50,6 +53,10 @@ en = "Power: number of cores and memory. For example, 2 vCPU and 4 GB."
 name = "region"
 ru = "Где стоит сервер. Чем ближе к людям, тем быстрее приходит ответ."
 en = "Where the server is located. The closer to your users, the faster the answer."
+
+[tip]
+ru = "Проверьте, что обновления безопасности ставятся сами (в Ubuntu это `unattended-upgrades`) и что после них сервер вовремя перезагружают."
+en = "Make sure security updates install themselves (`unattended-upgrades` on Ubuntu) and that the server gets rebooted when they require it."
 
 [prompt]
 ru = "Разверни приложение на VPS с Ubuntu. Программа должна сама запускаться после сбоя и после перезагрузки сервера. Для сайта открой порты 80 и 443, вход по SSH оставь только по ключу."

@@ -5,6 +5,7 @@ aliases = ["local storage"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
   "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+  "https://web.dev/articles/storage-for-the-web",
 ]
 
 [what]
@@ -12,7 +13,7 @@ ru = "Память сайта в браузере: пары «имя — зна�
 en = "A site’s memory in the browser: pairs of names and values. It stays after a refresh and after the browser is closed."
 
 [search]
-ru = ["запомнить выбор пользователя", "чтобы введённое не пропало после обновления", "сохранить тёмную тему", "хранить данные без сервера"]
+ru = ["запомнить выбор пользователя", "чтобы введённое не пропало после обновления", "сохранить тёмную тему", "хранить данные без сервера", "сохранить настройку в браузере навсегда"]
 en = ["Web Storage", "remember the user’s choice", "keep typed text after a refresh", "save the dark theme setting"]
 
 [[parts]]
@@ -24,6 +25,7 @@ en = "The name the value is stored under."
 name = "value"
 ru = "Само значение. Это всегда строка: число `5` станет `\"5\"`."
 en = "The value itself. It is always a string: the number `5` becomes `\"5\"`."
+pro = { ru = "Прочитанное может оказаться старым или испорченным: оборачивайте `JSON.parse()` в `try` и подставляйте значение по умолчанию.", en = "What you read back may be outdated or broken: wrap `JSON.parse()` in `try` and fall back to a default." }
 
 [[options]]
 name = "setItem(), getItem()"
@@ -44,6 +46,10 @@ en = "Up to 5 MiB per site. Beyond that you get a `QuotaExceededError`."
 name = "origin"
 ru = "Протокол, домен и порт. У каждого origin своя память: `http` и `https` или поддомен — уже другие."
 en = "Protocol, domain and port. Every origin has its own memory: `http` and `https`, or a subdomain, are separate."
+
+[tip]
+ru = "Храните здесь только мелочи вроде темы. Чтение и запись тормозят страницу на время работы, а для больших данных есть IndexedDB."
+en = "Keep only small things here, such as the theme. Reads and writes block the page while they run; large data belongs in IndexedDB."
 
 [prompt]
 ru = "Сохраняй черновик заметки в localStorage под ключом `draft` и возвращай его при открытии страницы. Если память недоступна или заполнена, страница должна работать дальше. Токены и пароли туда не клади."

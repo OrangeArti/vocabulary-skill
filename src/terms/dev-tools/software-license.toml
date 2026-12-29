@@ -1,0 +1,170 @@
+term = "Software license"
+level = "base"
+kind = "standard"
+aliases = ["open-source license", "software licence"]
+sources = [
+  "https://choosealicense.com/licenses/",
+  "https://choosealicense.com/no-permission/",
+]
+
+[what]
+ru = "Условия, на которых можно брать чужой код. Код в открытом доступе ещё не значит «бери и пользуйся»."
+en = "The terms on which you may use someone else’s code. Being public does not make code free to take."
+
+[search]
+ru = ["можно ли брать чужой код", "бесплатная библиотека для коммерческого проекта", "что значит MIT", "открытый код и авторские права"]
+en = ["can I use this code", "free library for a commercial project", "what does MIT mean", "open source terms"]
+
+[[parts]]
+name = "LICENSE file"
+side = "above"
+ru = "Файл с условиями в корне проекта. Нет файла — ищите условия в README или спрашивайте автора."
+en = "A file with the terms at the root of a project. If it is missing, look in the README or ask the author."
+
+[[parts]]
+name = "permissions"
+side = "below"
+ru = "Что разрешено: продавать, менять, раздавать."
+en = "What is allowed: selling, changing, sharing."
+
+[[parts]]
+name = "conditions"
+side = "below"
+ru = "Что нужно сделать взамен. Здесь лицензии отличаются сильнее всего."
+en = "What you must do in return. This is where licenses differ most."
+
+[[parts]]
+name = "limits"
+side = "below"
+ru = "Чего лицензия не даёт. Обычно автор не отвечает за поломки."
+en = "What the license does not give. Usually the author is not liable for failures."
+
+[[options]]
+name = "MIT"
+ru = "Короткая и свободная: сохраните имя автора и текст лицензии."
+en = "Short and permissive: keep the author’s notice and the license text."
+
+[[options]]
+name = "Apache-2.0"
+ru = "Похожа на MIT, но ещё даёт права на патенты и просит отмечать изменения."
+en = "Like MIT, but it also grants patent rights and asks you to state changes."
+
+[[options]]
+name = "GPL-3.0"
+ru = "Раздаёте программу с таким кодом — откройте её исходный код под той же лицензией. Это называют copyleft."
+en = "If you distribute a program with this code, share its source under the same license. This is called copyleft."
+
+[[options]]
+name = "AGPL-3.0"
+ru = "Как GPL, но открыть код нужно, даже если изменённая версия просто работает как сервис на вашем сервере."
+en = "Like the GPL, but you must share the source even if a modified version only runs as a service on your server."
+
+[[options]]
+name = "no license"
+ru = "Обычно значит «разрешения нет»: смотреть можно, брать в свой проект нельзя."
+en = "Usually means no permission: you may look, but not take it into your project."
+
+[[knobs]]
+id = "license"
+ru = "Лицензия"
+en = "License"
+choices = ["MIT", "Apache-2.0", "GPL-3.0"]
+
+[tip]
+ru = "Нет лицензии — нет разрешения. Просите агента называть лицензию каждого нового пакета до установки."
+en = "No license means no permission. Ask the agent to name the license of every new package before installing it."
+
+[[practice]]
+ru = "Найдите файл LICENSE в проекте, который хотите взять."
+en = "Find the LICENSE file in the project you want to use."
+
+[[practice]]
+ru = "Сверьте условия со своим случаем: продаёте программу, держите на сервере или пользуетесь сами."
+en = "Compare the terms with your case: selling the program, running it on a server or using it yourself."
+
+[[practice]]
+ru = "Сохраните имя автора и текст лицензии рядом с программой."
+en = "Keep the author’s notice and the license text with your program."
+
+[[practice]]
+ru = "Проверьте отдельно шрифты, иконки и картинки: у них свои лицензии."
+en = "Check fonts, icons and images separately: they have licenses of their own."
+
+[[practice]]
+ru = "Спросите юриста, если на этом коде держится бизнес."
+en = "Ask a lawyer if a business depends on this code."
+
+[prompt]
+ru = "Наш проект выходит под лицензией {license}. Составь таблицу всех зависимостей: пакет, лицензия, что она требует от нас. Отметь те, что не сочетаются с нашей лицензией или идут без лицензии, и предложи замену. Новые пакеты без моего согласия не добавляй."
+en = "Our project is released under {license}. Make a table of all dependencies: package, license, what it requires from us. Flag the ones that do not fit our license or have none, and suggest replacements. Do not add new packages without my approval."
+
+[[confused]]
+name = "price"
+ru = "Бесплатный код тоже бывает с условиями, а платный — с открытым исходником."
+en = "Free code can still come with conditions, and paid code can have an open source."
+
+[[confused]]
+name = "terms of service"
+ru = "Правила пользования сайтом или сервисом. Лицензия говорит о самом коде."
+en = "The rules for using a site or a service. A license is about the code itself."
+
+[[confused]]
+name = "copyright"
+ru = "Право автора, оно есть и без файла. Лицензия — разрешение, которое автор даёт другим."
+en = "The author’s right, which exists without any file. A license is the permission the author gives to others."
+
+[demo]
+html = '''
+<div class="package">
+  <div class="sheet" data-is="LICENSE file">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#a8271c" d="M14 26l-5 20 9-4 6 6 6-6 9 4-5-20z"/><path fill="#d9a514" d="M24 2l5 4 6-1 2 6 6 3-2 6 2 6-6 3-2 6-6-1-5 4-5-4-6 1-2-6-6-3 2-6-2-6 6-3 2-6 6 1z"/><path class="tick"/></svg>
+    <div><small>LICENSE</small><b class="title"></b></div>
+    <button type="button"></button>
+  </div>
+  <div class="terms" role="status">
+    <div class="yes" data-is="permissions"><b>[[Можно|Can]]</b><p></p></div>
+    <div class="must" data-is="conditions"><b>[[Нужно|Must]]</b><p></p></div>
+    <div class="no" data-is="limits"><b>[[Нет|No]]</b><p></p></div>
+  </div>
+</div>
+'''
+css = '''
+.package { overflow: hidden; border-radius: 4px 28px 8px 8px; background: #fffaf0; color: #2a2118; }
+.sheet { display: flex; align-items: center; gap: 8px; padding: 10px; border-bottom: 2px solid #2a2118; }
+.sheet div { display: grid; min-width: 0; }
+.sheet small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; }
+.title { font-family: Georgia, "Times New Roman", serif; font-size: 1.125rem; white-space: nowrap; line-height: 1.2; }
+.sheet svg { flex: none; width: 32px; }
+.sheet button { min-height: 40px; margin-left: auto; padding: 0 6px; border: 2px solid #2a2118; border-radius: 8px; background: #fff; font-size: 0.875rem; font-weight: 600; }
+.tick { fill: none; stroke: #fff; stroke-width: 4px; }
+.gone svg { visibility: hidden; }
+.gone .sheet { border-style: dashed; }
+.terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.terms div { padding: 8px 4px 8px 8px; }
+.terms b { display: block; margin-bottom: 4px; }
+.terms p { display: grid; gap: 5px; align-content: start; min-height: 112px; font-size: 0.8125rem; line-height: 1.2; overflow-wrap: anywhere; }
+.yes { background: #d9f0dc; }
+.must { background: #ffe9ad; }
+.no { background: #ffd9d0; }
+'''
+js = '''
+const FREE = [["продавать", "sell"], ["менять", "change"], ["раздавать", "share"]], PATENT = ["патенты", "use patents"];
+const NOTICE = ["указать автора", "credit the author"], CHANGES = ["отметить правки", "state changes"], CARE = ["гарантий", "warranty"], BLAME = ["ответа за сбои", "liability"];
+const TERMS = {
+  "MIT": [FREE, [NOTICE], [CARE, BLAME]],
+  "Apache-2.0": [[...FREE, PATENT], [NOTICE, CHANGES], [CARE, BLAME, ["прав на торговый знак", "trademark rights"]]],
+  "GPL-3.0": [[...FREE, PATENT], [NOTICE, CHANGES, ["открыть свой код", "open your source"], ["та же лицензия", "same license"]], [CARE, BLAME]],
+};
+const NONE = [[["читать", "read it"]], [["спросить автора", "ask the author"]], [["права брать себе", "right to use"], ["права менять", "right to change"], ["права раздавать", "right to share"]]];
+const box = demo.querySelector(".package"), title = demo.querySelector(".title"), button = demo.querySelector("button");
+let license = "MIT", gone = false;
+demo.querySelector(".tick").setAttribute("d", "M16 20l6 6 11-12");
+function draw() {
+  box.classList.toggle("gone", gone);
+  kit.say(title, ...(gone ? ["Пусто", "Missing"] : [license]));
+  kit.say(button, ...(gone ? ["Вернуть", "Put back"] : ["Удалить", "Delete"]));
+  demo.querySelectorAll(".terms p").forEach((column, index) => column.replaceChildren(...(gone ? NONE : TERMS[license])[index].map((text) => { const item = document.createElement("span"); kit.say(item, ...text); return item; })));
+}
+button.addEventListener("click", () => { gone = !gone; draw(); });
+return (knobs) => { license = knobs.license; gone = false; draw(); };
+'''

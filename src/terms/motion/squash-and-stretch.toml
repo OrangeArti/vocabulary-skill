@@ -1,0 +1,177 @@
+term = "Squash and stretch"
+level = "advanced"
+kind = "heuristic"
+aliases = ["jelly effect", "rubbery motion"]
+sources = [
+  "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
+
+[what]
+ru = "Предмет вытягивается, пока летит, и сплющивается, когда упирается. Поэтому он кажется мягким и живым, а не картонным."
+en = "An object stretches while it flies and squashes when it hits something. It feels soft and alive, not like cardboard."
+
+[search]
+ru = ["переключатель как желе", "шарик сплющивается", "резиновая анимация", "элемент вытягивается при движении"]
+en = ["jelly toggle", "ball flattens when it lands", "rubbery animation"]
+
+[[parts]]
+name = "stretch"
+side = "above"
+ru = "Вытягивание вдоль пути. Чем быстрее движение, тем оно сильнее."
+en = "Stretching along the path. The faster the motion, the stronger it is."
+
+[[parts]]
+name = "squash"
+side = "above"
+ru = "Сплющивание при остановке. Потом форма возвращается к обычной."
+en = "Flattening on the stop. Then the shape returns to normal."
+
+[[parts]]
+name = "body"
+side = "below"
+ru = "Сам предмет. В покое его форма обычная."
+en = "The object itself. At rest it has its normal shape."
+pro = { ru = "Сохраняйте объём: стал длиннее — значит, стал тоньше. Иначе кажется, что предмет просто меняет размер.", en = "Keep the volume: if it gets longer, it must get thinner. Otherwise it just seems to change size." }
+
+[[options]]
+name = "volume"
+ru = "Объём не меняется. Для плоской фигуры: длина `1.25`, значит, высота `1 / 1.25 = 0.8`."
+en = "The volume stays the same. For a flat shape: length `1.25` means height `1 / 1.25 = 0.8`."
+
+[[options]]
+name = "scale"
+ru = "В CSS это два числа: `scale: 1.25 0.8`. Первое — ширина, второе — высота."
+en = "In CSS it takes two numbers: `scale: 1.25 0.8`. The first is width, the second is height."
+
+[[options]]
+name = "subtle"
+ru = "Пара процентов. Глаз не видит деформацию, но движение ощущается мягче. Так часто делают в рабочих интерфейсах."
+en = "A few percent. The eye does not notice the shape change, yet the motion feels softer. Common in everyday interfaces."
+
+[[options]]
+name = "exaggerated"
+ru = "Десятки процентов. Выглядит мультяшно: для игр, наград и детских приложений."
+en = "Tens of percent. Looks like a cartoon: for games, rewards and kids’ apps."
+
+[[knobs]]
+id = "amount"
+ru = "Деформация"
+en = "Deformation"
+unit = "%"
+value = 25
+min = 0
+max = 50
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 500
+min = 100
+max = 2000
+step = 100
+good = [100, 500]
+
+[tip]
+ru = "Вытянули на 25% — сделайте тоньше на 20%, чтобы объём не изменился. В рабочем интерфейсе берите в разы меньше, чем в игре."
+en = "Stretch by 25% and thin it by 20% to keep the volume. In a work tool use far less than you would in a game."
+
+[[practice]]
+ru = "Сначала настройте само движение, без деформации. Плохую кривую она не спасёт."
+en = "Tune the motion itself first, without deformation. It will not rescue a bad curve."
+
+[[practice]]
+ru = "Вытягивайте вдоль пути сильнее всего там, где скорость самая высокая."
+en = "Stretch along the path, most where the speed is highest."
+
+[[practice]]
+ru = "На остановке сожмите предмет к той стороне, в которую он упёрся, и сразу верните форму."
+en = "On the stop, squash the object against the side it hit and return the shape at once."
+
+[[practice]]
+ru = "Деформируйте только фон или простую фигуру. Текст и значки при растяжении выглядят испорченными."
+en = "Deform only a background or a simple shape. Stretched text and icons look broken."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` переставляйте предмет сразу, без полёта и деформации."
+en = "Under `prefers-reduced-motion` put the object in place at once, with no travel and no deformation."
+
+[prompt]
+ru = "Добавь ползунку переключателя squash and stretch: в движении он вытягивается вдоль пути на {amount}%, при остановке сплющивается о край и возвращается к кругу. Площадь сохраняй: scale x и 1/x. Всё за {duration} ms, при prefers-reduced-motion без движения."
+en = "Add squash and stretch to the toggle thumb: it stretches along the path by {amount}% while moving, squashes against the edge on the stop and returns to a circle. Keep the area: scale x and 1/x. {duration} ms in total, no motion under prefers-reduced-motion."
+
+[[confused]]
+name = "spring"
+ru = "Предмет проскакивает цель и возвращается, форма та же. Squash and stretch меняет форму."
+en = "The object overshoots the target and comes back in the same shape. Squash and stretch changes the shape."
+
+[[confused]]
+name = "scale"
+ru = "Обычное увеличение: растут обе стороны. Здесь одна растёт, а другая сжимается."
+en = "Plain scaling grows both sides. Here one side grows while the other shrinks."
+
+[demo]
+html = '''
+<div class="col">
+  <button type="button" class="track" role="switch" aria-checked="false">
+    <span class="hidden">[[Звук|Sound]]</span>
+    <span class="pose long" data-is="stretch"></span><span class="pose flat" data-is="squash"></span><span class="ball" data-is="body"></span>
+  </button>
+  <p class="note" role="status"></p>
+  <div class="row">
+    <button type="button" class="btn">[[Двинуть|Move]]</button>
+    <button type="button" class="btn ghost">[[Без деформации|Rigid]]</button>
+  </div>
+</div>
+'''
+css = '''
+.col { max-width: 400px; margin: 0 auto; }
+.track { position: relative; width: 100%; height: 76px; padding: 0; border: 3px solid #fff; border-radius: 14px; background: rgb(0 0 0 / 0.3); }
+.ball, .pose { position: absolute; width: 48px; height: 48px; border-radius: 50%; }
+.ball { left: 0; top: 11px; background: var(--point); }
+.pose { top: 50%; translate: 0 -50%; border: 2px dashed #fff; }
+.long { left: 50%; width: calc(48px * var(--k)); height: calc(48px / var(--k)); translate: -50% -50%; }
+.flat { right: 0; width: calc(48px / var(--k)); height: calc(48px * var(--k)); }
+[aria-checked="true"] .ball { left: auto; right: 0; }
+[aria-checked="true"] .flat { right: auto; left: 0; }
+.note { text-align: center; }
+.row { justify-content: center; }
+'''
+js = '''
+const track = demo.querySelector(".track");
+const ball = demo.querySelector(".ball");
+const [move, rigid] = demo.querySelectorAll(".btn");
+const middle = () => { const box = ball.getBoundingClientRect(); return box.left + box.width / 2; };
+let set;
+const go = (amount) => {
+  const from = middle();
+  for (const running of ball.getAnimations()) running.cancel();
+  const on = track.getAttribute("aria-checked") !== "true";
+  track.setAttribute("aria-checked", on);
+  if (kit.calm.matches) return;
+  const way = from - middle();
+  const k = 1 + amount / 100;
+  const wall = on ? 1 : -1;
+  // Край фигуры касается стенки: длинную отодвигаем от неё, сплющенную придвигаем
+  const at = (x) => x + "px 0";
+  ball.animate([
+    { offset: 0, translate: at(way), scale: "1 1", easing: "ease-in" },
+    { offset: 0.35, translate: at(way / 2), scale: k + " " + 1 / k, easing: "linear" },
+    { offset: 0.55, translate: at(-wall * (k - 1) * 24), scale: k + " " + 1 / k, easing: "ease-out" },
+    { offset: 0.7, translate: at(wall * (1 - 1 / k) * 24), scale: 1 / k + " " + k, easing: "ease-in-out" },
+    { offset: 1, translate: at(0), scale: "1 1" },
+  ], { duration: set.duration }).onfinish = () => ball.dispatchEvent(new Event("transitionend")); // метка body догоняет предмет
+};
+track.addEventListener("click", () => go(set.amount));
+move.addEventListener("click", () => go(set.amount));
+rigid.addEventListener("click", () => go(0));
+return (knobs) => {
+  set = knobs;
+  const k = 1 + knobs.amount / 100;
+  demo.style.setProperty("--k", k);
+  const [long, thin] = [k, 1 / k].map((value) => Math.round(value * 100) + "%");
+  kit.say(demo.querySelector(".note"), "Длина " + long + ", высота " + thin, "Length " + long + ", height " + thin);
+};
+'''

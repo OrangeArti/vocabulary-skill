@@ -1,0 +1,208 @@
+term = "Punk zine"
+level = "base"
+kind = "historical"
+aliases = ["cut-and-paste", "ransom note style", "xerox art"]
+sources = [
+  "https://en.wikipedia.org/wiki/Punk_visual_art",
+  "https://en.wikipedia.org/wiki/Punk_zine",
+]
+
+[what]
+ru = "Вид самодельного журнала с ксерокса: буквы, вырезанные из газет, рваные картинки, скотч и грубая чёрная печать."
+en = "The look of a home-made photocopied magazine: letters cut from newspapers, torn pictures, tape and harsh black print."
+
+[search]
+ru = ["буквы вырезанные из газет", "записка с выкупом", "самодельная листовка на ксероксе", "коллаж панк афиша", "панк зин"]
+en = ["letters cut from newspapers", "ransom note letters", "photocopied flyer"]
+
+[[parts]]
+name = "ransom letters"
+side = "above"
+ru = "Буквы из разных заголовков: свой шрифт, размер и клочок бумаги у каждой."
+en = "Letters from different headlines: each has its own typeface, size and scrap of paper."
+pro = { ru = "Меняйте источник буквы, а не только наклон. Одинаковый шрифт под разным углом выдаёт подделку.", en = "Change where the letter comes from, not only its tilt. One typeface at odd angles gives the fake away." }
+
+[[parts]]
+name = "tape"
+side = "above"
+ru = "Скотч и скрепки видны: лист собирали руками."
+en = "Tape and staples show: the page was put together by hand."
+
+[[parts]]
+name = "toner"
+side = "below"
+ru = "Чёрный порошок копира. Серого он почти не держит, всё уходит в чёрное или в бумагу."
+en = "The copier’s black powder. It barely holds gray: everything turns to black or to paper."
+
+[[options]]
+name = "paste-up"
+ru = "Вырезки клеят на лист и копируют целиком. Кривизна — часть вида."
+en = "Cuttings are glued to a sheet and copied whole. Crookedness is part of the look."
+
+[[options]]
+name = "copy of a copy"
+ru = "С каждой копией больше грязи и меньше деталей."
+en = "Each copy adds dirt and loses detail."
+
+[[options]]
+name = "roots"
+ru = "Панк второй половины 1970-х. Буквы из газет ещё раньше резали дадаисты."
+en = "Punk of the late 1970s. Dada artists cut letters from newspapers earlier still."
+
+[[options]]
+name = "ink"
+ru = "Чёрный на белой или цветной бумаге. Второй цвет — редкость."
+en = "Black on white or colored paper. A second color is rare."
+
+[[options]]
+name = "best for"
+ru = "Концерты, протест, фестивали, мерч, соцсети музыкантов."
+en = "Gigs, protest, festivals, merch, musicians’ social posts."
+
+[[knobs]]
+id = "tilt"
+ru = "Кривизна"
+en = "Crookedness"
+unit = "°"
+value = 8
+min = 0
+max = 20
+
+[[knobs]]
+id = "copies"
+ru = "Копий с копии"
+en = "Copies of a copy"
+value = 2
+min = 0
+max = 5
+
+[tip]
+ru = "Краски две: чёрный тонер и цвет бумаги. Буквы берите из разных источников, а не из одного «бандитского» шрифта."
+en = "Use two colors: black toner and the paper. Take letters from different sources, not from one ready-made ransom font."
+
+[[practice]]
+ru = "Напишите настоящее сообщение: что, где, когда. Зин что-то требует или зовёт."
+en = "Write a real message: what, where, when. A zine demands something or invites."
+
+[[practice]]
+ru = "Соберите заголовок из вырезок с разными шрифтами."
+en = "Build the headline from cuttings in different typefaces."
+
+[[practice]]
+ru = "Рвите и режьте картинки по-настоящему, край должен быть неровным."
+en = "Tear and cut the pictures for real, the edge should be uneven."
+
+[[practice]]
+ru = "Отксерокопируйте лист или доведите контраст до двух тонов."
+en = "Photocopy the sheet, or push the contrast to two tones."
+
+[[practice]]
+ru = "Повторите дату и место обычным разборчивым текстом."
+en = "Repeat the date and place in ordinary readable text."
+
+[prompt]
+ru = "Сделай листовку в стиле punk zine: заголовок из отдельных букв, у каждой свой шрифт, рваный clip-path и случайный наклон до {tilt}°. Два цвета: чёрный и жёлтая бумага, без градиентов. Грязь ксерокса через feTurbulence, уровень {copies} из 5. Заголовок продублируй целым словом для скринридера, дату набери разборчиво."
+en = "Make a flyer in a punk zine style: a headline of separate letters, each with its own typeface, torn clip-path and a random tilt up to {tilt}°. Two colors: black and yellow paper, no gradients. Copier dirt with feTurbulence, level {copies} of 5. Repeat the headline as one word for screen readers and set the date in readable type."
+
+[image]
+ru = "Листовка с ксерокса: заголовок из разнокалиберных букв, вырезанных из газет, рваная контрастная картинка ночного трамвая, видны скотч и скрепки, чёрный тонер на жёлтой бумаге, всё наклеено криво, грязные края копии."
+en = "Photocopied flyer: a headline of mismatched letters cut from newspapers, a torn high-contrast picture of a night tram, visible tape and staples, black toner on yellow paper, crooked paste-up, dirty copier edges."
+
+[[confused]]
+name = "grunge"
+ru = "1990-е: слои и сломанный шрифт собирали уже на компьютере."
+en = "The 1990s: layers and broken type, by then made on a computer."
+
+[[confused]]
+name = "brutalism"
+ru = "Нарочно грубый сайт, но без ножниц, клея и грязи."
+en = "A deliberately rough site, but with no scissors, glue or dirt."
+
+[[confused]]
+name = "collage"
+ru = "Общее слово для картинки из кусков, любой эпохи и настроения."
+en = "A general word for a picture made of pieces, of any era or mood."
+
+[demo]
+plate = "plain"
+html = '''
+<svg width="0" height="0" class="store" aria-hidden="true"><filter id="punk-zine-copy" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="3" seed="8" result="dust"/>
+  <feDisplacementMap in="SourceGraphic" in2="dust" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feColorMatrix in="dust" values="0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.07 0 14 0 0 -10" result="dirt"/>
+  <feMerge><feMergeNode in="rough"/><feMergeNode in="dirt"/></feMerge>
+</filter></svg>
+<div class="sheet">
+  <p class="strip">[[Верните ночной|Bring back night]]</p>
+  <p class="word" data-is="ransom letters"><span class="hidden"></span><span class="ru" aria-hidden="true"></span><span class="en" aria-hidden="true"></span></p>
+  <div class="torn" data-is="toner">
+    <svg viewBox="0 0 220 104" role="img" aria-label="Night tram">
+      <defs><pattern id="punk-zine-dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.7" fill="var(--paper)"/></pattern></defs>
+      <path fill="#111" d="M0 0h220v104H0z"/><path fill="url(#punk-zine-dots)" d="M0 58l30-14 22 8 40-22 34 14 38-18 56 20v58H0z"/>
+      <path fill="none" stroke="var(--paper)" stroke-width="2" d="M0 12l220 6M96 16l14 10-14 10M78 36h36"/>
+      <path fill="var(--paper)" stroke="#111" stroke-width="3" d="M34 36h140c14 0 20 12 22 30v20H26V46c0-6 2-10 8-10z"/>
+      <path fill="#111" d="M34 44h20v18H34zM60 44h16v34H60zM82 44h22v18H82zM110 44h22v18h-22zM138 44h16v34h-16zM162 44h10c6 0 9 8 11 18h-21zM26 70h32v4H26zM78 70h58v4H78zM156 70h40v4h-40zM40 86h32v8H40zM146 86h32v8h-32z"/>
+      <circle cx="187" cy="80" r="4" fill="#111"/><path fill="var(--paper)" d="M198 74l22-8v28l-22-10zM0 96h220v2H0zM48 88h6v4h-6zM60 88h6v4h-6zM154 88h6v4h-6zM166 88h6v4h-6zM89 48h8v14h-8zM117 50h7v12h-7z"/>
+    </svg>
+  </div>
+  <i class="tape" data-is="tape"></i><i class="tape two"></i><i class="staple"></i>
+  <p class="strip when">[[Сб, 18:00, депо № 2|Sat 6 pm, depot 2]]</p>
+</div>
+<div class="tools"><label>[[Ваше слово|Your word]]<input class="field" maxlength="8" size="6" autocomplete="off"></label><button type="button" class="btn">[[Ещё раз|Again]]</button></div>
+'''
+css = '''
+--paper: #f3de3c;
+.store { position: absolute; }
+.sheet { container-type: inline-size; position: relative; max-width: 400px; margin: 0 auto; padding: 8px 10px 10px; background: var(--paper); color: #111; filter: url(#punk-zine-copy); overflow: hidden; }
+.strip { position: relative; width: max-content; max-width: 100%; padding: 1px 8px; background: #111; color: var(--paper); font: 700 0.9375rem/1.4 "Courier New", Courier, monospace; rotate: calc(var(--tilt) * -0.25deg); }
+.when { margin: -4px 0 0 auto; background: var(--paper); color: #111; outline: 1.5px solid #111; rotate: calc(var(--tilt) * 0.2deg); }
+.word { position: relative; z-index: 1; margin: 2px 0 -8px; text-align: center; white-space: nowrap; line-height: 1; }
+.word i { display: inline-grid; place-items: center; min-width: 0.8em; margin: 0 -0.03em; font-style: normal; font-size: calc(min(17cqi, 104cqi / var(--count)) * var(--size)); height: 1.25em; padding: 0 0.1em; vertical-align: middle; filter: drop-shadow(1px 0 0 #111) drop-shadow(-1px 0 0 #111) drop-shadow(0 1.5px 0 #111) drop-shadow(0 -1px 0 #111); }
+.word b { display: grid; place-items: center; min-width: 100%; height: 100%; padding: 0 0.1em; background: var(--paper); font: inherit; font-weight: 900; }
+.word .dark { background: #111; color: var(--paper); }
+.word .dots { background: radial-gradient(circle, #111 0.8px, transparent 1.2px) 0 0 / 5px 5px, var(--paper); }
+.torn { width: 92%; margin: 0 auto; padding: 5px; background: var(--paper); rotate: calc(var(--tilt) * -0.35deg); clip-path: polygon(0 4%, 9% 0, 22% 3%, 37% 0, 55% 3%, 71% 0, 88% 4%, 100% 1%, 98% 22%, 100% 47%, 97% 70%, 100% 97%, 84% 100%, 66% 96%, 49% 100%, 30% 97%, 13% 100%, 1% 96%, 3% 70%, 0 45%, 2% 24%); }
+.torn svg { display: block; width: 100%; }
+.tape { position: absolute; z-index: 1; right: 0; top: 46%; width: 46px; height: 17px; background: repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 4px), var(--paper); border-block: 1px solid #111; rotate: 38deg; }
+.tape.two { right: auto; left: 1%; top: 46%; rotate: -42deg; }
+.staple { position: absolute; left: 47%; top: 3%; width: 22px; height: 5px; border: 2px solid #111; border-bottom: 0; rotate: 6deg; }
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; max-width: 400px; margin: 12px auto 0; padding-left: 26%; }
+.tools label { flex: 1 1 90px; min-width: 0; font-weight: 600; font-size: 0.875rem; }
+'''
+js = '''
+const word = demo.querySelector(".word"), input = demo.querySelector("input"), sheet = demo.querySelector(".sheet");
+const [spoken, ...slots] = word.children, rough = demo.querySelector("feDisplacementMap"), dirt = demo.querySelector("feColorMatrix");
+const FACES = ["Georgia, serif", "Impact, 'Arial Narrow', sans-serif", "'Courier New', monospace", "'Arial Black', Arial, sans-serif", "'Times New Roman', serif", "Verdana, sans-serif"];
+let seed = 5, tilt = 8;
+const chance = (n) => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); };
+const cut = (n) => { const j = (k) => (chance(n * 9 + k) * 11).toFixed(0); return "polygon(" + [j(1) + "% " + j(2) + "%", "50% " + j(3) + "%", 100 - j(4) + "% " + j(5) + "%", 100 - j(6) + "% 60%", 100 - j(7) + "% " + (100 - j(8)) + "%", "45% " + (100 - j(9)) + "%", j(10) + "% " + (100 - j(11)) + "%", j(12) + "% 40%"].join() + ")"; };
+function build() {
+  const typed = input.value.trim(), texts = typed ? [typed, typed] : ["Трамвай", "Trams"];
+  kit.say(spoken, ...texts);
+  slots.forEach((slot, which) => {
+    const signs = [...texts[which]];
+    slot.style.setProperty("--count", Math.max(4, signs.length));
+    slot.replaceChildren(...signs.map((sign, n) => {
+      const scrap = document.createElement("i"), face = document.createElement("b");
+      face.textContent = chance(n + 40) > 0.35 ? sign.toUpperCase() : sign.toLowerCase();
+      face.className = ["", "dark", "dots", "dark", ""][(n * 2 + seed) % 5];
+      face.style.clipPath = cut(n);
+      scrap.style.fontFamily = FACES[(n * 5 + seed + Math.floor(n / 6)) % 6];
+      scrap.style.setProperty("--size", (0.84 + chance(n + 7) * 0.24).toFixed(2));
+      scrap.style.rotate = ((chance(n + 20) * 2 - 1) * tilt).toFixed(1) + "deg";
+      scrap.style.translate = "0 " + ((chance(n + 60) - 0.5) * tilt * 0.6).toFixed(1) + "px";
+      scrap.append(face);
+      return scrap;
+    }));
+  });
+}
+input.addEventListener("input", build);
+demo.querySelector("button").addEventListener("click", () => { seed++; build(); });
+return (knobs) => {
+  tilt = +knobs.tilt;
+  sheet.style.setProperty("--tilt", tilt);
+  rough.setAttribute("scale", knobs.copies * 1.1);
+  dirt.setAttribute("values", "0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.07 0 14 0 0 " + (knobs.copies > 0 ? -10.6 + knobs.copies * 0.32 : -20));
+  build();
+};
+'''

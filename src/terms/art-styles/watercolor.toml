@@ -1,0 +1,189 @@
+term = "Watercolor"
+level = "base"
+kind = "historical"
+aliases = ["watercolour", "aquarelle"]
+sources = [
+  "https://www.tate.org.uk/art/art-terms/w/watercolour",
+  "https://en.wikipedia.org/wiki/Watercolor_painting",
+]
+
+[what]
+ru = "Прозрачная краска на воде. Сквозь неё светит бумага, а самые светлые места просто оставляют незакрашенными."
+en = "Transparent paint thinned with water. The paper glows through it, and the lightest places are simply left unpainted."
+
+[search]
+ru = ["рисунок размытыми красками", "акварельные разводы", "картинка как в скетчбуке путешественника", "нежная прозрачная краска", "акварель"]
+en = ["soft washes of paint", "painted with water look", "travel sketchbook picture"]
+
+[[parts]]
+name = "white paper"
+side = "above"
+ru = "Чистая бумага. Паруса и блики здесь не покрашены: это и есть белый."
+en = "Bare paper. The sails and glints are not painted: this is the white."
+pro = { ru = "Решите заранее, что останется белым, и обойдите это место кистью.", en = "Decide in advance what stays white and paint around it." }
+
+[[parts]]
+name = "wash"
+side = "above"
+ru = "Заливка разбавленной краской. Тон гуляет: где воды больше, там светлее."
+en = "A layer of thinned paint. The tone wanders: more water, lighter color."
+
+[[parts]]
+name = "dry edge"
+side = "below"
+ru = "Чёткий край с тёмной каймой. Получается, когда мазок ложится на сухую бумагу."
+en = "A crisp edge with a dark rim. It appears when a stroke lands on dry paper."
+
+[[options]]
+name = "wet-on-wet"
+ru = "Мокрым по мокрому: пятна расплываются. Небо, туман, дальний берег."
+en = "Wet paint on wet paper: patches bleed. Sky, mist, a far shore."
+
+[[options]]
+name = "wet-on-dry"
+ru = "Мокрым по сухому: край чёткий. Лодка, окно, фигура впереди."
+en = "Wet paint on dry paper: a crisp edge. A boat, a window, a figure in front."
+
+[[options]]
+name = "gouache"
+ru = "Гуашь: плотная непрозрачная родственница. Бумага не просвечивает, белый кладут краской."
+en = "The dense opaque relative. Paper does not show through, and white is painted on."
+
+[[options]]
+name = "best for"
+ru = "Открытки, книги, меню, упаковка еды и чая, путешествия."
+en = "Cards, books, menus, food and tea packaging, travel."
+
+[[knobs]]
+id = "water"
+ru = "Воды на бумаге"
+en = "Water on paper"
+unit = "%"
+value = 35
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "clear"
+ru = "Прозрачность"
+en = "Transparency"
+unit = "%"
+value = 75
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Сначала решите, что останется белой бумагой, и возьмите 3 краски. Радужные брызги вокруг гладкого рисунка выдают подделку."
+en = "First decide what stays white paper, then use 3 paints. Rainbow splashes around a slick drawing give a fake away."
+
+[[practice]]
+ru = "Отметьте места, которые останутся белой бумагой."
+en = "Mark the places that will stay white paper."
+
+[[practice]]
+ru = "Залейте небо и воду по мокрому, одной краской, от густого к бледному."
+en = "Lay in the sky and water wet-on-wet, one paint, from strong to pale."
+
+[[practice]]
+ru = "Дайте высохнуть и положите второй слой темнее, оставив края первого."
+en = "Let it dry and add a second, darker layer, leaving the edges of the first."
+
+[[practice]]
+ru = "Напишите главный предмет по сухому, с чёткими краями."
+en = "Paint the main object wet-on-dry with crisp edges."
+
+[[practice]]
+ru = "Остановитесь раньше, чем закрасите всё: пусть часть контуров пропадёт."
+en = "Stop before everything is covered: let some outlines disappear."
+
+[prompt]
+ru = "Сделай в SVG иллюстрацию «парусник» под акварель. Небо и дальний берег по мокрому, вода на бумаге {water}%: неровный край через feTurbulence и feDisplacementMap, затем размытие. Лодка по сухому, край чёткий, с тёмной каймой. Прозрачность краски {clear}%, сквозь неё видна фактура бумаги. Паруса не закрашивай. Три краски: ультрамарин, жжёная сиена, зелёная."
+en = "Make a sailing boat illustration in SVG that looks like watercolor. Sky and far shore wet-on-wet, water on paper {water}%: uneven edges with feTurbulence and feDisplacementMap, then blur. The boat wet-on-dry, crisp edge with a dark rim. Paint transparency {clear}%, paper texture visible through it. Leave the sails unpainted. Three paints: ultramarine, burnt sienna, green."
+
+[image]
+ru = "Свободная акварель: парусная лодка в тихой бухте. Небо и дальний берег по мокрому, с мягкими затёками, лодка по сухому, с чёткими краями. Паруса и блики на воде — нетронутая белая бумага. Три краски: ультрамарин, жжёная сиена, травяная зелёная. Видно зерно бумаги, край рисунка неровный, вокруг широкое белое поле."
+en = "Loose watercolor of a sailing boat in a quiet bay. Sky and far shore wet-on-wet with soft bleeds, the boat wet-on-dry with crisp edges. Sails and glints on the water are untouched white paper. Three pigments: ultramarine, burnt sienna, sap green. Visible paper grain, an irregular painted edge, a wide white margin around it."
+
+[[confused]]
+name = "aurora gradient"
+ru = "Ровное цифровое размытие без бумаги, краёв и затёков."
+en = "A smooth digital blur with no paper, edges or bleeds."
+
+[[confused]]
+name = "risograph"
+ru = "Тоже просвечивающие краски, но печать: ровные заливки, зерно и сдвиг слоёв."
+en = "Also see-through inks, but it is print: even fills, grain and shifted layers."
+
+[demo]
+html = '''
+<p class="hidden">[[Парусная лодка в бухте, акварель|A sailing boat in a bay, watercolor]]</p>
+<div class="scene">
+  <svg viewBox="0 0 320 212" aria-hidden="true">
+    <defs>
+      <filter id="watercolor-paper" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="4" seed="8"/><feDiffuseLighting surfaceScale="0.8" lighting-color="#fff"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting></filter>
+      <clipPath id="watercolor-sky"><path clip-rule="evenodd" d="M0 0H320V212H0ZM152 26C150 62 137 100 112 134H152ZM159 40C178 66 194 98 201 131L159 134Z"/></clipPath>
+    </defs>
+    <g class="far" clip-path="url(#watercolor-sky)"></g>
+    <g class="near"></g>
+    <rect class="grain" width="320" height="212" filter="url(#watercolor-paper)"/>
+  </svg>
+  <i class="bare" data-is="white paper"></i><i class="sky" data-is="wash"></i><i class="hull" data-is="dry edge"></i>
+  <button type="button">[[Заново|Repaint]]</button>
+</div>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 4px; background: #fdfaf2; }
+svg { display: block; width: 100%; height: auto; }
+.far path, .near path { mix-blend-mode: multiply; }
+.solid path { mix-blend-mode: normal; }
+.grain { mix-blend-mode: multiply; opacity: var(--grain); }
+i { position: absolute; }
+.bare { left: 41%; top: 34%; width: 6%; height: 18%; }
+.sky { left: 70%; top: 14%; width: 14%; height: 14%; }
+.hull { left: 40%; top: 66%; width: 16%; height: 8%; }
+button { position: absolute; right: 8px; bottom: 8px; min-height: 32px; padding: 0 10px; border: 1.5px solid #274a86; border-radius: 6px; background: #fdfaf2; color: #274a86; font-size: 0.8125rem; font-weight: 600; }
+'''
+js = '''
+const far = demo.querySelector(".far"), near = demo.querySelector(".near"), scene = demo.querySelector(".scene"), svg = demo.querySelector("svg");
+const BLUE = "#2f5fae", SIENNA = "#a8502a", GREEN = "#5b7f3a";
+// [слой, цвет, сила, контур]
+const WASHES = [
+  ["wet", BLUE, 0.62, "M22 24C70 14 120 20 170 16C220 12 268 14 300 24C304 50 298 70 284 78C262 84 250 66 226 70C206 74 196 56 176 60C150 66 140 48 112 54C88 60 74 78 48 74C28 70 18 52 22 24Z"],
+  ["wet", BLUE, 0.35, "M34 26C90 20 180 24 292 22C296 36 288 46 262 44C200 38 120 42 40 46Z"],
+  ["wet", SIENNA, 0.32, "M26 92C80 84 150 98 210 90C250 86 280 90 298 96L296 116C200 120 100 122 28 116Z"],
+  ["wet", GREEN, 0.75, "M24 118C44 100 60 104 78 96C92 90 104 104 122 108C140 110 150 114 160 118L158 124H26Z"],
+  ["wet", BLUE, 0.6, "M190 122C214 108 232 112 252 102C270 96 288 106 302 114L300 125H192Z"],
+  ["wet", BLUE, 0.6, "M20 128C90 124 200 130 302 126C306 146 300 168 290 182C240 196 200 184 150 190C100 196 60 192 30 184C18 166 16 146 20 128Z"],
+];
+const STROKES = [
+  ["dry", BLUE, 0.65, "M30 142C60 139 84 144 108 141C100 146 60 148 30 142ZM214 150C240 146 270 151 294 147C280 154 240 156 214 150ZM52 166C84 160 120 168 150 164C126 172 80 173 52 166ZM190 172C220 167 250 174 276 170C250 179 214 179 190 172Z"],
+  ["dry", SIENNA, 0.9, "M100 142C130 146 180 146 214 139C208 152 200 158 190 160C166 163 138 163 120 159C110 156 104 150 100 142Z"],
+  ["dry", "#5e2c22", 0.85, "M104 149C140 153 176 153 209 147C204 154 198 159 190 160C166 163 138 163 120 159C112 157 107 153 104 149Z"],
+  ["dry", "#5e2c22", 0.95, "M154.200 18L156.600 18L157.200 143L153.600 143Z"],
+  ["dry", BLUE, 0.3, "M151 60C149 88 144 112 134 133L151 133ZM160 84C170 100 176 116 178 132L160 133Z"],
+  ["dry", SIENNA, 0.8, "M157 18C166 16 170 22 179 19C174 25 166 24 157 25Z"],
+  ["dry", "#5e2c22", 0.4, "M118 166C146 171 172 170 196 165C186 173 176 172 168 178C156 175 146 182 138 175C130 176 124 171 118 166Z"],
+  ["dry", SIENNA, 0.55, "M38 196l3-2 2 3-3 2ZM52 201l2-1 1 2-2 1ZM268 22l2-2 2 2-2 2Z"],
+];
+let seed = 5, set = { water: 45, clear: 75 };
+function filter(name, wet, k) {
+  const w = set.water / 100, clear = set.clear / 100, shake = (wet ? 7 + w * 22 : 3.5) * (0.35 + clear * 0.65), soft = wet ? w * w * 9 : 0.25;
+  const hole = clear * 0.95, rim = clear * (wet ? Math.max(0, 0.75 - w * 1.4) : 0.8);
+  return '<filter id="watercolor-' + name + k + '" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="' + (wet ? 0.022 : 0.05) + '" numOctaves="4" seed="' + (seed + k * 7) + '" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="' + shake + '" xChannelSelector="R" yChannelSelector="G" result="shape"/><feGaussianBlur in="shape" stdDeviation="' + soft + '" result="soft"/>' +
+    '<feColorMatrix in="noise" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ' + -hole * 2.6 + " 0 0 0 " + (1 + hole * 0.95) + '" result="pool"/><feComposite in="soft" in2="pool" operator="in" result="body"/>' +
+    '<feGaussianBlur in="shape" stdDeviation="1.6" result="inner"/><feComposite in="shape" in2="inner" operator="arithmetic" k2="1" k3="-0.95" result="edge"/><feComponentTransfer in="edge" result="rim"><feFuncA type="linear" slope="' + rim * 1.5 + '"/></feComponentTransfer><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter>';
+}
+function layer(list, name, shift) {
+  const clear = set.clear / 100;
+  return list.map(([kind, color, force, d], k) => filter(kind, kind === "wet", k + shift) + '<path fill="' + color + '" opacity="' + (force < 0.35 ? force : force + (1 - force) * (1 - clear) * 0.9).toFixed(2) + '" filter="url(#watercolor-' + kind + (k + shift) + ')" d="' + d + '"/>').join("");
+}
+function paint() {
+  far.innerHTML = layer(WASHES, "far", 0); near.innerHTML = layer(STROKES, "near", 10);
+  svg.classList.toggle("solid", set.clear < 25);
+  scene.style.setProperty("--grain", 0.12 + set.clear / 200);
+}
+demo.querySelector("button").addEventListener("click", () => { seed = (seed * 7 + 3) % 97; paint(); });
+return (knobs) => { set = knobs; paint(); };
+'''

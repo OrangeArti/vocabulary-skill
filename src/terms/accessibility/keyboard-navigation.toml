@@ -5,6 +5,7 @@ aliases = ["keyboard accessibility", "keyboard support"]
 sources = [
   "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
   "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
 ]
 
 [what]
@@ -54,6 +55,26 @@ en = "Closes a window, menu or tooltip."
 name = ":focus-visible"
 ru = "Селектор CSS для рамки. Обычно срабатывает от клавиатуры, а при клике мышью по кнопке — нет."
 en = "The CSS selector for the ring. It usually matches keyboard focus and not a mouse click on a button."
+
+[tip]
+ru = "Делайте рамку фокуса заметной: хорошая цель — не тоньше 2 px и с контрастом 3:1 к тому, как элемент выглядит без фокуса."
+en = "Make the focus ring easy to see: aim for at least 2 px thick and 3:1 contrast against the unfocused look."
+
+[[practice]]
+ru = "Уберите мышь и идите по странице клавишей Tab."
+en = "Put the mouse aside and Tab through the page."
+
+[[practice]]
+ru = "Проверьте, что на каждом шаге видно, где вы."
+en = "Check that you can see where you are at every step."
+
+[[practice]]
+ru = "Откройте и закройте каждое меню и окно с клавиатуры."
+en = "Open and close every menu and dialog from the keyboard."
+
+[[practice]]
+ru = "Пройдите обратно через Shift + Tab."
+en = "Walk back with Shift + Tab."
 
 [prompt]
 ru = "Сделай так, чтобы всем на странице можно было пользоваться с клавиатуры: Tab идёт в порядке чтения, Enter и Space нажимают кнопки, Escape закрывает окна. Видимую рамку фокуса задай через :focus-visible, outline не убирай."

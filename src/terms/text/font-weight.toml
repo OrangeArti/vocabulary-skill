@@ -2,7 +2,10 @@ term = "Font weight"
 level = "base"
 kind = "standard"
 aliases = ["font-weight", "boldness"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight",
+  "https://interfaces.rauno.me/",
+]
 
 [what]
 ru = "Толщина букв: от тонких до очень жирных. Записывают числом, обычно от 100 до 900."
@@ -60,6 +63,10 @@ value = 800
 min = 400
 max = 900
 step = 50
+
+[tip]
+ru = "Средним заголовкам часто хватает 500–600, а тоньше 400 для интерфейса лучше не брать."
+en = "Medium headings often look best at 500–600, and weights below 400 are best kept out of interfaces."
 
 [prompt]
 ru = "Сделай заголовки font-weight {weight}, основной текст 400. Проверь, что эти начертания подключены вместе со шрифтом, иначе браузер подставит другие."

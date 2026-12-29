@@ -1,0 +1,151 @@
+term = "RAG"
+level = "advanced"
+kind = "standard"
+aliases = ["retrieval-augmented generation"]
+sources = [
+  "https://www.anthropic.com/research/contextual-retrieval",
+  "https://arxiv.org/abs/2005.11401",
+]
+
+[what]
+ru = "Сначала система находит подходящие куски ваших документов, потом кладёт их в запрос. Модель отвечает по ним, а не только по памяти."
+en = "The system first finds matching pieces of your documents, then puts them into the prompt. The model answers from them, not just from memory."
+
+[search]
+ru = ["чтобы ИИ отвечал по моим документам", "чат-бот по базе знаний", "нейросеть со своими данными", "поиск плюс генерация"]
+en = ["AI that answers from my documents", "chatbot over a knowledge base", "ask questions about my files"]
+
+[[parts]]
+name = "chunks"
+side = "above"
+ru = "Документы, нарезанные на короткие куски. Ищут по кускам, а не по файлам."
+en = "Documents cut into short pieces. The search looks at pieces, not files."
+pro = { ru = "Кусок должен быть понятен сам по себе: добавьте к нему, из какого он документа и о чём.", en = "A piece must make sense on its own: add which document it comes from and what it is about." }
+
+[[parts]]
+name = "answer"
+side = "below"
+ru = "Ответ со ссылками на куски. Его можно проверить."
+en = "The answer with links to the pieces. It can be checked."
+
+[[options]]
+name = "chunk size"
+ru = "Длина куска: обычно не больше нескольких сотен токенов."
+en = "Length of a piece: usually no more than a few hundred tokens."
+
+[[options]]
+name = "top-k"
+ru = "Сколько кусков класть в запрос. Мало — потеряете ответ, много — добавите шум."
+en = "How many pieces go into the prompt. Too few lose the answer, too many add noise."
+
+[[options]]
+name = "hybrid search"
+ru = "Поиск по смыслу вместе с поиском по точным словам. Вместе они упускают меньше."
+en = "Search by meaning plus search by exact words. Together they miss less."
+
+[[options]]
+name = "reranking"
+ru = "Второй проход: найденное заново сортируют по пользе для вопроса."
+en = "A second pass that sorts the results again by how useful they are for the question."
+
+[[knobs]]
+id = "pieces"
+ru = "Кусков в запрос"
+en = "Pieces to use"
+value = 2
+min = 1
+max = 4
+
+[tip]
+ru = "Проверьте, нужен ли он: Anthropic в 2024 году советовала базу до 200 000 токенов, около 500 страниц, класть в запрос целиком."
+en = "Check that you need it: in 2024 Anthropic advised putting a base under 200,000 tokens, about 500 pages, into the prompt whole."
+
+[[practice]]
+ru = "Проверьте, не поместятся ли документы в запрос целиком."
+en = "Check whether the documents fit into the prompt whole."
+
+[[practice]]
+ru = "Нарежьте их по смыслу, по разделам, а не посреди фразы."
+en = "Cut them by meaning, by section, not mid-sentence."
+
+[[practice]]
+ru = "Ищите и по смыслу, и по точным словам."
+en = "Search both by meaning and by exact words."
+
+[[practice]]
+ru = "Попросите ссылку на кусок у каждого утверждения и ответ «не нашёл», если подходящего нет."
+en = "Ask for a link to the piece behind each claim, and “not found” when nothing fits."
+
+[[practice]]
+ru = "Проверяйте поиск отдельно от ответа: по плохим кускам хорошо не ответить."
+en = "Test the search separately from the answer: bad pieces cannot give a good answer."
+
+[prompt]
+ru = "Сделай ответы гостям по правилам дома через RAG: нарежь документ по разделам, ищи по смыслу и по точным словам, в запрос клади лучшие куски, не больше {pieces}. К каждому утверждению ставь ссылку на раздел. Если подходящего нет, ответь «в правилах этого нет» и предложи написать хозяину."
+en = "Answer guests from the house rules with RAG: cut the document by section, search by meaning and by exact words, and put the best pieces into the prompt, at most {pieces}. Link each claim to its section. If nothing fits, answer “the rules do not say” and offer to message the host."
+
+[[confused]]
+name = "fine-tuning"
+ru = "Дообучение меняет саму модель. RAG только подкладывает ей текст."
+en = "Fine-tuning changes the model itself. RAG only hands it text."
+
+[[confused]]
+name = "full-text search"
+ru = "Поиск выдаёт список. RAG по найденному пишет ответ."
+en = "Search returns a list. RAG writes an answer from what it found."
+
+[[confused]]
+name = "embedding"
+ru = "Числа, по которым ищут куски. Это одна деталь RAG."
+en = "The numbers used to find pieces. It is one part of RAG."
+
+[demo]
+html = '''
+<ol class="slips" data-is="chunks">
+  <li>[[Заезд с 15:00|Check-in from 15:00]]</li>
+  <li>[[Выезд до 12:00|Check-out by 12:00]]</li>
+  <li>[[С собакой можно, но не в спальню|Dogs are fine, not in the bedroom]]</li>
+  <li>[[Мангал за сараем|Grill behind the shed]]</li>
+  <li>[[Выезд позже: пишите накануне|Leaving later: message the day before]]</li>
+  <li>[[Тишина после 23:00|Quiet after 23:00]]</li>
+</ol>
+<div class="asks">
+  <button type="button" value="leave">[[Когда выезд?|When to leave?]]</button>
+  <button type="button" value="dog">[[А с собакой?|With a dog?]]</button>
+  <button type="button" value="pool">[[Бассейн есть?|Is there a pool?]]</button>
+</div>
+<p class="fine">[[Поиск и ответы упрощены|Search and answers are simplified]]</p>
+<p class="reply" data-is="answer" role="status"></p>
+'''
+css = '''
+.slips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: slip; }
+.slips li { counter-increment: slip; position: relative; min-height: 30px; padding: 5px 6px 5px 24px; border-radius: 3px; background: #dfe9ec; color: var(--ink); font-size: 0.8125rem; line-height: 1.2; }
+.slips li::before { content: counter(slip); position: absolute; left: 8px; top: 5px; font-weight: 700; }
+.slips .hit { background: var(--point); box-shadow: 0 4px 10px rgb(0 0 0 / 0.35); }
+.asks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
+button { min-height: 44px; padding: 2px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; }
+[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.fine { margin-bottom: 6px; color: #c5ebf4; font-size: 0.8125rem; }
+.reply { min-height: 62px; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: #fff; color: var(--ink); font-size: 0.9375rem; line-height: 1.4; }
+'''
+js = '''
+const slips = [...demo.querySelectorAll(".slips li")], buttons = [...demo.querySelectorAll("button")], reply = demo.querySelector(".reply");
+const ASKS = {
+  leave: { order: [2, 5, 1, 6], short: ["До 12:00 [2].", "By 12:00 [2]."], long: ["До 12:00 [2]. Нужно позже — напишите накануне [5].", "By 12:00 [2]. Need longer? Message the day before [5]."] },
+  dog: { order: [3, 6, 1, 4], short: ["Можно, только не в спальню [3].", "Yes, but not in the bedroom [3]."] },
+  pool: { order: [4, 1, 6, 5], short: ["В правилах про бассейн ничего нет. Спросите хозяина.", "The rules say nothing about a pool. Ask the host."] },
+};
+let asked = "leave", amount = 2;
+function show() {
+  const { order, short, long } = ASKS[asked], used = order.slice(0, amount);
+  slips.forEach((slip, index) => slip.classList.toggle("hit", used.includes(index + 1)));
+  for (const button of buttons) button.ariaPressed = button.value === asked;
+  kit.say(reply, ...(amount > 1 && long || short));
+}
+for (const button of buttons) button.addEventListener("click", () => {
+  asked = button.value;
+  show();
+  if (!kit.calm.matches) for (const slip of demo.querySelectorAll(".hit")) slip.animate({ translate: ["0 0", "0 8px", "0 0"] }, { duration: 400, easing: "ease-out" });
+});
+return (knobs) => { amount = knobs.pieces; show(); };
+'''

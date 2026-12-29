@@ -1,0 +1,177 @@
+term = "Negative prompt"
+level = "base"
+kind = "heuristic"
+aliases = ["exclusions", "--no", "avoid list"]
+sources = [
+  "https://docs.bfl.ai/guides/prompting_guide_t2i_negative",
+  "https://docs.midjourney.com/hc/en-us/articles/32173351982093-No",
+  "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics",
+  "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+]
+
+[what]
+ru = "Список того, чего не должно быть на картинке. Для него бывает отдельное поле, а запрет в обычном запросе часто даёт обратный результат."
+en = "A list of what must not appear in a picture. Some tools have a separate field for it; a ban inside the normal prompt often backfires."
+
+[search]
+ru = ["чего не должно быть на картинке", "как убрать лишнее из генерации", "нейросеть рисует то, что я запретил", "негативный промпт"]
+en = ["what should not be in the image", "AI keeps drawing what I banned", "remove unwanted things from generation"]
+
+[[parts]]
+name = "main prompt"
+side = "above"
+ru = "Основной запрос: что должно быть в кадре."
+en = "The main prompt: what should be in the frame."
+
+[[parts]]
+name = "negation"
+side = "below"
+ru = "Запрет словами прямо в запросе. Модель цепляется за само слово и нередко рисует именно его."
+en = "A ban in plain words inside the prompt. The model latches onto the word itself and often draws exactly that."
+
+[[parts]]
+name = "exclusion field"
+side = "below"
+ru = "Отдельное поле или параметр для исключений, например `--no` в Midjourney. Есть не у всех генераторов."
+en = "A separate field or parameter for exclusions, such as `--no` in Midjourney. Not every generator has one."
+pro = { ru = "Пишите туда голые слова через запятую: «машины, провода». Без «не» и «нет».", en = "Write bare words separated by commas: “cars, wires”. No “no” and no “don’t”." }
+
+[[parts]]
+name = "rewrite"
+side = "below"
+ru = "То же желание без запрета: что видно на этом месте."
+en = "The same wish without a ban: what is seen in that place instead."
+
+[[options]]
+name = "--no"
+ru = "Параметр Midjourney: `--no fruit, apple, pear`. Модерация читает каждое слово отдельно: `--no modern clothing` для неё ещё и «без одежды»."
+en = "A Midjourney parameter: `--no fruit, apple, pear`. Moderation reads each word on its own, so `--no modern clothing` also means “no clothing” to it."
+
+[[options]]
+name = "no field at all"
+ru = "У моделей FLUX негативного промпта нет. Работает только описание того, что есть."
+en = "FLUX models have no negative prompt. Only describing what is there works."
+
+[[options]]
+name = "stated exclusions"
+ru = "OpenAI, наоборот, советует прямо называть лишнее: посторонний текст, логотипы, водяные знаки."
+en = "OpenAI, by contrast, advises naming the unwanted directly: extra text, logos, watermarks."
+
+[[options]]
+name = "replacements"
+ru = "«Без людей» → «безлюдная». «Без цвета» → «чёрно-белая». «Без текста» → «чистые поверхности»."
+en = "“No people” → “deserted”. “No colors” → “black and white”. “No text” → “clean surfaces”."
+
+[[knobs]]
+id = "exclude"
+ru = "Что убрать"
+en = "What to remove"
+choices = ["cars", "people", "wires"]
+
+[tip]
+ru = "Спросите себя: что будет на этом месте? И напишите это. Не «без людей», а «безлюдная улица на рассвете»."
+en = "Ask yourself what would be there instead, and write that. Not “no people” but “a deserted street at dawn”."
+
+[[practice]]
+ru = "Сгенерируйте картинку без запретов: может, лишнего и не появится."
+en = "Generate once with no bans: the unwanted thing may never show up."
+
+[[practice]]
+ru = "Опишите словами, что стоит на месте лишнего: пустая мостовая, чистое небо, гладкая стена."
+en = "Describe what stands in place of the unwanted: empty cobbles, clear sky, a plain wall."
+
+[[practice]]
+ru = "Узнайте, есть ли у вашего генератора поле исключений, и впишите туда только сами слова."
+en = "Find out whether your generator has an exclusion field and put only the bare words there."
+
+[[practice]]
+ru = "Уберите остаток правкой области, если он упрямо возвращается."
+en = "Remove a stubborn leftover by editing just that area."
+
+[prompt]
+ru = "Сделай первый экран сайта прогулок по старому городу с широким фото улицы на рассвете. На фото не должно быть: {exclude}. В запросе к генератору опиши, что видно вместо этого, а если у него есть поле исключений, впиши туда только сами слова, без «не». Проверь результат глазами."
+en = "Build the first screen of an old-town walking tour site with a wide photo of a street at dawn. The photo must not contain: {exclude}. In the generator prompt describe what is seen instead, and if there is an exclusion field, put only the bare words there, without “no”. Check the result by eye."
+
+[image]
+ru = "Улица старого города на рассвете: пустая мокрая брусчатка во всю ширину кадра, закрытые ставни, чистое небо над черепичными крышами, один рыжий кот у двери. Низкое тёплое солнце, длинные тени, фото с высоты глаз."
+en = "An old-town street at dawn: empty wet cobbles across the whole frame, closed shutters, clear sky above tiled roofs, one ginger cat by a door. Low warm sun, long shadows, eye-level photo."
+
+[[confused]]
+name = "inpainting"
+ru = "Убирает лишнее с готовой картинки. Негативный промпт работает до генерации."
+en = "Removes the unwanted from a finished picture. A negative prompt works before generation."
+
+[[confused]]
+name = "content filter"
+ru = "Правила сервиса, которые запрещают темы. Негативный промпт пишете вы сами."
+en = "Service rules that forbid topics. A negative prompt is written by you."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shot">
+  <p class="ask"><span data-is="main prompt">[[Старая улица, утро|Old street, morning]]</span><b class="plus"></b></p>
+  <svg viewBox="0 0 320 132" role="img" aria-label="Old town street"></svg>
+</div>
+<p class="verdict" role="status"></p>
+<div class="ways" role="group" aria-label="Wording">
+  <button type="button" value="negation" data-is="negation" aria-pressed="true"></button>
+  <button type="button" value="field" data-is="exclusion field" aria-pressed="false"></button>
+  <button type="button" value="rewrite" data-is="rewrite" aria-pressed="false"></button>
+</div>
+'''
+css = '''
+.shot { overflow: hidden; border-radius: 12px; background: #1c2430; }
+.ask { display: flex; flex-wrap: wrap; gap: 0 6px; min-height: 36px; margin: 0; padding: 6px 12px; color: #fff; font-size: 0.875rem; line-height: 1.6; }
+.ask > * { display: block; width: 100%; }
+.plus { color: #ffd98a; font-weight: 600; }
+svg { display: block; width: 100%; }
+.cars, .people, .wires, .dawn { display: none; }
+[data-show="cars"] .cars, [data-show="people"] .people, [data-show="wires"] .wires, [data-show="rewrite"] .dawn { display: inline; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ways button { min-width: 0; min-height: 44px; padding: 2px 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.15; }
+.ways [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.verdict { min-height: 40px; margin: 6px 0; font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+'''
+js = '''
+const svg = demo.querySelector("svg"), plus = demo.querySelector(".plus"), verdict = demo.querySelector(".verdict");
+const ways = [...demo.querySelectorAll(".ways button")];
+const TEXT = {
+  cars: { negation: ["без машин", "no cars"], field: ["--no cars", "--no cars"], rewrite: ["пустая мостовая", "empty cobbles"], came: ["Слово «машины» в запросе есть, вот они и приехали.", "The word “cars” is in the prompt, so cars turned up."] },
+  people: { negation: ["без людей", "no people"], field: ["--no people", "--no people"], rewrite: ["пустая улица", "deserted street"], came: ["Слово «люди» в запросе есть, вот они и пришли.", "The word “people” is in the prompt, so people turned up."] },
+  wires: { negation: ["без проводов", "no wires"], field: ["--no wires", "--no wires"], rewrite: ["чистое небо", "clear sky"], came: ["Слово «провода» в запросе есть, вот они и висят.", "The word “wires” is in the prompt, so there they hang."] },
+};
+const window_ = (x, y) => `<path d="M${x} ${y + 13}v-9q0-4 4-4t4 4v9z" fill="#2e4257"/><path d="M${x + 4} ${y}v13M${x} ${y + 6}h8" stroke="#f6ead2" stroke-width=".9"/>`;
+// Дом: x, ширина, высота, цвет стены, форма фронтона
+function house(x, w, h, wall, gable) {
+  const top = 108 - h, mid = x + w / 2, trim = "#fff4dd";
+  const roof = { peak: `M${x} ${top}L${mid} ${top - 20}L${x + w} ${top}z`, step: `M${x} ${top}v-6h7v-6h7v-6h${w - 28}v6h7v6h7v6z`, bell: `M${x} ${top}q${w * 0.28}-2 ${w * 0.3}-14q${w * 0.2}-10 ${w * 0.4} 0q${w * 0.02} 12 ${w * 0.3} 14z` }[gable];
+  let out = `<path d="${roof}" fill="${wall}" stroke="${trim}" stroke-width="1.6"/><rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${wall}"/><circle cx="${mid}" cy="${top - 7}" r="2.6" fill="#2e4257"/>`;
+  const count = w > 44 ? 3 : 2, gap = w / count;
+  for (let y = top + 6; y < 80; y += 20) for (let i = 0; i < count; i++) out += window_(x + gap * (i + 0.5) - 4, y);
+  return out + `<rect x="${x}" y="83" width="${w}" height="1.6" fill="${trim}"/><path d="M${mid - 6} 108V94q0-6 6-6t6 6v14z" fill="#4a2c22"/><rect x="${x + 4}" y="90" width="${w / 2 - 14}" height="11" fill="#ffdf9a"/><rect x="${mid + 10}" y="90" width="${w / 2 - 14}" height="11" fill="#ffdf9a"/>`;
+}
+const car = (x, y, color) => `<g transform="translate(${x} ${y})"><ellipse cx="33" cy="25" rx="36" ry="3" fill="#0004"/><path d="M0 21v-6q0-5 6-6l9-1 8-7q2-1 5-1h15q4 0 6 2l7 6 7 2q4 1 4 6v5z" fill="${color}"/><path d="M19 8l6-5q1-1 3-1h6v6zM37 2h6q3 0 4 1l5 5H37z" fill="#d8ecf5"/><path d="M36 9v11M40 12h4" stroke="#0005"/><circle cx="14" cy="21" r="5.5" fill="#1b1b1f"/><circle cx="53" cy="21" r="5.5" fill="#1b1b1f"/><circle cx="14" cy="21" r="2.2" fill="#cfd6dc"/><circle cx="53" cy="21" r="2.2" fill="#cfd6dc"/><rect x="63" y="12" width="4" height="4" rx="1" fill="#fff3b0"/></g>`;
+const person = (x, y, coat, bag) => `<g transform="translate(${x} ${y})"><ellipse cx="6" cy="37" rx="9" ry="2" fill="#0004"/><path d="M4 24l-1 12M8 24l2 12" stroke="#22252d" stroke-width="3" stroke-linecap="round"/><path d="M1 26l1-13q0-4 4-4t4 4l1 13z" fill="${coat}"/><circle cx="6" cy="5" r="3.6" fill="#e9b893"/><path d="M2.4 4.500q0-4 3.600-4t3.600 4z" fill="#3a2620"/>${bag ? `<rect x="10" y="20" width="7" height="8" rx="1" fill="${bag}"/>` : ""}</g>`;
+let stones = "";
+for (let row = 0; row < 4; row++) for (let i = 0; i < 24; i++) stones += `<path d="M${i * 14 - (row % 2) * 7} ${112 + row * 6}h10" stroke="#6d6a6c" stroke-width="1.600" stroke-linecap="round"/>`;
+svg.innerHTML = `<defs><linearGradient id="negative-prompt-sky" x2="0" y2="1"><stop stop-color="#8db7cf"/><stop offset="1" stop-color="#f7d9b0"/></linearGradient></defs>
+<rect width="320" height="132" fill="url(#negative-prompt-sky)"/><g class="dawn"><circle cx="236" cy="34" r="30" fill="#fff1c4" opacity=".6"/><circle cx="236" cy="34" r="15" fill="#fff8e0"/></g>
+${house(-6, 50, 62, "#c8553d", "step")}${house(44, 40, 72, "#e8b04a", "peak")}${house(84, 54, 56, "#5f8a7a", "bell")}${house(138, 42, 74, "#d98a6a", "step")}${house(180, 38, 58, "#efe0bd", "peak")}${house(218, 54, 50, "#7a94b0", "bell")}${house(272, 54, 70, "#b8463a", "peak")}
+<rect y="108" width="320" height="24" fill="#8c8788"/>${stones}
+<g class="dawn"><path d="M150 108h130l26 24H96z" fill="#ffe2a0" opacity=".55"/><g transform="translate(108 97)" fill="#c4560f"><path d="M4 26q-2-11 5-15h7q6 5 5 15z"/><path d="M6 1l4 3h5l4-3v9q-1 5-6.500 5T6 10z"/><path d="M5 25q-10 1-7-9" fill="none" stroke="#c4560f" stroke-width="3" stroke-linecap="round"/><path d="M10 8v1.500M15 8v1.500" stroke="#1c2430" stroke-width="1.400" stroke-linecap="round"/></g></g>
+<g class="cars">${car(28, 100, "#d7263d")}${car(136, 104, "#f2b705")}${car(236, 99, "#1f6f8b")}</g>
+<g class="people">${person(40, 82, "#a4243b")}${person(58, 84, "#1d4e89", "#e0a526")}${person(150, 88, "#e0a526")}${person(214, 83, "#2f6b4f", "#7b2d26")}${person(272, 88, "#51355a")}</g>
+<g class="wires" fill="none" stroke="#1c2430" stroke-width="1.800"><path d="M0 18q160 26 320 2M0 30q160 28 320 6M0 8q90 34 200 22T320 48M96 0q14 60 -40 132" stroke-width="1.500"/><path d="M104 132V4M92 12h24M94 22h20" stroke-width="3.400"/><path d="M212 40v18h26V41M160 34v10" /></g>`;
+let thing = "cars", way = "negation";
+function show() {
+  svg.dataset.show = way === "negation" ? thing : way;
+  for (const button of ways) { button.ariaPressed = button.value === way; kit.say(button, ...TEXT[thing][button.value]); }
+  const [ru, en] = TEXT[thing][way];
+  kit.say(plus, way === "field" ? ru : "+ " + ru, way === "field" ? en : "+ " + en);
+  kit.say(verdict, ...{ negation: TEXT[thing].came, field: ["Лишнего нет. Но такое поле есть не у каждого генератора.", "Nothing extra. But not every generator has this field."], rewrite: ["Лишнего нет, и ясно, что на его месте. Работает везде.", "Nothing extra, and it is clear what is there. Works anywhere."] }[way]);
+}
+for (const button of ways) button.addEventListener("click", () => { way = button.value; show(); });
+return (knobs) => { thing = knobs.exclude; show(); };
+'''

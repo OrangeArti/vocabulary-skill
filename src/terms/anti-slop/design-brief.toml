@@ -1,0 +1,156 @@
+term = "Design brief"
+level = "base"
+kind = "heuristic"
+aliases = ["creative brief", "project brief"]
+sources = [
+  "https://vercel.com/blog/how-to-prompt-v0",
+  "https://www.nngroup.com/articles/ai-prototyping/",
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+]
+
+[what]
+ru = "Короткая записка: что делаем, для кого, в какой момент и в каких рамках. Чего в ней нет, то агент или дизайнер додумает сам."
+en = "A short note: what we make, for whom, at what moment and within which limits. Whatever it leaves out will be guessed."
+
+[search]
+ru = ["тз на дизайн", "как описать дизайн нейросети", "что написать дизайнеру", "задание на макет", "агент делает не то что я хотел"]
+en = ["how to describe a design to AI", "what to tell a designer", "design task template", "AI builds the wrong thing"]
+
+[[parts]]
+name = "context"
+side = "above"
+ru = "Кто смотрит, в какой момент и что решает. Отсюда размер кнопок и порядок блоков."
+en = "Who is looking, when, and what they decide. It sets the button size and the order of blocks."
+
+[[parts]]
+name = "content"
+side = "below"
+ru = "Что на экране: данные и действия, перечисленные поимённо."
+en = "What is on the screen: data and actions, listed one by one."
+
+[[parts]]
+name = "limits"
+side = "below"
+ru = "Рамки: устройство, цвета, тон, чего точно не нужно."
+en = "The limits: device, colors, tone, what must not be there."
+
+[[parts]]
+name = "result"
+side = "above"
+ru = "Экран. Каждая строка записки снимает одну догадку."
+en = "The screen. Each line of the note removes one guess."
+
+[[options]]
+name = "three inputs"
+ru = "Vercel советует писать три вещи: что на экране, кто и когда им пользуется, ограничения и вкус."
+en = "Vercel suggests three inputs: what is on the screen, who uses it and when, constraints and taste."
+
+[[options]]
+name = "one comparison"
+ru = "У Vercel точный запрос дал 443 строки кода вместо 595 и на 19 секунд быстрее. Это один пример продавца, а не исследование."
+en = "At Vercel a specific prompt gave 443 lines of code instead of 595 and ran 19 seconds faster. One vendor example, not a study."
+
+[[options]]
+name = "loose on purpose"
+ru = "Расплывчатый запрос годится в начале, когда ищут идеи. Так считает и NN/g."
+en = "A vague prompt is fine early on, when you look for ideas. NN/g says so too."
+
+[[options]]
+name = "not adjectives"
+ru = "«Современно, чисто, вау» ничего не решает: каждый представит своё."
+en = "“Modern, clean, wow” decides nothing: everyone pictures something else."
+
+[tip]
+ru = "Допишите одну фразу: «этим пользуется … в момент, когда …, чтобы решить …». Она убирает больше догадок, чем пять прилагательных."
+en = "Finish one sentence: “used by … at the moment when … to decide …”. It removes more guesses than five adjectives."
+
+[[practice]]
+ru = "Опишите человека и момент: где он стоит, что у него в руках, сколько времени."
+en = "Describe the person and the moment: where they stand, what is in their hands, how much time they have."
+
+[[practice]]
+ru = "Перечислите данные и действия на экране, с настоящими примерами."
+en = "List the data and actions on the screen, with real examples."
+
+[[practice]]
+ru = "Задайте рамки: устройство, цвета, шрифты, чего не делать."
+en = "Set the limits: device, colors, typefaces, what not to do."
+
+[[practice]]
+ru = "Приложите образец и напишите, что именно из него взять."
+en = "Attach a reference and say what exactly to take from it."
+
+[[practice]]
+ru = "Попросите агента сначала перечислить, что он додумал за вас."
+en = "Ask the agent to list first what it has guessed for you."
+
+[prompt]
+ru = "Сделай экран полива теплицы. Кто: садовник. Когда: стоит у грядок в мокрых перчатках, на ярком солнце. Решает: что полить первым. На экране: влажность трёх грядок в процентах, самая сухая сверху, и кнопка «Полить». Рамки: телефон, высокая кнопка от 56 px, тёмный текст на белом, один зелёный. Не нужно: приветствие, графики, меню. Сначала перечисли, что ты додумал."
+en = "Build a greenhouse watering screen. Who: a gardener. When: standing by the beds in wet gloves, in bright sun. Decides: what to water first. On the screen: moisture of three beds in percent, the driest on top, and a “Water” button. Limits: phone, a button at least 56 px tall, dark text on white, one green. Not needed: a greeting, charts, a menu. First list what you have guessed."
+
+[[confused]]
+name = "prompt"
+ru = "Любой запрос к модели. Записка — это содержание хорошего запроса, её поймёт и человек."
+en = "Any request to a model. A brief is what a good request contains, and a person can use it too."
+
+[[confused]]
+name = "mood board"
+ru = "Показывает настроение картинками. Записка объясняет словами, для кого и зачем."
+en = "Shows the mood with pictures. A brief says in words for whom and why."
+
+[[confused]]
+name = "acceptance criteria"
+ru = "Проверяемый список, по которому работу принимают. Записка пишется раньше."
+en = "A checklist used to accept the finished work. The brief comes earlier."
+
+[demo]
+html = '''
+<div class="desk">
+  <div class="brief" role="group" aria-label="Brief">
+    <button type="button" value="who" aria-pressed="false" data-is="context"><small>[[Кто|Who]]</small><b class="yes">[[садовник|a gardener]]</b><b class="no">?</b></button>
+    <button type="button" value="when" aria-pressed="false"><small>[[Когда|When]]</small><b class="yes">[[руки мокрые|wet gloves]]</b><b class="no">?</b></button>
+    <button type="button" value="data" aria-pressed="false"><small>[[Что на экране|On the screen]]</small><b class="yes">[[влажность|moisture]]</b><b class="no">?</b></button>
+    <button type="button" value="limits" aria-pressed="false" data-is="limits"><small>[[Рамки|Limits]]</small><b class="yes">[[видно на солнце|sun-proof]]</b><b class="no">?</b></button>
+    <i class="mark" data-is="content"></i>
+  </div>
+  <div class="phone" data-is="result">
+    <p class="name"><span class="before-who">Dashboard</span><span class="after-who">[[Теплица 2|House 2]]</span></p>
+    <div class="screen">
+      <div class="before-data"><span class="stat">1 234</span><span class="grow">+12%</span><svg viewBox="0 0 80 28" aria-hidden="true"><path d="M2 24q12-16 24-8t24-6 28-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <ul class="after-data"><li style="--wet: 31%"><span>[[Томат|Tomato]]</span><b>31%</b></li><li style="--wet: 48%"><span>[[Перец|Pepper]]</span><b>48%</b></li><li style="--wet: 72%"><span>[[Мята|Mint]]</span><b>72%</b></li></ul>
+    </div>
+    <span class="act"><span class="before-when">[[Подробнее|Learn more]]</span><span class="after-when">[[Полить|Water]]</span></span>
+  </div>
+</div>
+'''
+css = '''
+.desk { display: grid; grid-template-columns: 1fr minmax(114px, 0.8fr); gap: 12px; max-width: 460px; margin: 0 auto; }
+.brief { position: relative; display: grid; gap: 6px; padding-left: 12px; }
+.brief button { display: grid; align-content: center; min-height: 50px; padding: 3px 8px; border: 2px dashed #fff; border-radius: 6px; background: none; color: #fff; text-align: left; line-height: 1.2; }
+.brief small { font-size: 0.8125rem; }
+.brief b { font-size: 0.875rem; }
+.brief .yes { display: none; }
+.brief [aria-pressed="true"] { border: 2px solid #fff; background: #fff; color: var(--ink); }
+.brief [aria-pressed="true"] .yes { display: block; }
+.brief [aria-pressed="true"] .no { display: none; }
+.mark { position: absolute; left: 0; top: 118px; width: 5px; height: 38px; border-radius: 3px; background: #fff; }
+.phone { --back: linear-gradient(160deg, #ede9fe, #fce7f3); --text: #4c3a78; --main: #6d4fc4; --soft: rgb(255 255 255 / 0.7); --round: 10px; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-width: 0; padding: 14px 8px 10px; border: 4px solid #16203a; border-radius: 20px; background: var(--back); color: var(--text); font-size: 0.875rem; line-height: 1.2; }
+.phone.limits { --back: #fff; --text: #0c1f12; --main: #0f6b34; --soft: #fff; --round: 4px; }
+.name { font-weight: 700; }
+.screen { display: grid; align-items: center; }
+.before-data { display: grid; gap: 2px; padding: 8px; border-radius: var(--round); background: var(--soft); }
+.before-data svg { width: 100%; color: var(--main); }
+.stat { font-size: 1.25rem; font-weight: 700; }
+.after-data { display: grid; gap: 6px; }
+.after-data li { display: flex; justify-content: space-between; padding-bottom: 6px; background: linear-gradient(var(--main) 0 0) 0 100% / var(--wet) 4px no-repeat, linear-gradient(#c3cbd2 0 0) 0 100% / 100% 4px no-repeat; }
+.after-data li:first-child { font-size: 0.9375rem; font-weight: 700; }
+.act { display: grid; place-items: center; justify-self: center; min-height: 24px; padding: 0 8px; border-radius: 99px; background: var(--main); color: #fff; font-size: 0.8125rem; font-weight: 600; }
+.phone.when .act { justify-self: stretch; min-height: 56px; border-radius: var(--round); font-size: 1.25rem; font-weight: 800; }
+.phone:not(.who) .after-who, .phone:not(.data) .after-data, .phone:not(.when) .after-when, .phone.who .before-who, .phone.data .before-data, .phone.when .before-when { display: none; }
+'''
+js = '''
+const phone = demo.querySelector(".phone");
+for (const button of demo.querySelectorAll(".brief button")) button.addEventListener("click", () => {
+  button.ariaPressed = phone.classList.toggle(button.value);
+});
+'''

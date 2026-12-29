@@ -1,0 +1,246 @@
+term = "HUD interface"
+level = "base"
+kind = "trend"
+aliases = ["FUI", "sci-fi interface", "fictional user interface"]
+sources = [
+  "https://en.wikipedia.org/wiki/Head-up_display",
+  "https://trends.daisyui.com/trend/fui-hud/",
+]
+
+[what]
+ru = "Вид приборов из фантастики и игр: прицел, тонкие шкалы и показания по краям, а середина открыта. Рисуют одним светящимся цветом."
+en = "The look of instruments in sci-fi films and games: a reticle, thin gauges and readouts at the edges, a clear middle, one glowing color."
+
+[search]
+ru = ["интерфейс как в фантастике", "экран как в кабине", "прицел и шкалы", "футуристичный интерфейс", "приборы поверх картинки", "интерфейс как у железного человека"]
+en = ["sci-fi movie interface", "cockpit overlay", "futuristic screen with gauges", "game overlay with target"]
+
+[[parts]]
+name = "reticle"
+side = "above"
+ru = "Прицел. Показывает, на что сейчас смотрит прибор."
+en = "The aiming mark. It shows what the instrument is looking at."
+
+[[parts]]
+name = "readout"
+side = "above"
+ru = "Короткое показание у края: подпись, число, единица."
+en = "A short reading at the edge: a label, a number, a unit."
+pro = { ru = "Показывайте настоящие данные. Чистое украшение спрячьте от скринридера: `aria-hidden`.", en = "Show real data. If a reading is pure decoration, hide it from screen readers with `aria-hidden`." }
+
+[[parts]]
+name = "ring gauge"
+side = "below"
+ru = "Кольцевая шкала. Чем полнее дуга, тем сильнее сигнал."
+en = "A circular scale. The fuller the arc, the stronger the signal."
+
+[[parts]]
+name = "bracket"
+side = "below"
+ru = "Уголок. Намечает кадр, не закрывая его рамкой."
+en = "A corner mark. It suggests a frame without boxing the picture in."
+
+[[options]]
+name = "HUD"
+ru = "Настоящий прибор: head-up display даёт пилоту данные прямо перед глазами, голову опускать не нужно."
+en = "The real device: a head-up display puts data in front of a pilot's eyes, so the head stays up."
+
+[[options]]
+name = "FUI"
+ru = "Выдуманный интерфейс для кино и игр. Должен выглядеть правдоподобно, работать не обязан."
+en = "An invented interface for films and games. It has to look believable, not to work."
+
+[[options]]
+name = "scan line"
+ru = "Полоса, которая один раз проходит по кадру, пока идёт поиск. Постоянное мигание утомляет."
+en = "A band that crosses the frame once during a search. Endless blinking is tiring."
+
+[[options]]
+name = "ring in SVG"
+ru = "Дуга — это круг с `stroke-dasharray`; длина штриха и есть значение."
+en = "An arc is a circle with `stroke-dasharray`; the dash length is the value."
+
+[[options]]
+name = "best for"
+ru = "Игры, камеры, дроны, симуляторы, музеи, заставки. Для форм и длинного текста не годится."
+en = "Games, cameras, drones, simulators, museums, title screens. Not for forms or long text."
+
+[[knobs]]
+id = "gauges"
+ru = "Приборов"
+en = "Instruments"
+value = 4
+min = 2
+max = 9
+
+[[knobs]]
+id = "hue"
+ru = "Тон свечения"
+en = "Glow hue"
+unit = "°"
+value = 75
+min = 0
+max = 360
+step = 5
+
+[tip]
+ru = "Середину оставьте пустой, показания уведите к краям. Возьмите один цвет свечения, и не обязательно голубой: он уже штамп."
+en = "Keep the middle empty and push readings to the edges. Use one glow color, and not necessarily cyan: that one is a cliché."
+
+[[practice]]
+ru = "Решите, на что смотрит человек, и освободите для этого середину экрана."
+en = "Decide what the person is looking at and clear the middle of the screen for it."
+
+[[practice]]
+ru = "Выберите несколько показаний, которые помогают действовать, и расставьте их по краям."
+en = "Pick a few readings that help people act and place them along the edges."
+
+[[practice]]
+ru = "Нарисуйте всё линиями одной толщины и одним светлым цветом на тёмном."
+en = "Draw everything in lines of one weight and one light color on dark."
+
+[[practice]]
+ru = "Свяжите шкалы с настоящими числами, чтобы они менялись вместе с делом."
+en = "Connect the gauges to real numbers so they change with the task."
+
+[[practice]]
+ru = "Проверьте подписи на самом светлом месте картинки и при `prefers-reduced-motion`."
+en = "Check labels over the brightest part of the picture and under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай экран подводной камеры в стиле HUD: видео на весь экран, поверх него приборы по краям (всего {gauges}) и пустая середина. Прицел следует за курсором и стрелками, кольцевая шкала из SVG показывает силу сигнала. Линии 1–2 px, один цвет с тоном {hue}°, подписи не мельче 12 px. Данные настоящие, украшения с aria-hidden."
+en = "Build an underwater camera screen in a HUD style: full-screen video, instruments along the edges ({gauges} of them) and an empty middle. The reticle follows the pointer and arrow keys, an SVG ring gauge shows signal strength. 1–2 px lines, one color at hue {hue}°, labels no smaller than 12 px. Real data; decoration gets aria-hidden."
+
+[image]
+ru = "Кадр из камеры глубоководного аппарата: тёмная зелёная вода, медуза в луче прожектора, взвесь частиц. Поверх плоская графика одним янтарным цветом: тонкий прицел, уголки кадра, кольцевая шкала слева внизу, вертикальная линейка справа. Середина кадра свободна, лёгкое свечение линий, зерно видеокамеры."
+en = "A frame from a deep-sea vehicle camera: dark green water, a jellyfish in a spotlight beam, drifting particles. Flat graphics in a single amber color on top: a thin reticle, corner brackets, a ring gauge at bottom left, a vertical scale on the right. The middle stays clear, lines glow faintly, video grain."
+
+[[confused]]
+name = "terminal style"
+ru = "Только текст и моноширинный шрифт. В HUD главное — графика поверх картинки."
+en = "Text only, in a monospaced font. A HUD is about graphics laid over a picture."
+
+[[confused]]
+name = "dark tech"
+ru = "Тёмный сайт про программы: карточки, градиент, свечение. Приборов и прицела там нет."
+en = "A dark site about software: cards, gradient, glow. No instruments and no reticle."
+
+[[confused]]
+name = "cyberpunk"
+ru = "Целый мир: ночной город, неон, дождь. HUD — только слой приборов."
+en = "A whole world: night city, neon, rain. A HUD is only the layer of instruments."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="hud">
+  <svg class="scene" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><radialGradient id="hud-fui-water" cx="0.42" cy="0.4" r="0.75"><stop offset="0" stop-color="#1f5a5c"/><stop offset="0.45" stop-color="#0c2f35"/><stop offset="1" stop-color="#030d12"/></radialGradient></defs>
+    <path fill="url(#hud-fui-water)" d="M0 0h320v220H0z"/>
+    <g class="snow"></g>
+    <path fill="#04151a" d="M0 186q40-18 84-8t76 4 70-8 90 6v40H0z"/>
+    <g class="jelly"><path d="M84 92q2-30 32-30t32 30q-5 5-10 0-6 6-11 0-5 6-11 0-6 6-11 0-6 6-11 0-5 5-10 0z"/><path d="M96 96q-6 18 2 34t-3 26M108 96q4 20-2 36t4 30M121 96q-4 20 3 34t-3 28M135 96q6 16-1 30t4 24"/></g>
+    <g class="anchor"><path d="M232 128v52M218 140h28M206 164q4 20 26 20t26-20M203 171l3-10 8 6M261 171l-3-10-8 6"/><circle cx="232" cy="122" r="6"/></g>
+    <g class="angler" transform="translate(-14 14)"><path d="M196 62q20-24 48-10l16-12-3 20 5 16-18-8q-24 12-42 0l12-2z"/><path d="M212 50q-6-20-22-14"/><circle class="lamp" cx="189" cy="37" r="4"/></g>
+    <g class="ink over n6"><circle cx="160" cy="106" r="56"/><circle cx="160" cy="106" r="46" stroke-dasharray="14 5"/></g>
+    <g class="ink over n7"><path d="M80 126l12-20 10 26 12-40 12 44 14-52 12 38 12-22 12 30 12-36 12 26 12-12 12 18"/></g>
+    <g class="ink over n8"><path d="M40 40H280M40 62H280M40 84H280M40 106H280M40 128H280M40 150H280M62 30V176M95 30V176M128 30V176M161 30V176M194 30V176M227 30V176M260 30V176"/></g>
+    <g class="ink over n9"><path d="M160 26l70 40v80l-70 40-70-40V66zM160 44l54 31v62l-54 31-54-31V75z"/></g>
+    <g class="ink aim"><g data-is="reticle"><circle r="19"/><path d="M-27 0h16M11 0h16M0-27v16M0 11v16"/><circle class="dot" r="1.8"/></g></g>
+    <path class="scan" d="M0 0h320v26H0z"/>
+  </svg>
+  <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d" data-is="bracket"></i>
+  <p class="depth" data-is="readout">[[Глубина|Depth]]<b></b></p>
+  <div class="ring" data-is="ring gauge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" class="track"/><circle cx="26" cy="26" r="22" pathLength="100" class="arc"/></svg><b></b></div>
+  <i class="scale n3" aria-hidden="true"></i>
+  <p class="course n4">[[Курс|Course]]<b></b></p>
+  <p class="state" role="status"></p>
+</div>
+<div class="keys"><button type="button" class="next">[[Следующая цель|Next target]]</button><span class="hidden" id="hud-fui-help">[[Стрелки двигают прицел|Arrow keys move the reticle]]</span></div>
+'''
+css = '''
+--glow: oklch(0.86 0.15 var(--hue));
+container-type: inline-size;
+.hud { position: relative; height: 212px; overflow: hidden; background: #030d12; color: var(--glow); font: 600 0.75rem/1.2 ui-monospace, Menlo, Consolas, monospace; cursor: crosshair; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.snow { fill: #9fd0c8; opacity: 0.5; }
+.jelly { fill: rgb(214 240 232 / 0.3); stroke: #cfeee4; stroke-width: 1.2; }
+.jelly path + path { fill: none; opacity: 0.6; }
+.anchor { fill: none; stroke: #56777a; stroke-width: 5; }
+.angler { fill: #1b4a50; stroke: #6fa3a4; stroke-width: 1.2; }
+.angler path + path { fill: none; }
+.lamp { fill: #f3ffe0; stroke: none; }
+.ink { fill: none; stroke: var(--glow); stroke-width: 1.5; filter: drop-shadow(0 0 3px var(--glow)); }
+.over { opacity: 0.8; }
+.aim { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.aim.held { transition: none; }
+.aim.locked circle { stroke-width: 3; }
+.dot { fill: var(--glow); }
+.scan { fill: var(--glow); opacity: 0; }
+.corner { position: absolute; width: 18px; height: 18px; border: 0 solid var(--glow); }
+.a { left: 8px; top: 8px; border-width: 2px 0 0 2px; }
+.b { right: 8px; top: 8px; border-width: 2px 2px 0 0; }
+.c { left: 8px; bottom: 8px; border-width: 0 0 2px 2px; }
+.d { right: 8px; bottom: 8px; border-width: 0 2px 2px 0; }
+p { position: absolute; padding: 1px 4px; background: rgb(3 13 18 / 0.72); }
+p b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.depth { left: 14px; top: 14px; }
+.course { right: 14px; top: 14px; text-align: right; }
+.scale { position: absolute; right: 14px; top: 64px; bottom: 48px; width: 12px; background: repeating-linear-gradient(var(--glow) 0 1.5px, transparent 1.5px 9px); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 60%, 0 60%); }
+.ring { position: absolute; left: 14px; bottom: 14px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: rgb(3 13 18 / 0.72); }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: var(--glow); stroke-width: 4; }
+.ring .track { opacity: 0.25; }
+.state { left: 76px; bottom: 14px; max-width: calc(100% - 112px); }
+.off { display: none; }
+.keys { margin-top: 8px; text-align: center; }
+.next { min-height: 40px; padding: 0 20px; border: 1px solid var(--glow); background: #06181e; color: var(--glow); font: 600 0.875rem ui-monospace, Menlo, Consolas, monospace; }
+@container (min-width: 460px) { .hud { height: 340px; } p { font-size: 0.875rem; } p b { font-size: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .aim { transition: none; } }
+'''
+js = '''
+const hud = demo.querySelector(".hud"), scene = demo.querySelector(".scene"), aim = demo.querySelector(".aim"), next = demo.querySelector(".next"), state = demo.querySelector(".state");
+const TARGETS = [[116, 88, "Медуза, 4 м", "Jellyfish, 4 m"], [212, 74, "Удильщик, 9 м", "Anglerfish, 9 m"], [232, 156, "Якорь, 12 м", "Anchor, 12 m"]];
+let at = [116, 88], goal = 0, gauges = 4;
+let snow = "";
+for (let i = 0; i < 46; i++) snow += '<circle cx="' + (i * 73) % 320 + '" cy="' + (i * 47) % 200 + '" r="' + (0.5 + (i % 4) * 0.35) + '"/>';
+demo.querySelector(".snow").innerHTML = snow;
+function show() {
+  aim.setAttribute("style", "transform: translate(" + at[0] + "px, " + at[1] + "px)");
+  const far = TARGETS.map(([x, y]) => Math.hypot(x - at[0], y - at[1])), near = Math.min(...far), hit = near < 26;
+  const signal = Math.round(Math.max(5, 100 - near * 1.1));
+  aim.classList.toggle("locked", hit);
+  demo.querySelector(".arc").setAttribute("stroke-dasharray", signal + " 100");
+  demo.querySelector(".ring b").textContent = signal;
+  kit.say(demo.querySelector(".depth b"), Math.round(320 + at[1] / 5) + " м", Math.round(320 + at[1] / 5) + " m");
+  demo.querySelector(".course b").textContent = Math.round(180 + at[0] / 4) + "°";
+  if (gauges > 5) kit.say(state, "Обзор закрыт", "View blocked");
+  else if (hit) kit.say(state, ...TARGETS[far.indexOf(near)].slice(2));
+  else kit.say(state, "Поиск цели", "Searching");
+}
+const move = (x, y) => { at = [Math.max(20, Math.min(300, x)), Math.max(20, Math.min(200, y))]; show(); };
+hud.addEventListener("pointermove", (event) => {
+  const spot = new DOMPoint(event.clientX, event.clientY).matrixTransform(scene.getScreenCTM().inverse());
+  aim.classList.add("held");
+  move(spot.x, spot.y);
+});
+next.setAttribute("aria-describedby", "hud-fui-help");
+next.addEventListener("keydown", (event) => {
+  const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  move(at[0] + step[0], at[1] + step[1]);
+});
+next.addEventListener("click", () => {
+  goal = (goal + 1) % TARGETS.length;
+  aim.classList.remove("held");
+  if (!kit.calm.matches) demo.querySelector(".scan").animate({ transform: ["translateY(-26px)", "translateY(220px)"], opacity: [0.35, 0.35] }, 700);
+  move(TARGETS[goal][0], TARGETS[goal][1]);
+});
+return (knobs) => {
+  gauges = knobs.gauges;
+  demo.style.setProperty("--hue", knobs.hue);
+  for (let n = 3; n <= 9; n++) demo.querySelector(".n" + n)?.classList.toggle("off", n > gauges);
+  show();
+};
+'''

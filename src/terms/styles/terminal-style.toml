@@ -6,6 +6,7 @@ sources = [
   "https://en.wikipedia.org/wiki/Text-based_user_interface",
   "https://en.wikipedia.org/wiki/Box-drawing_characters",
   "https://terminalcss.xyz/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
 ]
 
 [what]
@@ -32,6 +33,7 @@ name = "cursor"
 side = "below"
 ru = "Прямоугольник там, где появится следующий символ. Мигает, когда поле активно."
 en = "A block where the next character will appear. It blinks while the field is active."
+pro = { ru = "Мигание дольше 5 секунд рядом с другим содержимым должно останавливаться.", en = "Blinking that runs over 5 seconds beside other content needs a way to stop." }
 
 [[options]]
 name = "monospace"
@@ -64,9 +66,29 @@ ru = "Цвет текста"
 en = "Text color"
 choices = ["green", "amber", "white"]
 
+[tip]
+ru = "Эффект печатающегося текста делайте коротким и пропускаемым: не заставляйте ждать ради красоты."
+en = "Keep the typing effect short and skippable: don’t make people wait for decoration."
+
+[[practice]]
+ru = "Выберите одну ширину знака и стройте все отступы в `ch` и строках."
+en = "Pick one character width and build all spacing in `ch` and lines."
+
+[[practice]]
+ru = "Дайте к каждой команде кнопку: не все захотят печатать."
+en = "Give every command a button: not everyone wants to type."
+
+[[practice]]
+ru = "Покажите командой что-то настоящее: проекты, цены, расписание. Фальшивая загрузка быстро надоедает."
+en = "Let a command show something real: projects, prices, a timetable. Fake loading gets old fast."
+
 [prompt]
 ru = "Оформи личный сайт в terminal style: моноширинный шрифт, почти чёрный фон, цвет текста {color}, рамки из box drawing, поле ввода с prompt и мигающим cursor. Команды help, about, clear, и для каждой ещё кнопка. Мигание выключай при prefers-reduced-motion."
 en = "Style a personal site as a terminal: monospace font, near-black background, {color} text, box drawing frames, an input with a prompt and a blinking cursor. Commands help, about and clear, each with a button too. Stop the blinking for prefers-reduced-motion."
+
+[image]
+ru = "Экран старого монитора крупным планом: зелёные моноширинные знаки на почти чёрном фоне, рамка из символов, мигающий прямоугольный курсор, слабое свечение вокруг букв и едва заметные строки развёртки, выпуклое стекло с одним отражением окна."
+en = "A close-up of an old monitor: green monospaced characters on near black, a frame drawn with characters, a block cursor, a faint glow around the letters and barely visible scan lines, curved glass with a single window reflection."
 
 [[confused]]
 name = "terminal emulator"
@@ -77,6 +99,11 @@ en = "A real program for running commands: Terminal, iTerm2. This is only the lo
 name = "dark tech"
 ru = "Тоже тёмный, но с обычным шрифтом, карточками и свечением."
 en = "Also dark, but with a regular font, cards and a glow."
+
+[[confused]]
+name = "ASCII art"
+ru = "Картинка из символов. Terminal style — целый интерфейс."
+en = "A picture made of characters. Terminal style is a whole interface."
 
 [demo]
 plate = "plain"

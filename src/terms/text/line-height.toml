@@ -5,6 +5,7 @@ aliases = ["line-height", "leading", "line spacing"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height",
   "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+  "https://practicaltypography.com/line-length.html",
 ]
 
 [what]
@@ -68,6 +69,10 @@ unit = "px"
 value = 18
 min = 14
 max = 22
+
+[tip]
+ru = "Вместе с высотой строки ограничьте длину: 45–90 знаков, например `max-width: 65ch`."
+en = "Limit line length along with line height: 45–90 characters, for example `max-width: 65ch`."
 
 [prompt]
 ru = "Основному тексту поставь font-size {size} px и line-height {height}, числом без единиц. Заголовкам — line-height 1.1."

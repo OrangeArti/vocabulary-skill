@@ -1,0 +1,174 @@
+term = "Sprite sheet"
+level = "advanced"
+kind = "standard"
+aliases = ["CSS sprite", "frame animation", "sprite animation"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Implementing_image_sprites",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps",
+]
+
+[what]
+ru = "Много маленьких картинок или кадров анимации в одном файле. Окошко показывает по одной клетке за раз."
+en = "Many small pictures or animation frames in one file. A little window shows one cell at a time."
+
+[search]
+ru = ["спрайт", "покадровая анимация", "все кадры в одной картинке", "анимация персонажа в игре"]
+en = ["frame by frame animation", "all frames in one image", "game character animation"]
+
+[[parts]]
+name = "window"
+side = "above"
+ru = "Окошко размером ровно в один кадр. Остальное спрятано."
+en = "A window exactly one frame in size. The rest is hidden."
+
+[[parts]]
+name = "sheet"
+side = "below"
+ru = "Лист: все кадры подряд, одинаковой ширины."
+en = "All the frames in a row, each of the same width."
+
+[[parts]]
+name = "frame"
+side = "below"
+ru = "Кадр, который сейчас виден в окошке."
+en = "The frame the window shows right now."
+
+[[options]]
+name = "steps(n)"
+ru = "Лист прыгает на целый кадр, `n` раз за круг. Число равно числу кадров."
+en = "The sheet jumps by a whole frame, `n` times a loop. The number equals the number of frames."
+
+[[options]]
+name = "linear"
+ru = "Лист едет плавно, и в окошке видны половинки двух кадров. Для спрайта это ошибка."
+en = "The sheet slides and the window shows halves of two frames. For a sprite this is a mistake."
+
+[[options]]
+name = "background-position"
+ru = "Сдвигает лист внутри окошка: `0 0`, `-64px 0`, `-128px 0`."
+en = "Moves the sheet inside the window: `0 0`, `-64px 0`, `-128px 0`."
+
+[[options]]
+name = "icon sprite"
+ru = "Раньше в один лист складывали иконки сайта. Сейчас проще отдельные SVG."
+en = "Site icons used to be packed into one sheet. Separate SVG files are simpler today."
+
+[[knobs]]
+id = "frames"
+ru = "Кадров"
+en = "Frames"
+value = 8
+min = 2
+max = 12
+
+[[knobs]]
+id = "duration"
+ru = "Один круг"
+en = "One loop"
+unit = "ms"
+value = 800
+min = 200
+max = 2000
+step = 100
+
+[tip]
+ru = "В `steps()` пишите ровно столько шагов, сколько кадров, и делайте все кадры одной ширины. Иначе картинка задрожит."
+en = "Give `steps()` exactly as many steps as there are frames and keep every frame the same width, or the picture will jitter."
+
+[[practice]]
+ru = "Нарисуйте кадры на одинаковых клетках, фигуру держите на одном месте."
+en = "Draw the frames on equal cells and keep the figure in the same spot."
+
+[[practice]]
+ru = "Сделайте так, чтобы последний кадр переходил в первый."
+en = "Make the last frame flow into the first."
+
+[[practice]]
+ru = "Сложите кадры в один ряд без зазоров и сохраните с прозрачным фоном."
+en = "Put the frames in one row without gaps and save with a transparent background."
+
+[[practice]]
+ru = "Двигайте лист через `steps()`, а при `prefers-reduced-motion` показывайте один кадр."
+en = "Move the sheet with `steps()` and show a single frame under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай покадровую анимацию из sprite sheet: кадры в один ряд, всего их {frames}, окошко размером в кадр, сдвиг через CSS steps({frames}), круг {duration} ms. Играет, пока на картинку наведён курсор или она в фокусе. При prefers-reduced-motion показывай первый кадр."
+en = "Build a frame animation from a sprite sheet: {frames} frames in one row, a window one frame in size, moved with CSS steps({frames}), one loop in {duration} ms. Play while the picture is hovered or focused. Under prefers-reduced-motion show the first frame."
+
+[image]
+ru = "Лист спрайтов: белая чайка в полёте, вид сбоку, один взмах крыльев по кадрам в один горизонтальный ряд, число кадров: {frames}, равные квадратные клетки, фигура одного размера и на одной высоте, плоские цвета, чёткий тёмный контур, ровный голубой фон."
+en = "A sprite sheet: a white seagull in flight, side view, {frames} frames of one wing beat in a single horizontal row, equal square cells, the same size and height in every cell, flat colors, a crisp dark outline, an even light blue background."
+
+[[confused]]
+name = "keyframes"
+ru = "Браузер сам дорисовывает движение между точками. В спрайте каждый кадр нарисован."
+en = "The browser fills in the motion between points itself. In a sprite every frame is drawn."
+
+[[confused]]
+name = "GIF"
+ru = "Файл, который играет сам. Спрайтом управляет страница: скорость, пауза, нужный кадр."
+en = "A file that plays by itself. The page controls a sprite: speed, pause, the frame you need."
+
+[demo]
+html = '''
+<div class="view" data-is="window"><svg class="strip" aria-hidden="true"></svg></div>
+<div class="acts">
+  <button type="button" class="btn ghost go">[[Полетели|Fly]]</button>
+  <button type="button" class="mode" aria-pressed="true">steps()</button>
+</div>
+<div class="film" data-is="sheet"><svg class="strip" aria-hidden="true"></svg><span class="mark" data-is="frame"></span></div>
+'''
+css = '''
+.view { overflow: hidden; width: 128px; aspect-ratio: 1; margin: 0 auto; border: 4px solid #fff; border-radius: 12px; background: #8fd0ea; }
+.strip { display: block; }
+.view .strip { height: 100%; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 320px; margin: 12px auto; }
+.acts button { min-height: 40px; }
+.mode { border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font: 600 0.9375rem ui-monospace, Menlo, Consolas, monospace; }
+.mode[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.film { position: relative; margin: 0 auto; background: #8fd0ea; }
+.film .strip { width: 100%; }
+.mark { position: absolute; top: -3px; bottom: -3px; left: 0; border: 3px solid var(--point); outline: 1px solid var(--ink); }
+'''
+js = '''
+const view = demo.querySelector(".view .strip"), film = demo.querySelector(".film .strip"), mark = demo.querySelector(".mark"), go = demo.querySelector(".go"), mode = demo.querySelector(".mode");
+let set = { frames: 8, duration: 800 }, stepped = true, playing = false, start = 0;
+function gull(index) {
+  const beat = Math.cos(index / set.frames * Math.PI * 2), rise = beat * 30, lift = 50 - beat * 5, tip = lift - rise, x = index * 100;
+  return '<g transform="translate(' + x + ' 0)" stroke="#16203a" stroke-width="2.500" stroke-linejoin="round">' +
+    '<path fill="#b9c5e6" d="M52 ' + (lift - 2) + "Q64 " + (lift - rise * 0.9 - 6) + " 82 " + (tip - 4) + "Q74 " + (lift - rise * 0.3) + " 60 " + (lift + 4) + 'z"/>' +
+    '<path fill="#fff" d="M14 ' + (lift + 4) + "Q34 " + (lift - 8) + " 62 " + (lift - 7) + "Q70 " + (lift - 14) + " 80 " + (lift - 8) + "Q84 " + (lift - 3) + " 76 " + (lift + 2) + "Q58 " + (lift + 16) + " 34 " + (lift + 10) + 'z"/>' +
+    '<path fill="#f2a33a" d="M82 ' + (lift - 7) + "l12 5-13 2z" + '"/><circle cx="76" cy="' + (lift - 6) + '" r="1.800" fill="#16203a"/>' +
+    '<path fill="#fff" d="M56 ' + lift + "Q46 " + (lift - rise * 0.9) + " 20 " + (tip - 6) + "Q22 " + (lift - rise * 0.4) + " 36 " + (lift + 5) + 'z"/>' +
+    '<path fill="#16203a" stroke="none" d="M20 ' + (tip - 6) + "Q30 " + (lift - rise * 1 - 2) + " 34 " + (lift - rise * 0.8 - 1) + "Q28 " + (lift - rise * 0.6) + " 25 " + (lift - rise * 0.62) + 'z"/></g>';
+}
+function show(at) {
+  const shift = stepped ? Math.floor(at) : at;
+  view.style.transform = "translateX(" + -shift / set.frames * 100 + "%)";
+  mark.style.left = shift / set.frames * 100 + "%";
+}
+function tick(now) {
+  if (!playing) return;
+  if (!demo.isConnected) { playing = false; return; }
+  show((now - start) / set.duration % 1 * set.frames * (stepped ? 1 : (set.frames - 1) / set.frames));
+  requestAnimationFrame(tick);
+}
+let still = 0;
+go.addEventListener("click", () => {
+  if (kit.calm.matches) { still = (still + 1) % set.frames; return show(still); }
+  playing = !playing;
+  kit.say(go, ...(playing ? ["Стоп", "Stop"] : ["Полетели", "Fly"]));
+  if (playing) { start = performance.now(); requestAnimationFrame(tick); }
+});
+mode.addEventListener("click", () => { stepped = !stepped; mode.ariaPressed = stepped; mode.textContent = stepped ? "steps()" : "linear"; if (!playing) show(stepped ? 0 : 1.5); });
+return (knobs) => {
+  set = knobs;
+  let art = "";
+  for (let index = 0; index < set.frames; index++) art += gull(index);
+  for (const strip of [view, film]) { strip.setAttribute("viewBox", "0 0 " + set.frames * 100 + " 100"); strip.innerHTML = art; }
+  view.style.width = set.frames * 100 + "%";
+  film.parentElement.style.maxWidth = set.frames * 72 + "px";
+  mark.style.width = 100 / set.frames + "%";
+  show(0);
+};
+'''

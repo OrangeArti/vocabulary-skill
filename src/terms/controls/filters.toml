@@ -1,0 +1,179 @@
+term = "Filters"
+level = "base"
+kind = "heuristic"
+aliases = ["facets", "faceted search", "refine results"]
+sources = [
+  "https://www.nngroup.com/articles/filters-vs-facets/",
+  "https://www.nngroup.com/articles/applying-filters/",
+]
+
+[what]
+ru = "Кнопки и галочки, которые сужают список по признакам: цвет, форма, цена. Остаётся только подходящее."
+en = "Buttons and checkboxes that narrow a list by its properties: color, shape, price. Only what fits stays."
+
+[search]
+ru = ["отобрать товары по цвету", "сузить список", "фильтр в каталоге", "показать только подходящие", "сбросить фильтры"]
+en = ["narrow down a list", "show only blue ones", "refine search results", "reset all filters"]
+
+[[parts]]
+name = "facet"
+side = "above"
+ru = "Группа значений одного признака, например цвета."
+en = "A group of values for one property, such as color."
+pro = { ru = "Внутри группы значения складываются: синие или зелёные. Между группами сужают: зелёные и высокие.", en = "Inside a group values add up: blue or green. Between groups they narrow: green and tall." }
+
+[[parts]]
+name = "count"
+side = "below"
+ru = "Сколько осталось. По числу видно, что фильтр сработал."
+en = "How many are left. The number shows that the filter worked."
+
+[[parts]]
+name = "clear all"
+side = "below"
+ru = "Снимает все фильтры разом."
+en = "Removes every filter in one press."
+
+[[options]]
+name = "instant"
+ru = "Список меняется с каждым нажатием. Удобно, если ответ приходит быстрее секунды."
+en = "The list changes with every press. Works well when results arrive in under a second."
+
+[[options]]
+name = "Apply"
+ru = "Сначала выбирают всё, потом жмут одну кнопку. Лучше для телефона и медленной сети."
+en = "Choose everything first, then press one button. Better on phones and slow networks."
+
+[[options]]
+name = "facets"
+ru = "Набор фильтров, который описывает предмет со всех сторон: марка, размер, цвет, цена."
+en = "A set of filters that describes an item from every side: brand, size, color, price."
+
+[[options]]
+name = "active filters"
+ru = "Выбранное на виду. Каждый фильтр снимается отдельно."
+en = "What is chosen stays in sight. Each filter can be removed on its own."
+
+[[options]]
+name = "zero results"
+ru = "Когда ничего не подошло, скажите об этом и предложите снять фильтр."
+en = "When nothing fits, say so and offer to remove a filter."
+
+[[knobs]]
+id = "update"
+ru = "Когда обновлять"
+en = "When to update"
+choices = ["instant", "Apply"]
+
+[tip]
+ru = "На телефоне соберите выбор под одну кнопку «Показать 5». Сразу обновляйте, только если ответ приходит быстрее секунды."
+en = "On a phone, gather the choices under one “Show 5” button. Update instantly only if results arrive in under a second."
+
+[[practice]]
+ru = "Возьмите признаки, по которым люди правда выбирают, и поставьте самые нужные первыми."
+en = "Pick the properties people really choose by, and put the most useful first."
+
+[[practice]]
+ru = "Покажите, сколько предметов осталось, и обновляйте это число сразу."
+en = "Show how many items are left and update that number at once."
+
+[[practice]]
+ru = "Держите выбранное на виду, с крестиком у каждого и кнопкой «Сбросить»."
+en = "Keep the choices in sight, each one removable, with a Clear button for all."
+
+[[practice]]
+ru = "Храните фильтры в адресе страницы: ссылкой можно поделиться, а «Назад» их не потеряет."
+en = "Keep filters in the URL: the link can be shared and the Back button does not lose them."
+
+[[practice]]
+ru = "Продумайте пустой результат: скажите, какой фильтр снять."
+en = "Plan the empty result: say which filter to remove."
+
+[prompt]
+ru = "Добавь filters в каталог ваз: группы «Цвет» и «Форма», обновление: {update}. Внутри группы можно выбрать несколько значений, между группами условия складываются. Покажи число найденных, активные фильтры и «Сбросить». На телефоне открывай в bottom sheet с кнопкой «Показать N». Фильтры храни в URL. Для пустого результата сделай empty state."
+en = "Add filters to the vase catalog: Color and Shape groups, update: {update}. Several values can be chosen inside a group, and the groups combine. Show the number found, the active filters and Clear all. On a phone open them in a bottom sheet with a “Show N” button. Keep filters in the URL. Add an empty state for zero results."
+
+[[confused]]
+name = "search field"
+ru = "Ищет по словам, которые человек напечатал. Filters дают выбрать из готового."
+en = "Looks for words the person typed. Filters let you pick from ready values."
+
+[[confused]]
+name = "sorting"
+ru = "Меняет порядок, но ничего не прячет."
+en = "Changes the order and hides nothing."
+
+[[confused]]
+name = "tabs"
+ru = "Переключают разделы, открыт всегда один. Фильтры сочетаются."
+en = "Switch between sections, one at a time. Filters combine."
+
+[demo]
+html = '''
+<div class="picks" role="group" aria-label="Color" data-is="facet">
+  <button type="button" value="blue" aria-pressed="true"><i style="background: #2b57c4"></i>[[Синие|Blue]]</button>
+  <button type="button" value="green" aria-pressed="false"><i style="background: #1f7a55"></i>[[Зелёные|Green]]</button>
+  <button type="button" value="ochre" aria-pressed="false"><i style="background: #c98412"></i>[[Охра|Ochre]]</button>
+</div>
+<div class="picks" role="group" aria-label="Shape">
+  <button type="button" value="round" aria-pressed="false">[[Круглые|Round]]</button>
+  <button type="button" value="tall" aria-pressed="false">[[Высокие|Tall]]</button>
+  <button type="button" value="low" aria-pressed="false">[[Низкие|Low]]</button>
+</div>
+<div class="shop"><div class="vases"></div><p class="none" hidden>[[Таких ваз нет. Снимите один фильтр.|No vases like that. Remove a filter.]]</p></div>
+<button type="button" class="btn apply" hidden></button>
+<div class="sum4"><span role="status" data-is="count"></span><button type="button" class="clear" data-is="clear all">[[Сбросить|Clear all]]</button></div>
+'''
+css = '''
+.picks { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; margin-bottom: 6px; }
+.picks button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 4px; border: 2px solid transparent; border-radius: 99px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.picks [aria-pressed="true"] { border-color: var(--point); background: var(--ink); color: #fff; }
+.picks i { flex: none; width: 12px; height: 12px; border: 1px solid #fff; border-radius: 50%; }
+.shop { display: grid; align-items: center; min-height: 116px; margin-top: 8px; padding: 8px; border-radius: 12px; background: #f4efe6; color: var(--ink); }
+.vases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.vases:empty { display: none; }
+.vases svg { display: block; width: 100%; height: 48px; }
+.vases.few { grid-template-columns: repeat(auto-fit, minmax(34px, 1fr)); }
+.vases.few svg { height: 88px; }
+.none { padding: 0 12px; font-weight: 600; text-align: center; }
+.sum4 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-weight: 600; }
+.clear { min-height: 36px; padding: 0 12px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-weight: 600; }
+.clear[aria-disabled="true"] { border-color: transparent; }
+.apply { width: 100%; min-height: 40px; margin-top: 8px; border-color: var(--point); background: var(--point); color: var(--ink); }
+'''
+js = '''
+const PATHS = {
+  round: "M16 6h8v7q12 4 12 17 0 14-16 14T4 30Q4 17 16 13z",
+  tall: "M15 2h10l-2 10q6 6 6 16 0 9-4 16H15q-4-7-4-16 0-10 6-16z",
+  low: "M3 25h34q0 19-17 19T3 25z",
+};
+const COLORS = { blue: "#2b57c4", green: "#1f7a55", ochre: "#c98412" };
+const VASES = ["blue round", "ochre tall", "green low", "blue tall", "green round", "ochre round", "green tall", "blue low", "ochre tall", "blue tall", "green round", "ochre round"].map((vase) => vase.split(" "));
+const picks = [...demo.querySelectorAll(".picks button")], list = demo.querySelector(".vases"), none = demo.querySelector(".none");
+const apply = demo.querySelector(".apply"), count = demo.querySelector(".sum4 span"), clear = demo.querySelector(".clear");
+let mode = "instant";
+const picture = ([color, shape]) => '<svg viewBox="0 0 40 46" aria-hidden="true"><path fill="' + COLORS[color] + '" d="' + PATHS[shape] + '"/><path d="M' + (shape === "low" ? "7 31h26" : "11 27h18") + '" stroke="#fff" stroke-width="2.500" stroke-dasharray="3 2.500"/></svg>';
+function found() {
+  const on = picks.filter((pick) => pick.ariaPressed === "true").map((pick) => pick.value);
+  const colors = on.filter((value) => value in COLORS), shapes = on.filter((value) => value in PATHS);
+  return VASES.filter(([color, shape]) => (!colors.length || colors.includes(color)) && (!shapes.length || shapes.includes(shape)));
+}
+function show() {
+  const vases = found();
+  list.innerHTML = vases.map(picture).join("");
+  list.classList.toggle("few", vases.length < 7);
+  none.hidden = vases.length > 0;
+  kit.say(count, "Найдено: " + vases.length, "Found: " + vases.length);
+}
+function changed() {
+  const amount = found().length;
+  clear.ariaDisabled = picks.every((pick) => pick.ariaPressed === "false");
+  kit.say(apply, "Показать " + amount, "Show " + amount);
+  if (mode === "instant") show();
+}
+for (const pick of picks) pick.addEventListener("click", () => { pick.ariaPressed = pick.ariaPressed !== "true"; changed(); });
+apply.addEventListener("click", show);
+clear.addEventListener("click", () => { for (const pick of picks) pick.ariaPressed = false; changed(); show(); });
+show();
+return ({ update }) => { mode = update; apply.hidden = mode === "instant"; changed(); };
+'''

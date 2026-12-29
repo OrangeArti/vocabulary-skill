@@ -1,0 +1,162 @@
+term = "Shake"
+level = "base"
+kind = "heuristic"
+aliases = ["error shake", "wiggle"]
+sources = [
+  "https://css-tricks.com/snippets/css/shake-css-keyframe-animation/",
+  "https://github.com/animate-css/animate.css/blob/main/source/attention_seekers/shakeX.css",
+  "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Поле коротко вздрагивает из стороны в сторону, когда ввод не подошёл. Будто качает головой: «нет»."
+en = "The field gives a short side-to-side jolt when the input is rejected, as if shaking its head."
+
+[search]
+ru = ["поле трясётся при ошибке", "дрожит при неверном пароле", "форма вздрагивает", "тряска при ошибке"]
+en = ["field shakes on wrong password", "form jiggles on error", "input wobbles when invalid"]
+
+[[parts]]
+name = "field"
+side = "above"
+ru = "Вздрагивает только то поле, где ошибка, а не вся форма."
+en = "Only the field with the error shakes, not the whole form."
+
+[[parts]]
+name = "error text"
+side = "below"
+ru = "Объясняет словами, что не так. Остаётся на экране, когда тряска закончилась."
+en = "Says in words what is wrong. It stays after the shake is over."
+pro = { ru = "Текст обязателен: WCAG требует описать ошибку словами. Тряска только привлекает взгляд.", en = "The text is a must: WCAG requires the error to be described in words. The shake only draws the eye." }
+
+[[options]]
+name = "4 px"
+ru = "Мягкая тряска, такой сдвиг в готовом рецепте CSS-Tricks."
+en = "A gentle shake; the CSS-Tricks recipe uses this offset."
+
+[[options]]
+name = "10 px"
+ru = "Заметная, такой сдвиг в библиотеке Animate.css."
+en = "A strong one; the Animate.css library uses this offset."
+
+[[options]]
+name = "decay"
+ru = "Каждый следующий рывок слабее, и поле успокаивается само."
+en = "Each jolt is weaker than the last, so the field settles by itself."
+
+[[options]]
+name = "axis X"
+ru = "По горизонтали. Вертикальная тряска больше похожа на прыжок."
+en = "Horizontal. A vertical shake looks more like a hop."
+
+[[knobs]]
+id = "distance"
+ru = "Размах"
+en = "Distance"
+unit = "px"
+value = 6
+min = 0
+max = 16
+good = [4, 10]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 400
+min = 100
+max = 1500
+step = 50
+
+[tip]
+ru = "Размах 4–10 px, затухание и один раз. Трясите после отправки, а не на каждой букве, и рядом пишите, что исправить."
+en = "Use 4–10 px, fading out, once. Shake after submit, not on every keystroke, and say in words what to fix."
+
+[[practice]]
+ru = "Проверяйте ввод после отправки формы, а не пока человек печатает."
+en = "Check the input after the form is sent, not while the person is typing."
+
+[[practice]]
+ru = "Сдвиньте поле на 4–10 px в стороны, с каждым рывком слабее. Часто хватает 300–500 ms."
+en = "Move the field 4–10 px to each side, weaker with every jolt. Often 300–500 ms is enough."
+
+[[practice]]
+ru = "Напишите под полем, что не так и как исправить. Свяжите текст с полем через `aria-describedby` и поставьте `aria-invalid`."
+en = "Say under the field what is wrong and how to fix it. Link the text with `aria-describedby` and set `aria-invalid`."
+
+[[practice]]
+ru = "При повторной ошибке отмените прошлую анимацию и начните заново, иначе второй раз ничего не дёрнется."
+en = "On a repeated error cancel the previous animation and start again, or nothing will move the second time."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте цвет рамки и текст, без тряски."
+en = "Under `prefers-reduced-motion` keep the border color and the text, without the shake."
+
+[prompt]
+ru = "При неверном промокоде добавь полю shake: сдвиг по горизонтали на {distance} px с затуханием, {duration} ms, один раз после отправки. Под полем покажи текст ошибки, поставь aria-invalid. При prefers-reduced-motion без тряски, только рамка и текст."
+en = "When the promo code is wrong, shake the field: {distance} px horizontally with decay, {duration} ms, once after submit. Show the error text below and set aria-invalid. Under prefers-reduced-motion skip the shake and keep the border and text."
+
+[[confused]]
+name = "error state"
+ru = "Весь вид поля с ошибкой: рамка, значок, текст. Shake только обращает на него внимание."
+en = "The whole look of a field with an error: border, icon, text. The shake only draws attention to it."
+
+[[confused]]
+name = "bounce"
+ru = "Прыжок с отскоком, обычно радостный или зовущий. Shake означает отказ."
+en = "A springy hop, usually cheerful or inviting. A shake means no."
+
+[demo]
+html = '''
+<div class="panel">
+  <label for="shake-code"><b>[[Промокод|Promo code]]</b></label>
+  <div class="line-up">
+    <span class="box" data-is="field"><input id="shake-code" class="field" value="SAIL" autocomplete="off" spellcheck="false" aria-invalid="true" aria-describedby="shake-error"></span>
+    <button type="button" class="btn">[[Применить|Apply]]</button>
+  </div>
+  <p id="shake-error" class="error" data-is="error text" role="status">[[Нет такого кода. Есть SALE|No such code. Try SALE]]</p>
+</div>
+'''
+css = '''
+.panel { max-width: 340px; margin: 0 auto; }
+.line-up { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.box { flex: 1 1 110px; min-width: 0; }
+.field { min-height: 40px; }
+.btn { flex: 1 0 auto; min-height: 40px; }
+.field[aria-invalid="true"] { border: 2px solid var(--design); }
+.field[aria-invalid="false"] { border: 2px solid var(--backend); }
+.error { width: fit-content; color: var(--design); font-weight: 600; }
+.error.fine { color: var(--backend); }
+'''
+js = '''
+const input = demo.querySelector("input");
+const box = demo.querySelector(".box");
+const text = demo.querySelector(".error");
+let set;
+const stop = () => { for (const running of box.getAnimations()) running.cancel(); };
+const shake = () => {
+  stop();
+  if (kit.calm.matches) return;
+  const steps = [0, -1, 1, -0.8, 0.6, -0.4, 0.2, 0];
+  box.animate({ translate: steps.map((step) => step * set.distance + "px 0") }, { duration: set.duration, easing: "ease-out" });
+};
+const apply = () => {
+  const fine = input.value.trim().toUpperCase() === "SALE";
+  input.setAttribute("aria-invalid", !fine);
+  text.classList.toggle("fine", fine);
+  stop();
+  if (fine) return kit.say(text, "Скидка 10% применена", "10% off applied");
+  kit.say(text, "Нет такого кода. Есть SALE", "No such code. Try SALE");
+  shake();
+};
+demo.querySelector("button").addEventListener("click", apply);
+input.addEventListener("keydown", (event) => event.key === "Enter" && apply());
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  if (!first) shake();
+};
+'''

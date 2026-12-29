@@ -57,6 +57,10 @@ name = "how many"
 ru = "Только несколько самых важных файлов. Если торопить всё, не ускорится ничего."
 en = "Only a few of the most important files. If everything is urgent, nothing gets faster."
 
+[tip]
+ru = "После добавления загляните в консоль: Chrome предупреждает, если файл не пригодился примерно за 3 s после загрузки страницы. Такой preload уберите."
+en = "Check the console afterwards: Chrome warns if the file goes unused about 3 s after page load. Remove that preload."
+
 [prompt]
 ru = "Основной шрифт загружается поздно, потому что браузер находит его только в CSS. Добавь в head link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin только для этого файла и сравни waterfall до и после."
 en = "The main font loads late because the browser only finds it in the CSS. Add link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin to the head for this file only, and compare the waterfall before and after."

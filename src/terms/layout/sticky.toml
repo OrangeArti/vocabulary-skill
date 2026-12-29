@@ -2,7 +2,11 @@ term = "Sticky"
 level = "base"
 kind = "standard"
 aliases = ["position: sticky", "sticky position"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+  "https://www.nngroup.com/articles/sticky-headers/",
+  "https://vercel.com/design/guidelines",
+]
 
 [what]
 ru = "Элемент едет вместе со страницей, а дойдя до края экрана, прилипает и остаётся на виду."
@@ -58,6 +62,26 @@ unit = "px"
 value = 0
 min = 0
 max = 32
+
+[tip]
+ru = "Делайте прилипшую панель невысокой, без лишней анимации. Заголовкам с якорями добавьте `scroll-margin-top`."
+en = "Keep a stuck bar slim and barely animated. Give anchored headings `scroll-margin-top` so it does not cover them."
+
+[[practice]]
+ru = "Проверьте, что задан отступ: `top` или `bottom`."
+en = "Check that an offset is set: `top` or `bottom`."
+
+[[practice]]
+ru = "Найдите у родителей `overflow: hidden` или `auto`."
+en = "Look for `overflow: hidden` or `auto` on the parents."
+
+[[practice]]
+ru = "Убедитесь, что родитель выше самого элемента, иначе ехать некуда."
+en = "Make sure the parent is taller than the element, or it has nowhere to stick."
+
+[[practice]]
+ru = "Добавьте непрозрачный фон и `z-index`."
+en = "Add a solid background and a `z-index`."
 
 [prompt]
 ru = "Сделай заголовок прилипающим: position: sticky, top: {top} px, непрозрачный фон и z-index выше содержимого. Проверь, что ни у одного родителя нет лишнего overflow: hidden."

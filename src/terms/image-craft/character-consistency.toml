@@ -1,0 +1,176 @@
+term = "Character consistency"
+level = "advanced"
+kind = "heuristic"
+aliases = ["identity preservation", "consistent character"]
+sources = [
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+  "https://developers.openai.com/api/docs/guides/image-generation",
+  "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+  "https://docs.bfl.ai/guides/prompting_guide_flux2.md",
+]
+
+[what]
+ru = "Один и тот же герой на разных картинках: то же лицо, одежда и пропорции, меняется только сцена."
+en = "The same character across different pictures: same face, clothes and proportions, only the scene changes."
+
+[search]
+ru = ["один и тот же персонаж на всех картинках", "герой меняется от картинки к картинке", "маскот для серии иллюстраций", "сохранить лицо в генерации"]
+en = ["same character in every image", "mascot looks different each time", "keep the face the same"]
+
+[[parts]]
+name = "reference"
+side = "above"
+ru = "Образец героя. К нему возвращаются для каждой новой сцены."
+en = "The character sample. You go back to it for every new scene."
+pro = { ru = "Каждую сцену делайте от образца, а не от прошлой картинки: в копиях копий ошибки копятся.", en = "Make every scene from the reference, not from the last picture: errors pile up in copies of copies." }
+
+[[parts]]
+name = "drift"
+side = "above"
+ru = "Дрейф: детали, которые поменялись сами, потому что их никто не назвал."
+en = "Drift: details that changed on their own because nobody named them."
+
+[[parts]]
+name = "fixed traits"
+side = "below"
+ru = "Приметы, которые повторяют в каждом запросе одними и теми же словами."
+en = "Traits repeated in every prompt in exactly the same words."
+
+[[options]]
+name = "reference sheet"
+ru = "Герой спереди, сбоку и сзади на ровном фоне."
+en = "The character from the front, side and back on a plain background."
+
+[[options]]
+name = "trait list"
+ru = "Короткий список примет: одежда, цвет, форма, аксессуар."
+en = "A short list of traits: clothes, color, shape, accessory."
+
+[[options]]
+name = "short chain"
+ru = "Google советует уходить от образца не дальше чем на 1–2 правки."
+en = "Google advises branching no more than 1–2 edits away from the master."
+
+[[options]]
+name = "still not exact"
+ru = "OpenAI предупреждает: герой может меняться и при точном запросе."
+en = "OpenAI warns that a character may still vary even with an exact prompt."
+
+[[knobs]]
+id = "locked"
+ru = "Закреплено примет"
+en = "Traits fixed"
+value = 2
+min = 0
+max = 4
+
+[tip]
+ru = "Заведите короткий список примет и вставляйте его в каждый запрос слово в слово. За раз меняйте только сцену."
+en = "Keep a short list of traits and paste it into every prompt word for word. Change only the scene each time."
+
+[[practice]]
+ru = "Сделайте один удачный образец на ровном фоне."
+en = "Make one good reference on a plain background."
+
+[[practice]]
+ru = "Выпишите приметы: одежда, цвета, пропорции, аксессуары."
+en = "Write down the traits: clothes, colors, proportions, accessories."
+
+[[practice]]
+ru = "Приложите образец и приметы к каждому запросу, опишите только новую сцену."
+en = "Attach the reference and the traits to every prompt and describe only the new scene."
+
+[[practice]]
+ru = "Сравните результат с образцом по списку, а не на глаз."
+en = "Compare the result with the reference by the list, not by feel."
+
+[[practice]]
+ru = "Вернитесь к образцу, если герой поплыл. Не чините испорченную копию."
+en = "Go back to the reference if the character drifts. Do not repair a spoiled copy."
+
+[prompt]
+ru = "Собери страницу маскота: образец гуся и три сцены. Все сцены рисуй одним SVG-компонентом с параметрами плащ, шарф, очки и шляпа, чтобы герой не менялся. Закреплено примет: {locked}. Остальные вынеси в настройки сцены. Рядом выведи список примет для запросов к генератору."
+en = "Build a mascot page: a goose reference and three scenes. Draw all scenes with one SVG component with coat, scarf, glasses and hat parameters so the character stays the same. Traits fixed: {locked}. Expose the rest as scene settings. Next to it show the trait list for generator prompts."
+
+[image]
+ru = "Тот же гусь, что на картинке 1: жёлтый плащ, красный шарф, круглые чёрные очки, жёлтая шляпа с полями, оранжевый клюв, короткие лапы. Приметы и пропорции не меняй. Новая сцена: палуба парома, серо-голубое море, белые перила, ветер треплет шарф. Плоская графика, толстый контур."
+en = "The same goose as in image 1: yellow raincoat, red scarf, round black glasses, yellow brimmed hat, orange beak, short legs. Keep the traits and proportions unchanged. New scene: a ferry deck, gray-blue sea, white railings, wind blowing the scarf. Flat graphics, thick outline."
+
+[[confused]]
+name = "style consistency"
+ru = "Одна манера рисунка, а герои разные."
+en = "One way of drawing, different characters."
+
+[[confused]]
+name = "seed"
+ru = "Возвращает ту же случайность для того же запроса. В новой сцене героя не удержит."
+en = "Brings back the same randomness for the same prompt. It will not hold a character in a new scene."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="scenes">
+  <figure class="main" data-is="reference"></figure><figure data-is="drift"></figure><figure></figure><figure></figure>
+</div>
+<div class="bar"><ul class="traits" data-is="fixed traits"><li>[[плащ|coat]]</li><li>[[шарф|scarf]]</li><li>[[очки|glasses]]</li><li>[[шляпа|hat]]</li></ul><button type="button" class="btn">[[Ещё раз|Again]]</button></div>
+'''
+css = '''
+container-type: inline-size;
+.scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+figure { overflow: hidden; margin: 0; border-radius: 8px; }
+.main { outline: 3px solid var(--ink); }
+svg { display: block; width: 100%; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.traits { display: flex; flex-wrap: wrap; gap: 4px; width: 148px; margin: 0; padding: 0; list-style: none; }
+.traits li { padding: 1px 8px; border: 2px dashed var(--border); border-radius: 99px; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
+.traits .on { border: 2px solid var(--ink); background: var(--ink); color: #fff; }
+.bar .btn { padding: 0 12px; font-size: 0.875rem; white-space: nowrap; min-height: 40px; }
+@container (min-width: 480px) { .scenes { grid-template-columns: repeat(4, 1fr); } .traits { width: auto; } }
+'''
+js = '''
+const figures = [...demo.querySelectorAll("figure")], traits = [...demo.querySelectorAll(".traits li")];
+const LOOKS = {
+  coat: ["#f6bf26", "#3f8f6b", "#7b4fa3", "#e0632f", "#4a7fb5"],
+  scarf: ["#d3202f", "#2458a6", "#f3f0e6", "#2e8b57", "#111"],
+  glasses: ["round", "none", "square", "shades", "none"],
+  hat: ["rain", "beret", "none", "top", "bobble"],
+};
+const KEYS = Object.keys(LOOKS);
+const HATS = {
+  none: () => "",
+  rain: (c) => `<path d="M50 17q12-5 26 1q-2-4-5-5q-2-9-10-8t-7 8q-3 1-4 4z" fill="${c}"/>`,
+  beret: () => `<path d="M53 15q-3-9 10-9t11 7q-10-2-21 2zM62 6v-3" fill="#8c2f39" stroke="#1c2430"/>`,
+  top: () => `<path d="M52 15l21 1M56 15l1-14h12l1 15z" fill="#23262e"/>`,
+  bobble: () => `<path d="M54 16q0-10 9-10t9 10z" fill="#4a7fb5"/><circle cx="63" cy="4" r="3.500" fill="#fff"/>`,
+};
+const EYES = {
+  none: "", round: '<circle cx="65" cy="20" r="4.600" fill="#fff" fill-opacity=".6"/><path d="M60.500 20l-5-1"/>',
+  square: '<path d="M60 16h10v8H60zM60 19l-5-1" fill="#fff" fill-opacity=".6"/>', shades: '<path d="M59 17h12q0 7-6 7t-6-7zM60 18l-5-1" fill="#1c2430"/>',
+};
+const goose = (look) => `<g stroke="#1c2430" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 62v9h-5M51 62v9h6" fill="none" stroke="#e8741e" stroke-width="3.400"/>
+<path d="M27 47L13 38l3 16z" fill="#fff"/>
+<path d="M54 50q-2-12 1-26q0-11 9-11t9 9q0 5-6 7q-2 10 1 22z" fill="#fff"/>
+<path d="M71 18l12 4-12 4z" fill="#f08a24"/>
+<path d="M56 38q12 1 14 10q3 18-19 19q-28 1-28-17q0-8 14-10z" fill="${look.coat}"/><path d="M33 48q9 12 22 2" fill="none"/><path d="M61 50v.1M61 56v.1" stroke-width="3"/>
+<path d="M53 34q8 5 16 1l1 6q-9 4-18-1z" fill="${look.scarf}"/><path d="M54 39l-11 3-3 8 8 1 9-8z" fill="${look.scarf}"/>
+<circle cx="65" cy="20" r="1.500" fill="#1c2430"/><g fill="none">${EYES[look.glasses]}</g>${HATS[look.hat](look.coat)}</g>`;
+const books = () => { let out = ""; for (let row = 0; row < 3; row++) for (let i = 0; i < 17; i++) out += `<rect x="${i * 6 + 1}" y="${4 + row * 23 + (i * 5) % 4}" width="5" height="${17 - (i * 5) % 4}" fill="${["#8c2f39", "#c98a2b", "#2f5d62", "#e4d3ae", "#5a4a78"][(i * 3 + row) % 5]}"/>`; return out; };
+const SCENES = [
+  '<rect width="100" height="78" fill="#f4ecd9"/><ellipse cx="46" cy="72" rx="26" ry="3" fill="#d6c8a6"/>',
+  '<rect width="100" height="78" fill="#bcd6df"/><path d="M0 34h100v30H0z" fill="#4d86a0"/><path d="M4 42h14M70 40h20M30 38h10M82 48h12" stroke="#a9ccd8" stroke-width="1.500"/><path d="M0 62h100v16H0z" fill="#b98a5c"/><path d="M0 45h100M0 54h100M10 45v20M34 45v20M88 45v20" stroke="#fff" stroke-width="2.500"/><path d="M8 12q4-4 7 0q4-4 7 0" fill="none" stroke="#fff" stroke-width="1.800"/>',
+  `<rect width="100" height="78" fill="#5a3a28"/>${books()}<path d="M0 22.500h100M0 45.500h100" stroke="#3b2417" stroke-width="2.500"/><path d="M0 68h100v10H0z" fill="#a83f3a"/>`,
+  '<rect width="100" height="78" fill="#1d2747"/><path d="M4 78V20h24v58" fill="#2f3d68"/><path d="M8 26h6v7H8zM18 40h6v7h-6zM8 54h6v7H8z" fill="#ffd36b"/><path d="M90 78V8" stroke="#8b98bd" stroke-width="2"/><rect x="82" y="6" width="16" height="12" rx="2" fill="#ffd36b"/><path d="M84 12h12" stroke="#1d2747" stroke-width="2.500"/><path d="M0 70h100v8H0z" fill="#3b4a78"/><path d="M34 8l-4 10M50 2l-3 8M80 26l-4 10M36 30l-3 8M92 44l-4 10M14 6l-3 8" stroke="#8fa4d8" stroke-width="1.300"/>',
+];
+let locked = 2, attempt = 0;
+function show() {
+  traits.forEach((trait, i) => trait.classList.toggle("on", i < locked));
+  figures.forEach((figure, scene) => {
+    const look = {};
+    KEYS.forEach((key, i) => { look[key] = LOOKS[key][scene && i >= locked ? 1 + (scene + i * 2 + attempt * (i + 1)) % 4 : 0]; });
+    figure.innerHTML = `<svg viewBox="0 0 100 78" role="img" aria-label="Goose, picture ${scene + 1}">${SCENES[scene]}${goose(look)}</svg>`;
+  });
+}
+demo.querySelector(".btn").addEventListener("click", () => { attempt++; show(); });
+return (knobs) => { locked = Number(knobs.locked); show(); };
+'''

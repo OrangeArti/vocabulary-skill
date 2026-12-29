@@ -5,6 +5,7 @@ aliases = ["text-wrap"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -62,6 +63,10 @@ value = 200
 min = 172
 max = 208
 step = 4
+
+[tip]
+ru = "Задайте это один раз в общих стилях: `balance` заголовкам, `pretty` абзацам, а не правьте переносы вручную."
+en = "Set it once in global styles, `balance` for headings and `pretty` for paragraphs, instead of fixing breaks by hand."
 
 [prompt]
 ru = "Заголовкам карточек шириной {width} px поставь text-wrap: {mode}, чтобы последнее слово не оставалось одно. Где свойство не поддерживается, пусть будет обычный перенос."

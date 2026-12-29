@@ -25,6 +25,7 @@ en = "One cell, 8 × 8 px. Everything else is built from such steps."
 name = "padding"
 ru = "Отступ внутри карточки, от края до содержимого."
 en = "The space inside the card, from its edge to the content."
+pro = { ru = "У кнопки по бокам обычно берут больше, чем сверху и снизу, например 16 и 8 px: так она не выглядит сплющенной.", en = "A button usually gets more padding on the sides than top and bottom, say 16 and 8 px, so it does not look squashed." }
 
 [[parts]]
 name = "gap"
@@ -70,6 +71,10 @@ value = 16
 min = 8
 max = 24
 step = 8
+
+[tip]
+ru = "Держите значения в переменных: `--space-2: 16px`. Случайные 13 или 18 px тогда сразу видны при проверке кода."
+en = "Keep the values in variables: `--space-2: 16px`. A stray 13 or 18 px then stands out in code review."
 
 [prompt]
 ru = "Приведи все отступы и размеры к сетке 8 px: внутри карточки padding {padding} px, между элементами gap {gap} px. Для мелких деталей можно 4 px. Других значений не добавляй."

@@ -55,6 +55,10 @@ value = 2
 min = 1
 max = 4
 
+[tip]
+ru = "Если обрезка не срабатывает во flex-строке, дайте сжимающемуся блоку `min-width: 0`."
+en = "If truncation fails inside a flex row, give the shrinking child `min-width: 0`."
+
 [prompt]
 ru = "Название файла обрезай в одну строку с ellipsis. Описание ограничь через -webkit-line-clamp: {lines}. Под ним кнопка «Показать всё», если текст не поместился."
 en = "Truncate the file name to one line with an ellipsis. Limit the description with -webkit-line-clamp: {lines} and add a “Show more” button below when the text does not fit."

@@ -5,6 +5,7 @@ aliases = ["TOC", "in-page navigation", "on this page"]
 sources = [
   "https://designsystem.digital.gov/components/in-page-navigation/",
   "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
 ]
 
 [what]
@@ -58,6 +59,10 @@ id = "depth"
 ru = "Глубина"
 en = "Depth"
 choices = ["h2 + h3", "h2"]
+
+[tip]
+ru = "Плавную прокрутку включайте только внутри `@media (prefers-reduced-motion: no-preference)`: от неё некоторым становится дурно."
+en = "Enable smooth scrolling only inside `@media (prefers-reduced-motion: no-preference)`: motion makes some people ill."
 
 [prompt]
 ru = "Добавь справа от статьи sticky table of contents из заголовков {depth}. Подсвечивай текущий раздел при прокрутке. Нажатие плавно прокручивает к заголовку, scroll-margin-top с запасом на высоту navbar. На телефоне сверни в раскрывающийся блок."

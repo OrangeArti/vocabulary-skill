@@ -1,0 +1,158 @@
+term = "Responsive images"
+level = "advanced"
+kind = "standard"
+aliases = ["srcset", "sizes", "picture element"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+  "https://web.dev/learn/design/responsive-images",
+]
+
+[what]
+ru = "Одна картинка лежит в нескольких размерах, а браузер берёт подходящий. Телефон не качает файл для большого монитора."
+en = "One picture comes in several sizes and the browser takes the one that fits. A phone does not download the file for a big monitor."
+
+[search]
+ru = ["адаптивные картинки", "картинка разного размера для телефона", "фото долго грузятся на телефоне", "мутные картинки на ретине"]
+en = ["smaller image for phones", "images load slowly on mobile", "blurry pictures on retina"]
+
+[[parts]]
+name = "displayed size"
+side = "above"
+ru = "Ширина, которую картинка занимает на экране. Её браузер узнаёт из `sizes`."
+en = "The width the picture takes on screen. The browser learns it from `sizes`."
+
+[[parts]]
+name = "chosen file"
+side = "below"
+ru = "Файл, который скачает браузер: самый маленький из тех, что не мутные."
+en = "The file the browser will download: the smallest one that still looks sharp."
+
+[[options]]
+name = "srcset"
+ru = "Список файлов с шириной каждого: `bus-480.webp 480w, bus-960.webp 960w`."
+en = "A list of files with the width of each: `bus-480.webp 480w, bus-960.webp 960w`."
+
+[[options]]
+name = "sizes"
+ru = "Сколько места займёт картинка: `(max-width: 700px) 100vw, 50vw`. Без него браузер считает, что она во весь экран."
+en = "How much room the picture takes: `(max-width: 700px) 100vw, 50vw`. Without it the browser assumes the full screen."
+
+[[options]]
+name = "1x, 2x"
+ru = "Запись покороче, если картинка всегда одного размера, например аватар."
+en = "A shorter form for a picture that is always the same size, such as an avatar."
+
+[[options]]
+name = "art direction"
+ru = "Другой кадр для телефона, а не просто меньший: `<picture>` с `<source media>`."
+en = "A different crop for a phone, not just a smaller one: `<picture>` with `<source media>`."
+
+[[knobs]]
+id = "screen"
+ru = "Ширина экрана"
+en = "Screen width"
+unit = "px"
+value = 1280
+min = 320
+max = 1600
+step = 40
+
+[[knobs]]
+id = "density"
+ru = "Плотность экрана"
+en = "Pixel density"
+unit = "x"
+value = 1
+min = 1
+max = 3
+
+[tip]
+ru = "К `srcset` с ширинами всегда пишите `sizes`. В примере MDN файл 640 px весит 93 КБ, а 320 px только 39 КБ."
+en = "Always pair `srcset` widths with `sizes`. In MDN’s example the 640 px file weighs 93 KB and the 320 px one only 39 KB."
+
+[[practice]]
+ru = "Измерьте, какой ширины картинка бывает на телефоне, планшете и мониторе."
+en = "Measure how wide the picture gets on a phone, a tablet and a monitor."
+
+[[practice]]
+ru = "Нарежьте 3–5 файлов от самой узкой ширины до удвоенной самой широкой."
+en = "Export 3–5 files, from the narrowest width to twice the widest."
+
+[[practice]]
+ru = "Опишите их в `srcset`, а место на странице в `sizes`."
+en = "List them in `srcset` and the room on the page in `sizes`."
+
+[[practice]]
+ru = "Укажите `width` и `height`, чтобы страница не прыгала при загрузке."
+en = "Set `width` and `height` so the page does not jump while loading."
+
+[[practice]]
+ru = "Проверьте во вкладке Network, какой файл скачался на узком экране."
+en = "Check in the Network tab which file a narrow screen downloaded."
+
+[prompt]
+ru = "Сделай картинки в статье responsive: srcset с файлами 480, 960, 1440 и 1920 px и точный sizes, до 700 px картинка во всю ширину, дальше в половину. Для телефона отдельный кадр через picture. Укажи width и height. Проверь, какой файл скачивается при ширине {screen} px и плотности {density}x."
+en = "Make the article images responsive: srcset with 480, 960, 1440 and 1920 px files and an accurate sizes, full width up to 700 px and half beyond that. Use picture for a separate phone crop. Set width and height. Check which file is downloaded at {screen} px wide and {density}x density."
+
+[[confused]]
+name = "image crop"
+ru = "Как картинка ложится в рамку. Файл при этом один и тот же."
+en = "How a picture sits in its frame. The file stays the same."
+
+[[confused]]
+name = "lazy loading"
+ru = "Решает, когда качать картинку. Responsive images решают, какую."
+en = "Decides when to download a picture. Responsive images decide which one."
+
+[demo]
+html = '''
+<div class="room"><div class="screen">
+  <svg class="photo" data-is="displayed size" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Night bus">
+    <path fill="#16244a" d="M0 0h320v180H0z"/><circle cx="262" cy="34" r="15" fill="#ffe9a8"/><path fill="#0d1733" d="M0 60h42v70H0zm48-22h36v92H48zm44 34h40v58H92zm110-24h34v82h-34zm42 18h44v64h-44zm50-30h30v94h-30z"/><path fill="#ffd27a" d="M8 70h6v7H8zm16 14h6v7h-6zm32-34h6v7h-6zm14 18h6v7h-6zM210 60h6v7h-6zm12 20h6v7h-6zm32 0h6v7h-6zm50-30h6v7h-6z"/>
+    <path fill="#2b3558" d="M0 134h320v46H0z"/><path stroke="#ffd27a" stroke-width="3" stroke-dasharray="20 14" d="M0 164h320"/><path fill="#ffe9a8" opacity=".35" d="M226 122l70 14v14l-70-12z"/>
+    <rect x="98" y="72" width="128" height="68" rx="9" fill="#d8402f"/><path fill="#ffe9a8" d="M106 82h22v24h-22zm27 0h22v24h-22zm27 0h22v24h-22zm27 0h31v28h-31z"/><path fill="#fff" d="M98 114h128v5H98z"/><circle cx="124" cy="141" r="12" fill="#0b1020"/><circle cx="198" cy="141" r="12" fill="#0b1020"/><circle cx="124" cy="141" r="5" fill="#b9c5e6"/><circle cx="198" cy="141" r="5" fill="#b9c5e6"/>
+    <path fill="#0d1733" d="M196 106q0-13 8-13t8 13z"/><circle cx="204" cy="89" r="5" fill="#0d1733"/>
+  </svg>
+  <div class="words"><b>[[Ночной 13-й|Night bus 13]]</b><i></i><i></i><i></i></div>
+</div></div>
+<div class="keys"><button type="button" value="sizes" aria-pressed="true">sizes</button><button type="button" value="crop" aria-pressed="true">[[Свой кадр|Own crop]]</button></div>
+<p class="note" role="status"></p>
+<div class="files"><span data-w="480">480</span><span data-w="960">960</span><span data-w="1440" data-is="chosen file">1440</span><span data-w="1920">1920</span></div>
+'''
+css = '''
+.room { display: grid; align-items: end; justify-items: center; min-height: 112px; }
+.screen { container-type: inline-size; display: flex; gap: 6px; width: var(--wide, 80%); height: 108px; overflow: hidden; border: 4px solid #0d1428; border-radius: 8px; background: #fff; color: var(--ink); }
+.photo { flex: none; width: 50%; height: 100%; }
+.words { flex: 1; display: grid; align-content: center; gap: 7px; min-width: 0; padding-right: 6px; font-size: 0.8125rem; line-height: 1.15; }
+.words i { height: 5px; border-radius: 3px; background: #c6cedd; }
+.screen[data-phone] { flex-direction: column; }
+.screen[data-phone] .photo { width: 100%; height: 64%; }
+.screen[data-phone] .words { align-content: start; padding: 0 4px; }
+.screen[data-phone] b { display: none; }
+.files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.files span { display: grid; place-content: center; min-height: 34px; border: 2px dashed #fff; border-radius: 6px; color: #fff; font: 600 0.875rem ui-monospace, Menlo, Consolas, monospace; }
+.files [data-on] { border: 2px solid var(--point); background: var(--point); color: var(--ink); }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.keys button { min-height: 36px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: line-through; }
+.keys [aria-pressed="true"] { background: #fff; color: var(--ink); text-decoration: none; }
+.note { min-height: 2.6em; margin-top: 8px; font-size: 0.875rem; line-height: 1.3; }
+'''
+js = '''
+const screen = demo.querySelector(".screen"), photo = demo.querySelector(".photo"), files = [...demo.querySelectorAll(".files span")], note = demo.querySelector(".note");
+const on = { sizes: true, crop: true };
+let set = { screen: 1280, density: 1 };
+function draw() {
+  const phone = set.screen <= 700, width = phone ? set.screen : set.screen / 2, need = Math.round((on.sizes ? width : set.screen) * set.density);
+  const file = files.find((item) => +item.dataset.w >= need) ?? files.at(-1), fair = files.find((item) => +item.dataset.w >= width * set.density) ?? files.at(-1);
+  screen.style.setProperty("--wide", 20 + set.screen / 20 + "%");
+  screen.toggleAttribute("data-phone", phone);
+  photo.setAttribute("viewBox", phone && on.crop ? "128 62 110 100" : "0 0 320 180");
+  for (const item of files) { item.toggleAttribute("data-on", item === file); delete item.dataset.is; }
+  file.dataset.is = "chosen file";
+  if (file !== fair) kit.say(note, "Без sizes браузер думает, что картинка во весь экран, и берёт " + file.dataset.w, "Without sizes the browser assumes full width and takes " + file.dataset.w);
+  else if (width * set.density > 1920) kit.say(note, "Нужно " + Math.round(width * set.density) + " px, но больше 1920 файла нет", "Needs " + Math.round(width * set.density) + " px, but 1920 is the largest file");
+  else kit.say(note, "Место " + Math.round(width) + " px × " + set.density + " = " + Math.round(width * set.density) + " px, хватит файла " + file.dataset.w, "Room " + Math.round(width) + " px × " + set.density + " = " + Math.round(width * set.density) + " px, file " + file.dataset.w + " will do");
+}
+for (const button of demo.querySelectorAll(".keys button")) button.addEventListener("click", () => { on[button.value] = !on[button.value]; button.ariaPressed = on[button.value]; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

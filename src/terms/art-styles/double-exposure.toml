@@ -1,0 +1,172 @@
+term = "Double exposure"
+level = "base"
+kind = "heuristic"
+aliases = ["multiple exposure", "photo overlay"]
+sources = [
+  "https://en.wikipedia.org/wiki/Multiple_exposure",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode",
+]
+
+[what]
+ru = "Два снимка в одном кадре: например, внутри тёмного профиля проступает море с паромом."
+en = "Two shots in one frame: for example, a sea with a ferry shows through a dark profile."
+
+[search]
+ru = ["пейзаж внутри силуэта", "две фотографии одна в другой", "портрет, внутри которого лес", "наложение снимков", "двойная экспозиция"]
+en = ["landscape inside a silhouette", "two photos in one", "photo blended into a portrait"]
+
+[[parts]]
+name = "silhouette"
+side = "above"
+ru = "Первый кадр: тёмный силуэт с ясным контуром. Он держит всю картинку."
+en = "The first shot: a dark silhouette with a clear outline. It holds the picture together."
+
+[[parts]]
+name = "second shot"
+side = "above"
+ru = "Второй кадр. Он виден там, где первый тёмный."
+en = "The second shot. It shows where the first one is dark."
+pro = { ru = "Главное во втором кадре ставьте на самое тёмное место первого.", en = "Place the key object of the second shot over the darkest area of the first." }
+
+[[parts]]
+name = "clean ground"
+side = "above"
+ru = "Светлый пустой фон. На нём второй кадр пропадает, и контур остаётся чистым."
+en = "A pale empty background. The second shot vanishes there and the outline stays clean."
+
+[[options]]
+name = "screen"
+ru = "Осветляет: на тёмном второй кадр виден, на белом исчезает. Как на плёнке."
+en = "Lightens: the second shot shows on dark and disappears on white. Like film."
+
+[[options]]
+name = "multiply"
+ru = "Затемняет: второй кадр уходит на светлый фон, а в силуэте тонет."
+en = "Darkens: the second shot moves to the pale background and drowns in the silhouette."
+
+[[options]]
+name = "on camera"
+ru = "Каждый кадр снимают темнее: −1 EV для двух экспозиций, −2 EV для четырёх."
+en = "Each shot is taken darker: −1 EV for two exposures, −2 EV for four."
+
+[[options]]
+name = "best for"
+ru = "Афиши фильмов, обложки книг и альбомов, истории о человеке и месте."
+en = "Film posters, book and album covers, stories about a person and a place."
+
+[[knobs]]
+id = "second"
+ru = "Второй кадр"
+en = "Second shot"
+unit = "%"
+value = 95
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "blend"
+ru = "Наложение"
+en = "Blend mode"
+choices = ["screen", "multiply"]
+
+[tip]
+ru = "Второй кадр должен добавлять смысл: куда едет, о чём помнит. Бородач с сосновым лесом внутри уже ничего не говорит."
+en = "The second shot must add meaning: where someone is going, what they remember. A bearded man full of pines says nothing now."
+
+[[practice]]
+ru = "Снимите человека или предмет на светлом фоне так, чтобы он стал тёмным силуэтом."
+en = "Shoot a person or object against a pale background so it turns into a dark silhouette."
+
+[[practice]]
+ru = "Выберите второй кадр, который отвечает на вопрос «о чём он думает?»."
+en = "Choose a second shot that answers “what are they thinking about?”"
+
+[[practice]]
+ru = "Положите его сверху с режимом `screen`."
+en = "Put it on top with the `screen` blend mode."
+
+[[practice]]
+ru = "Сдвиньте так, чтобы главное попало в тёмную часть, а не на лицо."
+en = "Move it so the key object lands in the dark area, not on the face."
+
+[[practice]]
+ru = "Растворите нижний край и оставьте остальной фон пустым."
+en = "Fade out the lower edge and leave the rest of the background empty."
+
+[prompt]
+ru = "Сделай афишу с двойной экспозицией: тёмный профиль на светлом фоне, поверх него снимок моря с паромом, mix-blend-mode: {blend}, непрозрачность {second}%. Паром поставь внутрь головы. Оберни оба слоя в блок с isolation: isolate, чтобы страница не смешивалась. Название набери отдельно, под картинкой."
+en = "Make a double exposure poster: a dark profile on a pale background, a sea photo with a ferry over it, mix-blend-mode: {blend}, opacity {second}%. Place the ferry inside the head. Wrap both layers in a block with isolation: isolate so the page does not blend in. Set the title separately, below the picture."
+
+[image]
+ru = "Двойная экспозиция на плёнку: тёмный силуэт человека в профиль, внутри него рассветное море с паромом и чайками. Огни парома на уровне виска, к шее море растворяется. Светлое пасмурное небо, чистый кремовый фон, тёплый оранжевый и холодный синий, мягкое зерно. Больше предметов нет."
+en = "In-camera double exposure on film: a dark side-profile silhouette of a person filled with a dawn sea, a ferry and gulls. The ferry lights sit at the temple, the sea dissolves toward the neck. Pale overcast sky, clean cream background, warm orange and cold blue, soft grain. No other objects."
+
+[[confused]]
+name = "duotone"
+ru = "Один снимок в двух красках. Здесь два разных снимка."
+en = "One photo in two inks. Here there are two different photos."
+
+[[confused]]
+name = "collage"
+ru = "Куски с видимыми краями лежат рядом. Здесь кадры просвечивают друг сквозь друга."
+en = "Pieces with visible edges lie side by side. Here the shots show through each other."
+
+[[confused]]
+name = "crossfade"
+ru = "Один кадр сменяет другой во времени. Здесь оба видны сразу."
+en = "One shot replaces another over time. Here both are visible at once."
+
+[demo]
+html = '''
+<p class="hidden">[[Тёмный профиль, внутри которого море и паром|A dark profile filled with the sea and a ferry]]</p>
+<div class="poster">
+  <svg viewBox="0 0 320 190" aria-hidden="true">
+    <defs>
+      <linearGradient id="double-exposure-sky" x2="0" y2="1"><stop stop-color="#31557d"/><stop offset="0.3" stop-color="#8d86a0"/><stop offset="0.52" stop-color="#f08a55"/><stop offset="0.6" stop-color="#ffc56a"/></linearGradient>
+      <linearGradient id="double-exposure-sea" x2="0" y2="1"><stop stop-color="#e58a5c"/><stop offset="0.22" stop-color="#3f7391"/><stop offset="1" stop-color="#0d2438"/></linearGradient>
+      <radialGradient id="double-exposure-ground" cx="0.5" cy="0.35" r="0.9"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e6ddcc"/></radialGradient>
+      <linearGradient id="double-exposure-head" x2="0" y2="1"><stop stop-color="#101a28"/><stop offset="1" stop-color="#0a111b"/></linearGradient>
+      <filter id="double-exposure-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  1.4 0 0 0 -0.45"/></filter>
+      <filter id="double-exposure-soft"><feGaussianBlur stdDeviation="0.7"/></filter>
+    </defs>
+    <rect width="320" height="190" fill="url(#double-exposure-ground)"/>
+    <path class="person" fill="url(#double-exposure-head)" filter="url(#double-exposure-soft)" d="M66 192C72 176 98 168 114 160C124 154 127 142 122 131C117 122 106 112 103 94C99 70 106 44 126 30C144 17 170 14 190 21C205 26 214 37 217 50C218 56 217 61 219 66C222 74 229 82 233 89C235 93 232 95 227 96C225 97 226 100 228 103C229 106 227 107 224 108C227 110 228 113 225 116C222 119 223 122 223 127C222 136 214 139 203 137C194 135 187 137 184 143C180 152 184 160 194 165C210 172 232 176 240 192Z"/>
+    <path class="hair" fill="#0c1521" filter="url(#double-exposure-soft)" d="M112 44C98 30 82 34 78 46C74 60 86 72 102 70Z"/>
+    <g class="second"><g class="slide">
+      <rect x="-140" width="600" height="112" fill="url(#double-exposure-sky)"/>
+      <circle cx="206" cy="92" r="17" fill="#fff1c4"/>
+      <path fill="#54617c" d="M-140 112V98l40-8 38 7 46-12 40 10 44-6 30 12h362v11z" opacity="0.8"/>
+      <rect x="-140" y="106" width="600" height="86" fill="url(#double-exposure-sea)"/>
+      <path class="glint" stroke="#ffe3a0" stroke-width="1.6" stroke-linecap="round" d="M190 111h32M196 116h22M186 121h28M200 126h20M190 132h16M204 138h12M194 145h12M200 153h8"/>
+      <path fill="#132034" d="M108 98h84l-7 14h-70zM118 88h58l4 10h-64zM126 79h38l3 9h-43zM146 66h10v13h-10z"/><path fill="#ff7a45" d="M146 69h10v4h-10z"/>
+      <path stroke="#ffdf8a" stroke-width="2.4" stroke-dasharray="3 3" d="M122 93h52M130 83.500h32"/><path stroke="#fff3d0" stroke-width="1" d="M112 102h76"/>
+      <path fill="none" stroke="#d9cfd6" stroke-width="5" stroke-linecap="round" opacity="0.55" d="M150 62c-6-8-16-6-20-14s-14-6-18-10"/>
+      <path fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M170 44q5-5 8 0q4-5 9 0M188 58q4-4 6 0q3-4 7 0M140 34q4-4 6 0q3-4 7 0"/>
+    </g></g>
+    <rect width="320" height="190" filter="url(#double-exposure-grain)" opacity="0.22"/>
+  </svg>
+  <p class="name"><b>[[Паром в 6:40|The 6:40 Ferry]]</b><span>[[фильм о возвращении|a film about coming back]]</span></p>
+  <i class="head-spot" data-is="silhouette"></i><i class="sea-spot" data-is="second shot"></i><i class="air-spot" data-is="clean ground"></i>
+</div>
+<label class="move">[[Сдвиг кадра|Move shot]] <input type="range" min="-90" max="90" value="0"></label>
+'''
+css = '''
+.poster { position: relative; isolation: isolate; overflow: hidden; border-radius: 4px; background: #efe7d8; color: #14202f; }
+svg { display: block; width: 100%; height: auto; }
+.name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; padding: 4px 14px 8px; }
+.name b { font: 700 1.25rem Georgia, "Times New Roman", serif; }
+.name span { font-size: 0.8125rem; }
+.second { mix-blend-mode: var(--blend); opacity: var(--second); }
+i { position: absolute; }
+.head-spot { left: 33%; top: 12%; width: 10%; height: 14%; }
+.sea-spot { left: 50%; top: 33%; width: 10%; height: 16%; }
+.air-spot { left: 82%; top: 50%; width: 14%; height: 20%; }
+.move { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 600; }
+.move input { flex: 1; min-width: 0; accent-color: var(--point); }
+'''
+js = '''
+const poster = demo.querySelector(".poster"), slide = demo.querySelector(".slide"), move = demo.querySelector("input");
+move.addEventListener("input", () => slide.setAttribute("transform", "translate(" + move.value + ")"));
+return (knobs) => { poster.style.setProperty("--second", knobs.second / 100); poster.style.setProperty("--blend", knobs.blend); };
+'''

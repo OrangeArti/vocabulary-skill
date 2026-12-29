@@ -1,0 +1,182 @@
+term = "User flow"
+level = "base"
+kind = "heuristic"
+aliases = ["task flow", "screen flow"]
+sources = ["https://www.nngroup.com/articles/user-journeys-vs-user-flows/"]
+
+[what]
+ru = "Схема шагов, которыми человек решает одну задачу в продукте: экраны, развилки и ветки на случай ошибки."
+en = "A map of the steps a person takes to finish one task in a product: screens, forks and branches for when things go wrong."
+
+[search]
+ru = ["схема экранов", "путь пользователя по экранам", "что будет, если что-то пошло не так", "блок-схема приложения", "сценарий по шагам"]
+en = ["map of screens", "what happens when something goes wrong", "steps to finish a task", "flowchart of an app"]
+
+[[parts]]
+name = "start"
+side = "above"
+ru = "Откуда человек приходит: кнопка, ссылка, письмо."
+en = "Where the person comes from: a button, a link, an email."
+
+[[parts]]
+name = "decision"
+side = "below"
+ru = "Развилка с вопросом. У каждого ответа своя дорога."
+en = "A fork with a question. Every answer has its own road."
+pro = { ru = "Из развилки выходят минимум две стрелки. Нарисована одна — вторую придумают за вас.", en = "At least two arrows leave a fork. If you draw one, somebody else invents the other." }
+
+[[parts]]
+name = "error branch"
+side = "above"
+ru = "Дорога на случай неудачи. Она возвращает человека в дело, а не оставляет в тупике."
+en = "The road for a failure. It brings the person back on track instead of leaving a dead end."
+
+[[options]]
+name = "happy path"
+ru = "Путь, где всё получилось. Нужен первым, но это только часть схемы."
+en = "The route where everything works. Draw it first, but it is only part of the map."
+
+[[options]]
+name = "shapes"
+ru = "Часто рисуют так: овал — начало и конец, прямоугольник — экран, ромб — развилка."
+en = "Often drawn like this: an oval for the start and the end, a rectangle for a screen, a diamond for a fork."
+
+[[options]]
+name = "size"
+ru = "Одна задача на минуты или часы: купить ракетку, сменить фото. Большая цель — уже user journey."
+en = "One task that takes minutes or hours: buy a racket, change a photo. A bigger goal is a user journey."
+
+[[options]]
+name = "as text"
+ru = "Агенту хватит и списка: «Экран → действие → что дальше. Если ошибка → куда»."
+en = "A list is enough for an agent: “Screen → action → what next. On error → where to”."
+
+[[knobs]]
+id = "errors"
+ru = "Веток с ошибкой"
+en = "Error branches"
+value = 1
+min = 0
+max = 3
+
+[tip]
+ru = "После каждого шага спросите: «А если нет?» Отказ банка, пустой список, кнопка «Назад» — опишите хотя бы три таких случая."
+en = "After each step ask: “And if not?” A declined card, an empty list, the Back button: describe at least three such cases."
+
+[[practice]]
+ru = "Назовите одну задачу и человека, который её решает."
+en = "Name one task and the person doing it."
+
+[[practice]]
+ru = "Выпишите шаги, где всё получилось, от входа до результата."
+en = "Write the steps where all goes well, from the entry to the result."
+
+[[practice]]
+ru = "Поставьте развилку везде, где ответ может быть «нет»."
+en = "Put a fork wherever the answer may be no."
+
+[[practice]]
+ru = "Доведите каждую ветку до экрана, с которого можно продолжить."
+en = "Lead every branch to a screen the person can carry on from."
+
+[[practice]]
+ru = "Отдайте схему агенту и попросите назвать случаи, которых в ней нет."
+en = "Give the map to the agent and ask which cases are missing."
+
+[prompt]
+ru = "Сделай восстановление пароля по схеме: «Забыли пароль?» → почта → письмо со ссылкой → новый пароль. Добавь ветки с ошибкой, сейчас их {errors}, а нужны все три: опечатка в адресе, письмо не пришло, ссылка устарела. Каждая ведёт на экран, где можно попробовать снова. Перед кодом назови случаи, которые я упустил."
+en = "Build password recovery along this flow: “Forgot password?” → email → message with a link → new password. Add the error branches: there are {errors} now and I need all three, a typo in the address, no message, an expired link. Each leads to a screen where the person can try again. Before coding, name the cases I missed."
+
+[[confused]]
+name = "user journey"
+ru = "Весь опыт человека с компанией: недели, разные каналы, эмоции. User flow — одна задача в одном продукте."
+en = "A person's whole experience with a company: weeks, many channels, feelings. A user flow is one task in one product."
+
+[[confused]]
+name = "wireframe"
+ru = "Показывает, что стоит на одном экране. User flow показывает, как экраны связаны."
+en = "It shows what sits on one screen. A user flow shows how screens connect."
+
+[[confused]]
+name = "information architecture"
+ru = "Как разложено всё содержимое. User flow — одна дорога сквозь него."
+en = "How all the content is arranged. A user flow is one road through it."
+
+[demo]
+html = '''
+<div class="map">
+  <span class="step oval" data-is="start">[[Забыли пароль?|Forgot it?]]</span>
+  <span class="step screen">[[Ваша почта|Your email]]</span><span class="oops" data-is="error branch"><span class="known">[[Опечатка|Typo]]</span></span>
+  <span class="step fork">[[Письмо есть?|Got the mail?]]</span><span class="oops"><span class="known">[[Шлём ещё раз|Send again]]</span></span>
+  <span class="step fork" data-is="decision">[[Ссылка жива?|Link valid?]]</span><span class="oops"><span class="known">[[Новая ссылка|New link]]</span></span>
+  <span class="step oval end">[[Вошли|Signed in]]</span>
+  <span class="walker" aria-hidden="true"></span>
+</div>
+<div class="go"><button type="button" class="btn ghost">[[Всё гладко|All good]]</button><button type="button" class="btn ghost">[[Сбой|Failure]]</button></div>
+<p class="note" role="status">[[Пройдите путь до конца|Walk the path to the end]]</p>
+'''
+css = '''
+.map { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 14px 24px; max-width: 400px; margin: 0 auto; color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.1; text-align: center; }
+.step { position: relative; grid-column: 1; display: grid; place-items: center; min-height: 30px; background: #fff; }
+.step:not(.end)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 14px; margin-left: -1px; background: #fff; }
+.oval { border-radius: 99px; font-size: 0.8125rem; background: #cfe8d5; }
+.end { justify-self: center; width: 62%; }
+.screen { border-radius: 4px; border-top: 5px solid #9fb0cf; }
+.fork { background: none; }
+.fork::before { content: ""; position: absolute; inset: -2px -8px; z-index: -1; background: var(--point); clip-path: polygon(13% 0, 87% 0, 100% 50%, 87% 100%, 13% 100%, 0 50%); }
+.oops { position: relative; grid-column: 2; display: grid; place-items: center; min-height: 30px; padding: 0 4px; border: 2px solid #ffc4ba; border-radius: 4px; background: #ffdcd5; }
+.oops::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 24px; border-top: 2px solid #ffc4ba; }
+.fork + .oops::before { width: 16px; }
+.oops.blank { border: 2px dashed #fff; background: none; color: #fff; }
+.oops.blank .known { display: none; }
+.oops.blank::after { content: "?"; font-size: 1.125rem; font-weight: 800; }
+.oops.blank::before { border-top-style: dashed; border-color: #fff; }
+.walker { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; }
+.go { display: flex; justify-content: flex-end; gap: 8px; max-width: 400px; margin: 14px auto 0; }
+.go .btn { padding: 0 12px; }
+.note { max-width: 400px; margin: 6px auto 0; text-align: right; font-size: 0.875rem; line-height: 1.3; }
+'''
+js = '''
+const map = demo.querySelector(".map"), walker = demo.querySelector(".walker"), note = demo.querySelector(".note");
+const steps = [...demo.querySelectorAll(".step")], holes = [...demo.querySelectorAll(".oops")];
+const ORDER = [2, 1, 0], NAMES = [["адрес с опечаткой", "a typo in the address"], ["письмо не пришло", "the mail never came"], ["ссылка устарела", "the link expired"]];
+let drawn = 1, turn = 0, run = 0;
+const place = (element) => {
+  const box = map.getBoundingClientRect(), rect = element.getBoundingClientRect();
+  return { translate: rect.left - box.left + 4 + "px " + (rect.top - box.top + rect.height / 2) + "px" };
+};
+async function walk(path) {
+  const mine = ++run;
+  for (const running of walker.getAnimations()) running.cancel();
+  walker.style.opacity = 1;
+  let from = place(path[0]);
+  for (const element of path) {
+    const to = place(element);
+    walker.style.translate = to.translate;
+    if (!kit.calm.matches) {
+      walker.animate([from, to], { duration: 320, easing: "ease-in-out" });
+      await kit.wait(400);
+    }
+    if (mine !== run) return false;
+    from = to;
+  }
+  return true;
+}
+const [good, bad] = demo.querySelectorAll(".btn");
+good.addEventListener("click", async () => {
+  kit.say(note, "Идём…", "Walking…");
+  if (await walk(steps)) kit.say(note, "Дошли. А если нажать «Сбой»?", "Arrived. Now try Failure");
+});
+bad.addEventListener("click", async () => {
+  const which = ORDER[turn++ % 3], hole = holes[which], [ru, en] = NAMES[which];
+  kit.say(note, "Сбой: " + ru, "Failure: " + en);
+  const known = !hole.classList.contains("blank");
+  if (!(await walk([...steps.slice(0, which + 2), hole, ...(known ? steps.slice(1) : [])]))) return;
+  if (known) kit.say(note, "Ветка есть, человек дошёл", "The branch is there, the person made it");
+  else kit.say(note, "Тупик: " + ru, "Dead end: " + en);
+});
+return (knobs) => {
+  drawn = knobs.errors;
+  holes.forEach((hole, index) => hole.classList.toggle("blank", index >= drawn));
+};
+'''

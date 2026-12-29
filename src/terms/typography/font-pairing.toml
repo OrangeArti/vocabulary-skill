@@ -5,6 +5,7 @@ aliases = ["typeface pairing"]
 sources = [
   "https://fonts.google.com/knowledge/choosing_type/pairing_typefaces",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -20,6 +21,7 @@ name = "heading font"
 side = "above"
 ru = "Шрифт заголовков. Крупный и короткий текст, поэтому можно взять выразительный."
 en = "The heading typeface. The text is large and short, so it can have character."
+pro = { ru = "Крупным средним заголовкам часто хватает веса 500–600: жирнее уже тяжело.", en = "Medium-sized headings often look best at weight 500–600: heavier starts to feel clumsy." }
 
 [[parts]]
 name = "body font"
@@ -58,6 +60,10 @@ id = "body"
 ru = "Текст"
 en = "Body"
 choices = ["Golos Text", "Georgia", "Courier New"]
+
+[tip]
+ru = "Ставьте шрифты рядом с настоящим заголовком и абзацем: по алфавиту пару не оценить."
+en = "Judge the pair on a real headline and paragraph: an alphabet sample tells you nothing."
 
 [prompt]
 ru = "Заголовки набери шрифтом {heading}, основной текст — {body}. Других шрифтов не добавляй: остальную разницу делай размером и весом. Проверь, что в обоих есть кириллица."

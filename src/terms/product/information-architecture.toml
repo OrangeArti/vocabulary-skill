@@ -1,0 +1,185 @@
+term = "Information architecture"
+level = "base"
+kind = "heuristic"
+aliases = ["IA", "content structure"]
+sources = [
+  "https://www.nngroup.com/articles/ia-vs-navigation/",
+  "https://www.nngroup.com/articles/card-sorting-definition/",
+  "https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/",
+]
+
+[what]
+ru = "Как содержимое разложено по группам, названо и связано. Меню — только видимая часть этого порядка."
+en = "How content is grouped, named and connected. The menu is only the visible part of that order."
+
+[search]
+ru = ["структура сайта", "как разложить страницы по разделам", "ничего не найти на сайте", "как назвать разделы меню", "сортировка карточек"]
+en = ["site structure", "how to group pages", "nobody can find anything on the site", "naming menu sections", "card sorting", "how to organize pages"]
+
+[[parts]]
+name = "menu"
+side = "above"
+ru = "То, что увидит посетитель. Меняются группы — меняется и меню."
+en = "What the visitor sees. Change the groups and the menu changes too."
+
+[[parts]]
+name = "label"
+side = "below"
+ru = "Имя группы. По нему угадывают, что внутри."
+en = "The name of a group. People guess the contents from it."
+pro = { ru = "Возьмите слова посетителей, а не названия отделов: «Прийти» понятнее, чем «Хозчасть».", en = "Use visitors' words, not department names: “Visit” is clearer than “Facilities”." }
+
+[[parts]]
+name = "content"
+side = "below"
+ru = "Страница или функция, у которой должно быть своё место."
+en = "A page or a feature that needs a place of its own."
+
+[[options]]
+name = "open card sort"
+ru = "Человек сам раскладывает темы по группам и придумывает названия. Показывает, как думают люди."
+en = "A person groups the topics and names the groups. It shows how people think."
+
+[[options]]
+name = "closed card sort"
+ru = "Группы заданы, нужно разложить темы. Так проверяют готовую структуру."
+en = "The groups are given, the topics must be placed. It checks an existing structure."
+
+[[options]]
+name = "card count"
+ru = "NN/g советует 30–50 тем за раз: от большего числа люди устают."
+en = "NN/g advises 30–50 topics per session: more than that tires people."
+
+[[options]]
+name = "written form"
+ru = "Таблица или дерево: раздел, страницы внутри, связи между ними. Экраны рисуют потом."
+en = "A spreadsheet or a tree: section, pages inside, links between them. Screens are drawn later."
+
+[[knobs]]
+id = "labels"
+ru = "Чьими словами"
+en = "Whose words"
+choices = ["visitor", "company"]
+
+[tip]
+ru = "Дайте разложить темы по группам посетителям, а не коллегам. NN/g советует 15 человек."
+en = "Let visitors, not colleagues, sort the topics into groups. NN/g recommends 15 people."
+
+[[practice]]
+ru = "Выпишите все страницы и функции, по одной на карточку."
+en = "Write down every page and feature, one per card."
+
+[[practice]]
+ru = "Попросите людей сложить похожее вместе и назвать стопки."
+en = "Ask people to pile similar cards together and name the piles."
+
+[[practice]]
+ru = "Соберите дерево из того, что совпало у большинства."
+en = "Build a tree from what most people agreed on."
+
+[[practice]]
+ru = "Проверьте вопросом: «Где вы искали бы часы работы?»"
+en = "Test it with a question: “Where would you look for opening hours?”"
+
+[[practice]]
+ru = "Отдайте агенту дерево и только потом просите меню и страницы."
+en = "Give the agent the tree, and only then ask for the menu and pages."
+
+[prompt]
+ru = "Предложи information architecture сайта ботанического сада: 3–5 разделов, страницы внутри и связи между ними. Чьими словами назвать разделы: {labels} (visitor — как говорят посетители, company — по отделам). Покажи деревом, без дизайна. Для каждой страницы назови вопрос, с которым на неё приходят."
+en = "Suggest an information architecture for a botanical garden site: 3–5 sections, the pages inside and the links between them. Whose words to use for section names: {labels} (visitor means the way visitors speak, company means by department). Show it as a tree, no design. For every page name the question that brings people to it."
+
+[[confused]]
+name = "navbar"
+ru = "Полоса с пунктами на экране. Она показывает часть структуры, но не заменяет её."
+en = "A bar with items on the screen. It shows part of the structure but does not replace it."
+
+[[confused]]
+name = "user flow"
+ru = "Одна дорога к одной цели. Архитектура — карта всего содержимого."
+en = "One road to one goal. The architecture is a map of all the content."
+
+[[confused]]
+name = "sitemap.xml"
+ru = "Файл со списком адресов для поисковиков. Людям он не помогает."
+en = "A file with a list of addresses for search engines. It does not help people."
+
+[demo]
+html = '''
+<div class="garden">
+  <div class="bar" data-is="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V11M12 13C4 13 3 7 3 3c6 0 9 3 9 10zM12 16c0-6 4-8 9-8 0 5-3 8-9 8z"/></svg><b></b><b></b><b></b></div>
+  <p class="note" role="status"></p>
+  <div class="pile"><button type="button" class="name"></button><div class="set"><button type="button" class="topic" aria-pressed="false">[[Билеты|Tickets]]</button><button type="button" class="topic" aria-pressed="false">[[Часы|Hours]]</button></div></div>
+  <div class="pile"><button type="button" class="name"></button><div class="set"><button type="button" class="topic" aria-pressed="false">[[Розы|Roses]]</button><button type="button" class="topic" aria-pressed="false">[[Кактусы|Cacti]]</button></div></div>
+  <div class="pile"><button type="button" class="name" data-is="label"></button><div class="set"><button type="button" class="topic" aria-pressed="false" data-is="content">[[Лекции|Talks]]</button><button type="button" class="topic" aria-pressed="false">[[Кружок|Club]]</button></div></div>
+</div>
+'''
+css = '''
+.garden { max-width: 440px; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #f4f1e6; color: #1c3325; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; min-height: 40px; padding: 4px 8px; background: #1f5136; color: #fff; font-size: 0.8125rem; line-height: 1.2; }
+.bar svg { flex: none; width: 18px; fill: none; stroke: #bfe3a4; stroke-width: 2; }
+.bar b { font-weight: 600; }
+.note { min-height: 52px; padding: 8px; font-size: 0.875rem; line-height: 1.3; }
+.pile { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 4px; min-height: 44px; padding: 4px 8px; border-top: 1px solid #b9b494; }
+.pile.over { background: #e0ecc8; }
+.name { min-height: 34px; padding: 0; border: 0; background: none; font-size: 0.8125rem; font-weight: 700; text-align: left; }
+.picking .name { text-decoration: underline 2px #1f5136; text-underline-offset: 4px; }
+.set { display: flex; flex-wrap: wrap; gap: 4px; }
+.topic { min-height: 32px; padding: 0 6px; border: 1px solid #7d8a6b; border-radius: 4px; background: #fff; box-shadow: 0 1px 0 #7d8a6b; font-size: 0.8125rem; cursor: grab; }
+.topic[aria-pressed="true"] { border-color: #1f5136; background: #1f5136; color: #fff; }
+:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const NAMES = {
+  visitor: [["Прийти", "Visit"], ["Растения", "Plants"], ["Учиться", "Learn"]],
+  company: [["Финотдел", "Finance"], ["Агроотдел", "Agronomy"], ["Хозчасть", "Facilities"]],
+};
+const PLACES = { visitor: [0, 0, 1, 1, 2, 2], company: [0, 2, 1, 2, 1, 0] };
+const WORDS = [["Билеты", "Tickets"], ["Часы", "Hours"], ["Розы", "Roses"], ["Кактусы", "Cacti"], ["Лекции", "Talks"], ["Кружок", "Club"]];
+const garden = demo.querySelector(".garden"), note = demo.querySelector(".note"), topics = [...demo.querySelectorAll(".topic")];
+const piles = [...demo.querySelectorAll(".pile")], menu = demo.querySelectorAll(".bar b");
+let names = NAMES.visitor, picked = null;
+const pick = (topic) => {
+  picked = topic;
+  for (const other of topics) other.ariaPressed = other === topic;
+  garden.classList.toggle("picking", Boolean(topic));
+};
+const mark = () => {
+  for (const topic of topics) delete topic.dataset.is;
+  [...garden.querySelectorAll(".topic")].at(-1).dataset.is = "content";
+};
+const drop = (index) => {
+  if (!picked) return kit.say(note, "Сначала выберите страницу справа", "Pick a page on the right first");
+  const word = WORDS[topics.indexOf(picked)];
+  piles[index].querySelector(".set").append(picked);
+  pick(null);
+  mark();
+  kit.say(note, "«" + word[0] + "» теперь в разделе «" + names[index][0] + "»", "“" + word[1] + "” is now under “" + names[index][1] + "”");
+};
+for (const topic of topics) {
+  topic.draggable = true;
+  topic.addEventListener("dragstart", () => pick(topic));
+  topic.addEventListener("click", () => {
+    pick(topic === picked ? null : topic);
+    if (picked) kit.say(note, "Теперь нажмите на название раздела", "Now press the name of a section");
+  });
+}
+piles.forEach((pile, index) => {
+  pile.querySelector(".name").addEventListener("click", () => drop(index));
+  pile.addEventListener("dragover", (event) => { event.preventDefault(); pile.classList.add("over"); });
+  pile.addEventListener("dragleave", () => pile.classList.remove("over"));
+  pile.addEventListener("drop", (event) => { event.preventDefault(); pile.classList.remove("over"); drop(index); });
+});
+return (knobs) => {
+  names = NAMES[knobs.labels];
+  pick(null);
+  names.forEach((name, index) => {
+    kit.say(menu[index], ...name);
+    kit.say(piles[index].querySelector(".name"), ...name);
+  });
+  topics.forEach((topic, index) => piles[PLACES[knobs.labels][index]].querySelector(".set").append(topic));
+  mark();
+  if (knobs.labels === "visitor") kit.say(note, "Где часы работы? Сразу ясно: «Прийти»", "Opening hours? Clearly under “Visit”");
+  else kit.say(note, "Где часы работы? Угадайте отдел", "Opening hours? Guess the department");
+};
+'''

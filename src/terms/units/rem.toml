@@ -5,6 +5,8 @@ aliases = ["root em"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units",
+  "https://interfaces.rauno.me/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -76,6 +78,10 @@ value = 2
 min = 1.25
 max = 2.5
 step = 0.25
+
+[tip]
+ru = "В полях ввода на телефоне держите шрифт не меньше 16 px (1rem), иначе iPhone приблизит страницу при тапе."
+en = "Keep input text at 16 px (1rem) or more on phones, or iPhone will zoom the page on tap."
 
 [prompt]
 ru = "Задай размеры шрифтов в rem: обычный текст 1rem, заголовок {heading}rem. Размер шрифта у html в px не фиксируй. Проверь страницу при шрифте браузера {root} px."

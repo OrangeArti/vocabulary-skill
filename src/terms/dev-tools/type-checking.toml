@@ -50,6 +50,10 @@ name = "tsc --noEmit"
 ru = "Команда, которая только проверяет типы и не создаёт файлов."
 en = "A command that only checks types and writes no files."
 
+[tip]
+ru = "Ответы сервера и ввод пользователя проверяйте кодом во время работы, например через Zod: после сборки типы исчезают."
+en = "Validate server responses and user input with code at runtime, for example with Zod: types vanish after compilation."
+
 [prompt]
 ru = "Включи strict в TypeScript и исправь все ошибки типов. Не затыкай их через any и as: опиши настоящие типы. Добавь tsc --noEmit в проверку перед слиянием."
 en = "Turn on strict in TypeScript and fix every type error. Do not silence them with any or as: describe the real types. Add tsc --noEmit to the checks before merging."

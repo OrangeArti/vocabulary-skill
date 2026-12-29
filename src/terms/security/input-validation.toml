@@ -5,6 +5,7 @@ aliases = ["data validation"]
 sources = [
   "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
 ]
 
 [what]
@@ -54,6 +55,10 @@ en = "A description of correct data in one place. Libraries such as Zod and Pyda
 name = "400, 422"
 ru = "Коды ответа на неподходящие данные. Вместе с ними пишут, какое поле исправить."
 en = "Status codes for data that does not fit. They come with a note about which field to fix."
+
+[tip]
+ru = "Принимайте только перечисленные поля. Если записывать в базу всё, что пришло, человек может добавить `role: admin` и получить права."
+en = "Accept only listed fields. If you save whatever arrives, someone can add `role: admin` to a request and gain rights."
 
 [prompt]
 ru = "Добавь input validation на сервере через schema: количество — целое число от 1 до 10. На ошибку отвечай 400 и укажи поле и причину. Те же правила повтори в форме для быстрой подсказки."

@@ -5,6 +5,7 @@ aliases = ["object-relational mapping", "object-relational mapper"]
 sources = [
   "https://docs.djangoproject.com/en/stable/topics/db/queries/",
   "https://guides.rubyonrails.org/active_record_basics.html",
+  "https://guides.rubyonrails.org/active_record_querying.html",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "A query written by hand when the ORM cannot express what you need."
 name = "query log"
 ru = "Список запросов, которые ушли в базу. По нему видно, что ORM делает на самом деле."
 en = "A list of queries sent to the database. It shows what the ORM really does."
+
+[tip]
+ru = "Большие таблицы обходите порциями, а не загружайте целиком: в Rails это `find_each`, по умолчанию по 1000 записей."
+en = "Walk large tables in batches instead of loading them whole: Rails has `find_each`, 1000 records at a time by default."
 
 [prompt]
 ru = "Опиши таблицы `orders` и `customers` моделями ORM, которая уже есть в проекте. Покажи SQL, который получается для списка заказов, и проверь, что в нём есть LIMIT. Raw SQL — только с параметрами, без склейки строк."

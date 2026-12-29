@@ -1,0 +1,159 @@
+term = "Neon glow"
+level = "base"
+kind = "trend"
+aliases = ["neon sign", "outer glow", "glow effect"]
+sources = [
+  "https://css-tricks.com/how-to-create-neon-text-with-css/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+  "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+]
+
+[what]
+ru = "Свечение, как у неоновой вывески: почти белая трубка внутри и цветной свет вокруг. Работает только на тёмном фоне."
+en = "A glow like a neon sign: an almost white tube inside and colored light around it. Works only on a dark background."
+
+[search]
+ru = ["светящийся текст", "неоновая вывеска", "свечение вокруг кнопки", "буквы как из неона"]
+en = ["glowing text", "text like a neon sign", "light around a button"]
+
+[[parts]]
+name = "white core"
+side = "above"
+ru = "Сама трубка. Она почти белая, цвет даёт только свет вокруг."
+en = "The tube itself. It is almost white, and the color comes only from the light around."
+pro = { ru = "Красить буквы в цвет свечения — частая ошибка: трубка гаснет и текст читается хуже.", en = "Painting the letters in the glow color is a common mistake: the tube goes dull and the text is harder to read." }
+
+[[parts]]
+name = "halo"
+side = "below"
+ru = "Цветной ореол из нескольких теней: узкие яркие, широкие слабые."
+en = "The colored halo made of several shadows: narrow and bright, wide and weak."
+
+[[parts]]
+name = "dark wall"
+side = "below"
+ru = "Тёмный фон. На нём свет виден, на белом его просто нет."
+en = "The dark background. Light shows on it, and on white there is simply none."
+
+[[options]]
+name = "text"
+ru = "`text-shadow` в несколько слоёв. В разборе CSS-Tricks три белых до 21 px и пять цветных от 42 до 151 px."
+en = "`text-shadow` in several layers. The CSS-Tricks walkthrough uses three white ones up to 21 px and five colored from 42 to 151 px."
+
+[[options]]
+name = "frame"
+ru = "`box-shadow` снаружи и такая же с `inset` внутри: трубка светит в обе стороны."
+en = "`box-shadow` outside and the same with `inset` inside: a tube shines both ways."
+
+[[options]]
+name = "icon"
+ru = "`filter: drop-shadow()`: повторяет форму рисунка, а не его прямоугольник."
+en = "`filter: drop-shadow()` follows the shape of the drawing, not its box."
+
+[[options]]
+name = "high contrast mode"
+ru = "Тени там выключены. Текст должен читаться и без свечения."
+en = "Shadows are turned off there. The text must read without the glow too."
+
+[[knobs]]
+id = "power"
+ru = "Сила света"
+en = "Light power"
+unit = "%"
+value = 100
+min = 0
+max = 160
+step = 10
+
+[[knobs]]
+id = "hue"
+ru = "Цвет"
+en = "Hue"
+unit = "°"
+value = 22
+min = 0
+max = 360
+step = 2
+
+[tip]
+ru = "Одна вывеска на экран, один цвет, буквы почти белые. Если светится каждая карточка, не светится ничего."
+en = "One sign per screen, one color, letters almost white. If every card glows, nothing does."
+
+[[practice]]
+ru = "Возьмите почти чёрный фон с лёгким оттенком, а не чистый чёрный."
+en = "Take a near-black background with a slight tint, not pure black."
+
+[[practice]]
+ru = "Сделайте буквы белыми и добавьте 2–3 узкие белые тени."
+en = "Make the letters white and add 2–3 narrow white shadows."
+
+[[practice]]
+ru = "Добавьте 3–5 цветных теней, каждая заметно шире прошлой. Одной мало: свет выйдет плоским."
+en = "Add 3–5 colored shadows, each clearly wider than the last. One is not enough: the light looks flat."
+
+[[practice]]
+ru = "Подсветите стену рядом слабым радиальным градиентом того же цвета."
+en = "Light the wall nearby with a faint radial gradient in the same color."
+
+[[practice]]
+ru = "Мигните один раз при включении: не чаще трёх вспышек в секунду, а при `prefers-reduced-motion` без мигания."
+en = "Flicker once when it turns on: at most three flashes a second, and none under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай вывеску с neon glow: текст почти белый, три узкие белые тени и четыре широкие цветные с оттенком hsl {hue}°, сила свечения {power}%, фон почти чёрный. Рамка светится наружу и внутрь. При включении одно мигание, при prefers-reduced-motion без него. Остальной текст без свечения."
+en = "Make a sign with a neon glow: near-white text, three narrow white shadows and four wide colored ones with hue hsl {hue}°, glow power {power}%, near-black background. The frame shines both outward and inward. One flicker when it turns on, none under prefers-reduced-motion. No glow on other text."
+
+[image]
+ru = "Неоновая вывеска чайной на тёмной кирпичной стене ночью: тонкие стеклянные трубки с почти белой сердцевиной и оранжевым ореолом, контур чашки с паром, видны крепления и провод, тёплый отсвет на кирпиче, вокруг темно, вид спереди, один цвет света."
+en = "A neon sign of a tea house on a dark brick wall at night: thin glass tubes with an almost white core and an orange halo, the outline of a steaming cup, visible mounts and a wire, warm light spilling on the bricks, darkness around, front view, a single light color."
+
+[[confused]]
+name = "border beam"
+ru = "Светлая точка бежит по рамке. Неон светит весь и стоит на месте."
+en = "A bright dot runs along the border. Neon shines all over and stays still."
+
+[[confused]]
+name = "synthwave"
+ru = "Целая сцена: сетка, закат, хром. Неон там одна из деталей."
+en = "A whole scene: grid, sunset, chrome. Neon is one of its details."
+
+[[confused]]
+name = "layered shadow"
+ru = "Тёмная и падает вниз. Свечение цветное и расходится во все стороны."
+en = "Dark and falls downward. A glow is colored and spreads in all directions."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="wall">
+  <i class="dark" data-is="dark wall"></i>
+  <div class="sign"><i class="halo" data-is="halo"></i>
+    <svg viewBox="0 0 64 56" aria-hidden="true"><path d="M10 24h36v12q0 14-14 14h-8q-14 0-14-14zM46 28h5q7 0 7 6t-7 6h-6M20 17q-4-4 0-7t0-7M30 17q-4-4 0-7t0-7"/></svg>
+    <span class="letters" data-is="white core">[[ночной|night]]<br>[[чай|tea]]</span>
+  </div>
+  <button type="button" class="plug" aria-pressed="true">[[Выключить|Switch off]]</button>
+</div>
+'''
+css = '''
+.wall { --lamp: hsl(var(--hue) 100% 58% / min(1, var(--p) * 4)); --p: var(--power); position: relative; display: grid; justify-items: center; gap: 16px; padding: 24px 16px 14px; border-radius: 14px; background: radial-gradient(70% 70% at 50% 40%, hsl(var(--hue) 90% 50% / calc(var(--p) * 0.2)), transparent), repeating-linear-gradient(#0000 0 17px, #0a0809 17px 19px), repeating-linear-gradient(90deg, #1d1719 0 38px, #130f11 38px 40px); color: #fff; overflow: hidden; }
+.wall.off { --p: 0; }
+.dark { position: absolute; left: 6px; bottom: 6px; width: 34px; height: 34px; }
+.sign { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 3px solid #fff; border-radius: 18px; box-shadow: 0 0 calc(var(--p) * 5px) #fff, 0 0 calc(var(--p) * 14px) var(--lamp), 0 0 calc(var(--p) * 34px) var(--lamp), inset 0 0 calc(var(--p) * 5px) #fff, inset 0 0 calc(var(--p) * 14px) var(--lamp), inset 0 0 calc(var(--p) * 26px) hsl(var(--hue) 100% 50% / calc(var(--p) * 0.4)); }
+.halo { position: absolute; right: 8%; width: 30%; top: 100%; height: 14px; }
+.sign svg { width: 50px; flex: none; overflow: visible; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(var(--p) * 2px) #fff) drop-shadow(0 0 calc(var(--p) * 6px) var(--lamp)) drop-shadow(0 0 calc(var(--p) * 14px) var(--lamp)); }
+.letters { font-size: 1.5rem; font-weight: 500; line-height: 1.1; letter-spacing: 0.04em; filter: drop-shadow(0 0 calc(var(--p) * 2px) #fff) drop-shadow(0 0 calc(var(--p) * 6px) var(--lamp)) drop-shadow(0 0 calc(var(--p) * 16px) var(--lamp)); }
+.off .sign { border-color: #a79c9d; }
+.off .sign svg { stroke: #a79c9d; }
+.off .letters { color: #a79c9d; }
+.plug { position: relative; min-height: 40px; padding: 0 16px; border: 1px solid #8f8486; border-radius: 8px; background: #221b1d; font-size: 0.9375rem; font-weight: 600; }
+'''
+js = '''
+const wall = demo.querySelector(".wall"), sign = demo.querySelector(".sign"), plug = demo.querySelector(".plug");
+plug.addEventListener("click", () => {
+  const off = wall.classList.toggle("off");
+  plug.ariaPressed = !off;
+  kit.say(plug, ...(off ? ["Включить", "Switch on"] : ["Выключить", "Switch off"]));
+  if (!off && !kit.calm.matches) sign.animate({ opacity: [0.35, 1, 0.45, 1] }, { duration: 900, easing: "steps(6)" });
+});
+return (knobs) => { wall.style.setProperty("--power", knobs.power / 100); wall.style.setProperty("--hue", knobs.hue); };
+'''

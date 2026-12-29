@@ -5,6 +5,9 @@ aliases = ["perceived affordance"]
 sources = [
   "https://ixdf.org/literature/topics/affordances",
   "https://jnd.org/signifiers-not-affordances/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://developer.apple.com/design/human-interface-guidelines/buttons",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -20,6 +23,7 @@ name = "signifier"
 side = "above"
 ru = "Видимая подсказка, что сюда можно нажать: рамка, тень, цвет, подчёркивание."
 en = "A visible hint that you can press here: a border, shadow, color or underline."
+pro = { ru = "Наведение оформляйте внутри `@media (hover: hover)`, иначе на телефоне подсветка залипает после тапа.", en = "Put hover styles inside `@media (hover: hover)`, or on phones the highlight sticks after a tap." }
 
 [[parts]]
 name = "false affordance"
@@ -52,6 +56,10 @@ en = "The hand cursor and a hover change. Phones have neither, so they are not e
 name = "drag handle"
 ru = "Точки или полоски на краю подсказывают, что элемент можно перетащить."
 en = "Dots or lines on the edge hint that an item can be dragged."
+
+[tip]
+ru = "Дайте кнопке три отклика: наведение, нажатие и фокус. При нажатии часто чуть уменьшают её: `scale(0.97)`."
+en = "Give a button three responses: hover, press and focus. On press it is often scaled down slightly: `scale(0.97)`."
 
 [prompt]
 ru = "Проверь signifiers на этой странице: всё, что нажимается, должно выглядеть нажимаемым и без наведения, а всё остальное не должно быть похоже на кнопку. Ссылки в тексте подчеркни."
@@ -86,6 +94,7 @@ css = '''
 button.solid:active { translate: 0 3px; box-shadow: none; }
 .note { display: grid; place-items: center; min-height: 48px; text-align: center; }
 .honest { justify-self: center; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const [real, fake, plain] = demo.querySelectorAll(".thing");

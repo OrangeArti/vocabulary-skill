@@ -6,6 +6,8 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display",
   "https://www.w3.org/TR/css-fonts-4/#font-display-desc",
   "https://web.dev/articles/font-best-practices",
+  "https://web.dev/articles/css-size-adjust",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -74,6 +76,30 @@ value = 2
 min = 0.5
 max = 5
 step = 0.5
+
+[tip]
+ru = "Подгоните запасной шрифт под нужный через `size-adjust` в `@font-face`: при замене строки почти не сдвинутся."
+en = "Fit the fallback font to the web font with `size-adjust` in `@font-face`: the lines will barely move when it swaps."
+
+[[practice]]
+ru = "Оставьте только те начертания, которые реально используете."
+en = "Keep only the weights and styles you actually use."
+
+[[practice]]
+ru = "Положите файлы woff2 на свой сервер и уберите из них ненужные алфавиты."
+en = "Host woff2 files yourself and strip the alphabets you do not need."
+
+[[practice]]
+ru = "Сделайте preload только для шрифта, нужного на первом экране."
+en = "Preload only the font needed on the first screen."
+
+[[practice]]
+ru = "Задайте `font-display` и подгоните запасной шрифт через `size-adjust`."
+en = "Set `font-display` and fit the fallback font with `size-adjust`."
+
+[[practice]]
+ru = "Проверьте на замедленной сети, не прыгает ли текст."
+en = "Check on a throttled network that the text does not jump."
 
 [prompt]
 ru = "Подключи шрифт с font-display: {display}, файл woff2 положи на свой сервер и добавь preload. Проверь на медленной сети, где шрифт приходит через {load} с: страница не должна прыгать при замене."

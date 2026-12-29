@@ -1,6 +1,6 @@
 term = "Swiss style"
 level = "advanced"
-kind = "standard"
+kind = "historical"
 aliases = ["International Typographic Style"]
 sources = [
   "https://en.wikipedia.org/wiki/International_Typographic_Style",
@@ -63,9 +63,33 @@ value = 6
 min = 3
 max = 12
 
+[tip]
+ru = "Привяжите все отступы и размеры шрифта к одной шкале и выравнивайте по колонкам, а не на глаз."
+en = "Tie all spacing and type sizes to one scale and align to the columns, not by eye."
+
+[[practice]]
+ru = "Задайте сетку раньше картинок и цвета."
+en = "Set the grid before pictures and color."
+
+[[practice]]
+ru = "Возьмите один гротеск и два-три размера с большим скачком между ними."
+en = "Take one grotesque and two or three sizes with a big jump between them."
+
+[[practice]]
+ru = "Сдвиньте композицию от центра и оставьте одну большую пустоту."
+en = "Shift the composition off center and leave one large empty area."
+
+[[practice]]
+ru = "Проверьте выравнивание каждого элемента по колонке: без украшений заметен любой сбой."
+en = "Check every element against a column: with no decoration any slip shows."
+
 [prompt]
 ru = "Свёрстай афишу в Swiss style: сетка из {cols} колонок, крупный grotesque вроде Helvetica, текст flush left, асимметричная композиция, один яркий цвет. Без теней, рамок и центрирования."
 en = "Lay out the event page in Swiss style: a {cols}-column grid, a large grotesque such as Helvetica, flush left text, an asymmetric layout, one bright color. No shadows, borders or centering."
+
+[image]
+ru = "Афиша концерта в духе швейцарской типографики 1950-х: огромное слово плотным шрифтом без засечек прижато к левому краю, строгая сетка колонок, одна диагональ из красных полос, белая бумага, две краски, большая пустая область, без рамок и украшений."
+en = "A concert poster in the spirit of 1950s Swiss typography: a huge word in a tight sans serif set flush left, a strict column grid, one diagonal of red bars, white paper, two inks, a large empty area, no frames or ornaments."
 
 [[confused]]
 name = "minimalism"

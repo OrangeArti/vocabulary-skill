@@ -4,6 +4,7 @@ kind = "standard"
 aliases = ["exponential backoff"]
 sources = [
   "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+  "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
 ]
 
 [what]
@@ -28,6 +29,7 @@ en = "The pause before a try. It usually doubles each time."
 name = "jitter"
 ru = "Случайность в паузах. Без неё все клиенты повторят запрос в одну и ту же секунду."
 en = "Randomness in the pauses. Without it all clients would try again in the same second."
+pro = { ru = "Добавляйте случайность не только в повторы, но и в запуск регулярных задач, чтобы они не стартовали все разом.", en = "Add jitter to scheduled jobs too, not only retries, so they don’t all start at once." }
 
 [[options]]
 name = "base delay"
@@ -69,6 +71,10 @@ en = "Retries"
 value = 4
 min = 1
 max = 5
+
+[tip]
+ru = "Повторяйте только на одном уровне. Если каждый из пяти слоёв делает по три попытки, нагрузка на базу вырастает в 243 раза."
+en = "Retry at one layer only. If each of five layers makes three tries, the load on the database grows 243 times."
 
 [prompt]
 ru = "Добавь к запросам retry с exponential backoff: число повторов — {tries}, первая пауза {base} с, дальше вдвое длиннее, с full jitter. Повторяй только таймауты, 429 и 5xx, учитывай Retry-After. POST повторяй, только если у него есть Idempotency-Key."

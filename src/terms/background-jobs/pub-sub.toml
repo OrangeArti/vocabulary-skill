@@ -5,6 +5,7 @@ aliases = ["publish/subscribe", "publish-subscribe"]
 sources = [
   "https://docs.cloud.google.com/pubsub/docs/overview",
   "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+  "https://microservices.io/patterns/data/transactional-outbox.html",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "A subscription to some of the events only, for example orders above 100 eu
 name = "Google Pub/Sub, Amazon SNS, Redis"
 ru = "Готовые сервисы и программы с pub/sub. Redis не хранит сообщения для тех, кто был отключён."
 en = "Ready-made services and tools with pub/sub. Redis does not keep messages for those who were offline."
+
+[tip]
+ru = "Не теряйте события между базой и рассылкой: запишите событие в таблицу той же транзакцией, что и заказ, и отправляйте оттуда (transactional outbox)."
+en = "Don’t lose events between database and publishing: save the event in a table in the same transaction as the order and send it from there (outbox)."
 
 [prompt]
 ru = "Когда заказ оплачен, публикуй событие order.paid в topic orders. Письмо, склад и чек сделай отдельными подписчиками: ошибка одного не должна мешать другим. Повторно пришедшее событие обрабатывай один раз."

@@ -1,0 +1,159 @@
+term = "Microcopy"
+level = "base"
+kind = "heuristic"
+aliases = ["UX writing", "interface text", "button text"]
+sources = [
+  "https://www.nngroup.com/articles/ui-copy/",
+  "https://design-system.service.gov.uk/components/error-message/",
+]
+
+[what]
+ru = "Короткие тексты интерфейса: кнопки, подсказки, ошибки, пустые экраны. Говорят, что произойдёт и что делать дальше."
+en = "The short texts of an interface: buttons, hints, errors, empty screens. They say what will happen and what to do next."
+
+[search]
+ru = ["тексты на кнопках", "как написать текст ошибки", "микротекст", "непонятные надписи в интерфейсе", "что написать вместо ОК"]
+en = ["text on buttons", "how to word an error message", "what to write instead of OK", "words in the interface"]
+
+[[parts]]
+name = "title"
+side = "above"
+ru = "Заголовок. Называет дело: что отменяем, что не так, чего пока нет."
+en = "The title. It names the matter: what is being cancelled, what is wrong, what is not there yet."
+
+[[parts]]
+name = "hint"
+side = "above"
+ru = "Подробность, без которой не решиться: срок, сумма, что сохранилось."
+en = "The detail people need to decide: a date, an amount, what was kept."
+
+[[parts]]
+name = "button label"
+side = "below"
+ru = "Надпись на кнопке. Обещает ровно то, что случится после нажатия."
+en = "The words on the button. They promise exactly what happens after the press."
+pro = { ru = "Закройте заголовок рукой. Если по кнопкам всё ещё понятно, что они сделают, надписи хорошие.", en = "Cover the title with your hand. If the buttons still make sense alone, the labels are good." }
+
+[[options]]
+name = "button"
+ru = "Глагол, а если неясно, над чем, то и предмет: «Удалить папку», а не «Удалить»."
+en = "A verb, plus a noun when the object is unclear: “Delete folder”, not “Delete”."
+
+[[options]]
+name = "error"
+ru = "Что случилось и как исправить. GOV.UK не пишет в ошибках «пожалуйста», «извините», «неверный» и «ой»."
+en = "What happened and how to fix it. GOV.UK keeps “please”, “sorry”, “invalid” and “oops” out of errors."
+
+[[options]]
+name = "empty state"
+ru = "Почему пусто и с чего начать."
+en = "Why it is empty and where to start."
+
+[[options]]
+name = "confirmation"
+ru = "Вопрос с названием дела. Обе кнопки отвечают на него, а не «Да» и «Нет»."
+en = "A question that names the action. Both buttons answer it, instead of “Yes” and “No”."
+
+[[options]]
+name = "same words"
+ru = "Одно действие везде называется одинаково. Не «Удалить» здесь и «Убрать» там."
+en = "One action has one name everywhere. Not “Delete” here and “Remove” there."
+
+[[knobs]]
+id = "text"
+ru = "Тексты"
+en = "Wording"
+choices = ["specific", "vague"]
+
+[[knobs]]
+id = "screen"
+ru = "Экран"
+en = "Screen"
+choices = ["question", "error", "empty"]
+
+[tip]
+ru = "Назовите на кнопке само действие: «Отменить бронь», а не «ОК». В ошибке скажите, что случилось и как это исправить."
+en = "Name the action on the button: “Cancel booking”, not “OK”. In an error say what happened and how to fix it."
+
+[[practice]]
+ru = "Выпишите все надписи экрана в столбик и прочитайте без картинок."
+en = "List every text on the screen in a column and read it without the visuals."
+
+[[practice]]
+ru = "Замените «ОК», «Отправить» и «Далее» на глагол с предметом там, где неясно, что произойдёт."
+en = "Replace “OK”, “Submit” and “Next” with a verb and a noun wherever the result is unclear."
+
+[[practice]]
+ru = "Перепишите ошибки: что случилось, что сделать, что уже сохранено."
+en = "Rewrite the errors: what happened, what to do, what is already saved."
+
+[[practice]]
+ru = "Проверьте, что одно и то же действие везде названо одним словом."
+en = "Check that the same action has the same name everywhere."
+
+[[practice]]
+ru = "Прочитайте вслух. Если живой человек так не скажет, упростите."
+en = "Read it aloud. If no one would say it like that, make it simpler."
+
+[prompt]
+ru = "Перепиши microcopy брони на паром. Экран: {screen}, стиль: {text}. На кнопках глагол с предметом: «Отменить бронь» и «Оставить», без «ОК» и «Да». В подсказке срок и сумма возврата. В ошибках: что случилось и как исправить, без кодов и извинений. Одно действие везде называй одинаково. Покажи таблицу «было — стало»."
+en = "Rewrite the microcopy of the ferry booking. Screen: {screen}, style: {text}. Buttons use a verb and a noun: “Cancel booking” and “Keep it”, no “OK” or “Yes”. The hint gives the refund time and amount. Errors say what happened and how to fix it, with no codes or apologies. Name one action the same way everywhere. Show a before and after table."
+
+[[confused]]
+name = "marketing copy"
+ru = "Убеждает купить. Microcopy помогает закончить начатое."
+en = "Persuades you to buy. Microcopy helps you finish what you started."
+
+[[confused]]
+name = "placeholder"
+ru = "Серый текст внутри поля, который исчезает при вводе. Лишь одно из мест для microcopy."
+en = "Gray text inside a field that vanishes as you type. Just one of the places for microcopy."
+
+[demo]
+html = '''
+<div class="sheet">
+  <svg viewBox="0 0 64 40" width="51" height="32" aria-hidden="true"><path d="M6 22h52l-7 11H13z" fill="#c8321f"/><path d="M14 14h32v8H14z" fill="#16203a"/><path d="M20 7h16v7H20z" fill="#fff" stroke="#16203a" stroke-width="2"/><path d="M40 6h6v8h-6z" fill="#ffd23f" stroke="#16203a" stroke-width="2"/><path d="M18 18h24" stroke="#fff" stroke-width="2.500" stroke-dasharray="4 3"/><path d="M1 36q5-5 10 0t10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#1d3fbb" stroke-width="3" stroke-linecap="round"/></svg>
+  <b class="ask"><span data-is="title"></span></b>
+  <p class="why"><span data-is="hint"></span></p>
+  <div class="answers"><button type="button" class="btn ghost"></button><button type="button" class="btn" data-is="button label"></button></div>
+</div>
+<p class="note" role="status"></p>
+'''
+css = '''
+.sheet { display: grid; grid-template-columns: 1fr auto; align-content: space-between; gap: 8px 12px; min-height: 176px; padding: 14px 12px 12px; border-radius: 14px; background: #fff; color: var(--ink); }
+.sheet svg { grid-column: 2; grid-row: 1; }
+.ask { grid-column: 1; grid-row: 1; font-size: 1.125rem; line-height: 1.2; }
+.why { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.35; }
+.why > span { display: block; }
+.answers { grid-column: 1 / -1; display: flex; gap: 8px; }
+.answers .btn { flex: 1 1 auto; min-height: 40px; padding: 0 4px; font-size: 0.875rem; white-space: nowrap; }
+.note { width: 62%; min-height: 48px; margin-top: 8px; }
+'''
+js = '''
+const TEXTS = {
+  specific: {
+    question: [["Отменить бронь на паром?", "Cancel your ferry booking?"], ["Завтра, 14:30. Вернём 2400 ₽ за три дня.", "Tomorrow, 2:30 pm. You get €24 back within three days."], ["Отменить бронь", "Cancel booking"], ["Бронь отменена, деньги в пути", "Booking cancelled, refund on its way"], ["Оставить", "Keep it"], ["Бронь осталась за вами", "The booking is still yours"]],
+    error: [["В номере не хватает цифры", "One digit is missing"], ["Введено 9 из 10. Остальные поля сохранены.", "You typed 9 of 10. Everything else is saved."], ["Исправить номер", "Fix the number"], ["Курсор уже в поле телефона", "The cursor is in the phone field"]],
+    empty: [["Поездок пока нет", "No trips yet"], ["Купите билет, и он появится здесь.", "Buy a ticket and it will show up here."], ["Выбрать рейс", "Choose a ferry"], ["Открылось расписание", "The timetable opened"]],
+  },
+  vague: {
+    question: [["Вы уверены?", "Are you sure?"], ["Это действие необратимо.", "This action is irreversible."], ["ОК", "OK"], ["Что именно сейчас произошло?", "What exactly just happened?"], ["Отмена", "Cancel"], ["Отменилась бронь или вопрос?", "Was it the booking or the question?"]],
+    error: [["Ошибка 422", "Error 422"], ["Пожалуйста, введите валидные данные.", "Please enter valid data."], ["ОК", "OK"], ["А что исправлять?", "But what needs fixing?"]],
+    empty: [["Нет данных", "No data"], ["Список пуст.", "The list is empty."], ["Создать", "Create"], ["Создать что?", "Create what?"]],
+  },
+};
+const [other, main] = demo.querySelectorAll(".btn"), note = demo.querySelector(".note");
+let set = { text: "specific", screen: "question" };
+function draw() {
+  const [title, hint, label, , second] = TEXTS[set.text][set.screen];
+  kit.say(demo.querySelector(".ask span"), ...title);
+  kit.say(demo.querySelector(".why span"), ...hint);
+  kit.say(main, ...label);
+  other.hidden = !second;
+  if (second) kit.say(other, ...second);
+  kit.say(note, "Нажмите на кнопку", "Press a button");
+}
+main.addEventListener("click", () => kit.say(note, ...TEXTS[set.text][set.screen][3]));
+other.addEventListener("click", () => kit.say(note, ...(TEXTS[set.text][set.screen][5] ?? ["", ""])));
+return (knobs) => { set = knobs; draw(); };
+'''

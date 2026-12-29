@@ -71,6 +71,10 @@ value = 4
 min = 3
 max = 6
 
+[tip]
+ru = "Если шагов меньше трёх, не ставьте индикатор: он только занимает место."
+en = "With fewer than three steps, skip the indicator: it only takes up space."
+
 [prompt]
 ru = "Добавь над формой progress steps, шагов {steps}: пройденные с галочкой, текущий выделен, впереди бледные, между ними connector. Рядом текст «Шаг 2 из {steps}». Вернуться назад можно без потери введённого."
 en = "Add progress steps with {steps} steps above the form: completed ones with a check mark, the current one highlighted, upcoming ones pale, connectors in between. Show “Step 2 of {steps}” next to it. Going back must keep what was typed."

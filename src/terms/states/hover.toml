@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
   "https://m3.material.io/foundations/interaction/states/state-layers",
+  "https://atlassian.design/foundations/motion/",
 ]
 
 [what]
@@ -80,6 +81,11 @@ value = 150
 min = 0
 max = 1000
 step = 50
+good = [50, 150]
+
+[tip]
+ru = "Отклик на наведение держите в пределах 50–150 ms: дольше интерфейс кажется вялым."
+en = "Keep the hover response within 50–150 ms: any longer and the interface feels sluggish."
 
 [prompt]
 ru = "Добавь строкам списка hover: фон — цвет акцента с прозрачностью {tint}%, transition {time} ms, cursor: pointer. Оберни в @media (hover: hover), чтобы на телефоне не залипало. То же состояние покажи и для :focus-visible."

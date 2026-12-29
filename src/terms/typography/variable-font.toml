@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts",
   "https://web.dev/articles/variable-fonts",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -59,6 +60,10 @@ value = 640
 min = 400
 max = 900
 step = 10
+
+[tip]
+ru = "Не меняйте толщину при наведении и выборе: буквы становятся шире, и соседи сдвигаются. Меняйте цвет или фон."
+en = "Do not change weight on hover or selection: letters get wider and neighbors shift. Change color or background instead."
 
 [prompt]
 ru = "Подключи вариативный шрифт одним файлом woff2 вместо отдельных начертаний. В @font-face укажи диапазон font-weight, заголовкам поставь {weight}."

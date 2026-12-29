@@ -1,0 +1,175 @@
+term = "Scroll-driven animation"
+level = "advanced"
+kind = "standard"
+aliases = ["scroll-linked animation", "scrubbing"]
+sources = [
+  "https://developer.chrome.com/docs/css-ui/scroll-driven-animations",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Анимацию ведёт прокрутка, а не время. Листаете вниз — она идёт вперёд, вверх — назад, остановились — замерла."
+en = "The scroll drives the animation, not the clock. Scroll down and it plays, up and it rewinds, stop and it freezes."
+
+[search]
+ru = ["анимация привязана к прокрутке", "анимация идёт назад при прокрутке вверх", "управлять анимацией скроллом", "перемотка анимации прокруткой"]
+en = ["animation tied to scroll", "animation plays backwards when I scroll up", "scroll controls the animation"]
+
+[[parts]]
+name = "animation"
+side = "above"
+ru = "То, что движется. Своего времени у него нет, только место прокрутки."
+en = "The thing that moves. It has no time of its own, only the scroll position."
+
+[[parts]]
+name = "scroller"
+side = "below"
+ru = "Область, которую листают. Её начало — это 0% анимации, конец — 100%."
+en = "The area being scrolled. Its start is 0% of the animation and its end is 100%."
+
+[[parts]]
+name = "range"
+side = "above"
+ru = "Отрезок прокрутки, на котором идёт анимация. До и после него ничего не движется."
+en = "The stretch of scroll where the animation runs. Before and after it nothing moves."
+
+[[options]]
+name = "scroll()"
+ru = "Считает от начала до конца всей прокрутки. Подходит для полоски прогресса и шапки."
+en = "Counts from the start to the end of the whole scroll. Good for a progress bar or a header."
+
+[[options]]
+name = "view()"
+ru = "Считает, пока сам элемент проходит через экран. Подходит для картинок и блоков."
+en = "Counts while the element itself crosses the screen. Good for pictures and blocks."
+
+[[options]]
+name = "animation-range"
+ru = "С какого места прокрутки начать и на каком закончить, например `entry 25% cover 50%`."
+en = "Where in the scroll to begin and end, for example `entry 25% cover 50%`."
+
+[[options]]
+name = "support"
+ru = "Во всех главных браузерах с октября 2026 года. Для старых версий нужен запасной вид."
+en = "In all major browsers since October 2026. Older versions need a fallback."
+
+[[knobs]]
+id = "start"
+ru = "Начало"
+en = "Start"
+unit = "%"
+value = 0
+min = 0
+max = 40
+step = 5
+
+[[knobs]]
+id = "end"
+ru = "Конец"
+en = "End"
+unit = "%"
+value = 100
+min = 60
+max = 100
+step = 5
+
+[tip]
+ru = "Ставьте `linear`: скорость уже задаёт рука. Двигайте `transform` и `opacity`, тогда анимация не отстаёт от прокрутки."
+en = "Use `linear`: the hand already sets the speed. Animate `transform` and `opacity` so the motion keeps up with the scroll."
+
+[[practice]]
+ru = "Сначала сделайте страницу, которая понятна без анимации. Её увидят в старых браузерах."
+en = "First build a page that makes sense without the animation. Older browsers will show exactly that."
+
+[[practice]]
+ru = "Опишите движение обычными `@keyframes` с `linear`."
+en = "Describe the motion with ordinary `@keyframes` and `linear`."
+
+[[practice]]
+ru = "Добавьте `animation-timeline` после `animation`: короткая запись сбрасывает его."
+en = "Put `animation-timeline` after `animation`: the shorthand resets it."
+
+[[practice]]
+ru = "Сузьте `animation-range`, чтобы главное случилось, пока блок посередине экрана, а не у края."
+en = "Narrow the `animation-range` so the key moment happens mid-screen, not at the edge."
+
+[[practice]]
+ru = "Оберните всё в `@supports (animation-timeline: scroll())` и отключите при `prefers-reduced-motion`."
+en = "Wrap it in `@supports (animation-timeline: scroll())` and turn it off under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай scroll-driven animation на CSS: @keyframes с linear, animation-timeline: scroll(), animation-range от {start}% до {end}%. Анимируй только transform и opacity. Оберни в @supports, без поддержки и при prefers-reduced-motion показывай готовый вид."
+en = "Build a scroll-driven animation in CSS: @keyframes with linear, animation-timeline: scroll(), animation-range from {start}% to {end}%. Animate only transform and opacity. Wrap it in @supports; without support and under prefers-reduced-motion show the finished state."
+
+[[confused]]
+name = "scroll reveal"
+ru = "Прокрутка только запускает анимацию, дальше она идёт сама по времени."
+en = "The scroll only starts the animation; after that it runs on its own time."
+
+[[confused]]
+name = "parallax"
+ru = "Частный случай: слои привязаны к прокрутке, но с разной скоростью."
+en = "A special case: layers tied to the scroll but moving at different speeds."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="scroller" tabindex="0" role="region" aria-labelledby="scroll-driven-animation-hint">
+    <div class="scene">
+      <div class="road">
+        <span class="mover"><svg data-is="animation" viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><path fill="#84450a" d="M2 4h26v20H2z"/><path fill="#c9772a" d="M30 10h9l7 7v7H30z"/><circle cx="12" cy="26" r="5" fill="#16203a"/><circle cx="37" cy="26" r="5" fill="#16203a"/></svg></span>
+        <svg class="home" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="#16203a" d="M16 2l15 13h-4v16H5V15H1z"/><path fill="#ffd23f" d="M12 19h8v12h-8z"/></svg>
+      </div>
+      <div class="rail"><span class="range" data-is="range"></span><span class="dot"></span></div>
+      <div class="info"><b class="state"></b><b class="share">0%</b></div>
+    </div>
+    <div class="text">
+      <span class="line"></span><span class="line"></span><span class="line short"></span><span class="pic"></span>
+      <span class="line"></span><span class="line"></span><span class="line short"></span><span class="pic"></span>
+      <span class="line"></span><span class="line"></span><span class="line short"></span>
+    </div>
+  </div>
+  <span class="pin" data-is="scroller"></span>
+  <p class="note" id="scroll-driven-animation-hint">[[Прокрутите вниз, потом вверх|Scroll down, then back up]]</p>
+</div>
+'''
+css = '''
+.scroller { height: 216px; border-radius: 10px; overflow: hidden auto; background: #fff; color: var(--ink); }
+.scene { position: sticky; top: 0; padding: 8px 16px; background: #fff; box-shadow: 0 2px 0 var(--surface); }
+.info { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.share { font-variant-numeric: tabular-nums; }
+.road { position: relative; height: 36px; }
+.mover { position: absolute; left: 0; bottom: 0; width: 100%; height: 32px; transform: translateX(calc(var(--done, 0) * (100% - 84px))); }
+.home { position: absolute; right: 0; bottom: 0; }
+.rail { position: relative; height: 6px; border-radius: 3px; background: #c6cedd; }
+.range { position: absolute; top: 0; bottom: 0; left: var(--start); right: calc(100% - var(--end)); border-radius: 3px; background: var(--movement); }
+.dot { position: absolute; left: calc(var(--at, 0) * (100% - 14px)); top: -4px; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.text { display: grid; gap: 12px; padding: 16px; }
+.short { width: 60%; }
+.pin { height: 2px; margin-top: -10px; pointer-events: none; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const state = demo.querySelector(".state");
+const share = demo.querySelector(".share");
+let set = { start: 0, end: 100 }, shown = "";
+const names = { wait: ["Заказ собран", "Order packed"], road: ["Заказ едет", "On the way"], done: ["Доставлен", "Delivered"] };
+const move = () => {
+  const at = Math.min(1, Math.max(0, scroller.scrollTop / (scroller.scrollHeight - scroller.clientHeight - 1)));
+  const done = Math.min(1, Math.max(0, (at * 100 - set.start) / (set.end - set.start)));
+  const next = done === 0 ? "wait" : done === 1 ? "done" : "road";
+  demo.style.setProperty("--at", at);
+  demo.style.setProperty("--done", kit.calm.matches ? Math.round(done) : done);
+  share.textContent = Math.round(done * 100) + "%";
+  if (next !== shown) kit.say(state, ...names[next]);
+  shown = next;
+};
+scroller.addEventListener("scroll", move);
+return (knobs) => {
+  set = knobs;
+  demo.style.setProperty("--start", knobs.start + "%");
+  demo.style.setProperty("--end", knobs.end + "%");
+  move();
+};
+'''

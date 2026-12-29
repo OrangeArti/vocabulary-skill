@@ -2,7 +2,10 @@ term = "Database table"
 level = "base"
 kind = "standard"
 aliases = ["table", "SQL table"]
-sources = ["https://www.postgresql.org/docs/current/ddl-basics.html"]
+sources = [
+  "https://www.postgresql.org/docs/current/ddl-basics.html",
+  "https://www.postgresql.org/docs/current/datatype-numeric.html",
+]
 
 [what]
 ru = "Место в базе для данных одного вида: клиенты, заказы. Похоже на лист Excel, но у каждого столбца строгий тип."
@@ -52,6 +55,10 @@ en = "The value the database fills in when none is given."
 name = "schema"
 ru = "Описание таблиц: какие есть столбцы, их типы и связи."
 en = "The description of the tables: their columns, types and links."
+
+[tip]
+ru = "Деньги храните в точном типе `numeric` или целым числом копеек, а не в `float`: дробные типы с плавающей точкой округляют."
+en = "Store money as exact `numeric` or as a whole number of cents, never `float`: floating-point types round."
 
 [prompt]
 ru = "Создай таблицу `users`: `id` — primary key, `name` — text NOT NULL, `age` — integer, может быть NULL, `created_at` — timestamp with time zone, по умолчанию время создания."

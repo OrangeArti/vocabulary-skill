@@ -5,6 +5,8 @@ aliases = ["stepper", "numeric stepper", "spinbutton"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
   "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/",
+  "https://vercel.com/design/guidelines",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -26,6 +28,7 @@ name = "value"
 side = "below"
 ru = "Само число. Его можно и напечатать."
 en = "The number itself. You can type it too."
+pro = { ru = "Задайте `font-variant-numeric: tabular-nums`, чтобы число не дёргалось по ширине при нажатии на кнопки.", en = "Set `font-variant-numeric: tabular-nums` so the number does not shift in width as you click." }
 
 [[parts]]
 name = "increment"
@@ -82,6 +85,10 @@ en = "Minimum"
 value = 0
 min = 0
 max = 4
+
+[tip]
+ru = "Не запрещайте печатать «неправильные» символы: примите ввод и объясните ошибку, иначе непонятно, почему клавиша молчит."
+en = "Do not block keystrokes: accept the input and explain the error, otherwise a dead key is a mystery."
 
 [prompt]
 ru = "Добавь number input «Гости» с кнопками − и +: от {min} до {max}, шаг {step}. На границе кнопка disabled, число можно ввести с клавиатуры, а лишнее исправляется до ближайшего допустимого."

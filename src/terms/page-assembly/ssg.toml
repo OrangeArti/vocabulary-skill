@@ -46,6 +46,10 @@ name = "revalidate"
 ru = "Через сколько секунд страницу с ISR можно собрать заново. Например, `60`."
 en = "After how many seconds an ISR page may be built again. For example, `60`."
 
+[tip]
+ru = "С ISR часто берут большой `revalidate`, например час, а не секунду. Если обновить нужно сразу, пересобирайте страницу по запросу."
+en = "With ISR, prefer a long `revalidate`, such as an hour rather than a second. If an update is urgent, revalidate on demand."
+
 [prompt]
 ru = "Блог сделай на SSG: страницы собираются при build и раздаются через CDN. Когда статью меняют в CMS, новый build должен запускаться сам, по webhook."
 en = "Build the blog with SSG: pages are made at build time and served from a CDN. When a post changes in the CMS, a webhook should start a new build automatically."

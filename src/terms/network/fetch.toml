@@ -2,7 +2,10 @@ term = "Fetch"
 level = "base"
 kind = "standard"
 aliases = ["fetch request", "fetch API"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+]
 
 [what]
 ru = "Запрос страницы к серверу без перезагрузки: отправить или получить данные. Так же называется функция в JavaScript."
@@ -22,6 +25,7 @@ name = "status"
 side = "below"
 ru = "Код ответа. От 200 до 299 — успех, тогда `response.ok` равен `true`."
 en = "The answer’s code. 200 to 299 means success, and `response.ok` is `true`."
+pro = { ru = "Проверьте `response.ok` до `response.json()`: на странице ошибки часто приходит не JSON, и разбор падает с непонятным сообщением.", en = "Check `response.ok` before `response.json()`: an error page is often not JSON, and parsing fails with a confusing message." }
 
 [[parts]]
 name = "body"
@@ -53,6 +57,10 @@ en = "Errors: `404` is not found, `500` is a broken server. Fetch does not treat
 name = "network error"
 ru = "Сервер недоступен. Ответа нет совсем, ошибку ловят через `catch`."
 en = "The server cannot be reached. There is no answer at all, and `catch` gets the error."
+
+[tip]
+ru = "Повторяйте сами только безопасные запросы вроде GET. Повтор POST после обрыва связи может создать второй заказ."
+en = "Auto-retry only safe requests such as GET. Retrying a POST after a dropped connection can create a second order."
 
 [prompt]
 ru = "Загружай список товаров через fetch с GET /api/products. Проверяй response.ok, отдельно обрабатывай сетевую ошибку. Покажи состояния: загрузка, ошибка с кнопкой «Повторить», пустой список."

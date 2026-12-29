@@ -19,6 +19,7 @@ name = "primary"
 side = "above"
 ru = "Первое, что видно. На экране такое место обычно одно."
 en = "The first thing you see. A screen usually has one such spot."
+pro = { ru = "Рядом с главной кнопкой вторую делайте контурной или текстовой: две залитые спорят друг с другом.", en = "Next to the main button, make the second one outlined or plain text: two filled buttons compete." }
 
 [[parts]]
 name = "secondary"
@@ -51,6 +52,10 @@ en = "Important text has more contrast, minor text is muted but still readable: 
 name = "spacing"
 ru = "Воздух вокруг выделяет элемент и отделяет группы друг от друга."
 en = "Empty space around an element makes it stand out and separates groups."
+
+[tip]
+ru = "Размойте снимок экрана на 5–10 px или прищурьтесь: главное всё ещё должно выделяться первым."
+en = "Blur a screenshot by 5–10 px or squint: the main thing should still stand out first."
 
 [prompt]
 ru = "Выстрой visual hierarchy: один primary элемент на экран, крупный и жирный; secondary средний; tertiary мелкий и приглушённый, контраст не ниже 4.5:1. Не больше трёх размеров текста."

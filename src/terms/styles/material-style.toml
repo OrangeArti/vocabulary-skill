@@ -72,9 +72,29 @@ value = 290
 min = 0
 max = 360
 
+[tip]
+ru = "Ripple запускайте из точки касания сразу при нажатии, не дожидаясь ответа сервера."
+en = "Start the ripple from the touch point as soon as it is pressed, without waiting for the server."
+
+[[practice]]
+ru = "Выберите один исходный цвет и постройте от него всю палитру."
+en = "Choose one source color and build the whole palette from it."
+
+[[practice]]
+ru = "Разложите элементы по высотам и не придумывайте новых уровней."
+en = "Sort elements by height and do not invent new levels."
+
+[[practice]]
+ru = "Поменяйте форму, шрифт и цвет под свой продукт: со значениями по умолчанию он похож на тысячи других."
+en = "Change shape, type and color for your product: with the defaults it looks like thousands of others."
+
 [prompt]
 ru = "Сделай экран по Material Design 3: карточка с elevation level {level}, filled button для главного действия, FAB внизу справа, ripple при нажатии. Палитру построй от seed color с оттенком {hue}°."
 en = "Build the screen with Material Design 3: a card at elevation level {level}, a filled button for the main action, a FAB at the bottom right, a ripple on press. Derive the palette from a seed color with hue {hue}°."
+
+[image]
+ru = "Композиция из листов цветной бумаги на разной высоте: каждый лист ровный и матовый, отбрасывает мягкую тень на нижний, четыре оттенка одного сиреневого и один жёлтый круг. Свет сверху, вид строго сверху, простая геометрия."
+en = "A composition of colored paper sheets at different heights: each sheet is flat and matte and casts a soft shadow on the one below, four tones of one violet and a single yellow circle. Light from above, straight top-down view, simple geometry."
 
 [[confused]]
 name = "flat design"
@@ -129,6 +149,7 @@ css = '''
 }
 .fab svg { display: block; width: 24px; margin: auto; fill: currentColor; }
 .drop { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const count = demo.querySelector(".count");

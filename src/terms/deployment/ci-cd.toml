@@ -61,6 +61,10 @@ name = "secrets"
 ru = "Ключи для выпуска. Хранятся в настройках сервиса, а не в коде."
 en = "Keys needed for a release. They are kept in the service settings, not in the code."
 
+[tip]
+ru = "Держите проверки быстрыми, по возможности до 10 минут, а сломанную сборку чините в первую очередь."
+en = "Keep the checks fast, within 10 minutes if you can, and fix a broken build before anything else."
+
 [prompt]
 ru = "Настрой CI/CD в GitHub Actions. На каждый pull request запускай линтер, тесты и сборку. После слияния в main выпускай версию сама, но только если все проверки зелёные. Ключи храни в secrets."
 en = "Set up CI/CD in GitHub Actions. Run the linter, tests and build on every pull request. After a merge to main, deploy automatically, but only if all checks are green. Keep keys in secrets."

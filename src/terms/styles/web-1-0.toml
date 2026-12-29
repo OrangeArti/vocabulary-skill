@@ -1,0 +1,194 @@
+term = "Web 1.0"
+level = "base"
+kind = "historical"
+aliases = ["GeoCities style", "90s website", "old web"]
+sources = [
+  "https://en.wikipedia.org/wiki/Web_1.0",
+  "https://designobserver.com/olia-lialina-relics-of-the-lost-web/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+]
+
+[what]
+ru = "Домашняя страничка 1990-х: фон плиткой, синие ссылки, счётчик посещений, гостевая книга, мигающие картинки."
+en = "A 1990s personal home page: tiled background, blue links, a visitor counter, a guestbook, blinking pictures."
+
+[search]
+ru = ["сайт из девяностых", "домашняя страничка со счётчиком", "бегущая строка и гостевая книга", "старый интернет"]
+en = ["website from the 90s", "home page with visitor counter", "scrolling text and guestbook"]
+
+[[parts]]
+name = "tiled background"
+side = "above"
+ru = "Маленькая картинка, повторённая плиткой на весь фон."
+en = "A small picture repeated like tiles across the whole background."
+
+[[parts]]
+name = "marquee"
+side = "above"
+ru = "Бегущая строка. Раньше её делал тег `<marquee>`, теперь хватает анимации в CSS."
+en = "Scrolling text. The `<marquee>` tag used to do it, now a CSS animation is enough."
+pro = { ru = "Если строка бежит дольше 5 секунд, рядом нужна кнопка «Пауза».", en = "If the text runs longer than 5 seconds, put a Pause button next to it." }
+
+[[parts]]
+name = "counter"
+side = "below"
+ru = "Счётчик посещений: сколько раз открывали страницу."
+en = "A visitor counter: how many times the page was opened."
+
+[[parts]]
+name = "88x31 button"
+side = "below"
+ru = "Картинка-кнопка 88 × 31 px со ссылкой на друзей или любимую программу."
+en = "An 88 × 31 px picture button linking to friends or a favorite program."
+
+[[options]]
+name = "guestbook"
+ru = "Гостевая книга: отдельная страница, где посетители оставляли пару слов. Предок комментариев."
+en = "A page where visitors left a few words. The ancestor of comments."
+
+[[options]]
+name = "under construction"
+ru = "Знак «Страница строится» с жёлто-чёрными полосами."
+en = "The “under construction” sign with yellow and black stripes."
+
+[[options]]
+name = "tables"
+ru = "Страницу раскладывали таблицами и рамками, потому что других способов почти не было."
+en = "Pages were laid out with tables and frames, as there was hardly any other way."
+
+[[options]]
+name = "best for"
+ru = "Личные страницы, фан-сайты, шутливые промо, сайты музыкантов."
+en = "Personal pages, fan sites, playful promos, musicians’ sites."
+
+[[knobs]]
+id = "year"
+ru = "Как в году"
+en = "Year"
+choices = ["1997", "2026"]
+
+[[knobs]]
+id = "tile"
+ru = "Плитка фона"
+en = "Background tile"
+unit = "px"
+value = 48
+min = 16
+max = 96
+step = 8
+
+[tip]
+ru = "Берите приметы, а не поломки: плитка, счётчик, баннеры. Текст держите на ровной подложке, а всему, что бежит, дайте «Паузу»."
+en = "Take the signs, not the flaws: tiles, a counter, badges. Keep text on a plain backing and give anything that moves a Pause button."
+
+[[practice]]
+ru = "Напишите от первого лица, про одно увлечение и с подробностями. Голос важнее гифок."
+en = "Write in the first person about one hobby, with details. The voice matters more than the GIFs."
+
+[[practice]]
+ru = "Нарисуйте свою маленькую плитку и проверьте, что швов не видно."
+en = "Draw your own small tile and check that no seams show."
+
+[[practice]]
+ru = "Положите текст на однотонную ячейку, ссылки оставьте синими и подчёркнутыми."
+en = "Put text on a solid cell and keep links blue and underlined."
+
+[[practice]]
+ru = "Оживите счётчик и гостевую книгу: пусть считают и сохраняют по-настоящему."
+en = "Make the counter and the guestbook work: let them really count and save."
+
+[[practice]]
+ru = "Проверьте страницу на телефоне и с клавиатуры: тут старина не нужна."
+en = "Test the page on a phone and with a keyboard: nobody needs nostalgia there."
+
+[prompt]
+ru = "Сделай личную страницу о кактусах, как в {year} году, в духе Web 1.0: фон плиткой {tile} px, заголовок шрифтом с засечками, синие подчёркнутые ссылки на светлой ячейке, счётчик посещений, гостевая книга, кнопки 88×31. Бегущая строка с кнопкой «Пауза», при prefers-reduced-motion стоит. Вёрстка современная, без таблиц, работает от 320 px."
+en = "Make a personal page about cacti as in {year}, in the spirit of Web 1.0: a {tile} px tiled background, a serif headline, blue underlined links on a light cell, a visitor counter, a guestbook, 88×31 buttons. Scrolling text with a Pause button, still under prefers-reduced-motion. Modern layout without tables, works from 320 px."
+
+[image]
+ru = "Баннер домашней странички 1997 года: кактус в горшке, рисунок в 16 цветов с грубыми пиксельными краями и шахматным смешением цветов, рядом объёмные буквы с радужным переходом, фон — плитка ночного неба со звёздами, снизу жёлто-чёрная полоса. Низкое разрешение, всё по центру."
+en = "A 1997 home page banner: a potted cactus drawn in 16 colors with rough pixel edges and checkerboard color mixing, beside it beveled letters with a rainbow gradient, a tiled night sky with stars behind, a yellow and black stripe below. Low resolution, everything centered."
+
+[[confused]]
+name = "retro OS"
+ru = "Подражает рабочему столу: окна, «Пуск», серые кнопки. Web 1.0 — страничка внутри браузера."
+en = "Imitates the desktop: windows, Start, gray buttons. Web 1.0 is a page inside the browser."
+
+[[confused]]
+name = "brutalism"
+ru = "Голый и строгий нарочно. Web 1.0 украшали от души, чем умели."
+en = "Bare and strict on purpose. Web 1.0 pages were decorated with love and whatever was at hand."
+
+[[confused]]
+name = "anti-design"
+ru = "Ломает правила ради провокации. Здесь правил просто ещё не знали."
+en = "Breaks the rules to provoke. Here the rules were simply not known yet."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="home">
+  <i class="wall" data-is="tiled background"></i>
+  <p class="big">[[Кактусы Вали|Val’s Cacti]]</p>
+  <div class="strip"><div class="run" data-is="marquee"><span class="tape">[[*** Добро пожаловать! У меня зацвёл эхинопсис! ***|*** Welcome! My echinopsis is in bloom! ***]]</span></div><button type="button" class="play" aria-pressed="false"><span class="hidden">[[Бегущая строка|Scrolling text]]</span><svg viewBox="0 0 12 12" aria-hidden="true"><path class="go" d="M3 1l8 5-8 5z"/><path class="stop" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div>
+  <div class="cell">
+    <p class="text" role="status"></p>
+    <p class="links"><button type="button" class="a">[[Гостевая|Guestbook]]</button><button type="button" class="a">[[Мои колючки|My plants]]</button></p>
+  </div>
+  <div class="low"><span class="count" data-is="counter"></span><span class="badge build" data-is="88x31 button"><b>[[СТРОИТСЯ|BUILDING]]</b></span></div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.home { position: relative; overflow: hidden; padding: 10px 12px 14px; color: #000; font: 1rem/1.3 "Times New Roman", Times, serif; text-align: center; }
+.wall { position: absolute; inset: 0; background: radial-gradient(2.5% 13% at 66% 72%, #ffe94d 96%, #0000), radial-gradient(13% 2.5% at 66% 72%, #ffe94d 96%, #0000), radial-gradient(2% 8% at 26% 38%, #66e0ff 96%, #0000), radial-gradient(8% 2% at 26% 38%, #66e0ff 96%, #0000), radial-gradient(circle at 18% 86%, #fff 2.5%, #0000 3.5%), radial-gradient(circle at 80% 22%, #fff 2.5%, #0000 3.5%), radial-gradient(circle at 48% 8%, #b9b9ff 2%, #0000 3%) 0 0 / var(--tile) var(--tile), #0b0b52; background-size: var(--tile) var(--tile); }
+.home > :not(.wall) { position: relative; }
+.big { font-size: clamp(1.75rem, 11cqi, 2.75rem); font-weight: 700; line-height: 1.15; color: #ffff33; text-shadow: 2px 2px 0 #c00000, 0 0 6px #0b0b52, 0 0 6px #0b0b52; }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 4px; max-width: 480px; margin: 2px auto 8px; }
+.play { padding: 0; border: 2px outset #eee; background: #c0c0c0; }
+.play svg { display: block; width: 14px; margin: auto; }
+.play[aria-pressed="false"] .stop, .play[aria-pressed="true"] .go { display: none; }
+.run { overflow: hidden; padding: 3px 0; border: 2px ridge #c0c0c0; background: #000; color: #3f3; font: 700 0.875rem/1.4 "Courier New", Courier, monospace; white-space: nowrap; text-align: left; }
+.tape { display: inline-block; padding-left: 6px; }
+.cell { max-width: 400px; margin: 0 auto; padding: 8px; border: 4px outset #c0c0c0; background: #ffffcc; }
+.text { min-height: 2.6em; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+.a { min-height: 28px; padding: 0; border: 0; background: none; color: #0000ee; font: inherit; text-decoration: underline; }
+.a:active { color: #ee0000; }
+.low { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.count { display: flex; border: 2px inset #c0c0c0; background: #000; }
+.count i { padding: 1px 3px; border-right: 1px solid #444; color: #ff4b3a; font: 700 1.0625rem/1.4 "Courier New", Courier, monospace; }
+.badge { display: grid; place-items: center; width: 88px; height: 31px; border: 2px outset #eee; background: repeating-linear-gradient(135deg, #000 0 7px, #ffd800 7px 14px); }
+.badge b { padding: 0 3px; background: #ffd800; font: 700 0.6875rem/1.4 Verdana, Geneva, sans-serif; }
+.now { border: 1px solid #dfe3ea; border-radius: 14px; font-family: "Golos Text", system-ui, sans-serif; text-align: left; }
+.now .wall { background: #fff; }
+.now .big { color: #14201a; text-shadow: none; letter-spacing: -0.03em; }
+.now .run, .now .cell { border: 0; background: #f1f5f2; color: #14201a; border-radius: 8px; font-family: inherit; font-weight: 500; }
+.now .a { color: #17603a; font-weight: 600; text-decoration: none; }
+.now .low { justify-content: flex-start; }
+.now .play { border: 0; border-radius: 8px; background: #e4ece6; }
+.now .links { justify-content: flex-start; }
+.now .count { border: 0; background: none; }
+.now .count i { padding: 0; border: 0; color: #14201a; font-family: inherit; }
+.now .badge { border: 0; border-radius: 99px; background: #e4ece6; }
+.now .badge b { background: none; font-family: inherit; }
+'''
+js = '''
+const home = demo.querySelector(".home"), text = demo.querySelector(".text"), tape = demo.querySelector(".tape"), count = demo.querySelector(".count");
+const [guest, about] = demo.querySelectorAll(".a"), play = demo.querySelector(".play");
+let visits = 4217, running;
+const tick = () => { visits += 1; count.replaceChildren(...String(visits).padStart(6, "0").split("").map((digit) => { const cell = document.createElement("i"); cell.textContent = digit; return cell; })); };
+const open = (button, ru, en) => button.addEventListener("click", () => { tick(); kit.say(text, ru, en); });
+open(guest, "Лёша: «Классный сайт! А у меня про улиток»", "Alex: “Cool site! Mine is about snails”");
+open(about, "Всего 23 горшка на одном окне. Кот их уважает.", "23 pots on one windowsill. The cat respects them.");
+play.addEventListener("click", () => {
+  if (running?.playState === "running") { running.pause(); play.ariaPressed = false; return; }
+  if (kit.calm.matches) { tape.style.translate = tape.style.translate ? "" : "-45%"; return; }
+  running ??= tape.animate({ transform: ["translateX(0)", "translateX(-100%)", "translateX(" + tape.parentElement.clientWidth + "px)", "translateX(0)"], offset: [0, 0.6, 0.6, 1] }, { duration: 9000, iterations: Infinity });
+  running.play();
+  play.ariaPressed = true;
+});
+kit.say(text, "Я Валя, развожу кактусы с 1994 года. Заходите!", "I am Val, growing cacti since 1994. Come on in!");
+tick();
+return (knobs) => { home.classList.toggle("now", knobs.year === "2026"); home.style.setProperty("--tile", knobs.tile + "px"); };
+'''

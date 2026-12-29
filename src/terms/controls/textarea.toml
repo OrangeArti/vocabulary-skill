@@ -6,6 +6,8 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/resize",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing",
+  "https://vercel.com/design/guidelines",
+  "https://design-system.service.gov.uk/components/character-count/",
 ]
 
 [what]
@@ -25,6 +27,7 @@ en = "The name of the field."
 name = "counter"
 ru = "Сколько знаков введено и сколько можно."
 en = "How many characters are typed and how many are allowed."
+pro = { ru = "Можно не обрезать ввод, а разрешить превышение и показать, на сколько: вставленный текст не потеряется.", en = "Instead of cutting input off, you can let people go over and show by how much, so pasted text is not lost." }
 
 [[parts]]
 name = "text area"
@@ -79,6 +82,10 @@ value = 120
 min = 20
 max = 500
 step = 10
+
+[tip]
+ru = "В форме отправки добавьте ⌘+Enter или Ctrl+Enter: так можно отправить, не беря мышь, а Enter остаётся переносом строки."
+en = "Add ⌘+Enter or Ctrl+Enter to submit: no mouse needed, and plain Enter still starts a new line."
 
 [prompt]
 ru = "Добавь textarea для отзыва: rows {rows}, maxlength {max}, resize только vertical. Под полем покажи счётчик вида «0 / {max}», label над полем."

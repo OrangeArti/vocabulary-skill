@@ -6,6 +6,7 @@ sources = [
   "https://react.dev/reference/react-dom/server/renderToPipeableStream",
   "https://web.dev/articles/rendering-on-the-web",
   "https://nextjs.org/docs/app/guides/streaming",
+  "https://react.dev/reference/react/Suspense",
 ]
 
 [what]
@@ -45,6 +46,10 @@ en = "A file in Next.js with the placeholder for a whole page until it is ready.
 name = "status code"
 ru = "Код ответа уходит вместе с shell. Если ошибка случится позже, сменить его уже нельзя."
 en = "The response code leaves with the shell. If an error happens later, it can no longer be changed."
+
+[tip]
+ru = "Ставьте границы по смысловым блокам, а не вокруг каждой мелочи: десяток мигающих заглушек выглядит хуже одной."
+en = "Put boundaries around meaningful blocks, not every small piece: a dozen flickering placeholders look worse than one."
 
 [prompt]
 ru = "Отзывы на странице товара грузятся долго и держат всю страницу. Включи streaming: описание и цену отдавай сразу, отзывы оберни в `<Suspense>` со skeleton той же высоты, чтобы страница не прыгала."

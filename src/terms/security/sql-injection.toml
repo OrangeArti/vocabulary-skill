@@ -50,6 +50,10 @@ name = "least privilege"
 ru = "Доступ к базе только с нужными правами. Ошибка тогда обойдётся дешевле."
 en = "Database access with only the rights it needs. A mistake then costs less."
 
+[tip]
+ru = "Дайте приложению отдельного пользователя базы с минимумом прав, не администратора: если дыра найдётся, вред будет ограничен."
+en = "Give the app its own database user with minimal rights, not an admin: if a hole is found, the damage stays limited."
+
 [prompt]
 ru = "Проверь все запросы к базе на SQL injection. Нигде не склеивай SQL со строками от пользователя, только parameterized queries. Имена столбцов для сортировки бери из allowlist."
 en = "Check every database query for SQL injection. Never glue user text into SQL, use parameterized queries only. Take column names for sorting from an allowlist."

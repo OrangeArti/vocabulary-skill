@@ -6,6 +6,7 @@ sources = [
   "https://martinfowler.com/articles/injection.html",
   "https://angular.dev/guide/di",
   "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes",
+  "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines",
 ]
 
 [what]
@@ -55,6 +56,10 @@ en = "How long a piece lives. In .NET: singleton is one for the whole app, scope
 name = "fake"
 ru = "Простая замена для тестов: отвечает как настоящая, но денег не списывает."
 en = "A simple stand-in for tests: it answers like the real one but takes no money."
+
+[tip]
+ru = "Не вкладывайте короткоживущий сервис в singleton: scoped, например подключение к базе на запрос, застрянет в нём навсегда. Это captive dependency."
+en = "Don’t inject a short-lived service into a singleton: a scoped one, such as a per-request database context, gets stuck there (captive dependency)."
 
 [prompt]
 ru = "Используй dependency injection: OrderService получает сервис оплаты через конструктор и не создаёт его сам. Опиши оплату интерфейсом с методом pay. В приложении передавай Stripe, в тестах — FakePayments."

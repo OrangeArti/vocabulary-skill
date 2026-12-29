@@ -62,6 +62,30 @@ min = 0
 max = 3000
 step = 100
 
+[tip]
+ru = "Перед изменением отмените идущие загрузки этих же данных: запоздавший ответ может затереть новое значение старым."
+en = "Before changing the value, cancel in-flight loads of the same data: a late response can overwrite the new value with the old one."
+
+[[practice]]
+ru = "Отмените идущие запросы за этими данными."
+en = "Cancel in-flight requests for this data."
+
+[[practice]]
+ru = "Сохраните прежнее значение."
+en = "Save the previous value."
+
+[[practice]]
+ru = "Покажите новое и отправьте запрос."
+en = "Show the new value and send the request."
+
+[[practice]]
+ru = "Верните прежнее и объясните причину, если сервер ответил ошибкой."
+en = "Restore the old value and explain why if the server fails."
+
+[[practice]]
+ru = "Перечитайте данные с сервера, чем бы ни кончилось."
+en = "Refetch from the server whatever the outcome."
+
 [prompt]
 ru = "Сделай лайк с optimistic update: сердечко и число меняются сразу, запрос уходит в фоне. При ошибке сделай rollback и покажи сообщение. Проверь с ответом сервера через {delay} ms."
 en = "Make the like button use an optimistic update: the heart and the count change at once, the request goes out in the background. On error, roll back and show a message. Test it with a {delay} ms server response."

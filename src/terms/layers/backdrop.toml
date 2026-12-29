@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
   "https://mui.com/material-ui/react-backdrop/",
+  "https://web.dev/articles/animations-guide",
 ]
 
 [what]
@@ -72,6 +73,10 @@ unit = "px"
 value = 2
 min = 0
 max = 12
+
+[tip]
+ru = "Проявляйте backdrop вместе с окном, меняя только `opacity`. Размытие не анимируйте: такое движение чаще тормозит."
+en = "Fade the backdrop in together with the window by changing only `opacity`. Do not animate the blur: that tends to stutter."
 
 [prompt]
 ru = "Добавь под modal backdrop: чёрный {opacity}%, blur {blur} px, плавное появление за 200 ms. Нажатие на него закрывает окно, страница под ним не прокручивается."

@@ -55,6 +55,10 @@ name = "deprecation"
 ru = "Объявление, что версию скоро отключат. GitHub, например, поддерживает прежнюю ещё не меньше 24 месяцев."
 en = "A notice that a version will be switched off. GitHub, for example, supports the previous one for at least 24 more months."
 
+[tip]
+ru = "Объявите дату отключения заранее и сообщайте её в самих ответах заголовками `Deprecation` и `Sunset`: так о ней узнает и программа."
+en = "Announce the shutdown date early and send it in the responses with `Deprecation` and `Sunset` headers, so client programs can see it too."
+
 [prompt]
 ru = "Выпусти новый формат ответа как `/v2/users`, а `/v1/users` оставь без изменений. Новые необязательные поля добавляй без новой версии. Считай запросы к v1, чтобы понять, когда её можно отключить."
 en = "Ship the new response format as `/v2/users` and leave `/v1/users` as it is. Add new optional fields without a new version. Count requests to v1 so we know when it can be switched off."

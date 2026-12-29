@@ -5,6 +5,7 @@ aliases = ["KPI card", "metric card", "statistic"]
 sources = [
   "https://chakra-ui.com/docs/components/stat",
   "https://ant.design/components/statistic/",
+  "https://www.datawrapper.de/blog/text-in-data-visualizations",
 ]
 
 [what]
@@ -71,6 +72,10 @@ id = "notation"
 ru = "Запись числа"
 en = "Notation"
 choices = ["standard", "compact"]
+
+[tip]
+ru = "Крупные числа округляйте до удобной записи, а единицу измерения пишите прямо при числе."
+en = "Round big numbers to a readable form and keep the unit right next to the number."
 
 [prompt]
 ru = "Сделай ряд stat-карточек за период {period}: label, крупный value в записи {notation}, delta со стрелкой и подписью, с чем сравниваем, рядом sparkline. Цвет delta зависит от того, хорошо это или плохо, а не от знака."

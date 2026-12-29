@@ -1,0 +1,182 @@
+term = "Shimmer"
+level = "base"
+kind = "heuristic"
+aliases = ["shimmer effect", "wave animation"]
+sources = [
+  "https://www.nngroup.com/articles/skeleton-screens/",
+  "https://github.com/facebookarchive/shimmer-android/blob/main/shimmer/src/main/java/com/facebook/shimmer/Shimmer.java",
+  "https://github.com/dvtng/react-loading-skeleton",
+  "https://github.com/mui/material-ui/blob/master/packages/mui-material/src/Skeleton/Skeleton.js",
+  "https://vercel.com/design/guidelines",
+]
+
+[what]
+ru = "Светлый блик раз за разом пробегает по серым заглушкам. Он говорит: загрузка идёт, ничего не зависло."
+en = "A light glare runs across gray placeholders again and again. It says: loading is going on, nothing is stuck."
+
+[search]
+ru = ["блик бежит по заглушке", "переливается при загрузке", "волна света по серым блокам", "мерцает, пока грузится"]
+en = ["glare runs over the placeholder", "shiny loading effect", "light wave on gray blocks"]
+
+[[parts]]
+name = "highlight"
+side = "above"
+ru = "Блик: полупрозрачная светлая полоса с мягкими краями."
+en = "The glare: a see-through light band with soft edges."
+pro = { ru = "Края блика уводите в полную прозрачность. С резким краем видно полосу, а не свет.", en = "Fade the edges of the band to fully transparent. With a hard edge people see a stripe, not light." }
+
+[[parts]]
+name = "placeholder"
+side = "above"
+ru = "Заглушка на месте будущего текста или картинки. Сама не двигается."
+en = "A blank shape where text or a picture will be. It does not move itself."
+
+[[options]]
+name = "left to right"
+ru = "Обычное направление. В интерфейсах на арабском и иврите блик бежит справа налево."
+en = "The usual direction. In Arabic and Hebrew interfaces the glare runs right to left."
+
+[[options]]
+name = "tilt"
+ru = "Наклон блика в градусах. В библиотеке Shimmer от Facebook по умолчанию `20`."
+en = "The slant of the band in degrees. Facebook's Shimmer library uses `20` by default."
+
+[[options]]
+name = "delay"
+ru = "Пауза между пробегами. В MUI это 0,5 s."
+en = "A pause between runs. MUI waits 0.5 s."
+
+[[options]]
+name = "text shimmer"
+ru = "Тот же блик, но по буквам: `background-clip: text`. Часто так показывают, что ИИ думает."
+en = "The same glare over letters: `background-clip: text`. Often used to show that an AI is thinking."
+
+[[knobs]]
+id = "time"
+ru = "Один пробег"
+en = "One run"
+unit = "ms"
+value = 1500
+min = 400
+max = 4000
+step = 100
+good = [1000, 2000]
+
+[[knobs]]
+id = "tilt"
+ru = "Наклон"
+en = "Tilt"
+unit = "deg"
+value = 20
+min = 0
+max = 45
+
+[tip]
+ru = "Пускайте один общий блик по всем заглушкам, пробег 1–2 s. Когда у каждой свой, экран рябит."
+en = "Run one shared glare over all placeholders, 1–2 s per run. When each has its own, the screen flickers."
+
+[[practice]]
+ru = "Повторите заглушками форму будущего содержимого, чтобы после загрузки ничего не прыгнуло."
+en = "Shape the placeholders like the real content, so nothing jumps when it loads."
+
+[[practice]]
+ru = "Не показывайте их сразу: подождите 150–300 ms. Быстрый ответ обойдётся без мигания."
+en = "Do not show them at once: wait 150–300 ms. A quick response then needs no flash of gray."
+
+[[practice]]
+ru = "Положите один блик поверх всего блока и двигайте его через `transform` с постоянной скоростью."
+en = "Put one glare over the whole block and move it with `transform` at a constant speed."
+
+[[practice]]
+ru = "Если заглушки уже показались, держите их хотя бы 300–500 ms."
+en = "Once the placeholders are visible, keep them for at least 300–500 ms."
+
+[[practice]]
+ru = "Остановите блик, как только пришли данные. Если ждать дольше 10 секунд, покажите progress bar."
+en = "Stop the glare as soon as the data arrives. For waits over 10 seconds show a progress bar."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте неподвижные серые заглушки."
+en = "Under `prefers-reduced-motion` keep the gray placeholders still."
+
+[prompt]
+ru = "Добавь на заглушки загрузки shimmer: один общий блик на весь блок, слева направо, пробег {time} ms, linear, наклон {tilt}deg, края прозрачные. Двигай через transform. Останови, когда пришли данные. При prefers-reduced-motion заглушки неподвижны."
+en = "Add a shimmer to the loading placeholders: one shared glare for the whole block, left to right, {time} ms per run, linear, tilted {tilt}deg, with transparent edges. Move it with transform. Stop when the data arrives. Under prefers-reduced-motion keep the placeholders still."
+
+[[confused]]
+name = "skeleton"
+ru = "Сами серые заглушки. Shimmer — только блик, который по ним бежит."
+en = "The gray placeholders themselves. Shimmer is only the glare running over them."
+
+[[confused]]
+name = "pulse"
+ru = "Заглушка целиком бледнеет и темнеет на месте. У shimmer свет едет вбок."
+en = "The whole shape fades in and out in place. In a shimmer the light travels sideways."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <span class="blank cover" data-is="placeholder"><i></i></span>
+    <span class="who">
+      <span class="blank round"><i></i></span>
+      <span class="lines"><span class="blank bar"><i></i></span><span class="blank bar short"><i></i></span></span>
+    </span>
+    <span class="glow"></span>
+    <span class="mark" data-is="highlight"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Загрузить|Load]]</button>
+    <button type="button" class="btn ghost" aria-pressed="false">[[Раздельно|Separate]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.panel { position: relative; display: grid; gap: 12px; width: min(100%, 320px); margin: 0 auto; padding: 12px; overflow: clip; }
+.blank { position: relative; display: block; border-radius: 6px; background: #b4bed2; overflow: clip; }
+.cover { height: 80px; }
+.who { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 12px; }
+.round { height: 36px; border-radius: 50%; }
+.lines { display: grid; gap: 8px; }
+.bar { height: 10px; }
+.short { width: 60%; }
+.glow, i { position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent); transform: skewX(calc(-1 * var(--tilt))); }
+.glow { translate: 95% 0; }
+.mark { position: absolute; top: 0; left: 43%; width: 45%; height: 100%; pointer-events: none; }
+i { translate: 60% 0; }
+.each .glow, .panel:not(.each) i { visibility: hidden; }
+.row { justify-content: center; margin-top: 8px; }
+[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--point); }
+.note { min-height: 0; text-align: center; }
+'''
+js = '''
+const panel = demo.querySelector(".panel");
+const glow = demo.querySelector(".glow");
+const [load, each] = demo.querySelectorAll("button");
+const lights = [...demo.querySelectorAll(".glow, i")];
+let time = 1500, runs = [];
+const stop = () => { for (const run of runs) run.cancel(); runs = []; };
+const start = () => {
+  stop();
+  runs = lights.map((light) => light.animate({ translate: ["-160%", "283%"] }, { duration: time, iterations: Infinity }));
+};
+load.addEventListener("click", () => {
+  if (kit.calm.matches) return kit.say(demo.querySelector(".note"), "Движение отключено в системе", "Motion is off in your system");
+  if (runs.length) stop();
+  else start();
+  if (runs.length) kit.say(load, "Остановить", "Stop");
+  else kit.say(load, "Загрузить", "Load");
+});
+each.addEventListener("click", () => {
+  const on = panel.classList.toggle("each");
+  each.setAttribute("aria-pressed", on);
+});
+return (knobs) => {
+  demo.style.setProperty("--tilt", knobs.tilt + "deg");
+  if (time !== knobs.time) {
+    time = knobs.time;
+    if (runs.length) start();
+  }
+};
+'''

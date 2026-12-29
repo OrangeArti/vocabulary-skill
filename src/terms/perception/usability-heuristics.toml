@@ -43,6 +43,30 @@ name = "severity 0–4"
 ru = "Оценка каждой находки: 0 — не проблема, 1 — косметика, 4 — нельзя выпускать, пока не исправлено."
 en = "A rating for each finding: 0 is not a problem, 1 is cosmetic, 4 must be fixed before release."
 
+[tip]
+ru = "Зовите трёх-пяти проверяющих и пусть смотрят порознь: один человек пропускает многое."
+en = "Use three to five evaluators and have them work apart: one person misses a lot."
+
+[[practice]]
+ru = "Выберите один сценарий и экраны, которые проверяете."
+en = "Pick one user task and the screens to check."
+
+[[practice]]
+ru = "Пройдите их порознь и запишите нарушения."
+en = "Go through them separately and note violations."
+
+[[practice]]
+ru = "Соберите находки вместе и уберите повторы."
+en = "Merge the findings and remove duplicates."
+
+[[practice]]
+ru = "Оцените серьёзность каждой от 0 до 4."
+en = "Rate each one’s severity from 0 to 4."
+
+[[practice]]
+ru = "Исправьте сначала самые серьёзные."
+en = "Fix the most serious ones first."
+
 [prompt]
 ru = "Проверь этот экран по 10 эвристикам Нильсена. Для каждого нарушения назови эвристику, место на экране, severity от 0 до 4 и предложи исправление. Начни с самых серьёзных."
 en = "Review this screen against Nielsen’s 10 usability heuristics. For each violation give the heuristic, the place on the screen, a severity from 0 to 4 and a fix. Start with the most serious ones."

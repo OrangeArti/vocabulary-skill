@@ -1,0 +1,186 @@
+term = "Object-level access check"
+level = "advanced"
+kind = "standard"
+aliases = ["IDOR", "broken object-level authorization"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+  "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+  "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+  "https://www.rfc-editor.org/rfc/rfc9110.html",
+]
+
+[what]
+ru = "Сервер каждый раз сверяет, ваша ли это запись. Без проверки хватит поменять номер в адресе, чтобы открыть чужой заказ."
+en = "On every request the server checks that the record is yours. Without it, changing a number in the address opens someone else’s order."
+
+[search]
+ru = ["поменял номер в адресе и увидел чужой заказ", "доступ к чужим данным", "пользователь видит чужие документы", "проверить владельца записи"]
+en = ["change the id in the URL and see another order", "user can open someone else’s data", "check who owns the record", "row-level security"]
+
+[[parts]]
+name = "record id"
+side = "above"
+ru = "Номер записи в адресе. Его видит и может поменять кто угодно."
+en = "The record number in the address. Anyone can see it and change it."
+
+[[parts]]
+name = "signed-in user"
+side = "above"
+ru = "Кто вошёл. Сервер берёт это из сессии, а не из адреса или формы."
+en = "Who is signed in. The server takes this from the session, not from the address or a form."
+
+[[parts]]
+name = "owner check"
+side = "below"
+ru = "Сверка: владелец записи и тот, кто вошёл, — один человек?"
+en = "The comparison: are the owner of the record and the signed-in person the same?"
+pro = { ru = "Ищите запись сразу среди записей этого пользователя. Тогда проверку нельзя забыть: чужое просто не найдётся.", en = "Look the record up among this user’s records only. Then the check cannot be forgotten: other people’s data is never found." }
+
+[[parts]]
+name = "answer"
+side = "below"
+ru = "Своя запись или отказ. Третьего быть не должно."
+en = "Your own record or a refusal. There should be no third outcome."
+
+[[options]]
+name = "IDOR"
+ru = "Имя самой дыры: Insecure Direct Object Reference. Номер записи приняли, а владельца не сверили."
+en = "The name of the hole: Insecure Direct Object Reference. The id was accepted and the owner was not checked."
+
+[[options]]
+name = "404, 403"
+ru = "`403` признаёт: запись есть, но не ваша. `404` скрывает и это; стандарт HTTP такой ответ разрешает."
+en = "`403` admits the record exists but is not yours. `404` hides even that, and the HTTP standard allows it."
+
+[[options]]
+name = "random id"
+ru = "Вместо 1042 длинный случайный id, например UUID. Угадать труднее, но проверку владельца он не заменяет."
+en = "A long random id such as a UUID instead of 1042. Harder to guess, but no replacement for the owner check."
+
+[[options]]
+name = "row-level security"
+ru = "Вторая линия: правило стоит в самой базе. В PostgreSQL при включённой защите без правил строк не видит никто, обычно кроме владельца таблицы."
+en = "A second line: the rule lives in the database itself. In PostgreSQL, once it is on and no policy exists, no rows are visible, except usually to the table’s owner."
+
+[[knobs]]
+id = "status"
+ru = "Ответ на чужое"
+en = "Refusal code"
+choices = ["404", "403"]
+
+[tip]
+ru = "Попросите тест: «Аня не откроет заказ Олега». Нарушенный контроль доступа стоит первым в OWASP Top 10 2025 года."
+en = "Ask for a test: “Anna cannot open Oleg’s order”. Broken access control is number one in the OWASP Top 10 for 2025."
+
+[[practice]]
+ru = "Берите пользователя из сессии, а не из запроса."
+en = "Take the user from the session, not from the request."
+
+[[practice]]
+ru = "Ищите запись только среди записей этого пользователя."
+en = "Look the record up among this user’s records only."
+
+[[practice]]
+ru = "Проверяйте каждое действие: открыть, изменить, удалить, скачать файл."
+en = "Check every action: open, edit, delete, download a file."
+
+[[practice]]
+ru = "Замените номера подряд на случайные id. Это запас, а не замена проверке."
+en = "Replace sequential numbers with random ids, as an extra layer and not instead of the check."
+
+[[practice]]
+ru = "Напишите тест с двумя пользователями: первый просит запись второго и получает отказ."
+en = "Write a test with two users: the first asks for the second one’s record and is refused."
+
+[prompt]
+ru = "Проверь все endpoint, где в адресе или теле запроса есть id. Каждый должен искать запись только среди записей текущего пользователя из сессии. На чужую запись отвечай {status}. Добавь тесты: пользователь А не может открыть, изменить и удалить запись пользователя Б."
+en = "Review every endpoint that takes an id in the URL or the body. Each must look the record up only among the records of the current user from the session. Answer {status} for someone else’s record. Add tests: user A cannot open, edit or delete a record of user B."
+
+[[confused]]
+name = "authentication"
+ru = "Отвечает, кто вошёл. Здесь вопрос другой: его ли это запись."
+en = "Tells who signed in. The question here is another one: is this record theirs."
+
+[[confused]]
+name = "role"
+ru = "Роль разрешает смотреть заказы вообще. Проверка владельца решает, какие именно."
+en = "A role lets someone view orders in general. The owner check decides which ones."
+
+[demo]
+html = '''
+<div class="shop">
+  <div class="url">
+    <label for="object-level-access-id">/orders/</label>
+    <input id="object-level-access-id" data-is="record id" inputmode="numeric" maxlength="4" value="1042" autocomplete="off">
+    <button type="button" class="step" value="-1"><span aria-hidden="true">−</span><span class="hidden">[[Предыдущий заказ|Previous order]]</span></button>
+    <button type="button" class="step" value="1"><span aria-hidden="true">+</span><span class="hidden">[[Следующий заказ|Next order]]</span></button>
+    <b class="me" data-is="signed-in user">[[Аня|Anna]]</b>
+  </div>
+  <div class="reply" data-is="answer">
+    <div class="slip">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path class="pot"/><path class="glaze"/></svg>
+      <div><b class="title"></b><span class="goods"></span><span class="to"></span></div>
+    </div>
+    <p class="verdict" role="status"></p>
+  </div>
+</div>
+<label class="guard" data-is="owner check"><input type="checkbox" role="switch" checked> [[Сверять владельца|Check the owner]]</label>
+'''
+css = '''
+.shop { overflow: hidden; border-radius: 12px; background: #f6efe4; color: #2b211b; }
+.url { display: flex; align-items: center; gap: 4px; padding: 8px; background: #2b211b; color: #fff; font-size: 0.875rem; }
+.url input { width: 50px; min-height: 32px; padding: 0 4px; border: 2px solid #e8b04a; border-radius: 6px; background: #fff; color: #2b211b; font-weight: 700; text-align: center; }
+.step { width: 28px; min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: #57463b; color: #fff; font-weight: 700; }
+.me { margin-left: auto; padding: 4px 8px; border-radius: 99px; background: #e8b04a; color: #2b211b; }
+.slip { display: flex; align-items: center; gap: 12px; min-height: 100px; padding: 12px; }
+.slip svg { flex: none; width: 56px; }
+.slip div { display: grid; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
+.title { font-size: 1.125rem; }
+.pot { fill: #b5532f; }
+.glaze { fill: #f3d9b1; }
+.leak, .leak + .verdict { background: #ffd9d0; }
+.leak .to { color: #9c1c0c; font-weight: 700; }
+.shut .title { font-size: 1.75rem; }
+.shut svg { display: none; }
+.guard { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 40px; margin-top: 12px; font-weight: 600; }
+.guard input { appearance: none; flex: none; width: 44px; height: 26px; margin: 0; border: 2px solid #fff; border-radius: 99px; background: radial-gradient(circle at 11px 50%, #fff 8px, #0000 8.5px); }
+.guard input:checked { background: radial-gradient(circle at 29px 50%, var(--ink) 8px, #0000 8.5px), #ffd23f; }
+.verdict { min-height: 56px; padding: 8px 12px; border-top: 2px dashed #57463b; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+'''
+js = '''
+const POTS = {
+  1041: ["Аня", "Anna", "Кувшин «Ветер»", "“Wind” jug", "Садовая, 3", "3 Garden St", "M16 6h14l-2 9c9 5 11 23 3 28H15C7 38 9 20 18 15zM34 14q12 0 6 16l-4-2q4-9-3-9z", "M12 25h25v5H11z"],
+  1042: ["Олег", "Oleg", "Миски, 4 шт.", "Bowls, set of 4", "Лесная, 5", "5 Forest St", "M5 26h38q-2 15-13 16H18Q7 41 5 26zM9 12h30q-1 8-6 11H15q-5-3-6-11z", "M6 30h36l-1 4H7z"],
+  1043: ["Вера", "Vera", "Чайник", "Teapot", "Речная, 9", "9 River St", "M14 18h20q8 12 0 24H14Q6 30 14 18zM17 12h14v4H17zM37 24l9-7 1 4-9 13zM10 22Q-2 26 9 38l2-4q-7-6 0-9z", "M11 28h26v4H11z"],
+  1044: ["Аня", "Anna", "Блюдо", "Serving dish", "Садовая, 3", "3 Garden St", "M2 22h44q-6 16-16 17H18Q8 38 2 22z", "M5 26h38l-2 4H7z"],
+};
+const id = demo.querySelector(".url input"), guard = demo.querySelector(".guard input"), slip = demo.querySelector(".slip"), note = demo.querySelector(".verdict");
+const put = (name, ...text) => kit.say(demo.querySelector(name), ...text);
+let status = "404";
+function open() {
+  const order = POTS[id.value], own = order?.[0] === "Аня", shut = !order || (guard.checked && !own);
+  slip.classList.toggle("shut", shut);
+  slip.classList.toggle("leak", !shut && !own);
+  if (shut) {
+    const code = order ? status : "404";
+    put(".title", code);
+    put(".goods", ...(code === "404" ? ["Такого заказа нет", "No such order"] : ["Доступ запрещён", "Access denied"]));
+    put(".to", "");
+    kit.say(note, ...(order ? ["Заказ чужой: Аня получила отказ", "Not her order: Anna is refused"] : ["Попробуйте 1041–1044", "Try 1041–1044"]));
+    return;
+  }
+  put(".title", "Заказ " + id.value, "Order " + id.value);
+  put(".goods", order[2], order[3]);
+  put(".to", order[0] + ", " + order[4], order[1] + ", " + order[5]);
+  demo.querySelector(".pot").setAttribute("d", order[6]);
+  demo.querySelector(".glaze").setAttribute("d", order[7]);
+  kit.say(note, ...(own ? ["Свой заказ: показываем", "Her own order: show it"] : ["Дыра: Аня видит чужой адрес", "A leak: Anna sees another person’s address"]));
+}
+id.addEventListener("input", open);
+guard.addEventListener("change", open);
+for (const step of demo.querySelectorAll(".step")) step.addEventListener("click", () => {
+  id.value = Math.min(1044, Math.max(1041, (Number(id.value) || 1041) + Number(step.value)));
+  open();
+});
+return (knobs) => { status = knobs.status; open(); };
+'''

@@ -5,6 +5,7 @@ aliases = ["image viewer", "photo viewer"]
 sources = [
   "https://lokeshdhakar.com/projects/lightbox2/",
   "https://photoswipe.com/getting-started/",
+  "https://photoswipe.com/opening-or-closing-transition/",
 ]
 
 [what]
@@ -58,6 +59,10 @@ en = "The first image comes again after the last one."
 name = "thumbnail"
 ru = "Уменьшенная картинка на странице. Большую обычно загружают только при открытии."
 en = "The small image on the page. The large one usually loads only when opened."
+
+[tip]
+ru = "Открывайте картинку увеличением прямо из миниатюры и возвращайте туда же: видно, откуда она взялась."
+en = "Open the picture by zooming it out of its thumbnail and send it back there: people see where it came from."
 
 [prompt]
 ru = "По нажатию на фото в галерее открывай lightbox: крупная картинка на тёмном backdrop, arrows по бокам, caption и счётчик снизу, close button сверху. Работают клавиши ← → и Escape, на телефоне — свайп. После закрытия фокус возвращается на миниатюру."

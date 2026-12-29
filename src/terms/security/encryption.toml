@@ -54,6 +54,10 @@ name = "end-to-end"
 ru = "Прочитать могут только собеседники, а сервис посередине — нет."
 en = "Only the people talking can read it, not the service in between."
 
+[tip]
+ru = "Лучшая защита — не хранить лишнее. Что всё же шифруете, берите в режиме с проверкой подлинности (например, GCM): он заметит подмену."
+en = "The best protection is not storing what you do not need. For the rest, use an authenticated mode such as GCM, which detects tampering."
+
 [prompt]
 ru = "Зашифруй номера документов в базе через AES-256-GCM готовой библиотекой. Ключ держи отдельно от базы, в secret manager, и предусмотри его замену."
 en = "Encrypt document numbers in the database with AES-256-GCM using an existing library. Keep the key outside the database, in a secret manager, and plan for replacing it."

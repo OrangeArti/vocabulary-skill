@@ -1,0 +1,218 @@
+term = "Solarpunk"
+level = "advanced"
+kind = "trend"
+aliases = ["solarpunk aesthetic", "green future style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Solarpunk",
+]
+
+[what]
+ru = "Доброе будущее: солнечные панели, сады на стенах и соседи, которые всё это чинят сами. Природные цвета и плавные линии модерна."
+en = "A kind future: solar panels, gardens on the walls and neighbors who fix it all themselves. Natural colors and flowing Art Nouveau lines."
+
+[search]
+ru = ["экологичный город будущего", "дома в зелени и солнечные панели", "оптимистичная фантастика", "будущее без мрака и неона", "соларпанк"]
+en = ["green city of the future", "houses covered in plants with solar panels", "hopeful science fiction look"]
+
+[[parts]]
+name = "solar glass"
+side = "above"
+ru = "Панели как витражи: техника на виду, и она красивая."
+en = "Panels like stained glass: the technology is on show, and it is beautiful."
+
+[[parts]]
+name = "living walls"
+side = "above"
+ru = "Растения занимают стены, крыши и навесы. Лучше те, что едят: горох, томаты, виноград."
+en = "Plants take over walls, roofs and canopies. Best are the ones people eat: peas, tomatoes, grapes."
+
+[[parts]]
+name = "people"
+side = "below"
+ru = "Соседи за делом: поливают, чинят, обедают. Без них это реклама жилого комплекса."
+en = "Neighbors doing things: watering, fixing, eating. Without them it is a property ad."
+pro = { ru = "Дайте каждому занятие и инструмент в руки, а не прогулку с ноутбуком.", en = "Give everyone a task and a tool, not a stroll with a laptop." }
+
+[[options]]
+name = "colors"
+ru = "Природные цвета, яркие зелёные и голубые, тёплое солнце."
+en = "Natural colors, bright greens and blues, warm sun."
+
+[[options]]
+name = "lines"
+ru = "Изгибы, стебли и витражи: ближе всего к модерну."
+en = "Curves, stems and stained glass: closest to Art Nouveau."
+
+[[options]]
+name = "do it yourself"
+ru = "Вещи видно, что сделаны и починены руками: заплатки, верёвки, грядки из досок."
+en = "Things look made and mended by hand: patches, ropes, garden beds of planks."
+
+[[options]]
+name = "origin"
+ru = "Слово появилось в 2008 году в блоге, в посте «От стимпанка к соларпанку»."
+en = "The word appeared in 2008 in a blog post titled “From Steampunk to Solarpunk”."
+
+[[options]]
+name = "best for"
+ru = "Экология, энергия, городские проекты, фестивали, еда, книги для подростков."
+en = "Ecology, energy, city projects, festivals, food, books for teenagers."
+
+[[knobs]]
+id = "plants"
+ru = "Зелень"
+en = "Plants"
+unit = "%"
+value = 85
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "people"
+ru = "Людей"
+en = "People"
+value = 4
+min = 0
+max = 4
+
+[tip]
+ru = "Покажите, кто здесь живёт и что чинит. Белые башни с деревьями на балконах без единого человека — это рекламный рендер."
+en = "Show who lives here and what they are fixing. White towers with balcony trees and not one person are a property render."
+
+[[practice]]
+ru = "Выберите обычное место: двор, остановку, крышу, а не целый город с высоты."
+en = "Choose an ordinary place: a yard, a tram stop, a roof, not a whole city from above."
+
+[[practice]]
+ru = "Поставьте одну понятную технику: навес с панелями, ветряк, бочку для дождя."
+en = "Add one clear piece of technology: a solar canopy, a wind turbine, a rain barrel."
+
+[[practice]]
+ru = "Пустите по ней растения, которые можно съесть."
+en = "Let edible plants grow over it."
+
+[[practice]]
+ru = "Добавьте 3–4 человек разного возраста, каждый занят делом."
+en = "Add 3–4 people of different ages, each busy with something."
+
+[[practice]]
+ru = "Оставьте следы рук: заплатку, верёвку с бельём, кривую табличку."
+en = "Leave traces of hands: a patch, a washing line, a crooked sign."
+
+[prompt]
+ru = "Нарисуй в SVG афишу дворового праздника в стиле solarpunk: навес-цветок из витражных солнечных панелей, дома с арками, теплица. Лианы растут по стенам, зелень {plants}%, людей: {people}, каждый с делом. Природные цвета, тёплое солнце, рамка с плавными линиями модерна. Кнопка «Вечер» гасит солнце и зажигает накопленный свет."
+en = "Draw an SVG poster for a yard party in a solarpunk style: a flower canopy of stained-glass solar panels, houses with arches, a greenhouse. Vines climb the walls, plants at {plants}%, people: {people}, each with a task. Natural colors, warm sun, a border with flowing Art Nouveau lines. An Evening button dims the sun and turns on the stored light."
+
+[image]
+ru = "Иллюстрация в духе solarpunk: общий двор тёплым утром, в центре навес-цветок из витражных солнечных панелей, вокруг глиняные дома с арками, теплица, грядки из досок. Горох и виноград вьются по стенам. Соседи разного возраста поливают, чинят велосипед, сушат бельё. Плавный контур модерна, травяной зелёный, бирюзовый, терракота, медовый свет, узорная рамка."
+en = "A solarpunk illustration: a shared yard on a warm morning, a flower canopy of stained-glass solar panels in the center, clay houses with arches, a greenhouse and plank garden beds around it. Peas and grapes climb the walls. Neighbors of all ages water plants, fix a bike, hang washing. Flowing Art Nouveau contour, leaf green, teal, terracotta, honey light, an ornamental border."
+
+[[confused]]
+name = "cyberpunk"
+ru = "Обратная картина будущего: ночь, неон, корпорации. Там техника давит, здесь помогает."
+en = "The opposite future: night, neon, corporations. There technology crushes, here it helps."
+
+[[confused]]
+name = "Art Nouveau"
+ru = "Исторический стиль, откуда взяты стебли и рамки. Техники и двора там нет."
+en = "The historical style that lent the stems and borders. It has no technology or shared yard."
+
+[[confused]]
+name = "earthy organic"
+ru = "Природные цвета и формы на сайте, без рассказа о будущем."
+en = "Natural colors and shapes on a website, without a story about the future."
+
+[demo]
+html = '''
+<p class="hidden">[[Двор будущего: навес из солнечных панелей, сады, соседи|A yard of the future: a solar canopy, gardens, neighbors]]</p>
+<div class="scene">
+  <svg viewBox="0 0 320 212" aria-hidden="true">
+    <defs>
+      <linearGradient id="solarpunk-day" x2="0" y2="1"><stop stop-color="#7cc7c9"/><stop offset="0.55" stop-color="#f7e3a6"/><stop offset="1" stop-color="#fbd487"/></linearGradient>
+      <linearGradient id="solarpunk-night" x2="0" y2="1"><stop stop-color="#1d2d57"/><stop offset="0.55" stop-color="#8a4f7a"/><stop offset="0.8" stop-color="#f08a5d"/></linearGradient>
+      <radialGradient id="solarpunk-glow"><stop stop-color="#ffe08a" stop-opacity="0.95"/><stop offset="1" stop-color="#ffc15a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="320" height="212" fill="url(#solarpunk-day)"/><rect class="dusk" width="320" height="212" fill="url(#solarpunk-night)"/>
+    <g class="sun"><circle cx="160" cy="78" r="62" fill="none" stroke="#fff3c4" stroke-width="7" opacity="0.5"/><circle cx="160" cy="78" r="47" fill="#ffe9a0"/></g>
+    <path fill="#8dbb86" d="M0 128C40 104 74 116 112 124S200 98 240 112 300 108 320 118V212H0Z"/>
+    <g class="mill" fill="#fffaf0"><path d="M213 116l1-46h2l1 46z"/><path d="M215 70l-2-27 4 0zM215 70l23 13-2 4zM215 70l-24 12 2 4z"/><circle cx="215" cy="70" r="2.500"/></g>
+    <path fill="#6ea36c" d="M0 146C50 132 90 146 140 142S260 128 320 142V212H0Z"/>
+    <g class="houses">
+      <path fill="#e9a675" d="M58 178V74Q58 48 81 48T104 74V178Z"/><path fill="#f6d3a4" d="M16 178V98Q16 72 42 72T68 98V178Z"/>
+      <path fill="#2f7f8a" d="M58 74Q58 48 81 48T104 74l-8-3-7 3-8-3-8 3-7-3z"/><path fill="#c9603f" d="M16 98Q16 72 42 72T68 98l-9-3-8 3-9-3-9 3-8-3z"/>
+      <path class="pane" d="M34 128V116a8 8 0 0 1 16 0v12zM76 92V84a6 6 0 0 1 12 0v8zM76 118v-8a6 6 0 0 1 12 0v8zM80 146v-8a6 6 0 0 1 12 0v8z"/><path fill="#7a3d2b" d="M32 178V156a10 10 0 0 1 20 0v22z"/>
+      <path stroke="#7a3d2b" stroke-width="2" d="M30 129h24M72 93h20M72 119h20"/>
+    </g>
+    <g class="green"><path class="glass" d="M222 180V132Q222 90 264 90T306 132V180Z"/><path fill="none" stroke="#23574a" stroke-width="2.500" d="M222 180V132Q222 90 264 90T306 132V180ZM264 90V180M264 90C240 104 238 130 238 180M264 90C288 104 290 130 290 180M222 134H306M264 90v-9m-4 0h8"/></g>
+    <path fill="#e8c48b" d="M0 176C70 168 250 168 320 176V212H0Z"/><path fill="none" stroke="#c99a5f" stroke-width="1.500" d="M20 190q12-4 24 0M88 200q12-4 24 0M196 202q14-4 28 0M250 190q10-4 20 0M140 194q9-3 18 0"/>
+    <path fill="none" stroke="#7a3d2b" stroke-width="1" d="M104 104Q128 122 156 116"/><path fill="#fff" d="M112 110l9 4-2 14-9-3z"/><path fill="#e4644a" d="M124 115l10 2-1 12-10-1z"/><path fill="#3a7fa0" d="M137 117l8 0 1 9-9 0z"/>
+    <circle class="lamp" cx="160" cy="118" r="66" fill="url(#solarpunk-glow)"/><circle class="lamp" cx="264" cy="146" r="52" fill="url(#solarpunk-glow)"/>
+    <g class="flower"><path fill="none" stroke="#23574a" stroke-width="6" stroke-linecap="round" d="M160 182C156 158 168 140 160 112"/><path fill="none" stroke="#23574a" stroke-width="3" stroke-linecap="round" d="M160 160C148 158 142 150 144 142c2-6 10-4 8 2M161 148c12-2 16-10 14-17-2-5-9-3-7 2"/><g class="petals"></g></g>
+    <g class="plants"></g>
+    <path fill="#a8673c" d="M14 184h56v14H14zM246 184h58v14h-58z"/><path stroke="#7a4526" stroke-width="1.500" d="M14 191h56M246 191h58M30 184v14M54 184v14M264 184v14M286 184v14"/>
+    <g class="beds"></g><g class="folk"></g>
+    <path fill="none" stroke="#1f4a3d" stroke-width="7" d="M3.500 3.500H316.500V208.500H3.500Z"/><path fill="none" stroke="#e9b94f" stroke-width="1.500" d="M8.500 8.500H311.500V203.500H8.500Z"/>
+    <path fill="none" stroke="#1f4a3d" stroke-width="4" stroke-linecap="round" d="M5 58C6 26 26 8 62 7M12 40c10 2 20-6 18-15-2-6-11-4-9 2M315 58C314 26 294 8 258 7M308 40c-10 2-20-6-18-15 2-6 11-4 9 2"/>
+  </svg>
+  <i class="roof" data-is="solar glass"></i><i class="wall" data-is="living walls"></i><i class="crowd" data-is="people"></i>
+</div>
+<button type="button" aria-pressed="false">[[Вечер|Evening]]</button>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 6px; background: #1f4a3d; }
+svg { display: block; width: 100%; height: auto; }
+.dusk, .lamp { opacity: 0; }
+.pane { fill: #bfe3dc; stroke: #7a3d2b; stroke-width: 1.5; }
+.glass { fill: #c9efe3; opacity: 0.75; }
+.night .dusk { opacity: 1; }
+.night .lamp { opacity: 0.85; }
+.night .sun { translate: 0 64px; }
+.night .pane { fill: #ffd873; }
+.night .glass { fill: #ffe08a; opacity: 0.9; }
+.night :is(.houses, .plants, .folk) { filter: brightness(0.72) saturate(0.9); }
+@media (prefers-reduced-motion: no-preference) { .dusk, .lamp { transition: opacity 0.8s; } .sun { transition: translate 0.8s ease-in; } }
+i { position: absolute; }
+.roof { left: 46%; top: 26%; width: 8%; height: 14%; }
+.wall { left: 19%; top: 34%; width: 10%; height: 14%; }
+.crowd { left: 36%; bottom: 7%; width: 12%; height: 18%; }
+button { display: block; margin: 8px 0 0 auto; min-height: 36px; padding: 0 16px; border: 2px solid #e9b94f; border-radius: 99px; background: #1f4a3d; color: #fff; font: 700 0.875rem Georgia, "Times New Roman", serif; }
+[aria-pressed="true"] { background: #e9b94f; color: #1f3a30; }
+'''
+js = '''
+const scene = demo.querySelector(".scene"), plants = demo.querySelector(".plants"), beds = demo.querySelector(".beds"), folk = demo.querySelector(".folk"), button = demo.querySelector("button");
+const GREENS = ["#2f6b3c", "#4c8f3f", "#79b04a"], f = (n) => n.toFixed(1);
+let petals = "";
+for (const [turn, tint] of [[-78, "#2f8f9d"], [78, "#2f8f9d"], [-40, "#3f6fb0"], [40, "#3f6fb0"], [0, "#2f8f9d"]])
+  petals += '<g transform="rotate(' + turn + ' 160 114)" stroke="#23574a" stroke-width="2" stroke-linejoin="round"><path fill="' + tint + '" d="M160 114C142 100 140 76 160 58C180 76 178 100 160 114Z"/><path fill="#f3b63f" stroke-width="1.200" d="M160 74C152 66 154 62 160 58C166 62 168 66 160 74Z"/><path fill="#9fdcd6" stroke-width="1.200" d="M160 114C150 104 151 92 160 84C169 92 170 104 160 114Z"/><path fill="none" stroke-width="1.200" d="M160 58V114M146 84L160 92L174 84"/></g>';
+demo.querySelector(".petals").innerHTML = petals + '<circle cx="160" cy="114" r="6" fill="#f3b63f" stroke="#23574a" stroke-width="2"/>';
+const leaf = (x, y, a, long, color) => { const X = x + Math.cos(a) * long, Y = y + Math.sin(a) * long, c = Math.cos(a + 1.571) * long * 0.42, s = Math.sin(a + 1.571) * long * 0.42, mx = (x + X) / 2, my = (y + Y) / 2; return '<path fill="' + color + '" d="M' + [x, y].map(f) + "Q" + [mx + c, my + s].map(f) + " " + [X, Y].map(f) + "Q" + [mx - c, my - s].map(f) + " " + [x, y].map(f) + 'Z"/>'; };
+// лиана растёт от корня вдоль кривой: [x0, y0, изгиб x, изгиб y, x1, y1, размах листа]
+const VINES = [[18, 180, 6, 120, 34, 78, 9], [66, 178, 76, 130, 64, 96, 9], [104, 178, 114, 120, 98, 58, 9], [20, 100, 40, 60, 68, 92, 8], [60, 76, 80, 36, 104, 76, 8], [58, 150, 80, 160, 104, 140, 7], [226, 180, 214, 130, 240, 100, 9], [304, 180, 316, 130, 288, 100, 9], [240, 100, 264, 78, 290, 102, 7], [160, 180, 176, 150, 158, 122, 7], [112, 92, 134, 128, 158, 122, 6], [208, 92, 186, 130, 162, 122, 6]];
+function grow(part) {
+  let out = "";
+  VINES.forEach(([x0, y0, cx, cy, x1, y1, size], vine) => {
+    const count = Math.round(Math.hypot(x1 - x0, y1 - y0) / 4.2), shown = Math.round(count * part), at = (t) => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1];
+    if (shown) out += '<path fill="none" stroke="#2f6b3c" stroke-width="1.600" d="M' + Array.from({ length: shown + 1 }, (_, k) => at(k / count).map(f)).join("L") + '"/>';
+    for (let k = 0; k < shown; k++) {
+      const [x, y] = at((k + 0.5) / count), way = Math.atan2(y1 - y0, x1 - x0) + (k % 2 ? 1 : -1) * (0.9 + ((k * 7 + vine) % 5) * 0.12);
+      out += leaf(x, y, way, size * (0.8 + ((k * 3 + vine) % 4) * 0.13), GREENS[(k + vine) % 3]);
+      if ((k + vine) % 6 === 3) out += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="2.200" fill="' + ["#e4644a", "#ffd34f", "#fff"][vine % 3] + '"/>';
+    }
+  });
+  plants.innerHTML = out;
+  let rows = "";
+  for (const left of [18, 250]) for (let k = 0; k < 8; k++) { const x = left + k * 6.8, tall = 3 + 9 * part; for (const a of [-2.3, -1.57, -0.85]) rows += leaf(x, 185, a, tall * (k % 2 ? 1.15 : 0.85), GREENS[(k + 1) % 3]); if (part > 0.45 && k % 2) rows += '<circle cx="' + x + '" cy="' + f(185 - tall * 0.6) + '" r="2.200" fill="' + (left < 100 ? "#e4644a" : "#f28b30") + '"/>'; }
+  beds.innerHTML = rows;
+}
+const person = (x, y, s, shirt, legs, skin, hair, more) => '<g transform="translate(' + x + " " + y + ") scale(" + s + ')" stroke-linecap="round"><path fill="none" stroke="' + legs + '" stroke-width="5" d="M-3-14V0M3-14V0"/><path fill="' + shirt + '" d="M-7-14V-28Q-7-34 0-34T7-28V-14Z"/><circle cx="0" cy="-40" r="5.500" fill="' + skin + '"/><path fill="' + hair + '" d="M-6-39a6 6.500 0 0 1 12 0q-3-4-6-3.500T-6-39z"/>' + more.replaceAll("SKIN", skin) + "</g>";
+const PEOPLE = [
+  person(84, 200, 0.95, "#e4644a", "#2d4a6b", "#8a5a3c", "#2b1a14", '<path fill="none" stroke="SKIN" stroke-width="3" d="M-6-29L-15-22M-5-26L-14-19"/><path fill="#3a7fa0" d="M-24-25h9v9h-9zM-24-22l-7-4 1-2 6 3z"/><path stroke="#bfe3f5" stroke-width="1.200" stroke-dasharray="2 2" d="M-31-25q-5 4-6 12M-30-24q-2 5-2 11"/>'),
+  person(138, 200, 0.95, "#f3b63f", "#7a3d2b", "#e8b48c", "#c9603f", '<path fill="none" stroke="SKIN" stroke-width="3" d="M6-29L14-17M5-26L12-14"/>'),
+  person(196, 198, 0.95, "#3f6fb0", "#23574a", "#d79a70", "#e9e4da", '<path fill="none" stroke="SKIN" stroke-width="3" d="M6-29L14-38M-6-29L-10-18"/><path fill="none" stroke="#7a4526" stroke-width="2" d="M14-40V-2"/><path fill="none" stroke="#5a5a5a" stroke-width="2" d="M11-41h6M11-41v-4M14-41v-4M17-41v-4"/>'),
+  person(222, 201, 0.68, "#fff", "#c9603f", "#6f4630", "#1f1512", '<path fill="none" stroke="SKIN" stroke-width="3" d="M-6-30L-13-40M6-30L13-24"/><path fill="#f28b30" d="M10-26h7l-3.500 11z"/>'),
+];
+const BIKE = '<g fill="none" stroke="#1f4a3d" stroke-width="1.800"><circle cx="152" cy="193" r="7.500"/><circle cx="174" cy="193" r="7.500"/><path stroke="#c9402f" stroke-width="2.200" stroke-linejoin="round" d="M152 193L158 181H170L163 193ZM163 193L157 178M174 193L169 177h5"/><path stroke-width="2.400" d="M154 177.500h6"/></g>';
+button.addEventListener("click", () => { const night = scene.classList.toggle("night"); button.ariaPressed = night; });
+return (knobs) => { grow(knobs.plants / 100); folk.innerHTML = PEOPLE.slice(0, knobs.people).join("") + BIKE; };
+'''

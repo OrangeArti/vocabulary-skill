@@ -5,6 +5,7 @@ aliases = ["customer quote", "client review"]
 sources = [
   "https://www.nngroup.com/articles/social-proof-ux/",
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote",
+  "https://web.dev/articles/optimize-cls",
 ]
 
 [what]
@@ -25,6 +26,7 @@ name = "avatar"
 side = "below"
 ru = "Фото человека или логотип компании."
 en = "A photo of the person or a company logo."
+pro = { ru = "Задайте фото `width` и `height`, чтобы отзыв не прыгал, пока картинка грузится.", en = "Give the photo a `width` and `height` so the quote does not jump while it loads." }
 
 [[parts]]
 name = "author"
@@ -51,6 +53,15 @@ en = "Quotes are flipped one by one. It saves space, but not everyone gets past 
 name = "blockquote"
 ru = "Тег для цитаты. Имя автора ставят снаружи, например в `<figcaption>`."
 en = "The tag for a quote. The author’s name goes outside it, for example in a `<figcaption>`."
+
+[[options]]
+name = "real person"
+ru = "Отзыв выдуманного человека — обман, а не заглушка. Нет отзывов — покажите работу или цифры, которые можно проверить."
+en = "A review from an invented person is deception, not a placeholder. No reviews yet: show the work or numbers people can check."
+
+[tip]
+ru = "Берите отзыв о конкретном случае и результате, с настоящим именем и ролью: общая похвала мало убеждает."
+en = "Pick a quote about a specific case and result, with a real name and role: generic praise convinces little."
 
 [prompt]
 ru = "Добавь блок testimonial: цитата с конкретным результатом, под ней avatar, имя и роль. Разметка: figure, внутри blockquote и figcaption. Отзывы не выдумывай, оставь места, куда я вставлю настоящие."

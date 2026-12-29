@@ -58,6 +58,10 @@ name = "no access"
 ru = "Данные есть, но их не видно. Напишите, у кого просить доступ."
 en = "There is data but it is hidden. Say who can give access."
 
+[tip]
+ru = "Не показывайте «пусто», пока данные ещё грузятся: сначала skeleton или spinner, потом empty state."
+en = "Do not show \"nothing here\" while data is still loading: first a skeleton or spinner, then the empty state."
+
 [prompt]
 ru = "Сделай empty state для списка заметок: illustration, title «Здесь пока нет заметок», description в одну строку и action «Создать заметку». Для пустого поиска сделай отдельный вариант с кнопкой «Сбросить фильтры»."
 en = "Build an empty state for the notes list: illustration, title “No notes yet”, a one-line description and a “Create a note” action. Make a separate version for an empty search with a “Clear filters” button."

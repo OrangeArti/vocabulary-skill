@@ -1,0 +1,157 @@
+term = "Cut corner"
+level = "base"
+kind = "trend"
+aliases = ["chamfered corner", "angled corner", "beveled corner"]
+sources = [
+  "https://css-tricks.com/notched-boxes/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape",
+]
+
+[what]
+ru = "Угол карточки или кнопки срезан наискосок, а не скруглён. Вид сразу технический: игра, прибор, груз, спорт."
+en = "A corner of a card or button is sliced off at an angle instead of rounded. It feels technical: games, devices, cargo, sport."
+
+[search]
+ru = ["срезанный угол карточки", "скошенный угол у кнопки", "панель как в игре", "угол наискосок вместо скругления", "срезанный угол"]
+en = ["sliced corner card", "diagonal corner button", "game style panel", "notched corner"]
+
+[[parts]]
+name = "cut"
+side = "above"
+ru = "Срез под 45°. Обычно один или два угла, а не все четыре."
+en = "The slice, at 45°. Usually one or two corners, not all four."
+pro = { ru = "Задавайте срез в px. В процентах угол наклона меняется вместе с размером карточки.", en = "Set the cut in px. In percent the angle changes with the size of the card." }
+
+[[parts]]
+name = "edge line"
+side = "below"
+ru = "Рамка. Она должна идти и вдоль среза, а не обрываться на нём."
+en = "The border. It should run along the cut too, not stop at it."
+
+[[options]]
+name = "clip-path"
+ru = "Форму вырезают многоугольником через `polygon()`. Работает везде, но срезает рамку, тень и контур фокуса."
+en = "The shape is cut out with `polygon()`. Works everywhere, but it also cuts the border, the shadow and the focus ring."
+
+[[options]]
+name = "corner-shape"
+ru = "`corner-shape: bevel` вместе с `border-radius`. Рамка и тень сами идут по срезу, но поддержка есть не во всех браузерах."
+en = "`corner-shape: bevel` together with `border-radius`. Border and shadow follow the cut, but not every browser supports it."
+
+[[options]]
+name = "one"
+ru = "Срезан один угол, как у SIM-карты. Спокойный вариант."
+en = "One corner is cut, as on a SIM card. The calm version."
+
+[[options]]
+name = "two"
+ru = "Срезаны два угла по диагонали. Появляется движение, как в спортивной графике."
+en = "Two opposite corners are cut. It adds motion, as in sports graphics."
+
+[[options]]
+name = "all"
+ru = "Срезаны все четыре: табличка или жетон."
+en = "All four are cut: a plaque or a token."
+
+[[knobs]]
+id = "cut"
+ru = "Размер среза"
+en = "Cut size"
+unit = "px"
+value = 24
+min = 0
+max = 40
+
+[[knobs]]
+id = "corners"
+ru = "Углы"
+en = "Corners"
+choices = ["one", "two", "all"]
+
+[tip]
+ru = "Повторите один и тот же срез у карточки и её главной кнопки, а остальное оставьте прямым. Срез на каждой мелочи шумит."
+en = "Repeat one cut on the card and its main button and keep the rest square. A cut on every small detail is noise."
+
+[[practice]]
+ru = "Выберите один угол и размер: например, 24 px у карточки и 12 px у кнопки."
+en = "Pick one corner and a size: for example, 24 px on the card and 12 px on the button."
+
+[[practice]]
+ru = "Нарисуйте рамку двумя слоями: тёмная форма снаружи, такая же чуть меньше внутри."
+en = "Draw the border with two layers: a dark shape outside and the same shape slightly smaller inside."
+
+[[practice]]
+ru = "Тень задайте обёртке через `filter: drop-shadow()`, контур фокуса рисуйте внутри кнопки."
+en = "Put the shadow on a wrapper with `filter: drop-shadow()` and draw the focus ring inside the button."
+
+[[practice]]
+ru = "Проверьте, что срез не задевает текст и крестик закрытия."
+en = "Check that the cut does not touch the text or the close button."
+
+[prompt]
+ru = "Сделай карточку груза со срезанными углами: cut corner {cut} px, углы: {corners} (one — правый верхний, two — ещё и левый нижний, all — все). Срез через clip-path с calc() в px, рамка 3 px идёт и вдоль среза, тень через drop-shadow на обёртке. У главной кнопки такой же срез вдвое меньше, контур фокуса внутри."
+en = "Make a cargo card with cut corners: {cut} px, corners: {corners} (one is the top right, two adds the bottom left, all is every corner). Cut with clip-path and calc() in px, a 3 px border that follows the cut, shadow with drop-shadow on a wrapper. The main button has the same cut at half the size, with the focus ring inside."
+
+[[confused]]
+name = "corner radius"
+ru = "Скругляет угол дугой. Здесь угол срезан прямой линией."
+en = "Rounds the corner with an arc. Here the corner is sliced by a straight line."
+
+[[confused]]
+name = "clip-path"
+ru = "Инструмент CSS, которым вырезают любую форму, в том числе такой угол."
+en = "The CSS tool that cuts any shape, this corner included."
+
+[[confused]]
+name = "ticket card"
+ru = "Там круглые вырезы на линии отрыва, а не срезанный угол."
+en = "That one has round notches on a tear line, not a sliced corner."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="cargo">
+  <div class="shape edge"><div class="shape face">
+    <i class="tape"></i>
+    <div class="body">
+      <p class="code"><b>[[ГРУЗ|CARGO]] 04</b></p>
+      <p class="goal">[[Метеостанция «Перевал»|Pass weather station]]</p>
+      <dl><div><dt>[[Вес|Weight]]</dt><dd>12 [[кг|kg]]</dd></div><div><dt>[[Высота|Altitude]]</dt><dd>1240 [[м|m]]</dd></div></dl>
+      <button type="button" class="shape go">[[Отправить|Send]]</button>
+    </div>
+  </div></div>
+  <i class="spot" data-is="cut"></i><i class="rim" data-is="edge line"></i>
+</div>
+'''
+css = '''
+.cargo { --cut: 24px; --tr: 1; --bl: 0; --rest: 0; position: relative; max-width: 420px; margin: 0 auto; filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.28)); }
+.shape { --a: calc(var(--size) * var(--rest)); --b: calc(var(--size) * var(--tr)); --c: calc(var(--size) * var(--bl)); clip-path: polygon(var(--a) 0, calc(100% - var(--b)) 0, 100% var(--b), 100% calc(100% - var(--a)), calc(100% - var(--a)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--a)); }
+.edge { --size: var(--cut); padding: 3px; background: #191a14; }
+.face { --size: max(0px, var(--cut) - 1.76px); display: flex; background: #f6c51b; color: #191a14; }
+.tape { flex: none; width: 26px; background: repeating-linear-gradient(-45deg, #191a14 0 12px, #f6c51b 12px 24px); }
+.body { flex: 1; min-width: 0; padding: 12px 16px 16px; }
+.code { font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; }
+.code b { font-weight: 900; }
+.goal { font-weight: 600; line-height: 1.3; }
+dl { display: flex; gap: 20px; margin: 8px 0 12px; font-size: 0.875rem; line-height: 1.3; }
+dd { font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.go { --size: calc(var(--cut) / 2); width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: #191a14; color: #fff; font-weight: 700; }
+.go[aria-pressed="true"] { background: #1c5c3a; }
+.go:focus-visible { outline: 3px solid #fff; outline-offset: -7px; }
+.spot { position: absolute; right: 0; top: 0; width: max(12px, var(--cut)); height: max(12px, var(--cut)); }
+.rim { position: absolute; left: 45%; bottom: 0; width: 32px; height: 3px; }
+'''
+js = '''
+const cargo = demo.querySelector(".cargo"), go = demo.querySelector("button");
+let sent = false;
+go.ariaPressed = false;
+go.addEventListener("click", () => {
+  sent = !sent;
+  go.ariaPressed = sent;
+  kit.say(go, ...(sent ? ["В пути: 18 минут", "On its way: 18 min"] : ["Отправить", "Send"]));
+});
+return ({ cut, corners }) => {
+  const set = { "--cut": cut + "px", "--bl": corners === "one" ? 0 : 1, "--rest": corners === "all" ? 1 : 0 };
+  for (const [name, value] of Object.entries(set)) cargo.style.setProperty(name, value);
+};
+'''

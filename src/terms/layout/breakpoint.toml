@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
   "https://getbootstrap.com/docs/5.3/layout/breakpoints/",
   "https://tailwindcss.com/docs/responsive-design",
+  "https://web.dev/articles/responsive-web-design-basics",
 ]
 
 [what]
@@ -71,6 +72,26 @@ en = "Columns after"
 value = 3
 min = 2
 max = 4
+
+[tip]
+ru = "Ставьте границу там, где ломается ваш контент, а не под модель телефона. Начинайте с узкого экрана и расширяйте."
+en = "Put a breakpoint where your content breaks, not at a device size. Start narrow and widen until it looks wrong."
+
+[[practice]]
+ru = "Начните с узкого окна, около 320 px."
+en = "Start with a narrow window, about 320 px."
+
+[[practice]]
+ru = "Расширяйте его, пока раскладка не станет выглядеть плохо."
+en = "Widen it until the layout starts to look bad."
+
+[[practice]]
+ru = "Добавьте границу именно на этой ширине."
+en = "Add a breakpoint at exactly that width."
+
+[[practice]]
+ru = "Повторите дальше, стараясь обойтись малым числом границ."
+en = "Repeat, keeping the number of breakpoints small."
 
 [prompt]
 ru = "Сделай раскладку адаптивной, mobile first: до {border} px одна колонка, от {border} px число колонок {columns}. Проверь ширину чуть меньше и чуть больше границы."

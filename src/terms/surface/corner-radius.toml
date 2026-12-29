@@ -2,7 +2,10 @@ term = "Corner radius"
 level = "base"
 kind = "standard"
 aliases = ["border radius", "border-radius", "rounded corners"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+]
 
 [what]
 ru = "Насколько скруглены углы. Чем больше число, тем круглее."
@@ -50,6 +53,10 @@ unit = "px"
 value = 24
 min = 0
 max = 60
+
+[tip]
+ru = "Внешний радиус равен внутреннему плюс отступ: например, 12 + 8 = 20 px. Тогда углы идут параллельно."
+en = "Outer radius equals inner radius plus padding, for example 12 + 8 = 20 px. Then the curves run parallel."
 
 [prompt]
 ru = "Скругли углы карточки: border-radius {radius} px. У вложенных элементов сделай радиус меньше, чтобы углы шли параллельно."

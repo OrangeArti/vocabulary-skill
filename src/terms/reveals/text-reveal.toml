@@ -1,0 +1,157 @@
+term = "Text reveal"
+level = "advanced"
+kind = "trend"
+aliases = ["split text", "line reveal", "staggered text"]
+sources = [
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+  "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/main/skills/make-interfaces-feel-better/animations.md",
+  "https://web.dev/articles/lcp",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Заголовок поднимается по строкам или словам из-под невидимого края. Глаз читает его в том же порядке."
+en = "The heading rises line by line or word by word from behind an invisible edge. The eye reads it in the same order."
+
+[search]
+ru = ["текст выезжает по строкам", "слова появляются по очереди", "заголовок поднимается снизу", "анимация заголовка"]
+en = ["text rises line by line", "words appear one after another", "animated headline"]
+
+[[parts]]
+name = "mask"
+side = "above"
+ru = "Рамка вокруг строки, на сайте её не видно. Всё, что ниже края, обрезано, поэтому слова выходят будто из щели."
+en = "A frame around the line, invisible on a real site. Whatever is below its edge is cut off, so words seem to come out of a slot."
+pro = { ru = "Оставьте под строкой немного места, иначе у букв «у», «р» и «щ» срежет хвосты.", en = "Leave a little room under the line, or letters like g, p and y lose their tails." }
+
+[[parts]]
+name = "line"
+side = "below"
+ru = "Строка или слово, которое поднимается в рамке."
+en = "The line or word that rises inside the frame."
+
+[[options]]
+name = "lines"
+ru = "По строкам: спокойно, подходит длинным заголовкам."
+en = "By lines: calm, good for longer headings."
+
+[[options]]
+name = "words"
+ru = "По словам: заметнее, для коротких фраз."
+en = "By words: more noticeable, for short phrases."
+
+[[options]]
+name = "letters"
+ru = "По буквам: долго и трудно читать. Только для одного-двух слов."
+en = "By letters: slow and hard to read. Only for a word or two."
+
+[[options]]
+name = "overflow: clip"
+ru = "Обрезает всё, что вышло за рамку строки."
+en = "Cuts off everything outside the frame of the line."
+
+[[knobs]]
+id = "by"
+ru = "Делить на"
+en = "Split by"
+choices = ["lines", "words"]
+
+[[knobs]]
+id = "stagger"
+ru = "Шаг"
+en = "Stagger"
+unit = "ms"
+value = 80
+min = 0
+max = 300
+step = 10
+good = [30, 80]
+
+[tip]
+ru = "Поднимайте строки с шагом 30–80 ms и только в заголовке. Обычный текст показывайте сразу: его пришли читать."
+en = "Raise lines 30–80 ms apart, and only in a heading. Show body text at once: people came to read it."
+
+[[practice]]
+ru = "Выберите один заголовок на экран. Если так двигается всё, не выделяется ничего."
+en = "Choose one heading per screen. If everything moves like this, nothing stands out."
+
+[[practice]]
+ru = "Разбейте его на строки или слова и оберните каждую часть в рамку с `overflow: clip`."
+en = "Split it into lines or words and wrap each piece in a frame with `overflow: clip`."
+
+[[practice]]
+ru = "Поднимайте части с `translateY(100%)` до 0 с ease-out. Каждая следующая начинает на 30–80 ms позже."
+en = "Raise the pieces from `translateY(100%)` to 0 with ease-out. Each one starts 30–80 ms after the last."
+
+[[practice]]
+ru = "Разбивайте на строки заново, когда меняется ширина: переносы встанут в других местах."
+en = "Split into lines again when the width changes: the breaks will fall in other places."
+
+[[practice]]
+ru = "Отдайте скринридеру целую фразу, а не россыпь слов."
+en = "Give a screen reader the whole phrase, not loose words."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` покажите заголовок целиком, через fade."
+en = "Under `prefers-reduced-motion` show the whole heading with a fade."
+
+[prompt]
+ru = "Сделай text reveal для заголовка: раздели его ({by}), каждая часть поднимается из-под маски, translateY от 100% до 0, ease-out, шаг {stagger} ms. Для скринридера оставь фразу целой. При prefers-reduced-motion только fade."
+en = "Add a text reveal to the heading: split it by {by}, each piece rises from behind a mask, translateY from 100% to 0, ease-out, {stagger} ms stagger. Keep the phrase whole for screen readers. Under prefers-reduced-motion use a fade only."
+
+[[confused]]
+name = "typewriter"
+ru = "Текст печатается по буквам слева направо и стоит на месте."
+en = "Text is typed letter by letter, left to right, and stays in place."
+
+[[confused]]
+name = "stagger"
+ru = "Сам приём «по очереди». Его используют и для карточек, и для списков."
+en = "The one-after-another idea itself. It works for cards and lists too."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <p class="title">
+      <span class="slot" data-is="mask"><span class="word">[[Меньше|Fewer]]</span> <span class="word">[[встреч,|meetings,]]</span></span>
+      <span class="slot"><span class="word">[[больше|more]]</span> <span class="word">[[времени|time]]</span></span>
+      <span class="slot" data-is="line"><span class="word">[[на|for]]</span> <span class="word">[[работу|work]]</span></span>
+    </p>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Показать|Play]]</button>
+    <button type="button" class="btn ghost">[[Медленно|Slow motion]]</button>
+  </div>
+</div>
+'''
+css = '''
+.panel { width: min(100%, 320px); margin: 0 auto; }
+.title { display: grid; gap: 6px; margin: 0; font-size: 1.3125rem; font-weight: 800; line-height: 1.25; }
+.slot { overflow: clip; padding: 2px 6px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px #84450a80; white-space: nowrap; }
+.word { display: inline-block; }
+.row { justify-content: center; gap: 16px; margin-top: 8px; }
+'''
+js = '''
+const slots = [...demo.querySelectorAll(".slot")];
+const words = [...demo.querySelectorAll(".word")];
+let set;
+const play = (speed) => {
+  words.forEach((word, index) => {
+    for (const running of word.getAnimations()) running.cancel();
+    const turn = set.by === "lines" ? slots.indexOf(word.parentElement) : index;
+    const frames = kit.calm.matches ? { opacity: [0, 1] } : { translate: ["0 120%", "0 0"] };
+    const delay = kit.calm.matches ? 0 : turn * set.stagger * speed;
+    word.animate(frames, { duration: 600 * speed, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" });
+  });
+};
+const [normal, slow] = demo.querySelectorAll("button");
+normal.addEventListener("click", () => play(1));
+slow.addEventListener("click", () => play(4));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  if (!first) play(1);
+};
+'''

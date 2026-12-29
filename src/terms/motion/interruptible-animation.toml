@@ -1,0 +1,139 @@
+term = "Interruptible animation"
+level = "advanced"
+kind = "heuristic"
+aliases = ["reversible animation", "retargeting"]
+sources = [
+  "https://emilkowal.ski/ui/great-animations",
+  "https://drafts.csswg.org/css-transitions-1/#reversing",
+  "https://developer.apple.com/design/human-interface-guidelines/motion",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+]
+
+[what]
+ru = "Движение можно прервать на полпути, и оно развернётся с того места, где было. Без рывка и без ожидания конца."
+en = "Motion you can stop halfway: it turns around from where it is. No jump, and no waiting for the end."
+
+[search]
+ru = ["анимация дёргается при быстром нажатии", "передумал и закрыл на полпути", "прервать анимацию", "панель прыгает, если нажать дважды"]
+en = ["animation jumps when clicked fast", "close it halfway through opening", "cancel an animation midway"]
+
+[[parts]]
+name = "transition"
+side = "above"
+ru = "Помнит, где панель сейчас, и ведёт её обратно с этого места."
+en = "Knows where the panel is now and takes it back from there."
+pro = { ru = "Берите transition для всего, что открывают и закрывают: меню, панелей, уведомлений.", en = "Use a transition for anything people open and close: menus, panels, toasts." }
+
+[[parts]]
+name = "keyframes"
+side = "above"
+ru = "Начинает новое движение с первого кадра. Панель сначала прыгает туда, где её не было."
+en = "Starts the new motion from its first frame. The panel first jumps to a place it had not reached."
+
+[[parts]]
+name = "toggle"
+side = "below"
+ru = "Кнопка, которую успевают нажать второй раз до конца движения."
+en = "The button people press again before the motion ends."
+
+[[options]]
+name = "transition"
+ru = "CSS-переход. Меняете значение на полпути, и элемент плавно идёт к новому. Обратный путь браузер сам делает короче."
+en = "A CSS transition. Change the value midway and the element heads for the new one. The browser shortens the way back by itself."
+
+[[options]]
+name = "@keyframes"
+ru = "Подходит для движения, которое не прерывают: загрузка, одноразовое появление."
+en = "Fits motion nobody interrupts: a loader, a one-time entrance."
+
+[[options]]
+name = "spring"
+ru = "Пружина в библиотеке Motion. Тоже разворачивается с текущего места."
+en = "A spring in the Motion library. It also turns around from the current place."
+
+[[options]]
+name = "blocked button"
+ru = "Кнопка не отвечает, пока движение не кончится. Рывка нет, но интерфейс кажется медленным."
+en = "The button ignores presses until the motion ends. No jump, but the interface feels slow."
+
+[tip]
+ru = "Нажмите дважды подряд. Если панель прыгнула или не послушалась, замените `@keyframes` на `transition`."
+en = "Press twice in a row. If the panel jumps or ignores you, replace `@keyframes` with a `transition`."
+
+[[practice]]
+ru = "Опишите два состояния, открыто и закрыто, и переключайте их классом или атрибутом."
+en = "Describe two states, open and closed, and switch them with a class or an attribute."
+
+[[practice]]
+ru = "Задайте `transition` для `transform` и `opacity`. Браузер сам пойдёт от текущего вида."
+en = "Set a `transition` on `transform` and `opacity`. The browser will start from the current look."
+
+[[practice]]
+ru = "Не блокируйте кнопку на время движения и не ждите его конца, чтобы принять нажатие."
+en = "Do not disable the button during the motion, and do not wait for the end to accept a press."
+
+[[practice]]
+ru = "Для первого появления добавьте `@starting-style`: он заменяет `@keyframes`, и движение остаётся прерываемым."
+en = "Use `@starting-style` for the first appearance: it replaces `@keyframes` and keeps the motion interruptible."
+
+[[practice]]
+ru = "Проверьте: быстро нажмите кнопку пять раз и закройте окно клавишей Escape, пока оно открывается."
+en = "Test it: press the button five times fast, and hit Escape while the window is still opening."
+
+[prompt]
+ru = "Сделай открытие панели прерываемым: вместо @keyframes используй transition по transform и opacity, состояние переключай атрибутом. Второе нажатие на полпути разворачивает панель с текущего места, кнопку на время движения не блокируй."
+en = "Make the panel interruptible: use a transition on transform and opacity instead of @keyframes and switch the state with an attribute. A second press halfway turns the panel around from where it is. Do not disable the button during the motion."
+
+[[confused]]
+name = "transition"
+ru = "Инструмент CSS. Прерываемость — свойство движения, которое он даёт сразу."
+en = "A CSS tool. Being interruptible is a quality of motion, and a transition gives it for free."
+
+[[confused]]
+name = "pause"
+ru = "Пауза останавливает движение и ждёт. Здесь оно сразу идёт к новой цели."
+en = "A pause stops the motion and waits. Here it heads for the new target at once."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="pair">
+    <div class="phone" data-is="transition"><span class="line"></span><span class="line short"></span><div class="sheet"><b>[[Фильтры|Filters]]</b><span class="line"></span><span class="line"></span><span class="line short"></span></div></div>
+    <div class="phone" data-is="keyframes"><span class="line"></span><span class="line short"></span><div class="sheet"><b>[[Фильтры|Filters]]</b><span class="line"></span><span class="line"></span><span class="line short"></span></div></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Нажать дважды|Press twice]]</button>
+    <button type="button" class="btn ghost" aria-expanded="false" data-is="toggle">[[Открыть / закрыть|Open / close]]</button>
+  </div>
+</div>
+'''
+css = '''
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; gap: 16px; }
+.phone { position: relative; display: grid; align-content: start; gap: 8px; height: 136px; padding: 12px; overflow: hidden; border-radius: 14px; background: #fff; }
+.short { width: 60%; }
+.sheet { position: absolute; inset: auto 0 0; display: grid; align-content: start; gap: 10px; height: 116px; padding: 4px 12px; border-radius: 12px 12px 0 0; background: var(--ink); color: #fff; translate: 0 84px; }
+.sheet.open { translate: 0 0; }
+.phone:first-child .sheet { transition: translate 1.2s ease-in-out; }
+.row { justify-content: center; margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .phone:first-child .sheet { transition: none; } }
+'''
+js = '''
+const [smooth, jumpy] = demo.querySelectorAll(".sheet");
+const [both, button] = demo.querySelectorAll("button");
+let open = false;
+const turn = (next) => {
+  open = next;
+  button.setAttribute("aria-expanded", open);
+  for (const sheet of [smooth, jumpy]) sheet.classList.toggle("open", open);
+  for (const running of jumpy.getAnimations()) running.cancel();
+  // Как @keyframes: всегда с первого кадра, где бы панель ни была
+  const path = ["0 84px", "0 0"];
+  if (!kit.calm.matches) jumpy.animate({ translate: open ? path : path.reverse() }, { duration: 1200, easing: "ease-in-out" });
+};
+button.addEventListener("click", () => turn(!open));
+kit.run(both, async () => {
+  turn(!open);
+  await kit.wait(600);
+  turn(!open);
+});
+'''

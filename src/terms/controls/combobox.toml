@@ -5,6 +5,7 @@ aliases = ["autocomplete", "typeahead"]
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -69,6 +70,10 @@ en = "Options shown"
 value = 4
 min = 2
 max = 6
+
+[tip]
+ru = "Индикатор загрузки показывайте с задержкой около 150–300 ms и держите не меньше 300–500 ms, чтобы он не мигал."
+en = "Delay the loading indicator by about 150–300 ms and keep it for at least 300–500 ms so it does not flicker."
 
 [prompt]
 ru = "Сделай combobox для выбора языка: при вводе показывай до {limit} подходящих вариантов и выделяй совпавшие буквы. Стрелки двигают active option, Enter выбирает, Escape закрывает список. Если ничего не нашлось, напиши об этом."

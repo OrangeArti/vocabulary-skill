@@ -6,6 +6,8 @@ sources = [
   "https://www.nngroup.com/articles/fitts-law/",
   "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
   "https://developer.apple.com/design/human-interface-guidelines/buttons",
+  "https://vercel.com/design/guidelines",
+  "https://support.google.com/accessibility/android/answer/7101858",
 ]
 
 [what]
@@ -26,6 +28,7 @@ en = "The distance to the target. Farther takes longer, but not in proportion: t
 name = "target"
 ru = "Цель. Важен её размер вдоль движения руки."
 en = "The target. What matters is its size along the movement."
+pro = { ru = "Подпись рядом со значком делает цель крупнее, если нажимаются обе части.", en = "A label next to an icon makes the target bigger, as long as both parts are clickable." }
 
 [[parts]]
 name = "difficulty"
@@ -66,6 +69,7 @@ unit = "px"
 value = 44
 min = 10
 max = 72
+good = [44, 48]
 
 [[knobs]]
 id = "distance"
@@ -75,6 +79,10 @@ unit = "px"
 value = 90
 min = 8
 max = 110
+
+[tip]
+ru = "Увеличивайте область нажатия, а не значок: всё, что выглядит кликабельным, должно нажиматься, без мёртвых зон."
+en = "Enlarge the hit area, not the icon: everything that looks clickable should be clickable, with no dead zones."
 
 [prompt]
 ru = "Кнопку сохранения сделай не меньше {size} px в высоту и поставь не дальше {distance} px от последнего поля. Опасное действие, например удаление, отодвинь от неё."

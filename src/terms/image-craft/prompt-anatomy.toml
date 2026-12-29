@@ -1,0 +1,194 @@
+term = "Prompt anatomy"
+level = "base"
+kind = "heuristic"
+aliases = ["prompt structure", "image brief"]
+sources = [
+  "https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+  "https://docs.bfl.ai/guides/prompting_guide_flux2.md",
+  "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html",
+  "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+]
+
+[what]
+ru = "Из чего складывается запрос на картинку: кто и что делает, где, в каком свете, как взят кадр и чем это нарисовано."
+en = "What a request for an image is made of: who does what, where, in what light, how it is framed and what it is made with."
+
+[search]
+ru = ["как написать промпт для картинки", "структура промпта", "нейросеть рисует не то", "из чего состоит запрос на изображение", "формула промпта"]
+en = ["how to write an image prompt", "prompt formula", "generator draws the wrong thing", "image request structure"]
+
+[[parts]]
+name = "subject"
+ru = "Герой и действие. Чем конкретнее, тем меньше за вас додумает модель."
+en = "The hero and the action. The more specific it is, the less the model makes up for you."
+pro = { ru = "Называйте число и приметы: «три рыжих кота на подоконнике», а не «коты».", en = "Give a number and features: “three ginger cats on a windowsill”, not “cats”." }
+
+[[parts]]
+name = "setting"
+side = "above"
+ru = "Место и время: город, комната, эпоха, погода."
+en = "Place and time: a city, a room, an era, the weather."
+
+[[parts]]
+name = "light"
+ru = "Откуда светит и какого цвета свет. Он задаёт настроение."
+en = "Where the light comes from and its color. It sets the mood."
+
+[[parts]]
+name = "framing"
+side = "above"
+ru = "Насколько близко камера, откуда она смотрит, как стоит герой."
+en = "How close the camera is, where it looks from, where the hero stands."
+
+[[parts]]
+name = "style"
+ru = "Техника: фотография, гуашь, шелкография. И сколько в ней красок."
+en = "The medium: a photo, gouache, a screen print. And how many inks it has."
+
+[[options]]
+name = "subject + action + style + context"
+ru = "Порядок, который советует FLUX: сначала герой, потом обстановка."
+en = "The order FLUX suggests: the hero first, the surroundings later."
+
+[[options]]
+name = "purpose"
+ru = "Зачем картинка: афиша, шапка сайта, схема. OpenAI советует писать это прямо."
+en = "What the image is for: a poster, a site header, a diagram. OpenAI advises saying so."
+
+[[options]]
+name = "constraints"
+ru = "Что должно остаться или чего быть не должно: пустой левый край, никаких надписей."
+en = "What must stay or must not appear: an empty left side, no lettering."
+
+[[options]]
+name = "length"
+ru = "Firefly просит хотя бы три слова и советует обходиться без «создай» и «сгенерируй»."
+en = "Firefly asks for at least three words and suggests leaving out “create” and “generate”."
+
+[tip]
+ru = "Опишите сцену фразами, а не списком слов. Пустое место модель обычно заполняет самым средним вариантом."
+en = "Describe a scene in sentences, not a list of keywords. A model usually fills an empty slot with the most average choice."
+
+[[practice]]
+ru = "Назовите героя и действие одной фразой: «красный трамвай въезжает на мост»."
+en = "Name the hero and the action in one phrase: “a red tram climbs onto a bridge”."
+
+[[practice]]
+ru = "Добавьте место и источник света: «старый город, солнце садится за крыши»."
+en = "Add the place and the light source: “an old town, the sun setting behind the roofs”."
+
+[[practice]]
+ru = "Скажите, как взят кадр: крупно или издалека, откуда смотрит камера, где пусто."
+en = "Say how it is framed: close or far, where the camera looks from, what stays empty."
+
+[[practice]]
+ru = "Выберите технику и её пределы: «шелкография, четыре краски, видно зерно бумаги»."
+en = "Pick a medium and its limits: “a screen print, four inks, visible paper grain”."
+
+[[practice]]
+ru = "Меняйте за раз одну часть. Так видно, какое слово сработало."
+en = "Change one part at a time. That way you see which word worked."
+
+[prompt]
+ru = "Добавь в форму генерации пять полей вместо одного: герой и действие, место, свет, кадр, техника. Под каждым дай пример, пустое поле помечай вопросом «где?», «какой свет?». Собирай из них связный текст и показывай его перед отправкой, чтобы можно было поправить."
+en = "In the generation form, replace the single box with five fields: hero and action, place, light, framing, medium. Give an example under each and mark an empty one with a question such as “where?” or “what light?”. Join them into a readable text and show it before sending so it can be edited."
+
+[image]
+ru = "Афиша: красный трамвай № 5 въезжает на каменный мост в старом городе с башнями. Низкое закатное солнце за крышами, окна светятся. Трамвай взят крупно, кадр наклонён, трамвай едет вверх по диагонали. Шелкография в четыре краски: тёмно-синяя, красная, охра, цвет бумаги. Видно зерно, вокруг узкое поле."
+en = "A poster: red tram No. 5 climbs onto a stone bridge in an old town with towers. Low sunset sun behind the roofs, windows glowing. The tram is close, the frame is tilted, the tram moves up a diagonal. A screen print in four inks: navy, red, ochre and paper color. Visible grain, a narrow margin around."
+
+[[confused]]
+name = "negative prompt"
+ru = "Только список того, чего быть не должно. Это одна часть запроса, не весь запрос."
+en = "Only the list of what must not appear. One piece of a request, not all of it."
+
+[[confused]]
+name = "system prompt"
+ru = "Постоянные правила для модели. Запрос на картинку описывает один кадр."
+en = "Standing rules for a model. An image request describes one frame."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="work">
+  <svg viewBox="0 0 320 190" aria-hidden="true">
+    <defs>
+      <linearGradient id="prompt-anatomy-dusk" x2="0" y2="1"><stop offset="0" stop-color="#d98a2c"/><stop offset=".7" stop-color="#f3b655"/></linearGradient>
+      <linearGradient id="prompt-anatomy-day" x2="0" y2="1"><stop offset="0" stop-color="#cfd6de"/><stop offset="1" stop-color="#eceff2"/></linearGradient>
+      <filter id="prompt-anatomy-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="grain"/>
+        <feColorMatrix in="SourceGraphic" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0" result="grey"/>
+        <feComposite in="grey" in2="grain" operator="arithmetic" k2="1" k3=".14" k4="-.07"/>
+        <feColorMatrix values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1"/>
+        <feComponentTransfer><feFuncR type="discrete" tableValues=".09 .09 .83 .83 .95 .95 .98 .98"/><feFuncG type="discrete" tableValues=".15 .15 .22 .22 .68 .68 .93 .93"/><feFuncB type="discrete" tableValues=".31 .31 .16 .16 .25 .25 .82 .82"/></feComponentTransfer>
+      </filter>
+    </defs>
+    <g class="print"><g class="world">
+      <rect class="day" x="-200" y="-200" width="720" height="600" fill="url(#prompt-anatomy-day)"/>
+      <rect class="dusk" x="-200" y="-60" width="720" height="260" fill="url(#prompt-anatomy-dusk)"/>
+      <circle class="dusk" cx="222" cy="68" r="27" fill="#fff6dc"/>
+      <path class="blank" d="M-200 146h720v200h-720z" fill="#b9c0c9"/>
+      <g class="town">
+        <path fill="#2b3350" d="M-60 146V98l14-12 14 12v-20h20v16l16-14 16 14v-34l10-26 10 26v24h14V64h26v30l18-16 18 16v-8h12V46l5-16 5 16v40h22c0-16 8-26 18-28v-9h4v9c10 2 18 12 18 28h14l16-14 16 14v-22h18v22l20-16 20 16v-30l12-22 12 22v90z"/>
+        <path class="lit" d="M36 74h5v9h-5zM72 74h6v8h-6zM84 74h6v8h-6zM8 104h6v9H8zM112 98h6v9h-6zM250 96h6v9h-6zM276 80h6v9h-6zM-22 90h6v9h-6zM214 98h5v10h-5z"/>
+        <path fill="#1d2440" d="M-200 146h720v14h-720zM-200 160h720v26H506a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-32a22 22 0 0 0-44 0h-74z"/>
+        <path fill="#8fa3b5" d="M-200 186h720v140h-720z"/>
+        <path stroke="#e8eef2" stroke-width="2" d="M20 196h40M96 204h54M190 197h34M250 208h50"/>
+      </g>
+      <g class="bus"><rect x="104" y="98" width="104" height="42" rx="9" fill="#8c96a3"/><path fill="#dfe5ea" d="M112 106h88v14h-88z"/><circle cx="128" cy="141" r="7" fill="#59626e"/><circle cx="184" cy="141" r="7" fill="#59626e"/></g>
+      <g class="tram">
+        <path stroke="#1d2440" stroke-width="1.5" d="M-200 62h720M150 86l14-24 14 24" fill="none"/>
+        <path fill="#1d2440" d="M96 134h122v6H96zM102 80h108l4 6H98z"/>
+        <path fill="#f7e6c4" d="M96 86h122v27H96z"/><path fill="#c8321f" d="M94 112h126v18q0 6-6 6H100q-6 0-6-6z"/>
+        <path class="lit" d="M102 91h15v18h-15zM122 91h15v18h-15zM159 91h15v18h-15zM179 91h15v18h-15zM199 91h13v18h-13z"/>
+        <path fill="#6e160d" d="M141 90h14v44h-14z"/><path class="lit" d="M144 93h8v16h-8z"/>
+        <circle cx="185" cy="123" r="8" fill="#f7e6c4"/><path fill="none" stroke="#1d2440" stroke-width="2" d="M188 119h-5l-.5 4q5-1 5 2t-5 2"/>
+        <circle cx="216" cy="122" r="4" fill="#fff6dc"/>
+        <path fill="#1d2440" d="M110 137h22a9 9 0 0 1-18 5zM180 137h22a9 9 0 0 1-18 5z"/>
+      </g>
+      <rect data-is="subject" x="100" y="84" width="112" height="54" fill="none"/>
+      <rect data-is="setting" x="38" y="50" width="16" height="60" fill="none"/>
+      <rect data-is="light" x="206" y="50" width="34" height="30" fill="none"/>
+    </g></g>
+    <path class="margin" data-is="style" fill="none" stroke="#faeed2" stroke-width="16" d="M0 0h320v190H0z"/>
+    <path class="marks" data-is="framing" d="M286 14h20v20M306 156v20h-20"/>
+  </svg>
+  <p class="words">
+    <button type="button" aria-pressed="true" data-slot="subject"><span>[[красный трамвай на мосту|a red tram on a bridge]]</span><i>[[кто? что?|who? what?]]</i></button>
+    <button type="button" aria-pressed="true" data-slot="setting"><span>[[старый город|an old town]]</span><i>[[где?|where?]]</i></button>
+    <button type="button" aria-pressed="true" data-slot="light"><span>[[закат|sunset]]</span><i>[[какой свет?|what light?]]</i></button>
+    <button type="button" aria-pressed="true" data-slot="framing"><span>[[крупно, наискось|close, tilted]]</span><i>[[как снято?|how framed?]]</i></button>
+    <button type="button" aria-pressed="true" data-slot="style"><span>[[шелкография|screen print]]</span><i>[[чем сделано?|made with?]]</i></button>
+  </p>
+</div>
+'''
+css = '''
+.work { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--border); }
+svg { display: block; width: 100%; }
+.world { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transform: translate(18px, 6px) scale(0.9); }
+.framing .world { transform: translate(-55px, -5px) scale(1.3) rotate(-7deg); transform-origin: 0 0; }
+.style .print { filter: url(#prompt-anatomy-ink); }
+.margin { opacity: 0; }
+.style .margin { opacity: 1; }
+.marks { fill: none; stroke: #16203a; stroke-width: 3; }
+.lit { fill: #aab4c4; }
+.light .lit { fill: #fff1c2; }
+.dusk, .town, .tram { opacity: 0; }
+.light .dusk, .setting .town, .subject .tram { opacity: 1; }
+.subject .bus, .setting .blank { opacity: 0; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
+.words button { min-height: 30px; padding: 0 9px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+.words i { display: none; font-style: normal; }
+.words [aria-pressed="false"] { border-style: dashed; background: #fff; color: var(--accent); }
+.words [aria-pressed="false"] i { display: inline; }
+.words [aria-pressed="false"] span:not(i span) { display: none; }
+@media (prefers-reduced-motion: reduce) { .world { transition: none; } }
+'''
+js = '''
+const work = demo.querySelector(".work");
+for (const button of demo.querySelectorAll(".words button")) {
+  work.classList.add(button.dataset.slot);
+  button.addEventListener("click", () => { button.ariaPressed = work.classList.toggle(button.dataset.slot); });
+}
+'''

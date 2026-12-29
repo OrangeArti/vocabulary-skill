@@ -5,6 +5,7 @@ aliases = ["linting", "lint"]
 sources = [
   "https://eslint.org/docs/latest/use/core-concepts/",
   "https://eslint.org/docs/latest/use/configure/rules",
+  "https://prettier.io/docs/comparison",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "The best known linter for JavaScript and TypeScript. Its settings live in 
 name = "shared config"
 ru = "Готовый набор правил, чтобы не собирать свой с нуля."
 en = "A ready set of rules, so you do not start from zero."
+
+[tip]
+ru = "Оформление отдайте форматтеру вроде Prettier, а linter оставьте поиск ошибок: меньше споров и конфликтующих правил."
+en = "Leave layout to a formatter such as Prettier and let the linter hunt bugs: fewer arguments and clashing rules."
 
 [prompt]
 ru = "Подключи ESLint с рекомендованным набором правил. Запусти его с --fix, оставшиеся проблемы исправь в коде, а не отключай правила. Добавь команду lint в package.json и проверку в CI."

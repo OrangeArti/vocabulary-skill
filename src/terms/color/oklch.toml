@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch",
   "https://www.w3.org/TR/css-color-4/#ok-lab",
   "https://bottosson.github.io/posts/oklab/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Relative_colors",
 ]
 
 [what]
@@ -76,6 +77,10 @@ en = "Hue H"
 value = 250
 min = 0
 max = 359
+
+[tip]
+ru = "Оттенки для наведения не подбирайте вручную: выводите из основного цвета, `oklch(from var(--primary) calc(l - 0.05) c h)`."
+en = "Do not hand-pick hover shades: derive them from the base color, `oklch(from var(--primary) calc(l - 0.05) c h)`."
 
 [prompt]
 ru = "Запиши цвета в OKLCH. Основной: oklch({l}% {c} {h}). Для наведения и нажатия меняй только lightness, оттенок и chroma не трогай."

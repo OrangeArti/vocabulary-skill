@@ -1,0 +1,180 @@
+term = "Usability test"
+level = "base"
+kind = "heuristic"
+aliases = ["user testing", "think-aloud test"]
+sources = [
+  "https://www.nngroup.com/articles/usability-testing-101/",
+  "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+]
+
+[what]
+ru = "Вы даёте человеку задание и смотрите, как он справляется. Где он запнулся, там и проблема."
+en = "You give a person a task and watch how they manage. Where they stumble, there is a problem."
+
+[search]
+ru = ["юзабилити-тест", "проверить сайт на людях", "почему люди не находят кнопку", "понятен ли интерфейс", "сколько человек нужно для проверки", "посмотреть как люди пользуются сайтом"]
+en = ["test my site with people", "why can't users find the button", "watch someone use the app", "how many testers do I need"]
+
+[[parts]]
+name = "task"
+side = "above"
+ru = "Задание из жизни: чего добиться, без подсказки, куда нажать."
+en = "A task from real life: what to achieve, with no hint where to press."
+pro = { ru = "Не подсказывайте слово с кнопки. Скажете «продлите» — человек просто найдёт «Продлить» глазами.", en = "Never use the button's own word. Say “renew” and the person simply scans for “Renew”." }
+
+[[parts]]
+name = "problem"
+ru = "Место, где человек застрял или ошибся."
+en = "The spot where the person got stuck or went wrong."
+
+[[parts]]
+name = "thinking aloud"
+side = "below"
+ru = "Участник говорит вслух, что ищет и чего ждёт. Так видно, почему он ошибся."
+en = "The participant says aloud what they look for and expect. This shows why they went wrong."
+
+[[options]]
+name = "facilitator"
+ru = "Ведущий. Даёт задания, смотрит, слушает и не подсказывает."
+en = "The person who gives tasks, watches, listens and gives no hints."
+
+[[options]]
+name = "5 people"
+ru = "По модели NN/g пятеро находят около 85% проблем. Один человек — почти треть."
+en = "In the NN/g model five people find about 85% of problems. One person finds almost a third."
+
+[[options]]
+name = "different groups"
+ru = "Покупатели и продавцы ведут себя по-разному, поэтому каждую группу проверяют отдельно."
+en = "Buyers and sellers behave differently, so each group needs its own people."
+
+[[options]]
+name = "remote"
+ru = "По видеосвязи с ведущим или без него, в записи. Часто дешевле и быстрее, чем встреча."
+en = "Over a video call with a facilitator, or recorded without one. Often cheaper and faster than meeting."
+
+[[knobs]]
+id = "testers"
+ru = "Участников"
+en = "Participants"
+value = 5
+min = 1
+max = 15
+good = [5, 5]
+
+[tip]
+ru = "Не зовите 15 человек сразу. Проверьте на пяти, исправьте и позовите новых пятерых: три круга дадут больше."
+en = "Don't invite 15 people at once. Test with five, fix, then invite five more: three rounds teach you more."
+
+[[practice]]
+ru = "Выберите несколько важных дел, ради которых к вам приходят."
+en = "Pick a few important things people come to you for."
+
+[[practice]]
+ru = "Опишите каждое как ситуацию и уберите слова с кнопок."
+en = "Describe each one as a situation and remove the words your buttons use."
+
+[[practice]]
+ru = "Попросите участника думать вслух и предупредите: проверяем сайт, а не его."
+en = "Ask the participant to think aloud and say you are testing the site, not them."
+
+[[practice]]
+ru = "Молчите, когда он застрял, и записывайте место."
+en = "Stay silent when they get stuck, and note the spot."
+
+[[practice]]
+ru = "Исправьте то, на чём споткнулись несколько человек, и проверьте снова."
+en = "Fix what several people stumbled on, then test again."
+
+[prompt]
+ru = "Составь план usability test сайта библиотеки, участников: {testers}. Нужны 4 задания в виде ситуаций, без слов с кнопок, вступление ведущего и таблица для записи проблем. Отдельно пройди сайт сам и отметь места, где человек может застрять. Это догадки, а не результат теста, так их и подпиши."
+en = "Write a usability test plan for the library site, participants: {testers}. I need 4 tasks told as situations without the words on the buttons, a facilitator intro and a table for problems. Also walk through the site yourself and mark where a person may get stuck. Label those as guesses, not as test results."
+
+[[confused]]
+name = "A/B test"
+ru = "Показывает, какая версия сработала лучше, на тысячах людей. Usability test объясняет почему, на нескольких."
+en = "It shows which version did better, with thousands of people. A usability test explains why, with a few."
+
+[[confused]]
+name = "survey"
+ru = "Спрашивает, что люди думают. Usability test смотрит, что они делают."
+en = "It asks what people think. A usability test watches what they do."
+
+[[confused]]
+name = "e2e test"
+ru = "Программа проверяет, что кнопка работает. Человек — что её можно найти и понять."
+en = "A program checks that the button works. A person checks that it can be found and understood."
+
+[demo]
+html = '''
+<p class="job" data-is="task">[[Вы не дочитали книгу. Оставьте её ещё на неделю|You haven't finished your book. Keep it another week]]</p>
+<div class="site">
+  <p class="name">[[Библиотека на Речной|River Street Library]]</p>
+  <div class="menu"><span>[[Каталог|Catalog]]</span><span>[[Афиша|Events]]</span><span>[[Формуляр|Ledger]]<i class="pin" data-is="problem">!</i></span></div>
+  <div class="talk"><svg data-is="thinking aloud" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#ffd23f"/><path d="M7 33q2-10 11-10t11 10a18 18 0 0 1-22 0z" fill="#1d5c63"/><circle cx="18" cy="14" r="7" fill="#f0c09a"/><path d="M10 14q0-9 8-9t8 9q-3-5-8-5t-8 5z" fill="#4a2b1a"/></svg><p class="bubble" role="status">[[«Формуляр»? Это что?|“Ledger”? What is that?]]</p></div>
+  <svg class="cursor" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1v18l5-4 3 7 4-2-3-7h7z" fill="#16203a" stroke="#fff" stroke-width="1.5"/></svg>
+</div>
+<div class="found">
+  <svg viewBox="0 0 150 60" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="curve"/><path class="mark"/></svg>
+  <p class="sum"><b></b><span>[[проблем найдено|of problems found]]</span></p>
+</div>
+<p class="again"><button type="button" class="btn ghost">[[Показать попытку|Watch an attempt]]</button></p>
+'''
+css = '''
+.job, .site, .found { max-width: 380px; margin-inline: auto; }
+.job { padding: 8px 12px; background: #ffe98a; color: #2a2206; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; box-shadow: 0 2px 4px rgb(0 0 0 / 0.3); }
+.site { position: relative; margin-top: 10px; border-radius: 8px; overflow: hidden; background: #fff; color: var(--ink); }
+.name { padding: 6px 12px; background: #1d5c63; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.menu { display: flex; justify-content: space-between; gap: 4px; padding: 8px 16px 8px 12px; border-bottom: 1px solid #c6cedd; font-size: 0.875rem; }
+.menu > span { position: relative; }
+.pin { position: absolute; right: -13px; top: -6px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #b3261e; color: #fff; font: 800 0.75rem/1 "Golos Text", sans-serif; }
+.talk { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 14px 12px 8px; }
+.talk svg { flex: none; width: 36px; }
+.bubble { padding: 6px 10px; border-radius: 4px 12px 12px; background: var(--surface); font-size: 0.875rem; line-height: 1.25; }
+.cursor { position: absolute; left: 0; top: 0; width: 18px; pointer-events: none; }
+.found { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 10px; padding-left: 52px; }
+.found svg { width: 100%; height: 48px; border-bottom: 2px solid #fff; border-left: 2px solid #fff; }
+.found path { vector-effect: non-scaling-stroke; }
+.area { fill: rgb(255 210 63 / 0.35); }
+.curve { fill: none; stroke: #fff; stroke-width: 2; }
+.mark { stroke: var(--point); stroke-width: 4; }
+.sum { width: 84px; font-size: 0.8125rem; line-height: 1.15; }
+.sum b { display: block; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.again { max-width: 380px; margin: 10px auto 0; text-align: right; }
+.again .btn { padding: 0 10px; }
+'''
+js = '''
+const share = (people) => 1 - 0.69 ** people;
+const point = (people) => (people * 10).toFixed(1) + " " + (60 - share(people) * 58).toFixed(1);
+const line = (last) => "M" + Array.from({ length: last * 4 + 1 }, (_, index) => point(index / 4)).join("L");
+demo.querySelector(".curve").setAttribute("d", line(15));
+const cursor = demo.querySelector(".cursor"), site = demo.querySelector(".site"), items = demo.querySelectorAll(".menu > span");
+const bubble = demo.querySelector(".bubble"), pin = demo.querySelector(".pin");
+const SAYS = [["Может, в каталоге?", "Maybe in the catalog?"], ["Нет, это концерты", "No, those are concerts"], ["«Формуляр»? Это что?", "“Ledger”? What is that?"]];
+let here = 2;
+const at = (index) => {
+  const box = site.getBoundingClientRect(), rect = items[index].getBoundingClientRect();
+  return rect.left - box.left + rect.width * 0.4 + "px " + (rect.top - box.top + 14) + "px";
+};
+const rest = () => { cursor.style.translate = at(here); };
+new ResizeObserver(rest).observe(site);
+for (const item of items) new ResizeObserver(rest).observe(item);
+kit.run(demo.querySelector(".btn"), async () => {
+  for (let index = 0; index < SAYS.length; index++) {
+    const from = at(here);
+    here = index;
+    rest();
+    if (!kit.calm.matches) cursor.animate({ translate: [from, at(index)] }, { duration: 500, easing: "ease-in-out" });
+    await kit.wait(500);
+    kit.say(bubble, ...SAYS[index]);
+    if (index === 2 && !kit.calm.matches) pin.animate({ scale: [0, 1.6, 1] }, 350);
+    await kit.wait(index === 2 ? 0 : 1100);
+  }
+});
+return (knobs) => {
+  const people = knobs.testers, x = people * 10;
+  demo.querySelector(".area").setAttribute("d", line(people) + "L" + x + " 60L0 60z");
+  demo.querySelector(".mark").setAttribute("d", "M" + point(people) + "L" + x + " 60");
+  demo.querySelector(".sum b").textContent = Math.floor(share(people) * 100) + "%";
+};
+'''

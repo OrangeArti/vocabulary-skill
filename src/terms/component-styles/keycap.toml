@@ -1,0 +1,162 @@
+term = "Keycap"
+level = "base"
+kind = "heuristic"
+aliases = ["kbd", "keyboard key", "shortcut hint"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd",
+]
+
+[what]
+ru = "Подпись в виде клавиши клавиатуры. Так показывают сочетания: светлая клавиша, тонкая рамка, край снизу толще."
+en = "A label that looks like a keyboard key. It shows shortcuts: a light key, a thin border, a thicker lower edge."
+
+[search]
+ru = ["как показать горячие клавиши", "значок клавиши в тексте", "подсказка ctrl k", "сочетание клавиш рядом с кнопкой", "клавиша на экране"]
+en = ["show keyboard shortcut", "key icon in text", "ctrl k hint"]
+
+[[parts]]
+name = "key face"
+side = "below"
+ru = "Светлая грань с названием клавиши. Одна клавиша — один keycap."
+en = "The light face with the name of the key. One key, one keycap."
+pro = { ru = "Пишите так, как напечатано на клавише: Ctrl, Shift, Esc. На Mac подставляйте свои названия.", en = "Write what is printed on the key: Ctrl, Shift, Esc. On a Mac show its own names." }
+
+[[parts]]
+name = "plus"
+side = "below"
+ru = "Знак между клавишами: их держат вместе. Он снаружи, а не внутри клавиши."
+en = "The sign between keys: they are held together. It stays outside the keys."
+
+[[parts]]
+name = "lower edge"
+side = "below"
+ru = "Нижний край толще остальных. От него плоский прямоугольник становится клавишей."
+en = "The lower edge is thicker than the rest. It turns a flat rectangle into a key."
+
+[[options]]
+name = "inside text"
+ru = "У MDN в примере шрифт `0.85em`, радиус 3 px, отступы 2 и 4 px."
+en = "The MDN sample uses `0.85em` type, a 3 px radius, 2 and 4 px padding."
+
+[[options]]
+name = "together"
+ru = "Ctrl + K: плюс между клавишами, держим обе."
+en = "Ctrl + K: a plus between the keys, hold both."
+
+[[options]]
+name = "one after another"
+ru = "G, затем I: вместо плюса слово «затем» или просвет."
+en = "G then I: a word or a gap instead of the plus."
+
+[[options]]
+name = "HTML"
+ru = "У клавиш есть свой тег `<kbd>`. Сочетание оборачивают ещё одним: `<kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>`."
+en = "Keys have their own `<kbd>` tag. Wrap a combination in one more: `<kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>`."
+
+[[knobs]]
+id = "edge"
+ru = "Нижний край"
+en = "Lower edge"
+unit = "px"
+value = 4
+min = 0
+max = 8
+
+[[knobs]]
+id = "size"
+ru = "Размер шрифта"
+en = "Font size"
+unit = "px"
+value = 26
+min = 14
+max = 32
+
+[tip]
+ru = "Держите край в 1–2 px, если клавиша стоит в тексте. С толстым краем её принимают за кнопку и пытаются нажать."
+en = "Keep the edge at 1–2 px when the key sits in text. With a thick edge people take it for a button and try to click it."
+
+[[practice]]
+ru = "Разметьте каждую клавишу тегом `<kbd>`, а сочетание целиком ещё одним снаружи."
+en = "Mark up each key with `<kbd>` and wrap the whole combination in one more."
+
+[[practice]]
+ru = "Сделайте шрифт чуть мельче соседнего текста и запретите перенос внутри сочетания."
+en = "Make the type slightly smaller than the text around it and forbid wrapping inside a combination."
+
+[[practice]]
+ru = "Поставьте сочетание справа от названия действия: в меню, подсказке, поиске."
+en = "Place the shortcut to the right of the action name: in a menu, a tooltip, a search field."
+
+[[practice]]
+ru = "Спрячьте подсказку на телефоне: клавиатуры там нет, а место нужно."
+en = "Hide the hint on a phone: there is no keyboard, and the space is needed."
+
+[prompt]
+ru = "Покажи сочетание Ctrl + K в поле поиска как keycap: вложенные теги kbd, шрифт {size} px, радиус 3 px, рамка 1 px, нижний край {edge} px, плюс снаружи. На Mac подставь Cmd. Клавиши не нажимаются мышью и не получают фокус. На телефоне подсказку скрой."
+en = "Show the Ctrl + K shortcut in the search field as keycaps: nested kbd tags, {size} px type, a 3 px radius, a 1 px border, a {edge} px lower edge, the plus outside. On a Mac show Cmd. The keys do not react to the mouse and take no focus. Hide the hint on a phone."
+
+[[confused]]
+name = "pushable button"
+ru = "Её нажимают мышью. Keycap только показывает, что нажать на клавиатуре."
+en = "That one is pressed with a mouse. A keycap only shows what to press on the keyboard."
+
+[[confused]]
+name = "badge"
+ru = "Показывает статус или число, края снизу у него нет."
+en = "Shows a status or a number and has no lower edge."
+
+[[confused]]
+name = "chip"
+ru = "Выбирает фильтр и реагирует на нажатие."
+en = "Picks a filter and reacts to clicks."
+
+[demo]
+html = '''
+<div class="desk">
+  <div class="find"><button type="button">[[Найти|Find]]</button><label><span class="hidden">[[Нажмите клавишу, и она появится ниже|Press a key and it appears below]]</span><input readonly></label></div>
+  <p class="told" role="status">[[Каталог библиотеки|Library catalog]]</p>
+  <div class="keys"><kbd><kbd><i data-is="key face"></i>Ctrl</kbd><span data-is="plus">+</span><kbd class="last"><span class="sign">K</span><i class="low" data-is="lower edge"></i></kbd></kbd></div>
+</div>
+'''
+css = '''
+.desk { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: #f3efe6; color: #2a2118; }
+.find { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.find button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: #7a2e1d; color: #fff; font-size: 0.9375rem; font-weight: 700; }
+.find input { width: 100%; height: 40px; padding: 0 8px; border: 1px solid #7d6f5e; border-radius: 8px; background: #fff; color: #2a2118; font-size: 0.875rem; text-overflow: ellipsis; }
+.find input::placeholder { color: #5d5144; opacity: 1; }
+.find :focus-visible { outline-color: #7a2e1d; }
+.told { font-size: 0.875rem; font-weight: 600; }
+.keys { display: grid; place-items: center; min-height: 78px; }
+kbd { font-family: inherit; }
+.keys > kbd { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; white-space: nowrap; }
+kbd kbd { position: relative; min-width: 2em; padding: 0.3em 0.55em; border: 1px solid #8d8171; border-radius: 0.24em; background: linear-gradient(#fff, #f4f1ea); box-shadow: 0 var(--edge) 0 #8d8171, 0 calc(var(--edge) + 2px) 4px rgb(60 40 20 / 0.3); font-size: var(--size); font-weight: 600; line-height: 1.2; text-align: center; transition: translate 80ms, box-shadow 80ms, background 80ms; }
+kbd i { position: absolute; inset: 0; }
+kbd .low { inset: 100% 0 auto; height: max(3px, var(--edge)); }
+kbd .down { translate: 0 var(--edge); background: #ffd98a; box-shadow: 0 0 0 #8d8171, 0 1px 2px rgb(60 40 20 / 0.3); }
+@media (prefers-reduced-motion: reduce) { kbd kbd { transition: none; } }
+'''
+js = '''
+const desk = demo.querySelector(".desk"), told = demo.querySelector(".told"), input = demo.querySelector("input"), sign = demo.querySelector(".sign");
+const [first, last] = demo.querySelectorAll("kbd kbd");
+const SHORT = { " ": "Space", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", Escape: "Esc", Backspace: "Bksp", Delete: "Del", Control: "Ctrl", CapsLock: "Caps" };
+const hint = () => { input.placeholder = document.documentElement.lang === "ru" ? "Ваша клавиша" : "Your key"; };
+new MutationObserver(hint).observe(document.documentElement, { attributeFilter: ["lang"] });
+hint();
+kit.run(demo.querySelector("button"), async () => {
+  sign.textContent = "K";
+  first.classList.add("down");
+  await kit.wait(220);
+  last.classList.add("down");
+  kit.say(told, "Поиск открыт", "Search is open");
+  await kit.wait(420);
+  first.classList.remove("down");
+  last.classList.remove("down");
+});
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" || event.key === "Shift") return;
+  sign.textContent = SHORT[event.key] ?? (event.key.length > 1 ? event.key.slice(0, 5) : event.key.toUpperCase());
+  last.classList.add("down");
+});
+for (const name of ["keyup", "blur"]) input.addEventListener(name, () => last.classList.remove("down"));
+return (knobs) => { desk.style.setProperty("--edge", knobs.edge + "px"); desk.style.setProperty("--size", knobs.size + "px"); };
+'''

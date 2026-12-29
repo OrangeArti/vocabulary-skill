@@ -72,7 +72,7 @@ def run_axe(page, where):
 
 def go(page, name):
     page.evaluate("name => { location.hash = name }", name)
-    page.wait_for_function("name => location.hash === '#' + name && document.querySelector('.cards').children.length", arg=name)
+    page.wait_for_function("name => location.hash === '#' + name && document.querySelector('.cards:not([data-waking])')?.children.length", arg=name)
 
 
 def check_tips(page, where):
@@ -92,10 +92,11 @@ def check_tips(page, where):
 def check_page(page, card):
     """То, что одинаково для всех карточек: копирование, адреса, язык."""
     go(page, card)
-    page.locator(".say .copy").click()
-    page.locator(".say [role=status] span:visible").wait_for()
-    phrase = page.locator(".say p > span:visible").inner_text()
-    check(page.evaluate("navigator.clipboard.readText()") == phrase, "скопирована не та фраза")
+    for say in page.locator(".say").all():
+        say.locator(".copy").click()
+        say.locator("[role=status] span:visible").wait_for()
+        phrase = say.locator("p > span:visible").inner_text()
+        check(page.evaluate("navigator.clipboard.readText()") == phrase, "скопирована не та фраза")
     page.locator("h1 a").click()
     page.locator(".cards:not(.single)").wait_for()
     check(page.evaluate("document.activeElement.className") == "more", "после «Назад» фокус не вернулся к карточке")

@@ -5,6 +5,7 @@ aliases = ["frosted glass effect", "glass UI"]
 sources = [
   "https://www.nngroup.com/articles/glassmorphism/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency",
 ]
 
 [what]
@@ -12,7 +13,7 @@ ru = "Стиль матового стекла: панель полупрозр�
 en = "A frosted glass style: the panel is see-through, and whatever is behind it looks blurred."
 
 [search]
-ru = ["матовое стекло", "полупрозрачная карточка с размытым фоном", "размыть то, что сзади"]
+ru = ["матовое стекло", "полупрозрачная карточка с размытым фоном", "размыть то, что сзади", "глассморфизм"]
 en = ["frosted glass card", "blur what is behind", "see-through panel"]
 
 [[parts]]
@@ -24,6 +25,7 @@ en = "What lies behind the glass. Without a colorful backdrop there is no effect
 name = "glass panel"
 ru = "Полупрозрачная панель, которая размывает фон под собой. В CSS это `backdrop-filter: blur()`."
 en = "A see-through panel that blurs what is under it. In CSS it is `backdrop-filter: blur()`."
+pro = { ru = "Добавьте плотный запасной фон для тех, кто просит меньше прозрачности: `prefers-reduced-transparency`. Поддержка пока не везде.", en = "Add a solid fallback for people who ask for less transparency: `prefers-reduced-transparency`. Support is still limited." }
 
 [[parts]]
 name = "light border"
@@ -74,9 +76,33 @@ min = 0
 max = 90
 step = 5
 
+[tip]
+ru = "Чем пестрее фон, тем сильнее размывайте: при сомнении добавляйте blur, а не убирайте."
+en = "The busier the background, the stronger the blur: when in doubt, add blur rather than remove it."
+
+[[practice]]
+ru = "Убедитесь, что за стеклом есть что размывать."
+en = "Make sure there is something behind the glass to blur."
+
+[[practice]]
+ru = "Поставьте под текст более плотный слой того же стекла."
+en = "Put a denser layer of the same glass under text."
+
+[[practice]]
+ru = "Оставьте стекло одному слою: меню, плееру или окну."
+en = "Keep glass to one layer: a menu, a player or a dialog."
+
+[[practice]]
+ru = "Задайте сплошной фон для тех, кто выключил прозрачность: `prefers-reduced-transparency`."
+en = "Set a solid background for people who turned transparency off: `prefers-reduced-transparency`."
+
 [prompt]
 ru = "Сделай карточку в стиле glassmorphism: белая заливка с opacity {opacity}%, backdrop-filter blur {blur} px, рамка 1 px из полупрозрачного белого. Контраст текста не ниже 4.5:1 на любом участке фона."
 en = "Make a glassmorphism card: white fill at {opacity}% opacity, backdrop-filter blur {blur} px, a 1 px border in translucent white. Keep text contrast at 4.5:1 or higher over any part of the backdrop."
+
+[image]
+ru = "Прямоугольная пластина матового стекла стоит перед яркими фруктами: за стеклом цвета видны размытыми пятнами, края пластины ловят тонкий белый блик, толщина стекла заметна сбоку. Мягкий боковой свет, светлая студия."
+en = "A rectangular sheet of frosted glass stands in front of bright fruit: behind the glass the colors turn into blurred patches, its edges catch a thin white highlight, the thickness is visible from the side. Soft side light, a pale studio."
 
 [[confused]]
 name = "opacity"

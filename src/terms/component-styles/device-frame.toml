@@ -1,0 +1,186 @@
+term = "Device frame"
+level = "base"
+kind = "heuristic"
+aliases = ["browser mockup", "phone mockup", "window frame"]
+sources = [
+  "https://cloudcannon.com/blog/how-to-create-a-browser-window-with-just-css-and-html/",
+  "https://docs.tabler.io/ui/components/mockup-browser.md",
+]
+
+[what]
+ru = "Снимок экрана или код в упрощённой рамке браузера, телефона или редактора. Сразу видно, на что мы смотрим."
+en = "A screenshot or code set inside a simplified browser, phone or editor window. You see at once what you are looking at."
+
+[search]
+ru = ["скриншот в рамке браузера", "картинка в телефоне", "окно с тремя точками", "рамка для скриншота"]
+en = ["screenshot in a browser window", "phone frame around image", "window with three dots"]
+
+[[parts]]
+name = "bar"
+side = "above"
+ru = "Полоса сверху. По ней узнают окно."
+en = "The strip on top. It makes the window recognizable."
+
+[[parts]]
+name = "window buttons"
+side = "above"
+ru = "Три кружка. Это рисунок, нажать на них нельзя."
+en = "Three circles. They are drawn, not clickable."
+pro = { ru = "Спрячьте их от скринридера через `aria-hidden` и не делайте цветнее самого снимка.", en = "Hide them from screen readers with `aria-hidden` and keep them quieter than the screenshot." }
+
+[[parts]]
+name = "content"
+side = "below"
+ru = "То, ради чего нужна рамка: страница, приложение, код."
+en = "What the frame is for: a page, an app, code."
+
+[[options]]
+name = "browser"
+ru = "Для сайтов. Адрес показывайте, только если он важен."
+en = "For websites. Show the address only if it matters."
+
+[[options]]
+name = "phone"
+ru = "Для приложений. Хватает скругления, тёмной рамки и выреза."
+en = "For apps. Round corners, a dark frame and a cutout are enough."
+
+[[options]]
+name = "code window"
+ru = "Полоса с именем файла. Без имени она ничего не объясняет."
+en = "A strip with a file name. Without the name it explains nothing."
+
+[[options]]
+name = "no frame"
+ru = "Снимок со скруглением и тенью. Часто этого достаточно."
+en = "A screenshot with round corners and a shadow. Often that is enough."
+
+[[knobs]]
+id = "detail"
+ru = "Подробность рамки"
+en = "Frame detail"
+choices = ["simple", "full"]
+
+[[knobs]]
+id = "radius"
+ru = "Скругление окна"
+en = "Window radius"
+unit = "px"
+value = 10
+min = 0
+max = 24
+
+[tip]
+ru = "Оставьте в рамке полосу и кружки, адрес уберите: он отвлекает от снимка. Рамка нужна, если без неё непонятно, что это."
+en = "Keep the strip and the circles and drop the address: it distracts from the shot. Frame only what is unclear without it."
+
+[[practice]]
+ru = "Спросите, что объясняет рамка. Если посетитель и так видит, что это сайт, хватит тени."
+en = "Ask what the frame explains. If a visitor can already tell it is a site, a shadow is enough."
+
+[[practice]]
+ru = "Снимите настоящий экран с настоящими данными, а не заглушку."
+en = "Capture a real screen with real data, not a placeholder."
+
+[[practice]]
+ru = "Обрежьте снимок до важного места: в маленьком окне весь экран не прочитать."
+en = "Crop the shot to the part that matters: a whole screen is unreadable in a small window."
+
+[[practice]]
+ru = "Нарисуйте рамку в CSS и напишите к снимку `alt` о том, что на нём, а не о рамке."
+en = "Draw the frame in CSS and write `alt` text about what the shot shows, not about the frame."
+
+[prompt]
+ru = "Покажи снимок продукта в рамке браузера на CSS: полоса сверху, три серых кружка, скругление {radius} px, мягкая тень. Подробность рамки: {detail}. Кружки скрой от скринридера, снимку дай alt с описанием экрана. На телефоне рамку убери, снимок обрежь до главного."
+en = "Show the product screenshot in a CSS browser frame: a strip on top, three gray circles, a {radius} px radius, a soft shadow. Frame detail: {detail}. Hide the circles from screen readers and give the screenshot alt text that describes the screen. On a phone drop the frame and crop the shot to the key part."
+
+[[confused]]
+name = "mockup"
+ru = "Предмет с вашим дизайном на фото: кружка, коробка, ноутбук на столе. Device frame — плоская рамка в интерфейсе."
+en = "A photo of an object carrying your design: a mug, a box, a laptop on a desk. A device frame is a flat frame in the interface."
+
+[[confused]]
+name = "code block"
+ru = "Сам код с подсветкой. Рамка вокруг него необязательна."
+en = "The highlighted code itself. A frame around it is optional."
+
+[[confused]]
+name = "modal"
+ru = "Настоящее окно поверх страницы, его закрывают. Здесь окно только нарисовано."
+en = "A real window over the page that you close. Here the window is only a drawing."
+
+[demo]
+html = '''
+<div class="scene">
+  <div class="frame" data-kind="browser">
+    <div class="bar" data-is="bar"><span class="dots" data-is="window buttons" aria-hidden="true"><i></i><i></i><i></i></span><span class="address"></span></div>
+    <div class="screen" data-is="content">
+      <div class="site">
+        <svg viewBox="0 0 90 120" aria-hidden="true"><path d="M44 26-160-34V86z" fill="#fff1b0"/><path d="M-360 98q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0v22h-960z" fill="#1d6f8a"/><path d="M36 34h20l6 68H30z" fill="#fff"/><path d="M34.5 52h23l1.500 16h-26zM31.500 84h29l1.500 16h-32z" fill="#d7332a"/><path d="M38 20h16v14H38z" fill="#ffd23f"/><path d="m35 20 11-10 11 10zM33 32h26v4H33z" fill="#7a1a14"/></svg>
+        <div><b>[[Ночь на маяке|Lighthouse stay]]</b><span>[[2 гостя, завтрак|with breakfast]]</span><em>[[от 90 €|from €90]]</em></div>
+      </div>
+      <pre aria-hidden="true"><span>&lt;h1&gt;</span>Night<span>&lt;/h1&gt;</span>
+<span>&lt;p&gt;</span>2 guests<span>&lt;/p&gt;</span>
+<span>&lt;data</span> value=<u>"90"</u><span>&gt;</span>
+  €90
+<span>&lt;/data&gt;</span></pre>
+    </div>
+  </div>
+</div>
+<div class="kinds" role="group" aria-label="Frame">
+  <button type="button" value="none" aria-pressed="false">[[Без рамки|No frame]]</button>
+  <button type="button" value="phone" aria-pressed="false">[[Телефон|Phone]]</button>
+  <button type="button" value="code" aria-pressed="false">[[Код|Code]]</button>
+  <button type="button" value="browser" aria-pressed="true">[[Браузер|Browser]]</button>
+</div>
+'''
+css = '''
+.scene { display: grid; place-items: center; height: 184px; }
+.frame { width: 100%; max-width: 420px; border-radius: var(--radius); background: #dfe3ea; color: var(--ink); overflow: hidden; box-shadow: 0 12px 28px rgb(0 0 0 / 0.4); }
+.bar { display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 12px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #6b7690; }
+.address { min-width: 0; font-size: 0.8125rem; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.full .address { flex: 1; padding: 0 10px; border-radius: 99px; background: #fff; }
+.full .bar { height: 34px; }
+.screen { height: 140px; background: #0e3a52; color: #fff; }
+.site { overflow: hidden; display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 12px 0 0; }
+.site svg { align-self: end; height: 130px; flex: none; overflow: visible; }
+.site div { position: relative; }
+.site b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+.site div span { display: block; margin: 4px 0 8px; font-size: 0.8125rem; }
+.site em { display: inline-block; padding: 2px 10px; border-radius: 6px; background: #ffd23f; color: var(--ink); font-size: 0.875rem; font-style: normal; font-weight: 700; }
+pre { display: none; margin: 0; padding: 12px 14px; font: 600 0.875rem/1.55 ui-monospace, Menlo, Consolas, monospace; }
+pre span { color: #ffb3a6; }
+pre u { color: #ffe07a; text-decoration: none; }
+[data-kind="none"] .bar { display: none; }
+[data-kind="code"] { background: #26303f; color: #fff; }
+[data-kind="code"] .dots i { background: #8c98ad; }
+[data-kind="code"].full .address { flex: none; border-radius: 6px 6px 0 0; background: #131a25; align-self: end; line-height: 26px; }
+[data-kind="code"] .screen { background: #131a25; }
+[data-kind="code"] pre { display: block; }
+[data-kind="code"] .site { display: none; }
+[data-kind="phone"] { width: 128px; padding: 5px; border-radius: calc(var(--radius) + 12px); background: #0b0d12; color: #fff; }
+[data-kind="phone"] .bar { justify-content: center; height: 16px; }
+[data-kind="phone"] .dots { display: none; }
+[data-kind="phone"] .address { width: 40px; height: 7px; border-radius: 9px; background: #3a4150; }
+[data-kind="phone"].full .address { flex: none; padding: 0; }
+[data-kind="phone"] .screen { height: 156px; border-radius: calc(var(--radius) + 6px); overflow: hidden; }
+[data-kind="phone"] .site { flex-direction: column-reverse; align-items: start; justify-content: space-between; gap: 0; padding: 10px 0 0 10px; }
+[data-kind="phone"] .site svg { height: 60px; }
+[data-kind="phone"] .site b { font-size: 0.9375rem; }
+[data-kind="phone"] .site div span { margin: 2px 0 4px; font-size: 0.75rem; }
+[data-kind="phone"] .site em { font-size: 0.75rem; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.kinds button { min-height: 36px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.kinds [aria-pressed="true"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const frame = demo.querySelector(".frame"), address = demo.querySelector(".address"), buttons = [...demo.querySelectorAll(".kinds button")];
+let detail = "simple";
+function draw() {
+  frame.classList.toggle("full", detail === "full");
+  address.textContent = frame.dataset.kind === "code" ? "night.html" : frame.dataset.kind === "browser" && detail === "full" ? "lighthouse.example" : "";
+}
+for (const button of buttons) button.addEventListener("click", () => { frame.dataset.kind = button.value; for (const other of buttons) other.ariaPressed = other === button; draw(); });
+return (knobs) => { detail = knobs.detail; frame.style.setProperty("--radius", knobs.radius + "px"); draw(); };
+'''

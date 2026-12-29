@@ -6,6 +6,7 @@ sources = [
   "https://atlassian.design/components/banner/usage",
   "https://design-system.service.gov.uk/components/notification-banner/",
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -36,6 +37,7 @@ en = "A link or button to learn more or fix the problem."
 name = "close button"
 ru = "Крестик. Если баннер закрыли, снова его показывать не надо. У важных предупреждений крестика может не быть."
 en = "The cross. Once closed, the banner should not come back. Critical warnings may have no cross at all."
+pro = { ru = "Крестик маленький, а нажиматься должен легко: область нажатия не меньше 24 px, на телефоне 44 px.", en = "The cross is small but must be easy to hit: a target of at least 24 px, 44 px on phones." }
 
 [[options]]
 name = "info"
@@ -62,6 +64,10 @@ id = "tone"
 ru = "Тон"
 en = "Tone"
 choices = ["warning", "info", "error"]
+
+[tip]
+ru = "Показывайте не больше одного баннера и редко: их часто не замечают, а от частых показов только хуже."
+en = "Show at most one banner, and rarely: people often miss them, and overuse makes that worse."
 
 [prompt]
 ru = "Добавь над шапкой banner, тон {tone}: иконка, одна фраза, кнопка «Подробнее» и крестик. Баннер сдвигает страницу вниз. Если его закрыли, запомни это и больше не показывай."

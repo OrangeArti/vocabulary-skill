@@ -1,0 +1,163 @@
+term = "Agent instructions"
+level = "base"
+kind = "trend"
+aliases = ["AGENTS.md", "CLAUDE.md", "rules file"]
+sources = [
+  "https://agents.md/",
+  "https://code.claude.com/docs/en/memory",
+]
+
+[what]
+ru = "Файл в проекте, который агент читает в начале работы: команды, договорённости, запреты. Не нужно повторять их в каждом чате."
+en = "A file in the project that an agent reads when it starts: commands, conventions, bans. No need to repeat them in every chat."
+
+[search]
+ru = ["правила проекта для ИИ", "чтобы агент не забывал договорённости", "файл с инструкциями для Claude Code", "что написать в AGENTS.md"]
+en = ["project rules for AI", "make the agent remember conventions", "what to put in AGENTS.md"]
+
+[[parts]]
+name = "file"
+side = "above"
+ru = "Обычный текстовый файл в корне проекта. Хранится вместе с кодом."
+en = "A plain text file in the project root. It is stored with the code."
+
+[[parts]]
+name = "length"
+side = "below"
+ru = "Число строк. Длинный файл занимает окно контекста, и правила из него чаще пропускают."
+en = "The number of lines. A long file fills the context window and its rules are missed more often."
+pro = { ru = "Удалите то, что агент сам увидит в коде: список папок, перечень библиотек.", en = "Delete what the agent can see in the code: folder lists, library lists." }
+
+[[options]]
+name = "AGENTS.md"
+ru = "Открытый формат, его читают разные агенты."
+en = "An open format read by many agents."
+
+[[options]]
+name = "CLAUDE.md"
+ru = "Такой же файл для Claude Code."
+en = "The same kind of file for Claude Code."
+
+[[options]]
+name = "commands"
+ru = "Как запустить, собрать и проверить проект."
+en = "How to run, build and check the project."
+
+[[options]]
+name = "conventions"
+ru = "Договорённости, которых не видно по коду, и причина каждой."
+en = "Conventions the code does not show, with a reason for each."
+
+[[options]]
+name = "boundaries"
+ru = "Чего не трогать: готовые файлы сборки, ключи, старые миграции."
+en = "What to leave alone: build output, keys, old migrations."
+
+[[knobs]]
+id = "lines"
+ru = "Строк в файле"
+en = "Lines in the file"
+value = 80
+min = 20
+max = 400
+step = 10
+good = [20, 200]
+
+[tip]
+ru = "Пишите правила, которые можно проверить: не «тестируй код», а «перед коммитом запусти npm test». Для CLAUDE.md держите до 200 строк."
+en = "Write rules that can be checked: not “test your code” but “run npm test before a commit”. Keep CLAUDE.md under 200 lines."
+
+[[practice]]
+ru = "Запишите команды запуска, сборки и проверки."
+en = "Write down the commands to run, build and check."
+
+[[practice]]
+ru = "Добавляйте правило, когда агент ошибся в одном и том же дважды."
+en = "Add a rule when the agent makes the same mistake twice."
+
+[[practice]]
+ru = "Перепишите каждое правило так, чтобы на вопрос «сделано?» был ответ «да» или «нет»."
+en = "Rewrite each rule so that “was it done?” has a yes or no answer."
+
+[[practice]]
+ru = "Удаляйте устаревшее и то, что видно по коду."
+en = "Delete what is outdated or visible in the code."
+
+[[practice]]
+ru = "Запреты, которые нельзя нарушать, закрепите настройками доступа: файл только просит."
+en = "Enforce bans that must never be broken with access settings: the file only asks."
+
+[prompt]
+ru = "Составь AGENTS.md для этого проекта, не длиннее {lines} строк: команды запуска и проверки, договорённости, которых не видно по коду, что нельзя трогать. Каждое правило должно быть проверяемым. Не пересказывай список папок и библиотек. Чего не знаешь, спроси, а не придумывай."
+en = "Write an AGENTS.md for this project, no longer than {lines} lines: commands to run and check it, conventions the code does not show, what must not be touched. Every rule must be checkable. Do not list folders and libraries. Ask about what you do not know instead of inventing it."
+
+[[confused]]
+name = "README"
+ru = "Для людей: что это за проект и как начать. Здесь подробности для агента."
+en = "For people: what the project is and how to start. This file has details for the agent."
+
+[[confused]]
+name = "system prompt"
+ru = "Его задаёт автор приложения. Этот файл пишет ваша команда."
+en = "The app’s author sets it. Your team writes this file."
+
+[[confused]]
+name = "prompt"
+ru = "Просьба на один раз. Файл действует в каждом чате."
+en = "A one-time request. The file applies in every chat."
+
+[demo]
+html = '''
+<div class="window" data-is="file">
+  <p class="tab">AGENTS.md</p>
+  <ol>
+    <li><b># [[Сайт пекарни|Bakery site]]</b></li>
+    <li>[[Запуск|Run]]: <code>npm run dev</code></li>
+    <li><button type="button" aria-pressed="false"></button></li>
+    <li><button type="button" aria-pressed="false"></button></li>
+    <li><button type="button" aria-pressed="false"></button></li>
+  </ol>
+</div>
+<p class="note" role="status"></p>
+<div class="length" data-is="length"><span class="track"><span class="fill"></span><i></i></span><span class="total"></span></div>
+'''
+css = '''
+.window { overflow: hidden; border-radius: 10px; background: #101a20; color: #e8f1f4; font: 0.8125rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.tab { width: fit-content; padding: 6px 14px; border-top: 2px solid var(--point); background: #1d2b33; }
+.window ol { display: grid; gap: 4px; margin: 0; padding: 10px 10px 10px 34px; }
+.window li::marker { color: #8fa6b0; }
+.window code { background: none; color: #a8e6a1; font: inherit; }
+.window button { width: 100%; min-height: 40px; padding: 2px 8px; border: 1px dashed #ff9d8a; border-radius: 5px; background: #2c1c1a; color: #ffd2c8; font: inherit; line-height: 1.35; text-align: left; }
+.window [aria-pressed="true"] { border: 1px solid #6fcf7f; background: #14291a; color: #c9f5cf; }
+.note { margin: 10px 0; }
+.length { display: flex; align-items: center; gap: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.track { position: relative; flex: 1; height: 12px; border-radius: 99px; background: #06323f; box-shadow: 0 0 0 2px #fff; }
+.fill { display: block; max-width: 100%; height: 100%; border-radius: 99px; background: #8fe09b; }
+.track i { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; background: #fff; }
+.long .fill { background: #ffb35c; }
+.total { min-width: 74px; text-align: right; }
+'''
+js = '''
+const RULES = [
+  [["Проверяй свою работу", "Test your changes"], ["Перед коммитом запусти npm test", "Run npm test before a commit"]],
+  [["Пиши аккуратные стили", "Write tidy styles"], ["Цвета только из tokens.css", "Colors only from tokens.css"]],
+  [["Осторожнее с базой", "Be careful with the database"], ["Не меняй файлы в migrations/", "Never edit files in migrations/"]],
+];
+const buttons = [...demo.querySelectorAll("button")], note = demo.querySelector(".note"), length = demo.querySelector(".length");
+const count = () => { const good = buttons.filter((button) => button.ariaPressed === "true").length; kit.say(note, "Проверяемых правил: " + good + " из 3", "Rules you can check: " + good + " of 3"); };
+buttons.forEach((button, index) => {
+  kit.say(button, ...RULES[index][0]);
+  button.addEventListener("click", () => {
+    const good = button.ariaPressed !== "true";
+    button.ariaPressed = good;
+    kit.say(button, ...RULES[index][Number(good)]);
+    count();
+  });
+});
+count();
+return (knobs) => {
+  length.classList.toggle("long", knobs.lines > 200);
+  demo.querySelector(".fill").style.width = knobs.lines / 4 + "%";
+  kit.say(demo.querySelector(".total"), knobs.lines + " / 200", knobs.lines + " / 200");
+};
+'''

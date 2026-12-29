@@ -6,6 +6,7 @@ sources = [
   "https://opentelemetry.io/docs/concepts/signals/logs/",
   "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
   "https://12factor.net/logs",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
 ]
 
 [what]
@@ -30,6 +31,7 @@ en = "How important it is: from debugging details to errors."
 name = "message"
 ru = "Что произошло. Хорошая запись называет, с кем и с чем: номер заказа, код ответа."
 en = "What happened. A good line says who and what: an order number, a response code."
+pro = { ru = "Пишите в message постоянную фразу, а номера и значения кладите в отдельные поля: так записи проще искать и считать.", en = "Keep the message a fixed phrase and put IDs and values in separate fields, so entries are easy to search and count." }
 
 [[options]]
 name = "DEBUG"
@@ -71,6 +73,10 @@ id = "level"
 ru = "Показывать от уровня"
 en = "Show from level"
 choices = ["INFO", "DEBUG", "WARN", "ERROR"]
+
+[tip]
+ru = "Не вставляйте в лог пользовательский текст как есть: уберите переводы строк, иначе можно подделать записи (log injection)."
+en = "Don’t write user input to logs as is: strip line breaks, or someone can forge entries (log injection)."
 
 [prompt]
 ru = "Добавь структурированные логи в JSON: время, уровень, request ID и сообщение. Пиши записи уровня {level} и выше. Пароли, токены и номера карт в лог попадать не должны."

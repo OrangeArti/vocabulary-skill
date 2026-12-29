@@ -73,9 +73,29 @@ value = 1
 min = 0
 max = 8
 
+[tip]
+ru = "Используйте стекло скупо: только для плавающих панелей и кнопок, не для карточек и списков с содержимым."
+en = "Use the glass sparingly: only for floating bars and controls, not for cards and lists of content."
+
+[[practice]]
+ru = "Отдайте стекло только управлению: панели, кнопкам, меню."
+en = "Give glass to controls only: bars, buttons, menus."
+
+[[practice]]
+ru = "Проверьте подписи над самым пёстрым местом страницы."
+en = "Check labels over the busiest spot of the page."
+
+[[practice]]
+ru = "Не кладите стекло на стекло: слои перестают различаться."
+en = "Do not put glass on glass: the layers stop reading apart."
+
 [prompt]
 ru = "Сделай нижнюю панель вкладок в стиле Liquid Glass: плавает над содержимым, у края refraction до {bend} px через SVG-фильтр, blur {blur} px, светлый блик по контуру. Для браузеров без поддержки оставь обычное матовое стекло. Учти prefers-reduced-transparency."
 en = "Make a bottom tab bar in the Liquid Glass style: floating above the content, up to {bend} px of refraction at the edge via an SVG filter, {blur} px blur, a light highlight along the outline. Fall back to plain frosted glass where unsupported. Respect prefers-reduced-transparency."
+
+[image]
+ru = "Крупная капля прозрачного стекла лежит на полосатой ткани: у края полосы изгибаются, как в линзе, в центре видны ровно, по контуру тонкий яркий блик. Макросъёмка сверху, дневной свет, чистые насыщенные цвета ткани."
+en = "A large drop of clear glass lies on striped fabric: near the edge the stripes bend as in a lens, in the center they stay straight, a thin bright highlight runs along the outline. Macro shot from above, daylight, clean saturated fabric colors."
 
 [[confused]]
 name = "glassmorphism"
@@ -137,6 +157,7 @@ css = '''
 .end.right { left: auto; right: 0; }
 button { position: relative; flex: 1; padding: 0 6px; border: 0; border-radius: 99px; background: none; color: #0b1020; font-weight: 700; text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
 button[aria-pressed="true"] { background: rgb(255 255 255 / 0.72); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const bar = demo.querySelector(".bar");

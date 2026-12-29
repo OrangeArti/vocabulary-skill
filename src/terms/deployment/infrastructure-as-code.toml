@@ -62,6 +62,26 @@ name = "tools"
 ru = "Например, Terraform, OpenTofu, Pulumi, AWS CloudFormation."
 en = "For example, Terraform, OpenTofu, Pulumi, AWS CloudFormation."
 
+[tip]
+ru = "Сохраняйте план командой `terraform plan -out=tfplan` и применяйте именно этот файл: выполнится то, что вы прочитали."
+en = "Save the plan with `terraform plan -out=tfplan` and apply that file: what runs is exactly what you reviewed."
+
+[[practice]]
+ru = "Измените файл и отправьте на проверку."
+en = "Change the file and send it for review."
+
+[[practice]]
+ru = "Сохраните план в файл."
+en = "Save the plan to a file."
+
+[[practice]]
+ru = "Прочитайте, что удаляется или пересоздаётся."
+en = "Read what gets destroyed or recreated."
+
+[[practice]]
+ru = "Примените сохранённый план."
+en = "Apply the saved plan."
+
 [prompt]
 ru = "Опиши инфраструктуру кодом на Terraform: 2 сервера, база PostgreSQL и её резервные копии. Сначала покажи вывод `terraform plan`, а `apply` запускай только после моего подтверждения. State храни в удалённом хранилище, не в Git."
 en = "Describe the infrastructure as code with Terraform: 2 servers, a PostgreSQL database and its backups. Show me the `terraform plan` output first and run `apply` only after I confirm. Keep the state in remote storage, not in Git."

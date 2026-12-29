@@ -1,0 +1,159 @@
+term = "Animated gradient"
+level = "advanced"
+kind = "trend"
+aliases = ["moving gradient", "gradient animation", "living background"]
+sources = [
+  "https://web.dev/articles/speedy-css-tip-animated-gradient-text",
+  "https://web.dev/articles/animations-guide",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+]
+
+[what]
+ru = "Цвета фона медленно перетекают друг в друга по кругу. Экран кажется живым, хотя ничего не происходит."
+en = "Background colors slowly flow into one another in a loop. The screen feels alive though nothing is going on."
+
+[search]
+ru = ["фон медленно переливается", "цвета фона плавно меняются", "живой градиент", "движущийся цветной фон"]
+en = ["background slowly changes color", "flowing color background", "gradient that moves"]
+
+[[parts]]
+name = "gradient"
+side = "below"
+ru = "Фон из нескольких цветов. Он шире блока и едет под ним, как лента."
+en = "A background of several colors. It is wider than the block and slides under it like a ribbon."
+pro = { ru = "Начинайте и заканчивайте ленту одним цветом. Тогда круг замыкается без рывка.", en = "Start and end the ribbon with the same color. The loop then closes without a jump." }
+
+[[parts]]
+name = "content"
+side = "above"
+ru = "Текст поверх фона. Он стоит на месте."
+en = "The text on top of the background. It stays still."
+pro = { ru = "Контраст 4.5:1 нужен на каждом цвете круга, а не только на первом кадре.", en = "You need 4.5:1 contrast on every color of the loop, not just on the first frame." }
+
+[[options]]
+name = "transform"
+ru = "Широкий слой с градиентом едет под блоком. Самый лёгкий для браузера способ."
+en = "A wide layer with the gradient slides under the block. The lightest way for the browser."
+
+[[options]]
+name = "background-position"
+ru = "Сдвиг самого фона. Кода меньше, но браузер перерисовывает блок на каждом кадре."
+en = "Shifts the background itself. Less code, but the browser repaints the block on every frame."
+
+[[options]]
+name = "@property"
+ru = "Объявляет переменную цветом или углом, и CSS умеет плавно её менять. Так крутят угол градиента."
+en = "Declares a variable as a color or an angle, so CSS can change it smoothly. Used to turn the gradient angle."
+
+[[options]]
+name = "gradient text"
+ru = "Тот же приём на буквах, через `background-clip: text`. В примере web.dev круг длится 8 s."
+en = "The same trick on letters, with `background-clip: text`. In the web.dev example a loop takes 8 s."
+
+[[knobs]]
+id = "time"
+ru = "Один круг"
+en = "One loop"
+unit = "s"
+value = 10
+min = 2
+max = 30
+
+[[knobs]]
+id = "spread"
+ru = "Разница цветов"
+en = "Color difference"
+unit = "deg"
+value = 60
+min = 0
+max = 180
+step = 10
+
+[tip]
+ru = "Берите соседние цвета и медленный круг, часто 8–10 s и дольше. Если движение заметно сразу, оно мешает читать."
+en = "Pick neighboring colors and a slow loop, often 8–10 s or longer. If you notice the motion at once, it hurts reading."
+
+[[practice]]
+ru = "Выберите 2–3 соседних цвета одной светлоты, например синий и фиолетовый."
+en = "Choose 2–3 neighboring colors of the same lightness, for example blue and purple."
+
+[[practice]]
+ru = "Повторите первый цвет в конце, чтобы стыка не было видно."
+en = "Repeat the first color at the end so the seam does not show."
+
+[[practice]]
+ru = "Двигайте широкий слой через `transform`, с постоянной скоростью."
+en = "Move a wide layer with `transform` at a constant speed."
+
+[[practice]]
+ru = "Проверьте контраст текста на самом светлом месте фона: нужно не меньше 4.5:1."
+en = "Check text contrast on the lightest spot of the background: you need at least 4.5:1."
+
+[[practice]]
+ru = "Дайте остановить фон, если он движется дольше 5 секунд. При `prefers-reduced-motion` покажите неподвижный градиент."
+en = "Let people stop the background if it moves for over 5 seconds. Under `prefers-reduced-motion` show a still gradient."
+
+[prompt]
+ru = "Сделай для первого экрана animated gradient: цвета расходятся на {spread}deg по цветовому кругу, светлота одна, круг {time} s, linear, без стыка. Двигай широкий слой через transform. Контраст текста не ниже 4.5:1 в любой момент. Добавь паузу, при prefers-reduced-motion фон неподвижен."
+en = "Make an animated gradient for the hero: hues {spread}deg apart, same lightness, a {time} s loop, linear, no seam. Move a wide layer with transform. Text contrast is at least 4.5:1 at any moment. Add a pause button and keep the background still under prefers-reduced-motion."
+
+[[confused]]
+name = "gradient"
+ru = "Сам переход цвета, неподвижный."
+en = "The color change itself, standing still."
+
+[[confused]]
+name = "shimmer"
+ru = "Узкий блик по заглушке, говорит о загрузке. Здесь фон ничего не сообщает, он для настроения."
+en = "A narrow glare over a placeholder that means loading. Here the background says nothing, it sets a mood."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="hero" data-is="gradient">
+    <span class="ribbon"></span>
+    <div class="text" data-is="content"><b>[[Музыка для сна|Music for sleep]]</b><span>[[Первый месяц бесплатно|First month free]]</span></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Запустить|Start]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.hero { position: relative; display: grid; place-items: center; min-height: 144px; padding: 16px; border-radius: 12px; background: #2b3a8c; color: #fff; text-align: center; overflow: clip; }
+.ribbon { position: absolute; top: 0; left: 0; width: 400%; height: 100%; --a: oklch(0.45 0.15 265); --b: oklch(0.45 0.15 calc(265 + var(--spread))); background: linear-gradient(90deg in oklch, var(--a), var(--b), var(--a)) 0 0 / 50% 100%; }
+.text { position: relative; display: grid; gap: 4px; }
+b { font-size: 1.375rem; line-height: 1.2; }
+.row { justify-content: center; margin-top: 8px; }
+.note { min-height: 0; text-align: center; }
+'''
+js = '''
+const button = demo.querySelector("button");
+const ribbon = demo.querySelector(".ribbon");
+let time = 10, moving = null;
+const run = () => {
+  moving?.cancel();
+  moving = ribbon.animate({ translate: ["0", "-50%"] }, { duration: time * 1000, iterations: Infinity });
+};
+button.addEventListener("click", () => {
+  if (kit.calm.matches) return kit.say(demo.querySelector(".note"), "Движение отключено в системе", "Motion is off in your system");
+  if (!moving) run();
+  else if (moving.playState === "running") moving.pause();
+  else moving.play();
+  if (moving.playState === "running") kit.say(button, "Пауза", "Pause");
+  else kit.say(button, "Продолжить", "Resume");
+});
+return (knobs) => {
+  demo.style.setProperty("--spread", knobs.spread);
+  if (time === knobs.time) return;
+  time = knobs.time;
+  if (!moving) return;
+  // Меняем скорость, не сбивая место и паузу
+  const { progress } = moving.effect.getComputedTiming();
+  moving.effect.updateTiming({ duration: time * 1000 });
+  moving.currentTime = progress * time * 1000;
+};
+'''

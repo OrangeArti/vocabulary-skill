@@ -1,0 +1,188 @@
+term = "Blueprint grid"
+level = "base"
+kind = "trend"
+aliases = ["visible grid", "technical grid", "engineering paper look"]
+sources = [
+  "https://www.setproduct.com/blog/complete-guide-to-blueprint-grid-design",
+  "https://webdesign.tutsplus.com/making-the-most-of-the-visible-grid-web-design-trend--cms-108986a",
+]
+
+[what]
+ru = "Линии, по которым строят страницу, оставлены на виду: тонкая сетка, волосяные границы, мало цвета. Выглядит точно и по-инженерному."
+en = "The lines a page is built on stay visible: a faint grid, hairline borders, very little color. It reads as precise and engineered."
+
+[search]
+ru = ["сайт в клеточку", "тонкие линии сетки на фоне", "как миллиметровка", "сайт как у инженеров с тонкими линиями"]
+en = ["graph paper background", "website with thin grid lines", "engineering look with visible lines"]
+
+[[parts]]
+name = "grid"
+side = "above"
+ru = "Клетка на фоне. Её скорее чувствуешь, чем видишь."
+en = "The cells in the background. You feel them more than you see them."
+pro = { ru = "Начните с клетки 16 или 24 px и линий 5–10% непрозрачности. Выше 15–20% сетка уже спорит с текстом.", en = "Start with 16 or 24 px cells and lines at 5–10% opacity. Above 15–20% the grid starts to fight the text." }
+
+[[parts]]
+name = "crosshair"
+side = "above"
+ru = "Крестик там, где сходятся границы блоков. Отмечает узел чертежа."
+en = "A small cross where block borders meet. It marks a joint of the drawing."
+
+[[parts]]
+name = "hairline"
+side = "below"
+ru = "Граница в 1 px между блоками вместо теней и карточек."
+en = "A 1 px border between blocks instead of shadows and cards."
+
+[[options]]
+name = "lines"
+ru = "Клетка из линий: два слоя `linear-gradient` и `background-size: 24px 24px`."
+en = "Square cells: two `linear-gradient` layers and `background-size: 24px 24px`."
+
+[[options]]
+name = "dots"
+ru = "Точки в узлах: `radial-gradient`. Спокойнее, чем линии."
+en = "Dots at the joints: `radial-gradient`. Calmer than lines."
+
+[[options]]
+name = "mono labels"
+ru = "Мелкие подписи моноширинным шрифтом: номер, время, координаты. Только настоящие."
+en = "Small captions in a monospaced font: a number, a time, coordinates. Real ones only."
+
+[[options]]
+name = "best for"
+ru = "Инструменты для разработчиков, техника, инженерные и архитектурные бюро."
+en = "Developer tools, hardware, engineering and architecture firms."
+
+[[options]]
+name = "risk"
+ru = "Еда, мода и всё, где важны тепло и чувства: там сетка холодит."
+en = "Food, fashion and anything that needs warmth: there the grid feels cold."
+
+[[knobs]]
+id = "line"
+ru = "Сила линий"
+en = "Line strength"
+unit = "%"
+value = 9
+min = 0
+max = 60
+good = [5, 10]
+
+[[knobs]]
+id = "cell"
+ru = "Клетка"
+en = "Cell"
+unit = "px"
+value = 24
+min = 8
+max = 48
+step = 4
+good = [16, 24]
+
+[tip]
+ru = "Держите линии на 5–10% непрозрачности и ставьте блоки точно по клетке. Если край карточки мимо линии, сетка — просто обои."
+en = "Keep lines at 5–10% opacity and set blocks exactly on the cells. If a card edge misses the line, the grid is just wallpaper."
+
+[[practice]]
+ru = "Выберите клетку, например 24 px, и сделайте все отступы кратными ей."
+en = "Choose a cell, for example 24 px, and make every spacing a multiple of it."
+
+[[practice]]
+ru = "Положите сетку одним слоем под всю страницу, а не отдельно в каждый блок."
+en = "Lay the grid as one layer under the whole page, not separately in every block."
+
+[[practice]]
+ru = "Разделите блоки линией в 1 px. Тени и скругления уберите."
+en = "Divide blocks with a 1 px line. Remove shadows and rounded corners."
+
+[[practice]]
+ru = "Оставьте чёрный, белый и один цвет для главного."
+en = "Keep black, white and one color for what matters."
+
+[[practice]]
+ru = "Подпишите настоящие величины: время, размеры, версию. Выдуманные координаты выдают декорацию."
+en = "Label real values: times, sizes, a version. Invented coordinates give the decoration away."
+
+[prompt]
+ru = "Оформи страницу в стиле blueprint grid: под всем содержимым сетка с клеткой {cell} px, линии {line}% непрозрачности. Блоки стоят по клетке, между ними границы 1 px, в узлах крестики. Чёрный, белый и один акцент, подписи моноширинным шрифтом. Без теней и скруглений. Сетка скрыта от скринридера."
+en = "Style the page as a blueprint grid: under all content a grid with {cell} px cells and lines at {line}% opacity. Blocks sit on the cells, 1 px borders between them, crosses at the joints. Black, white and one accent, captions in a monospaced font. No shadows or rounded corners. Hide the grid from screen readers."
+
+[image]
+ru = "Баннер для сайта разводного моста: вид сбоку тонкими чёрными линиями одной толщины на белом, под рисунком едва заметная серая клетка, крестики в узлах, мелкие моноширинные подписи, одна оранжевая деталь — поднятое крыло моста. Много пустого места слева, строгий фронтальный вид."
+en = "A banner for a drawbridge website: a side elevation in thin black lines of equal weight on white, a barely visible gray grid under the drawing, small crosses at the joints, tiny monospaced captions, one orange detail, the raised bridge leaf. Plenty of empty space on the left, strict frontal view."
+
+[[confused]]
+name = "blueprint"
+ru = "Рисунок предмета белым по синему. Здесь так оформлена вся страница, и предмета может не быть."
+en = "A drawing of an object, white on blue. Here a whole page is styled, and there may be no object at all."
+
+[[confused]]
+name = "Swiss style"
+ru = "Тоже держится на сетке, но прячет её. Здесь сетка видна."
+en = "Also built on a grid, but hides it. Here the grid is on show."
+
+[[confused]]
+name = "dot grid"
+ru = "Один фон в точку. Blueprint grid — весь стиль: границы, крестики, подписи."
+en = "Just a dotted background. Blueprint grid is the whole style: borders, crosses, captions."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="site">
+  <i class="mesh" data-is="grid"></i>
+  <i class="mark" data-is="crosshair"></i><i class="mark b"></i><i class="mark c"></i><i class="mark d"></i>
+  <div class="hero">
+    <p class="mono">[[МОСТ 04 · РЕКА ТУРА|BRIDGE 04 · RIVER TURA]]</p>
+    <p class="big" role="status"></p>
+    <svg viewBox="0 0 240 78" aria-hidden="true">
+      <path class="thin" d="M-400 66h1040M-400 71h452M66 71h108M188 71h452M120 12v54"/>
+      <path d="M-400 46H46M194 46h446M-52 46v20M-34 46v20M-112 46v20M-94 46v20M292 46v20M274 46v20M352 46v20M334 46v20M46 40h20v26H46zM174 40h20v26h-20zM8 46v20M26 46v20M214 46v20M232 46v20"/>
+      <g class="leaf"><path d="M66 46h54v4L66 56z"/><path class="thin" d="M66 56l9-10 9 8 9-8 9 6 9-6"/></g>
+      <g class="leaf r"><path d="M174 46h-54v4l54 6z"/><path class="thin" d="M174 56l-9-10-9 8-9-8-9 6-9-6"/></g>
+    </svg>
+  </div>
+  <div class="times" role="group" aria-label="Lifts" data-is="hairline">
+    <button type="button" aria-pressed="true">01:40</button><button type="button" aria-pressed="false">03:10</button><button type="button" aria-pressed="false">04:55</button>
+  </div>
+</div>
+'''
+css = '''
+.site { position: relative; margin: 0 7px; border: 1px solid #1115; background: #fff; color: #111; }
+.mesh { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / var(--force)) 1px, #0000 1px) 0 100% / var(--cell) var(--cell), linear-gradient(90deg, rgb(0 0 0 / var(--force)) 1px, #0000 1px) -1px 100% / var(--cell) var(--cell); }
+.hero { position: relative; overflow: hidden; padding: 14px 14px 0; }
+.mono, button { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.mono { font-size: 0.75rem; letter-spacing: 0.04em; }
+.big { min-height: 2.1em; margin-top: 6px; font-size: clamp(1.375rem, 7cqi, 2.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+svg { display: block; width: calc(100% + 28px); height: clamp(78px, 24cqi, 124px); margin: 0 -14px; overflow: visible; }
+path { fill: none; stroke: #111; stroke-width: 1.2; stroke-linejoin: round; }
+.thin { stroke-width: 0.6; }
+.leaf { transform-origin: 66px 50px; rotate: calc(-1 * var(--lift)); transition: rotate 0.7s cubic-bezier(0.3, 0, 0.2, 1); }
+.leaf.r { transform-origin: 174px 50px; rotate: var(--lift); }
+.leaf path:first-child { fill: #ff5a1f; }
+.times { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #1115; }
+button { min-height: 47px; padding: 0; border: 0; border-left: 1px solid #1115; background: none; color: #111; font-size: 0.9375rem; }
+button:first-child { border-left: 0; }
+button:hover { background: #1111; }
+button[aria-pressed="true"] { background: #111; color: #fff; }
+.mark { position: absolute; z-index: 1; width: 13px; height: 13px; left: -7px; top: -7px; background: linear-gradient(#111, #111) 50% / 100% 1px no-repeat, linear-gradient(#111, #111) 50% / 1px 100% no-repeat; }
+.mark.b { left: auto; right: -7px; }
+.mark.c { top: auto; bottom: 41px; }
+.mark.d { top: auto; bottom: 41px; left: auto; right: -7px; }
+container-type: inline-size;
+@media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
+'''
+js = '''
+const site = demo.querySelector(".site"), title = demo.querySelector(".big"), buttons = [...demo.querySelectorAll("button")];
+const LIFTS = [["62deg", "Мост поднят до 02:55", "Bridge is up until 02:55"], ["38deg", "Проход для малых судов", "Small vessels only"], ["0deg", "Мост сведён, путь открыт", "Bridge is down, road open"]];
+const show = (index) => {
+  const [lift, ...text] = LIFTS[index];
+  site.style.setProperty("--lift", lift);
+  kit.say(title, ...text);
+  buttons.forEach((button, at) => { button.ariaPressed = at === index; });
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => show(index)));
+show(0);
+return (knobs) => { site.style.setProperty("--force", knobs.line / 100); site.style.setProperty("--cell", knobs.cell + "px"); };
+'''

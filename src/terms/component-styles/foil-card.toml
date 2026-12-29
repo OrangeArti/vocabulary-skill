@@ -1,0 +1,157 @@
+term = "Holographic foil card"
+level = "advanced"
+kind = "trend"
+aliases = ["holo card", "iridescent card", "rainbow foil"]
+sources = [
+  "https://css-tricks.com/holographic-trading-card-effect/",
+  "https://github.com/simeydotme/pokemon-cards-css",
+]
+
+[what]
+ru = "По карточке при наклоне бежит радужный блеск, как по редкой коллекционной карте или голограмме на документе."
+en = "A rainbow shine runs across the card as it tilts, like on a rare trading card or a hologram on a document."
+
+[search]
+ru = ["карточка с голограммой", "радужный блеск при наклоне", "переливающаяся карта", "эффект фольги на карточке"]
+en = ["holographic card effect", "rainbow shine when tilted", "shiny trading card"]
+
+[[parts]]
+name = "rainbow"
+side = "above"
+ru = "Цветные полосы. При наклоне едут поперёк карточки."
+en = "Color bands. They slide across the card as it tilts."
+pro = { ru = "Смешивайте их с картинкой через `mix-blend-mode: color-dodge`: светлое вспыхивает, тёмное остаётся тёмным.", en = "Blend them with the picture using `mix-blend-mode: color-dodge`: light areas flare up, dark ones stay dark." }
+
+[[parts]]
+name = "glare"
+side = "above"
+ru = "Белый блик от лампы. Движется вместе с наклоном."
+en = "The white light spot from a lamp. It moves with the tilt."
+
+[[parts]]
+name = "text layer"
+side = "below"
+ru = "Текст на ровном фоне поверх фольги. Блеск его не задевает."
+en = "Text on a flat background above the foil. The shine does not touch it."
+
+[[options]]
+name = "full foil"
+ru = "Блестит вся карта. Эффектно, но рисунок видно хуже."
+en = "The whole card shines. Striking, but the drawing is harder to see."
+
+[[options]]
+name = "spot foil"
+ru = "Блестит только рисунок, рамка или знак. Спокойнее и дороже на вид."
+en = "Only the drawing, the frame or a sign shines. Calmer and looks more expensive."
+
+[[options]]
+name = "color-dodge"
+ru = "Режим смешивания, который делает блеск ярким. С `overlay` он мягче."
+en = "The blend mode that makes the shine bright. With `overlay` it is softer."
+
+[[knobs]]
+id = "tilt"
+ru = "Наклон"
+en = "Tilt"
+unit = "°"
+value = 9
+min = -20
+max = 20
+
+[[knobs]]
+id = "foil"
+ru = "Сила фольги"
+en = "Foil strength"
+unit = "%"
+value = 75
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Оставьте фольгу для редкого: награды, членства, именного пропуска. Если блестит каждая карточка, не блестит ни одна."
+en = "Keep foil for something rare: a prize, a membership, a personal pass. If every card shines, none of them does."
+
+[[practice]]
+ru = "Нарисуйте карту, которая хороша и без блеска."
+en = "Draw a card that looks good without the shine."
+
+[[practice]]
+ru = "Положите сверху слой с радужным `repeating-linear-gradient` и режимом `color-dodge`."
+en = "Add a layer with a rainbow `repeating-linear-gradient` and the `color-dodge` mode."
+
+[[practice]]
+ru = "Сдвигайте `background-position` и блик от положения курсора."
+en = "Move `background-position` and the glare with the pointer position."
+
+[[practice]]
+ru = "Вынесите текст на отдельный слой выше фольги и проверьте контраст."
+en = "Put the text on its own layer above the foil and check the contrast."
+
+[[practice]]
+ru = "Продумайте телефон и `prefers-reduced-motion`: там карта стоит, но радуга на ней видна."
+en = "Plan for phones and `prefers-reduced-motion`: the card stays still, but the rainbow is visible."
+
+[prompt]
+ru = "Сделай именной пропуск как коллекционную карту с фольгой: радужные полосы через repeating-linear-gradient и mix-blend-mode: color-dodge, сила {foil}%, белый блик. За курсором карта наклоняется до {tilt}°, полосы и блик едут следом. Текст отдельным слоем поверх фольги. Без мыши и при prefers-reduced-motion карта неподвижна, радуга видна."
+en = "Make the personal pass look like a foil trading card: rainbow bands with repeating-linear-gradient and mix-blend-mode: color-dodge at {foil}% strength, plus a white glare. The card tilts up to {tilt}° after the pointer, and the bands and glare follow. Text on its own layer above the foil. Without a mouse and under prefers-reduced-motion the card is still and the rainbow stays visible."
+
+[image]
+ru = "Коллекционная карта с голографической фольгой на тёмном столе: ночной мотылёк с раскрытыми крыльями, тёмно-зелёный фон, тонкая светлая рамка, диагональные радужные полосы бликуют на крыльях, один яркий белый блик от лампы, мелкая штриховка фольги, карта чуть повёрнута к камере."
+en = "A holographic foil trading card on a dark table: a night moth with open wings, a dark green background, a thin light frame, diagonal rainbow bands gleaming on the wings, one bright white lamp glare, fine foil hatching, the card turned slightly towards the camera."
+
+[[confused]]
+name = "tilt card"
+ru = "Карточка только наклоняется за курсором. Фольга — это радужный блеск, наклон ему помогает."
+en = "That card only tilts after the pointer. Foil is the rainbow shine, and the tilt helps it."
+
+[[confused]]
+name = "shimmer"
+ru = "Серая полоса света по заглушке, пока идёт загрузка."
+en = "A gray band of light over a placeholder while something loads."
+
+[[confused]]
+name = "gradient"
+ru = "Плавный переход цветов, который стоит на месте и от наклона не меняется."
+en = "A smooth blend of colors that stays put and does not react to tilt."
+
+[demo]
+html = '''
+<div class="desk"><div class="pass">
+  <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="200" height="120" fill="#14443c"/>
+    <g fill="none" stroke="#2c6a5c" stroke-width="1.500"><circle cx="100" cy="58" r="50"/><circle cx="100" cy="58" r="72"/><circle cx="100" cy="58" r="94"/></g>
+    <g id="foil-card-wing"><path d="M99 48Q82 12 38 14q-16 1-22 10 14 6 16 20 2 16 22 20 26 4 45-10z" fill="#b9a888"/><path d="M99 56Q74 60 62 74q-8 12 4 26 10 8 20-6 8-14 13-32z" fill="#9c8766"/><path d="M32 22q22 12 60 28M36 44q24 4 56 8" stroke="#6b5a42" stroke-width="2.500" fill="none"/><circle cx="60" cy="38" r="8" fill="#33402f"/><circle cx="60" cy="38" r="3.500" fill="#e9dcc0"/><circle cx="76" cy="82" r="5" fill="#33402f"/></g>
+    <use href="#foil-card-wing" transform="matrix(-1 0 0 1 200 0)"/>
+    <path d="M100 38q8 6 7 24-1 20-7 32-6-12-7-32-1-18 7-24z" fill="#4c4030"/><path d="M98 40Q92 24 80 22M102 40q6-16 18-18" stroke="#d8c7a4" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <i class="foil"></i><i class="shine"></i>
+  <i class="bands" data-is="rainbow"></i><i class="lamp" data-is="glare"></i>
+  <p class="name" data-is="text layer"><b>[[Ночь мотыльков|Moth night]]</b><span>[[№ 17 из 100|No. 17 of 100]]</span></p>
+</div></div>
+'''
+css = '''
+.desk { perspective: 700px; padding: 10px 14px 18px; overflow: hidden; touch-action: pan-y; }
+.pass { --x: 72%; position: relative; isolation: isolate; max-width: 300px; margin: 0 auto; border: 7px solid #e6dcc3; border-radius: 16px; background: #e6dcc3; overflow: hidden; transform: rotateY(calc(var(--turn) * 1deg)); box-shadow: 0 10px 16px rgb(0 0 0 / 0.45); }
+svg { display: block; width: 100%; height: 150px; }
+.foil, .shine { position: absolute; inset: 0; pointer-events: none; }
+.foil { background: repeating-linear-gradient(62deg, rgb(0 0 0 / 0.28) 0 1px, #0000 1px 4px), repeating-linear-gradient(112deg, #f0476a 0, #f7b733 9%, #8edb5a 18%, #35c3d6 27%, #6b6be8 36%, #d65ad0 45%, #f0476a 54%); background-size: auto, 220% 100%; background-position: 0 0, var(--x) 0; mix-blend-mode: color-dodge; opacity: calc(var(--foil) * 0.62); }
+.shine { background: radial-gradient(circle at var(--x) 26%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15) 32%, #0000 55%); mix-blend-mode: overlay; opacity: var(--foil); }
+.bands { position: absolute; left: 12%; top: 14%; width: 26%; height: 34%; }
+.lamp { position: absolute; left: clamp(40%, var(--x) - 14px, 90%); top: 16%; width: 28px; height: 28px; }
+.name { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; padding: 8px 12px 9px; background: #e6dcc3; color: #14322c; line-height: 1.3; }
+.name b { font-family: Georgia, "Times New Roman", serif; font-size: 1.1875rem; }
+.name span { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+'''
+js = '''
+const desk = demo.querySelector(".desk"), pass = demo.querySelector(".pass");
+let set = { tilt: 9, foil: 75 };
+const turn = (angle) => { pass.style.setProperty("--turn", angle); pass.style.setProperty("--x", 50 + angle * 2.4 + "%"); };
+desk.addEventListener("pointermove", (event) => {
+  if (kit.calm.matches) return;
+  const box = desk.getBoundingClientRect();
+  turn(((event.clientX - box.left) / box.width * 2 - 1) * 18);
+});
+desk.addEventListener("pointerleave", () => turn(set.tilt));
+return (knobs) => { set = knobs; turn(set.tilt); pass.style.setProperty("--foil", set.foil / 100); };
+'''

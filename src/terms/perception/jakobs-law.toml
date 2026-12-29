@@ -50,6 +50,10 @@ name = "when to differ"
 ru = "Своё решение оправдано, если оно заметно удобнее. Проверьте это на людях."
 en = "Your own solution pays off when it is clearly easier. Test that with people."
 
+[tip]
+ru = "Прежде чем придумывать своё, посмотрите, как это сделано в трёх-четырёх популярных продуктах, и повторите общее."
+en = "Before inventing your own, check how three or four popular products do it and copy what they share."
+
 [prompt]
 ru = "Расположи шапку магазина привычно: логотип слева и ведёт на главную, поиск по центру, корзина справа со значком и числом товаров. Не придумывай новых мест и названий."
 en = "Lay out the shop header in the familiar way: logo on the left linking home, search in the middle, cart on the right with an icon and item count. Do not invent new places or names."

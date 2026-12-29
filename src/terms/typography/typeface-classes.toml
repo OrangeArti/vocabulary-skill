@@ -2,7 +2,10 @@ term = "Typeface classes"
 level = "base"
 kind = "standard"
 aliases = ["font categories", "generic font families"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/generic-family"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/generic-family",
+  "https://interfaces.rauno.me/",
+]
 
 [what]
 ru = "Основные группы шрифтов: с засечками, без засечек, с буквами одной ширины и рукописные. По группе проще всего объяснить, какой шрифт нужен."
@@ -51,6 +54,10 @@ en = "The interface font of the system itself. Nothing to download."
 name = "fallback"
 ru = "Группу пишут последней в списке: `font-family: Georgia, serif`. Браузер возьмёт любой подходящий шрифт."
 en = "The group goes last in the list: `font-family: Georgia, serif`. The browser picks any font that fits."
+
+[tip]
+ru = "Не берите веса тоньше 400 для интерфейса: тонкие буквы плохо читаются, особенно мелкие и на тёмном фоне."
+en = "Avoid weights under 400 in interfaces: thin letters are hard to read, especially small ones and on dark backgrounds."
 
 [prompt]
 ru = "Используй для интерфейса шрифт sans-serif, для длинных статей serif, для кода и номеров заказов monospace. В конце каждого font-family укажи группу как запасной вариант."

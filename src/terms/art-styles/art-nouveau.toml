@@ -1,0 +1,183 @@
+term = "Art Nouveau"
+level = "base"
+kind = "historical"
+aliases = ["Jugendstil", "Modern Style", "Secession style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Art_Nouveau",
+  "https://www.vam.ac.uk/articles/art-nouveau-an-international-style",
+  "https://en.wikipedia.org/wiki/Whiplash_(decorative_art)",
+]
+
+[what]
+ru = "Модерн рубежа XIX–XX веков: длинные гибкие линии, цветы и стебли, где рамка, рисунок и буквы растут из одной линии."
+en = "The style of around 1890–1910: long supple lines, flowers and stems, with frame, picture and letters growing from one line."
+
+[search]
+ru = ["стиль модерн", "рамка из стеблей и цветов", "старинная афиша с цветами", "извилистые линии как растения", "плакат 1900 года", "ар-нуво", "модерн"]
+en = ["flowing plant lines frame", "vintage floral poster 1900", "curvy ornamental lettering", "jugendstil label"]
+
+[[parts]]
+name = "whiplash line"
+side = "above"
+ru = "Линия, как удар хлыста: длинная, упругая, с резким завитком в конце."
+en = "A line like the crack of a whip: long, springy, with a sharp curl at the end."
+pro = { ru = "Меняйте толщину по ходу: тонко в начале, толще на изгибе, остриё на конце. Ровная линия выглядит проволокой.", en = "Vary the width along the way: thin at the start, thicker in the bend, a point at the end. An even line looks like wire." }
+
+[[parts]]
+name = "plant motif"
+side = "below"
+ru = "Цветок, лист или насекомое. Природу упрощают, но узнать вид можно."
+en = "A flower, leaf or insect. Nature is simplified, yet you can still name the species."
+
+[[parts]]
+name = "lettering"
+side = "above"
+ru = "Буквы нарисованы той же рукой, что и стебли."
+en = "Letters drawn by the same hand as the stems."
+
+[[options]]
+name = "asymmetry"
+ru = "Вес сбоку: стебель уходит вверх с одной стороны и заворачивается на другой."
+en = "The weight sits to one side: a stem climbs on one edge and curls over the other."
+
+[[options]]
+name = "colors"
+ru = "Часто приглушённые: оливковый, охра, пыльно-розовый, лиловый, и ровный тёмный контур."
+en = "Often muted: olive, ochre, dusty rose, lilac, with an even dark contour."
+
+[[options]]
+name = "Vienna Secession"
+ru = "Венская ветвь: больше геометрии и квадратов, украшения скромнее."
+en = "The Viennese branch: more geometry and squares, more modest ornament."
+
+[[options]]
+name = "best for"
+ru = "Чай, мыло, духи, вино, цветочные лавки, книжные обложки."
+en = "Tea, soap, perfume, wine, flower shops, book covers."
+
+[[knobs]]
+id = "curl"
+ru = "Изгиб линий"
+en = "Line curl"
+unit = "%"
+value = 100
+min = 0
+max = 100
+
+[[knobs]]
+id = "flowers"
+ru = "Цветов"
+en = "Flowers"
+value = 3
+min = 0
+max = 5
+
+[tip]
+ru = "Пропустите даму с нимбом из волос. Возьмите растение самого товара, и пусть его стебель станет рамкой."
+en = "Skip the lady with a halo of hair. Take the plant behind the product and let its stem become the frame."
+
+[[practice]]
+ru = "Выберите одно растение, связанное с товаром, и посмотрите, как оно гнётся."
+en = "Pick one plant tied to the product and study how it bends."
+
+[[practice]]
+ru = "Проведите один главный стебель через весь лист, от угла до угла."
+en = "Draw one main stem across the whole sheet, corner to corner."
+
+[[practice]]
+ru = "Уведите его в рамку: пусть обойдёт край и завернётся внутрь."
+en = "Lead it into the frame: let it follow the edge and curl inward."
+
+[[practice]]
+ru = "Нарисуйте буквы с теми же утолщениями, что у стебля."
+en = "Draw the letters with the same swelling as the stem."
+
+[[practice]]
+ru = "Залейте ровным цветом и обведите одним тёмным контуром."
+en = "Fill with flat color and outline in one dark contour."
+
+[prompt]
+ru = "Нарисуй этикетку мыла в стиле модерн на SVG: стебли ириса сами становятся рамкой и завитком, изгиб линий {curl}%, цветов: {flowers}. Толщина линии меняется, композиция асимметричная. Оливковый, охра, лиловый, тёмный контур. Буквы рисованные, с текстовой копией для скринридера."
+en = "Draw an Art Nouveau soap label in SVG: iris stems themselves become the frame and the curl, line curl {curl}%, flowers: {flowers}. Line width varies, the layout is asymmetrical. Olive, ochre, lilac, a dark contour. Hand-drawn letters with a text copy for screen readers."
+
+[image]
+ru = "Этикетка душистого мыла около 1900 года, плоская литография: длинные упругие стебли ириса образуют рамку и переходят в буквы, крупный лиловый цветок сбоку внизу, оливковый, охра и пыльная роза, ровный тёмный контур, асимметрия, спокойное пустое поле в центре."
+en = "A scented soap label from around 1900, flat lithograph: long springy iris stems form the frame and turn into the letters, one large lilac bloom low on the side, olive, ochre and dusty rose, an even dark contour, asymmetry, a calm empty field in the middle."
+
+[[confused]]
+name = "Art Deco"
+ru = "Пришёл следом: ось, ступени и линейка вместо живого стебля."
+en = "It came next: an axis, steps and a ruler instead of a living stem."
+
+[[confused]]
+name = "psychedelic poster"
+ru = "В 1960-х занял у модерна текучие буквы, но кричит цветом."
+en = "In the 1960s it borrowed the flowing letters but shouts with color."
+
+[[confused]]
+name = "organic shapes"
+ru = "Просто мягкие пятна. В модерне у линии есть рост и направление."
+en = "Just soft blobs. In Art Nouveau a line has growth and direction."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Этикетка мыла «Ирис»: рамка из стеблей и лиловые цветы|An Iris soap label: a frame of stems and lilac flowers]]</p>
+<svg viewBox="0 0 240 270" aria-hidden="true">
+  <defs><g id="art-nouveau-iris" stroke="#2c2836" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M-2 0C-22-2-30-22-17-37-5-31 0-15-2 0zM2 0C22-2 30-22 17-37 5-31 0-15 2 0z" fill="#8f7fb8"/>
+    <path d="M0 3C-15-10-13-34 0-43 13-34 15-10 0 3z" fill="#b9acd6"/>
+    <path d="M-2-1C-20-8-39 4-36 27-20 29-7 16-2-1zM2-1C20-8 39 4 36 27 20 29 7 16 2-1z" fill="#6d5a9c"/>
+    <path d="M0-3C-14 8-15 30 0 42 15 30 14 8 0-3z" fill="#8371b0"/>
+    <path d="M0 3v20M-9 5l-13 11M9 5l13 11" stroke="#f0c24a" stroke-width="3.5" stroke-linecap="round"/></g></defs>
+  <path d="M0 0h240v270H0z" fill="#93a37a"/><path d="M7 7h226v256H7z" fill="#f2e4bb" stroke="#33402a" stroke-width="1.6"/>
+  <g class="stems" stroke="#26301f" stroke-width="1.2"></g>
+  <path data-is="whiplash line" d="M150 18h76v66h-76z" fill="none"/>
+  <path data-is="lettering" d="M40 82h80v56H40z" fill="none"/><g fill="#7a2f3d"><g class="ru word"></g><g class="en word"></g></g>
+  <g font-size="15" font-weight="700" fill="#33402a"><g class="ru" lang="ru"><text x="36" y="202">душистое</text><text x="36" y="220">мыло</text></g><g class="en" lang="en"><text x="36" y="202">scented</text><text x="36" y="220">soap</text></g></g>
+  <g class="flowers"></g>
+  <path data-is="plant motif" d="M130 176h68v80h-68z" fill="none"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, max(196px, 66%)); margin: 0 auto; }
+'''
+js = '''
+// Каждый стебель: точки прямой рамки, точки живой линии, толщина, цвет
+const STEMS = [
+  [[223,256,120,256,17,256,17,170,17,90,17,17,120,17,223,17,223,60,223,90,223,110,223,130], [204,260,118,252,40,240,18,176,22,96,52,34,122,18,196,24,224,54,212,84,190,82,192,64], 10, "#6f7f45"],
+  [[223,256,223,200,223,165,150,165,90,165,50,165,17,165], [204,262,230,214,206,170,150,158,92,170,52,160,40,142], 8, "#6f7f45"],
+  [[190,256,190,240,190,225,190,210,190,195], [196,262,206,236,196,208,204,190,220,176], 13, "#a9b476"],
+  [[150,256,150,245,150,235,150,225], [190,262,150,252,128,232,122,202], 14, "#a9b476"],
+  [[170,256,170,245,170,235,170,225], [196,262,184,250,172,236,166,222], 7, "#6f7f45"],
+];
+const LETTERS = {
+  ru: [[[5,0,8,28,3,56], [6,50,18,34,21,20,33,4], [33,0,30,28,35,56]], [[6,0,9,28,4,56], [6,4,22,-2,34,12,26,30,9,32]], [[5,0,8,28,3,56], [6,50,18,34,21,20,33,4], [33,0,30,28,35,56]], [[34,10,20,-2,5,18,7,44,22,57,36,46]]],
+  en: [[[18,0,21,28,16,56]], [[6,0,9,28,4,56], [6,4,22,-2,34,12,26,28,9,30], [16,30,26,42,38,57]], [[18,0,21,28,16,56]], [[33,9,20,-2,7,10,18,26,33,42,20,58,3,47]]],
+};
+const FLOWERS = [[164, 216, 0.95, -6], [48, 40, 0.6, -32], [193, 68, 0.36, 160], [40, 144, 0.36, -20], [218, 178, 0.4, 24]];
+function stroke(points, width, bend, thin = 0.12) {
+  const at = (i) => points[Math.max(0, Math.min(points.length - 1, i))], line = [];
+  for (let i = 0; i < points.length - 1; i++) for (let k = 0; k < 10; k++) {
+    const t = k / 10, h = [2*t**3 - 3*t*t + 1, t**3 - 2*t*t + t, 3*t*t - 2*t**3, t**3 - t*t];
+    line.push([0, 1].map((n) => bend ? h[0]*at(i)[n] + h[1]*bend*(at(i+1)[n] - at(i-1)[n])/2 + h[2]*at(i+1)[n] + h[3]*bend*(at(i+2)[n] - at(i)[n])/2 : at(i)[n] + (at(i+1)[n] - at(i)[n])*t));
+  }
+  line.push(at(points.length));
+  const sides = [[], []];
+  line.forEach((p, i) => {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const half = width / 2 * (thin + (1 - thin) * Math.sin(Math.PI * i / (line.length - 1)) ** 0.7);
+    sides.forEach((side, n) => side.push((p[0] - (b[1] - a[1]) / long * half * (n ? -1 : 1)).toFixed(1) + " " + (p[1] + (b[0] - a[0]) / long * half * (n ? -1 : 1)).toFixed(1)));
+  });
+  return "M" + sides[0].concat(sides[1].reverse()).join("L") + "z";
+}
+const pairs = (flat) => flat.flatMap((x, i) => i % 2 ? [] : [[x, flat[i + 1]]]);
+for (const word of demo.querySelectorAll(".word")) {
+  word.innerHTML = LETTERS[word.classList[0]].map((letter, i) => '<path transform="translate(' + (37 + i * 43) + ' 82)" d="' + letter.map((line) => stroke(pairs(line), 6.5, 1, 1.75)).join("") + '"/>').join("");
+}
+return ({ curl, flowers }) => {
+  const bend = curl / 100;
+  demo.querySelector(".stems").innerHTML = STEMS.map(([straight, alive, width, color]) => '<path fill="' + color + '" d="' + stroke(pairs(straight.map((n, i) => n + (alive[i] - n) * bend)), 3 + (width - 3) * bend, bend, 1 - 0.88 * bend) + '"/>').join("");
+  demo.querySelector(".flowers").innerHTML = FLOWERS.slice(0, flowers).map(([x, y, size, turn]) => '<use href="#art-nouveau-iris" transform="translate(' + x + " " + y + ") rotate(" + turn * bend + ") scale(" + size + ')"/>').join("");
+};
+'''

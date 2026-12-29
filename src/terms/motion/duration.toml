@@ -5,6 +5,7 @@ aliases = ["animation duration"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-duration",
   "https://www.nngroup.com/articles/animation-duration/",
+  "https://emilkowal.ski/ui/great-animations",
 ]
 
 [what]
@@ -64,6 +65,11 @@ value = 300
 min = 50
 max = 1500
 step = 50
+good = [100, 500]
+
+[tip]
+ru = "Чем чаще человек видит анимацию, тем короче и скромнее её делайте. Действия с клавиатуры и то, что повторяют сотни раз в день, не анимируйте."
+en = "The more often people see an animation, the shorter and subtler it should be. Don’t animate keyboard actions or things done hundreds of times a day."
 
 [prompt]
 ru = "Панель снизу открывай за {duration} ms с ease-out, закрывай чуть быстрее. Отклик на нажатие кнопок — около 100 ms."

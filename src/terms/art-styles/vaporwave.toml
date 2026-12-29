@@ -1,0 +1,187 @@
+term = "Vaporwave"
+level = "base"
+kind = "trend"
+aliases = ["AESTHETIC", "vapor"]
+sources = [
+  "https://en.wikipedia.org/wiki/Vaporwave",
+  "https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms",
+]
+
+[what]
+ru = "Ироничный коллаж про 1990-е: окна старого компьютера, античный мрамор, пол в шашку, широкие буквы, розовый с бирюзой."
+en = "An ironic collage about the 1990s: old computer windows, antique marble, a checkerboard floor, wide letters, pink and turquoise."
+
+[search]
+ru = ["статуя и старые окна windows", "розово-бирюзовый ретро коллаж", "буквы с широкими пробелами эстетика", "пол в шахматную клетку розовое небо", "вейпорвейв"]
+en = ["statue with old windows", "pink and teal 90s collage", "wide spaced aesthetic text"]
+
+[[parts]]
+name = "old windows"
+side = "above"
+ru = "Серые окна программ 1990-х. Часто их много, со следом."
+en = "Gray program windows of the 1990s. Often many of them, leaving a trail."
+
+[[parts]]
+name = "marble object"
+side = "above"
+ru = "Вещь, поставленная на колонну как античная статуя."
+en = "A thing placed on a column like an antique statue."
+pro = { ru = "Обычно это бюст, поэтому он давно приелся. Поставьте на колонну то, о чём ваша история.", en = "It is usually a bust, which is why it feels worn out. Put on the column whatever your story is about." }
+
+[[parts]]
+name = "checker floor"
+side = "below"
+ru = "Клетчатый пол из ранней 3D-графики."
+en = "A checkered floor from early 3D graphics."
+
+[[parts]]
+name = "wide letters"
+side = "below"
+ru = "Полноширинные знаки: каждая буква в своей широкой клетке."
+en = "Fullwidth characters: each letter sits in its own wide cell."
+
+[[options]]
+name = "fullwidth"
+ru = "Особые знаки Юникода для латиницы. Для кириллицы их нет: там просто увеличивают расстояние между буквами."
+en = "Special Unicode characters for Latin letters. Cyrillic has none, so there you simply increase letter spacing."
+
+[[options]]
+name = "glitch and VHS"
+ru = "Помехи старой видеокассеты. Приправа, а не основа."
+en = "Noise of an old video tape. A seasoning, not the base."
+
+[[options]]
+name = "deadpan ad"
+ru = "Картинка притворяется рекламой из каталога. На этой иронии стиль и держится."
+en = "The picture pretends to be a catalog ad. The style rests on that irony."
+
+[[options]]
+name = "best for"
+ru = "Обложки, мерч, посты с самоиронией. Для серьёзного обещания слишком насмешливо."
+en = "Covers, merch, self-mocking posts. Too sarcastic for a serious promise."
+
+[[knobs]]
+id = "windows"
+ru = "Окон"
+en = "Windows"
+value = 4
+min = 0
+max = 9
+
+[[knobs]]
+id = "letters"
+ru = "Буквы"
+en = "Letters"
+choices = ["fullwidth", "normal"]
+
+[tip]
+ru = "Поставьте на колонну свой предмет вместо бюста и решите, над чем шутите. Японский текст берите только настоящий и проверенный."
+en = "Put your own object on the column instead of a bust and decide what the joke is about. Use only real, checked Japanese text."
+
+[[practice]]
+ru = "Выберите обычную вещь и подайте её как святыню: на колонне, в пустоте, при ровном свете."
+en = "Pick an ordinary thing and present it as a relic: on a column, in empty space, in even light."
+
+[[practice]]
+ru = "Постройте простой пол в клетку и небо из двух бледных цветов."
+en = "Build a simple checkered floor and a sky of two washed-out colors."
+
+[[practice]]
+ru = "Добавьте два-четыре старых окна с текстом, который продолжает шутку."
+en = "Add two to four old windows with text that carries the joke on."
+
+[[practice]]
+ru = "Наберите короткое название широкими буквами. Больше трёх слов так не прочесть."
+en = "Set a short title in wide letters. More than three words are hard to read that way."
+
+[[practice]]
+ru = "На сайте оставьте скринридеру обычный текст: полноширинные знаки он может читать по одному."
+en = "On a site, give screen readers the ordinary text: they may read fullwidth characters one by one."
+
+[prompt]
+ru = "Сделай обложку поста в стиле vaporwave: розово-бирюзовое небо, пол в клетку в перспективе, наш чайник из мрамора на колонне, старых окон с серой рамкой позади: {windows}. Название буквами {letters}, для скринридера обычный текст в aria-label. Размер 1200 на 630."
+en = "Make a vaporwave post cover: pink and turquoise sky, a checkered floor in perspective, our kettle in marble on a column, old gray windows behind it: {windows}. The title in {letters} letters, with the ordinary text in aria-label for screen readers. Size 1200 by 630."
+
+[image]
+ru = "Электрический чайник из белого мрамора на античной колонне с желобками, позади каскад серых окон компьютера 1990-х, пол в чёрно-белую клетку как в ранней 3D-графике, блёкло-розовое и бирюзовое небо, мягкость видеокассеты, много пустого места, невозмутимая композиция как в каталоге товаров."
+en = "An electric kettle in white marble on a fluted antique column, a cascade of gray 1990s computer windows behind it, a black-and-white checkered floor like early 3D graphics, faded pink and turquoise sky, VHS softness, a large empty area, deadpan product-catalog composition."
+
+[[confused]]
+name = "synthwave"
+ru = "Искренняя мечта о 1980-х: темнота, неон, скорость. Vaporwave бледный, неподвижный и насмешливый."
+en = "A sincere dream of the 1980s: darkness, neon, speed. Vaporwave is pale, still and mocking."
+
+[[confused]]
+name = "Y2K"
+ru = "Глянец и оптимизм рубежа 2000-х, без иронии и без статуй."
+en = "The gloss and optimism around 2000, with no irony and no statues."
+
+[[confused]]
+name = "retro OS"
+ru = "Весь интерфейс как старая система. Здесь окна только декорация."
+en = "A whole interface that looks like an old system. Here the windows are only scenery."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="scene">
+  <div class="tiles"></div><i class="spot" data-is="checker floor"></i>
+  <div class="pile" data-is="old windows"></div>
+  <svg class="idol" viewBox="0 0 150 230" data-is="marble object" aria-hidden="true">
+    <defs>
+      <linearGradient id="vaporwave-stone"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e6e2ec"/><stop offset="1" stop-color="#9a93b4"/></linearGradient>
+      <linearGradient id="vaporwave-flute" x2=".125" spreadMethod="repeat"><stop stop-color="#b3abc9"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#a69dbf"/></linearGradient>
+    </defs>
+    <g stroke="#6d6490" stroke-width="1.6" stroke-linejoin="round" fill="url(#vaporwave-stone)">
+      <path d="M44 134h62v84H44z" fill="url(#vaporwave-flute)"/>
+      <path d="M36 218h78v11H36zM40 126h70v9H40z"/>
+      <path d="M30 108h90v9c4 0 7 3 7 8s-4 8-9 8-9-4-9-9H41c0 5-4 9-9 9s-9-3-9-8 3-8 7-8z"/>
+      <path d="M116 46c26-6 34 38 2 46l-2-8c19-6 15-32 0-29z"/>
+      <path d="M44 40L20 28l-4 7 20 25z"/>
+      <path d="M46 34h58l14 66H34z"/>
+      <path d="M44 34c2-14 60-14 62 0zM70 23c-3-10 13-10 10 0z"/>
+      <path d="M32 100h88v8H32z"/>
+    </g>
+    <path d="M52 52c10 6 8 18 20 22s14 12 12 24M92 40c-4 10 6 14 6 24M40 90c8-4 12 2 20 0" fill="none" stroke="#8f86ad" stroke-width="1.4"/>
+  </svg>
+  <p class="wide"><b data-is="wide letters" role="img" aria-label="TEA TIME"></b></p>
+</div>
+<p class="under"><button type="button" class="btn">[[Купить покой|Buy calm]]</button></p>
+'''
+css = '''
+container-type: inline-size;
+.scene { position: relative; overflow: hidden; max-width: 420px; height: clamp(190px, 66cqi, 280px); margin: 0 auto; background: linear-gradient(#7fd6dc, #ffc4e1 52%, #ff9bcd 58%); color: #20123f; }
+.tiles { position: absolute; left: -60%; right: -60%; top: 58%; height: 200%; background: conic-gradient(#fff 25%, #2a1a4f 0 50%, #fff 0 75%, #2a1a4f 0) 50% 0 / 56px 56px; transform: perspective(170px) rotateX(62deg); transform-origin: 50% 0; }
+.spot { position: absolute; left: 3%; bottom: 14%; width: 12%; height: 10%; }
+.pile { position: absolute; left: 3%; top: 6%; width: 50%; height: 60%; }
+.win { position: absolute; width: 100%; border: 2px solid; border-color: #fff #4a4a4a #4a4a4a #fff; background: #c6c6c6; font: 0.8125rem/1.3 Tahoma, Geneva, Verdana, sans-serif; }
+.win b { display: flex; justify-content: space-between; padding: 1px 4px 2px; background: linear-gradient(90deg, #000a80, #0b62b5); color: #fff; font-weight: 700; }
+.win span { display: block; min-height: 44px; padding: 6px; }
+.idol { position: absolute; right: 5%; bottom: 7%; height: 88%; filter: drop-shadow(5px 5px 0 rgb(60 20 110 / 0.35)); }
+.wide { position: absolute; right: 0; bottom: 0; margin: 0; padding: 1px 8px 3px; background: #ff5fb0; color: #1c0b38; font-size: 1rem; line-height: 1.3; white-space: nowrap; }
+.under { display: flex; justify-content: center; margin: 10px 0 0; }
+.under .btn { min-height: 40px; }
+'''
+js = '''
+const pile = demo.querySelector(".pile"), title = demo.querySelector(".wide b"), button = demo.querySelector("button");
+const LINES = [["Покой в корзине.", "Calm is in the cart."], ["Вскипел. Покоя нет.", "It boiled. No calm."], ["Купить ещё покоя?", "Buy more calm?"], ["Покой закончился.", "Calm is sold out."]];
+let count = 4, extra = 0;
+function draw() {
+  const total = count + extra;
+  pile.replaceChildren(...Array.from({ length: total }, (_, k) => {
+    const win = document.createElement("div"), bar = document.createElement("b"), body = document.createElement("span"), cross = document.createElement("i");
+    win.className = "win";
+    win.style.left = k * Math.min(8, 32 / total) + "px"; win.style.top = k * Math.min(12, 84 / total) + "px";
+    cross.textContent = "x"; cross.ariaHidden = "true"; bar.append("calm.exe", cross);
+    if (k === total - 1) kit.say(body, ...LINES[extra % LINES.length]);
+    win.append(bar, body);
+    return win;
+  }));
+}
+button.addEventListener("click", () => { extra = (extra + 1) % 4; draw(); });
+return (knobs) => {
+  count = knobs.windows; extra = 0; draw();
+  // Latin letters have fullwidth twins 0xFEE0 further in Unicode
+  title.textContent = knobs.letters === "normal" ? "TEA TIME" : [..."TEA TIME"].map((sign) => String.fromCharCode(sign === " " ? 0x3000 : sign.charCodeAt(0) + 0xfee0)).join("");
+};
+'''

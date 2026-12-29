@@ -21,6 +21,7 @@ en = "The field. It decides nothing and shows `value`."
 name = "onChange"
 ru = "Функция, которая получает введённый текст. Здесь она убирает пробелы, делает буквы большими и отрезает лишнее."
 en = "The function that receives the typed text. Here it removes spaces, makes letters uppercase and cuts the extra."
+pro = { ru = "Не откладывайте запись в state через таймер или `await`: тяжёлые последствия ввода задерживайте отдельно, а само поле обновляйте сразу.", en = "Do not push the state update behind a timer or `await`: delay the heavy work triggered by typing separately and update the field at once." }
 
 [[parts]]
 name = "value"
@@ -54,6 +55,10 @@ en = "At most"
 value = 8
 min = 4
 max = 12
+
+[tip]
+ru = "Начинайте со значения `\"\"`, а не `undefined`, и обновляйте state прямо в `onChange`, без задержек: иначе поле ломается или прыгает курсор."
+en = "Start with `\"\"`, not `undefined`, and update state right inside `onChange`, with no delay: otherwise the field breaks or the cursor jumps."
 
 [prompt]
 ru = "Сделай поле промокода controlled: value из state, в onChange убирай пробелы, переводи буквы в верхний регистр и обрезай до {max} символов. После отправки очищай поле через state."

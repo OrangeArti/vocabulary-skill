@@ -1,0 +1,210 @@
+term = "List insert and remove"
+level = "base"
+kind = "heuristic"
+aliases = ["list add and remove animation", "collapse on remove"]
+sources = [
+  "https://vuejs.org/guide/built-ins/transition-group.html",
+  "https://motion.dev/docs/react-animate-presence",
+  "https://css-tricks.com/css-grid-can-do-auto-height-transitions/",
+  "https://atlassian.design/foundations/motion/",
+  "https://www.nngroup.com/articles/animation-duration/",
+]
+
+[what]
+ru = "Новая строка раздвигает список и проступает, удалённая гаснет и схлопывается. Соседи съезжаются плавно, а не прыгают."
+en = "A new row pushes the list apart and fades in; a removed one fades out and collapses. The neighbors close up smoothly instead of jumping."
+
+[search]
+ru = ["строка раздвигает список", "удалённая строка схлопывается", "плавное добавление в список", "анимация удаления задачи"]
+en = ["row pushes the list apart", "deleted row collapses", "smoothly add an item to a list"]
+
+[[parts]]
+name = "row"
+side = "above"
+ru = "Строка. Анимируется её высота: от нуля при добавлении, до нуля при удалении."
+en = "A row. Its height is animated: from zero when added, down to zero when removed."
+pro = { ru = "В длинном списке новую строку часто подсвечивают на пару секунд: её легко потерять.", en = "In a long list the new row is often highlighted for a couple of seconds: it is easy to lose." }
+
+[[parts]]
+name = "remove"
+side = "above"
+ru = "Убирает строку. Повторное нажатие, пока она исчезает, ничего не делает."
+en = "Removes the row. Pressing again while it disappears does nothing."
+
+[[parts]]
+name = "list"
+side = "below"
+ru = "Весь список. Строки ниже подвигаются вместе с растущей или исчезающей."
+en = "The whole list. The rows below move along with the one that grows or disappears."
+
+[[options]]
+name = "height"
+ru = "Измерить высоту в скрипте и вести её от 0 до этого числа."
+en = "Measure the height in a script and animate from 0 to that number."
+
+[[options]]
+name = "0fr → 1fr"
+ru = "На чистом CSS: `grid-template-rows` раскрывает строку до её настоящей высоты, измерять не нужно."
+en = "In pure CSS: `grid-template-rows` opens the row to its real height with no measuring."
+
+[[options]]
+name = "AnimatePresence"
+ru = "В React с библиотекой Motion: держит удалённый элемент на экране, пока он не доиграет уход."
+en = "In React with Motion: keeps a removed item on screen until its exit has finished."
+
+[[options]]
+name = "TransitionGroup"
+ru = "То же самое во Vue, соседи двигаются сами."
+en = "The same in Vue, with the neighbors moving on their own."
+
+[[knobs]]
+id = "enter"
+ru = "Появление"
+en = "Enter"
+unit = "ms"
+value = 300
+min = 0
+max = 1500
+step = 50
+good = [150, 400]
+
+[[knobs]]
+id = "exit"
+ru = "Удаление"
+en = "Exit"
+unit = "ms"
+value = 200
+min = 0
+max = 1500
+step = 50
+good = [200, 250]
+
+[tip]
+ru = "Удаляйте быстрее, чем добавляете: 200 ms против 300. Сначала строка гаснет, потом схлопывается, и соседи встают на её место."
+en = "Remove faster than you add: 200 ms against 300. The row fades first, then collapses, and the neighbors take its place."
+
+[[practice]]
+ru = "Раздвиньте место под новую строку: высота от 0 до обычной."
+en = "Open up space for the new row: height from 0 to normal."
+
+[[practice]]
+ru = "Проявите её чуть позже, когда место уже видно, чтобы текст не лез на соседей."
+en = "Fade it in slightly later, once the space is visible, so the text does not run into its neighbors."
+
+[[practice]]
+ru = "При удалении сначала погасите строку, затем схлопните высоту вместе с отступами."
+en = "On removal fade the row first, then collapse its height together with the padding."
+
+[[practice]]
+ru = "Уберите строку из разметки только после конца движения, а данные удалите сразу."
+en = "Take the row out of the markup only when the motion ends, but delete the data at once."
+
+[[practice]]
+ru = "Переведите фокус на соседнюю строку, иначе с клавиатуры человек потеряет место."
+en = "Move focus to the next row, or a keyboard user loses their place."
+
+[[practice]]
+ru = "Не анимируйте строки при первой загрузке списка, только то, что человек добавил или убрал."
+en = "Do not animate rows on the first load of the list, only what the person added or removed."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` добавляйте и убирайте строку сразу."
+en = "Under `prefers-reduced-motion` add and remove the row at once."
+
+[prompt]
+ru = "Анимируй добавление и удаление строк списка: новая раздвигает соседей и проявляется за {enter} ms, удалённая гаснет и схлопывается за {exit} ms. Из разметки убирай после конца анимации, фокус переводи на соседнюю строку. При первой загрузке и при prefers-reduced-motion без анимации."
+en = "Animate adding and removing list rows: a new one pushes its neighbors apart and fades in over {enter} ms, a removed one fades out and collapses in {exit} ms. Take it out of the markup when the animation ends and move focus to the next row. No animation on first load or under prefers-reduced-motion."
+
+[[confused]]
+name = "layout animation"
+ru = "Элементы те же, меняется только порядок. Здесь строк становится больше или меньше."
+en = "The items stay the same and only the order changes. Here the number of rows changes."
+
+[[confused]]
+name = "accordion"
+ru = "Тоже раскрывает высоту, но содержимое остаётся в списке, его только прячут."
+en = "Also opens a height, but its content stays in the list and is only hidden."
+
+[[confused]]
+name = "stagger"
+ru = "Несколько строк появляются по очереди. Здесь добавляется или уходит одна."
+en = "Several rows appear one after another. Here a single row comes or goes."
+
+[demo]
+html = '''
+<div class="todo">
+  <ul data-is="list">
+    <li><div><span data-is="row">[[Купить хлеб|Buy bread]]</span><button type="button" class="x" data-is="remove"><span class="hidden">[[Удалить|Remove]]</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>
+  </ul>
+  <button type="button" class="btn">[[Добавить|Add]]</button>
+  <p class="hidden" role="status"></p>
+</div>
+'''
+css = '''
+.todo { display: grid; align-content: start; gap: 8px; max-width: 320px; margin: 0 auto; padding: 12px; border-radius: 12px; background: #fff; color: var(--ink); }
+.todo > .btn { justify-self: end; }
+ul { height: 176px; border-radius: 8px; background: var(--surface); overflow: hidden; }
+li { overflow: hidden; }
+li div { display: flex; align-items: center; justify-content: space-between; height: 44px; padding-left: 12px; border-bottom: 2px solid #fff; font-weight: 600; }
+.x { display: grid; place-items: center; width: 44px; height: 42px; padding: 0; border: 0; background: none; }
+.x:focus-visible { outline-color: var(--visual); outline-offset: -3px; }
+.btn:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const list = demo.querySelector("ul");
+const add = demo.querySelector(".btn");
+const status = demo.querySelector("[role=status]");
+const sample = list.firstElementChild.cloneNode(true);
+const TASKS = [["Купить хлеб", "Buy bread"], ["Полить цветы", "Water plants"], ["Забрать посылку", "Pick up parcel"], ["Позвонить маме", "Call mom"], ["Вынести мусор", "Take out trash"]];
+const ROOM = 4;
+let count = 0;
+let set;
+const rows = () => [...list.children].filter((row) => !row.inert);
+const settle = () => {
+  rows().forEach((row, index) => {
+    const [text, cross] = row.querySelectorAll("div > *");
+    if (index) for (const part of [text, cross]) delete part.dataset.is;
+    else Object.assign(text.dataset, { is: "row" }), Object.assign(cross.dataset, { is: "remove" });
+  });
+  demo.dispatchEvent(new Event("transitionend"));
+};
+const make = () => {
+  const task = TASKS[count++ % TASKS.length];
+  const row = sample.cloneNode(true);
+  kit.say(row.querySelector("div > span"), ...task);
+  row.querySelector("button").addEventListener("click", () => {
+    if (row.inert) return;
+    const left = rows();
+    const next = left[left.indexOf(row) + 1] ?? left[left.indexOf(row) - 1];
+    remove(row);
+    (next?.querySelector("button") ?? add).focus({ preventScroll: true });
+    kit.say(status, "Удалено: " + task[0], "Removed: " + task[1]);
+  });
+  return [row, task];
+};
+const remove = (row) => {
+  // Высоту и прозрачность берём текущие: строка могла ещё не дорасти
+  const { height, opacity } = getComputedStyle(row);
+  for (const running of row.getAnimations()) running.cancel();
+  row.inert = true;
+  const gone = () => {
+    row.remove();
+    settle();
+  };
+  if (kit.calm.matches || !set.exit) return gone();
+  row.animate([{ height, opacity }, { height, opacity: 0, offset: 0.4, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }, { height: "0px", opacity: 0 }], { duration: set.exit }).onfinish = gone;
+};
+add.addEventListener("click", () => {
+  const [row, task] = make();
+  list.prepend(row);
+  if (rows().length > ROOM) remove(rows().at(-1));
+  settle();
+  kit.say(status, "Добавлено: " + task[0], "Added: " + task[1]);
+  if (kit.calm.matches || !set.enter) return;
+  const height = getComputedStyle(row).height;
+  row.animate([{ height: "0px", opacity: 0, easing: "cubic-bezier(0.2, 0, 0, 1)" }, { height, opacity: 0, offset: 0.5 }, { height, opacity: 1 }], { duration: set.enter }).onfinish = settle;
+});
+list.replaceChildren(...Array.from({ length: ROOM - 1 }, () => make()[0]));
+settle();
+return (knobs) => { set = knobs; };
+'''

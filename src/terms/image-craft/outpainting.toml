@@ -1,0 +1,169 @@
+term = "Outpainting"
+level = "base"
+kind = "standard"
+aliases = ["generative expand", "uncrop", "image extension"]
+sources = [
+  "https://openai.com/index/dall-e-introducing-outpainting/",
+  "https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/explore-beyond-the-canvas-with-generative-expand.html",
+]
+
+[what]
+ru = "Продолжение картинки за её краями в том же стиле. Так квадрат превращают в широкий баннер, ничего не отрезая."
+en = "Continuing a picture past its edges in the same style. It turns a square into a wide banner without cutting anything off."
+
+[search]
+ru = ["дорисовать края картинки", "расширить фото до баннера", "сделать из квадрата широкую картинку", "дополнить фон по бокам"]
+en = ["extend image background", "make a square photo wider", "fill in the sides of a picture"]
+
+[[parts]]
+name = "original"
+side = "above"
+ru = "Исходный кадр. Его не трогают."
+en = "The original frame. It is left alone."
+
+[[parts]]
+name = "seam"
+side = "above"
+ru = "Стык старого и нового."
+en = "The join between old and new."
+pro = { ru = "Проверьте на стыке линию горизонта, цвет неба и направление теней.", en = "At the join, check the horizon line, the sky color and the direction of shadows." }
+
+[[parts]]
+name = "invented area"
+side = "above"
+ru = "Дорисованное. Этого на снимке не было, модель придумала правдоподобное продолжение."
+en = "The added part. It was never in the shot; the model made up a plausible continuation."
+
+[[options]]
+name = "expand"
+ru = "Кадр шире, сюжет цел, по бокам новое."
+en = "A wider frame, the subject intact, new picture on the sides."
+
+[[options]]
+name = "crop"
+ru = "Кадр шире, но верх и низ отрезаны."
+en = "A wider frame, but the top and bottom are cut off."
+
+[[options]]
+name = "stretch"
+ru = "Кадр шире, но всё сплющено. Так не делают."
+en = "A wider frame, but everything is squashed. Avoid it."
+
+[[options]]
+name = "empty prompt"
+ru = "В Photoshop запрос можно оставить пустым: программа просто продолжит сцену."
+en = "In Photoshop the prompt can stay blank: it simply continues the scene."
+
+[[knobs]]
+id = "width"
+ru = "Ширина кадра"
+en = "Frame width"
+unit = "%"
+value = 170
+min = 110
+max = 178
+
+[tip]
+ru = "Нужен другой формат — дорисуйте края, а не растягивайте. Документальное фото так не меняйте: по бокам будет выдумка."
+en = "Need another format? Extend the edges, do not stretch. Leave documentary photos alone: the sides would be fiction."
+
+[[practice]]
+ru = "Решите, какой формат нужен и где в нём встанет главный предмет."
+en = "Decide which format you need and where the main subject will sit in it."
+
+[[practice]]
+ru = "Потяните рамку кадрирования наружу и оставьте запрос пустым."
+en = "Drag the crop frame outward and leave the prompt blank."
+
+[[practice]]
+ru = "Добавьте запрос, только если сбоку нужен конкретный предмет."
+en = "Add a prompt only if you want something specific on the side."
+
+[[practice]]
+ru = "Поищите повторы: одинаковые облака, камни, деревья выдают дорисовку."
+en = "Look for repeats: identical clouds, rocks or trees give the extension away."
+
+[prompt]
+ru = "Сделай широкий баннер из квадратного фото маяка. Не растягивай и не обрезай: дорисуй края до ширины {width}% от высоты, исходный кадр оставь в центре без изменений. На телефоне показывай исходный квадрат через picture, на широком экране — расширенный вариант."
+en = "Make a wide banner from the square lighthouse photo. Do not stretch or crop: extend the edges until the width is {width}% of the height, keep the original frame untouched in the center. On a phone show the original square with picture, on a wide screen show the extended version."
+
+[image]
+ru = "Продолжи эту картинку влево и вправо до формата 16:9. Тот же вечерний свет слева, та же линия горизонта, те же плоские слои синего и кораллового. Слева открытое море и маленький паром с огнями, справа скалы ниже и ниже к воде. Маяк в центре не меняй."
+en = "Continue this picture to the left and right to a 16:9 format. The same evening light from the left, the same horizon line, the same flat layers of blue and coral. On the left open sea and a small ferry with lights, on the right cliffs stepping down to the water. Keep the lighthouse in the center unchanged."
+
+[[confused]]
+name = "inpainting"
+ru = "Меняет место внутри кадра. Outpainting добавляет снаружи."
+en = "Changes a spot inside the frame. Outpainting adds outside it."
+
+[[confused]]
+name = "upscaling"
+ru = "Тот же кадр, только больше пикселей."
+en = "The same frame, only with more pixels."
+
+[[confused]]
+name = "image crop"
+ru = "Отрезает лишнее. Здесь, наоборот, добавляют."
+en = "Cuts away. Here you add instead."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="desk">
+  <div class="frame" data-mode="expand">
+    <svg viewBox="0 0 356 200" role="img" aria-label="Lighthouse at dusk">
+      <defs><linearGradient id="outpainting-sky" x2="0" y2="1"><stop stop-color="#1d3b5c"/><stop offset=".6" stop-color="#d9695a"/><stop offset="1" stop-color="#ffc27a"/></linearGradient></defs>
+      <rect width="356" height="200" fill="url(#outpainting-sky)"/>
+      <circle cx="122" cy="104" r="17" fill="#ffe9b8"/><path d="M0 62q30-9 62-2t58-3v5q-40 8-66 4T0 68zM206 44q40-8 74 0t76-4v6q-40 6-76 3t-74 1z" fill="#f2937c" opacity=".7"/>
+      <path d="M196 56L0 18v52zM200 56l156-30v46z" fill="#fff3c9" opacity=".32"/>
+      <rect y="122" width="356" height="78" fill="#24506e"/><path d="M96 126h52M102 132h40M108 139h28M114 147h16" stroke="#ffd79a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 122q22-12 44 0zM300 122q26-18 56-8v8z" fill="#3b4a66"/>
+      <g><path d="M14 126h50l-7 12H21z" fill="#f6f0e2"/><path d="M22 118h32v8H22zM28 111h18v7H28z" fill="#e4d8c0"/><path d="M36 101h7v10h-7z" fill="#c8402f"/><path d="M25 121h3M32 121h3M39 121h3M46 121h3" stroke="#d97a1a" stroke-width="3"/><path d="M4 141h70M12 146h50" stroke="#5b86a0" stroke-width="2" stroke-linecap="round"/></g>
+      <path d="M148 200q4-30 24-36l8-20h42l14 16 22 4 18 14 34 2 20 12 26 8z" fill="#1b2a3c"/><path d="M180 144h42l14 16-30-4-20 10z" fill="#4d6b58"/><path d="M258 164l18 14 34 2 20 12h-34l-20-8z" fill="#35505a"/>
+      <path d="M188 146l5-76h16l5 76z" fill="#fbf4e6"/><path d="M191.500 94h19l1.200 17h-21.400zM189.300 126h23.400l1.300 18h-26z" fill="#c8402f"/><path d="M203 70h6l5 76h-7z" fill="#1d3b5c" opacity=".18"/>
+      <path d="M187 66h28v5h-28z" fill="#1b2a3c"/><path d="M193 50h16v16h-16z" fill="#ffe27a"/><path d="M193 50h16M193 58h16M201 50v16" stroke="#1b2a3c" stroke-width="1.500"/><path d="M190 50q11-15 22 0z" fill="#c8402f"/><path d="M201 42v-7" stroke="#1b2a3c" stroke-width="2"/>
+      <path d="M224 146v-13l11-8 11 8v18z" fill="#f0dcc0"/><path d="M221 134l14-11 14 11" fill="none" stroke="#8f2f25" stroke-width="4"/><path d="M232 136h7v8h-7z" fill="#ffc95e"/>
+      <path d="M140 52q5-5 9 0q5-5 9 0M156 74q4-4 7 0q4-4 7 0M308 74q5-5 9 0q5-5 9 0" fill="none" stroke="#f9e3c4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M150 178q12-6 22 0t22 0M80 176h36M94 188h40M20 168h30M300 196h30" fill="none" stroke="#5b86a0" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <i class="was" data-is="original"></i><i class="join" data-is="seam"></i><i class="new" data-is="invented area"></i>
+  </div>
+</div>
+<div class="ways" role="group" aria-label="How to widen">
+  <button type="button" value="crop" aria-pressed="false">[[Обрезать|Crop]]</button>
+  <button type="button" value="stretch" aria-pressed="false">[[Растянуть|Stretch]]</button>
+  <button type="button" value="expand" aria-pressed="true">[[Дорисовать|Extend]]</button>
+</div>
+<p class="verdict" role="status"></p>
+'''
+css = '''
+.desk { display: grid; max-width: 480px; margin: 0 auto; justify-items: center; }
+.frame { position: relative; width: calc(var(--width) / 178 * 100%); aspect-ratio: var(--width) / 100; overflow: hidden; border-radius: 6px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame i { position: absolute; top: 0; bottom: 0; }
+.was { left: calc((100% - 100% * 100 / var(--width)) / 2); right: calc((100% - 100% * 100 / var(--width)) / 2); border: 2px dashed #fff; }
+.join { left: calc((100% - 100% * 100 / var(--width)) / 2 - 6px); width: 12px; }
+.new { right: 0; width: calc((100% - 100% * 100 / var(--width)) / 2); }
+[data-mode="crop"] i, [data-mode="stretch"] i { display: none; }
+.ways { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
+.ways button { flex: 0 1 140px; min-width: max-content; min-height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8rem; font-weight: 600; }
+.ways [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.verdict { min-height: 22px; margin: 6px 0 0; font-size: 0.875rem; font-weight: 600; text-align: center; }
+'''
+js = '''
+const frame = demo.querySelector(".frame"), svg = demo.querySelector("svg"), verdict = demo.querySelector(".verdict");
+const ways = [...demo.querySelectorAll(".ways button")];
+let width = 170, mode = "expand";
+function show() {
+  const tall = 20000 / width;
+  frame.dataset.mode = mode;
+  demo.style.setProperty("--width", width);
+  // Исходник — квадрат 200 × 200 в середине большой сцены
+  svg.setAttribute("viewBox", { expand: `${178 - width} 0 ${width * 2} 200`, stretch: "78 0 200 200", crop: `78 ${(200 - tall) * 0.6} 200 ${tall}` }[mode]);
+  svg.setAttribute("preserveAspectRatio", mode === "stretch" ? "none" : "xMidYMid slice");
+  for (const button of ways) button.ariaPressed = button.value === mode;
+  kit.say(verdict, ...{ expand: ["Маяк цел, моря стало больше", "Lighthouse intact, more sea"], stretch: ["Маяк сплющило", "The lighthouse got squashed"], crop: ["Верх и низ пропали", "Top and bottom are gone"] }[mode]);
+}
+for (const button of ways) button.addEventListener("click", () => { mode = button.value; show(); });
+return (knobs) => { width = Number(knobs.width); show(); };
+'''

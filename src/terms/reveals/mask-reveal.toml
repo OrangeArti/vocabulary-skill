@@ -1,0 +1,146 @@
+term = "Mask reveal"
+level = "advanced"
+kind = "heuristic"
+aliases = ["clip-path reveal", "wipe", "curtain reveal"]
+sources = [
+  "https://emilkowal.ski/ui/the-magic-of-clip-path",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/RECIPES.md",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Картинка стоит на месте, а край маски едет и открывает её, как шторка. Сама картинка не двигается и не сжимается."
+en = "The image stays put while the edge of a mask travels and uncovers it like a curtain. The image itself does not move or shrink."
+
+[search]
+ru = ["картинка открывается шторкой", "изображение постепенно открывается", "эффект занавеса", "проявление с одного края"]
+en = ["image opens like a curtain", "picture uncovered from one side", "wipe effect"]
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка целиком. Она с самого начала занимает своё место, просто закрыта."
+en = "The whole image. It takes up its space from the start, it is just covered."
+
+[[parts]]
+name = "mask edge"
+side = "above"
+ru = "Край маски. До него картинка видна, за ним скрыта."
+en = "The edge of the mask. The image shows up to it and is hidden beyond it."
+
+[[options]]
+name = "inset()"
+ru = "Прямоугольное окно. `inset(0 100% 0 0)` закрывает всё, `inset(0)` открывает."
+en = "A rectangular window. `inset(0 100% 0 0)` covers everything, `inset(0)` uncovers it."
+
+[[options]]
+name = "circle()"
+ru = "Круглое окно, которое растёт из точки."
+en = "A round window that grows from a point."
+
+[[options]]
+name = "600–1000 ms"
+ru = "Дольше обычной анимации: большая картинка открывается один раз, спешить некуда."
+en = "Longer than usual motion: a large image opens once, so there is no hurry."
+
+[[options]]
+name = "height"
+ru = "Старый способ через высоту. Сдвигает всё, что ниже, поэтому лучше `clip-path`."
+en = "The old way, through height. It pushes everything below, so `clip-path` is better."
+
+[[knobs]]
+id = "from"
+ru = "Откуда"
+en = "From"
+choices = ["left", "top"]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 800
+min = 100
+max = 1500
+step = 100
+good = [600, 1000]
+
+[tip]
+ru = "Открывайте через `clip-path` за 600–1000 ms, а не через высоту. Место под картинку уже занято, и страница не прыгает."
+en = "Uncover with `clip-path` over 600–1000 ms, not with height. The space is already taken, so the page does not jump."
+
+[[practice]]
+ru = "Поставьте картинку сразу в полный размер и закройте её: `clip-path: inset(0 100% 0 0)`."
+en = "Place the image at full size right away and cover it: `clip-path: inset(0 100% 0 0)`."
+
+[[practice]]
+ru = "Откройте до `inset(0)` за 600–1000 ms. Плавный старт и плавный конец, ease-in-out, подходят лучше всего."
+en = "Open to `inset(0)` over 600–1000 ms. A soft start and a soft end, ease-in-out, suit it best."
+
+[[practice]]
+ru = "Запускайте, когда видно хотя бы 100 px картинки, и только один раз."
+en = "Start when at least 100 px of the image is visible, and only once."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` покажите картинку сразу или через fade."
+en = "Under `prefers-reduced-motion` show the image at once or with a fade."
+
+[prompt]
+ru = "Покажи картинку через mask reveal: clip-path: inset() открывает её со стороны {from} за {duration} ms, ease-in-out, один раз, когда она попала на экран. Место под картинку занято заранее. При prefers-reduced-motion без движения."
+en = "Show the image with a mask reveal: clip-path: inset() uncovers it from the {from} in {duration} ms, ease-in-out, once, when it enters the screen. Reserve its space in advance. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "slide in"
+ru = "Сдвигается сам элемент. Здесь он неподвижен, а едет край маски."
+en = "The element itself moves. Here it stays still and the edge of the mask travels."
+
+[[confused]]
+name = "fade"
+ru = "Вся картинка проступает сразу, без движущегося края."
+en = "The whole image appears at once, with no moving edge."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="frame" data-is="image">
+    <svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#bfe3f5" d="M0 0h320v180H0z"/><circle cx="236" cy="52" r="24" fill="#ffd23f"/><path fill="#5d86b8" d="M0 120l70-66 58 54 46-40 78 62 68-40v90H0z"/><path fill="#2f6b57" d="M0 136c60-28 110-8 160 4s110 6 160-14v54H0z"/></svg>
+    <span class="edge" data-is="mask edge"></span>
+  </div>
+  <label class="open"><span>[[Откройте сами|Open it yourself]]</span><input type="range" min="0" max="100" value="60"></label>
+  <button type="button" class="btn">[[Открыть плавно|Play]]</button>
+</div>
+'''
+css = '''
+.frame { position: relative; width: min(100%, 320px); height: 128px; margin: 0 auto; overflow: hidden; border-radius: 10px; background: repeating-linear-gradient(135deg, #ffffff40 0 2px, #0000 2px 10px); box-shadow: inset 0 0 0 2px #ffffff80; }
+.scene { display: block; width: 100%; height: 100%; }
+.edge { position: absolute; background: var(--point); }
+.open { display: grid; width: min(100%, 320px); margin: 0 auto; font-weight: 600; }
+.open input { width: 100%; height: 28px; margin: 0; accent-color: var(--point); }
+.btn { justify-self: center; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+const edge = demo.querySelector(".edge");
+const range = demo.querySelector("input");
+let set;
+const clip = (open) => set.from === "left" ? "inset(0 " + (100 - open) + "% 0 0)" : "inset(0 0 " + (100 - open) + "% 0)";
+const place = (open) => "calc((100% - 4px) * " + open / 100 + ")";
+const stop = () => { for (const running of [...scene.getAnimations(), ...edge.getAnimations()]) running.cancel(); };
+const draw = () => {
+  stop();
+  const open = Number(range.value);
+  scene.style.clipPath = clip(open);
+  edge.style.cssText = set.from === "left" ? "top: 0; bottom: 0; width: 4px; left: " + place(open) : "left: 0; right: 0; height: 4px; top: " + place(open);
+};
+range.addEventListener("input", draw);
+demo.querySelector("button").addEventListener("click", () => {
+  range.value = 100;
+  draw();
+  if (kit.calm.matches) return scene.animate({ opacity: [0, 1] }, 200);
+  const timing = { duration: set.duration, easing: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  scene.animate({ clipPath: [clip(0), clip(100)] }, timing);
+  edge.animate({ [set.from]: [place(0), place(100)] }, timing);
+});
+return (knobs) => { set = knobs; draw(); };
+'''

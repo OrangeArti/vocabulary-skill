@@ -5,6 +5,7 @@ aliases = ["prefers-reduced-motion"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
   "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+  "https://web.dev/articles/prefers-reduced-motion",
 ]
 
 [what]
@@ -44,6 +45,10 @@ en = "First of all parallax, things flying across the screen, zooming and spinni
 name = "what to keep"
 ru = "Смену цвета и прозрачности. Они помогают заметить изменение и обычно не укачивают."
 en = "Changes of color and opacity. They help notice a change and rarely make people sick."
+
+[tip]
+ru = "Пишите движение внутри `@media (prefers-reduced-motion: no-preference)`: тогда спокойный вариант получается по умолчанию."
+en = "Put movement inside `@media (prefers-reduced-motion: no-preference)`, so the calm version is the default."
 
 [prompt]
 ru = "Учти prefers-reduced-motion: reduce. Убери параллакс, сдвиги, увеличение и вращение, вместо них оставь короткое появление через opacity. Ничего важного не показывай только анимацией."

@@ -5,6 +5,7 @@ aliases = ["client-side rendering"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/CSR",
   "https://web.dev/articles/rendering-on-the-web",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -54,6 +55,10 @@ value = 500
 min = 50
 max = 2000
 step = 50
+
+[tip]
+ru = "Skeleton делайте того же размера и формы, что и будущее содержимое. Показывайте не сразу, а через 150–300 ms, чтобы он не мигал."
+en = "Make the skeleton the same size and shape as the real content. Show it after 150–300 ms, not at once, so it doesn’t flicker."
 
 [prompt]
 ru = "Личный кабинет сделай с CSR: поисковикам он не нужен. Первую загрузку JS держи в пределах {js} KB, остальное грузи через code splitting. Пока грузится, показывай skeleton, а не белый экран."

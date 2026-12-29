@@ -40,6 +40,10 @@ name = "lazy routes"
 ru = "Код раздела загружается, когда в него зашли. Иначе первая загрузка слишком тяжёлая."
 en = "A section’s code loads when someone enters it. Otherwise the first load gets too heavy."
 
+[tip]
+ru = "Запоминайте прокрутку списка: по «Назад» человек ждёт то же место, а не начало страницы."
+en = "Remember the list’s scroll position: on Back people expect the same spot, not the top of the page."
+
 [prompt]
 ru = "Сделай SPA: шапка и плеер не перезагружаются при переходах, меняется только view. У каждого раздела свой адрес, работают «Назад» и обновление страницы, фокус после перехода встаёт на заголовок раздела."
 en = "Make it an SPA: the header and player do not reload when moving around, only the view changes. Each section has its own address, Back and page refresh work, and focus moves to the section heading after a change."

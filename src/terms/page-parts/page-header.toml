@@ -5,6 +5,7 @@ aliases = ["site header", "header", "top bar"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+  "https://www.nngroup.com/articles/sticky-headers/",
 ]
 
 [what]
@@ -65,6 +66,10 @@ id = "position"
 ru = "Position"
 en = "Position"
 choices = ["sticky", "static"]
+
+[tip]
+ru = "Если шапка прячется при прокрутке вниз, верните её сразу при движении вверх. Без нужды не анимируйте вовсе."
+en = "If the header hides on scroll down, bring it back as soon as people scroll up. Otherwise do not animate it at all."
 
 [prompt]
 ru = "Сделай page header высотой {height} px: слева логотип, дальше навигация, справа одна кнопка действия. Position: {position}. На узком экране спрячь навигацию под кнопку меню."

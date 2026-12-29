@@ -57,6 +57,10 @@ min = 0
 max = 100
 step = 5
 
+[tip]
+ru = "Выносите кавычки только у крупных цитат: там дыру слева видно. В обычном абзаце это почти незаметно."
+en = "Hang the quotes only on large pull quotes, where the dent on the left shows. In body text hardly anyone notices."
+
 [prompt]
 ru = "В цитатах вынеси открывающую кавычку за левый край на {hang}% её ширины отрицательным text-indent. Не добавляй к нему hanging-punctuation: в Safari сдвиг удвоится. Слева оставь место, чтобы кавычку не обрезало."
 en = "In quotes, hang the opening mark outside the left edge by {hang}% of its width with a negative text-indent. Do not add hanging-punctuation on top: Safari would shift the mark twice. Leave room on the left so it is not cut off."

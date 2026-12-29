@@ -71,6 +71,10 @@ min = 100
 max = 600
 step = 20
 
+[tip]
+ru = "Покажите на первом экране, что это и что сделать, а снизу оставьте выглядывать следующий блок."
+en = "On the first screen show what this is and what to do, and let the next block peek in from below."
+
 [prompt]
 ru = "На экране высотой {screen} px заголовок и главная кнопка должны быть above the fold, то есть видны без прокрутки. Картинку ограничь высотой {image} px. Пусть край следующего блока выглядывает снизу."
 en = "On a screen {screen} px high the headline and the main button must be above the fold, visible without scrolling. Keep the picture to {image} px high. Let the edge of the next section peek in at the bottom."

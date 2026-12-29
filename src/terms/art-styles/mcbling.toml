@@ -1,0 +1,218 @@
+term = "McBling"
+level = "advanced"
+kind = "historical"
+aliases = ["2000s bling", "bling era"]
+sources = [
+  "https://cari.institute/aesthetics/mcbling",
+  "https://trends.daisyui.com/trend/mcbling/",
+  "https://cari.institute/aesthetics/y2k-aesthetic",
+]
+
+[what]
+ru = "Показная роскошь 2000-х: ярко-розовый, стразы, хром, завитушки и телефон-раскладушка в камнях."
+en = "The show-off luxury of the 2000s: hot pink, rhinestones, chrome, curly flourishes and a flip phone covered in stones."
+
+[search]
+ru = ["стразы и розовый гламур", "гламур нулевых", "раскладушка со стразами", "блестящие буквы из камней", "гламур 2000-х со стразами", "макблинг"]
+en = ["rhinestones and hot pink", "2000s glam look", "bedazzled flip phone", "letters made of crystals", "Paris Hilton style"]
+
+[[parts]]
+name = "bling letters"
+side = "above"
+ru = "Короткое слово, выложенное стразами в хромовой рамке."
+en = "A short word filled with rhinestones inside a chrome edge."
+
+[[parts]]
+name = "rhinestones"
+side = "above"
+ru = "Гранёные камешки вплотную, каждый блестит по-своему."
+en = "Faceted stones set edge to edge, each one catching light its own way."
+pro = { ru = "Камни одного размера в ровных рядах, а яркость у всех разная. Одинаковые кружки выглядят узором в горошек.", en = "Stones of one size in neat rows, but each with its own brightness. Identical circles look like polka dots." }
+
+[[parts]]
+name = "flourish"
+side = "below"
+ru = "Векторная завитушка, как на татуировке или на спинке трона."
+en = "A vector curl, like a tattoo or the back of a throne."
+
+[[parts]]
+name = "status object"
+side = "below"
+ru = "Вещь, которой хвастаются: телефон, очки, сумка, машина."
+en = "The thing to show off: a phone, glasses, a bag, a car."
+
+[[options]]
+name = "hot pink"
+ru = "Главный цвет. К нему серебро или золото, иногда леопард."
+en = "The main color. Silver or gold goes with it, sometimes leopard print."
+
+[[options]]
+name = "gothic lettering"
+ru = "Готический шрифт или пышный рукописный, с потёртостью."
+en = "Blackletter or an ornate script, slightly worn."
+
+[[options]]
+name = "period"
+ru = "Начало и конец 2000-х. Название сложили из McDonald's и bling, блеска украшений."
+en = "The early to late 2000s. The name joins McDonald's and bling, the shine of jewelry."
+
+[[options]]
+name = "best for"
+ru = "Косметика, вечеринки, мода, шуточная реклама. Для скромного бренда слишком громко."
+en = "Cosmetics, parties, fashion, tongue-in-cheek ads. Too loud for a modest brand."
+
+[[knobs]]
+id = "stones"
+ru = "Стразы"
+en = "Rhinestones"
+unit = "%"
+value = 100
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "color"
+ru = "Цвет камней"
+en = "Stone color"
+choices = ["ice", "pink", "gold"]
+
+[tip]
+ru = "Усыпьте камнями одну вещь или одно слово, остальное оставьте гладким. Логотипы чужих люксовых марок замените своим узором."
+en = "Cover one thing or one word in stones and keep the rest smooth. Replace other people's luxury logos with your own pattern."
+
+[[practice]]
+ru = "Выберите предмет-гордость: телефон, флакон, ключи от машины."
+en = "Pick the thing to be proud of: a phone, a perfume bottle, car keys."
+
+[[practice]]
+ru = "Залейте фон ярко-розовым и добавьте одну крупную завитушку."
+en = "Fill the background with hot pink and add one large flourish."
+
+[[practice]]
+ru = "Выложите камнями предмет или слово до пяти букв и обведите хромом."
+en = "Cover the object or a word of up to five letters in stones and outline it in chrome."
+
+[[practice]]
+ru = "Поставьте три-пять бликов-звёздочек, не больше: блестит то, что редко."
+en = "Place three to five star glints and no more: shine works when it is rare."
+
+[[practice]]
+ru = "Цену и условия наберите простым белым шрифтом на тёмно-розовом."
+en = "Set the price and terms in plain white type on dark pink."
+
+[prompt]
+ru = "Сделай баннер распродажи в стиле McBling: ярко-розовый фон, завитушка в углу, слово VIP из страз ({color}, заполнение {stones}%) с хромовой обводкой, три блика-звёздочки. Стразы нарисуй на canvas, а само слово и цену оставь настоящим текстом с контрастом 4.5:1."
+en = "Make a McBling sale banner: hot pink background, a flourish in the corner, the word VIP in rhinestones ({color}, {stones}% filled) with a chrome outline, three star glints. Draw the stones on canvas, and keep the word and the price as real text with 4.5:1 contrast."
+
+[image]
+ru = "Рекламный снимок середины 2000-х: розовый телефон-раскладушка, усыпанный гранёными стразами, рядом слово «VIP» из камней в хромовой оправе, ярко-розовый фон с векторной завитушкой, жёсткая вспышка в лоб, резкие блики-звёздочки, глянцевая бумага журнала."
+en = "A mid-2000s ad shot: a pink flip phone covered in faceted rhinestones, beside it the word “VIP” in stones with a chrome setting, hot pink background with a vector flourish, hard on-camera flash, sharp star glints, glossy magazine paper."
+
+[[confused]]
+name = "Y2K"
+ru = "Раньше и холоднее: космос, хром, прозрачный пластик. McBling про роскошь, а не про будущее."
+en = "Earlier and colder: space, chrome, clear plastic. McBling is about luxury, not about the future."
+
+[[confused]]
+name = "maximalism"
+ru = "Любое нарочное изобилие. McBling — конкретные 2000-е, розовый и камни."
+en = "Any deliberate abundance. McBling is specifically the 2000s, pink and stones."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="ad">
+  <canvas width="600" height="380" role="img" aria-label="VIP"></canvas>
+  <i class="spot a" data-is="bling letters"></i><i class="spot b" data-is="rhinestones"></i><i class="spot c" data-is="flourish"></i><i class="spot d" data-is="status object"></i>
+  <p class="price"><b>[[Весь в стразах|All in crystals]]</b><span>[[2 900 рублей|29 dollars]]</span></p>
+</div>
+<button type="button" class="btn">[[Вспышка|Flash]]</button>
+'''
+css = '''
+.ad { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; border-radius: 4px; background: #b3005e; color: #fff; container-type: inline-size; }
+canvas { display: block; width: 100%; height: auto; }
+.spot { position: absolute; width: 8%; height: 8%; }
+.a { left: 26%; top: 14%; }
+.b { left: 73%; top: 12%; }
+.c { left: 4%; top: 78%; }
+.d { left: 85%; top: 82%; }
+.price { position: absolute; left: 14%; bottom: 5%; display: grid; margin: 0; padding: 4px 8px; background: #7d0042; font-size: 0.8125rem; line-height: 1.2; }
+.price b { font-size: clamp(0.875rem, 5cqi, 1.125rem); }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+'''
+js = '''
+const W = 600, H = 380, R = 7.4;
+const paint = demo.querySelector("canvas").getContext("2d");
+const layer = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d", { willReadFrequently: true }); };
+const TINTS = { ice: [225, 240, 255], pink: [255, 120, 190], gold: [255, 208, 96] };
+let set = { stones: 100, color: "ice" }, timer = 0;
+// one cut stone: eight facets, a flat top and a spark
+function stone(tint, seed) {
+  const c = layer(28, 28), shade = (v) => "rgb(" + tint.map((k) => Math.min(255, Math.round(k * v))).join(" ") + ")";
+  c.translate(14, 14);
+  for (let k = 0; k < 8; k++) {
+    c.fillStyle = shade(0.42 + 0.75 * Math.abs(Math.sin(k * 2.1 + seed * 1.7)));
+    c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 13, k * Math.PI / 4, (k + 1) * Math.PI / 4 + 0.03); c.fill();
+  }
+  c.fillStyle = shade(0.75 + 0.35 * Math.abs(Math.sin(seed * 3))); c.beginPath();
+  for (let k = 0; k < 8; k++) c.lineTo(7 * Math.cos((k + 0.5) * Math.PI / 4), 7 * Math.sin((k + 0.5) * Math.PI / 4));
+  c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.moveTo(-6, -2); c.lineTo(-1, -7); c.lineTo(1, -2); c.fill();
+  return c.canvas;
+}
+// fill any shape with rows of stones
+function pave(into, shape, share) {
+  const mask = layer(W, H); shape(mask);
+  const alpha = mask.getImageData(0, 0, W, H).data, inside = (x, y) => alpha[(Math.round(y) * W + Math.round(x)) * 4 + 3] > 120;
+  const stones = Array.from({ length: 7 }, (_, k) => stone(TINTS[set.color], k + 1));
+  let k = 0;
+  for (let row = 0, y = R; y < H - R; y += R * 1.75, row++) for (let x = R + (row % 2) * R; x < W - R; x += R * 2) {
+    k++;
+    if ((k * 61) % 100 >= share || ![[0, 0], [-0.7, 0], [0.7, 0], [0, -0.7], [0, 0.7]].every(([a, b]) => inside(x + a * R, y + b * R))) continue;
+    into.drawImage(stones[(k * 5 + row * 3) % 7], x - R, y - R, R * 2, R * 2);
+  }
+}
+const silver = (c, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); [[0, "#fff"], [0.3, "#aab4c4"], [0.48, "#4a5263"], [0.52, "#fff"], [0.75, "#c2cad8"], [1, "#6d7688"]].forEach(([k, v]) => g.addColorStop(k, v)); return g; };
+const word = (c) => { c.font = "italic 900 190px Georgia, 'Times New Roman', serif"; c.lineJoin = "round"; c.textBaseline = "alphabetic"; };
+const place = (c) => { c.translate(476, 196); c.rotate(0.16); };
+const lid = (c) => { c.beginPath(); c.roundRect(-62, -160, 124, 150, [34, 34, 12, 12]); };
+function star(x, y, size) {
+  paint.save(); paint.translate(x, y); paint.shadowColor = "#fff"; paint.shadowBlur = 14; paint.fillStyle = "#fff"; paint.beginPath();
+  for (let k = 0; k < 8; k++) { const r = k % 2 ? size * 0.09 : k % 4 ? size * 0.6 : size; paint.lineTo(r * Math.sin(k * Math.PI / 4), -r * Math.cos(k * Math.PI / 4)); }
+  paint.fill(); paint.restore();
+}
+function draw(flash) {
+  const back = paint.createRadialGradient(290, 150, 20, 300, 190, 420);
+  back.addColorStop(0, "#ff5cae"); back.addColorStop(0.45, "#ee1c86"); back.addColorStop(1, "#a30055");
+  paint.fillStyle = back; paint.fillRect(0, 0, W, H);
+  // flourish: spirals growing from one stem
+  paint.strokeStyle = "#ffa9d5"; paint.lineCap = "round";
+  const swirl = (x, y, size, turn, flip) => { for (let k = 0; k < 60; k++) { const at = (q) => { const a = turn + flip * q * 0.13, r = size * (1 - q / 64); return [x + r * Math.cos(a), y + r * Math.sin(a)]; }; paint.lineWidth = 1 + 7 * Math.sin(Math.PI * (k + 4) / 66); paint.beginPath(); paint.moveTo(...at(k)); paint.lineTo(...at(k + 1)); paint.stroke(); } };
+  swirl(62, 306, 58, 1.5, 1); swirl(132, 356, 40, -2.6, -1); swirl(24, 214, 34, 1.4, 1); swirl(210, 330, 34, 2.6, 1); swirl(560, 40, 48, 2.2, -1); swirl(330, 40, 26, 0.4, -1);
+  // the word: chrome edge, dark bed, stones
+  paint.save(); word(paint); paint.shadowColor = "#5c0030"; paint.shadowBlur = 14; paint.shadowOffsetY = 6;
+  paint.strokeStyle = silver(paint, 0, 70, 0, 230); paint.lineWidth = 17; paint.strokeText("VIP", 22, 220);
+  paint.shadowColor = "#0000"; paint.fillStyle = "#a30057"; paint.strokeStyle = "#6b0038"; paint.lineWidth = 3; paint.strokeText("VIP", 22, 220); paint.fillText("VIP", 22, 220); paint.restore();
+  pave(paint, (c) => { word(c); c.fillText("VIP", 22, 220); }, set.stones);
+  // open flip phone
+  paint.save(); place(paint); paint.shadowColor = "#5c0030"; paint.shadowBlur = 20; paint.shadowOffsetY = 10;
+  paint.fillStyle = silver(paint, -70, -170, 70, 170); paint.beginPath(); paint.roundRect(-69, -167, 138, 164, [40, 40, 16, 16]); paint.roundRect(-69, 5, 138, 168, [16, 16, 40, 40]); paint.fill(); paint.shadowColor = "#0000";
+  const shell = paint.createLinearGradient(-62, 0, 62, 0); shell.addColorStop(0, "#ffb3d9"); shell.addColorStop(0.35, "#ff4fa5"); shell.addColorStop(1, "#d10a74");
+  paint.fillStyle = shell; lid(paint); paint.fill(); paint.beginPath(); paint.roundRect(-62, 12, 124, 154, [12, 12, 34, 34]); paint.fill();
+  paint.fillStyle = silver(paint, 0, -10, 0, 14); paint.beginPath(); paint.roundRect(-56, -9, 112, 20, 9); paint.fill();
+  paint.fillStyle = "#ffe3f1"; paint.strokeStyle = "#a80a5e"; paint.lineWidth = 1.5;
+  for (let k = 0; k < 12; k++) { paint.beginPath(); paint.roundRect(-52 + (k % 3) * 36, 62 + Math.floor(k / 3) * 22, 32, 16, 8); paint.fill(); paint.stroke(); }
+  paint.beginPath(); paint.arc(0, 38, 17, 0, 7); paint.fill(); paint.stroke(); paint.fillStyle = "#ff4fa5"; paint.beginPath(); paint.arc(0, 38, 7, 0, 7); paint.fill(); paint.restore();
+  pave(paint, (c) => { place(c); c.fillStyle = "#000"; lid(c); c.fill(); c.globalCompositeOperation = "destination-out"; c.beginPath(); c.roundRect(-38, -126, 76, 84, 9); c.fill(); }, set.stones);
+  paint.save(); place(paint); paint.fillStyle = silver(paint, -36, -124, 36, -44); paint.beginPath(); paint.roundRect(-36, -124, 72, 80, 8); paint.fill();
+  paint.fillStyle = "#3a0a2a"; paint.beginPath(); paint.roundRect(-31, -119, 62, 70, 4); paint.fill(); paint.fillStyle = "#ff8cc8"; paint.font = "700 20px Georgia, serif"; paint.textAlign = "center"; paint.fillText("20:06", 0, -98);
+  paint.beginPath(); paint.moveTo(0, -57); paint.bezierCurveTo(-30, -75, -11, -92, 0, -78); paint.bezierCurveTo(11, -92, 30, -75, 0, -57); paint.fill(); paint.restore();
+  if (set.stones > 30) { star(196, 92, 30); star(52, 104, 20); star(534, 56, 26); }
+  if (flash) { star(300, 210, 60); star(440, 60, 70); star(118, 170, 48); star(560, 190, 40); star(250, 90, 34); }
+}
+demo.querySelector("button").addEventListener("click", () => {
+  clearTimeout(timer); draw(true);
+  timer = setTimeout(() => draw(false), 1200);
+});
+return (knobs) => { set = knobs; clearTimeout(timer); draw(false); };
+'''

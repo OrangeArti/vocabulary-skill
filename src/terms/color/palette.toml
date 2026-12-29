@@ -5,6 +5,7 @@ aliases = ["color palette", "color scheme"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely",
   "https://atlassian.design/foundations/color",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -54,6 +55,10 @@ en = "A color in HEX: two characters (0–9, a–f) each for red, green and blue
 name = "CSS variable"
 ru = "Имя для цвета: `--color-primary`. Меняете в одном месте, и он меняется везде."
 en = "A name for a color: `--color-primary`. Change it in one place and it changes everywhere."
+
+[tip]
+ru = "На цветном фоне подмешивайте в рамки, тени и вторичный текст тот же оттенок, а не чистый серый."
+en = "On a colored background, tint borders, shadows and secondary text with the same hue instead of using pure gray."
 
 [prompt]
 ru = "Собери палитру: background, text, primary, accent и нейтральные серые. Задай её CSS-переменными по ролям и нигде не пиши цвета напрямую. Контраст текста с фоном не ниже 4.5:1."

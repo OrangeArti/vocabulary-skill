@@ -1,0 +1,242 @@
+term = "Acid graphics"
+level = "advanced"
+kind = "trend"
+aliases = ["Acidgrafix", "acid design"]
+sources = [
+  "https://cari.institute/aesthetics/acidgrafix",
+  "https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/",
+  "https://trends.daisyui.com/trend/acid-graphics/",
+]
+
+[what]
+ru = "Стиль клубных афиш: колючий хром, кислотный цвет на чёрном, странные фактуры и почти ни одного пустого места."
+en = "The club poster style: spiky chrome, an acid color on black, odd textures and almost no empty space."
+
+[search]
+ru = ["афиша техно вечеринки", "колючий хромовый знак", "кислотно-зелёный на чёрном", "рейв постер", "кислотная графика"]
+en = ["techno party poster", "spiky chrome symbol", "acid green on black", "rave flyer look"]
+
+[[parts]]
+name = "chrome emblem"
+side = "above"
+ru = "Главная форма: острый симметричный знак из металла."
+en = "The main shape: a sharp symmetrical sign made of metal."
+pro = { ru = "Она одна и занимает больше половины афиши. Две равные формы спорят, и глазу не за что зацепиться.", en = "There is one, and it takes more than half of the poster. Two equal shapes compete and the eye has nowhere to land." }
+
+[[parts]]
+name = "acid stain"
+side = "above"
+ru = "Жидкое пятно одного ядовитого цвета."
+en = "A liquid stain in one toxic color."
+
+[[parts]]
+name = "warped grid"
+side = "below"
+ru = "Сетка из 3D-программы, которую смяли и растянули."
+en = "A grid from a 3D program, crumpled and stretched."
+
+[[parts]]
+name = "facts"
+side = "below"
+ru = "Когда, где и почём. Простым шрифтом на ровном фоне."
+en = "When, where and how much. Plain type on a flat ground."
+
+[[options]]
+name = "chrome type"
+ru = "Название из острых металлических букв. Читается с трудом, поэтому рядом повторяют его просто."
+en = "The name in sharp metal letters. Hard to read, so it is repeated plainly nearby."
+
+[[options]]
+name = "one toxic color"
+ru = "Салатовый, жёлтый или оранжевый на чёрном или сером. Один, а не радуга."
+en = "Lime, yellow or orange on black or gray. One of them, not a rainbow."
+
+[[options]]
+name = "tiny captions"
+ru = "Мелкие технические подписи по краям. Украшение, но слова всё равно осмысленные."
+en = "Tiny technical captions along the edges. Decoration, but the words still mean something."
+
+[[options]]
+name = "best for"
+ru = "Техно, рейвы, моды и мерч, обложки. Для банка, клиники и инструкции не подойдёт."
+en = "Techno, raves, fashion and merch, covers. Wrong for a bank, a clinic or a manual."
+
+[[knobs]]
+id = "layers"
+ru = "Слоёв"
+en = "Layers"
+value = 4
+min = 1
+max = 6
+
+[[knobs]]
+id = "warp"
+ru = "Искажение сетки"
+en = "Grid warp"
+unit = "%"
+value = 70
+min = 0
+max = 100
+
+[tip]
+ru = "Пусть одна форма будет вдвое крупнее остальных, а дата и место стоят простым шрифтом. Смайлы и лишние штрихкоды уберите."
+en = "Make one shape twice as large as the rest and set the date and place in plain type. Drop the smileys and random barcodes."
+
+[[practice]]
+ru = "Нарисуйте свой знак под событие: растение, насекомое, инструмент, превращённый в шипы."
+en = "Draw your own emblem for the event: a plant, an insect or a tool turned into spikes."
+
+[[practice]]
+ru = "Поставьте его в центр на чёрном и сделайте хромовым."
+en = "Put it in the center on black and turn it into chrome."
+
+[[practice]]
+ru = "Добавьте одно пятно ядовитого цвета и мятую сетку позади знака."
+en = "Add one stain of a toxic color and a crumpled grid behind the emblem."
+
+[[practice]]
+ru = "Заполните края мелкими подписями по делу: состав, координаты, условия входа."
+en = "Fill the edges with small captions that mean something: line-up, coordinates, entry rules."
+
+[[practice]]
+ru = "Наберите дату, место и цену отдельным спокойным блоком и проверьте, видны ли они за секунду."
+en = "Set the date, place and price in a separate calm block and check they can be found in a second."
+
+[prompt]
+ru = "Сделай страницу вечеринки в стиле acid graphics: чёрный фон, один салатовый цвет, крупный хромовый знак по центру, за ним проволочная сетка с искажением {warp}%. Всего слоёв: {layers}. Дату, место и кнопку покупки билета вынеси в отдельный блок с простым шрифтом и контрастом 4.5:1."
+en = "Make a party page in the acid graphics style: black background, a single lime color, a large chrome emblem in the center, a wire grid behind it warped by {warp}%. Layers in total: {layers}. Put the date, place and ticket button in a separate block with plain type and 4.5:1 contrast."
+
+[image]
+ru = "Афиша техно-вечеринки: один колючий симметричный хромовый знак, похожий на проросшее семя, почти во весь кадр, чёрный фон, салатовое жидкое пятно за ним, смятая проволочная сетка, мелкие технические подписи по краям, зерно плёнки, жёсткий контраст, снизу чистая чёрная полоса под текст."
+en = "Techno event poster: a single spiky symmetrical chrome emblem like a sprouting seed filling most of the frame, black background, a lime liquid stain behind it, a crumpled wire grid, tiny technical captions along the edges, film grain, harsh contrast, a clean black strip at the bottom for text."
+
+[[confused]]
+name = "psychedelic poster"
+ru = "Афиши 1960-х: тёплые, рисованные, буквы текут волнами. Здесь холодный металл и компьютер."
+en = "Posters of the 1960s: warm, drawn by hand, lettering that flows. Here it is cold metal and a computer."
+
+[[confused]]
+name = "chrome type"
+ru = "Только приём с металлом. Acid graphics складывает его с пятнами, сеткой и мелким текстом."
+en = "Only the metal effect. Acid graphics piles it up with stains, grids and tiny text."
+
+[[confused]]
+name = "maximalism"
+ru = "Много всего, но нарядно и радостно. Здесь нарочно неуютно."
+en = "Also a lot of everything, but festive. Here it is uncomfortable on purpose."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="flyer">
+  <canvas width="480" height="300" role="img" aria-label="Acid graphics"></canvas>
+  <i class="spot a" data-is="chrome emblem"></i><i class="spot b" data-is="acid stain"></i><i class="spot c" data-is="warped grid"></i>
+  <p class="info"><b>[[Ночь в теплице|Greenhouse night]]</b><span>[[21 мая|21 May]]</span><span>23:00</span></p>
+  <i class="spot d" data-is="facts"></i>
+</div>
+<button type="button" class="btn" aria-pressed="true">[[Факты отдельно|Facts apart]]</button>
+'''
+css = '''
+.flyer { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; background: #000; color: #fff; container-type: inline-size; }
+canvas { display: block; width: 100%; height: auto; }
+.spot { position: absolute; width: 8%; height: 8%; }
+.a { left: 46%; top: 16%; }
+.b { left: 72%; top: 20%; }
+.c { left: 5%; top: 68%; }
+.d { right: 5%; bottom: 0; }
+.info { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0 9px; margin: 0; padding: 7px 10px 8px 13%; border-top: 2px solid #c6ff00; font-size: 0.875rem; line-height: 1.35; }
+.info b { font-size: 0.9375rem; }
+.mess .info > * { background: #000; font-family: "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; }
+.mess .info b { translate: 0 -72px; rotate: -34deg; scale: 0.8 1.7; }
+.mess .info span { translate: -20px -128px; rotate: 62deg; scale: 1 0.75; }
+.mess .info span:last-child { translate: -34px -26px; rotate: 172deg; }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+.btn[aria-pressed="false"] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const W = 480, H = 300, X = 240, Y = 146, R = 15;
+const paint = demo.querySelector("canvas").getContext("2d"), button = demo.querySelector("button"), flyer = demo.querySelector(".flyer");
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const thorn = (ax, ay, bx, by, from, to) => (x, y) => {
+  const px = x - ax, py = y - ay, qx = bx - ax, qy = by - ay, t = clamp((px * qx + py * qy) / (qx * qx + qy * qy));
+  return Math.hypot(px - qx * t, py - qy * t) - from + (from - to) * t;
+};
+// half of the emblem, mirrored: a seed with leaves, roots and thorns
+const thorns = [
+  thorn(0, -34, 0, -132, 15, 0), thorn(0, 30, 0, 142, 17, 0), thorn(16, -10, 70, -52, 13, 10), thorn(70, -52, 104, -122, 10, 0),
+  thorn(70, -52, 150, -58, 9, 5), thorn(150, -58, 204, -96, 5, 0), thorn(18, 14, 82, 28, 14, 9), thorn(82, 28, 190, -4, 9, 0),
+  thorn(82, 28, 116, 104, 9, 0), thorn(14, 40, 50, 128, 10, 0), thorn(36, -26, 46, -92, 7, 0), thorn(110, 20, 158, 62, 5, 0),
+];
+const field = new Float32Array(W * H), metal = document.createElement("canvas");
+metal.width = W; metal.height = H;
+for (let i = 0; i < field.length; i++) {
+  const x = Math.abs(i % W - X), y = Math.floor(i / W) - Y;
+  let near = Math.abs(Math.hypot(x, y) - 27) - 13;
+  for (const shape of thorns) {
+    const d = shape(x, y), blend = Math.max(16 - Math.abs(near - d), 0) / 16;
+    near = Math.min(near, d) - blend * blend * 4;
+  }
+  field[i] = near;
+}
+const brush = metal.getContext("2d"), image = brush.createImageData(W, H);
+for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+  const i = y * W + x, f = field[i], o = i * 4;
+  image.data[o + 3] = 255 * clamp(0.5 - f);
+  if (f > 1) continue;
+  const slope = 1 - clamp(-f / R), nx = (field[i + 1] - field[i - 1]) / 2 * slope, ny = (field[i + W] - field[i - W]) / 2 * slope;
+  const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), up = -2 * nz * ny + 0.4 * nx + 0.14 * Math.sin(x * 0.05 + y * 0.07);
+  const lamp = (v, low, high) => clamp((v - low) * 14 + 0.5) - clamp((v - high) * 14 + 0.5);
+  const glow = 0.07 + lamp(up, 0.12, 0.62) + 0.7 * lamp(up, -0.8, -0.5) + 0.35 * lamp(up, -0.2, -0.08), rim = (1 - nz) ** 2 * 0.55;
+  image.data[o] = glow * 245 + rim * 150; image.data[o + 1] = glow * 250 + rim * 230; image.data[o + 2] = glow * 255;
+}
+brush.putImageData(image, 0, 0);
+const bend = (x, y, warp) => [x + warp * (26 * Math.sin(y * 0.031 + 1) + 13 * Math.sin(x * 0.045)), y + warp * (34 * Math.sin(x * 0.021 + 0.6) + 16 * Math.cos(y * 0.05 + x * 0.013))];
+function grid(warp, color) {
+  paint.strokeStyle = color; paint.lineWidth = 1;
+  for (let k = -80; k <= 560; k += 20) for (const flat of [true, false]) {
+    paint.beginPath();
+    for (let t = -80; t <= 560; t += 8) paint.lineTo(...(flat ? bend(t, k, warp) : bend(k, t, warp)));
+    paint.stroke();
+  }
+}
+function stain() {
+  paint.fillStyle = "#c6ff00"; paint.beginPath();
+  for (let k = 0; k <= 180; k++) {
+    const a = k * Math.PI / 90, r = 112 + 24 * Math.sin(a * 3 + 0.7) + 15 * Math.sin(a * 5 + 2) + 8 * Math.sin(a * 9);
+    paint.lineTo(X + r * 1.38 * Math.cos(a), Y + r * 0.95 * Math.sin(a));
+  }
+  paint.fill();
+  for (const [x, y, r] of [[66, 58, 13], [92, 36, 5], [430, 244, 15], [402, 268, 6], [444, 92, 8]]) { paint.beginPath(); paint.arc(x, y, r, 0, 7); paint.fill(); }
+}
+function captions() {
+  paint.fillStyle = "#fff"; paint.font = "12px ui-monospace, Menlo, Consolas, monospace";
+  paint.fillText("55.7N 37.6E", 8, 16); paint.fillText("GREENHOUSE 4", 386, 16); paint.fillText("HUMIDITY 80%", 8, 292); paint.fillText("LIGHT: 0 LUX", 384, 292);
+  for (const [x, turn, text] of [[14, -1, "SEED / ROOT / LEAF / NOISE"], [466, 1, "NO PHOTO  NO FLASH  NO HURRY"]]) { paint.save(); paint.translate(x, turn < 0 ? 232 : 66); paint.rotate(turn * Math.PI / 2); paint.fillText(text, 0, 0); paint.restore(); }
+  paint.strokeStyle = "#fff";
+  for (const [x, y] of [[36, 150], [444, 150], [240, 8], [240, 292]]) { paint.beginPath(); paint.moveTo(x - 6, y); paint.lineTo(x + 6, y); paint.moveTo(x, y - 6); paint.lineTo(x, y + 6); paint.stroke(); }
+}
+function scraps() {
+  for (const [x, y, size] of [[70, 232, 0.32], [414, 52, 0.28], [404, 210, 0.36], [84, 88, 0.3]]) paint.drawImage(metal, x - W * size / 2, y - H * size / 2, W * size, H * size);
+}
+function noise() {
+  paint.globalCompositeOperation = "difference"; paint.fillStyle = "#c6ff00";
+  for (let y = 6; y < H; y += 9) for (let x = 6; x < W; x += 9) { paint.beginPath(); paint.arc(x, y, 3.4 * clamp(Math.abs(x - X) / 200 - 0.15), 0, 7); paint.fill(); }
+  paint.globalCompositeOperation = "source-over";
+}
+button.addEventListener("click", () => {
+  const apart = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", apart);
+  flyer.classList.toggle("mess", !apart);
+});
+return (knobs) => {
+  const warp = knobs.warp / 100, n = knobs.layers;
+  paint.fillStyle = "#000"; paint.fillRect(0, 0, W, H);
+  if (n > 2) stain();
+  if (n > 1) grid(warp, n > 2 ? "#7f9a8a" : "#9fb5a8");
+  if (n > 5) noise();
+  if (n > 4) scraps();
+  paint.drawImage(metal, 0, 0);
+  if (n > 3) captions();
+};
+'''

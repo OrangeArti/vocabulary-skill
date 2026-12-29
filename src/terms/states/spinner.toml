@@ -5,6 +5,8 @@ aliases = ["loader", "loading indicator"]
 sources = [
   "https://getbootstrap.com/docs/5.3/components/spinners/",
   "https://www.nngroup.com/articles/progress-indicators/",
+  "https://emilkowal.ski/ui/great-animations",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -26,6 +28,7 @@ name = "label"
 side = "above"
 ru = "Чего ждём. Нужна, если ожидание заметное."
 en = "What we are waiting for. Needed when the wait is noticeable."
+pro = { ru = "В кнопке оставляйте прежнюю подпись рядом со spinner, чтобы было видно, что именно выполняется.", en = "Inside a button keep the original label next to the spinner, so it is clear what is running." }
 
 [[parts]]
 name = "track"
@@ -49,7 +52,7 @@ ru = "Nielsen Norman Group советует не показывать spinner, �
 en = "Nielsen Norman Group advises against a spinner when loading takes less than a second."
 
 [[options]]
-name = "2–10 seconds"
+name = "2–9 seconds"
 ru = "Время, для которого spinner подходит. Дольше лучше progress bar."
 en = "The wait a spinner is good for. For longer ones use a progress bar."
 
@@ -85,6 +88,10 @@ unit = "px"
 value = 6
 min = 2
 max = 12
+
+[tip]
+ru = "Чуть ускорьте вращение: при той же загрузке ожидание кажется короче."
+en = "Spin it a little faster: with the same load time the wait feels shorter."
 
 [prompt]
 ru = "Пока грузятся заказы, показывай spinner {size} px, толщина {width} px, оборот {time} ms, под ним label «Загружаем заказы». Появляется, только если ждать дольше секунды. При prefers-reduced-motion не вращается."

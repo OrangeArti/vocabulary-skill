@@ -6,6 +6,7 @@ sources = [
   "https://www.radix-ui.com/primitives/docs/components/toast",
   "https://developer.android.com/develop/ui/compose/components/snackbar",
   "https://www.w3.org/WAI/WCAG22/Understanding/status-messages",
+  "https://emilkowal.ski/ui/building-a-toast-component",
 ]
 
 [what]
@@ -79,6 +80,10 @@ id = "position"
 ru = "Место"
 en = "Position"
 choices = ["bottom", "top"]
+
+[tip]
+ru = "Уводите toast туда же, откуда он появился, и двигайте через `transition`: новые сообщения тогда плавно сдвинут старые, а не дёрнут их."
+en = "Send a toast out the way it came in and move it with `transition`: new messages then shift old ones smoothly instead of making them jump."
 
 [prompt]
 ru = "После удаления показывай toast: «Письмо удалено» и действие «Вернуть». Position: {position}, duration {duration} s, при наведении и фокусе время останавливается. Добавь role=\"status\". Ошибки, на которые нужно ответить, в toast не показывай."

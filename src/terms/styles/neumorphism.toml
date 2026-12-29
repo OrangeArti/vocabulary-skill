@@ -13,7 +13,7 @@ ru = "Стиль, где кнопки будто выдавлены из фон�
 en = "A style where buttons look pushed out of the background: same color, with the shape drawn by two soft shadows."
 
 [search]
-ru = ["кнопки выдавлены из фона", "мягкие тени с двух сторон", "выпуклые кнопки одного цвета с фоном"]
+ru = ["кнопки выдавлены из фона", "мягкие тени с двух сторон", "выпуклые кнопки одного цвета с фоном", "неоморфизм", "нейморфизм"]
 en = ["buttons pushed out of the background", "soft shadows on both sides"]
 
 [[parts]]
@@ -74,9 +74,29 @@ value = 14
 min = 0
 max = 30
 
+[tip]
+ru = "Нажатое и выбранное показывайте не только тенью: добавьте значок или акцентный цвет с контрастом 3:1."
+en = "Don’t show pressed or selected by shadow alone: add an icon or an accent color with 3:1 contrast."
+
+[[practice]]
+ru = "Оставьте стиль нескольким крупным кнопкам, а не всему экрану."
+en = "Keep the style to a few large buttons, not the whole screen."
+
+[[practice]]
+ru = "Отметьте включённое цветом или значком, не только тенью."
+en = "Mark the on state with color or an icon, not just a shadow."
+
+[[practice]]
+ru = "Проверьте на дешёвом экране при ярком свете: мягкие тени пропадают первыми."
+en = "Check on a cheap display in bright light: soft shadows vanish first."
+
 [prompt]
 ru = "Сделай кнопки плеера в стиле neumorphism: фон и кнопки одного цвета, две тени со сдвигом {distance} px и blur {blur} px, светлая сверху слева, тёмная снизу справа. Нажатая кнопка — inset. Иконки сделай тёмными и добавь видимый фокус."
 en = "Make the player buttons neumorphic: background and buttons in one color, two shadows offset by {distance} px with {blur} px blur, light at the top left and dark at the bottom right. A pressed button is inset. Keep the icons dark and add a visible focus."
+
+[image]
+ru = "Панель термостата, выдавленная из одного листа матового светло-серого материала: круглая ручка и три кнопки того же цвета, форму создают только две мягкие тени, светлая сверху слева и тёмная снизу справа. Вид строго спереди."
+en = "A thermostat panel pressed out of one sheet of matte light gray material: a round dial and three buttons of the same color, their shape made only by two soft shadows, light at the upper left and dark at the lower right. Straight frontal view."
 
 [[confused]]
 name = "skeuomorphism"
@@ -118,6 +138,7 @@ svg { display: block; width: 28px; margin: auto; fill: #2b3650; }
 .glow { position: absolute; left: -8px; top: -8px; width: 44px; height: 8px; pointer-events: none; }
 .glow.dark { left: auto; top: auto; right: -8px; bottom: -8px; }
 .text { font-weight: 600; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const buttons = [...demo.querySelectorAll("button")];

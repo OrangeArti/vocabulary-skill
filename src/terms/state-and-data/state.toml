@@ -2,7 +2,10 @@ term = "State"
 level = "base"
 kind = "standard"
 aliases = ["component state"]
-sources = ["https://react.dev/learn/state-a-components-memory"]
+sources = [
+  "https://react.dev/learn/state-a-components-memory",
+  "https://react.dev/learn/queueing-a-series-of-state-updates",
+]
 
 [what]
 ru = "Данные, которые интерфейс помнит прямо сейчас: сколько товаров, открыто ли меню. Меняется state — обновляется экран."
@@ -53,6 +56,10 @@ en = "State for loading data. Often `loading`, `error`, `empty`, `success`."
 name = "persisted state"
 ru = "Записан в браузер и переживает перезагрузку страницы. Обычный state после неё начинается заново."
 en = "Saved in the browser, so it survives a page reload. Plain state starts over."
+
+[tip]
+ru = "Если новое значение зависит от прежнего, передавайте функцию: `setCount(c => c + 1)`. Тогда несколько нажатий подряд не потеряются."
+en = "When the next value depends on the previous one, pass a function: `setCount(c => c + 1)`. Then quick repeated updates are not lost."
 
 [prompt]
 ru = "Храни количество товара в state компонента: начальное значение 1, от 0 до 8. Кнопки меняют только state, а число и сумма на экране берутся из него."

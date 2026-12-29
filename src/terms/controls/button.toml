@@ -5,6 +5,10 @@ aliases = ["push button"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
   "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://github.com/emilkowalski/skills",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -89,6 +93,26 @@ unit = "px"
 value = 8
 min = 0
 max = 32
+
+[tip]
+ru = "Дайте отклик на нажатие: `scale(0.97)` на `:active` за 100–160 ms. Кнопка сразу ощущается живой."
+en = "Answer the press: `scale(0.97)` on `:active` over 100–160 ms. The button instantly feels responsive."
+
+[[practice]]
+ru = "Добавьте нажатие: `transform: scale(0.97)` на `:active`."
+en = "Add a press state: `transform: scale(0.97)` on `:active`."
+
+[[practice]]
+ru = "Оберните hover в `@media (hover: hover) and (pointer: fine)`, чтобы он не залипал после тапа."
+en = "Wrap hover in `@media (hover: hover) and (pointer: fine)` so it does not stick after a tap."
+
+[[practice]]
+ru = "Покажите на время отправки spinner и оставьте прежнюю подпись."
+en = "Show a spinner while sending and keep the original label."
+
+[[practice]]
+ru = "Отключайте кнопку только после начала отправки, чтобы второй клик не отправил данные повторно."
+en = "Disable the button only once sending starts, so a second click cannot send twice."
 
 [prompt]
 ru = "Сделай кнопку «Сохранить»: вариант {variant}, высота {height} px, border-radius {radius} px, иконка слева от текста. Добавь состояния hover, focus-visible, disabled и loading; пока идёт сохранение, повторное нажатие не срабатывает."

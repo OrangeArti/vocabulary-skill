@@ -5,6 +5,8 @@ aliases = ["focus ring", "focus outline"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline-offset",
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -68,6 +70,22 @@ unit = "px"
 value = 4
 min = -6
 max = 10
+
+[tip]
+ru = "Не убирайте фокус без замены. Обводка должна отличаться от фона с контрастом не ниже 3:1."
+en = "Never remove focus without a replacement. The ring needs at least 3:1 contrast against what surrounds it."
+
+[[practice]]
+ru = "Отложите мышь и пройдите страницу клавишей Tab."
+en = "Put the mouse aside and go through the page with Tab."
+
+[[practice]]
+ru = "Убедитесь, что на каждом шаге видно, где фокус."
+en = "Check that you can see the focus at every step."
+
+[[practice]]
+ru = "Проверьте, что шапка и баннеры не закрывают элемент в фокусе."
+en = "Make sure headers and banners never cover the focused element."
 
 [prompt]
 ru = "Сделай видимый фокус для кнопок, ссылок и полей: outline {width} px цветом акцента, outline-offset {offset} px, только для :focus-visible. Не используй border, чтобы соседи не сдвигались."

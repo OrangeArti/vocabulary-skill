@@ -2,7 +2,11 @@ term = "Alignment"
 level = "base"
 kind = "standard"
 aliases = ["align"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment/Overview"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment/Overview",
+  "https://vercel.com/design/guidelines",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+]
 
 [what]
 ru = "К какому краю или линии прижаты элементы: к началу, к центру или к концу, по горизонтали и по вертикали."
@@ -59,6 +63,10 @@ en = "Fill all the available height or width."
 name = "text-align"
 ru = "Выравнивает строки текста внутри блока: `start`, `center`, `end`."
 en = "Aligns lines of text inside a block: `start`, `center`, `end`."
+
+[tip]
+ru = "Если на глаз криво, а по цифрам ровно, верьте глазам: значок или кнопку часто сдвигают на 1 px."
+en = "When it measures centered but looks off, trust your eyes: icons and buttons are often nudged by 1 px."
 
 [prompt]
 ru = "Выровняй содержимое блока по центру по обеим осям: display: flex, justify-content: center, align-items: center. Задай блоку высоту, иначе по вертикали ничего не сдвинется."

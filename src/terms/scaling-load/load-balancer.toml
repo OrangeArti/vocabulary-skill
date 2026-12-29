@@ -2,7 +2,10 @@ term = "Load balancer"
 level = "base"
 kind = "standard"
 aliases = ["LB"]
-sources = ["https://nginx.org/en/docs/http/load_balancing.html"]
+sources = [
+  "https://nginx.org/en/docs/http/load_balancing.html",
+  "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+]
 
 [what]
 ru = "Принимает все запросы на один адрес и раздаёт их одинаковым серверам. Если один упал, работают остальные."
@@ -57,6 +60,10 @@ id = "method"
 ru = "Кому отдать запрос"
 en = "Who gets the request"
 choices = ["round robin", "least connections", "IP hash"]
+
+[tip]
+ru = "Перед обновлением выводите сервер из раздачи и дайте ему доделать начатые запросы (connection draining), а не выключайте сразу."
+en = "Before an update, take a server out of rotation and let it finish in-flight requests (connection draining) instead of killing it."
 
 [prompt]
 ru = "Поставь load balancer перед тремя копиями приложения. Алгоритм: {method}. Сервер, который не прошёл health check, исключай из раздачи. Сессии храни в общем хранилище, а не в памяти сервера."

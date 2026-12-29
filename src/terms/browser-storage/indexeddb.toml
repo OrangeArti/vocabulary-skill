@@ -51,6 +51,10 @@ name = "size"
 ru = "Зависит от браузера и диска. В Chrome — до 60% диска на один сайт."
 en = "Depends on the browser and the disk. In Chrome, up to 60% of the disk per site."
 
+[tip]
+ru = "Не ждите сеть или таймер внутри transaction: она закроется сама. Сначала получите данные, потом открывайте transaction и пишите."
+en = "Do not await the network or a timer inside a transaction: it closes by itself. Get the data first, then open the transaction and write."
+
 [prompt]
 ru = "Храни каталог в IndexedDB, чтобы он открывался без интернета: object store `products`, ключ `id`, индекс по `price`. Используй небольшую обёртку вроде idb. Если место закончилось, скажи об этом человеку."
 en = "Keep the catalog in IndexedDB so it opens offline: object store `products`, key `id`, an index on `price`. Use a small wrapper such as idb. If space runs out, tell the person."

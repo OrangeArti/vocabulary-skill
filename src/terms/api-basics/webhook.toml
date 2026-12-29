@@ -47,6 +47,26 @@ name = "retry"
 ru = "Повторная отправка, если ваш сервер не ответил. Поэтому одно событие может прийти дважды. Повторяют не все: Stripe да, GitHub сам нет."
 en = "Sending again if your server did not answer. This is why one event can arrive twice. Not everyone does it: Stripe does, GitHub does not on its own."
 
+[tip]
+ru = "Подпись проверяйте по исходному тексту запроса, до разбора: если фреймворк переписал JSON, проверка не сойдётся."
+en = "Verify the signature against the raw request body, before parsing: if your framework rewrites the JSON, the check fails."
+
+[[practice]]
+ru = "Проверьте подпись по исходному тексту запроса."
+en = "Verify the signature against the raw body."
+
+[[practice]]
+ru = "Сохраните событие и его id; уже виденное пропустите."
+en = "Store the event and its id; skip one you have seen."
+
+[[practice]]
+ru = "Ответьте кодом 2xx сразу."
+en = "Answer with a 2xx code right away."
+
+[[practice]]
+ru = "Обработайте событие в фоне."
+en = "Process the event in the background."
+
 [prompt]
 ru = "Сделай endpoint для webhook от платёжной системы. Проверь signature, сразу ответь кодом 200, а заказ обработай в фоне. Одно событие, пришедшее дважды, обрабатывай один раз."
 en = "Create an endpoint for the payment provider’s webhook. Verify the signature, answer 200 right away and process the order in the background. Handle an event that arrives twice only once."

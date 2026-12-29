@@ -4,6 +4,7 @@ kind = "standard"
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role",
   "https://m3.material.io/components/button-groups/overview",
+  "https://design-system.service.gov.uk/components/button/",
 ]
 
 [what]
@@ -71,6 +72,10 @@ unit = "px"
 value = 10
 min = 0
 max = 20
+
+[tip]
+ru = "Залейте цветом не больше одной кнопки. Когда главных действий несколько, человеку непонятно, что нажать."
+en = "Fill at most one button with color. With several main actions, people cannot tell which one to press."
 
 [prompt]
 ru = "Собери button group из трёх кнопок «Меньше», «Сброс», «Больше»: gap {gap} px, border-radius {radius} px. Если gap равен 0, скругли только внешние углы и сделай границу между кнопками общей."

@@ -2,7 +2,10 @@ term = "Percent"
 level = "base"
 kind = "standard"
 aliases = ["%", "percentage"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage",
+  "https://emilkowal.ski/ui/building-a-toast-component",
+]
 
 [what]
 ru = "Доля от размера родителя. Родитель стал шире — элемент вырос вместе с ним."
@@ -68,6 +71,10 @@ value = 100
 min = 40
 max = 100
 step = 5
+
+[tip]
+ru = "Чтобы выдвинуть панель за край, пишите `translateY(100%)`: процент берётся от неё самой при любой высоте."
+en = "To push a panel off screen use `translateY(100%)`: the percent is of the panel itself, whatever its height."
 
 [prompt]
 ru = "Сделай ширину элемента {child}% от родителя, а самого родителя — {parent}% от страницы. Добавь max-width, чтобы на большом экране элемент не стал слишком широким."

@@ -1,0 +1,132 @@
+term = "Tool calling"
+level = "advanced"
+kind = "standard"
+aliases = ["function calling", "tool use"]
+sources = [
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+]
+
+[what]
+ru = "Модель просит вашу программу вызвать функцию с такими-то данными и по результату пишет ответ. Сама она код не запускает."
+en = "The model asks your program to call a function with certain arguments and writes the answer from the result. It does not run the code itself."
+
+[search]
+ru = ["чтобы ИИ вызывал мои функции", "подключить нейросеть к базе", "модель берёт данные из сервиса", "вызов инструментов"]
+en = ["let AI call my functions", "connect AI to live data", "model runs a function"]
+
+[[parts]]
+name = "tool call"
+side = "above"
+ru = "Просьба модели: имя функции и аргументы в JSON."
+en = "The model’s request: a function name and arguments in JSON."
+
+[[parts]]
+name = "final answer"
+side = "below"
+ru = "Ответ человеку. Модель пишет его, когда ваша программа вернула результат."
+en = "The reply to the person. The model writes it once your program has returned a result."
+pro = { ru = "Возвращайте понятную ошибку: «маршрута 99 нет, есть 1–20». Модель по ней исправится.", en = "Return a clear error: “no line 99, use 1–20”. The model can correct itself from it." }
+
+[[options]]
+name = "name"
+ru = "Имя функции: `next_tram`. Говорящее имя помогает модели выбрать."
+en = "The function name: `next_tram`. A telling name helps the model choose."
+
+[[options]]
+name = "description"
+ru = "Что делает функция и когда её звать. Модель решает по этому тексту."
+en = "What the function does and when to call it. The model decides from this text."
+
+[[options]]
+name = "input schema"
+ru = "Какие аргументы бывают: тип, обязательность, допустимые значения."
+en = "Which arguments exist: type, required or not, allowed values."
+
+[[options]]
+name = "tool result"
+ru = "То, что вернула ваша программа. Уходит модели следующим сообщением."
+en = "What your program returned. It goes to the model in the next message."
+
+[tip]
+ru = "Не доверяйте аргументам: проверяйте их и права пользователя в своём коде, как любые данные из формы."
+en = "Do not trust the arguments: validate them and the user’s rights in your own code, like any data from a form."
+
+[[practice]]
+ru = "Дайте функции одно дело и говорящее имя."
+en = "Give the function one job and a telling name."
+
+[[practice]]
+ru = "Опишите, когда её звать, а когда не нужно."
+en = "Describe when to call it and when not to."
+
+[[practice]]
+ru = "Ограничьте аргументы схемой: число от 1 до 20, а не любая строка."
+en = "Restrict arguments with a schema: a number from 1 to 20, not any string."
+
+[[practice]]
+ru = "Проверьте права того, кто спросил, до выполнения."
+en = "Check the rights of the person asking before you run it."
+
+[[practice]]
+ru = "Верните короткий результат или понятную ошибку."
+en = "Return a short result or a clear error."
+
+[prompt]
+ru = "Дай модели инструмент next_tram: аргумент line, целое число от 1 до 20, возвращает минуты до ближайшего трамвая. Опиши в description, когда его звать. Аргументы проверяй на сервере до запроса в базу, при ошибке возвращай понятный текст. Каждый вызов пиши в лог."
+en = "Give the model a next_tram tool: the argument line is an integer from 1 to 20, it returns minutes until the next tram. Say in the description when to call it. Validate arguments on the server before the database query and return a clear message on error. Log every call."
+
+[[confused]]
+name = "MCP"
+ru = "Стандарт, по которому инструменты подключают к разным приложениям. Сам вызов тот же."
+en = "A standard for plugging tools into different apps. The call itself is the same."
+
+[[confused]]
+name = "endpoint"
+ru = "Его вызывает код, написанный программистом. Здесь вызов выбирает модель."
+en = "Code written by a programmer calls it. Here the model chooses the call."
+
+[demo]
+html = '''
+<div class="ask-tool" data-is="tool call">
+  <p class="who">[[Модель просит вызвать|The model asks to call]] <code>next_tram</code></p>
+  <label for="tool-calling-line"><code>{ "line":</code></label> <input id="tool-calling-line" value="7" maxlength="6" autocomplete="off" spellcheck="false"> <code>}</code>
+</div>
+<div class="acts"><button type="button" class="btn ghost">[[Выполнить|Run]]</button><p>[[Впишите 99 или слово|Try 99 or a word]]</p></div>
+<div class="mine">
+  <p class="who">[[Ваша программа|Your program]]</p>
+  <p class="check"><i>1</i> <span>[[Проверка|Check]]</span> <b></b></p>
+  <p class="check"><i>2</i> <span>[[Результат|Result]]</span> <b></b></p>
+</div>
+<p class="fine">[[Ответ модели, упрощённо|The model’s answer, simplified]]</p>
+<p class="reply" data-is="final answer" role="status"></p>
+'''
+css = '''
+.ask-tool, .mine { padding: 10px 12px; border-radius: 10px; }
+.ask-tool { background: #fff; color: var(--ink); }
+.who { font-size: 0.8125rem; font-weight: 700; }
+code { padding: 0; background: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875rem; }
+input { width: 62px; min-height: 34px; padding: 0 6px; border: 2px solid var(--ai); border-radius: 6px; background: #fff7d6; font: 700 0.9375rem ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+.acts { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 0.875rem; line-height: 1.25; }
+.acts .btn { min-height: 40px; }
+.reply { min-height: 62px; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: #e9f3f6; color: var(--ink); font-size: 0.9375rem; line-height: 1.4; }
+.fine { margin: 8px 0 4px; color: #c5ebf4; font-size: 0.8125rem; }
+.mine { background: #06212a; font-size: 0.875rem; }
+.check { display: grid; grid-template-columns: 20px 74px 1fr; gap: 6px; align-items: center; min-height: 26px; }
+.check i { width: 18px; height: 18px; border: 1px solid #9fd6e4; border-radius: 50%; font-size: 0.75rem; font-style: normal; line-height: 16px; text-align: center; }
+.check b { color: #a8e6a1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; }
+.bad b { color: #ffb4a8; }
+'''
+js = '''
+const input = demo.querySelector("input"), mine = demo.querySelector(".mine"), [first, second] = demo.querySelectorAll(".check b"), reply = demo.querySelector(".reply");
+function run() {
+  const line = input.value.trim(), number = /^[0-9]+$/.test(line), known = number && line >= 1 && line <= 20, minutes = 2 + line * 5 % 11;
+  mine.classList.toggle("bad", !known);
+  kit.say(first, ...(known ? ["1–20, верно", "1–20, valid"] : number ? ["нет такого", "no such line"] : ["не число", "not a number"]));
+  kit.say(second, ...(known ? [minutes + " мин", minutes + " min"] : ["error: 1–20", "error: 1–20"]));
+  kit.say(reply, ...(known ? ["Трамвай " + line + " придёт через " + minutes + " мин.", "Tram " + line + " arrives in " + minutes + " min."] : ["Такого маршрута нет, есть с 1 по 20. Какой вам нужен?", "There is no such line, only 1 to 20. Which one do you need?"]));
+}
+input.addEventListener("keydown", (event) => { if (event.key === "Enter") run(); });
+demo.querySelector("button").addEventListener("click", run);
+for (const cell of [first, second]) kit.say(cell, "ждёт", "waiting");
+kit.say(reply, "Ещё не отвечает: ждёт результат", "No answer yet: waiting for the result");
+'''

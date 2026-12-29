@@ -67,6 +67,10 @@ value = 80
 min = 20
 max = 80
 
+[tip]
+ru = "Применяйте одну форму ко всем похожим элементам и проверьте вид в браузере без поддержки: он тоже должен быть законченным."
+en = "Use one shape on all similar elements and check a browser without support: the plain version must look finished too."
+
 [prompt]
 ru = "Сделай углы аватаров плавными: border-radius {radius} px и corner-shape: superellipse({k}). Где свойство не поддерживается, пусть останется обычное скругление, отдельную маску не делай."
 en = "Give the avatars smooth corners: border-radius {radius} px and corner-shape: superellipse({k}). Where the property is not supported, keep plain rounding and do not add a mask."

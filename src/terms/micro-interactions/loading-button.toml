@@ -1,0 +1,175 @@
+term = "Loading button"
+level = "base"
+kind = "heuristic"
+aliases = ["button loading state", "submit button with spinner"]
+sources = [
+  "https://vercel.com/design/guidelines",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Кнопка сама показывает, что происходит: нажали, она ждёт ответа, потом сообщает «Готово». Ширина при этом не меняется."
+en = "The button itself shows what is going on: pressed, waiting for a reply, then done. Its width stays the same all the way."
+
+[search]
+ru = ["кнопка с крутилкой после нажатия", "кнопка показывает загрузку", "кнопка прыгает по ширине при загрузке", "кнопка сохранить с галочкой"]
+en = ["button with a spinner after click", "button shows loading", "save button turns into a checkmark"]
+
+[[parts]]
+name = "idle"
+side = "above"
+ru = "Обычный вид: кнопка ждёт нажатия."
+en = "The normal look: the button waits for a click."
+
+[[parts]]
+name = "loading"
+side = "above"
+ru = "Запрос ушёл, ответа ещё нет. Место значка занял спиннер."
+en = "The request is sent, no reply yet. A spinner takes the place of the icon."
+pro = { ru = "Подпись оставьте прежней: видно, какое действие идёт.", en = "Keep the original label: it says which action is running." }
+
+[[parts]]
+name = "done"
+side = "above"
+ru = "Всё получилось. Через пару секунд кнопка станет обычной."
+en = "It worked. In a couple of seconds the button is back to normal."
+
+[[options]]
+name = "show delay"
+ru = "Спиннер появляется не сразу, а через 150–300 ms. Быстрый ответ обходится без него."
+en = "The spinner waits 150–300 ms before it appears. A fast reply never shows it."
+
+[[options]]
+name = "minimum time"
+ru = "Если спиннер показался, он виден хотя бы 300–500 ms, иначе мигнёт."
+en = "Once shown, the spinner stays for at least 300–500 ms, or it just flashes."
+
+[[options]]
+name = "fixed width"
+ru = "Все подписи лежат в одной клетке `grid`. Ширину задаёт самая длинная."
+en = "All labels share one `grid` cell. The longest one sets the width."
+
+[[options]]
+name = "error"
+ru = "Кнопка возвращается к обычному виду, рядом появляется причина и можно повторить."
+en = "The button goes back to normal, the reason appears next to it and you can try again."
+
+[[options]]
+name = "aria-disabled"
+ru = "Повторное нажатие не сработает, но фокус клавиатуры останется на кнопке."
+en = "A second press does nothing, but keyboard focus stays on the button."
+
+[[knobs]]
+id = "delay"
+ru = "До спиннера"
+en = "Show after"
+unit = "ms"
+value = 200
+min = 0
+max = 1000
+step = 50
+good = [150, 300]
+
+[[knobs]]
+id = "hold"
+ru = "Держать"
+en = "Keep for"
+unit = "ms"
+value = 400
+min = 0
+max = 1500
+step = 50
+good = [300, 500]
+
+[tip]
+ru = "Показывайте спиннер через 150–300 ms и держите не меньше 300–500 ms. Быстрый ответ пройдёт без мигания."
+en = "Show the spinner after 150–300 ms and keep it for at least 300–500 ms. Fast replies then pass without a flash."
+
+[[practice]]
+ru = "Держите кнопку активной, пока её не нажали. После нажатия не принимайте повторные до ответа."
+en = "Keep the button enabled until it is pressed. After that ignore more presses until the reply."
+
+[[practice]]
+ru = "Подождите 150–300 ms. Если ответ уже пришёл, сразу покажите «Готово»."
+en = "Wait 150–300 ms. If the reply is already here, go straight to “Done”."
+
+[[practice]]
+ru = "Иначе поставьте спиннер на место значка, подпись не трогайте. Держите его не меньше 300–500 ms."
+en = "Otherwise put a spinner in place of the icon and leave the label alone. Keep it for at least 300–500 ms."
+
+[[practice]]
+ru = "Положите все подписи в одну клетку `grid`: ширина не прыгнет ни на одном языке."
+en = "Put every label in one `grid` cell: the width will not jump in any language."
+
+[[practice]]
+ru = "Сообщите итог в `role=\"status\"`. При ошибке верните кнопку и напишите рядом, что не так."
+en = "Announce the result in `role=\"status\"`. On an error restore the button and say next to it what went wrong."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` не вращайте спиннер: состояние видно и по неподвижному значку."
+en = "Under `prefers-reduced-motion` do not spin the spinner: a still icon shows the state too."
+
+[prompt]
+ru = "Сделай loading button: после нажатия кнопка не принимает повторные, через {delay} ms на месте значка появляется спиннер и держится не меньше {hold} ms, потом галочка и «Сохранено». Если ответ пришёл раньше, спиннер не показывай. Ширина не меняется: все подписи в одной клетке grid. При ошибке верни кнопку и покажи причину рядом. При prefers-reduced-motion спиннер не вращается."
+en = "Build a loading button: once pressed it ignores more presses; after {delay} ms a spinner replaces the icon and stays for at least {hold} ms, then a tick and “Saved”. If the reply comes sooner, skip the spinner. The width never changes: all labels share one grid cell. On an error restore the button and show the reason next to it. Under prefers-reduced-motion the spinner does not spin."
+
+[[confused]]
+name = "spinner"
+ru = "Только крутящийся значок. Loading button — вся кнопка с её состояниями."
+en = "Just the spinning icon. A loading button is the whole button with its states."
+
+[[confused]]
+name = "disabled"
+ru = "Кнопка недоступна, потому что действие сейчас невозможно. Здесь действие уже идёт."
+en = "The button is off because the action is not possible now. Here the action is already running."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="states" aria-hidden="true"><span data-is="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span data-is="loading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" opacity="0.3"/><path d="M12 4a8 8 0 0 1 8 8"/></svg></span><span data-is="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19 7"/></svg></span></div>
+  <div class="try"><span>[[Ответ за 0,1 с|Reply in 0.1 s]]</span><button type="button" class="save" data-wait="100"><span class="icons" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" opacity="0.3"/><path d="M12 4a8 8 0 0 1 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19 7"/></svg></span><span class="words"><span>[[Сохранить|Save]]</span><span aria-hidden="true">[[Сохранено|Saved]]</span></span></button></div>
+  <div class="try"><span>[[Ответ за 1,5 с|Reply in 1.5 s]]</span><button type="button" class="save" data-wait="1500"><span class="icons" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" opacity="0.3"/><path d="M12 4a8 8 0 0 1 8 8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19 7"/></svg></span><span class="words"><span>[[Сохранить|Save]]</span><span aria-hidden="true">[[Сохранено|Saved]]</span></span></button></div>
+  <p class="hidden" role="status"></p>
+</div>
+'''
+css = '''
+.col { max-width: 340px; margin: 0 auto; }
+.states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+.states span { display: grid; place-items: center; height: 40px; border-radius: 10px; background: #fff; color: var(--movement); }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.try { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.9375rem; line-height: 1.2; }
+.save { display: flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; }
+.icons, .words { display: grid; }
+.icons > *, .words > * { grid-area: 1 / 1; transition: opacity 0.15s; }
+.words { text-align: left; }
+.save:not([data-state]) .icons > :not(:nth-child(1)), .save[data-state="loading"] .icons > :not(:nth-child(2)), .save[data-state="done"] .icons > :not(:nth-child(3)) { opacity: 0; }
+.save:not([data-state="done"]) .words > :nth-child(2), .save[data-state="done"] .words > :nth-child(1) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .icons > *, .words > * { transition: none; } }
+'''
+js = '''
+const status = demo.querySelector("[role=status]");
+let set;
+for (const button of demo.querySelectorAll(".save")) {
+  const spinner = button.querySelector(".icons").children[1];
+  kit.run(button, async () => {
+    button.setAttribute("aria-disabled", "true");
+    const reply = kit.wait(Number(button.dataset.wait)).then(() => true);
+    // Ответ успел раньше паузы — спиннер не нужен
+    if (!(await Promise.race([reply, kit.wait(set.delay)]))) {
+      button.dataset.state = "loading";
+      kit.say(status, "Сохраняю…", "Saving…");
+      const spin = kit.calm.matches ? null : spinner.animate({ rotate: ["0deg", "360deg"] }, { duration: 800, iterations: Infinity });
+      await Promise.all([reply, kit.wait(set.hold)]);
+      spin?.cancel();
+    }
+    button.dataset.state = "done";
+    kit.say(status, "Сохранено", "Saved");
+    button.removeAttribute("aria-disabled");
+    await kit.wait(1500);
+    delete button.dataset.state;
+  });
+}
+return (knobs) => { set = knobs; };
+'''

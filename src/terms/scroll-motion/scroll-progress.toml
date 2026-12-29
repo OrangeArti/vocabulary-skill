@@ -1,0 +1,132 @@
+term = "Scroll progress"
+level = "base"
+kind = "heuristic"
+aliases = ["reading progress bar", "scroll indicator"]
+sources = [
+  "https://developer.chrome.com/docs/css-ui/scroll-driven-animations",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline",
+  "https://web.dev/articles/animations-guide",
+]
+
+[what]
+ru = "Тонкая полоска у края экрана растёт, пока вы листаете статью. По ней видно, сколько прочитано и сколько осталось."
+en = "A thin bar at the edge of the screen grows as you scroll an article. It shows how much you have read and how much is left."
+
+[search]
+ru = ["полоска сколько прочитано", "индикатор чтения статьи", "линия сверху растёт при прокрутке", "прогресс прокрутки страницы"]
+en = ["bar that shows how much I have read", "line at the top grows while scrolling", "article reading indicator"]
+
+[[parts]]
+name = "progress"
+side = "above"
+ru = "Заполненная часть. Её длина равна доле прочитанного."
+en = "The filled part. Its length is the share you have read."
+pro = { ru = "Растягивайте её через `transform: scaleX()` от левого края, а не через `width`: так браузеру легче.", en = "Stretch it with `transform: scaleX()` from the left edge, not with `width`: it is less work for the browser." }
+
+[[parts]]
+name = "track"
+side = "above"
+ru = "Дорожка на всю ширину. Показывает, где конец."
+en = "The full-width track. It shows where the end is."
+
+[[options]]
+name = "top bar"
+ru = "Полоска под шапкой или у верхнего края. Самый частый вид, толщина часто 3–4 px."
+en = "A bar under the header or at the top edge. The most common form, often 3–4 px thick."
+
+[[options]]
+name = "ring"
+ru = "Кольцо вокруг кнопки «Наверх». Заполняется по кругу."
+en = "A ring around the back-to-top button. It fills in a circle."
+
+[[options]]
+name = "segments"
+ru = "По отрезку на каждый раздел: видно, сколько частей впереди."
+en = "One segment per section, so you see how many are still ahead."
+
+[[options]]
+name = "scroll()"
+ru = "На чистом CSS: `animation-timeline: scroll()` привязывает рост полоски к прокрутке."
+en = "In pure CSS: `animation-timeline: scroll()` ties the growth of the bar to the scroll."
+
+[[knobs]]
+id = "height"
+ru = "Толщина"
+en = "Thickness"
+unit = "px"
+value = 4
+min = 2
+max = 16
+
+[tip]
+ru = "Считайте прогресс по самой статье, без комментариев и подвала. Иначе текст кончился, а полоска стоит на 60%."
+en = "Measure the article itself, without comments and footer. Otherwise the text is over while the bar still says 60%."
+
+[[practice]]
+ru = "Ставьте полоску там, где читают долго: статья, инструкция, договор. На короткой странице хватит обычного скроллбара."
+en = "Use the bar where people read for a while: an article, a guide, a contract. On a short page the scrollbar is enough."
+
+[[practice]]
+ru = "Возьмите за 100% конец статьи, а не конец страницы."
+en = "Treat the end of the article as 100%, not the end of the page."
+
+[[practice]]
+ru = "Привяжите полоску к прокрутке напрямую, без `transition`: она идёт точно за рукой и не догоняет."
+en = "Tie the bar straight to the scroll, without a `transition`: it follows the hand exactly and never lags behind."
+
+[[practice]]
+ru = "Спрячьте её от скринридера через `aria-hidden`, если она только украшает: место на странице он сообщает сам."
+en = "Hide it from screen readers with `aria-hidden` if it is decorative: they report the position on the page themselves."
+
+[prompt]
+ru = "Добавь в статью scroll progress: полоска толщиной {height} px у верхнего края, растёт через transform: scaleX() от левого края. Считай от начала до конца текста статьи, без подвала. Используй animation-timeline, а для старых браузеров запасной вариант на JavaScript."
+en = "Add scroll progress to the article: a {height} px bar at the top edge that grows with transform: scaleX() from the left edge. Measure from the start to the end of the article text, without the footer. Use animation-timeline with a JavaScript fallback for older browsers."
+
+[[confused]]
+name = "progress bar"
+ru = "Показывает ход процесса: загрузки, установки. Scroll progress показывает место на странице."
+en = "Shows how far a process has got, such as a download. Scroll progress shows a place on the page."
+
+[[confused]]
+name = "scrollbar"
+ru = "За скроллбар можно потянуть, и он всегда меряет всю страницу. Scroll progress только показывает."
+en = "You can drag a scrollbar, and it always measures the whole page. Scroll progress only displays."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="page">
+    <div class="track" data-is="track" aria-hidden="true"><span class="fill" data-is="progress"></span></div>
+    <div class="head"><b>[[Как варить кофе|How to brew coffee]]</b><b class="share">0%</b></div>
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="scroll-progress-hint">
+      <b>[[1. Зёрна|1. Beans]]</b><span class="line"></span><span class="line"></span><span class="line short"></span>
+      <b>[[2. Помол|2. Grind]]</b><span class="line"></span><span class="line"></span><span class="line"></span><span class="line short"></span>
+      <b>[[3. Вода|3. Water]]</b><span class="line"></span><span class="line"></span><span class="line short"></span>
+      <b>[[4. Время|4. Time]]</b><span class="line"></span><span class="line"></span><span class="line"></span><span class="line short"></span>
+      <b>[[Готово, наливайте|Done, pour it]]</b>
+    </div>
+  </div>
+  <p class="note" id="scroll-progress-hint">[[Листайте статью|Scroll the article]]</p>
+</div>
+'''
+css = '''
+.page { padding-top: 8px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); }
+.head { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px; }
+.share { font-variant-numeric: tabular-nums; }
+.track { height: var(--height); background: #e3d5c8; }
+.fill { display: block; height: 100%; background: var(--movement); transform: scaleX(var(--done, 0.03)); transform-origin: left; }
+.scroller { display: grid; gap: 12px; height: 148px; padding: 4px 16px 16px; overflow: hidden auto; }
+.short { width: 60%; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const share = demo.querySelector(".share");
+const show = () => {
+  const done = Math.min(1, scroller.scrollTop / (scroller.scrollHeight - scroller.clientHeight - 1));
+  // Краешек виден и в самом начале, чтобы полоску было заметно
+  demo.style.setProperty("--done", Math.max(0.03, done));
+  share.textContent = Math.round(done * 100) + "%";
+};
+scroller.addEventListener("scroll", show);
+return (knobs) => { demo.style.setProperty("--height", knobs.height + "px"); };
+'''

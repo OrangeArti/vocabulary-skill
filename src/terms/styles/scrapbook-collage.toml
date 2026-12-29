@@ -1,0 +1,183 @@
+term = "Scrapbook collage"
+level = "base"
+kind = "trend"
+aliases = ["cut-and-paste layout", "freeform collage", "scrapbook web"]
+sources = [
+  "https://www.figma.com/resource-library/web-design-trends/",
+  "https://stacker.com/stories/technology/biggest-web-design-trends-2026",
+]
+
+[what]
+ru = "Страница собрана как альбом: вырезанные фото, рваная бумага, скотч и наклейки лежат внахлёст и чуть криво."
+en = "A page put together like an album: cutout photos, torn paper, tape and stickers lie overlapped and slightly crooked."
+
+[search]
+ru = ["сайт как альбом с вырезками", "рваная бумага и скотч", "наклейки поверх фото", "страница как личный дневник"]
+en = ["page like a photo album", "torn paper and tape", "stickers over photos"]
+
+[[parts]]
+name = "tape"
+side = "above"
+ru = "Полупрозрачный скотч. Объясняет, на чём держится листок."
+en = "See-through tape. It explains what holds the piece in place."
+
+[[parts]]
+name = "cutout"
+side = "above"
+ru = "Предмет, вырезанный по контуру, с белой каймой от ножниц."
+en = "An object cut along its outline, with the white edge scissors leave."
+
+[[parts]]
+name = "torn edge"
+side = "below"
+ru = "Рваный край бумаги вместо ровной рамки."
+en = "A ripped paper edge instead of a straight border."
+
+[[parts]]
+name = "sticker"
+side = "below"
+ru = "Наклейка поверх всего: печать, ценник, короткая шутка."
+en = "A sticker on top of it all: a stamp, a price, a short joke."
+
+[[options]]
+name = "rotation"
+ru = "Наклон каждого листка. Обычно хватает нескольких градусов, и у всех он разный."
+en = "The tilt of each piece. A few degrees are usually enough, and each one differs."
+
+[[options]]
+name = "overlap"
+ru = "Нахлёст. Закрывать можно фон и край фото, но не текст и не кнопку."
+en = "How pieces cover each other. Cover the background or a photo edge, never text or a button."
+
+[[options]]
+name = "mixed type"
+ru = "Рядом живут печатная машинка, почерк и крупный шрифт с афиши."
+en = "A typewriter face, handwriting and bold poster letters side by side."
+
+[[options]]
+name = "best for"
+ru = "Путешествия, портфолио, музыка, бренды с личной историей."
+en = "Travel, portfolios, music, brands with a personal story."
+
+[[options]]
+name = "risk"
+ru = "Рабочие инструменты: искать кнопку среди вырезок утомительно."
+en = "Work tools: hunting for a button among clippings is tiring."
+
+[[knobs]]
+id = "mess"
+ru = "Беспорядок"
+en = "Mess"
+unit = "%"
+value = 50
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Наклоняйте листки чуть-чуть и по-разному, а заголовок и кнопки ставьте ровно. Берите свои снимки и билеты, а не набор стикеров."
+en = "Tilt pieces slightly and by different amounts, and keep the headline and buttons straight. Use your own photos and tickets, not a sticker pack."
+
+[[practice]]
+ru = "Соберите несколько настоящих вещей из истории: снимок, билет, записку, чек."
+en = "Gather a few real things from the story: a photo, a ticket, a note, a receipt."
+
+[[practice]]
+ru = "Разложите их ровно по сетке и проверьте порядок чтения."
+en = "Lay them out straight on a grid and check the reading order."
+
+[[practice]]
+ru = "Сделайте одну вещь самой крупной, остальные пусть её поддерживают."
+en = "Make one piece the largest and let the others support it."
+
+[[practice]]
+ru = "Теперь сдвиньте и наклоните, не закрывая текст и кнопки."
+en = "Now shift and tilt them without covering text or buttons."
+
+[[practice]]
+ru = "На телефоне поставьте листки друг под другом и оставьте только наклон."
+en = "On a phone stack the pieces and keep only the tilt."
+
+[prompt]
+ru = "Собери страницу поездки как scrapbook collage: вырезанное фото с белой каймой, записка с рваным краем (clip-path), билет на скотче, наклейка. Беспорядок {mess}%: наклон и нахлёст растут вместе. Заголовок и вкладки ровные, текст ничем не закрыт. На телефоне листки в один столбец."
+en = "Build the trip page as a scrapbook collage: a cutout photo with a white edge, a note with a torn edge (clip-path), a taped ticket, a sticker. Mess at {mess}%: tilt and overlap grow together. Headline and tabs stay straight, nothing covers text. On a phone the pieces go in one column."
+
+[image]
+ru = "Разворот дорожного альбома сверху: маяк, вырезанный из журнала ножницами, с белой каймой, клочок голубой бумаги с рваным краем, билет на паром под полоской жёлтого скотча, красная круглая наклейка. Крафтовая бумага, мягкие короткие тени от каждого листка, зерно печати, дневной свет слева."
+en = "A travel album spread from above: a lighthouse cut out of a magazine with a white scissor edge, a scrap of blue paper with a torn edge, a ferry ticket under a strip of yellow tape, a round red sticker. Kraft paper, short soft shadows under each piece, print grain, daylight from the left."
+
+[[confused]]
+name = "maximalism"
+ru = "Много всего сразу: цвета, узоры, шрифты. Коллаж может быть тихим, но собран из кусочков."
+en = "A lot of everything: colors, patterns, type. A collage can be quiet, but it is made of pieces."
+
+[[confused]]
+name = "masonry"
+ru = "Карточки разной высоты в ровных столбцах. Здесь столбцов нет."
+en = "Cards of different heights in neat columns. Here there are no columns."
+
+[[confused]]
+name = "punk zine"
+ru = "Тоже вырезают и клеят, но зло и под ксерокс: чёрно-белое, рваные буквы."
+en = "Also cut and glued, but angry and photocopied: black and white, ransom letters."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="album">
+  <div class="bar"><p class="name">[[Три дня на маяке|Lighthouse days]]</p>
+  <div class="days" role="group" aria-label="Days"><button type="button" aria-pressed="true">[[День 1|Day 1]]</button><button type="button" aria-pressed="false">[[День 2|Day 2]]</button></div></div>
+  <div class="table">
+    <div class="piece ticket" style="--r:-7;--dx:-3;--dy:5"><i class="tape" data-is="tape"></i><small>[[ПАРОМ|FERRY]]</small><b class="time">07:20</b><small>[[Причал 2|Pier 2]]</small></div>
+    <div class="piece photo" style="--r:4;--dx:-9;--dy:-1"><svg viewBox="0 0 130 170" aria-hidden="true">
+      <path class="edge" d="M4 164l3-24 26-14 16-6 5-72h-6l1-10 6-2V20L66 6l11 14v16l6 2 1 10h-6l5 72 24 8 20 16 2 20z"/>
+      <path fill="#54606b" d="M4 164l3-24 26-14 16-6h34l24 8 20 16 2 20z"/><path fill="#3d4750" d="M50 120l-9 20 14 24h36l-8-20 10-22z"/><path fill="#6f7c87" d="M7 140l26-14 8 14-12 24H4z"/>
+      <path fill="#f4efe4" d="M54 48h23l5 74H49z"/><path fill="#d23b2b" d="M53 62h25l1.2 16H52zM51 94h29l1.2 16H50z"/><path fill="#0002" d="M69 48h8l5 74H71z"/>
+      <path fill="#26313b" d="M48 38h35v10H48zM55 20h22l-11-14z"/><path class="lamp" d="M56 21h20v16H56z"/><path fill="none" stroke="#26313b" stroke-width="2" d="M56 20v18M66 20v18M76 20v18"/><path fill="#26313b" d="M61 110h9v12h-9zM62 82h6v7h-6z"/>
+    </svg><i class="spot" data-is="cutout"></i></div>
+    <div class="piece memo" style="--r:-3;--dx:5;--dy:-9"><p role="status"></p><i class="rip" data-is="torn edge"></i></div>
+    <div class="piece seal" style="--r:14;--dx:-6;--dy:-8" data-is="sticker"><b>142</b><small>[[ступени|steps]]</small></div>
+  </div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.album { padding: 12px 12px 14px; background: repeating-linear-gradient(94deg, #0000 0 5px, #6b482012 5px 6px), #d9bd93; color: #2a2119; --m: calc(var(--mess) / 50); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.name { font: 700 1.125rem/1.1 "American Typewriter", "Courier New", Courier, monospace; letter-spacing: -0.03em; }
+.days { display: flex; gap: 6px; }
+.days button { min-height: 32px; padding: 0 10px; border: 0; background: #2a211914; font-size: 0.875rem; font-weight: 600; }
+.days [aria-pressed="true"] { background: #2a2119; color: #fff; }
+.table { position: relative; height: 196px; max-width: 440px; margin: 8px auto 0; }
+.piece { position: absolute; translate: calc(var(--dx) * var(--m) * 1px) calc(var(--dy) * var(--m) * 1px); rotate: calc(var(--r) * var(--m) * 1deg); filter: drop-shadow(0 2px 2px #0005); transition: translate 0.25s, rotate 0.25s; }
+.ticket { left: 2%; top: 12px; display: grid; width: 45%; max-width: 150px; padding: 12px 12px 8px; background: #fff8e6; border-left: 6px dotted #d9bd93; line-height: 1.1; }
+.ticket small, .seal small { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
+.time { font: 700 1.5rem/1.1 "American Typewriter", "Courier New", Courier, monospace; }
+.tape { position: absolute; left: 28%; top: -9px; width: 56px; height: 18px; background: #ffe169cc; rotate: 3deg; clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 4% 100%, 100% 100%, 96% 80%, 100% 60%, 96% 40%, 100% 20%, 96% 0); }
+.photo { right: 2%; top: 0; width: 46%; max-width: 142px; z-index: 1; }
+.photo svg { display: block; width: 100%; overflow: visible; }
+.edge { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
+.lamp { fill: #bfe0ea; transition: fill 0.3s; }
+.night .lamp { fill: #ffd23f; }
+.spot { position: absolute; left: 36%; top: 0; width: 28%; height: 60%; }
+.memo { left: 0; bottom: 0; width: 60%; z-index: 2; }
+.memo p { min-height: 82px; padding: 12px 10px 16px 12px; background: #bcdcea; font-size: 0.875rem; font-weight: 500; line-height: 1.25; clip-path: polygon(0 3%, 12% 0, 30% 3%, 52% 0, 74% 4%, 100% 0, 99% 88%, 93% 95%, 87% 90%, 79% 98%, 70% 92%, 61% 100%, 53% 93%, 44% 98%, 36% 91%, 27% 99%, 19% 93%, 10% 98%, 5% 92%, 0 96%); }
+.rip { position: absolute; left: 8%; right: 20%; bottom: 0; height: 8px; }
+.seal { right: 1%; bottom: 0; z-index: 3; display: grid; place-content: center; width: 74px; height: 74px; border: 4px solid #fff; border-radius: 50%; background: #c32f1f; color: #fff; text-align: center; line-height: 1; }
+.seal b { font-size: 1.5rem; font-weight: 900; }
+@media (prefers-reduced-motion: reduce) { .piece, .lamp { transition: none; } }
+'''
+js = '''
+const album = demo.querySelector(".album"), text = demo.querySelector(".memo p"), time = demo.querySelector(".time"), days = [...demo.querySelectorAll(".days button")];
+const DAYS = [["07:20", "Смотритель встретил нас с фонарём и котом.", "The keeper met us with a lantern and a cat."], ["21:45", "Лампу зажгли в сумерках. Видно за 30 км!", "They lit the lamp at dusk. You can see it 30 km away!"]];
+const show = (index) => {
+  const [hour, ...words] = DAYS[index];
+  time.textContent = hour;
+  kit.say(text, ...words);
+  album.classList.toggle("night", index === 1);
+  days.forEach((button, at) => { button.ariaPressed = at === index; });
+};
+days.forEach((button, index) => button.addEventListener("click", () => show(index)));
+show(0);
+return (knobs) => album.style.setProperty("--mess", knobs.mess);
+'''

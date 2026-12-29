@@ -1,0 +1,164 @@
+term = "Bauhaus style"
+level = "base"
+kind = "historical"
+aliases = ["Bauhaus poster look", "geometric modernism"]
+sources = [
+  "https://en.wikipedia.org/wiki/Bauhaus",
+  "https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/form_color/interactive/",
+  "https://en.wikipedia.org/wiki/Herbert_Bayer",
+  "https://en.wikipedia.org/wiki/Bauhaus_(typeface)",
+]
+
+[what]
+ru = "Вид из немецкой школы дизайна 1919–1933: простые фигуры, чистые цвета, строчные буквы без засечек и ни одного украшения."
+en = "A look from the German design school of 1919–1933: simple shapes, pure colors, lowercase sans-serif letters and no ornament at all."
+
+[search]
+ru = ["круг квадрат треугольник плакат", "простые фигуры красный синий жёлтый", "немецкая школа дизайна", "геометрический постер", "баухаус"]
+en = ["circle square triangle poster", "red blue yellow shapes", "german design school style", "geometric modern poster"]
+
+[[parts]]
+name = "circle"
+side = "above"
+ru = "Круг. Здесь это абажур: у каждой фигуры своя работа."
+en = "The circle. Here it is the lampshade: every shape has a job."
+pro = { ru = "Прежде чем ставить фигуру, скажите, что она значит. Нет ответа — уберите её.", en = "Before placing a shape, say what it stands for. No answer means take it out." }
+
+[[parts]]
+name = "triangle"
+side = "below"
+ru = "Треугольник. Здесь это сноп света."
+en = "The triangle. Here it is the beam of light."
+
+[[parts]]
+name = "square"
+side = "below"
+ru = "Квадрат. Здесь это основание, самое маленькое и самое тяжёлое."
+en = "The square. Here it is the base, the smallest and heaviest shape."
+
+[[parts]]
+name = "lowercase"
+side = "above"
+ru = "Одни строчные. Герберт Байер в Баухаусе отказался от прописных."
+en = "Lowercase only. Herbert Bayer dropped capitals at the Bauhaus."
+
+[[options]]
+name = "color"
+ru = "Красный, жёлтый, синий плюс чёрный на светлой бумаге. Кандинский даже опрашивал студентов, какой цвет подходит какой фигуре."
+en = "Red, yellow and blue plus black on pale paper. Kandinsky even surveyed students on which color suits which shape."
+
+[[options]]
+name = "type"
+ru = "Геометрический гротеск: буквы из круга и прямой. Строку часто ставят вертикально."
+en = "A geometric sans-serif: letters made of a circle and a straight line. A line of type often runs vertically."
+
+[[options]]
+name = "balance"
+ru = "Без симметрии: одна большая фигура уравновешена маленькой и пустотой."
+en = "No symmetry: one large shape is balanced by a small one and by empty space."
+
+[[options]]
+name = "best for"
+ru = "Выставки, архитектура, мебель, лекции, учебные курсы, простые товары для дома."
+en = "Exhibitions, architecture, furniture, talks, courses, plain household goods."
+
+[[knobs]]
+id = "scale"
+ru = "Разница размеров"
+en = "Size contrast"
+unit = "%"
+value = 100
+min = 0
+max = 100
+
+[[knobs]]
+id = "extras"
+ru = "Лишних украшений"
+en = "Extra ornaments"
+value = 0
+min = 0
+max = 8
+
+[tip]
+ru = "Не мостите фон четвертинками кругов. Хватит трёх фигур: одна намного крупнее других, и каждая что-то значит."
+en = "Do not tile the background with quarter circles. Three shapes are enough: one much larger than the rest, each with a meaning."
+
+[[practice]]
+ru = "Назовите предмет и разложите его на круг, квадрат и треугольник."
+en = "Name the object and break it down into a circle, a square and a triangle."
+
+[[practice]]
+ru = "Дайте каждой фигуре одну роль и один чистый цвет."
+en = "Give each shape one role and one pure color."
+
+[[practice]]
+ru = "Сделайте одну фигуру намного крупнее и сдвиньте её с центра."
+en = "Make one shape much larger and move it off center."
+
+[[practice]]
+ru = "Свяжите фигуры прямой чёрной линией."
+en = "Tie the shapes together with a straight black line."
+
+[[practice]]
+ru = "Наберите текст строчными, одним шрифтом без засечек."
+en = "Set the text in lowercase, in one sans-serif."
+
+[prompt]
+ru = "Сделай афишу мастерской ламп в стиле Баухаус на SVG: круг, треугольник и квадрат складываются в лампу, разница размеров {scale}%, лишних украшений: {extras}. Красный, синий, жёлтый и чёрный на светлой бумаге, асимметрия, строчные буквы без засечек, строка по вертикали."
+en = "Make a Bauhaus-style poster for a lamp workshop in SVG: a circle, a triangle and a square add up to a lamp, size contrast {scale}%, extra ornaments: {extras}. Red, blue, yellow and black on pale paper, asymmetry, lowercase sans-serif, one vertical line of type."
+
+[image]
+ru = "Выставочная афиша 1920-х, плоская печать: настольная лампа из одного большого синего круга, жёлтого треугольника света и маленького красного квадрата, чёрная прямая стойка, бумага цвета слоновой кости, строчный геометрический гротеск по вертикали, асимметрия, много пустоты."
+en = "A 1920s exhibition poster, flat print: a desk lamp made of one large blue circle, a yellow triangle of light and a small red square, a straight black stand, ivory paper, lowercase geometric sans-serif set vertically, asymmetry, generous empty space."
+
+[[confused]]
+name = "Swiss style"
+ru = "Позже: сетка, фотография и нейтральный шрифт вместо фигур."
+en = "Later: a grid, photography and neutral type instead of shapes."
+
+[[confused]]
+name = "constructivism"
+ru = "Тот же набор фигур, но они бьют по диагонали и к чему-то призывают."
+en = "The same shapes, but they strike diagonally and call for action."
+
+[[confused]]
+name = "Memphis"
+ru = "Геометрия ради игры и узора. В Баухаусе у фигуры есть причина."
+en = "Geometry for play and pattern. At the Bauhaus a shape has a reason."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Афиша «свет»: лампа из круга, треугольника и квадрата|A poster saying light: a lamp made of a circle, a triangle and a square]]</p>
+<svg viewBox="0 0 240 270" aria-hidden="true">
+  <path d="M0 0h240v270H0z" fill="#f3ecdc"/>
+  <g class="extras"></g>
+  <path class="arm" fill="none" stroke="#17171a" stroke-width="7"/>
+  <path class="beam" data-is="triangle" fill="#f6bd16"/>
+  <circle class="shade" data-is="circle" fill="#1f4e9e"/>
+  <path class="base" data-is="square" fill="#d6301f"/>
+  <g fill="#17171a"><g data-is="lowercase" font-weight="800" font-size="50" letter-spacing="-1"><text class="ru" lang="ru" transform="translate(44 116) rotate(-90)">свет</text><text class="en" lang="en" transform="translate(44 116) rotate(-90)">light</text></g>
+  <g font-weight="600" font-size="14.5"><text class="ru" lang="ru" x="14" y="254">мастерская ламп</text><text class="en" lang="en" x="14" y="254">lamp workshop</text></g></g>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, max(196px, 66%)); margin: 0 auto; }
+svg { box-shadow: 0 1px 4px rgb(22 32 58 / 0.4); }
+'''
+js = '''
+const find = (name) => demo.querySelector("." + name);
+const BITS = ["M0 0h26v26A26 26 0 0 1 0 0z", "M0 0h26A26 26 0 0 1 0 26z", "M0 14q5-12 10 0t10 0 10 0", "M4 4h4v4H4zM14 4h4v4h-4zM4 14h4v4H4zM14 14h4v4h-4z"];
+const PLACES = [[62, 12], [206, 150], [76, 206], [208, 8], [150, 232], [10, 160], [60, 112], [120, 8]];
+return ({ scale, extras }) => {
+  const mix = (even, lamp) => even + (lamp - even) * scale / 100;
+  const x = mix(84, 158), y = mix(150, 78), r = mix(22, 64);
+  find("shade").setAttribute("cx", x);
+  find("shade").setAttribute("cy", y);
+  find("shade").setAttribute("r", r);
+  find("beam").setAttribute("d", "M" + mix(142, 150) + " " + mix(128, 92) + "L" + mix(118, 18) + " " + mix(172, 228) + "L" + mix(166, 160) + " " + mix(172, 228) + "z");
+  const side = mix(44, 34), left = mix(178, 190), high = mix(128, 194);
+  find("base").setAttribute("d", "M" + left + " " + high + "h" + side + "v" + side + "h" + -side + "z");
+  find("arm").setAttribute("d", "M207 " + mix(150, 78) + "V" + mix(150, 210));
+  find("extras").innerHTML = PLACES.slice(0, extras).map(([dx, dy], i) => '<path transform="translate(' + dx + " " + dy + ')" d="' + BITS[i % 4] + '" ' + (i % 4 === 2 ? 'fill="none" stroke="#17171a" stroke-width="3"' : 'fill="' + ["#d6301f", "#1f4e9e", "", "#17171a"][i % 4] + '"') + "/>").join("");
+};
+'''

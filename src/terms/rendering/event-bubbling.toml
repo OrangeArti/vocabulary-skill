@@ -50,6 +50,10 @@ name = "capture"
 ru = "Обратный путь, снаружи внутрь. Включают так: `addEventListener(\"click\", fn, { capture: true })`."
 en = "The opposite way, from outside in. Turned on with `addEventListener(\"click\", fn, { capture: true })`."
 
+[tip]
+ru = "Вместо `stopPropagation()` часто лучше проверить в родителе, куда нажали: `event.target.closest(\"button\")`. Другим обработчикам событие не пропадёт."
+en = "Instead of `stopPropagation()`, it is often better to check in the parent what was clicked: `event.target.closest(\"button\")`. Others still hear it."
+
 [prompt]
 ru = "Нажатие на кнопку «Удалить» открывает и саму карточку: событие всплывает. Сделай, чтобы кнопка только удаляла, а нажатие на остальную карточку по-прежнему её открывало."
 en = "Clicking the Delete button also opens the card because the event bubbles. Make the button only delete, while a click elsewhere on the card still opens it."

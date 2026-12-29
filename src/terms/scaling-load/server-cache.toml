@@ -5,6 +5,7 @@ aliases = ["server-side cache"]
 sources = [
   "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
   "https://redis.io/docs/latest/commands/expire/",
+  "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
 ]
 
 [what]
@@ -24,6 +25,7 @@ en = "A copy of the answer in memory. Quick to read, but it can vanish or go out
 name = "TTL"
 ru = "Time to live: сколько ещё живёт копия. Время вышло — её удаляют."
 en = "Time to live: how long the copy has left. When time is up, it is removed."
+pro = { ru = "Выбирайте TTL по тому, как долго можно показывать устаревшее, а не по круглому числу.", en = "Choose the TTL by how long stale data is acceptable, not by a round number." }
 
 [[parts]]
 name = "database"
@@ -63,6 +65,10 @@ unit = "s"
 value = 10
 min = 3
 max = 30
+
+[tip]
+ru = "Защитите базу в момент, когда копия истекла: пусть за свежими данными идёт один запрос, а остальные ждут его ответ (request coalescing)."
+en = "Protect the database when a copy expires: let one request fetch fresh data while the rest wait for its answer (request coalescing)."
 
 [prompt]
 ru = "Закэшируй карточку товара на сервере в Redis по схеме cache-aside, TTL {ttl} s. Когда товар меняют, сразу удаляй его запись из кэша. Личные данные не кэшируй."

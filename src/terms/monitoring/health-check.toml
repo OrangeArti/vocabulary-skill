@@ -73,6 +73,10 @@ value = 3
 min = 1
 max = 5
 
+[tip]
+ru = "Дайте перезапуску (liveness) порог сбоев выше, чем readiness: сначала к программе перестанут слать людей и лишь потом перезапустят."
+en = "Give liveness a higher failure threshold than readiness: the app stops receiving traffic first and is restarted only later."
+
 [prompt]
 ru = "Добавь endpoint `/health`, который отвечает 200, пока приложение работает. Проверяй его каждые {interval} s, после {failures} сбоев подряд перезапускай приложение. Внешние сервисы в этой проверке не трогай: их сбой перезапуском не лечится."
 en = "Add a `/health` endpoint that returns 200 while the app works. Check it every {interval} s and restart the app after this many misses in a row: {failures}. Leave external services out of this check, a restart does not fix them."

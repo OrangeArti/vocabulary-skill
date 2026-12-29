@@ -1,0 +1,181 @@
+term = "Frutiger Aero"
+level = "base"
+kind = "historical"
+aliases = ["Aero style", "Web 2.0 gloss", "Vista-era look"]
+sources = [
+  "https://cari.institute/aesthetics/frutiger-aero",
+  "https://en.wikipedia.org/wiki/Frutiger_Aero",
+  "https://trends.daisyui.com/trend/frutiger-aero/",
+]
+
+[what]
+ru = "Глянцевый и оптимистичный вид техники примерно 2005–2013 годов: стекло и блики рядом с травой, водой и чистым небом."
+en = "The glossy, optimistic look of technology around 2005–2013: glass and shine next to grass, water and a clear sky."
+
+[search]
+ru = ["стиль как в Windows Vista", "глянцевые кнопки, трава и небо", "стеклянный интерфейс нулевых", "пузыри, вода и блики", "фрутигер аэро"]
+en = ["Windows Vista look", "glossy buttons with grass and sky", "bubbles and shiny glass 2000s"]
+
+[[parts]]
+name = "glass panel"
+side = "above"
+ru = "Прозрачная панель с белым краем. Сквозь неё виден пейзаж."
+en = "A see-through panel with a white edge. The landscape shows through."
+
+[[parts]]
+name = "bubbles"
+side = "above"
+ru = "Пузыри и капли: круг, светлый край и один резкий блик."
+en = "Bubbles and drops: a circle, a bright rim and one sharp glint."
+
+[[parts]]
+name = "gloss"
+side = "below"
+ru = "Блик на верхней половине кнопки с резкой нижней границей."
+en = "Shine on the upper half of a button, ending in a crisp line."
+pro = { ru = "Блик меняет яркость под буквами. Проверяйте контраст в самой светлой и самой тёмной точке.", en = "Gloss changes the brightness under the letters. Check contrast at the lightest and the darkest point." }
+
+[[parts]]
+name = "nature"
+side = "below"
+ru = "Трава крупным планом, вода, небо или северное сияние."
+en = "Close-up grass, water, sky or northern lights."
+
+[[options]]
+name = "palette"
+ru = "Голубой, бирюзовый и зелёный, много белого света."
+en = "Sky blue, turquoise and green with plenty of white light."
+
+[[options]]
+name = "typeface"
+ru = "Гуманистический гротеск: мягкие открытые буквы, как Segoe UI или сам Frutiger."
+en = "A humanist sans serif: soft open letters, like Segoe UI or Frutiger itself."
+
+[[options]]
+name = "the name"
+ru = "Придумали позже, в институте CARI: Aero — стиль Windows Vista, Frutiger — шрифт Адриана Фрутигера."
+en = "Coined later at the CARI institute: Aero is the Windows Vista style, Frutiger is Adrian Frutiger’s typeface."
+
+[[options]]
+name = "best for"
+ru = "Погода, вода, экология, музыка, проекты с ностальгией по 2000-м."
+en = "Weather, water, ecology, music, projects nostalgic for the 2000s."
+
+[[knobs]]
+id = "gloss"
+ru = "Глянец"
+en = "Gloss"
+unit = "%"
+value = 90
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "scene"
+ru = "Фон"
+en = "Background"
+choices = ["nature", "plain"]
+
+[tip]
+ru = "Возьмите один природный мотив и один стеклянный предмет, остальное — чистое небо. Рыбы, сияние и город сразу — уже пародия."
+en = "Take one nature motif and one glass object, and leave the rest as open sky. Fish, aurora and a city at once is parody."
+
+[[practice]]
+ru = "Выберите настоящий пейзаж по теме: озеро для погоды, луг для эко-товара."
+en = "Choose a real landscape that fits: a lake for weather, a meadow for an eco product."
+
+[[practice]]
+ru = "Положите сверху одну стеклянную панель с тонким белым краем."
+en = "Put one glass panel on top with a thin white edge."
+
+[[practice]]
+ru = "Нарисуйте блик на верхней половине кнопки и свечение снизу."
+en = "Draw the shine on the upper half of the button and a glow at the bottom."
+
+[[practice]]
+ru = "Наберите текст тёмным по светлому стеклу, мягким гротеском."
+en = "Set text dark on light glass in a soft sans serif."
+
+[[practice]]
+ru = "Проверьте контраст поверх самого пёстрого места фона."
+en = "Check the contrast over the busiest spot of the background."
+
+[prompt]
+ru = "Сделай экран погоды на озере в стиле Frutiger Aero: фон {scene}, одна стеклянная панель с белым краем, глянцевые кнопки с бликом на верхней половине силой {gloss}%, пара пузырей. Палитра: голубой, бирюзовый, зелёный. Шрифт — гуманистический гротеск, текст тёмный, контраст от 4.5:1 и под бликом."
+en = "Make a lake weather screen in the Frutiger Aero style: {scene} background, one glass panel with a white edge, glossy buttons with shine on the upper half at {gloss}%, a couple of bubbles. Palette: sky blue, turquoise, green. A humanist sans serif, dark text, contrast at least 4.5:1 under the shine too."
+
+[image]
+ru = "Реклама техники 2008 года: стеклянный глянцевый шар с резким бликом лежит на росистой траве крупным планом, чистое голубое небо, мягкое боке, капли воды, изогнутая прозрачная лента света. Яркие голубой и зелёный, полуденное солнце сзади, много пустого неба сверху."
+en = "A 2008 technology ad: a glossy glass orb with a crisp highlight resting on dewy grass in macro, clear blue sky, soft bokeh, water droplets, a curved translucent ribbon of light. Bright cyan and leaf green, midday sun from behind, plenty of open sky above."
+
+[[confused]]
+name = "Y2K"
+ru = "Раньше, на рубеже 2000-х: хром, цветной пластик, космос. Здесь трава, вода и стекло."
+en = "Earlier, around the year 2000: chrome, colored plastic, space age. Here it is grass, water and glass."
+
+[[confused]]
+name = "glassmorphism"
+ru = "Матовое размытое стекло без глянца и пейзажа."
+en = "Frosted blurred glass with no shine and no landscape."
+
+[[confused]]
+name = "skeuomorphism"
+ru = "Шире: любой интерфейс, похожий на настоящий предмет. Для Frutiger Aero это один из приёмов."
+en = "Wider: any interface that imitates a real object. For Frutiger Aero it is one ingredient."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sky">
+  <svg class="land" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="frutiger-aero-hill" x2="0" y2="1"><stop stop-color="#c8f06a"/><stop offset="1" stop-color="#3f9a1c"/></linearGradient><linearGradient id="frutiger-aero-lake" x2="0" y2="1"><stop stop-color="#d9f8ff"/><stop offset="1" stop-color="#27a7d8"/></linearGradient></defs><path fill="#8fd3a8" d="M0 26Q60 4 130 22T320 12v40H0z"/><path fill="url(#frutiger-aero-lake)" d="M0 34h320v40H0z"/><path fill="url(#frutiger-aero-hill)" d="M0 44Q70 36 150 58T320 50v40H0z"/></svg>
+  <svg class="grass" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <i class="bubble one" data-is="bubbles"></i><i class="bubble two"></i><i class="bubble three"></i>
+  <div class="glass" data-is="glass panel">
+    <div class="now"><i class="orb"></i><div><b class="deg" role="status"></b><p class="place"></p></div></div>
+    <div class="days" role="group" aria-label="Days"><button type="button" data-is="gloss">[[Сегодня|Today]]</button><button type="button">[[Завтра|Tomorrow]]</button></div>
+  </div>
+  <i class="ground" data-is="nature"></i>
+</div>
+'''
+css = '''
+.sky { position: relative; overflow: hidden; padding: 26px 18px 58px; border-radius: 14px; background: radial-gradient(60% 70% at 78% 0, #fff, #fff0), linear-gradient(#1c8fe0, #7fd0f7 55%, #e4faff); color: #06304f; font-family: "Segoe UI", Frutiger, "Myriad Pro", "Lucida Grande", "Golos Text", sans-serif; }
+.land, .grass { position: absolute; left: 0; bottom: 0; width: 100%; height: 88px; }
+.grass { height: 40px; }
+.plain { background: #dfe5ec; }
+.plain :is(.land, .grass, .bubble) { opacity: 0; }
+.bubble { position: absolute; border-radius: 50%; width: 44px; height: 44px; right: 12px; top: 10px; background: radial-gradient(circle at 32% 26%, #fff 0 9%, #fff0 12%), radial-gradient(circle at 70% 80%, #ffffffb0, #fff0 34%), radial-gradient(circle, #fff0 56%, #ffffffd0 70%); box-shadow: 0 2px 6px #0a5a9a40; }
+.bubble.two { width: 20px; height: 20px; right: 62px; top: 6px; }
+.bubble.three { width: 26px; height: 26px; right: auto; left: 8px; top: auto; bottom: 62px; z-index: 1; }
+.glass { position: relative; max-width: 380px; margin: 0 auto; padding: 14px; border: 1px solid #fff; border-radius: 16px; background: linear-gradient(#ffffffe0, #ffffffa8 48%, #ffffff8c 50%, #ffffffc4); box-shadow: 0 6px 18px #04416e55, inset 0 0 0 1px #ffffff90; }
+.now { display: flex; align-items: center; gap: 12px; }
+.deg { display: block; font-size: 2.25rem; font-weight: 400; line-height: 1; }
+.place { margin-top: 4px; font-size: 0.875rem; font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+.orb { position: relative; flex: none; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 50% 100%, rgb(255 255 200 / var(--gloss)), #fff0 60%), var(--orb, #ff9d0a); box-shadow: 0 3px 8px #0006, inset 0 0 0 1px #0002; }
+.orb::before { content: ""; position: absolute; left: 14%; right: 14%; top: 4%; height: 46%; border-radius: 50%; background: linear-gradient(#fff, #ffffff30); opacity: var(--gloss); }
+.days { display: flex; gap: 8px; margin-top: 12px; }
+.days button { position: relative; flex: 1 1 auto; min-height: 42px; padding: 0 8px; border: 1px solid #2b6d10; border-radius: 99px; background: radial-gradient(80% 90% at 50% 115%, rgb(240 255 160 / var(--gloss)), #fff0), #7ccb2e; font-size: 0.9375rem; font-weight: 600; color: #0c2c02; }
+.days button[aria-pressed="false"] { border-color: #5b7f9b; background: radial-gradient(80% 90% at 50% 115%, rgb(255 255 255 / var(--gloss)), #fff0), #cfe3f1; color: #06304f; }
+.days button::before { content: ""; position: absolute; left: 4%; right: 4%; top: 1px; height: 48%; border-radius: 99px 99px 40px 40px / 99px 99px 12px 12px; background: linear-gradient(#fffffff0, #ffffff50); opacity: var(--gloss); }
+.days button > span { position: relative; }
+.ground { position: absolute; right: 0; bottom: 0; width: 60%; height: 34px; }
+'''
+js = '''
+const sky = demo.querySelector(".sky"), deg = demo.querySelector(".deg"), place = demo.querySelector(".place"), orb = demo.querySelector(".orb"), days = [...demo.querySelectorAll(".days button")];
+let blades = "";
+for (let x = -4; x < 324; x += 3.4) { const h = 16 + 20 * Math.abs(Math.sin(x * 1.7) * Math.cos(x * 0.31)), lean = 9 * Math.sin(x * 0.9); blades += '<path fill="' + ["#2f8a14", "#56b226", "#8fdc3c"][Math.round(x * 7) % 3 < 0 ? 0 : Math.round(x * 7) % 3] + '" d="M' + x + " 44Q" + (x + 1) + " " + (44 - h / 2) + " " + (x + lean) + " " + (44 - h) + "Q" + (x + 5) + " " + (44 - h / 2) + " " + (x + 5) + ' 44z"/>'; }
+demo.querySelector(".grass").innerHTML = blades;
+const DAYS = [["+22°", "Озеро Ясное: штиль, вода прозрачная", "Clear Lake: calm, the water is glassy", "#ff9d0a"], ["+17°", "Озеро Ясное: лёгкая волна, купаться можно", "Clear Lake: gentle waves, still warm", "#2f9fe8"]];
+const show = (index) => {
+  const [degrees, ru, en, color] = DAYS[index];
+  deg.textContent = degrees;
+  kit.say(place, ru, en);
+  orb.style.setProperty("--orb", color);
+  days.forEach((button, at) => { button.ariaPressed = at === index; });
+  if (kit.calm.matches) return;
+  demo.querySelectorAll(".bubble").forEach((bubble, at) => bubble.animate({ translate: ["0 0", "4px " + (-7 - at * 2) + "px", "0 0"] }, { duration: 1400 + at * 200, easing: "ease-in-out" }));
+};
+days.forEach((button, index) => button.addEventListener("click", () => show(index)));
+show(0);
+return (knobs) => { sky.style.setProperty("--gloss", knobs.gloss / 100); sky.classList.toggle("plain", knobs.scene === "plain"); };
+'''

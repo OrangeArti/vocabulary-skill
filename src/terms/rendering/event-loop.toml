@@ -5,6 +5,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
   "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
   "https://html.spec.whatwg.org/multipage/webappapis.html",
+  "https://web.dev/articles/optimize-long-tasks",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "Calls a function before the next redraw. Good for animation."
 name = "long task"
 ru = "Задача дольше 50 ms. Её делят на части или уносят в Web Worker."
 en = "A task longer than 50 ms. Split it into parts or move it to a Web Worker."
+
+[tip]
+ru = "Перед тяжёлой работой дайте браузеру показать отклик, а дальше делайте паузы через `await scheduler.yield()`, с запасным `setTimeout`."
+en = "Before heavy work let the browser paint feedback, then pause along the way with `await scheduler.yield()`, falling back to `setTimeout`."
 
 [prompt]
 ru = "Страница замирает при обработке большого списка: call stack занят слишком долго. Раздели работу на части короче 50 ms и между ними отдавай управление в event loop, чтобы нажатия срабатывали."

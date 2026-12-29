@@ -2,7 +2,11 @@ term = "Message queue"
 level = "base"
 kind = "standard"
 aliases = ["job queue", "task queue"]
-sources = ["https://aws.amazon.com/message-queue/", "https://www.rabbitmq.com/docs/queues"]
+sources = [
+  "https://aws.amazon.com/message-queue/",
+  "https://www.rabbitmq.com/docs/queues",
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html",
+]
 
 [what]
 ru = "Очередь задач между программами. Одна кладёт, другая берёт, когда готова. Никто никого не ждёт."
@@ -52,6 +56,10 @@ en = "The message will arrive, but sometimes twice. The code has to cope with th
 name = "queue length"
 ru = "Сколько сообщений ждёт. Если число растёт, обработчики не успевают."
 en = "How many messages are waiting. If it keeps growing, the consumers cannot keep up."
+
+[tip]
+ru = "Следите не только за длиной очереди, но и за возрастом самого старого сообщения: он показывает, сколько на деле ждут."
+en = "Watch the age of the oldest message, not just the queue length: it shows how long work is really waiting."
 
 [prompt]
 ru = "Отправку писем убери из запроса в message queue: сервер кладёт задачу и сразу отвечает 202, а consumer забирает её и отправляет. Подтверждай (ack) только после успешной отправки."

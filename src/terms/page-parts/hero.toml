@@ -2,7 +2,13 @@ term = "Hero"
 level = "base"
 kind = "standard"
 aliases = ["hero section", "hero banner"]
-sources = ["https://getbootstrap.com/docs/5.3/examples/heroes/", "https://web.dev/articles/lcp", "https://web.dev/articles/optimize-lcp"]
+sources = [
+  "https://getbootstrap.com/docs/5.3/examples/heroes/",
+  "https://web.dev/articles/lcp",
+  "https://web.dev/articles/optimize-lcp",
+  "https://web.dev/articles/optimize-cls",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+]
 
 [what]
 ru = "Большой первый блок страницы. За пару секунд объясняет, что здесь предлагают и что нажать."
@@ -16,6 +22,7 @@ en = ["big first screen with a title", "large picture with text at the top", "fi
 name = "headline"
 ru = "Крупный заголовок: что человек получит. На странице это обычно `h1`."
 en = "The large title: what the person gets. It is usually the `h1` of the page."
+pro = { ru = "Заголовку часто добавляют `text-wrap: balance`, чтобы на последней строке не оставалось одно слово.", en = "Headlines often get `text-wrap: balance`, so one word is not left alone on the last line." }
 
 [[parts]]
 name = "subheadline"
@@ -66,6 +73,10 @@ unit = "px"
 value = 22
 min = 16
 max = 32
+
+[tip]
+ru = "Картинку hero грузите первой: без `loading=\"lazy\"`, с `fetchpriority=\"high\"`. Место под неё задайте заранее."
+en = "Load the hero image first: no `loading=\"lazy\"`, add `fetchpriority=\"high\"`, and reserve its space."
 
 [prompt]
 ru = "Сделай hero, раскладка {layout}: headline {size} px на телефоне и крупнее на компьютере, под ним одна строка subheadline, одна кнопка CTA и картинка. Картинку загружай сразу, без lazy loading."

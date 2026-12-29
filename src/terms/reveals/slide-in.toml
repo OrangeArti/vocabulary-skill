@@ -1,0 +1,156 @@
+term = "Slide in"
+level = "base"
+kind = "heuristic"
+aliases = ["fly in", "slide up"]
+sources = [
+  "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/main/skills/make-interfaces-feel-better/animations.md",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://atlassian.design/foundations/motion/",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+]
+
+[what]
+ru = "Элемент встаёт на место с небольшого сдвига и одновременно проступает. Панели и шторки выезжают целиком, из-за края экрана."
+en = "The element settles into place from a small shift while fading in. Panels and sheets travel all the way from the edge of the screen."
+
+[search]
+ru = ["элемент выезжает снизу", "карточка приподнимается при появлении", "уведомление въезжает сбоку", "появление со сдвигом"]
+en = ["element slides up into place", "notification comes in from the side", "appears with a small shift"]
+
+[[parts]]
+name = "final place"
+side = "above"
+ru = "Обычное место элемента. Здесь движение заканчивается."
+en = "The normal place of the element. The motion ends here."
+
+[[parts]]
+name = "start"
+side = "below"
+ru = "Откуда элемент начинает движение. Пунктир показывает это место."
+en = "Where the element starts moving. The dashed frame marks the spot."
+pro = { ru = "Хватает 8–12 px. Глаз замечает направление, а ждать не приходится.", en = "8–12 px is enough. The eye catches the direction and nobody has to wait." }
+
+[[options]]
+name = "8–12 px"
+ru = "Лёгкий сдвиг вместе с проявлением: карточки, сообщения, заголовки."
+en = "A light shift with a fade: cards, messages, headings."
+
+[[options]]
+name = "from the edge"
+ru = "Весь путь от края: шторка, боковое меню, уведомление."
+en = "The whole way from the edge: a sheet, a side menu, a notification."
+
+[[options]]
+name = "direction"
+ru = "Снизу, сверху, сбоку. Сторона подсказывает, где элемент живёт и куда уйдёт."
+en = "From below, above or the side. It hints at where the element lives and where it will go."
+
+[[options]]
+name = "translate"
+ru = "Свойство CSS для сдвига. Соседи остаются на местах, в отличие от `top` и `margin`."
+en = "The CSS property for the shift. Unlike `top` and `margin`, it leaves the neighbors in place."
+
+[[knobs]]
+id = "distance"
+ru = "Сдвиг"
+en = "Distance"
+unit = "px"
+value = 12
+min = 0
+max = 48
+good = [8, 12]
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 0
+max = 1000
+step = 50
+good = [150, 400]
+
+[tip]
+ru = "Обычной карточке хватает сдвига 8–12 px с проявлением. Весь путь от края оставьте шторкам и боковым панелям."
+en = "A regular card needs only an 8–12 px shift with a fade. Leave the full trip from the edge to sheets and side panels."
+
+[[practice]]
+ru = "Выберите сторону по смыслу: то, что живёт внизу экрана, приходит снизу."
+en = "Pick the side by meaning: what lives at the bottom of the screen comes from the bottom."
+
+[[practice]]
+ru = "Возьмите сдвиг 8–12 px и добавьте `opacity` от 0 до 1."
+en = "Take a shift of 8–12 px and add `opacity` from 0 to 1."
+
+[[practice]]
+ru = "Двигайте 150–400 ms с ease-out. Чем больше элемент и путь, тем ближе к верхней границе."
+en = "Move it for 150–400 ms with ease-out. The bigger the element and the trip, the closer to the upper limit."
+
+[[practice]]
+ru = "Уводите в ту же сторону, откуда пришёл, и немного быстрее."
+en = "Send it back the way it came, a little faster."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите сдвиг и оставьте проявление."
+en = "Under `prefers-reduced-motion` drop the shift and keep the fade."
+
+[prompt]
+ru = "Сделай появление карточки через slide-in: translateY от {distance} px до 0 вместе с opacity от 0 до 1, {duration} ms, ease-out. Двигай через transform, а не top. При prefers-reduced-motion только opacity."
+en = "Bring the card in with a slide-in: translateY from {distance} px to 0 together with opacity from 0 to 1, {duration} ms, ease-out. Use transform, not top. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "scroll reveal"
+ru = "Момент запуска: элемент появляется, когда до него докрутили. Само движение часто и есть slide in."
+en = "The trigger: an element appears when you scroll to it. The motion itself is often a slide in."
+
+[[confused]]
+name = "drawer"
+ru = "Сама выезжающая панель. Slide in — движение, которым она открывается."
+en = "The panel itself. Slide in is the motion that opens it."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="screen">
+    <span class="line"></span><span class="line short"></span>
+    <div class="place" data-is="final place">
+      <span class="start" data-is="start"></span>
+      <div class="card-in"><span class="face"></span><span class="col"><b>[[Анна|Anna]]</b><span>[[Буду через 5 минут|Be there in 5 min]]</span></span></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Показать|Play]]</button>
+    <button type="button" class="btn ghost">[[От края|From the edge]]</button>
+  </div>
+</div>
+'''
+css = '''
+.screen { display: grid; gap: 12px; width: min(100%, 320px); margin: 0 auto; padding: 16px 16px 52px; overflow: hidden; border-radius: 16px; background: #fff; color: var(--ink); }
+.short { width: 60%; }
+.place { position: relative; margin-top: 4px; }
+.card-in { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; border-radius: 12px; background: var(--movement); color: #fff; line-height: 1.25; }
+.card-in .col { gap: 2px; }
+.face { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #ffd9b0; }
+.start { position: absolute; inset: 0; border: 2px dashed var(--movement); border-radius: 12px; translate: 0 var(--distance); }
+.row { justify-content: center; gap: 16px; margin-top: 8px; }
+'''
+js = '''
+const card = demo.querySelector(".card-in");
+const [near, far] = demo.querySelectorAll("button");
+let set;
+const play = (from) => {
+  for (const running of card.getAnimations()) running.cancel();
+  const frames = kit.calm.matches ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 " + from, "0 0"] };
+  card.animate(frames, { duration: set.duration, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+};
+near.addEventListener("click", () => play(set.distance + "px"));
+far.addEventListener("click", () => play("200%"));
+return (knobs) => {
+  const first = !set;
+  set = knobs;
+  demo.style.setProperty("--distance", knobs.distance + "px");
+  if (!first) play(knobs.distance + "px");
+};
+'''

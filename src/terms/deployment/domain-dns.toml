@@ -5,6 +5,7 @@ aliases = ["domain name", "Domain Name System"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
   "https://datatracker.ietf.org/doc/html/rfc1035",
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Subdomain_takeover",
 ]
 
 [what]
@@ -60,6 +61,10 @@ en = "How many seconds an old answer may be remembered: `3600` is an hour. This 
 name = "subdomain"
 ru = "Имя внутри вашего домена: `blog.shop.example`. Отдельно покупать не нужно."
 en = "A name inside your domain: `blog.shop.example`. No need to buy it separately."
+
+[tip]
+ru = "Отключая сервис, сначала удалите DNS-запись, которая на него ведёт. Забытый поддомен чужой человек может занять своим сайтом."
+en = "When you retire a service, delete the DNS record pointing to it first. Someone else can take over a forgotten subdomain with their own site."
 
 [prompt]
 ru = "Подключи домен shop.example к моему серверу. Напиши, какие DNS-записи добавить у регистратора для самого домена и для www. За сутки до переезда уменьши TTL до 300, а после проверь, что сайт открывается по HTTPS."

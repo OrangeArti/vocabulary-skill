@@ -5,6 +5,9 @@ aliases = ["modal dialog", "modal window", "dialog"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
   "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "https://interfaces.rauno.me/",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
 ]
 
 [what]
@@ -82,6 +85,26 @@ value = 60
 min = 10
 max = 90
 step = 5
+
+[tip]
+ru = "Окно показывайте за 200–300 ms, растя примерно с 80% с проявлением, а убирайте быстрее, чем открыли."
+en = "Show the dialog in 200–300 ms, growing from about 80% while fading in, and remove it faster than it appeared."
+
+[[practice]]
+ru = "Задайте открытому окну `scale: 1` и `opacity: 1`, закрытому — меньший масштаб и прозрачность."
+en = "Give the open dialog `scale: 1` and `opacity: 1`, the closed one a smaller scale and zero opacity."
+
+[[practice]]
+ru = "Опишите старт первого показа в `@starting-style`."
+en = "Describe the first-show start state in `@starting-style`."
+
+[[practice]]
+ru = "Добавьте `display` и `overlay` в `transition` с `allow-discrete`, чтобы было видно и закрытие."
+en = "Add `display` and `overlay` to `transition` with `allow-discrete` so the exit is visible too."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте только проявление."
+en = "Under `prefers-reduced-motion` keep only the fade."
 
 [prompt]
 ru = "Сделай modal на теге dialog через showModal(): ширина до {width} px, backdrop {dim}%, заголовок, крестик, снизу кнопки «Отмена» и «Создать». Закрывается по Escape и по нажатию на backdrop. Фокус возвращается на кнопку, которая открыла окно."

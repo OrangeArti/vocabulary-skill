@@ -1,0 +1,150 @@
+term = "Hover zoom"
+level = "base"
+kind = "heuristic"
+aliases = ["image zoom on hover", "zoom on hover"]
+sources = [
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://interfaces.rauno.me/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Картинка под курсором немного увеличивается, а рамка нет: всё, что вышло за края, обрезается."
+en = "An image under the cursor grows a little while its frame stays the same size. Whatever spills over the edges is cut off."
+
+[search]
+ru = ["картинка увеличивается при наведении", "фото приближается внутри карточки", "картинка растёт, а рамка нет", "зум картинки мышкой"]
+en = ["image grows on hover", "photo zooms inside its card", "picture scales but the frame does not"]
+
+[[parts]]
+name = "image"
+side = "above"
+ru = "Картинка. Растёт из центра, вокруг ничего не сдвигается."
+en = "The image. It grows from the center and nothing around it moves."
+
+[[parts]]
+name = "frame"
+side = "below"
+ru = "Рамка с `overflow: hidden`. Её размер не меняется, всё лишнее она обрезает."
+en = "The frame with `overflow: hidden`. Its size never changes and it cuts off the rest."
+pro = { ru = "Скругление задавайте рамке, а не картинке: углы останутся одинаковыми при любом увеличении.", en = "Round the corners of the frame, not the image: they stay the same at any zoom." }
+
+[[options]]
+name = "scale"
+ru = "Во сколько раз растёт картинка. Часто 1.03–1.1."
+en = "How much the image grows. Often 1.03–1.1."
+
+[[options]]
+name = "overflow: hidden"
+ru = "Без него картинка вылезет на текст и соседние карточки."
+en = "Without it the image spills over the text and the cards nearby."
+
+[[options]]
+name = "transform-origin"
+ru = "Точка, из которой идёт рост. По умолчанию центр."
+en = "The point the growth starts from. The center by default."
+
+[[options]]
+name = "trigger"
+ru = "Зум часто запускают наведением на всю карточку, а не только на фото."
+en = "The zoom often starts when the whole card is hovered, not just the photo."
+
+[[knobs]]
+id = "scale"
+ru = "Увеличение"
+en = "Zoom"
+unit = "%"
+value = 105
+min = 100
+max = 140
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 0
+max = 1000
+step = 50
+good = [100, 300]
+
+[tip]
+ru = "Увеличивайте фото, а не карточку, и чуть-чуть: часто до 105%. Рамке нужен overflow: hidden, иначе фото закроет текст."
+en = "Zoom the photo, not the card, and only a little: often to 105%. The frame needs overflow: hidden or the photo covers the text."
+
+[[practice]]
+ru = "Поставьте рамке `overflow: hidden` и скругление."
+en = "Give the frame `overflow: hidden` and rounded corners."
+
+[[practice]]
+ru = "Запускайте зум наведением на всю карточку, если она целиком ведёт на страницу."
+en = "Start the zoom when the whole card is hovered, if all of it is a link."
+
+[[practice]]
+ru = "Возьмите фото с запасом по размеру, чтобы при увеличении оно не стало мутным."
+en = "Use a photo a bit larger than the frame, so it stays sharp when zoomed."
+
+[[practice]]
+ru = "Оберните эффект в `@media (hover: hover) and (pointer: fine)`: на телефоне он может залипнуть после касания."
+en = "Wrap the effect in `@media (hover: hover) and (pointer: fine)`: on a phone it can get stuck after a tap."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите увеличение, а карточку выделите цветом или рамкой."
+en = "Under `prefers-reduced-motion` drop the zoom and mark the card with color or a border."
+
+[prompt]
+ru = "Добавь фото в карточках hover zoom: при наведении на карточку картинка растёт до {scale}% через transform за {duration} ms ease-out, рамка с overflow: hidden не меняется. Только в @media (hover: hover) and (pointer: fine). При prefers-reduced-motion без увеличения."
+en = "Add a hover zoom to the card photos: when the card is hovered, the image grows to {scale}% with transform in {duration} ms ease-out, and the frame with overflow: hidden keeps its size. Only in @media (hover: hover) and (pointer: fine). No zoom under prefers-reduced-motion."
+
+[[confused]]
+name = "hover lift"
+ru = "Поднимается вся карточка, картинка внутри не растёт."
+en = "The whole card rises; the image inside does not grow."
+
+[[confused]]
+name = "lightbox"
+ru = "Открывает фото крупно поверх страницы, и по нажатию, а не наведению."
+en = "Opens the photo large over the page, on click rather than hover."
+
+[demo]
+html = '''
+<div class="col">
+  <button type="button" class="tour clip">
+    <span class="frame" data-is="frame"><svg data-is="image" viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#bcd3ea" d="M0 0h280v120H0z"/><circle cx="214" cy="32" r="15" fill="#ffd23f"/><path fill="#7d93b5" d="M0 92l62-60 48 48 34-28 76 68H0z"/><path fill="#4a6285" d="M90 120l74-74 116 74z"/><path fill="#fff" d="M164 46l-20 20 14-3 10 7 8-8 14 1z"/><path fill="#2f6b4c" d="M0 104q70-22 140 0t140-4v20H0z"/></svg></span>
+    <span class="about"><b>[[Поход в горы|Mountain hike]]</b><span>[[Наведите или нажмите|Hover or tap]]</span></span>
+  </button>
+  <button type="button" class="btn ghost start" aria-pressed="true">[[Обрезать по рамке|Clip to the frame]]</button>
+</div>
+'''
+css = '''
+.col { justify-items: center; max-width: 320px; margin: 0 auto; }
+.tour { width: 100%; padding: 12px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); text-align: left; }
+.frame { display: block; height: 108px; border-radius: 8px; }
+.clip .frame { overflow: hidden; }
+.frame svg { display: block; width: 100%; height: 100%; transition: scale var(--time) ease-out; }
+.zoom .frame svg { scale: var(--scale); }
+.start { justify-self: start; }
+.about { display: grid; padding-top: 10px; line-height: 1.35; }
+.about > span { color: var(--muted); }
+.btn { margin-top: 4px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .zoom .frame svg { scale: none; } .zoom { box-shadow: 0 0 0 3px var(--point); } }
+'''
+js = '''
+const [tour, clip] = demo.querySelectorAll("button");
+const zoom = (on) => tour.classList.toggle("zoom", on);
+tour.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && zoom(true));
+tour.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && zoom(false));
+// Пальцем навести нельзя: касание включает и выключает
+tour.addEventListener("pointerdown", (event) => event.pointerType !== "mouse" && zoom());
+tour.addEventListener("focus", () => tour.matches(":focus-visible") && zoom(true));
+tour.addEventListener("blur", () => zoom(false));
+clip.addEventListener("click", () => clip.setAttribute("aria-pressed", tour.classList.toggle("clip")));
+return (knobs) => {
+  demo.style.setProperty("--scale", knobs.scale / 100);
+  demo.style.setProperty("--time", knobs.duration + "ms");
+};
+'''

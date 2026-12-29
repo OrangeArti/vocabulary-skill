@@ -1,0 +1,179 @@
+term = "AI disclosure"
+level = "base"
+kind = "standard"
+aliases = ["AI label", "made with AI notice", "AI transparency label"]
+sources = [
+  "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+  "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations",
+  "https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content",
+]
+
+[what]
+ru = "Видимая подпись о том, что материал сделан или изменён с помощью ИИ, и как именно. В ЕС для части случаев она обязательна."
+en = "A visible note that content was made or changed with AI, and how. In the EU some cases require it."
+
+[search]
+ru = ["пометка сделано нейросетью", "нужно ли подписывать картинки от ии", "маркировка ии контента", "как указать что текст написал ии", "закон о дипфейках"]
+en = ["label AI generated content", "do I have to say it was made with AI", "AI notice on images", "deepfake label law"]
+
+[[parts]]
+name = "label"
+side = "above"
+ru = "Подпись рядом с самим материалом, а не внизу сайта."
+en = "The note next to the content itself, not in the site footer."
+pro = { ru = "Назовите три вещи: что сделал ИИ, что сделал человек, кто проверил.", en = "Name three things: what AI did, what a person did, who checked it." }
+
+[[parts]]
+name = "duty"
+side = "below"
+ru = "Что говорит статья 50 закона ЕС об ИИ об этом случае."
+en = "What Article 50 of the EU AI Act says about this case."
+
+[[options]]
+name = "deepfake"
+ru = "Правдоподобные фото, видео или звук о том, чего не было. В ЕС автор публикации обязан это раскрыть со 2 августа 2026 года."
+en = "Believable image, video or sound of something that did not happen. In the EU whoever publishes it must say so, since 2 August 2026."
+
+[[options]]
+name = "public text"
+ru = "Текст от ИИ о том, что важно обществу. В ЕС без пометки можно, только если человек его проверил и кто-то отвечает за выпуск."
+en = "AI text on matters of public interest. The EU requires a note unless a person reviewed it and someone holds editorial responsibility."
+
+[[options]]
+name = "art and satire"
+ru = "Для явно художественных и сатирических дипфейков правило мягче: сказать об ИИ, не мешая смотреть."
+en = "For clearly artistic or satirical deepfakes the rule is lighter: mention AI without spoiling the work."
+
+[[options]]
+name = "EU icons"
+ru = "Еврокомиссия даёт бесплатные значки: «полностью создано ИИ» и «частично изменено ИИ»."
+en = "The European Commission offers free icons: “fully AI-generated” and “partially AI-modified”."
+
+[[options]]
+name = "other countries"
+ru = "Правила свои, и они меняются. Перед публикацией проверьте закон страны, где ваши читатели. Это справка, а не юридический совет."
+en = "Rules differ and change. Before publishing check the law where your readers are. This is a reference, not legal advice."
+
+[tip]
+ru = "Пишите, что именно сделал ИИ и кто проверил: «Рисунок сделан ИИ, цвета правила художница». Общая плашка ничего не объясняет."
+en = "Say what AI did and who checked it: “Drawn with AI, colors corrected by our artist”. A general badge explains nothing."
+
+[[practice]]
+ru = "Спросите: удивится ли читатель, узнав, как это сделано? Если да, подпишите, даже когда закон молчит."
+en = "Ask: would readers be surprised to learn how it was made? If so, label it even where no law asks."
+
+[[practice]]
+ru = "Проверьте, похоже ли это на съёмку настоящих людей, мест или событий."
+en = "Check whether it looks like footage of real people, places or events."
+
+[[practice]]
+ru = "Напишите одной фразой, что сделал ИИ, а что человек."
+en = "Write in one phrase what AI did and what a person did."
+
+[[practice]]
+ru = "Поставьте подпись рядом с материалом так, чтобы её увидели сразу."
+en = "Put the note next to the content, where people see it at once."
+
+[[practice]]
+ru = "Для спорных случаев спросите юриста, а не нейросеть."
+en = "For unclear cases ask a lawyer, not a model."
+
+[prompt]
+ru = "Добавь к материалам подпись об ИИ. В редакторе нужны поля: что сделал ИИ, что сделал человек, кто проверил. На странице показывай их одной фразой прямо под заголовком или картинкой, текстом с контрастом от 4.5:1, а не только значком. Если поле «кто проверил» пустое, не давай опубликовать новость без пометки."
+en = "Add an AI note to our content. The editor needs fields for what AI did, what a person did and who checked it. On the page show them as one phrase right under the headline or picture, as text with at least 4.5:1 contrast, not only an icon. If “who checked it” is empty, do not let a news item go out without the note."
+
+[[confused]]
+name = "Content Credentials"
+ru = "Подписанные данные внутри файла, их читает программа. Здесь подпись для людей."
+en = "Signed data inside the file, read by software. This is a note for people."
+
+[[confused]]
+name = "watermark"
+ru = "Метка в самой картинке, часто невидимая. Она не объясняет, что именно сделал ИИ."
+en = "A mark in the picture itself, often invisible. It does not say what AI did."
+
+[[confused]]
+name = "AI-powered badge"
+ru = "Реклама функции. Подпись отвечает на другой вопрос: откуда взялся этот материал."
+en = "An ad for a feature. Disclosure answers another question: where this content came from."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="paper">
+  <p class="made" data-is="label"></p>
+  <div class="story">
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <g class="s0"><path d="M0 0h96v96H0z" fill="#7d2f36"/><path d="M0 0h14v96H0zM28 0h14v96H28zM56 0h14v96H56zM84 0h12v96H84z" fill="#6b242b"/><path d="M20 96q2-34 28-34t28 34z" fill="#22304a"/><path d="M40 62l8 18 8-18z" fill="#fff"/><path d="M46 66h4l2 14-4 5-4-5z" fill="#c9a13b"/><path d="M42 52h12v12q-6 5-12 0z" fill="#c98f6d"/><ellipse cx="48" cy="40" rx="14" ry="17" fill="#e0ab88"/><path d="M33 38q-2-20 15-20t15 20q-4-10-15-10t-15 10z" fill="#d8d3cb"/><path d="M42 40h3M51 40h3M43 49q5 4 10 0" stroke="#4a2c1f" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M8 78h80v18H8z" fill="#a9793f"/><path d="M30 78l2-14M66 78l-2-14" stroke="#1b1b1b" stroke-width="2.500"/><circle cx="33" cy="62" r="3.500"/><circle cx="63" cy="62" r="3.500"/><circle cx="78" cy="19" r="13" fill="#fff"/><path d="M74 12l11 7-11 7z" fill="#14213d"/></g>
+      <g class="s1"><path d="M0 0h96v96H0z" fill="#bcd9e4"/><path d="M0 40l20-16 18 12 24-20 34 26v54H0z" fill="#8fb3a5"/><path d="M0 62q16-6 32 0t32 0 32 0v34H0z" fill="#3f7f9c"/><path d="M0 76q16-6 32 0t32 0 32 0" stroke="#d9eef5" stroke-width="2.500" fill="none"/><path d="M0 44h96v7H0z" fill="#5b4636"/><path d="M10 51h7v24h-7zM45 51h7v26h-7zM80 51h7v24h-7z" fill="#5b4636"/><path d="M0 34h96M8 34v10M28 34v10M48 34v10M68 34v10M88 34v10" stroke="#5b4636" stroke-width="2.500"/><path d="M36 36h26v12H36z" fill="#fff" stroke="#b3261e" stroke-width="3"/><path d="M41 42h16" stroke="#b3261e" stroke-width="3"/></g>
+      <g class="s2"><path d="M0 0h96v96H0z" fill="#ffe3b0"/><circle cx="28" cy="72" r="15" fill="none" stroke="#2d3d6b" stroke-width="4"/><circle cx="72" cy="72" r="15" fill="none" stroke="#2d3d6b" stroke-width="4"/><path d="M28 72l14-22h20l10 22M42 50l8 22h-22M62 50L50 72M62 50l-3-9h8" stroke="#d9542b" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M34 44q-4-24 14-22 14 2 12 22z" fill="#4c8a78"/><path d="M58 28q12-2 14-10-10-2-16 6zM35 30q-10-2-10 7t10 5" fill="none" stroke="#4c8a78" stroke-width="5" stroke-linecap="round"/><path d="M39 22q8-8 17 0z" fill="#2f6455"/><circle cx="48" cy="15" r="3" fill="#2f6455"/><path d="M74 14q3-5 0-9M81 16q3-6 0-11" stroke="#2d3d6b" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>
+    </svg>
+    <div><small class="rubric"></small><b class="title"></b></div>
+  </div>
+</div>
+<div class="set">
+  <label>[[Что публикуем|What we publish]]
+    <select>
+      <option value="0" data-ru="Видео с мэром" data-en="Mayor video"></option>
+      <option value="1" data-ru="Новость без редактора" data-en="News, no editor"></option>
+      <option value="2" data-ru="Новость с редактором" data-en="News, edited"></option>
+      <option value="3" data-ru="Рисунок для блога" data-en="Blog drawing"></option>
+    </select>
+  </label>
+  <div class="mode" role="group" aria-label="Label"><button type="button" aria-pressed="false">[[По умолчанию|Default]]</button><button type="button" aria-pressed="true">[[Намеренно|On purpose]]</button></div>
+</div>
+<p class="law" role="status" data-is="duty"></p>
+'''
+css = '''
+.paper { padding: 10px; border: 1px solid #b9b2a3; background: #fffef9; color: #1d1b17; }
+.made { display: grid; align-content: center; min-height: 3.6em; margin-bottom: 10px; padding: 4px 8px; border-left: 6px solid #14213d; background: #ffe58a; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.made.vague { border-color: #8b8fa0; background: #eceef4; font-weight: 400; }
+.story { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; }
+.story svg { display: block; width: 84px; height: 84px; }
+.story g { display: none; }
+.story .on { display: inline; }
+.rubric { display: block; font-size: 0.8125rem; }
+.title { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.15; }
+.set { display: grid; gap: 8px; margin-top: 10px; }
+.set label { display: grid; gap: 2px; font-size: 0.875rem; font-weight: 600; }
+.set select { width: 100%; min-height: 40px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-size: 1rem; font-weight: 400; }
+.mode { display: grid; grid-template-columns: 1fr 1fr; }
+.mode button { min-height: 40px; padding: 0 2px; border: 2px solid var(--ink); background: #fff; font-size: 0.875rem; font-weight: 600; }
+.mode [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.law { min-height: 6.7em; margin-top: 8px; font-size: 0.9375rem; line-height: 1.35; }
+.law b, .law small { display: block; }
+.law small { color: var(--muted); font-size: 0.8125rem; }
+@container (min-width: 480px) { .story { grid-template-columns: 132px 1fr; } .story svg { width: 132px; height: 132px; } .title { font-size: 1.875rem; } .made { font-size: 1.0625rem; min-height: 2.8em; } .law { min-height: 5.4em; } }
+container-type: inline-size;
+'''
+js = '''
+const CASES = [
+  { art: 0, rubric: ["видео", "video"], title: ["Мэр закрывает мост на год", "Mayor closes bridge for a year"], made: ["Видео создал ИИ. Мэр этого не говорил", "Video made by AI. The mayor never said this"], law: ["ЕС: сказать об ИИ обязательно", "EU: disclosure required"], why: ["Это дипфейк, похожий на настоящую съёмку.", "It is a deepfake that looks like real footage."] },
+  { art: 1, rubric: ["город", "city"], title: ["Мост закроют на ремонт", "Bridge to close for repairs"], made: ["Текст написал ИИ, человек его не проверял", "Written by AI, not checked by a person"], law: ["ЕС: сказать об ИИ обязательно", "EU: disclosure required"], why: ["Новость важна горожанам, а человек её не проверял.", "The news matters to the public and nobody reviewed it."] },
+  { art: 1, rubric: ["город", "city"], title: ["Мост закроют на ремонт", "Bridge to close for repairs"], made: ["Черновик написал ИИ, проверила редактор отдела", "Drafted by AI, checked by the city editor"], law: ["ЕС: действует исключение", "EU: an exemption applies"], why: ["Человек проверил, редакция отвечает за текст.", "A person reviewed it and the newsroom answers for it."] },
+  { art: 2, rubric: ["блог", "blog"], title: ["Чайник едет в отпуск", "The teapot goes on holiday"], made: ["Рисунок сделал ИИ, цвета правила художница", "Drawn with AI, colors fixed by our artist"], law: ["ЕС: обычно не требуется", "EU: usually not required"], why: ["За съёмку его не примешь. Подпись — вежливость.", "Nobody takes it for footage. The note is a courtesy."] },
+];
+const get = (name) => demo.querySelector(name), select = get("select"), modes = [...demo.querySelectorAll(".mode button")];
+let clear = true;
+const name = () => { for (const option of select.options) option.textContent = option.dataset[document.documentElement.lang] ?? option.dataset.ru; };
+function draw() {
+  const now = CASES[select.value];
+  demo.querySelectorAll("svg g").forEach((group, index) => group.classList.toggle("on", index === now.art));
+  kit.say(get(".rubric"), ...now.rubric);
+  kit.say(get(".title"), ...now.title);
+  kit.say(get(".made"), ...(clear ? now.made : ["Создано с помощью умных технологий", "Created with smart technology"]));
+  get(".made").classList.toggle("vague", !clear);
+  const verdict = document.createElement("b"), why = document.createElement("span");
+  kit.say(verdict, ...now.law);
+  kit.say(why, ...(clear ? now.why : ["Непонятно, что сделал ИИ и кто проверил.", "Unclear what AI did and who checked it."]));
+  const aside = document.createElement("small");
+  kit.say(aside, "Справка на декабрь 2026, не юридический совет", "As of December 2026, not legal advice");
+  get(".law").replaceChildren(verdict, why, aside);
+  modes.forEach((button, index) => { button.ariaPressed = clear === (index === 1); });
+}
+select.addEventListener("change", draw);
+modes.forEach((button, index) => button.addEventListener("click", () => { clear = index === 1; draw(); }));
+name();
+new MutationObserver(name).observe(document.documentElement, { attributeFilter: ["lang"] });
+draw();
+'''

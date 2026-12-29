@@ -1,0 +1,164 @@
+term = "Circular reveal"
+level = "advanced"
+kind = "heuristic"
+aliases = ["circle reveal", "circular clip"]
+sources = [
+  "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+  "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using",
+  "https://developer.android.com/develop/ui/views/animations/reveal-or-hide-view",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
+]
+
+[what]
+ru = "Новый вид экрана расходится кругом от точки нажатия и накрывает старый. Так часто включают тёмную тему."
+en = "The new look of the screen spreads in a circle from the point you pressed and covers the old one. Often used to switch to a dark theme."
+
+[search]
+ru = ["тёмная тема расходится кругом от кнопки", "экран открывается кругом", "смена темы волной от переключателя", "круг растёт и закрывает экран"]
+en = ["dark theme spreads in a circle from the button", "circle wipe between themes", "screen opens as a growing circle"]
+
+[[parts]]
+name = "origin"
+side = "above"
+ru = "Центр круга: кнопка, которую нажали. Отсюда расходится новый вид."
+en = "The center of the circle: the button that was pressed. The new look spreads from here."
+pro = { ru = "Берите координаты нажатия. Если их нет, например при горячей клавише, начинайте из центра экрана.", en = "Use the coordinates of the press. If there are none, say for a hotkey, start from the center of the screen." }
+
+[[parts]]
+name = "farthest corner"
+side = "below"
+ru = "Самый дальний от кнопки угол. Круг должен дорасти до него, иначе по краю останется старый вид."
+en = "The corner farthest from the button. The circle must reach it, or the old look stays along the edge."
+
+[[options]]
+name = "clip-path"
+ru = "Обрезка по форме: `circle(0 at x y)` растёт до `circle(радиус at x y)`."
+en = "Clipping to a shape: `circle(0 at x y)` grows to `circle(radius at x y)`."
+
+[[options]]
+name = "startViewTransition()"
+ru = "Браузер сам держит снимок старого вида под новым, остаётся анимировать круг."
+en = "The browser keeps a snapshot of the old look under the new one, and you only animate the circle."
+
+[[options]]
+name = "createCircularReveal()"
+ru = "Готовая функция для этого в Android."
+en = "The ready-made function for this on Android."
+
+[[options]]
+name = "circular hide"
+ru = "Обратное движение: круг сжимается к кнопке и прячет слой."
+en = "The reverse: the circle shrinks toward the button and hides the layer."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 500
+min = 100
+max = 2000
+step = 50
+
+[[knobs]]
+id = "origin"
+ru = "Откуда растёт"
+en = "Grows from"
+choices = ["button", "center"]
+good = ["button"]
+
+[tip]
+ru = "Ведите круг от нажатой кнопки до самого дальнего угла экрана, около 500 ms. Оставьте приём для редких действий, например смены темы."
+en = "Grow the circle from the pressed button to the farthest corner in about 500 ms. Keep it for rare actions such as a theme switch."
+
+[[practice]]
+ru = "Возьмите координаты кнопки: это центр круга."
+en = "Take the button coordinates: that is the center of the circle."
+
+[[practice]]
+ru = "Посчитайте расстояние до самого дальнего угла: `Math.hypot()` от большего отступа по ширине и большего по высоте. Это конечный радиус."
+en = "Find the distance to the farthest corner: `Math.hypot()` of the larger horizontal and the larger vertical gap. That is the final radius."
+
+[[practice]]
+ru = "Смените тему внутри `document.startViewTransition()` и дождитесь `transition.ready`."
+en = "Switch the theme inside `document.startViewTransition()` and wait for `transition.ready`."
+
+[[practice]]
+ru = "Анимируйте `clip-path` у `::view-transition-new(root)` от нуля до этого радиуса."
+en = "Animate `clip-path` on `::view-transition-new(root)` from zero to that radius."
+
+[[practice]]
+ru = "Отключите стандартное растворение: `animation: none` и `mix-blend-mode: normal` у обоих снимков."
+en = "Turn off the default cross-fade: `animation: none` and `mix-blend-mode: normal` on both snapshots."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` и там, где API нет, меняйте тему сразу."
+en = "Under `prefers-reduced-motion`, and where the API is missing, switch the theme at once."
+
+[prompt]
+ru = "Сделай смену темы через circular reveal: новая тема раскрывается кругом (clip-path: circle) до самого дальнего угла экрана за {duration} ms. Начало круга: {origin}. Используй View Transition API. Без его поддержки и при prefers-reduced-motion меняй тему сразу."
+en = "Switch the theme with a circular reveal: the new theme opens as a circle (clip-path: circle) up to the farthest corner of the screen in {duration} ms. The circle starts from: {origin}. Use the View Transition API. Without support for it, and under prefers-reduced-motion, switch at once."
+
+[[confused]]
+name = "ripple"
+ru = "Полупрозрачный круг внутри кнопки, отклик на нажатие. Circular reveal меняет весь экран."
+en = "A translucent circle inside a button, a response to a press. A circular reveal changes the whole screen."
+
+[[confused]]
+name = "shared element transition"
+ru = "Растёт сама карточка. Здесь растёт круглое окно, а содержимое под ним стоит на месте."
+en = "The card itself grows. Here a round window grows while the content inside it stays still."
+
+[demo]
+html = '''
+<div class="stack">
+  <div class="app">
+    <div class="head"><b>[[Заметки|Notes]]</b><button type="button" aria-pressed="false" data-is="origin"><span class="hidden">[[Тёмная тема|Dark theme]]</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div>
+    <div class="note-card"><b>[[Купить билеты|Buy tickets]]</b><span class="line"></span></div>
+    <div class="note-card"><b>[[Позвонить маме|Call mom]]</b><span class="line short"></span></div>
+    <span class="corner" data-is="farthest corner"></span>
+  </div>
+</div>
+'''
+css = '''
+.stack { position: relative; max-width: 320px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.app { --back: #fff; --box: var(--surface); --text: var(--ink); position: relative; display: grid; gap: 10px; padding: 12px 12px 20px; background: var(--back); color: var(--text); }
+.app.dark { --back: var(--ink); --box: #2c3859; --text: #fff; }
+.old { position: absolute; inset: 0; z-index: -1; }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head b { font-size: 1.25rem; }
+button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--back); }
+.note-card { display: grid; gap: 8px; padding: 10px 12px 12px; border-radius: 8px; background: var(--box); }
+.short { width: 60%; }
+.dark .line { background: #6b7690; }
+.corner { position: absolute; left: 5px; bottom: 5px; width: 16px; height: 16px; border: solid var(--accent); border-width: 0 0 3px 3px; border-radius: 0 0 0 8px; }
+.dark .corner { border-color: var(--point); }
+'''
+js = '''
+const stack = demo.querySelector(".stack");
+const app = demo.querySelector(".app");
+const button = demo.querySelector("button");
+let set;
+button.addEventListener("click", () => {
+  for (const running of app.getAnimations()) running.cancel();
+  stack.querySelector(".old")?.remove();
+  const old = app.cloneNode(true);
+  const dark = app.classList.toggle("dark");
+  button.setAttribute("aria-pressed", dark);
+  if (kit.calm.matches) return;
+  // Снимок старого вида лежит под новым, пока растёт круг
+  old.classList.add("old");
+  old.ariaHidden = "true";
+  old.inert = true;
+  for (const part of old.querySelectorAll("[data-is]")) delete part.dataset.is;
+  stack.append(old);
+  const area = app.getBoundingClientRect();
+  const from = (set.origin === "button" ? button : app).getBoundingClientRect();
+  const x = from.left + from.width / 2 - area.left;
+  const y = from.top + from.height / 2 - area.top;
+  const radius = Math.hypot(Math.max(x, area.width - x), Math.max(y, area.height - y));
+  const circle = (size) => "circle(" + size + "px at " + x + "px " + y + "px)";
+  app.animate({ clipPath: [circle(0), circle(radius)] }, { duration: set.duration, easing: "ease-in" }).onfinish = () => old.remove();
+});
+return (knobs) => { set = knobs; };
+'''

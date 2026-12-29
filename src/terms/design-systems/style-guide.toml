@@ -4,6 +4,8 @@ kind = "standard"
 sources = [
   "https://www.nngroup.com/articles/design-systems-vs-style-guides/",
   "https://atomicdesign.bradfrost.com/chapter-1/",
+  "https://carbondesignsystem.com/elements/motion/overview/",
+  "https://emilkowal.ski/ui/great-animations",
 ]
 
 [what]
@@ -51,6 +53,10 @@ en = "How we write: formal or friendly, how we report an error."
 name = "code style guide"
 ru = "То же для кода: отступы, имена, порядок в файле."
 en = "The same for code: indentation, names, order in a file."
+
+[tip]
+ru = "Запишите и движение: что анимируется, за сколько ms, по какой кривой и что не анимируется вовсе."
+en = "Write down motion too: what animates, for how many ms, with which easing, and what never animates."
 
 [prompt]
 ru = "Составь короткий style guide по этому сайту: цвета и где их применять, шрифты и размеры, логотип, тон текстов. К каждому правилу дай пример «так» и «не так». Опирайся на то, что уже есть, спорные места отметь."

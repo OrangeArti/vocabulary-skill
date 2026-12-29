@@ -5,6 +5,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency",
   "https://sre.google/sre-book/service-level-objectives/",
   "https://web.dev/articles/ttfb",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing",
 ]
 
 [what]
@@ -74,6 +75,26 @@ value = 600
 min = 10
 max = 2000
 step = 10
+
+[tip]
+ru = "Прежде чем ускорять, узнайте, где уходит время: отдавайте заголовок `Server-Timing`, и этапы сервера будут видны в инструментах браузера."
+en = "Find where the time goes before optimising: send the `Server-Timing` header and server stages show up in the browser’s dev tools."
+
+[[practice]]
+ru = "Измерьте p95 до изменений."
+en = "Measure p95 before changing anything."
+
+[[practice]]
+ru = "Разделите время на сеть и работу сервера."
+en = "Split the time into network and server work."
+
+[[practice]]
+ru = "Исправьте самый долгий этап."
+en = "Fix the slowest stage."
+
+[[practice]]
+ru = "Измерьте снова тем же способом."
+en = "Measure again the same way."
 
 [prompt]
 ru = "Список заказов открывается медленно: {network} ms уходит на сеть, {server} ms работает сервер. Сократи latency: проверь индексы, убери лишние запросы к базе, добавь кэш. Цель: p95 не больше 300 ms. Покажи замеры до и после."

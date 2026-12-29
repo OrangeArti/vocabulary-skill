@@ -5,6 +5,7 @@ aliases = ["side navigation", "side nav", "side menu"]
 sources = [
   "https://ui.shadcn.com/docs/components/sidebar",
   "https://designsystem.digital.gov/components/side-navigation/",
+  "https://emilkowal.ski/ui/great-animations",
 ]
 
 [what]
@@ -71,6 +72,10 @@ value = 256
 min = 200
 max = 320
 step = 8
+
+[tip]
+ru = "Дайте сворачивать панель клавишами (часто ⌘B или Ctrl+B) и по клавишам делайте это без анимации."
+en = "Let a shortcut collapse the panel (often ⌘B or Ctrl+B), and do it without animation when triggered by keys."
 
 [prompt]
 ru = "Добавь слева sidebar шириной {width} px с разделами: иконка и название. Активный пункт выдели. Кнопка toggle сворачивает его до icon rail, выбор запоминается. На телефоне sidebar открывается как drawer."

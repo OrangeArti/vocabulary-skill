@@ -2,7 +2,10 @@ term = "Keyframes"
 level = "base"
 kind = "standard"
 aliases = ["@keyframes", "key frames"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes",
+  "https://emilkowal.ski/ui/great-animations",
+]
 
 [what]
 ru = "Главные точки анимации: как элемент выглядит в начале, в середине и в конце. Всё между ними дорисует браузер."
@@ -59,6 +62,10 @@ value = 50
 min = 15
 max = 85
 step = 5
+
+[tip]
+ru = "Если движение можно перебить повторным нажатием, берите `transition`: он развернётся с места, а keyframes начнут сначала."
+en = "If a second click can interrupt the motion, use a `transition`: it reverses from where it is, while keyframes restart."
 
 [prompt]
 ru = "Сделай анимацию через @keyframes с тремя кадрами: на 0% элемент слева внизу, на {middle}% вверху и повёрнут на 45 градусов, на 100% справа внизу. Анимируй только transform."

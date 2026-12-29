@@ -5,6 +5,8 @@ aliases = ["pricing section", "pricing plans"]
 sources = [
   "https://getbootstrap.com/docs/5.3/examples/pricing/",
   "https://docs.stripe.com/payments/checkout/pricing-table",
+  "https://www.nngroup.com/articles/comparison-tables/",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -31,6 +33,7 @@ name = "features"
 side = "below"
 ru = "Что входит в тариф. Порядок строк одинаковый у всех, чтобы легко сравнивать."
 en = "What the plan includes. Lines go in the same order in every plan, so they are easy to compare."
+pro = { ru = "Одинаковые вещи называйте одинаково во всех тарифах и пишите прямо: «нет», «без ограничений». Так различия видно сразу.", en = "Name the same thing the same way in every plan and say it plainly: \"no\", \"unlimited\". Differences then show at once." }
 
 [[parts]]
 name = "highlighted plan"
@@ -62,6 +65,10 @@ en = "A full table of differences under the cards, line by line."
 name = "custom plan"
 ru = "Тариф для крупных клиентов без цены, с кнопкой «Связаться с нами»."
 en = "A plan for large clients with no price and a “Contact us” button."
+
+[tip]
+ru = "Ставьте рядом не больше 5 тарифов, а цифрам дайте `tabular-nums`, чтобы цена не прыгала при переключении."
+en = "Put no more than 5 plans side by side, and use `tabular-nums` so prices do not jump when toggled."
 
 [prompt]
 ru = "Сделай pricing table на три тарифа. Сверху billing toggle «Месяц / Год, −20%», цены меняются сразу. Средний тариф выдели и подпиши «Выгодно». В карточке: название, цена, список features, кнопка. На телефоне карточки идут друг под другом."

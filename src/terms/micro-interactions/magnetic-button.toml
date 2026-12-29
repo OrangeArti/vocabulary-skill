@@ -1,0 +1,149 @@
+term = "Magnetic button"
+level = "advanced"
+kind = "trend"
+aliases = ["magnetic hover", "cursor attraction"]
+sources = [
+  "https://tympanus.net/codrops/2020/08/05/magnetic-buttons/",
+  "https://github.com/codrops/MagneticButtons",
+  "https://blog.olivierlarose.com/tutorials/magnetic-button",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Когда курсор подходит близко, кнопка сдвигается ему навстречу. Курсор ушёл, и она мягко возвращается на место."
+en = "When the cursor comes near, the button shifts towards it. When the cursor leaves, the button eases back."
+
+[search]
+ru = ["кнопка тянется к курсору", "кнопка прилипает к мыши", "магнитная кнопка", "кнопка двигается за мышкой"]
+en = ["button follows the cursor", "button sticks to the mouse", "button pulled by the pointer"]
+
+[[parts]]
+name = "button"
+side = "below"
+ru = "Кнопка. Пунктир показывает её обычное место."
+en = "The button. The dashed outline marks its usual place."
+pro = { ru = "Сдвигайте на часть расстояния до курсора. В примере Codrops это 30%.", en = "Move it by a fraction of the distance to the cursor. The Codrops example uses 30%." }
+
+[[parts]]
+name = "pull zone"
+side = "above"
+ru = "Область вокруг кнопки, где курсор уже притягивает её."
+en = "The area around the button where the cursor starts to pull it."
+
+[[options]]
+name = "strength"
+ru = "Какую часть пути к курсору проходит кнопка. При 100% она едет прямо под ним."
+en = "How much of the way to the cursor the button covers. At 100% it sits right under it."
+
+[[options]]
+name = "zone"
+ru = "Насколько далеко действует притяжение. В примере Codrops это 0,7 ширины кнопки от её центра."
+en = "How far the pull reaches. In the Codrops example it is 0.7 of the button width from its center."
+
+[[options]]
+name = "return"
+ru = "Возврат на место, часто с лёгкой пружиной."
+en = "The way back, often with a light spring."
+
+[[options]]
+name = "label shift"
+ru = "Надпись сдвигается чуть сильнее самой кнопки, и появляется глубина."
+en = "The label moves a bit more than the button itself, which adds depth."
+
+[[knobs]]
+id = "strength"
+ru = "Сила притяжения"
+en = "Pull strength"
+unit = "%"
+value = 30
+min = 0
+max = 60
+step = 5
+
+[tip]
+ru = "Оставьте приём для одной главной кнопки на промостранице. В меню и формах цель, которая сдвигается, только мешает."
+en = "Keep it for one main button on a promo page. In menus and forms a target that moves only gets in the way."
+
+[[practice]]
+ru = "Включайте притяжение только для мыши: `@media (hover: hover) and (pointer: fine)`."
+en = "Turn the pull on only for a mouse: `@media (hover: hover) and (pointer: fine)`."
+
+[[practice]]
+ru = "Слушайте движение на неподвижной зоне вокруг кнопки, а не на самой кнопке. Иначе она дрожит у края."
+en = "Listen on a still zone around the button, not on the button. Otherwise it jitters at the edge."
+
+[[practice]]
+ru = "Сдвигайте кнопку через `transform` на часть расстояния от её центра до курсора, например на 30%."
+en = "Shift the button with `transform` by part of the distance from its center to the cursor, for example 30%."
+
+[[practice]]
+ru = "Верните её на место, когда курсор вышел из зоны."
+en = "Bring it back when the cursor leaves the zone."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте кнопку на месте и меняйте только цвет."
+en = "Under `prefers-reduced-motion` keep the button still and change only its color."
+
+[prompt]
+ru = "Сделай главную кнопку на промостранице magnetic: в зоне вокруг неё кнопка сдвигается к курсору на {strength}% расстояния через transform, после ухода курсора мягко возвращается. Только для мыши. При prefers-reduced-motion не двигай."
+en = "Make the main button on the promo page magnetic: inside a zone around it the button moves {strength}% of the distance to the cursor using transform, then eases back when the cursor leaves. Mouse only. Do not move it under prefers-reduced-motion."
+
+[[confused]]
+name = "hover"
+ru = "Любой ответ на наведение, чаще смена цвета. Magnetic button отвечает ещё до того, как курсор попал на кнопку."
+en = "Any response to pointing, usually a color change. A magnetic button reacts before the cursor reaches it."
+
+[[confused]]
+name = "snap"
+ru = "Тянет к сетке или краю то, что человек сам перетаскивает."
+en = "Pulls a dragged item to a grid or an edge."
+
+[demo]
+html = '''
+<div class="zone" data-is="pull zone">
+  <p role="status">[[Подведите курсор к кнопке|Bring the cursor near]]</p>
+  <span class="slot" data-is="button"><button type="button">[[Начать|Start]]</button></span>
+  <svg class="cursor" viewBox="0 0 16 20" width="20" height="25" aria-hidden="true"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#16203a" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+'''
+css = '''
+.zone { position: relative; display: grid; justify-items: center; align-content: start; gap: 28px; min-height: 180px; padding: 12px; border: 2px dashed #fff; border-radius: 16px; overflow: clip; touch-action: pan-y; }
+.slot { display: grid; border-radius: 99px; box-shadow: 0 0 0 2px var(--plate), 0 0 0 3px #fff; }
+button { min-height: 52px; padding: 0 32px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; transition: translate 0.15s ease-out, background 0.15s; }
+.zone:hover button { background: var(--point); }
+.back button { transition: translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s; }
+.cursor { position: absolute; left: 0; top: 0; pointer-events: none; }
+'''
+js = '''
+const zone = demo.querySelector(".zone");
+const slot = demo.querySelector(".slot");
+const button = demo.querySelector("button");
+const cursor = demo.querySelector(".cursor");
+let strength = 0;
+let dx = 72;
+let dy = 34;
+const pull = () => { button.style.translate = kit.calm.matches ? "" : dx * strength + "px " + dy * strength + "px"; };
+const follow = (event) => {
+  const box = slot.getBoundingClientRect();
+  dx = event.clientX - box.left - box.width / 2;
+  dy = event.clientY - box.top - box.height / 2;
+  cursor.style.display = "none";
+  zone.classList.remove("back");
+  pull();
+};
+zone.addEventListener("pointermove", follow);
+zone.addEventListener("pointerdown", follow);
+for (const name of ["pointerleave", "pointercancel"]) zone.addEventListener(name, () => {
+  dx = dy = 0;
+  zone.classList.add("back");
+  pull();
+});
+button.addEventListener("click", () => kit.say(demo.querySelector("[role=status]"), "Нажатие сработало", "The press worked"));
+// До первого движения показываем застывший момент: курсор рядом, кнопка уже сдвинута
+new ResizeObserver(() => {
+  cursor.style.left = slot.offsetLeft + slot.offsetWidth / 2 + 72 + "px";
+  cursor.style.top = slot.offsetTop + slot.offsetHeight / 2 + 34 + "px";
+}).observe(zone);
+return (knobs) => { strength = knobs.strength / 100; pull(); };
+'''

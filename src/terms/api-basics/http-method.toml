@@ -5,6 +5,7 @@ aliases = ["HTTP verb", "request method"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
   "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "https://docs.stripe.com/api/idempotent_requests",
 ]
 
 [what]
@@ -65,6 +66,10 @@ en = "The method only reads. GET and HEAD, for example."
 name = "idempotent"
 ru = "Повтор даёт тот же итог, что и один запрос: GET, PUT, DELETE. POST и PATCH этого не обещают."
 en = "Repeating it leaves the same result as one request: GET, PUT, DELETE. POST and PATCH do not promise this."
+
+[tip]
+ru = "Ключ идемпотентности клиент создаёт один раз на действие (например, UUID v4) и шлёт тот же при повторе. Новый ключ означает новое действие."
+en = "The client makes one idempotency key per action (a v4 UUID, say) and resends the same key on retry. A new key means a new action."
 
 [prompt]
 ru = "Чтение делай через GET, создание через POST, частичную правку через PATCH, удаление через DELETE. GET не должен ничего менять. Для POST добавь защиту от повторной отправки через idempotency key."

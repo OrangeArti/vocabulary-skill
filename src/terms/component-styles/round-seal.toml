@@ -1,0 +1,153 @@
+term = "Round text seal"
+level = "base"
+kind = "trend"
+aliases = ["circular text badge", "rotating badge"]
+sources = [
+  "https://www.kirupa.com/animations/spinning_circular_text.htm",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/text/text-on-a-path",
+  "https://en.wikipedia.org/wiki/Seal_(emblem)",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+]
+
+[what]
+ru = "Текст бежит по кругу вокруг знака, как на печати или этикетке. Иногда медленно вращается."
+en = "Text runs in a circle around a sign, as on a stamp or a label. Sometimes it turns slowly."
+
+[search]
+ru = ["текст по кругу", "круглая печать на сайте", "крутящийся значок с надписью", "круглый штамп качества"]
+en = ["text in a circle", "spinning round badge", "round stamp with words"]
+
+[[parts]]
+name = "ring text"
+side = "above"
+ru = "Надпись по окружности. Повторяется или заполняет круг целиком, без дыры."
+en = "The words along the circle. They repeat or fill the whole ring with no gap."
+pro = { ru = "Поставьте между концом и началом точку или звёздочку: так видно, где фраза началась.", en = "Put a dot or a star between the end and the start, so people see where the phrase begins." }
+
+[[parts]]
+name = "center"
+side = "above"
+ru = "Знак, число или дата. Читается первым."
+en = "A sign, a number or a date. It is read first."
+
+[[parts]]
+name = "edge"
+side = "below"
+ru = "Край: ровное кольцо или зубцы, как у сургучной печати или крышки."
+en = "The rim: a plain ring or teeth, like a wax seal or a bottle cap."
+
+[[options]]
+name = "textPath"
+ru = "Элемент SVG: кладёт строку на любую кривую. Текст остаётся текстом, его можно перевести."
+en = "An SVG element that puts a line of text on any curve. The text stays text and can be translated."
+
+[[options]]
+name = "textLength"
+ru = "Растягивает строку до нужной длины. Для полного круга это 2πr, при радиусе 70 — около 440."
+en = "Stretches the line to a set length. For a full circle that is 2πr, about 440 at a radius of 70."
+
+[[options]]
+name = "best for"
+ru = "Знак мастерской, год основания, «сделано вручную», приглашение прокрутить вниз."
+en = "A workshop mark, a founding year, “made by hand”, an invitation to scroll down."
+
+[[knobs]]
+id = "fill"
+ru = "Заполнение круга"
+en = "Ring filled"
+unit = "%"
+value = 100
+min = 75
+max = 100
+
+[[knobs]]
+id = "teeth"
+ru = "Зубцы"
+en = "Teeth"
+value = 30
+min = 0
+max = 48
+
+[tip]
+ru = "Важное пишите рядом обычной строкой: по кругу читать трудно. И не рисуйте награды, которых нет: «№ 1», «лучший выбор»."
+en = "Put anything important next to it in a normal line: a ring is hard to read. And do not invent awards such as “No. 1” or “best choice”."
+
+[[practice]]
+ru = "Напишите короткую правду: ремесло, место, год. Хватит 20–40 знаков."
+en = "Write a short true phrase: the craft, the place, the year. 20–40 characters are enough."
+
+[[practice]]
+ru = "Положите строку на окружность через `<textPath>` и растяните на весь круг."
+en = "Put the line on a circle with `<textPath>` and stretch it to the full ring."
+
+[[practice]]
+ru = "Наберите заглавными с разрядкой: на дуге строчные сливаются."
+en = "Use spaced capitals: lowercase letters run together on a curve."
+
+[[practice]]
+ru = "Если печать крутится дольше 5 секунд, дайте кнопку паузы, а при `prefers-reduced-motion` не крутите."
+en = "If it spins for more than 5 seconds, add a pause button, and do not spin it under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Добавь на карточку вазы круглую печать: SVG, надпись «Сделано вручную · Псков ·» по окружности через textPath, заполнение круга {fill}%, в центре кувшин, по краю {teeth} зубцов. Вращение один оборот за 14 секунд с кнопкой паузы, при prefers-reduced-motion стоит. То же самое напиши обычной строкой в описании."
+en = "Add a round seal to the vase card: SVG, the words “Made by hand · Pskov ·” along the circle with textPath, ring filled {fill}%, a jug in the center, {teeth} teeth on the rim. One turn in 14 seconds with a pause button, still under prefers-reduced-motion. Repeat the same words as a normal line in the description."
+
+[image]
+ru = "Круглый оттиск печати одной тёмно-синей краской на крафтовой бумаге: надпись заглавными по окружности, в центре простой контур кувшина, зубчатый край, неровная краска с мелкими пропусками, вид строго сверху."
+en = "A round stamp impression in a single dark blue ink on kraft paper: capital letters running around the circle, a simple jug outline in the center, a toothed rim, uneven ink with tiny gaps, seen straight from above."
+
+[[confused]]
+name = "badge"
+ru = "Маленькая метка со счётчиком или статусом. Печать — украшение и знак мастера."
+en = "A small mark with a count or a status. A seal is decoration and a maker’s mark."
+
+[[confused]]
+name = "sticker"
+ru = "Рисунок любой формы с белой обводкой. У печати главное — текст по кругу."
+en = "A drawing of any shape with a white outline. A seal is about text in a circle."
+
+[demo]
+html = '''
+<div class="ware">
+  <svg class="vase" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="62" cy="121" rx="42" ry="5" fill="#000" opacity=".18"/><path d="M47 8h26q-4 14 0 24 26 16 26 46 0 30-24 42H45Q21 108 21 78q0-30 26-46 4-10 0-24z" fill="#e8e2d3"/><path d="M73 32q26 16 26 46 0 30-24 42H61q24-14 24-44 0-26-12-44z" fill="#c9bfa8"/><path d="M22 70q38 14 76 0M23 88q37 14 74 0" fill="none" stroke="#24508f" stroke-width="4"/><path d="M30 80q7-6 14 0t14 0 14 0 14 0" fill="none" stroke="#24508f" stroke-width="3"/></svg>
+  <svg class="seal" viewBox="-100 -100 200 200" role="img" aria-label="Seal">
+    <path class="cap" data-is="edge" fill="#17345f"/>
+    <circle r="82" fill="none" stroke="#fff" stroke-width="1.500"/><circle r="50" fill="none" stroke="#fff" stroke-width="1.500"/>
+    <path id="round-seal-ring" d="M0 60A60 60 0 0 1 0-60 60 60 0 0 1 0 60" fill="none"/>
+    <circle class="mark" r="71" fill="none" data-is="ring text"/>
+    <g class="turn" fill="#fff"><text class="ru" lang="ru"><textPath href="#round-seal-ring">СДЕЛАНО ВРУЧНУЮ · ПСКОВ ·</textPath></text><text class="en" lang="en"><textPath href="#round-seal-ring">MADE BY HAND · PSKOV ·</textPath></text></g>
+    <g data-is="center" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-14-28h24q-3 9 1 15 12 9 12 22 0 13-10 19h-24q-10-6-10-19 0-13 10-22 3-7-3-15z"/><path d="M12-21q18-2 17 12-1 8-9 10M-19 8q19 7 41 0"/></g>
+  </svg>
+</div>
+<div class="price"><p><b>[[Ваза «Роса»|Dew vase]]</b><br>[[ручная работа, Псков|made by hand, Pskov]]</p><button type="button" aria-pressed="false">[[Крутить|Spin]]</button></div>
+'''
+css = '''
+.ware { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 420px; margin: 0 auto; padding: 8px 10px; border-radius: 12px 12px 0 0; background: #dba23a; }
+.vase { flex: 0 1 112px; min-width: 0; height: 142px; }
+.seal { flex: none; width: min(146px, 58%); height: auto; overflow: visible; }
+.seal text { font-size: 15.5px; font-weight: 800; }
+.price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; max-width: 420px; margin: 0 auto; padding: 10px 14px; border-radius: 0 0 12px 12px; background: #fff; color: var(--ink); line-height: 1.35; }
+button { min-width: 96px; min-height: 44px; padding: 0 14px; border: 2px solid #17345f; border-radius: 99px; background: #fff; color: #17345f; font-weight: 700; }
+button:focus-visible { outline-color: var(--visual); }
+'''
+js = '''
+const turn = demo.querySelector(".turn"), cap = demo.querySelector(".cap"), button = demo.querySelector("button"), lines = demo.querySelectorAll("textPath");
+let spin = null, still = 0;
+button.addEventListener("click", () => {
+  if (kit.calm.matches) { turn.style.rotate = (still += 45) + "deg"; return; }
+  spin ??= turn.animate({ rotate: ["0deg", "360deg"] }, { duration: 14000, iterations: Infinity });
+  const going = button.ariaPressed !== "true";
+  spin[going ? "play" : "pause"]();
+  button.ariaPressed = going;
+  kit.say(button, ...(going ? ["Пауза", "Pause"] : ["Крутить", "Spin"]));
+});
+return ({ fill, teeth }) => {
+  for (const line of lines) line.setAttribute("textLength", 2 * Math.PI * 60 * 0.985 * fill / 100);
+  const points = [];
+  for (let i = 0; i < 480; i++) {
+    const angle = i / 480 * 2 * Math.PI, r = teeth ? 93 + 4.5 * Math.cos(angle * teeth) : 95;
+    points.push((r * Math.sin(angle)).toFixed(1) + " " + (-r * Math.cos(angle)).toFixed(1));
+  }
+  cap.setAttribute("d", "M" + points.join("L") + "z");
+};
+'''

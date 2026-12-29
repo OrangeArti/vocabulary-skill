@@ -53,6 +53,10 @@ name = "inline"
 ru = "Source map записан прямо в файл с кодом. Удобно в разработке, но файл сильно растёт."
 en = "The source map is written into the code file itself. Handy in development, but the file grows a lot."
 
+[tip]
+ru = "После выкладки вызовите тестовую ошибку и убедитесь, что сервис показывает ваш файл и строку. Карты должны быть от той же сборки."
+en = "After deploying, trigger a test error and confirm the service shows your file and line. The maps must come from that same build."
+
 [prompt]
 ru = "Включи source map для боевой сборки в режиме hidden и загружай их в сервис сбора ошибок. На сайт файлы .map не выкладывай: по ним виден исходный код."
 en = "Turn on source maps for the production build in hidden mode and upload them to the error tracking service. Do not publish the .map files on the site: they reveal the original code."

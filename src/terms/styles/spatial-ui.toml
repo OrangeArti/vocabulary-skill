@@ -1,0 +1,233 @@
+term = "Spatial UI"
+level = "advanced"
+kind = "trend"
+aliases = ["visionOS style", "AR interface", "floating windows"]
+sources = [
+  "https://developer.apple.com/design/human-interface-guidelines/spatial-layout.md",
+  "https://developer.apple.com/design/human-interface-guidelines/eyes.md",
+  "https://developer.apple.com/design/human-interface-guidelines/ornaments.md",
+  "https://trends.daisyui.com/trend/spatial-ui/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective",
+]
+
+[what]
+ru = "Окна висят в комнате, а не на экране: стеклянные панели стоят на разной глубине, а кнопка подсвечивается под взглядом."
+en = "Windows hang in a room, not on a screen: glass panels sit at different depths and a button lights up when you look at it."
+
+[search]
+ru = ["интерфейс для очков", "окна висят в воздухе", "парящие стеклянные панели", "дополненная реальность интерфейс", "объёмный интерфейс с глубиной"]
+en = ["headset interface", "windows floating in the room", "augmented reality screen", "3D floating panels"]
+
+[[parts]]
+name = "glass panel"
+side = "above"
+ru = "Полупрозрачное окно. Сквозь него видна комната, поэтому человек не теряет место."
+en = "A translucent window. The room shows through, so people keep their bearings."
+
+[[parts]]
+name = "depth layer"
+side = "above"
+ru = "Второстепенная панель стоит дальше и чуть повёрнута к человеку."
+en = "A secondary panel stands further back, turned slightly toward the person."
+
+[[parts]]
+name = "ornament"
+side = "below"
+ru = "Панель кнопок на краю окна, ближе к человеку. Содержимое она не закрывает."
+en = "A bar of buttons on the window's edge, closer to the person. It does not cover the content."
+
+[[parts]]
+name = "gaze highlight"
+side = "below"
+ru = "Мягкая подсветка того, на что смотрят. Без неё непонятно, что нажмётся."
+en = "A soft glow on whatever is being looked at. Without it nobody knows what will be pressed."
+pro = { ru = "Делайте кнопки круглыми: углы притягивают взгляд, и удержать его в центре труднее.", en = "Make buttons round: corners attract the eye and make it harder to hold on the center." }
+
+[[options]]
+name = "60 pt"
+ru = "Наименьшее расстояние между центрами кнопок в очках Apple. Или оставьте вокруг каждой по 16 pt."
+en = "The minimum distance between button centers on Apple headsets. Or leave 16 pt around each one."
+
+[[options]]
+name = "center"
+ru = "Главное ставят прямо перед человеком. По краям то, к чему обращаются редко."
+en = "The main thing goes straight ahead. The sides are for what people rarely need."
+
+[[options]]
+name = "on the web"
+ru = "`perspective` у сцены и `translateZ` у панелей. Это только вид: настоящую глубину даёт WebXR или приложение."
+en = "`perspective` on the scene and `translateZ` on the panels. It is only a look: real depth needs WebXR or an app."
+
+[[options]]
+name = "best for"
+ru = "Очки, обучение, обзор товара со всех сторон, музей, витрина одного продукта."
+en = "Headsets, training, viewing a product from all sides, museums, a single product showcase."
+
+[[options]]
+name = "risk"
+ru = "На обычном сайте глубина мешает читать, а от движения сцены может укачать."
+en = "On an ordinary site depth gets in the way of reading, and a swaying scene can make people sick."
+
+[[knobs]]
+id = "depth"
+ru = "Глубина"
+en = "Depth"
+unit = "px"
+value = 60
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "gap"
+ru = "Между центрами"
+en = "Between centers"
+unit = "pt"
+value = 60
+min = 44
+max = 72
+good = [60, 72]
+
+[tip]
+ru = "Между центрами кнопок оставляйте от 60 pt, а главное окно ставьте прямо перед глазами. Остальное отодвиньте назад."
+en = "Keep button centers at least 60 pt apart and put the main window straight ahead. Push everything else back."
+
+[[practice]]
+ru = "Выберите одно главное окно и поставьте его по центру."
+en = "Choose one main window and put it in the center."
+
+[[practice]]
+ru = "Вынесите кнопки на край окна, ближе к человеку."
+en = "Move the buttons to the edge of the window, closer to the person."
+
+[[practice]]
+ru = "Отодвиньте второстепенное назад и слегка поверните к центру."
+en = "Push secondary content back and turn it slightly to the center."
+
+[[practice]]
+ru = "Подсветите то, на что смотрят или навели курсор, и проверьте то же с клавиатуры."
+en = "Highlight whatever is looked at or hovered, and check the same with a keyboard."
+
+[[practice]]
+ru = "Проверьте текст на светлом и тёмном фоне комнаты и уберите качание при `prefers-reduced-motion`."
+en = "Test the text over a bright and a dark room, and remove the sway under `prefers-reduced-motion`."
+
+[prompt]
+ru = "Сделай страницу планетария в стиле spatial UI: сцена с perspective, главное стеклянное окно по центру, панель с фактами на {depth} px дальше, панель кнопок на столько же ближе, на нижнем краю окна. Кнопки круглые, между центрами {gap} pt, подсветка по наведению и фокусу. Сцена чуть поворачивается за курсором, при prefers-reduced-motion стоит."
+en = "Build a planetarium page in a spatial UI style: a scene with perspective, the main glass window in the center, a facts panel {depth} px further back, a button bar the same distance closer on the bottom edge of the window. Round buttons with {gap} pt between centers, a highlight on hover and focus. The scene turns slightly with the pointer and stays still under prefers-reduced-motion."
+
+[image]
+ru = "Вид из очков дополненной реальности: вечерняя гостиная с диваном и лампой, посередине висит крупная панель из матового стекла с планетой, левее и глубже вторая, повёрнутая к зрителю, под главной узкая полоса круглых кнопок. Мягкие тени на полу, тёплый свет комнаты виден сквозь стекло, белый текст, взгляд на уровне глаз."
+en = "A view through an augmented reality headset: an evening living room with a sofa and a lamp, a large frosted glass panel with a planet hanging in the middle, a second panel to the left and further back turned toward the viewer, a narrow bar of round buttons under the main one. Soft shadows on the floor, warm room light through the glass, white text, eye level."
+
+[[confused]]
+name = "glassmorphism"
+ru = "Только материал: матовое стекло на плоском экране. Здесь важна глубина и место в комнате."
+en = "Just the material: frosted glass on a flat screen. Here depth and place in the room matter."
+
+[[confused]]
+name = "liquid glass"
+ru = "Стекло, которое преломляет фон, в кнопках телефона и компьютера."
+en = "Glass that bends the background, used in phone and computer controls."
+
+[[confused]]
+name = "HUD interface"
+ru = "Приборы приклеены к взгляду. Окна spatial UI стоят в комнате на месте."
+en = "Instruments stick to your view. Spatial UI windows stay put in the room."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="room">
+  <svg class="back" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="spatial-ui-wall" x1="1" x2="0"><stop offset="0" stop-color="#d99a5b"/><stop offset="0.45" stop-color="#8f6048"/><stop offset="1" stop-color="#4d3a3e"/></linearGradient><linearGradient id="spatial-ui-sky" x2="0" y2="1"><stop offset="0" stop-color="#26385e"/><stop offset="1" stop-color="#d98a6a"/></linearGradient><radialGradient id="spatial-ui-lamp"><stop offset="0" stop-color="#ffe9b8" stop-opacity="0.95"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>
+    <path fill="url(#spatial-ui-wall)" d="M0 0h320v172H0z"/><path fill="#5a3b2c" d="M0 168h320v52H0z"/><path fill="#6d4936" d="M0 178h320v3H0zM0 196h320v4H0z"/>
+    <path fill="url(#spatial-ui-sky)" d="M36 14h70v92H36z"/><path fill="none" stroke="#3a2a2a" stroke-width="4" d="M36 14h70v92H36zM71 14v92M36 58h70"/>
+    <circle cx="268" cy="62" r="62" fill="url(#spatial-ui-lamp)"/><path fill="#ffe2a6" d="M252 44h32l10 28h-52z"/><path stroke="#2f2322" stroke-width="3" d="M268 72v104M252 177h32"/>
+    <path fill="#38514f" d="M52 136q0-12 14-12h122q14 0 14 12v12h12q8 0 8 9v29H32v-29q0-9 8-9h12z"/><path fill="#46635f" d="M58 148h68v16H58zM128 148h68v16h-68z"/>
+  </svg>
+  <div class="space">
+    <div class="far glass"><i data-is="depth layer"></i><b>[[Факты|Facts]]</b><p class="facts-text"></p></div>
+    <div class="main glass"><i data-is="glass panel"></i><b class="name" role="status"></b><svg class="planet" viewBox="0 0 100 70" aria-hidden="true"></svg></div>
+    <div class="near glass" role="group" aria-label="Planets">
+      <i data-is="ornament"></i>
+      <button type="button" class="seen" data-is="gaze highlight" aria-pressed="true"><i style="--ball: #e9c98f"></i><span class="hidden">[[Сатурн|Saturn]]</span></button><button type="button" aria-pressed="false"><i style="--ball: #d2603a"></i><span class="hidden">[[Марс|Mars]]</span></button><button type="button" aria-pressed="false"><i style="--ball: #cfd3da"></i><span class="hidden">[[Луна|Moon]]</span></button>
+    </div>
+  </div>
+</div>
+<label class="turn">[[Голова|Head]] <input type="range" min="-24" max="24" value="0"></label>
+'''
+css = '''
+container-type: inline-size;
+.room { position: relative; height: 214px; overflow: hidden; border-radius: 14px; background: #4d3a3e; color: #fff; perspective: 640px; perspective-origin: 50% 45%; }
+.back { position: absolute; inset: -4% -8%; width: 116%; height: 108%; translate: calc(var(--turn) * -0.4px) 0; }
+.space { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--turn) * 1deg)); }
+.glass { position: absolute; border: 1px solid rgb(255 255 255 / 0.45); background: rgb(48 44 56 / 0.72); backdrop-filter: blur(10px) saturate(1.4); }
+.main { left: 37%; top: 24px; width: 55%; height: 130px; display: grid; justify-items: center; align-content: start; padding-top: 8px; border-radius: 20px; box-shadow: 0 22px 30px -8px rgb(0 0 0 / 0.5); }
+.far { left: calc(2% - var(--depth) * 0.1%); top: 34px; width: 40%; height: 104px; padding: 10px; border-radius: 16px; background: rgb(48 44 56 / 0.86); font-size: 0.8125rem; line-height: 1.25; transform-origin: 100% 50%; transform: translateZ(calc(var(--depth) * -1.6px)) rotateY(calc(var(--depth) * 0.3deg)); }
+.near { left: 53%; bottom: 14px; display: flex; width: calc(var(--gap) * 2px + 52px); height: 52px; margin-left: calc(var(--gap) * -1px - 26px); border-radius: 26px; background: rgb(66 60 74 / 0.8); transform: translateZ(calc(var(--depth) * 0.7px)); box-shadow: 0 calc(var(--depth) * 0.3px) 24px rgb(0 0 0 / 0.55); }
+.glass > i { position: absolute; top: 0; right: 30%; width: 20px; height: 12px; }
+.far > i { right: auto; left: 16px; }
+.near > i { top: auto; right: auto; left: auto; right: 2px; bottom: 0; width: 12px; }
+.facts-text { max-width: 72px; }
+.planet { width: 100%; height: 82px; }
+.name { font-size: 1.0625rem; }
+.near button { position: absolute; left: calc(26px + var(--n) * var(--gap) * 1px); top: 50%; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; border-radius: 50%; background: none; transition: background 0.2s; }
+.near button:nth-of-type(1) { --n: 0; } .near button:nth-of-type(2) { --n: 1; } .near button:nth-of-type(3) { --n: 2; }
+.near button i { display: block; width: 22px; height: 22px; margin: auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--ball) 40%, #1c1720 130%); }
+.near .seen { background: radial-gradient(circle, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.22) 72%); box-shadow: 0 0 14px rgb(255 255 255 / 0.55); }
+.turn { display: flex; align-items: center; gap: 8px; margin: 10px 15% 0 25%; font-weight: 600; }
+.turn input { flex: 1; min-width: 0; accent-color: var(--accent); }
+@container (min-width: 460px) {
+  .room { height: 340px; perspective: 1000px; }
+  .main { top: 44px; height: 206px; }
+  .planet { height: 146px; }
+  .facts-text { max-width: 130px; }
+  .turn { width: 36%; margin-left: 0; }
+  .name { font-size: 1.375rem; }
+  .far { left: calc(2% - var(--depth) * 0.07%); top: 64px; height: 150px; padding: 18px; font-size: 1rem; }
+  .near { bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .near button { transition: none; } }
+'''
+js = '''
+const room = demo.querySelector(".room"), turn = demo.querySelector(".turn input"), buttons = [...demo.querySelectorAll(".near button")];
+const ball = (r, light, dark, extra) => '<defs><radialGradient id="spatial-ui-ball" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="' + light + '"/><stop offset="1" stop-color="' + dark + '"/></radialGradient></defs>' + extra.replace("BALL", '<circle cx="50" cy="35" r="' + r + '" fill="url(#spatial-ui-ball)"/>');
+const RING = 'fill="none" stroke="#e8d3a8" stroke-width="5" opacity="0.85" transform="rotate(-14 50 35)"';
+const WORLDS = [
+  ["Сатурн", "Saturn", "Кольца изо льда и камней", "Rings of ice and rock", ball(20, "#fff0cf", "#8a6535", '<path d="M8 35a42 11 0 0 1 84 0" ' + RING + '/>BALL<path d="M8 35a42 11 0 0 0 84 0" ' + RING + "/>")],
+  ["Марс", "Mars", "Рыжий от ржавой пыли", "Red with rusty dust", ball(27, "#f2a06c", "#6e2413", 'BALL<g fill="#7d2f18" opacity="0.55"><path d="M30 30q14-8 26 0t18 2q-10 8-22 4t-22-6z"/><circle cx="44" cy="50" r="4"/></g><path fill="#fff" opacity="0.85" d="M41 11q9-5 18 0-9 5-18 0z"/>')],
+  ["Луна", "Moon", "Всегда одна сторона", "Always the same side", ball(27, "#ffffff", "#5b606b", 'BALL<g fill="#7f858f" opacity="0.55"><circle cx="42" cy="28" r="8"/><circle cx="59" cy="37" r="6"/><circle cx="46" cy="49" r="4"/><circle cx="60" cy="22" r="3"/></g>')],
+];
+function look(button) {
+  for (const other of buttons) { other.classList.toggle("seen", other === button); delete other.dataset.is; }
+  button.dataset.is = "gaze highlight";
+}
+function pick(index) {
+  const [ru, en, factRu, factEn, art] = WORLDS[index];
+  demo.querySelector(".planet").innerHTML = art;
+  kit.say(demo.querySelector(".name"), ru, en);
+  kit.say(demo.querySelector(".facts-text"), factRu, factEn);
+  buttons.forEach((button, place) => { button.ariaPressed = place === index; });
+  look(buttons[index]);
+}
+buttons.forEach((button, index) => {
+  button.addEventListener("pointerenter", () => look(button));
+  button.addEventListener("focus", () => look(button));
+  button.addEventListener("click", () => pick(index));
+});
+const rotate = () => demo.style.setProperty("--turn", turn.value);
+turn.addEventListener("input", rotate);
+room.addEventListener("pointermove", (event) => {
+  if (kit.calm.matches || event.target.closest(".near")) return;
+  const box = room.getBoundingClientRect();
+  turn.value = ((event.clientX - box.left) / box.width - 0.5) * 24;
+  rotate();
+});
+rotate();
+pick(0);
+return (knobs) => {
+  demo.style.setProperty("--depth", knobs.depth);
+  demo.style.setProperty("--gap", knobs.gap);
+};
+'''

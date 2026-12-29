@@ -5,6 +5,7 @@ aliases = ["skip to content", "skip navigation"]
 sources = [
   "https://www.w3.org/WAI/WCAG22/Techniques/general/G1",
   "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "The link is moved off screen and brought back on `:focus`. Do not use `dis
 name = "always visible"
 ru = "Тоже хороший вариант: ссылку видят все, кому она может пригодиться."
 en = "A good choice too: everyone who may need the link can see it."
+
+[tip]
+ru = "При закреплённой шапке добавьте `scroll-padding-top`, чтобы она не закрывала место, куда перешли."
+en = "With a sticky header, add `scroll-padding-top` so it does not cover the spot you jumped to."
 
 [prompt]
 ru = "Добавь первой на страницу ссылку «К содержимому» с href=\"#main\". Она скрыта, пока не получит фокус, и ведёт на <main id=\"main\" tabindex=\"-1\">. Проверь с клавиатуры, что следующий Tab попадает уже в основной текст."

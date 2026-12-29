@@ -5,6 +5,7 @@ aliases = ["HTTP cookie"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+  "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
 ]
 
 [what]
@@ -29,6 +30,7 @@ en = "The value. For a login it is a random session ID, not a password."
 name = "attributes"
 ru = "Правила: сколько хранить и кому показывать."
 en = "The rules: how long to keep it and who may see it."
+pro = { ru = "Начните имя cookie с `__Host-`: браузер примет такую только с `Secure`, `Path=/` и без `Domain`, так что поддомен не сможет её подменить.", en = "Prefix the cookie name with `__Host-`: the browser accepts it only with `Secure`, `Path=/` and no `Domain`, so a subdomain cannot overwrite it." }
 
 [[options]]
 name = "HttpOnly"
@@ -54,6 +56,10 @@ en = "Lifetime in seconds: `86400` is one day. Without it, the cookie goes away 
 name = "size"
 ru = "Обычно не больше 4 KB на одну запись. Большие данные сюда не кладут."
 en = "Usually up to 4 KB per cookie. Large data does not belong here."
+
+[tip]
+ru = "После входа выдавайте новый номер сессии, а прежний делайте недействительным: так подсунутый заранее номер не сработает."
+en = "Issue a new session ID after login and invalidate the old one, so an ID planted in advance stops working."
 
 [prompt]
 ru = "Сессию входа храни в cookie с `HttpOnly`, `Secure`, `SameSite=Lax` и `Max-Age=604800` (7 дней). В значении — только случайный номер сессии. При выходе удаляй и cookie, и сессию на сервере."

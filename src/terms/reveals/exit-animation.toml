@@ -1,0 +1,168 @@
+term = "Exit animation"
+level = "base"
+kind = "heuristic"
+aliases = ["leave animation", "dismiss animation"]
+sources = [
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://github.com/jakubkrehel/make-interfaces-feel-better/blob/main/skills/make-interfaces-feel-better/animations.md",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+]
+
+[what]
+ru = "То, как элемент уходит с экрана. Уход быстрее и скромнее входа: внимание человека уже на другом."
+en = "How an element leaves the screen. Leaving is faster and quieter than arriving, because attention is already elsewhere."
+
+[search]
+ru = ["окно плавно закрывается", "анимация закрытия", "элемент исчезает при удалении", "уведомление уходит", "убрать элемент с экрана"]
+en = ["window closes smoothly", "closing animation", "element disappears when removed", "take an element off the screen"]
+
+[[parts]]
+name = "element"
+side = "above"
+ru = "То, что приходит и уходит. Приходит снизу, уходит туда же."
+en = "What comes and goes. It arrives from below and leaves the same way."
+
+[[parts]]
+name = "enter"
+side = "below"
+ru = "Время входа. Здесь человеку нужно заметить новое."
+en = "The time to arrive. This is when people need to notice something new."
+
+[[parts]]
+name = "exit"
+side = "below"
+ru = "Время ухода. Оно короче."
+en = "The time to leave. It is shorter."
+pro = { ru = "Если вход занял 300 ms, на уход дайте 200–250.", en = "If arriving took 300 ms, give leaving 200–250." }
+
+[[options]]
+name = "shorter"
+ru = "Короче входа: 300 ms на открытие, 200–250 на закрытие."
+en = "Shorter than the entrance: 300 ms to open, 200–250 to close."
+
+[[options]]
+name = "smaller move"
+ru = "Сдвиг меньше: не через весь экран, а на 12 px с растворением."
+en = "A smaller shift: 12 px with a fade instead of the whole way across the screen."
+
+[[options]]
+name = "same direction"
+ru = "Уходит туда, откуда пришёл."
+en = "Leaves the way it came."
+
+[[options]]
+name = "allow-discrete"
+ru = "Не даёт `display: none` сработать раньше, чем закончится анимация."
+en = "Keeps `display: none` from kicking in before the animation ends."
+
+[[knobs]]
+id = "enter"
+ru = "Вход"
+en = "Enter"
+unit = "ms"
+value = 300
+min = 50
+max = 1000
+step = 50
+good = [200, 300]
+
+[[knobs]]
+id = "exit"
+ru = "Уход"
+en = "Exit"
+unit = "ms"
+value = 200
+min = 50
+max = 1000
+step = 50
+good = [200, 250]
+
+[tip]
+ru = "Закрывайте быстрее, чем открываете: 300 ms на вход, 200–250 на уход. Для ухода хватит сдвига на 12 px и растворения."
+en = "Close faster than you open: 300 ms in, 200–250 ms out. A 12 px shift with a fade is enough to leave."
+
+[[practice]]
+ru = "Уводите элемент туда, откуда он пришёл: так понятно, где его искать."
+en = "Send the element back where it came from, so it is clear where to look for it."
+
+[[practice]]
+ru = "Сократите время: 200–250 ms, если вход был 300."
+en = "Cut the time: 200–250 ms if the entrance took 300."
+
+[[practice]]
+ru = "Уменьшите путь: 12 px и `opacity` до 0 вместо полного выезда за край."
+en = "Shorten the trip: 12 px and `opacity` down to 0 instead of going all the way off the edge."
+
+[[practice]]
+ru = "Дождитесь конца анимации и только потом убирайте элемент из разметки. В CSS для этого есть `allow-discrete`."
+en = "Remove the element from the markup only after the animation ends. In CSS, `allow-discrete` does this."
+
+[[practice]]
+ru = "Не заставляйте ждать: страница под окном нажимается сразу, пока оно ещё растворяется."
+en = "Do not make people wait: the page underneath responds at once, while the window is still fading."
+
+[prompt]
+ru = "Добавь exit animation: уведомление появляется снизу за {enter} ms, а уходит за {exit} ms, сдвиг 12 px вниз и opacity до 0. Удаляй из DOM после конца анимации. Страница под ним нажимается сразу. При prefers-reduced-motion только opacity."
+en = "Add an exit animation: the notification arrives from below in {enter} ms and leaves in {exit} ms with a 12 px shift down and opacity to 0. Remove it from the DOM after the animation ends. The page underneath responds at once. Under prefers-reduced-motion use opacity only."
+
+[[confused]]
+name = "fade out"
+ru = "Один из способов уйти: просто раствориться. Exit animation — любой уход."
+en = "One way to leave: just dissolve. An exit animation is any way of leaving."
+
+[[confused]]
+name = "crossfade"
+ru = "Старое уходит, и на его место сразу встаёт новое."
+en = "The old one leaves and a new one takes its place right away."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="screen">
+    <span class="line"></span><span class="line short"></span>
+    <div class="notice" data-is="element"><span>[[Письмо удалено|Email deleted]]</span></div>
+  </div>
+  <button type="button" class="btn">[[Закрыть|Close]]</button>
+  <div class="times">
+    <span class="bar enter" data-is="enter"></span>
+    <span class="bar exit" data-is="exit"></span>
+  </div>
+</div>
+'''
+css = '''
+.screen { display: grid; gap: 12px; width: min(100%, 320px); margin: 0 auto; padding: 16px; overflow: hidden; border-radius: 16px; background: #fff; color: var(--ink); }
+.short { width: 60%; }
+.notice { display: grid; place-items: center; min-height: 52px; margin-top: 12px; border-radius: 12px; background: var(--movement); color: #fff; font-weight: 600; }
+.btn { justify-self: center; min-width: 120px; }
+.times { display: flex; gap: 4px; width: min(100%, 320px); margin: 8px auto 0; }
+.bar { height: 14px; border-radius: 4px; background: #ffd9b0; }
+.enter { flex: var(--enter) 0 0; }
+.exit { flex: var(--exit) 0 0; background: var(--point); }
+'''
+js = '''
+const notice = demo.querySelector(".notice");
+const button = demo.querySelector("button");
+let set;
+let shown = true;
+button.addEventListener("click", () => {
+  const { opacity, translate } = getComputedStyle(notice);
+  const running = notice.getAnimations();
+  // Прервали на середине: продолжаем с того места, где элемент был
+  const from = running.length && translate !== "none" ? translate : shown ? "0 0" : "0 80px";
+  for (const animation of running) animation.cancel();
+  shown = !shown;
+  notice.style.opacity = Number(shown);
+  notice.ariaHidden = String(!shown);
+  kit.say(button, shown ? "Закрыть" : "Открыть", shown ? "Close" : "Open");
+  const frames = { opacity: [opacity, Number(shown)] };
+  if (!kit.calm.matches) frames.translate = [from, shown ? "0 0" : "0 12px"];
+  notice.animate(frames, { duration: shown ? set.enter : set.exit, easing: "ease-out" });
+});
+return (knobs) => {
+  set = knobs;
+  demo.style.setProperty("--enter", knobs.enter);
+  demo.style.setProperty("--exit", knobs.exit);
+};
+'''

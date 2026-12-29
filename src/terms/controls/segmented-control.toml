@@ -5,6 +5,11 @@ aliases = ["segmented button"]
 sources = [
   "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
   "https://m3.material.io/components/segmented-buttons/overview",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+  "https://web.dev/articles/animations-guide",
+  "https://atlassian.design/foundations/motion/",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
 ]
 
 [what]
@@ -70,6 +75,26 @@ unit = "px"
 value = 12
 min = 0
 max = 24
+
+[tip]
+ru = "Согласуйте скругления: радиус рамки = радиус indicator + отступ между ними. Иначе углы выглядят криво."
+en = "Match the corners: container radius = indicator radius + the padding between them. Otherwise they look off."
+
+[[practice]]
+ru = "Сделайте один indicator на всю группу, а не фон у каждого сегмента."
+en = "Use one indicator for the whole group, not a background per segment."
+
+[[practice]]
+ru = "Двигайте его через `transform`."
+en = "Move it with `transform`."
+
+[[practice]]
+ru = "Дайте ему 150–250 ms и ease-out."
+en = "Give it 150–250 ms with ease-out."
+
+[[practice]]
+ru = "Отключите переезд при `prefers-reduced-motion`."
+en = "Turn the slide off under `prefers-reduced-motion`."
 
 [prompt]
 ru = "Добавь segmented control «День, Неделя, Месяц» над графиком: сегменты равной ширины, padding {padding} px, border-radius {radius} px. Indicator плавно переезжает, график меняется сразу. Управление стрелками, как у radio group."

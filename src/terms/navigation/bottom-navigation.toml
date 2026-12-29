@@ -5,6 +5,12 @@ aliases = ["tab bar", "bottom nav", "bottom bar"]
 sources = [
   "https://developer.android.com/develop/ui/compose/components/navigation-bar",
   "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+  "https://atlassian.design/foundations/motion/",
+  "https://www.nngroup.com/articles/animation-duration/",
+  "https://web.dev/articles/animations-guide",
+  "https://interfaces.rauno.me/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
 ]
 
 [what]
@@ -32,6 +38,7 @@ name = "active item"
 side = "below"
 ru = "Раздел, который открыт. Выделен цветом."
 en = "The section that is open. Marked with color."
+pro = { ru = "Показывайте выбор не только цветом: добавьте залитую иконку или таблетку.", en = "Do not rely on color alone: add a filled icon or a pill." }
 
 [[parts]]
 name = "label"
@@ -66,6 +73,7 @@ en = "Items"
 value = 4
 min = 3
 max = 5
+good = [3, 5]
 
 [[knobs]]
 id = "height"
@@ -75,6 +83,30 @@ unit = "px"
 value = 64
 min = 56
 max = 80
+
+[tip]
+ru = "Выделение сделайте одной «таблеткой», которая переезжает к выбранному разделу за 200–300 ms, а не гаснет и вспыхивает."
+en = "Use one pill that slides to the chosen item in 200–300 ms instead of fading out in one place and popping up in another."
+
+[[practice]]
+ru = "Положите под пункты одну таблетку, общую для всей панели."
+en = "Put a single pill, shared by the whole bar, behind the items."
+
+[[practice]]
+ru = "Передвигайте её через `transform`, а не через `left`."
+en = "Move it with `transform`, not `left`."
+
+[[practice]]
+ru = "Задайте ease-out и длительность около 200–300 ms."
+en = "Set ease-out and a duration of about 200–300 ms."
+
+[[practice]]
+ru = "Оставьте толщину шрифта подписей прежней, чтобы ничего не сдвигалось."
+en = "Keep the label font weight unchanged so nothing shifts."
+
+[[practice]]
+ru = "Уберите движение при `prefers-reduced-motion`."
+en = "Remove the movement under `prefers-reduced-motion`."
 
 [prompt]
 ru = "Сделай на телефоне bottom navigation: разделов {items}, высота {height} px, у каждого иконка и label. Активный раздел выдели цветом, на корзине покажи badge с числом. Учти safe area снизу."

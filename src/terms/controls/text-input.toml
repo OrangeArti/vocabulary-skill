@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text",
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
   "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -86,6 +87,10 @@ unit = "px"
 value = 8
 min = 0
 max = 32
+
+[tip]
+ru = "На телефоне задайте тексту в поле не меньше 16 px, иначе iOS Safari сам приблизит страницу при нажатии."
+en = "On phones use at least 16 px text in the field, or iOS Safari zooms the page when it is tapped."
 
 [prompt]
 ru = 'Добавь text input для почты: label над полем, placeholder с примером, helper text под полем. Высота {height} px, border-radius {radius} px, type="email". Ошибку показывай текстом под полем, когда человек вышел из поля, и убирай, как только он исправил.'

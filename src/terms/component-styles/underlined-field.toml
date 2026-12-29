@@ -1,0 +1,148 @@
+term = "Underlined field"
+level = "base"
+kind = "heuristic"
+aliases = ["line input", "borderless input"]
+sources = [
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "https://www.smashingmagazine.com/2021/02/material-design-text-fields/",
+  "https://medium.com/google-design/the-evolution-of-material-designs-text-fields-603688b3fe03",
+]
+
+[what]
+ru = "Поле ввода без рамки, только с линией снизу, как в бумажной анкете. Выглядит легко, но заметить его труднее, чем поле с рамкой."
+en = "An input with no box, just a line under it, as on a paper form. It looks light but is easier to miss than a boxed field."
+
+[search]
+ru = ["поле ввода с одной линией", "инпут без рамки", "поле как в бумажной анкете", "подчёркнутое поле формы"]
+en = ["input with only a bottom line", "text field without a box", "form field like on paper"]
+
+[[parts]]
+name = "label"
+side = "above"
+ru = "Подпись над полем. Без рамки только она объясняет, что здесь пишут."
+en = "The label above the field. With no box, it is the only thing that says what goes here."
+pro = { ru = "Не прячьте подпись внутрь поля: начнёте печатать, и подсказка исчезнет.", en = "Do not hide the label inside the field: once you type, the hint is gone." }
+
+[[parts]]
+name = "bottom line"
+side = "below"
+ru = "Линия, на которой пишут. При фокусе становится толще и меняет цвет."
+en = "The line you write on. On focus it gets thicker and changes color."
+
+[[options]]
+name = "line"
+ru = "Только линия. Подходит для короткой формы из одного-трёх полей."
+en = "Only a line. Fits a short form of one to three fields."
+
+[[options]]
+name = "box"
+ru = "Рамка со всех сторон. Самый понятный вид для длинной формы."
+en = "A border on all sides. The clearest look for a long form."
+
+[[options]]
+name = "filled"
+ru = "Светлая заливка и линия снизу. Компромисс: легко, но видно, куда нажать."
+en = "A light fill and a line below. A compromise: light, yet you see where to click."
+
+[[options]]
+name = "evidence"
+ru = "Google сравнил линию с заливкой и ушёл от одной линии. Обычные поля с рамкой и подписью сверху в том тесте не участвовали."
+en = "Google compared a line with a fill and moved away from the bare line. Ordinary boxed fields with a label above were not in that test."
+
+[[knobs]]
+id = "look"
+ru = "Вид поля"
+en = "Field look"
+choices = ["line", "box", "filled"]
+
+[[knobs]]
+id = "contrast"
+ru = "Контраст линии"
+en = "Line contrast"
+unit = ":1"
+value = 4.5
+min = 1.2
+max = 9
+step = 0.1
+
+[tip]
+ru = "Держите контраст линии с фоном не ниже 3:1, а подпись всегда на виду. В длинной форме берите рамку."
+en = "Keep the line at 3:1 contrast or more against the background and the label always visible. In a long form, use a box."
+
+[[practice]]
+ru = "Поставьте подпись над полем и свяжите её с ним через `<label for>`."
+en = "Put the label above the field and tie them with `<label for>`."
+
+[[practice]]
+ru = "Сделайте область нажатия высотой около 44 px, а не с одну строку текста."
+en = "Make the click area about 44 px high, not just one line of text."
+
+[[practice]]
+ru = "Утолщайте линию при фокусе с 1–2 до 3 px. Одной смены цвета мало."
+en = "Thicken the line on focus from 1–2 to 3 px. A color change alone is not enough."
+
+[[practice]]
+ru = "Ошибку пишите словами под линией, а не только красьте её в красный."
+en = "Write the error in words under the line instead of only turning it red."
+
+[prompt]
+ru = "Сделай форму записи в библиотеку: вид полей {look}, линия с контрастом {contrast}:1 к фону, подпись всегда над полем, высота нажатия 44 px. При фокусе линия толщиной 3 px и другого цвета. Ошибка текстом под полем."
+en = "Make a library sign-up form: field look {look}, line contrast {contrast}:1 against the background, label always above the field, 44 px click height. On focus the line is 3 px thick and changes color. Show errors as text under the field."
+
+[[confused]]
+name = "text input"
+ru = "Сам элемент для ввода. Underlined field — один из его видов."
+en = "The input element itself. An underlined field is one way it can look."
+
+[[confused]]
+name = "divider"
+ru = "Такая же линия, но она просто разделяет блоки. Если поле легко принять за divider, ему нужна рамка."
+en = "The same line, but it only separates blocks. If a field can be mistaken for a divider, it needs a box."
+
+[demo]
+html = '''
+<div class="paper" data-look="line">
+  <p class="title"><b>[[Билет читателя|Reader’s card]]</b><br>[[Библиотека № 9|Library No. 9]]</p>
+  <div class="ask">
+    <label for="underlined-field-number"><span data-is="label">[[Номер|Number]]</span></label>
+    <span class="slot"><input id="underlined-field-number" type="text" value="2071-4" autocomplete="off"><i></i></span>
+  </div>
+  <div class="ask">
+    <label for="underlined-field-name">[[Имя и фамилия|Full name]]</label>
+    <span class="slot"><input id="underlined-field-name" type="text" autocomplete="off"><i></i><b class="end" data-is="bottom line"></b></span>
+  </div>
+  <p class="verdict" role="status"></p>
+</div>
+'''
+css = '''
+.paper { --tone: #777; max-width: 380px; margin: 0 auto; padding: 16px 18px 12px; border-top: 10px solid #1d5a4a; border-radius: 4px; background: #f3f8f4; color: #12382f; box-shadow: 0 8px 18px rgb(0 0 0 / 0.3); }
+.title { font: 0.875rem/1.3 Georgia, "Times New Roman", serif; text-align: right; }
+.title b { font-size: 1.125rem; }
+.ask + .ask { margin-top: 8px; }
+label { font-size: 0.875rem; font-weight: 600; }
+.slot { position: relative; display: block; }
+input { display: block; width: 100%; min-height: 40px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1.125rem; }
+input:focus-visible { outline: 3px solid transparent; }
+i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tone); pointer-events: none; }
+[data-look="box"] i { height: 100%; border: 2px solid var(--tone); border-radius: 6px; background: none; }
+[data-look="box"] input, [data-look="filled"] input { padding: 0 12px; }
+[data-look="filled"] input { border-radius: 6px 6px 0 0; background: #d5e5db; }
+.slot input:focus + i { height: 3px; background: #0b57d0; }
+[data-look="box"] .slot input:focus + i { height: 100%; border: 3px solid #0b57d0; background: none; }
+.end { position: absolute; right: 0; bottom: 0; width: 40px; height: 3px; pointer-events: none; }
+.verdict { min-height: 40px; margin: 8px 48px 0 0; line-height: 1.4; font-size: 0.875rem; font-weight: 600; }
+'''
+js = '''
+const paper = demo.querySelector(".paper"), verdict = demo.querySelector(".verdict");
+const BACK = 0.925; // яркость фона #f3f8f4 по формуле WCAG
+return ({ look, contrast }) => {
+  const light = Math.max(0, (BACK + 0.05) / contrast - 0.05);
+  const grey = Math.round(255 * (light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055));
+  paper.dataset.look = look;
+  paper.style.setProperty("--tone", "rgb(" + [grey, grey, grey] + ")");
+  const words = contrast < 3 ? ["Пустое поле легко пропустить", "The empty field is easy to miss"]
+    : look === "line" ? ["Линию видно, а границы поля нет", "You see the line, not the field"]
+    : ["Сразу видно, куда писать", "It is clear where to type"];
+  kit.say(verdict, ...words);
+};
+'''

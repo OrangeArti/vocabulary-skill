@@ -5,6 +5,7 @@ aliases = ["lazy load", "deferred loading"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading",
   "https://web.dev/articles/browser-level-image-lazy-loading",
+  "https://developer.chrome.com/docs/lighthouse/performance/third-party-facades",
 ]
 
 [what]
@@ -50,6 +51,10 @@ en = "The browser decides how early to start. In Chrome it is 1250 px on a fast 
 name = "first screen"
 ru = "Картинкам первого экрана lazy не ставят: они появятся позже и испортят LCP."
 en = "Do not make first-screen images lazy: they would appear later and hurt LCP."
+
+[tip]
+ru = "Видео и карту с чужого сайта заменяйте картинкой с кнопкой и грузите настоящий плеер только по нажатию."
+en = "Replace third-party videos and maps with an image and a button, and load the real player only on click."
 
 [prompt]
 ru = "Добавь loading=\"lazy\" всем картинкам и iframe ниже первого экрана. Главную картинку первого экрана не трогай. Всем картинкам задай width и height, чтобы страница не прыгала."

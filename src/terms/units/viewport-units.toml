@@ -73,6 +73,10 @@ min = 50
 max = 100
 step = 10
 
+[tip]
+ru = "Для первого экрана обычно безопаснее `svh`: `dvh` меняется при прокрутке, и блок может дёргаться."
+en = "For a first screen `svh` is usually safer: `dvh` changes while scrolling and the block may jump."
+
 [prompt]
 ru = "Сделай первый экран высотой {size}{unit}. Проверь на телефоне с открытой адресной строкой: кнопка внизу должна быть видна целиком. Если она прячется, возьми dvh или svh."
 en = "Make the first screen {size}{unit} tall. Test on a phone with the address bar showing: the button at the bottom must be fully visible. If it is hidden, use dvh or svh."

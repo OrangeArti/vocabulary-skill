@@ -1,0 +1,163 @@
+term = "Op art"
+level = "advanced"
+kind = "historical"
+aliases = ["optical art", "optical illusion pattern"]
+sources = [
+  "https://en.wikipedia.org/wiki/Op_art",
+  "https://www.tate.org.uk/art/art-terms/o/op-art",
+]
+
+[what]
+ru = "Узор, который стоит на месте, а глазу кажется, что он вздувается, дрожит или плывёт. Расцвет — 1960-е."
+en = "A pattern that stands still while the eye sees it swell, tremble or drift. Its heyday was the 1960s."
+
+[search]
+ru = ["оптическая иллюзия", "чёрно-белый узор который шевелится", "шахматная доска с выпуклостью", "узор от которого рябит в глазах", "оп-арт"]
+en = ["optical illusion pattern", "black and white pattern that moves", "bulging checkerboard", "trippy stripes"]
+
+[[parts]]
+name = "unit"
+side = "above"
+ru = "Одна фигура, которая повторяется: клетка, полоса, круг."
+en = "One shape that repeats: a square, a stripe, a circle."
+
+[[parts]]
+name = "swell"
+side = "above"
+ru = "Клетки растут к середине, и плоскость кажется шаром."
+en = "The squares grow toward the middle and the flat surface looks like a ball."
+pro = { ru = "Меняйте что-то одно: ширину, угол или размер. Если меняется всё сразу, иллюзия рассыпается в шум.", en = "Change one thing only: width, angle or size. If everything changes at once the illusion falls apart into noise." }
+
+[[parts]]
+name = "pinch"
+side = "above"
+ru = "Обратный ход: клетки сжимаются к центру, и там чудится яма."
+en = "The reverse: squares shrink toward the center and it looks like a pit."
+
+[[options]]
+name = "contrast"
+ru = "Самые известные работы чёрно-белые: край между клетками должен быть предельно резким."
+en = "The best-known works are black and white: the edge between units must be as sharp as possible."
+
+[[options]]
+name = "effects"
+ru = "Движение, скрытый рисунок, мерцание, вздутие, искривление."
+en = "Movement, a hidden image, flashing, swelling, warping."
+
+[[options]]
+name = "comfort"
+ru = "Эффект бывает лёгким, а бывает неприятным: у кого-то кружится голова. Не кладите узор под текст и не двигайте его."
+en = "It ranges from subtle to disturbing and can disorient. Do not put it under text and do not animate it."
+
+[[options]]
+name = "best for"
+ru = "Обложки пластинок, афиши, ткань, упаковка, заставка на один экран."
+en = "Record covers, posters, fabric, packaging, a single splash screen."
+
+[[knobs]]
+id = "swell"
+ru = "Искажение"
+en = "Distortion"
+unit = "%"
+value = 85
+min = 0
+max = 100
+
+[[knobs]]
+id = "cells"
+ru = "Клеток в ряду"
+en = "Squares per row"
+value = 16
+min = 8
+max = 24
+
+[tip]
+ru = "Рисуйте узор кодом: генератор картинок легко сбивает ритм. Держите его небольшим пятном, а текст рядом на чистом поле."
+en = "Draw the pattern with code: image generators easily break the rhythm. Keep it a small patch with text beside it on a clear field."
+
+[[practice]]
+ru = "Выберите одну фигуру и постройте из неё ровную сетку."
+en = "Pick one shape and build an even grid from it."
+
+[[practice]]
+ru = "Выберите один параметр и меняйте его плавно от клетки к клетке."
+en = "Pick one parameter and change it gradually from square to square."
+
+[[practice]]
+ru = "Оставьте два цвета и резкий край, без теней и полутонов."
+en = "Keep two colors and a hard edge, with no shadows or half-tones."
+
+[[practice]]
+ru = "Отойдите подальше, потом уменьшите узор до значка: иллюзия должна работать и так, и так."
+en = "Step back, then shrink the pattern to icon size: the illusion should survive both."
+
+[[practice]]
+ru = "Вынесите надпись на чистую полосу рядом."
+en = "Move the lettering to a clear strip next to it."
+
+[prompt]
+ru = "Нарисуй на SVG узор в стиле оп-арт для афиши шахматного клуба: доска, {cells} клеток в ряду, одно вздутие и одна впадина, искажение {swell}%. Только чёрный и белый, резкие края, без анимации. Надпись отдельно, на чистой полосе под узором."
+en = "Draw an op art pattern in SVG for a chess club poster: a board with {cells} squares per row, one swell and one pinch, distortion {swell}%. Black and white only, hard edges, no animation. Lettering separately, on a clear strip below the pattern."
+
+[image]
+ru = "Чёрно-белый узор оп-арт: шахматная сетка с идеально ровными краями, клетки плавно растут к одной точке слева и сжимаются к другой справа, плоскость будто вздувается шаром и проваливается воронкой, без теней и серого, вид строго спереди, квадрат во весь кадр."
+en = "A black-and-white op art pattern: a checkered grid with perfectly even edges, squares growing gradually toward one point on the left and shrinking toward another on the right, the surface seems to swell into a ball and sink into a funnel, no shading or gray, straight frontal view, full-bleed square."
+
+[[confused]]
+name = "psychedelic poster"
+ru = "Цветной, с буквами и рисунком. Оп-арт отвлечённый и точный."
+en = "Colorful, with letters and images. Op art is abstract and exact."
+
+[[confused]]
+name = "trompe-l’oeil"
+ru = "Обманывает настоящим предметом: нарисованной дверью или мухой."
+en = "Fools you with a real object: a painted door or a fly."
+
+[[confused]]
+name = "animated gradient"
+ru = "Там картинка и правда движется. Здесь движение только в глазах."
+en = "There the image really moves. Here the motion is only in your eyes."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Афиша шахматного клуба: доска вздувается шаром и проваливается|A chess club poster: the board swells into a ball and sinks into a pit]]</p>
+<svg viewBox="0 0 280 238" aria-hidden="true">
+  <path d="M0 0h280v238H0z" fill="#fff"/><path class="board" fill="#0c0c0e"/>
+  <path data-is="unit" class="unit" fill="none"/><path data-is="swell" d="M58 40h100v110H58z" fill="none"/><path data-is="pinch" d="M204 126h46v46h-46z" fill="none"/>
+  <path d="M0 200h280v38H0z" fill="#fff"/><path d="M0 200h280" stroke="#0c0c0e" stroke-width="3"/>
+  <g font-size="18" font-weight="800" fill="#0c0c0e" text-anchor="middle"><text class="ru" lang="ru" x="140" y="226">Ночной шахматный клуб</text><text class="en" lang="en" x="140" y="226">Late-night chess club</text></g>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, 440px); margin: 0 auto; }
+svg { border: 3px solid #0c0c0e; }
+'''
+js = '''
+// Линзы: центр, радиус и как сдвигается точка на расстоянии t от центра (0–1)
+const LENSES = [[108, 96, 92, (t) => Math.sin(t * Math.PI / 2)], [227, 149, 48, (t) => t ** 2.1]];
+const board = demo.querySelector(".board"), unit = demo.querySelector(".unit");
+return ({ swell, cells }) => {
+  const size = 280 / cells, rows = Math.ceil(200 / size);
+  const bend = (x, y) => {
+    for (const [cx, cy, r, lens] of LENSES) {
+      const far = Math.hypot(x - cx, y - cy);
+      if (far && far < r) {
+        const k = 1 + (lens(far / r) * r / far - 1) * swell / 100;
+        [x, y] = [cx + (x - cx) * k, cy + (y - cy) * k];
+      }
+    }
+    return x.toFixed(1) + " " + y.toFixed(1);
+  };
+  let path = "";
+  for (let row = 0; row < rows; row++) for (let column = row % 2; column < cells; column += 2) {
+    const points = [];
+    for (const [x, y, dx, dy] of [[0, 0, 1, 0], [1, 0, 0, 1], [1, 1, -1, 0], [0, 1, 0, -1]]) {
+      for (let k = 0; k < 4; k++) points.push(bend((column + x + dx * k / 4) * size, Math.min(200, (row + y + dy * k / 4) * size)));
+    }
+    path += "M" + points.join("L") + "z";
+  }
+  board.setAttribute("d", path);
+  unit.setAttribute("d", "M0 0h" + size + "v" + size + "h" + -size + "z");
+};
+'''

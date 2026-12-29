@@ -53,6 +53,10 @@ name = "proxy"
 ru = "Обход, если чужой сервер не ваш: страница спрашивает свой сервер, а он — чужой. Между серверами CORS нет."
 en = "A way around when the other server is not yours: the page asks your server and it asks the other one. CORS does not apply between servers."
 
+[tip]
+ru = "Не повторяйте в ответе любой присланный адрес: сверяйте его со своим списком и добавляйте `Vary: Origin`, чтобы кеш не путал ответы."
+en = "Do not echo back whatever origin arrives: check it against your own list and add `Vary: Origin` so caches do not mix up responses."
+
 [prompt]
 ru = "Браузер блокирует запрос с https://shop.example к нашему API: нет Access-Control-Allow-Origin. Настрой CORS на сервере: разреши только этот origin, методы GET и POST, ответь на preflight. Не ставь *."
 en = "The browser blocks requests from https://shop.example to our API: no Access-Control-Allow-Origin. Set up CORS on the server: allow only this origin, methods GET and POST, and answer preflight. Do not use *."

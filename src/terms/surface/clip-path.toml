@@ -5,6 +5,7 @@ aliases = ["clipping", "shape cutout"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon",
+  "https://emilkowal.ski/ui/the-magic-of-clip-path",
 ]
 
 [what]
@@ -51,6 +52,10 @@ en = "A rectangle: how much to cut from each side. Handy for a curtain-like reve
 name = "path()"
 ru = "Любая кривая, записанная как в SVG."
 en = "Any curve, written the way SVG does it."
+
+[tip]
+ru = "Для «шторки» анимируйте `clip-path: inset()`: раскладка не меняется и лишний блок-обёртка не нужен."
+en = "For a wipe reveal, animate `clip-path: inset()`: the layout stays put and no wrapper element is needed."
 
 [prompt]
 ru = "Сделай нижний край секции косым через clip-path: polygon(0% 0%, 100% 0%, 100% 60%, 0% 100%). Следующую секцию подтяни вверх, чтобы не было пустого треугольника. Текст не должен попадать в отрезанную часть."

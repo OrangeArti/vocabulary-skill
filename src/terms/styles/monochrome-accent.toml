@@ -1,0 +1,190 @@
+term = "Monochrome with accent"
+level = "base"
+kind = "heuristic"
+aliases = ["single-color site", "mono palette", "one accent color"]
+sources = [
+  "https://www.wix.com/studio/blog/monochromatic-web-design",
+  "https://trends.daisyui.com/trend/monochrome-ui/",
+]
+
+[what]
+ru = "Вся страница в оттенках одного цвета, и только один яркий акцент показывает, куда нажать."
+en = "The whole page uses shades of one color, and a single bright accent shows where to click."
+
+[search]
+ru = ["сайт в одном цвете", "чёрно-белый сайт с одной яркой кнопкой", "оттенки одного цвета", "один акцентный цвет"]
+en = ["one color website", "black and white with one bright button", "shades of a single color"]
+
+[[parts]]
+name = "one-ink picture"
+side = "above"
+ru = "Картинка в той же краске, что и страница. Цветное фото стало бы вторым акцентом."
+en = "The picture is in the same ink as the page. A color photo would become a second accent."
+
+[[parts]]
+name = "tone"
+side = "above"
+ru = "Оттенок того же цвета, светлее или темнее. Тонами выделяют заголовок и выбранный день."
+en = "The same color, lighter or darker. Tones set off the headline and the chosen day."
+
+[[parts]]
+name = "accent"
+side = "below"
+ru = "Единственный другой цвет. Стоит на главном действии."
+en = "The only other color. It sits on the main action."
+
+[[options]]
+name = "gray base"
+ru = "Чёрный, белый и серые плюс один цвет. Самый строгий вариант."
+en = "Black, white and grays plus one color. The strictest version."
+
+[[options]]
+name = "tinted base"
+ru = "Оттенки зелёного, синего или другого цвета. Теплее и узнаваемее серого."
+en = "Shades of green, blue or another color. Warmer and easier to recognize than gray."
+
+[[options]]
+name = "oklch()"
+ru = "Запись цвета, где светлота отдельно: меняйте первое число и получайте ровные тона. `oklch(0.45 0.05 150)`."
+en = "A color format with separate lightness: change the first number for even tones. `oklch(0.45 0.05 150)`."
+
+[[options]]
+name = "states"
+ru = "Ошибку и успех показывайте ещё и значком или словом: тон один, его могут не заметить."
+en = "Show errors and success with an icon or a word too: within one tone they are easy to miss."
+
+[[options]]
+name = "risk"
+ru = "Графики и статусы, где цветов нужно много. Там стиль мешает."
+en = "Charts and statuses that need many colors. There the style gets in the way."
+
+[[knobs]]
+id = "accents"
+ru = "Акцентов"
+en = "Accents"
+value = 1
+min = 1
+max = 5
+
+[[knobs]]
+id = "hue"
+ru = "Цвет страницы"
+en = "Page color"
+unit = "°"
+value = 155
+min = 0
+max = 360
+step = 5
+
+[tip]
+ru = "Отдайте акцент только тому, что нажимают. Если им покрашены ещё и ценник, и значок, кнопка перестаёт звать."
+en = "Give the accent only to things people press. Once a price and a badge wear it too, the button stops calling."
+
+[[practice]]
+ru = "Выберите один цвет страницы и сделайте из него ряд тонов, от почти белого до почти чёрного."
+en = "Choose one page color and make a range of tones from near white to near black."
+
+[[practice]]
+ru = "Соберите страницу только из тонов. Порядок должен быть понятен без акцента."
+en = "Build the page from tones alone. The order must be clear without the accent."
+
+[[practice]]
+ru = "Переведите фото и рисунки в ту же краску."
+en = "Turn photos and drawings into the same ink."
+
+[[practice]]
+ru = "Добавьте акцент на одно главное действие экрана."
+en = "Add the accent to the one main action on the screen."
+
+[[practice]]
+ru = "Проверьте контраст текста на каждом тоне: нужно 4.5:1."
+en = "Check text contrast on every tone: you need 4.5:1."
+
+[prompt]
+ru = "Оформи запись в гончарную мастерскую в одном цвете: все фоны, тексты и картинки в тонах oklch с hue {hue}, меняется только светлота. Цветных акцентов на экране: {accents}, первый всегда на кнопке «Записаться». Выбранный день показывай тёмным тоном, а не акцентом. Контраст текста 4.5:1, ошибки со значком и словом."
+en = "Style the pottery class booking in one color: all backgrounds, text and pictures in oklch tones with hue {hue}, only lightness changes. Color accents on the screen: {accents}, the first always on the Book button. Show the chosen day with a dark tone, not the accent. Text contrast 4.5:1, errors with an icon and a word."
+
+[image]
+ru = "Керамическая ваза и две чашки на столе, весь кадр в оттенках одного зелёного, от бледного фона до тёмных теней, как печать одной краской. Одна маленькая терракотово-красная деталь — кисть у края. Мягкий боковой свет, матовая глина, много пустого фона справа."
+en = "A ceramic vase and two cups on a table, the whole frame in shades of a single green, from a pale background to deep shadows, like a one-ink print. One small brick-red detail, a brush near the edge. Soft side light, matte clay, plenty of empty background on the right."
+
+[[confused]]
+name = "minimalism"
+ru = "Убирает лишние элементы. Здесь убирают цвета, а элементов может быть много."
+en = "Removes extra elements. Here colors are removed, and there may be plenty of elements."
+
+[[confused]]
+name = "accent color"
+ru = "Один цвет для действий, есть почти в любом стиле. Здесь он единственный на странице."
+en = "One color for actions, found in almost any style. Here it is the only one on the page."
+
+[[confused]]
+name = "duotone"
+ru = "Фото в две краски: тени одного цвета, света другого. Это приём для картинки."
+en = "A photo in two inks: shadows in one color, highlights in another. It is a picture technique."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="studio">
+  <svg viewBox="0 0 120 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path class="t2" d="M-300-600h720v800h-720z"/><path class="t3" d="M-300 150h720v50h-720z"/><ellipse class="t4" cx="70" cy="173" rx="46" ry="7"/>
+    <path class="glaze" d="M46 48h26c-1 14 1 20 12 34 14 18 14 60-4 92H38c-18-32-18-74-4-92 11-14 13-20 12-34z"/><path class="t5" d="M66 48h6c-1 14 1 20 12 34 14 18 14 60-4 92H66c16-30 18-70 6-92-7-14-6-22-6-34z"/><ellipse class="t6" cx="59" cy="48" rx="13" ry="4"/>
+    <path class="dash" d="M25 104q34 10 68 0M23 116q36 11 72 0"/><path class="t1" d="M88 150h26l-3 24H91z"/><path class="t4" d="M106 150h8l-3 24h-8z"/>
+  </svg><i class="spot" data-is="one-ink picture"></i>
+  <div class="info">
+    <p class="big" data-is="tone">[[Гончарный круг|Pottery wheel]]</p>
+    <p class="kind"><span>[[Вечер, 2 часа|Evening, 2 hours]]</span></p>
+    <p class="price"><b></b></p>
+    <div class="days" role="group" aria-label="Days"></div>
+    <button type="button" class="book" data-is="accent">[[Записаться|Book]]</button>
+  </div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.studio { --c: 0.045; --a: calc(var(--hue) + 235); display: grid; grid-template-columns: 34% 1fr; border-radius: 6px; overflow: hidden; background: oklch(0.965 0.018 var(--hue)); color: oklch(0.27 var(--c) var(--hue)); position: relative; }
+svg { display: block; width: 100%; height: 100%; min-height: 236px; position: absolute; left: 0; top: 0; width: 34%; }
+.spot { position: absolute; left: 9%; top: 58%; width: 16%; height: 34%; }
+.info { grid-column: 2; display: grid; justify-items: start; align-content: center; gap: 8px; padding: 14px 14px 16px; }
+.t1 { fill: oklch(0.95 0.02 var(--hue)); } .t2 { fill: oklch(0.86 0.04 var(--hue)); } .t3 { fill: oklch(0.74 0.05 var(--hue)); } .t4 { fill: oklch(0.6 0.05 var(--hue)); } .t6 { fill: oklch(0.24 0.04 var(--hue)); }
+.t5 { fill: oklch(0.25 0.04 var(--hue) / 0.35); }
+.glaze { fill: oklch(0.47 0.06 var(--hue)); }
+.dash { fill: none; stroke: oklch(0.9 0.03 var(--hue)); stroke-width: 2.5; }
+.kind span { padding: 2px 8px; border-radius: 3px; background: oklch(0.88 0.035 var(--hue)); display: inline-block; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.big { font-size: clamp(1.25rem, 6.5cqi, 2.125rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.price { font-size: 0.875rem; }
+.price b { font-size: 1.125rem; }
+.price { white-space: nowrap; }
+.days { display: flex; gap: 4px; }
+.days button { min-width: 40px; min-height: 40px; padding: 0 6px; border: 0; border-radius: 4px; background: oklch(0.91 0.03 var(--hue)); font-size: 0.875rem; font-weight: 600; }
+.days [aria-pressed="true"] { background: oklch(0.32 var(--c) var(--hue)); color: #fff; }
+.book { min-height: 46px; padding: 0 18px; border: 0; border-radius: 4px; background: oklch(0.52 0.19 var(--a)); color: #fff; font-weight: 700; }
+.n2 .days [aria-pressed="true"] { background: oklch(0.48 0.19 calc(var(--hue) + 130)); }
+.n3 .kind span { background: oklch(0.86 0.17 calc(var(--hue) + 300)); }
+.n4 .price b { color: oklch(0.47 0.2 calc(var(--hue) + 190)); }
+.n5 .glaze { fill: oklch(0.6 0.19 calc(var(--hue) + 265)); }
+'''
+js = '''
+const studio = demo.querySelector(".studio"), days = demo.querySelector(".days"), price = demo.querySelector(".price b"), book = demo.querySelector(".book");
+const DAYS = [["Пт", "Fri", "2 400 ₽", "$38"], ["Сб", "Sat", "2 900 ₽", "$45"], ["Вс", "Sun", "2 900 ₽", "$45"]];
+const show = (index) => {
+  const [, , ru, en] = DAYS[index];
+  kit.say(price, ru, en);
+  kit.say(book, "Записаться", "Book");
+  [...days.children].forEach((button, at) => { button.ariaPressed = at === index; });
+};
+DAYS.forEach(([ru, en], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  kit.say(button, ru, en);
+  button.addEventListener("click", () => show(index));
+  days.append(button);
+});
+book.addEventListener("click", () => kit.say(book, "Готово!", "Booked!"));
+show(1);
+return (knobs) => {
+  studio.style.setProperty("--hue", knobs.hue);
+  for (let n = 2; n < 6; n++) studio.classList.toggle("n" + n, knobs.accents >= n);
+};
+'''

@@ -1,0 +1,151 @@
+term = "Expand and collapse"
+level = "base"
+kind = "heuristic"
+aliases = ["height animation", "collapsible animation"]
+sources = [
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/RECIPES.md",
+  "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size",
+  "https://css-tricks.com/css-grid-can-do-auto-height-transitions/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Блок плавно раскрывается по высоте, а всё, что ниже, отъезжает и освобождает место. Закрывается так же."
+en = "A block opens smoothly in height while everything below moves away to make room. It closes the same way."
+
+[search]
+ru = ["блок плавно раскрывается", "анимация высоты", "показать ещё с плавным открытием", "ответ разворачивается под вопросом"]
+en = ["block opens smoothly", "animate height auto", "answer unfolds under the question"]
+
+[[parts]]
+name = "trigger"
+side = "above"
+ru = "Кнопка, которая открывает и закрывает блок. Она остаётся на месте."
+en = "The button that opens and closes the block. It stays where it is."
+pro = { ru = "Стрелку поворачивайте за то же время, что и блок: тогда это одно движение, а не два.", en = "Turn the arrow in the same time as the block: then it is one motion, not two." }
+
+[[parts]]
+name = "content"
+side = "below"
+ru = "То, что раскрывается. Высота растёт от 0 до высоты текста, лишнее обрезано."
+en = "What unfolds. The height grows from 0 to the height of the text and the rest is cut off."
+
+[[options]]
+name = "grid 0fr → 1fr"
+ru = "Обёртка с `grid-template-rows` от `0fr` до `1fr` и `overflow: hidden` внутри. Высоту мерить не нужно."
+en = "A wrapper with `grid-template-rows` from `0fr` to `1fr` and `overflow: hidden` inside. No need to measure the height."
+
+[[options]]
+name = "interpolate-size"
+ru = "`allow-keywords` разрешает анимировать до `height: auto`. Работает пока не во всех браузерах."
+en = "`allow-keywords` lets you animate to `height: auto`. Not all browsers support it yet."
+
+[[options]]
+name = "measured height"
+ru = "Скрипт измеряет высоту текста и анимирует `height` до неё."
+en = "A script measures the text and animates `height` to that value."
+
+[[options]]
+name = "max-height"
+ru = "Старый трюк с запасом по высоте. Скорость получается неровной, лучше не брать."
+en = "An old trick with a spare height. The speed comes out uneven, better avoided."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 200
+min = 0
+max = 1000
+step = 50
+good = [150, 250]
+
+[tip]
+ru = "Раскрывайте за 150–250 ms: пока меняется высота, браузер заново раскладывает страницу на каждом кадре."
+en = "Unfold in 150–250 ms: while the height changes, the browser lays the page out again on every frame."
+
+[[practice]]
+ru = "Не сжимайте текст через `scale`: буквы сплющатся. Здесь меняют именно высоту."
+en = "Do not squeeze the text with `scale`: the letters get flattened. Here it is the height that changes."
+
+[[practice]]
+ru = "Оберните текст в grid и анимируйте `grid-template-rows` от `0fr` до `1fr`."
+en = "Wrap the text in a grid and animate `grid-template-rows` from `0fr` to `1fr`."
+
+[[practice]]
+ru = "Уложитесь в 150–250 ms с ease-out и поворачивайте стрелку за то же время."
+en = "Keep it to 150–250 ms with ease-out and turn the arrow in the same time."
+
+[[practice]]
+ru = "Дайте прервать: второе нажатие разворачивает движение с того же места. С CSS `transition` это получается само."
+en = "Let people interrupt it: a second tap reverses the motion from where it is. CSS `transition` does this by itself."
+
+[[practice]]
+ru = "Спрячьте закрытый текст через `visibility: hidden`, чтобы в него не попадали с клавиатуры, а на кнопке меняйте `aria-expanded`."
+en = "Hide the closed text with `visibility: hidden` to keep the keyboard out, and update `aria-expanded` on the button."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` открывайте сразу."
+en = "Under `prefers-reduced-motion` open it at once."
+
+[prompt]
+ru = "Сделай плавное раскрытие ответа: grid-template-rows от 0fr до 1fr за {duration} ms, ease-out, стрелка поворачивается одновременно. Повторное нажатие разворачивает движение с того же места. Обнови aria-expanded. При prefers-reduced-motion без анимации."
+en = "Unfold the answer smoothly: grid-template-rows from 0fr to 1fr in {duration} ms, ease-out, with the arrow turning at the same time. A second tap reverses the motion from where it is. Update aria-expanded. No animation under prefers-reduced-motion."
+
+[[confused]]
+name = "accordion"
+ru = "Сам компонент: список вопросов с ответами. Expand and collapse — движение, которым он открывается."
+en = "The component: a list of questions with answers. Expand and collapse is the motion that opens it."
+
+[[confused]]
+name = "scale in"
+ru = "Элемент увеличивается целиком и никого не двигает."
+en = "The whole element grows and pushes nothing."
+
+[demo]
+html = '''
+<div class="panel faq">
+  <div class="item open">
+    <button type="button" aria-expanded="true" aria-controls="expand-collapse-1" data-is="trigger"><span>[[Как вернуть деньги?|How do I get a refund?]]</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="fold" id="expand-collapse-1"><div class="inner"><p data-is="content">[[Нажмите «Вернуть» в заказе. Деньги придут за три дня.|Press “Refund” in the order. The money arrives in three days.]]</p></div></div>
+  </div>
+  <div class="item">
+    <button type="button" aria-expanded="false" aria-controls="expand-collapse-2"><span>[[Где мой заказ?|Where is my order?]]</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="fold" id="expand-collapse-2"><div class="inner"><p data-is="content">[[Откройте «Мои заказы»: там видно, где он сейчас.|Open “My orders” to see where it is right now.]]</p></div></div>
+  </div>
+</div>
+'''
+css = '''
+.faq { width: min(100%, 360px); margin: 0 auto; padding: 4px 16px; }
+.item + .item { border-top: 1px solid #c6cedd; }
+button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; font-weight: 700; text-align: left; }
+button svg { flex: none; transition: rotate var(--duration) ease-out; }
+.open svg { rotate: 180deg; }
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--duration) ease-out, visibility var(--duration); }
+.open .fold { grid-template-rows: 1fr; visibility: visible; }
+.inner { min-height: 0; overflow: hidden; }
+.inner p { margin: 0; padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { .fold, button svg { transition: none; } }
+'''
+js = '''
+const faq = demo.querySelector(".faq");
+const items = [...demo.querySelectorAll(".item")];
+for (const item of items) {
+  item.querySelector("button").addEventListener("click", () => {
+    for (const other of items) {
+      const open = other === item && !item.classList.contains("open");
+      other.classList.toggle("open", open);
+      other.querySelector("button").setAttribute("aria-expanded", open);
+    }
+  });
+}
+// Поле держит высоту самого длинного ответа, чтобы страница вокруг не прыгала
+new ResizeObserver(() => {
+  const heights = (selector) => [...demo.querySelectorAll(selector)].map((element) => element.offsetHeight);
+  const heads = heights("button").reduce((sum, value) => sum + value, 9);
+  faq.style.minHeight = heads + Math.max(...heights(".inner p")) + "px";
+}).observe(demo);
+return (knobs) => { demo.style.setProperty("--duration", knobs.duration + "ms"); };
+'''

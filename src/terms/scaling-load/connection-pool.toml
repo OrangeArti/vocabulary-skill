@@ -6,6 +6,7 @@ sources = [
   "https://node-postgres.com/apis/pool",
   "https://www.postgresql.org/docs/current/runtime-config-connection.html",
   "https://www.pgbouncer.org/config.html",
+  "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
 ]
 
 [what]
@@ -74,6 +75,10 @@ unit = "s"
 value = 3
 min = 1
 max = 10
+
+[tip]
+ru = "Не раздувайте пул «про запас»: небольшой пул с очередью часто отвечает быстрее большого. Размер подбирайте нагрузочным тестом."
+en = "Don’t inflate the pool just in case: a small pool with a queue is often faster than a big one. Pick the size with a load test."
 
 [prompt]
 ru = "Подключайся к PostgreSQL через connection pool: не больше {size} соединений, ждать свободное не дольше {wait} s, потом возвращать ошибку. Всегда возвращай соединение в пул, даже если запрос упал."

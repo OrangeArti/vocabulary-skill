@@ -5,6 +5,8 @@ aliases = ["range input", "input type=\"range\""]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
   "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+  "https://www.nngroup.com/articles/gui-slider-controls/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
 ]
 
 [what]
@@ -19,6 +21,7 @@ en = ["dot you drag on a line", "volume control", "knob on a bar"]
 name = "value label"
 ru = "Плашка с текущим значением. Обычно стоит над thumb и двигается вместе с ним. В Material Design — value indicator."
 en = "A small box with the current value. It usually sits above the thumb and moves with it. Material Design calls it value indicator."
+pro = { ru = "Держите значение над thumb или сбоку: подпись снизу на телефоне закрывает палец.", en = "Keep the value above or beside the thumb: a label below is covered by the finger on phones." }
 
 [[parts]]
 name = "fill"
@@ -113,6 +116,10 @@ value = 100
 min = 60
 max = 1000
 step = 10
+
+[tip]
+ru = "Если важно точное число, поставьте рядом поле для ввода: попасть им пальцем трудно."
+en = "If the exact number matters, add an input beside the slider: hitting it with a finger is hard."
 
 [prompt]
 ru = "Добавь слайдер от {min} до {max} с шагом {step}. Track толщиной {track} px, thumb {thumb} px, fill цветом акцента, текущее значение в value label над thumb."

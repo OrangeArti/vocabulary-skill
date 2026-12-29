@@ -1,0 +1,189 @@
+term = "Screen print"
+level = "base"
+kind = "standard"
+aliases = ["silkscreen", "serigraphy"]
+sources = [
+  "https://www.tate.org.uk/art/art-terms/s/screenprint",
+  "https://en.wikipedia.org/wiki/Screen_printing",
+  "https://en.wikipedia.org/wiki/Halftone",
+]
+
+[what]
+ru = "Краску продавливают через трафарет на мелкой сетке, по одному цвету за раз. Выходят плотные ровные пятна с резким краем."
+en = "Ink is pushed through a stencil on fine mesh, one color at a time. The result is dense, flat patches with a sharp edge."
+
+[search]
+ru = ["плакат как шелкография", "печать как на футболке", "плоские краски слоями", "концертная афиша ручной печати", "шелкография"]
+en = ["silkscreen poster look", "t-shirt print style", "hand-printed gig poster"]
+
+[[parts]]
+name = "flat ink"
+side = "above"
+ru = "Ровная непрозрачная краска, без переходов."
+en = "Even opaque ink with no blends."
+
+[[parts]]
+name = "key layer"
+side = "above"
+ru = "Последний слой, самый тёмный. Он держит рисунок: контур, глаза, буквы."
+en = "The last and darkest layer. It holds the drawing: outline, eyes, letters."
+pro = { ru = "Сделайте тёмный слой чуть шире цветных пятен: он закроет щели от сдвига.", en = "Let the dark layer slightly overlap the color patches: it hides gaps when layers shift." }
+
+[[parts]]
+name = "register mark"
+side = "below"
+ru = "Крестик для совмещения. Если цвета в нём разъехались, слои сдвинуты."
+en = "A cross for alignment. If its colors have drifted apart, the layers are shifted."
+
+[[options]]
+name = "stencil"
+ru = "Трафарет на сетке. На каждый цвет нужен свой."
+en = "The stencil on the mesh. Each color needs its own."
+
+[[options]]
+name = "squeegee"
+ru = "Резиновый скребок, которым продавливают краску."
+en = "A rubber blade that pushes the ink through."
+
+[[options]]
+name = "photo"
+ru = "Фотографию печатают крупной точкой, часто 45–65 линий на дюйм."
+en = "A photo is printed with a coarse dot, often 45–65 lines per inch."
+
+[[options]]
+name = "serigraph"
+ru = "Так назвали авторскую шелкографию, чтобы отличать её от коммерческой."
+en = "A name coined for artists’ prints, to set them apart from commercial ones."
+
+[[options]]
+name = "best for"
+ru = "Афиши, футболки, сумки, этикетки, обложки пластинок."
+en = "Posters, T-shirts, bags, labels, record sleeves."
+
+[[knobs]]
+id = "inks"
+ru = "Красок"
+en = "Inks"
+value = 4
+min = 1
+max = 4
+
+[[knobs]]
+id = "offset"
+ru = "Сдвиг слоёв"
+en = "Layer offset"
+unit = "px"
+value = 2
+min = 0
+max = 10
+
+[tip]
+ru = "Считайте краски, как печатник: каждая — новый трафарет и новый прогон. Уложитесь в 3–4 и рисуйте пятнами, без градиентов."
+en = "Count inks like a printer: each one is a new screen and a new pass. Stay within 3–4 and draw in flat patches with no gradients."
+
+[[practice]]
+ru = "Выберите цвет бумаги: он работает как бесплатная краска."
+en = "Choose the paper color: it works as a free ink."
+
+[[practice]]
+ru = "Разберите рисунок на плоские пятна, по слою на цвет."
+en = "Break the drawing into flat patches, one layer per color."
+
+[[practice]]
+ru = "Печатайте от светлого к тёмному."
+en = "Print from light to dark."
+
+[[practice]]
+ru = "Оставьте контур и текст последнему, самому тёмному слою."
+en = "Leave outline and text to the last, darkest layer."
+
+[[practice]]
+ru = "Сдвиньте один слой чуть-чуть, на пару пикселей. Сильный сдвиг выглядит браком."
+en = "Shift one layer just a little, a couple of pixels. A big shift looks like a mistake."
+
+[prompt]
+ru = "Нарисуй афишу в SVG как screen print: красок {inks}, каждая отдельной группой, плоская заливка без градиентов и прозрачности, порядок от светлой к тёмной. Сдвиг слоёв {offset} px. Фон цвета крафтовой бумаги, контур и текст в последнем тёмном слое."
+en = "Draw the poster in SVG as a screen print. Inks: {inks}, each in its own group, flat fills with no gradients or transparency, ordered from light to dark. Layer offset {offset} px. Kraft paper background, outline and text in the last dark layer."
+
+[image]
+ru = "Концертная афиша с ночным мотыльком, шелкография в четыре краски: охра, кирпичная, кремовая, чёрная. Плоская непрозрачная краска, резкий край трафарета, чёрный слой чуть сдвинут, крупная точка только на крыльях, крафтовая бумага."
+en = "Gig poster of a moth, four-color screen print: ochre, brick red, cream, black. Flat opaque ink, hard stencil edges, the black layer slightly offset, coarse dots only on the wings, kraft paper."
+
+[[confused]]
+name = "risograph"
+ru = "Печатает машина, краска тонкая, прозрачная и зернистая. Здесь слой плотный."
+en = "A machine prints thin, see-through, grainy ink. Here the layer is dense."
+
+[[confused]]
+name = "pop art"
+ru = "Направление в искусстве, которое полюбило этот способ печати."
+en = "An art movement that loved this way of printing."
+
+[[confused]]
+name = "flat design"
+ru = "Тоже ровные цвета, но без красок, бумаги и сдвига."
+en = "Flat colors too, but with no inks, paper or offset."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="sheet">
+  <svg viewBox="-180 -128 360 244" role="img" aria-label="Moth, screen print">
+    <defs>
+      <pattern id="screen-print-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.9" fill="#1d1a1b"/></pattern>
+      <g id="screen-print-wing"><path d="M4-14C34-70 104-98 152-84 152-46 124-4 74 8 42 14 14 8 4 2z"/><path d="M4 0C40 10 88 8 106 26 112 60 82 94 52 88 28 80 12 40 4 16z"/></g>
+      <g id="screen-print-light"><path d="M22-16C52-44 96-66 138-70 134-58 124-44 110-32 82-40 50-28 26-8z"/><path d="M26 22C48 26 74 24 94 34 92 44 88 52 82 60 66 44 44 40 28 38z"/></g>
+      <g id="screen-print-key"><path fill="url(#screen-print-dots)" d="M14-6C40-24 80-34 112-30 100-12 88-2 72 4 42 10 20 6 14-2zM32 44C48 46 66 52 80 64 72 76 62 84 52 84 42 76 36 60 32 44z"/><circle cx="92" cy="-46" r="12"/><circle cx="70" cy="42" r="8"/><path fill="none" stroke="#1d1a1b" stroke-width="3" stroke-linejoin="round" d="M4-14C34-70 104-98 152-84 152-46 124-4 74 8 42 14 14 8 4 2zM4 0C40 10 88 8 106 26 112 60 82 94 52 88 28 80 12 40 4 16zM8-8C50-40 100-66 150-82M8-4C48-16 96-26 136-44M8 8C40 30 70 60 82 74"/><path fill="none" stroke="#1d1a1b" stroke-width="2.5" stroke-linecap="round" d="M4-34C14-60 30-78 50-90M9-46l12-2M13-54l13-1M19-63l13 0M26-71l13 1M9-46l0-11M13-54l1-12M19-63l2-12M26-71l3-11"/></g>
+      <path id="screen-print-mark" fill="none" stroke-width="2" d="M-166 92v18M-175 101h18M-160 101a6 6 0 1 1-12 0a6 6 0 1 1 12 0"/>
+    </defs>
+    <g class="ink" fill="#e9a321"><circle cy="-6" r="112"/><path d="M-110 92h220v7h-220zM-86 104h172v7h-172z"/><use href="#screen-print-mark" stroke="#e9a321"/></g>
+    <g class="ink" fill="#b8391f"><use href="#screen-print-wing"/><use href="#screen-print-wing" transform="scale(-1 1)"/><use href="#screen-print-mark" stroke="#b8391f"/></g>
+    <g class="ink" fill="#fbeccb"><use href="#screen-print-light"/><use href="#screen-print-light" transform="scale(-1 1)"/><use href="#screen-print-mark" stroke="#fbeccb"/></g>
+    <g class="ink" fill="#1d1a1b"><use href="#screen-print-key"/><use href="#screen-print-key" transform="scale(-1 1)"/><path fill-rule="evenodd" d="M0-42c10 0 14 8 12 16 4 12 2 26 0 38-2 26-6 46-12 58-6-12-10-32-12-58-2-12-4-26 0-38-2-8 2-16 12-16zM-9 14h18l-1 5h-16zM-8 27h16l-1 5h-14zM-7 40h14l-2 5h-10z"/><use href="#screen-print-mark" stroke="#1d1a1b"/></g>
+  </svg>
+  <span class="blade" aria-hidden="true"></span>
+  <i class="flat" data-is="flat ink"></i><i class="key" data-is="key layer"></i><i class="cross" data-is="register mark"></i>
+  <div class="title"><b>[[Мотылёк|The Moths]]</b><span>[[живьём, 14 ноября|live, 14 November]]</span></div>
+</div>
+<button type="button" class="btn">[[Напечатать заново|Print again]]</button>
+'''
+css = '''
+.sheet { position: relative; max-width: 420px; margin: 0 auto; background: #d8b98c; color: #1d1a1b; overflow: hidden; }
+svg { display: block; width: 100%; }
+i { position: absolute; }
+.flat { left: 34%; top: 8%; width: 9%; height: 8%; }
+.key { left: 73%; top: 23%; width: 6%; height: 9%; }
+.cross { left: 0.5%; top: 66%; width: 7%; height: 9%; }
+.title { padding: 0 12px 10px; text-align: center; font-size: 0.875rem; font-weight: 600; }
+.title b { display: block; font-size: 1.75rem; font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; }
+.blade { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 14px; border-top: 8px solid #6b7690; background: #16203a; opacity: 0; }
+.btn { display: block; margin: 12px 0 0 auto; }
+@media (min-width: 720px) { .btn { margin-right: auto; } }
+'''
+js = '''
+const layers = [...demo.querySelectorAll(".ink")], blade = demo.querySelector(".blade"), sheet = demo.querySelector(".sheet"), title = demo.querySelector(".title");
+let inks = 4;
+kit.run(demo.querySelector("button"), async () => {
+  if (kit.calm.matches) return;
+  const printed = layers.slice(0, inks);
+  for (const layer of printed) layer.style.visibility = "hidden";
+  title.style.visibility = "hidden";
+  for (const layer of printed) {
+    layer.style.visibility = "";
+    if (layer === layers[3]) title.style.visibility = "";
+    const time = { duration: 550, easing: "ease-in-out" };
+    layer.animate({ clipPath: ["inset(-50% -50% 150% -50%)", "inset(-50% -50% -50% -50%)"] }, time);
+    blade.animate({ translate: ["0 -14px", "0 " + sheet.clientHeight + "px"], opacity: [1, 1] }, time);
+    await kit.wait(650);
+  }
+});
+return (knobs) => {
+  inks = +knobs.inks;
+  const o = +knobs.offset;
+  layers.forEach((layer, index) => {
+    layer.style.display = index < inks ? "" : "none";
+    layer.setAttribute("transform", "translate(" + [[0, 0], [o, -o * 0.5], [-o * 0.8, o * 0.6], [-o * 0.3, -o]][index].join(" ") + ")");
+  });
+  title.style.visibility = inks > 3 ? "" : "hidden";
+};
+'''

@@ -1,0 +1,173 @@
+term = "Sticker"
+level = "base"
+kind = "trend"
+aliases = ["die-cut sticker", "decal"]
+sources = [
+  "https://web.dev/learn/css/shadows",
+  "https://www.figma.com/resource-library/web-design-trends/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+]
+
+[what]
+ru = "Рисунок или слово с толстой белой обводкой по контуру и маленькой тенью, будто его сняли с листа и наклеили."
+en = "A picture or a word with a thick white outline along its shape and a small shadow, as if peeled off a sheet and stuck on."
+
+[search]
+ru = ["картинка с белой обводкой", "наклейка на сайте", "стикер с белым контуром", "вырезанный по контуру рисунок"]
+en = ["image with a white outline", "peel and stick graphic", "cut-out picture with white border"]
+
+[[parts]]
+name = "outline"
+side = "above"
+ru = "Белый край, который повторяет форму рисунка, а не прямоугольник вокруг него."
+en = "A white edge that follows the shape of the drawing, not the rectangle around it."
+pro = { ru = "Сложите несколько `drop-shadow` без размытия в разные стороны: фильтр видит прозрачность картинки, а `border` нет.", en = "Stack several `drop-shadow` filters without blur in different directions: the filter sees the transparency of the image, `border` does not." }
+
+[[parts]]
+name = "tilt"
+side = "above"
+ru = "Лёгкий наклон: клеили рукой, а не по сетке."
+en = "A slight turn: it was stuck on by hand, not placed on a grid."
+
+[[options]]
+name = "die-cut"
+ru = "Обрезан по контуру рисунка. Самый узнаваемый вид."
+en = "Cut along the shape of the drawing. The most recognizable kind."
+
+[[options]]
+name = "round / square"
+ru = "Рисунок на простой белой форме. Легче сделать, но похож на обычный значок."
+en = "A drawing on a plain white shape. Easier to make, but close to an ordinary badge."
+
+[[options]]
+name = "peel"
+ru = "Отогнутый уголок с тенью. Хватит одного на экран."
+en = "A lifted corner with a shadow. One per screen is enough."
+
+[[knobs]]
+id = "outline"
+ru = "Обводка"
+en = "Outline"
+unit = "px"
+value = 5
+min = 0
+max = 9
+
+[[knobs]]
+id = "tilt"
+ru = "Наклон"
+en = "Tilt"
+unit = "°"
+value = 8
+min = 0
+max = 20
+
+[tip]
+ru = "Хватит двух-трёх наклеек на экран, все с одной обводкой и тенью. Рисуйте предметы из вашего дела, а не звёздочки и смайлики."
+en = "Two or three per screen are enough, all with one outline and shadow. Draw things from your own trade, not stars and smileys."
+
+[[practice]]
+ru = "Возьмите рисунок с прозрачным фоном: SVG или PNG."
+en = "Take a drawing with a transparent background: SVG or PNG."
+
+[[practice]]
+ru = "Обведите его белым, например на 4–6 px, одинаково у всех наклеек."
+en = "Outline it in white, for example by 4–6 px, the same on every sticker."
+
+[[practice]]
+ru = "Добавьте одну короткую тень вниз. Большая размытая тень отрывает наклейку от поверхности."
+en = "Add one short shadow below. A big blurry one lifts the sticker off the surface."
+
+[[practice]]
+ru = "Поверните каждую по-своему и не закрывайте ими текст и кнопки."
+en = "Turn each one differently and keep them off text and buttons."
+
+[[practice]]
+ru = "Если наклейки можно таскать, дайте способ без перетаскивания: нажать на место или двигать стрелками."
+en = "If stickers can be dragged, offer a way without dragging: click a spot or use the arrow keys."
+
+[prompt]
+ru = "Добавь на страницу три наклейки: SVG с белой обводкой {outline} px по контуру рисунка через несколько drop-shadow без размытия, короткая тень снизу, наклон до {tilt}° в разные стороны. Их можно перетащить, сдвинуть стрелками или поставить нажатием. Не закрывай текст и кнопки."
+en = "Add three stickers to the page: SVGs with a white {outline} px outline along the shape made from several blur-free drop-shadows, a short shadow below, tilted up to {tilt}° in different directions. They can be dragged, moved with arrow keys or placed with a click. Do not cover text or buttons."
+
+[image]
+ru = "Виниловая наклейка: редиска с листьями, плоские заливки четырьмя цветами, тёмный контур одной толщины, широкая ровная белая кайма по форме рисунка, короткая мягкая тень, один предмет по центру, ровный серый фон."
+en = "A vinyl die-cut sticker: a radish with leaves, flat fills in four colors, a dark contour of even weight, a wide even white border following the shape, a short soft shadow, a single object in the center, a plain gray background."
+
+[[confused]]
+name = "badge"
+ru = "Метка со счётчиком или статусом. Наклейка ничего не сообщает, она украшает."
+en = "A mark with a count or a status. A sticker reports nothing, it decorates."
+
+[[confused]]
+name = "round seal"
+ru = "Текст по кругу вокруг знака, как печать. Наклейка бывает любой формы."
+en = "Text running in a circle around a sign, like a stamp. A sticker can have any shape."
+
+[demo]
+html = '''
+<div class="trunk">
+  <i class="grip"></i>
+  <div class="lid">
+    <button type="button" class="decal" style="--x: 5; --y: 30; --turn: -1"><span class="hidden">[[Редиска|Radish]]</span>
+      <svg data-is="outline" viewBox="0 0 70 92" width="66" aria-hidden="true"><g stroke="#2a1a2e" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M34 38Q10 32 12 8q20 2 23 28Q36 10 52 3q12 18-14 35z" fill="#3f9b52"/><path d="M35 36V18M33 34 20 17M38 34l9-19" fill="none" stroke-width="1.800"/><path d="M35 36q24-3 24 18 0 18-19 25-3 2-5 11-2-9-6-11-18-7-18-25 0-21 24-18z" fill="#e5386d"/><path d="M29 79q6 3 11 0-4 2-5 11-2-9-6-11z" fill="#fff"/><path d="M20 50q2-6 8-7" fill="none" stroke="#fff" stroke-width="3.500"/></g></svg>
+    </button>
+    <button type="button" class="decal" style="--x: 52; --y: 18; --turn: 1">
+      <b class="word" data-is="tilt">[[НЕ|DO NOT]]<br>[[КИДАТЬ|THROW]]</b>
+    </button>
+    <button type="button" class="decal" style="--x: 92; --y: 86; --turn: -0.5"><span class="hidden">[[Рыба|Fish]]</span>
+      <svg viewBox="0 0 104 54" width="98" aria-hidden="true"><g stroke="#2a1a2e" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M76 27 100 9q-6 18 0 36z" fill="#f2a71b"/><path d="M4 28Q22 6 46 6t36 21Q66 48 44 48T4 28z" fill="#3aa6b9"/><path d="M30 9q9 18 0 37" fill="none"/><path d="M42 20q6 7 0 14M53 18q7 9 0 18M64 21q5 6 0 12" fill="none" stroke-width="2"/><circle cx="19" cy="24" r="4" fill="#fff"/><circle cx="18.500" cy="24" r="1.200" fill="#2a1a2e"/></g></svg>
+    </button>
+  </div>
+</div>
+<p class="hint">[[Перетащите, нажмите на место или двигайте стрелками|Drag, click a spot, or use the arrow keys]]</p>
+'''
+css = '''
+.trunk { position: relative; max-width: 460px; margin: 0 auto; padding-top: 18px; }
+.grip { position: absolute; left: calc(50% - 38px); top: 0; width: 76px; height: 30px; border: 8px solid #24211d; border-radius: 12px 12px 0 0; }
+.lid { position: relative; height: 178px; border: 3px solid #173b3e; border-radius: 18px; background: repeating-linear-gradient(90deg, #1f5054 0 3px, #37797d 3px 7px, #2d696d 7px 26px); box-shadow: 0 10px 16px rgb(0 0 0 / 0.35); overflow: hidden; touch-action: pan-y; }
+.decal { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: calc(var(--x) * -1%) calc(var(--y) * -1%); rotate: calc(var(--turn) * var(--tilt)); padding: 9px; border: 0; background: none; line-height: 0; touch-action: none; cursor: grab;
+  --a: calc(var(--outline) * 0.414); --d: calc(var(--outline) * 0.293);
+  filter: drop-shadow(var(--a) 0 #fff) drop-shadow(calc(var(--a) * -1) 0 #fff) drop-shadow(0 var(--a) #fff) drop-shadow(0 calc(var(--a) * -1) #fff) drop-shadow(var(--d) var(--d) #fff) drop-shadow(calc(var(--d) * -1) calc(var(--d) * -1) #fff) drop-shadow(var(--d) calc(var(--d) * -1) #fff) drop-shadow(calc(var(--d) * -1) var(--d) #fff) drop-shadow(0 2px 2px rgb(0 0 0 / 0.55)); }
+.decal:active { cursor: grabbing; }
+.word { display: block; padding: 8px 12px; border-radius: 8px; background: #ffcf33; color: #2a1a2e; font-size: 1.25rem; font-weight: 900; line-height: 1.05; text-align: center; }
+.hint { margin-top: 10px; font-size: 0.9375rem; line-height: 1.3; text-align: center; }
+'''
+js = '''
+const lid = demo.querySelector(".lid"), decals = [...demo.querySelectorAll(".decal")];
+let active = decals[0], grab = null;
+const get = (decal, name) => Number(decal.style.getPropertyValue(name));
+const put = (decal, x, y) => {
+  decal.style.setProperty("--x", Math.min(100, Math.max(0, x)));
+  decal.style.setProperty("--y", Math.min(100, Math.max(0, y)));
+};
+const pick = (decal) => { active = decal; for (const other of decals) other.style.zIndex = other === decal ? 1 : 0; };
+// 100% — это крайнее положение, поэтому делим на свободное место, а не на всю ширину
+const room = (decal) => ({ x: lid.clientWidth - decal.offsetWidth, y: lid.clientHeight - decal.offsetHeight });
+for (const decal of decals) {
+  decal.addEventListener("focus", () => pick(decal));
+  decal.addEventListener("pointerdown", (event) => {
+    pick(decal);
+    decal.setPointerCapture(event.pointerId);
+    grab = { x: event.clientX, y: event.clientY, fromX: get(decal, "--x"), fromY: get(decal, "--y") };
+  });
+  decal.addEventListener("pointermove", (event) => {
+    if (!grab) return;
+    const free = room(decal);
+    put(decal, grab.fromX + (event.clientX - grab.x) / free.x * 100, grab.fromY + (event.clientY - grab.y) / free.y * 100);
+  });
+  for (const end of ["pointerup", "pointercancel"]) decal.addEventListener(end, () => { grab = null; });
+  decal.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    put(decal, get(decal, "--x") + step[0], get(decal, "--y") + step[1]);
+  });
+}
+lid.addEventListener("click", (event) => {
+  if (event.target !== lid) return;
+  const box = lid.getBoundingClientRect(), free = room(active);
+  put(active, (event.clientX - box.left - active.offsetWidth / 2) / free.x * 100, (event.clientY - box.top - active.offsetHeight / 2) / free.y * 100);
+});
+return ({ outline, tilt }) => { lid.style.setProperty("--outline", outline + "px"); lid.style.setProperty("--tilt", tilt + "deg"); };
+'''

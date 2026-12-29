@@ -5,6 +5,7 @@ aliases = ["Graph Query Language"]
 sources = [
   "https://graphql.org/learn/queries/",
   "https://graphql.org/learn/serving-over-http/",
+  "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html",
 ]
 
 [what]
@@ -55,6 +56,10 @@ en = "Values kept apart from the query text: `$id` instead of a pasted number."
 name = "/graphql"
 ru = "Обычный адрес. Он один на все запросы."
 en = "The usual address. There is one for all requests."
+
+[tip]
+ru = "Ограничьте не только глубину запроса, но и размер списков: отдавайте их частями и задайте максимум на одну часть."
+en = "Limit list size as well as query depth: return lists in pages and set a maximum page size."
 
 [prompt]
 ru = "Замени на странице товара несколько запросов одним GraphQL query: `name`, `price` и первые 5 `reviews`. Значение id передай через variables. Ограничь глубину запросов на сервере."

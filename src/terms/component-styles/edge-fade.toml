@@ -1,0 +1,168 @@
+term = "Edge fade"
+level = "base"
+kind = "heuristic"
+aliases = ["fade-out mask", "scroll fade", "soft edge"]
+sources = [
+  "https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/teaser",
+]
+
+[what]
+ru = "Содержимое у края не обрезано, а растворяется. Сразу понятно, что дальше есть ещё."
+en = "Content dissolves at the edge instead of being cut off. It is clear at once that there is more."
+
+[search]
+ru = ["список растворяется снизу", "плавное исчезновение текста у края", "затухание при прокрутке", "текст уходит в прозрачность"]
+en = ["list fades at the bottom", "text fades out read more", "soft edge on scroll area"]
+
+[[parts]]
+name = "faded edge"
+side = "below"
+ru = "Полоса, где строки становятся прозрачными. Есть только с той стороны, куда ещё можно прокрутить."
+en = "The strip where lines turn transparent. It appears only on the side you can still scroll to."
+pro = { ru = "Маска меняет только вид. Ссылка под ней по-прежнему получает фокус, поэтому не оставляйте там кнопок.", en = "A mask changes only the look. A link under it still takes focus, so keep controls out of there." }
+
+[[parts]]
+name = "solid content"
+side = "above"
+ru = "Основная часть, она видна полностью."
+en = "The main part, fully visible."
+
+[[options]]
+name = "mask"
+ru = "`mask-image` с градиентом: прозрачным становится само содержимое. Работает на любом фоне."
+en = "`mask-image` with a gradient: the content itself turns transparent. Works on any background."
+
+[[options]]
+name = "overlay"
+ru = "Полоска цвета фона поверх списка. На узоре или фото её сразу видно."
+en = "A strip in the background color laid over the list. On a pattern or a photo it gives itself away."
+
+[[options]]
+name = "lh"
+ru = "Высота в строках: `3lh` — это три строки. Процент растёт вместе с текстом и съедает длинный абзац."
+en = "Height in lines: `3lh` is three lines. A percentage grows with the text and swallows a long passage."
+
+[[options]]
+name = "side fade"
+ru = "То же слева и справа: лента карточек, вкладки, бегущая строка."
+en = "The same on the left and right: a row of cards, tabs, a marquee."
+
+[[knobs]]
+id = "lines"
+ru = "Высота растворения"
+en = "Fade height"
+unit = "lh"
+value = 2.5
+min = 0
+max = 5
+step = 0.5
+
+[[knobs]]
+id = "method"
+ru = "Чем сделано"
+en = "Method"
+choices = ["mask", "overlay"]
+
+[tip]
+ru = "Задавайте высоту в строках, например 3lh, а не в процентах. Когда человек дошёл до конца, уберите растворение."
+en = "Set the height in lines, such as 3lh, not in percent. When the reader reaches the end, remove the fade."
+
+[[practice]]
+ru = "Подберите высоту блока так, чтобы последняя строка была видна наполовину."
+en = "Size the block so the last line is half visible."
+
+[[practice]]
+ru = "Растворите край маской, чтобы фон под списком мог быть любым."
+en = "Dissolve the edge with a mask, so the list can sit on any background."
+
+[[practice]]
+ru = "Следите за прокруткой: в начале нет растворения сверху, в конце нет снизу."
+en = "Follow the scroll position: no fade on top at the start, none at the bottom at the end."
+
+[[practice]]
+ru = "Поставьте кнопку «Показать всё» после блока, а не внутри, чтобы она не растворилась."
+en = "Put the Show all button after the block, not inside it, so it does not fade too."
+
+[prompt]
+ru = "Сделай у прокручиваемого списка мягкие края способом {method}: высота растворения {lines}lh, только с той стороны, куда ещё можно листать. В начале и в конце списка край чёткий. Кнопку поставь после списка. В растворённой части не должно оставаться элементов с фокусом: при фокусе прокручивай их в видимую зону."
+en = "Give the scrollable list soft edges using {method}: a fade {lines}lh high, only on the side that can still scroll. At the start and the end of the list the edge is crisp. Put the button after the list. No focused control may stay in the faded part: scroll it into the clear area on focus."
+
+[[confused]]
+name = "truncation"
+ru = "Текст обрывается многоточием. При edge fade он уходит в прозрачность."
+en = "Text ends with an ellipsis. With an edge fade it turns transparent."
+
+[[confused]]
+name = "blur"
+ru = "Размывает, но не убирает. Его добавляют поверх растворения, когда текст платный."
+en = "Blurs but does not remove. It is added on top of a fade when the text is paywalled."
+
+[[confused]]
+name = "fade"
+ru = "Элемент целиком появляется или исчезает со временем. Edge fade стоит на месте."
+en = "A whole element appears or disappears over time. An edge fade stands still."
+
+[demo]
+html = '''
+<div class="tram">
+  <p class="route" id="edge-fade-title"><b>7</b> [[Депо — Залив|Depot to Bay]]</p>
+  <div class="view">
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="edge-fade-title"><ol>
+      <li><time>8:02</time>[[Депо|Depot]]</li>
+      <li><time>8:05</time>[[Площадь|Square]]</li>
+      <li><time>8:09</time>[[Библиотека|Library]]</li>
+      <li><time>8:12</time>[[Рынок|Market]]</li>
+      <li><time>8:16</time>[[Старый мост|Old Bridge]]</li>
+      <li><time>8:19</time>[[Сад роз|Rose Garden]]</li>
+      <li><time>8:23</time>[[Стадион|Stadium]]</li>
+      <li><time>8:27</time>[[Маяк|Lighthouse]]</li>
+      <li><time>8:31</time>[[Залив|Bay]]</li>
+    </ol></div>
+    <i class="solid" data-is="solid content"></i><i class="cover up"></i><i class="cover down" data-is="faded edge"></i>
+  </div>
+</div>
+<div class="acts">
+  <button type="button" value="-1">[[К началу|To the start]]</button>
+  <button type="button" value="1">[[Дальше|Further]]</button>
+</div>
+'''
+css = '''
+
+.tram { padding: 12px 0 0 16px; background: repeating-linear-gradient(135deg, #0d5c4d 0 16px, #146b5a 16px 32px); color: #fff; border-radius: 12px; overflow: hidden; }
+.route { padding-right: 16px; font-weight: 700; }
+.route b { display: inline-block; min-width: 32px; margin-right: 6px; border-radius: 6px; background: #ffd23f; color: var(--ink); text-align: center; }
+.view { position: relative; margin-top: 8px; font-size: 1.0625rem; line-height: 1.75; }
+ol { margin: 0; padding: 0; list-style: none; }
+.scroll { height: 158px; margin-left: -12px; padding-left: 12px; overflow-y: auto; scrollbar-width: none; }
+.scroll:focus-visible { outline-offset: -3px; }
+li { position: relative; display: flex; gap: 32px; font-weight: 600; }
+li::before { content: ""; position: absolute; left: 53px; top: 0; bottom: 0; width: 4px; background: #ffd23f; }
+li::after { content: ""; position: absolute; left: 48px; top: 50%; width: 14px; height: 14px; border: 3px solid #ffd23f; border-radius: 50%; background: #0d5c4d; translate: 0 -50%; }
+li:first-child::before { top: 50%; }
+li:last-child::before { bottom: 50%; }
+time { width: 40px; font-variant-numeric: tabular-nums; }
+.mask .scroll { mask: linear-gradient(#0000, #000 var(--fade), #000 calc(100% - var(--fade)), #0000); }
+.mask.at-start .scroll { mask: linear-gradient(#000 calc(100% - var(--fade)), #0000); }
+.mask.at-end .scroll { mask: linear-gradient(#0000, #000 var(--fade)); }
+.cover { position: absolute; left: -16px; right: 0; height: max(var(--fade), 4px); pointer-events: none; }
+.solid { position: absolute; left: 0; right: 0; top: 0; height: 1.75em; pointer-events: none; }
+.cover.up { top: 0; }
+.cover.down { bottom: 0; }
+.overlay .up { background: linear-gradient(#0d5c4d 25%, #0d5c4d00); }
+.overlay .down { background: linear-gradient(to top, #0d5c4d 25%, #0d5c4d00); }
+.overlay.at-start .up, .overlay.at-end .down { background: none; }
+.acts { display: flex; gap: 8px; margin-top: 14px; }
+.acts button { min-height: 40px; padding: 0 12px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.9375rem; font-weight: 600; }
+.acts [value="1"] { background: #fff; color: var(--ink); }
+'''
+js = '''
+const view = demo.querySelector(".view"), stops = demo.querySelector(".scroll");
+let set = { method: "mask" };
+function draw() {
+  const start = stops.scrollTop < 2, end = stops.scrollTop + stops.clientHeight > stops.scrollHeight - 2;
+  view.className = "view " + set.method + (start ? " at-start" : "") + (end ? " at-end" : "");
+}
+stops.addEventListener("scroll", draw);
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => stops.scrollTo({ top: button.value === "1" ? stops.scrollTop + 90 : 0, behavior: kit.calm.matches ? "auto" : "smooth" }));
+return (knobs) => { set = knobs; view.style.setProperty("--fade", knobs.lines + "lh"); draw(); };
+'''

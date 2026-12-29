@@ -2,7 +2,10 @@ term = "Clamp"
 level = "base"
 kind = "standard"
 aliases = ["clamp()", "fluid size"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp",
+  "https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/",
+]
 
 [what]
 ru = "Функция CSS. Размер плавно меняется вместе с экраном, но не выходит за две границы, нижнюю и верхнюю."
@@ -93,6 +96,26 @@ unit = "px"
 value = 48
 min = 32
 max = 56
+
+[tip]
+ru = "Держите максимум не больше 2,5 минимумов и проверяйте масштаб 200%, иначе текст нельзя будет увеличить."
+en = "Keep the max at no more than 2.5 times the min and test at 200% zoom, or text may refuse to grow."
+
+[[practice]]
+ru = "Выберите размер для телефона и для широкого экрана."
+en = "Choose a size for phones and one for wide screens."
+
+[[practice]]
+ru = "Переведите обе границы в `rem`."
+en = "Write both limits in `rem`."
+
+[[practice]]
+ru = "Среднее значение задайте суммой `rem` и `vw`."
+en = "Make the middle value a sum of `rem` and `vw`."
+
+[[practice]]
+ru = "Увеличьте страницу до 200% и убедитесь, что текст растёт."
+en = "Zoom the page to 200% and make sure the text grows."
 
 [prompt]
 ru = "Задай заголовку font-size: clamp({low}px, {speed}vw, {high}px), только переведи px в rem. Проверь на ширине 320, {screen} и 1600 px."

@@ -1,0 +1,184 @@
+term = "Focal length"
+level = "advanced"
+kind = "standard"
+aliases = ["lens mm"]
+sources = [
+  "https://www.cambridgeincolour.com/tutorials/camera-lenses.htm",
+  "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-focal-length",
+  "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide",
+  "https://developers.openai.com/api/docs/guides/image-prompting.md",
+]
+
+[what]
+ru = "Число объектива в миллиметрах. Маленькое захватывает много вокруг, большое берёт узкий кусок и приближает даль."
+en = "The lens number in millimeters. A small one takes in a lot, a large one takes a narrow slice and pulls the distance closer."
+
+[search]
+ru = ["фокусное расстояние", "широкоугольный объектив", "телеобъектив", "портретный объектив 85 мм", "почему гора на фото маленькая", "фон кажется ближе"]
+en = ["wide-angle lens", "telephoto look", "85mm portrait", "background looks closer", "mountain looks tiny in photo"]
+
+[[parts]]
+name = "background"
+side = "above"
+ru = "Даль. На широком объективе она отъезжает и мельчает, на длинном нависает."
+en = "The distance. A wide lens pushes it away and shrinks it, a long one makes it loom."
+
+[[parts]]
+name = "subject"
+side = "above"
+ru = "Герой того же размера: фотограф отходит, когда берёт объектив длиннее."
+en = "The hero stays the same size: the photographer steps back when the lens gets longer."
+pro = { ru = "Фон меняет именно место камеры. Объектив лишь возвращает героя к прежнему размеру.", en = "It is the camera position that changes the background. The lens only brings the hero back to the same size." }
+
+[[parts]]
+name = "angle of view"
+side = "below"
+ru = "Угол, который видит объектив. Чем больше миллиметров, тем он уже."
+en = "The angle the lens sees. The more millimeters, the narrower it is."
+
+[[options]]
+name = "21–35 mm"
+ru = "Широкий: пейзаж, интерьер, ощущение простора."
+en = "Wide: landscapes, interiors, a sense of space."
+
+[[options]]
+name = "35–70 mm"
+ru = "Обычный: улица, репортаж, близко к тому, как видит глаз."
+en = "Normal: street, reportage, close to what the eye sees."
+
+[[options]]
+name = "70–135 mm"
+ru = "Портретный: лицо без искажений, фон ближе и спокойнее."
+en = "Portrait: a face without distortion, a closer and calmer background."
+
+[[options]]
+name = "135–300 mm"
+ru = "Телеобъектив: спорт, птицы, слои гор друг за другом."
+en = "Telephoto: sport, birds, layers of mountains one behind another."
+
+[[options]]
+name = "macro, 60–105 mm"
+ru = "Для мелкого вблизи: еда, часы, насекомые. Такой диапазон даёт руководство Google для Imagen."
+en = "For small things up close: food, watches, insects. The range comes from Google’s Imagen guide."
+
+[[knobs]]
+id = "lens"
+ru = "Объектив"
+en = "Lens"
+unit = "mm"
+value = 100
+min = 24
+max = 135
+
+[tip]
+ru = "Рядом с миллиметрами опишите, что видно: «85 мм, гора нависает за спиной». Для генератора число — намёк, а не физика."
+en = "Next to the millimeters describe what you see: “85mm, the mountain looms behind”. To a generator the number is a hint, not physics."
+
+[[practice]]
+ru = "Решите, что делать с фоном: показать простор или придвинуть его к герою."
+en = "Decide what the background should do: show space or move up behind the hero."
+
+[[practice]]
+ru = "Для простора берите 24–35 мм и подходите ближе, для сжатых планов 100 мм и больше издалека."
+en = "For space take 24–35 mm and step closer, for stacked layers take 100 mm or more from afar."
+
+[[practice]]
+ru = "Для лица просите 70–135 мм. Широкий объектив вблизи растягивает нос."
+en = "For a face ask for 70–135 mm. A wide lens up close stretches the nose."
+
+[[practice]]
+ru = "Держите одно число на всю серию, чтобы снимки сочетались."
+en = "Keep one number for the whole series so the shots match."
+
+[prompt]
+ru = "Подбери для первого экрана снимок, похожий на {lens} мм: герой в полный рост, гора за ним такого размера, как даёт этот объектив. Для карточек команды возьми портреты с одинаковым ракурсом и длиной объектива, лица одного размера, обрезка 4:5."
+en = "Choose a first-screen photo that looks like {lens} mm: the hero full length, the mountain behind at the size this lens gives. For the team cards take portraits with the same angle and lens length, faces of equal size, cropped to 4:5."
+
+[image]
+ru = "Турист с оранжевым рюкзаком стоит на тропе спиной к камере, виден целиком. Снято на {lens} мм, далёкая снежная гора за ним такого размера, какой даёт этот объектив. По бокам тропы ели. Холодное утро, лёгкая дымка между слоями, натуральные цвета, фотография."
+en = "A hiker with an orange backpack stands on a trail with his back to the camera, seen in full. Shot at {lens} mm, the distant snowy mountain behind him at the size this lens gives. Firs on both sides of the trail. A cold morning, light haze between the layers, natural colors, a photograph."
+
+[[confused]]
+name = "shot size"
+ru = "Сколько героя в кадре. Один и тот же план можно снять и на 24, и на 135 мм."
+en = "How much of the hero is in the frame. The same size can be shot at 24 or 135 mm."
+
+[[confused]]
+name = "zoom"
+ru = "Объектив, у которого фокусное расстояние меняется. Само по себе это не число."
+en = "A lens whose focal length can change. It is not a number in itself."
+
+[[confused]]
+name = "cropping"
+ru = "Вырезает кусок готового снимка. Соотношение героя и фона остаётся прежним."
+en = "Cuts a piece out of a finished shot. The ratio of hero to background stays the same."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="photo">
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="focal-length-sky" x2="0" y2="1"><stop stop-color="#5f9ccb"/><stop offset="1" stop-color="#f3e3cf"/></linearGradient>
+      <linearGradient id="focal-length-grass" x2="0" y2="1"><stop stop-color="#8fa27a"/><stop offset="1" stop-color="#4e6b3a"/></linearGradient>
+    </defs>
+    <path fill="url(#focal-length-sky)" d="M0 0h320v110H0z"/>
+    <g class="mount"><path fill="#a9bccf" d="M-9 0l1.5-.5.8.2 1.4-.6 1.3.3 1-.4L0-.7l1.6.2 1.2-.4 1.5.5 1.5-.3L9 0z"/><path fill="#6f88a6" d="M-1.9 0L-.9-.62-.7-.55-.15-1 .1-.88.35-.93 1-.45l.25.05L2 0z"/><path fill="#57708f" d="M-.15-1L.1-.88.35-.93 1-.45l.25.05L2 0H.3L.05-.4z"/><path fill="#fbfbf8" d="M-1.05-.52L-.9-.62-.7-.55-.15-1l.2.4-.05.28L-.2-.5-.5-.3-.7-.45z"/><path fill="#b4c8dd" d="M-.15-1L.1-.88.35-.93.92-.5.7-.52.5-.38.3-.55.02-.3.05-.6z"/></g>
+    <path fill="url(#focal-length-grass)" d="M0 96h320v104H0z"/>
+    <g class="land"></g>
+    <g class="hiker" transform="translate(160 178)">
+      <ellipse cy="1" rx="26" ry="4" fill="#2b3a22" opacity=".5"/>
+      <path fill="#2f3b52" d="M-12-52h11l-1 46h-9zM1-52h11L11-6H2z"/><path fill="#5a3420" d="M-13-8h12v8h-13zM1-8h12l1 8H1z"/>
+      <path fill="#1f6b6b" d="M-18-92q18-10 36 0l5 34-7 4-2-6v14h-28v-14l-2 6-7-4z"/>
+      <path fill="#e8702a" d="M-14-94q14-8 28 0l3 34q0 8-6 8h-22q-6 0-6-8z"/><path fill="#c4541a" d="M-11-72h22v18h-22z"/><path fill="none" stroke="#7e3310" stroke-width="1.5" d="M-14-80h28M0-94v14M-11-66h22"/><rect x="-17" y="-103" width="34" height="9" rx="4.5" fill="#f2d49b"/><path stroke="#a8803f" stroke-width="1.5" d="M-9-103v9M9-103v9"/>
+      <path fill="#d9a07c" d="M-5-108H5v7H-5z"/><path fill="#b9322e" d="M-9-107q-1-15 9-15t9 15z"/><path fill="#8f211f" d="M-10-109h20v4h-20z"/><circle cy="-123" r="3" fill="#f7ead8"/>
+      <path stroke="#3b3f45" stroke-width="1.5" d="M24-56L30 0"/>
+    </g>
+    <rect data-is="subject" x="142" y="56" width="36" height="120" fill="none"/><rect class="far-part" data-is="background" y="40" width="16" height="30" fill="none"/>
+  </svg>
+</div>
+<div class="under">
+  <svg class="plan" viewBox="0 0 110 84" aria-hidden="true"><path class="wedge" data-is="angle of view"/><circle class="person" cy="42" r="4"/><path class="lens" d="M2 36h9v12H2zM11 39h4v6h-4z"/></svg>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.photo { border-radius: 12px; overflow: hidden; }
+svg { display: block; width: 100%; }
+.under { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.under .plan { flex: none; width: 38%; border-radius: 8px; background: #fff; }
+.wedge { fill: #ffd23f; stroke: var(--ink); stroke-width: 1; }
+.person { fill: #c4541a; stroke: #fff; }
+.lens { fill: var(--ink); }
+.note { line-height: 1.3; }
+'''
+js = '''
+const find = (name) => demo.querySelector(name);
+// Метры в точки картинки: кадр 36 мм шириной, камера на высоте 1.2 м, герой в нуле, даль за ним
+const EYE = 1.2, PINES = [[-3.6, 5, 5.5], [4.1, 8, 6], [-4.4, 11, 7], [-5.4, 21, 7]];
+return ({ lens }) => {
+  const away = lens * 0.1296, at = (x, y, z) => { const k = lens * 8.89 / (z + away); return [160 + x * k, 96 + (EYE - y) * k, k]; };
+  const text = (point) => point[0].toFixed(1) + " " + point[1].toFixed(1);
+  const trail = [-away + 1.6, -away + 3, 0, 2, 4, 7, 10, 14, 19, 25, 32, 40, 50, 65, 90, 140, 280].map((z) => [z, z > 0 ? Math.sin(z / 14) * 2.2 : 0]);
+  let land = '<path fill="#d9c39a" d="M' + [...trail.map(([z, x]) => at(x - 0.9, 0, z)), ...trail.toReversed().map(([z, x]) => at(x + 0.9, 0, z))].map(text).join("L") + 'z"/>';
+  for (const [x, z, high] of PINES.toReversed()) {
+    const [px, base, k] = at(x, 0, z), h = high * k, haze = Math.min(1, z / 150), color = "rgb(" + [[38, 128], [74, 152], [58, 150]].map(([near, far]) => Math.round(near + (far - near) * haze)).join(" ") + ")";
+    let tree = "M" + (px - h * 0.025) + " " + base + "v" + -h * 0.2 + "h" + h * 0.05 + "v" + h * 0.2 + "z";
+    for (const [y, w] of [[0.12, 0.2], [0.32, 0.165], [0.52, 0.125], [0.7, 0.085]]) tree += "M" + (px - h * w) + " " + (base - h * y) + "L" + px + " " + (base - h * (y + 0.32)) + "L" + (px + h * w) + " " + (base - h * y) + "q" + -h * w + " " + h * 0.05 + " " + -h * w * 2 + " 0z";
+    land += '<path fill="' + color + '" d="' + tree + '"/>';
+  }
+  find(".land").innerHTML = land;
+  // Гора: 36 м высотой в 300 м за героем
+  const [mx, my, mk] = at(0, 0, 300);
+  find(".mount").setAttribute("transform", "translate(" + (mx + 22 * mk) + " " + (my + 1) + ") scale(" + 36 * mk + ")");
+  find(".far-part").setAttribute("x", 178 + 18 * mk);
+  find(".far-part").setAttribute("y", Math.max(6, 100 - 30 * mk));
+  const half = Math.atan(18 / lens), reach = 66, dx = 15 + reach * Math.cos(half), dy = reach * Math.sin(half);
+  find(".wedge").setAttribute("d", "M15 42L" + dx + " " + (42 - dy) + "A66 66 0 0 1 " + dx + " " + (42 + dy) + "z");
+  find(".person").setAttribute("cx", 15 + away * 3);
+  const note = find(".note");
+  if (lens < 35) kit.say(note, "Широко: простор, гора крошечная.", "Wide: open space, a tiny mountain.");
+  else if (lens < 70) kit.say(note, "Обычно: как видит глаз.", "Normal: much as the eye sees.");
+  else kit.say(note, "Длинно: гора нависла над героем.", "Long: the mountain looms over the hero.");
+};
+'''

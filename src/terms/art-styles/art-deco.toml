@@ -1,0 +1,164 @@
+term = "Art Deco"
+level = "base"
+kind = "historical"
+aliases = ["Deco", "Style Moderne", "Zigzag Moderne"]
+sources = [
+  "https://en.wikipedia.org/wiki/Art_Deco",
+  "https://www.vam.ac.uk/articles/an-introduction-to-art-deco",
+]
+
+[what]
+ru = "Роскошный геометрический стиль 1920–30-х: строгая симметрия, ступенчатые силуэты, дорогие материалы, чистый яркий цвет."
+en = "The luxurious geometric style of the 1920s and 30s: strict symmetry, stepped silhouettes, costly materials, clear bright color."
+
+[search]
+ru = ["стиль 20-х годов", "как в Великом Гэтсби", "золотая геометрия и лучи", "старый отель в Майами", "симметричный постер с небоскрёбом", "ар-деко"]
+en = ["1920s style poster", "great gatsby look", "symmetrical poster with skyscraper", "jazz age design"]
+
+[[parts]]
+name = "rays"
+side = "above"
+ru = "Лучи веером. Частый приём: взгляд сразу идёт к центру."
+en = "A fan of rays. A common device: the eye goes straight to the center."
+
+[[parts]]
+name = "stepped form"
+side = "below"
+ru = "Силуэт уступами, как у небоскрёбов Нью-Йорка тех лет."
+en = "A silhouette with setbacks, like the New York skyscrapers of the time."
+pro = { ru = "Делайте уступы парами, слева и справа одинаково. Одна лишняя ступень сбоку, и стиль пропал.", en = "Add setbacks in pairs, the same on the left and right. One extra step on one side and the style is gone." }
+
+[[parts]]
+name = "single ground"
+side = "above"
+ru = "Ровный фон одного цвета. На афишах 1920-х предмет часто ставили именно на такой."
+en = "A flat ground in one color. Posters of the 1920s often set the subject against one."
+
+[[options]]
+name = "geometry"
+ru = "Ступени, зигзаги, веера. Всё, что можно начертить линейкой и циркулем."
+en = "Steps, zigzags, fans. Anything you can draw with a ruler and compass."
+
+[[options]]
+name = "materials"
+ru = "Чёрное дерево, слоновая кость, шёлк, позже хром и нержавеющая сталь."
+en = "Ebony, ivory and silk, later chrome plating and stainless steel."
+
+[[options]]
+name = "Streamline Moderne"
+ru = "Ветвь 1930-х: скруглённые формы и гладкие полированные поверхности, как у машин и лайнеров."
+en = "The 1930s branch: curving forms and smooth polished surfaces, like cars and ocean liners."
+
+[[options]]
+name = "best for"
+ru = "Отели, бары, театры, духи, шоколад, афиши и приглашения."
+en = "Hotels, bars, theaters, perfume, chocolate, posters and invitations."
+
+[[knobs]]
+id = "rays"
+ru = "Лучей"
+en = "Rays"
+value = 12
+min = 0
+max = 24
+
+[[knobs]]
+id = "steps"
+ru = "Ступеней"
+en = "Steps"
+value = 5
+min = 1
+max = 7
+
+[tip]
+ru = "Уйдите от чёрного с золотом: возьмите нефрит, коралл и сливочный. Один крупный предмет на оси, всё остальное зеркально."
+en = "Leave black and gold behind: take jade, coral and cream. Put one large object on the axis and mirror everything else."
+
+[[practice]]
+ru = "Проведите вертикальную ось и поставьте на неё один предмет."
+en = "Draw a vertical axis and put one object on it."
+
+[[practice]]
+ru = "Соберите силуэт из прямоугольников: снизу широкий, к верху уже."
+en = "Build the silhouette from rectangles: wide at the bottom, narrower toward the top."
+
+[[practice]]
+ru = "Добавьте один ритм: лучи, зигзаг или веер. Три сразу спорят друг с другом."
+en = "Add one rhythm: rays, zigzag or fan. All three at once compete."
+
+[[practice]]
+ru = "Назовите материал: лак, латунь, мрамор. Без него выйдет просто геометрия."
+en = "Name a material: lacquer, brass, marble. Without it you only get geometry."
+
+[[practice]]
+ru = "Наберите название узкими прописными в одну строку."
+en = "Set the title in narrow capitals on one line."
+
+[prompt]
+ru = "Сверстай афишу бассейна в стиле ар-деко на SVG: строгая симметрия по вертикали, вышка из {steps} ступеней, за ней {rays} лучей от одного центра. Фон ровный нефритовый, акценты коралловый и сливочный, без золота. Название узкими прописными внизу."
+en = "Build an Art Deco poster for a swimming pool in SVG: strict vertical symmetry, a tower of {steps} steps, {rays} rays from one center behind it. A flat jade ground with coral and cream accents, no gold. The title in narrow capitals at the bottom."
+
+[image]
+ru = "Афиша курортного бассейна 1930 года, литография: строгая вертикальная симметрия, ступенчатая вышка для прыжков, ныряльщица раскинула руки на фоне кораллового солнца, тонкие лучи веером, ровный нефритовый фон, сливочный и чёрный лак, мягкие тени аэрографом, узкие высокие прописные буквы."
+en = "A 1930 seaside pool poster, lithograph: strict vertical symmetry, a stepped diving tower, a diver with arms spread against a coral sun, thin rays in a fan, flat jade ground, cream and black lacquer, soft airbrushed shading, tall narrow capitals."
+
+[[confused]]
+name = "Art Nouveau"
+ru = "На поколение раньше: гибкие стебли и асимметрия вместо линейки и оси."
+en = "A generation earlier: supple stems and asymmetry instead of a ruler and an axis."
+
+[[confused]]
+name = "Bauhaus style"
+ru = "Та же геометрия, но без роскоши и украшений."
+en = "The same geometry without the luxury and ornament."
+
+[[confused]]
+name = "retrofuturism"
+ru = "Будущее глазами прошлого. Ар-деко рисовал своё настоящее."
+en = "The future as the past saw it. Art Deco drew its own present."
+
+[demo]
+plate = "plain"
+html = '''
+<p class="hidden">[[Афиша бассейна: ныряльщица над ступенчатой вышкой, за ней солнце и лучи|A pool poster: a diver above a stepped tower, with the sun and rays behind]]</p>
+<svg viewBox="0 0 240 280" aria-hidden="true">
+  <defs><clipPath id="art-deco-sky"><path d="M10 10h220v206H10z"/></clipPath>
+  <linearGradient id="art-deco-lacquer" x2="1" y2="0"><stop stop-color="#d3b98a"/><stop offset=".5" stop-color="#fff6de"/><stop offset="1" stop-color="#d3b98a"/></linearGradient></defs>
+  <path d="M0 0h240v280H0z" fill="#f6e7c4"/>
+  <path d="M8 8h224v264H8z" fill="#17786a"/>
+  <g clip-path="url(#art-deco-sky)"><path class="rays" fill="#4fa792"/></g>
+  <circle cx="120" cy="84" r="47" fill="#f0694a"/><circle cx="120" cy="84" r="52" fill="none" stroke="#f6e7c4" stroke-width="1.5"/>
+  <path d="M20 40h30v30H20z" data-is="single ground" fill="none"/>
+  <path d="M68 84a52 52 0 0 1 104 0" data-is="rays" fill="none"/>
+  <g class="tower"></g><path data-is="stepped form" d="M180 186h26v28h-26z" fill="none"/>
+  <g fill="#0d2b2e"><circle cx="120" cy="50" r="6.5"/><path d="M120 59c14 1 32-5 56-21-15 21-32 30-46 34-1 14-4 26-10 54-6-28-9-40-10-54-14-4-31-13-46-34 24 16 42 22 56 21z"/></g>
+  <path d="M111.5 78h17l-1 8h-15z" fill="#f6e7c4"/>
+  <path d="M8 214h224v58H8z" fill="#0d2b2e"/>
+  <g fill="none" stroke-width="3.5"><path class="wave" stroke="#f6e7c4"/><path class="wave" stroke="#4fa792" transform="translate(0 7)"/></g>
+  <g fill="#f6e7c4" font-weight="700" font-size="36" text-anchor="middle"><text class="ru" lang="ru" transform="translate(124 265) scale(.72 1)" letter-spacing="13">ЛИДО</text><text class="en" lang="en" transform="translate(124 265) scale(.72 1)" letter-spacing="13">LIDO</text></g>
+  <path d="M14 30V14h16M210 14h16v16M14 250v16h16M210 266h16v-16" fill="none" stroke="#f6e7c4" stroke-width="1.5"/>
+</svg>
+'''
+css = '''
+svg { display: block; width: min(100%, max(190px, 64%)); margin: 0 auto; }
+'''
+js = '''
+const raysPath = demo.querySelector("path.rays"), tower = demo.querySelector(".tower");
+let zigzag = "M8 220";
+for (let x = 8; x < 232; x += 14) zigzag += "l7 7l7-7";
+for (const wave of demo.querySelectorAll(".wave")) wave.setAttribute("d", zigzag);
+const spot = (angle) => (120 + 320 * Math.cos(angle)).toFixed(1) + " " + (84 - 320 * Math.sin(angle)).toFixed(1);
+return ({ rays, steps }) => {
+  const slice = (Math.PI + 1.6) / (2 * rays + 1);
+  let fan = "";
+  for (let i = 0; i < rays; i++) fan += "M120 84L" + spot((2 * i + 1) * slice - 0.8) + "L" + spot((2 * i + 2) * slice - 0.8) + "z";
+  raysPath.setAttribute("d", fan);
+  let blocks = "";
+  for (let i = 0; i < steps; i++) {
+    const part = steps === 1 ? 0.5 : i / (steps - 1);
+    const width = 168 - 138 * part, y = 196 - 70 * part;
+    blocks += '<path d="M' + (120 - width / 2) + " " + y + "h" + width + "V214h" + -width + 'z" fill="' + (i % 2 ? "#f0694a" : "url(#art-deco-lacquer)") + '" stroke="#0d2b2e" stroke-width="2"/>';
+  }
+  tower.innerHTML = blocks + '<path d="M114 214v-60h12v60z" fill="#0d2b2e"/>';
+};
+'''

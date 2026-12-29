@@ -5,6 +5,7 @@ aliases = ["availability"]
 sources = [
   "https://sre.google/sre-book/availability-table/",
   "https://sre.google/sre-book/service-level-objectives/",
+  "https://sre.google/sre-book/embracing-risk/",
 ]
 
 [what]
@@ -66,6 +67,10 @@ id = "target"
 ru = "Цель"
 en = "Target"
 choices = ["99.9%", "99%", "99.5%", "99.95%", "99.99%"]
+
+[tip]
+ru = "Не цельтесь в 100%: берите цель, которой людям достаточно. Каждая следующая «девятка» стоит дороже, а заметна всё меньше."
+en = "Don’t aim for 100%: pick a target that is enough for users. Each extra nine costs more and is noticed less."
 
 [prompt]
 ru = "Настрой проверку сайта снаружи раз в минуту и страницу статуса с uptime за 30 дней. Цель — {target}. Предупреди меня, когда израсходована половина допустимого простоя."

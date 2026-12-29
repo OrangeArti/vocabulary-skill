@@ -5,6 +5,7 @@ aliases = ["scaling out"]
 sources = [
   "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
   "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+  "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html",
 ]
 
 [what]
@@ -24,6 +25,7 @@ en = "How many requests come in. It changes by day, by night and during a sale."
 name = "replica"
 ru = "Одна из одинаковых копий сервера. По-английски ещё говорят instance."
 en = "One of the identical copies of the server. People also say instance."
+pro = { ru = "Убедитесь, что копия при остановке доделывает начатые запросы: при scale in её выключают.", en = "Make sure a replica finishes its requests when stopped: scale in shuts it down." }
 
 [[parts]]
 name = "utilization"
@@ -77,6 +79,10 @@ en = "Max replicas"
 value = 6
 min = 2
 max = 8
+
+[tip]
+ru = "Задайте каждой копии resource request по CPU. Без него Kubernetes не посчитает загрузку и не станет добавлять копии по CPU."
+en = "Give every replica a CPU resource request. Without it Kubernetes cannot compute utilisation and will not scale on CPU."
 
 [prompt]
 ru = "Настрой horizontal scaling: от 1 до {max} копий сервера, целевая загрузка CPU {target}%. Перед копиями поставь load balancer. Файлы и сессии вынеси в общее хранилище, чтобы копию можно было удалить в любой момент."

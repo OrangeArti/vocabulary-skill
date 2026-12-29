@@ -1,0 +1,144 @@
+term = "Squiggle underline"
+level = "base"
+kind = "trend"
+aliases = ["wavy underline", "hand-drawn underline", "scribble underline"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-style",
+  "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/lines/squiggly-line-divider",
+]
+
+[what]
+ru = "Волнистая или нарисованная от руки линия под словом. Живой, шутливый акцент вместо жирного шрифта."
+en = "A wavy or hand-drawn line under a word. A lively, playful accent instead of bold type."
+
+[search]
+ru = ["волнистая линия под словом", "подчёркивание от руки", "каракуля под заголовком", "кривое подчёркивание"]
+en = ["wavy line under a word", "hand drawn underline heading", "scribble under text"]
+
+[[parts]]
+name = "squiggle"
+side = "below"
+ru = "Сама линия. Неровный размах и хвостик выдают руку, одинаковые волны — браузер."
+en = "The line itself. Uneven swings and a tail suggest a hand, equal waves suggest a browser."
+pro = { ru = "Росчерк делайте через SVG и дайте ему `aria-hidden`: скринридеру линия ничего не скажет.", en = "Draw the scribble as SVG with `aria-hidden`: the line tells a screen reader nothing." }
+
+[[parts]]
+name = "accent word"
+side = "above"
+ru = "Одно слово, ради которого всё затевалось."
+en = "The one word it is all about."
+
+[[options]]
+name = "SVG path"
+ru = "Свой росчерк. Можно нарисовать, растянуть по ширине слова и показать, как он проводится."
+en = "Your own scribble. You can draw it, stretch it to the word and show it being drawn."
+
+[[options]]
+name = "wavy"
+ru = "`text-decoration-style: wavy`. Одна строка CSS, переносится вместе с текстом, но волна у всех одинаковая."
+en = "`text-decoration-style: wavy`. One line of CSS that wraps with the text, but everyone gets the same wave."
+
+[[options]]
+name = "thickness"
+ru = "Толщина. Толстая линия похожа на фломастер, тонкая — на проверку орфографии."
+en = "Line weight. A thick line looks like a felt pen, a thin one like a spell checker."
+
+[[knobs]]
+id = "thickness"
+ru = "Толщина линии"
+en = "Line thickness"
+unit = "px"
+value = 5
+min = 1
+max = 9
+
+[[knobs]]
+id = "gap"
+ru = "Отступ от букв"
+en = "Gap from letters"
+unit = "px"
+value = 4
+min = 0
+max = 12
+
+[tip]
+ru = "Подчеркните одно слово на экран, уверенной толстой линией. Тонкую красную волну не берите: её примут за опечатку."
+en = "Underline one word per screen with a confident, thick line. Avoid a thin red wave: people take it for a typo."
+
+[[practice]]
+ru = "Выберите слово, на котором вы сделали бы ударение голосом."
+en = "Pick the word you would stress when saying the line aloud."
+
+[[practice]]
+ru = "Нарисуйте линию одним движением и сохраните как SVG path с круглыми концами."
+en = "Draw the line in one move and save it as an SVG path with round ends."
+
+[[practice]]
+ru = "Поставьте её под словом и запретите ему переноситься, чтобы линия не разорвалась."
+en = "Place it under the word and keep that word on one line, so the scribble never splits."
+
+[[practice]]
+ru = "Для ссылок оставьте обычное подчёркивание, иначе люди начнут нажимать на украшение."
+en = "Keep a plain underline for links, or people will start clicking the decoration."
+
+[prompt]
+ru = "Подчеркни в заголовке одно слово росчерком от руки: SVG path толщиной {thickness} px с круглыми концами, отступ от букв {gap} px, цвет акцента, ширина по слову. Слово не переноси. При появлении проведи линию слева направо один раз, при prefers-reduced-motion покажи сразу. SVG скрой от скринридера."
+en = "Underline one word of the heading with a hand-drawn scribble: an SVG path {thickness} px thick with round ends, {gap} px below the letters, in the accent color, as wide as the word. Do not let the word break. Draw it left to right once on entry, and show it at once under prefers-reduced-motion. Hide the SVG from screen readers."
+
+[[confused]]
+name = "animated underline"
+ru = "Это движение: линия выезжает под ссылкой при наведении. Squiggle — это форма линии."
+en = "That is motion: a line slides under a link on hover. A squiggle is the shape of the line."
+
+[[confused]]
+name = "link"
+ru = "Ровная линия под словом обещает переход. Росчерк ничего не обещает."
+en = "A straight line under a word promises a jump. A scribble promises nothing."
+
+[[confused]]
+name = "marker highlight"
+ru = "Полоса цвета за буквами, а не линия под ними."
+en = "A band of color behind the letters, not a line below them."
+
+[demo]
+html = '''
+<div class="tile" data-mode="scribble">
+  <p class="phrase"><span class="word" data-is="accent word">[[Кривые|Crooked]]<svg data-is="squiggle" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C14 1 24 2 31 12s15 11 25 0 18-10 26 1 16 10 26-1 17-9 25 1 15 9 24-1 14-7 20 0 10 5 17-5"/></svg></span><span class="then">[[кружки|mugs]]</span></p>
+  <p class="where" role="status">[[Лепим по средам|Clay club, Wed]]</p>
+  <svg class="mug" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 14q18 6 34-2l3 34q-15 10-32 5zM43 20q14-3 13 9t-11 10M8 14q16-9 34-2"/></svg>
+</div>
+<div class="modes" role="group" aria-label="Line">
+  <button type="button" value="scribble" aria-pressed="true">[[Росчерк|Scribble]]</button>
+  <button type="button" value="wavy" aria-pressed="false">wavy</button>
+  <button type="button" value="typo" aria-pressed="false">[[Опечатка|Typo]]</button>
+</div>
+'''
+css = '''
+--thick: 5px; --gap: 4px;
+.tile { position: relative; padding: 18px 18px 16px; border-radius: 6px; background: #fff; color: #10243f; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 7px #1746a2; overflow: hidden; }
+.phrase { font-size: clamp(1.875rem, calc(17cqi - 11px), 4.125rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.then { display: block; margin-top: 0.42em; text-align: right; }
+.word { position: relative; display: block; width: fit-content; white-space: nowrap; }
+.word svg { position: absolute; left: -2%; top: calc(100% - 0.14em + var(--gap)); width: 104%; height: 0.34em; overflow: visible; }
+.word path { fill: none; stroke: #1746a2; stroke-width: var(--thick); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+[data-mode="wavy"] .word path, [data-mode="typo"] .word path { opacity: 0; }
+[data-mode="wavy"] .word { text-decoration: underline wavy #1746a2 var(--thick); text-underline-offset: var(--gap); text-decoration-skip-ink: none; }
+[data-mode="typo"] .word { text-decoration: underline wavy #e00000 min(var(--thick), 2px); text-underline-offset: var(--gap); text-decoration-skip-ink: none; }
+.where { width: fit-content; margin: 6px 0 0 auto; padding: 4px 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+[data-mode="typo"] .where { padding: 4px 10px; border-radius: 6px; background: #10243f; color: #fff; }
+.mug { position: absolute; right: 18px; top: 18px; width: clamp(40px, 16cqi, 84px); fill: #dce7fb; stroke: #1746a2; stroke-width: 3; stroke-linejoin: round; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.modes button { min-height: 40px; padding: 0; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.8125rem; font-weight: 600; }
+.modes [aria-pressed="true"] { background: #fff; color: var(--ink); }
+container-type: inline-size;
+'''
+js = '''
+const tile = demo.querySelector(".tile"), line = demo.querySelector(".word svg"), where = demo.querySelector(".where"), buttons = [...demo.querySelectorAll(".modes button")];
+for (const button of buttons) button.addEventListener("click", () => {
+  tile.dataset.mode = button.value;
+  for (const other of buttons) other.ariaPressed = other === button;
+  kit.say(where, ...(button.value === "typo" ? ["Может, ровные?", "Even, maybe?"] : ["Лепим по средам", "Clay club, Wed"]));
+  if (button.value === "scribble" && !kit.calm.matches) line.animate({ clipPath: ["inset(-12px 100% -12px -12px)", "inset(-12px -12px -12px -12px)"] }, { duration: 600, easing: "ease-in-out" });
+});
+return (knobs) => { demo.style.setProperty("--thick", knobs.thickness + "px"); demo.style.setProperty("--gap", knobs.gap + "px"); };
+'''

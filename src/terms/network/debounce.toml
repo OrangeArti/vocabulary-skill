@@ -2,7 +2,10 @@ term = "Debounce"
 level = "base"
 kind = "standard"
 aliases = ["debouncing"]
-sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Debounce"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+  "https://www.algolia.com/doc/ui-libraries/autocomplete/guides/debouncing-sources",
+]
 
 [what]
 ru = "Приём, при котором действие ждёт паузы. Пока человек печатает, запросы не уходят; замолчал — ушёл один."
@@ -49,10 +52,15 @@ id = "delay"
 ru = "Пауза"
 en = "Delay"
 unit = "ms"
-value = 600
+value = 300
 min = 100
 max = 2000
 step = 100
+good = [200, 300]
+
+[tip]
+ru = "Для поиска при вводе начните с 200 ms: задержка больше 300 ms уже заметно мешает."
+en = "For search-as-you-type start at 200 ms: a delay over 300 ms already hurts the experience."
 
 [prompt]
 ru = "Добавь debounce {delay} ms на поле поиска: запрос уходит, только когда человек перестал печатать. Предыдущий незавершённый запрос отменяй."

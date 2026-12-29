@@ -1,0 +1,171 @@
+term = "Fake social proof"
+level = "base"
+kind = "heuristic"
+aliases = ["fake testimonials", "made-up stats", "invented reviews"]
+sources = [
+  "https://www.law.cornell.edu/cfr/text/16/465.2",
+  "https://gigazine.net/gsc_news/en/20260423-design-slop/",
+  "https://raw.githubusercontent.com/AdrianKrebs/design-slop-cop/main/README.md",
+]
+
+[what]
+ru = "Отзывы, логотипы клиентов и цифры, за которыми никого нет. Часто это заглушка из черновика, которую забыли убрать."
+en = "Reviews, client logos and figures with nobody behind them. Often it is filler from a draft that no one removed."
+
+[search]
+ru = ["выдуманные отзывы", "нейросеть придумала цифры", "10000 довольных клиентов", "отзывы от несуществующих людей", "фальшивая статистика на сайте"]
+en = ["invented reviews", "AI made up numbers", "10K+ happy customers", "testimonials from people who do not exist"]
+
+[[parts]]
+name = "number"
+side = "above"
+ru = "Цифра. Круглая и огромная вызывает вопрос, точная и скромная отвечает на него."
+en = "The figure. A huge round one raises a question, an exact modest one answers it."
+
+[[parts]]
+name = "author"
+side = "below"
+ru = "Кто это сказал. Нужен живой человек, который согласился на публикацию."
+en = "Who said it. You need a real person who agreed to be quoted."
+
+[[parts]]
+name = "source"
+side = "below"
+ru = "Откуда это известно: журнал, заказ, договор и дата."
+en = "How it is known: a log, an order, a contract, and a date."
+pro = { ru = "Храните рядом с цифрой дату и того, кто её посчитал. Со временем её придётся обновить.", en = "Keep the date and the person who counted next to the figure. It will need an update later." }
+
+[[options]]
+name = "stat strip"
+ru = "«10 000+ клиентов, 99,9%, 4,9 звезды». Похожая полоса нашлась у 12,2% из 500 проектов с Show HN. Правдивы ли цифры, никто не проверял."
+en = "“10K+ users, 99.9%, 4.9 stars.” A strip like this was on 12.2% of 500 Show HN projects. Nobody checked whether the figures were true."
+
+[[options]]
+name = "the law"
+ru = "В США бизнесу запрещены отзывы от несуществующих людей и выдуманный опыт (16 CFR 465.2). В других странах правила свои."
+en = "In the US a business may not publish reviews by people who do not exist or about invented experience (16 CFR 465.2). Other countries differ."
+
+[[options]]
+name = "logo wall"
+ru = "Логотипы компаний, с которыми вы не работали. Нужны договор и разрешение."
+en = "Logos of companies you never worked with. You need a contract and permission."
+
+[[options]]
+name = "if you have none"
+ru = "Покажите сам товар, процесс или гарантию. Или уберите блок."
+en = "Show the product itself, the process or a guarantee. Or remove the block."
+
+[tip]
+ru = "У каждой цифры должны быть источник и дата, у каждого отзыва — реальный автор и его согласие. Нет их — удалите блок."
+en = "Every figure needs a source and a date, every quote a real author who agreed. If you have neither, delete the block."
+
+[[practice]]
+ru = "Найдите на странице все цифры, цитаты, звёзды и логотипы."
+en = "Find every figure, quote, star rating and logo on the page."
+
+[[practice]]
+ru = "Подпишите у каждого, откуда он взялся и когда проверен."
+en = "Next to each, write where it came from and when it was checked."
+
+[[practice]]
+ru = "Удалите всё, что подписать нечем."
+en = "Delete whatever has no source."
+
+[[practice]]
+ru = "Поставьте на это место один скромный факт, который можно проверить."
+en = "Put one modest fact that can be checked in its place."
+
+[prompt]
+ru = "Не выдумывай отзывы, клиентов, логотипы, рейтинги и цифры. Где данных нет, оставь заметную пометку TODO с вопросом ко мне. Рядом с каждой настоящей цифрой покажи источник и дату. Если доказательств нет совсем, убери блок и покажи крупно сам товар."
+en = "Do not invent reviews, clients, logos, ratings or figures. Where data is missing, leave a visible TODO with a question for me. Show the source and the date next to every real figure. If there is no proof at all, remove the block and show the product large."
+
+[[confused]]
+name = "testimonial"
+ru = "Настоящий отзыв: есть автор, есть опыт, есть согласие."
+en = "A real quote: it has an author, an experience and consent."
+
+[[confused]]
+name = "dark patterns"
+ru = "Широкая семья уловок в интерфейсе. Ложные отзывы — одна из них."
+en = "The wider family of interface tricks. False reviews are one of them."
+
+[[confused]]
+name = "placeholder"
+ru = "Временный текст в макете. Он безвреден, пока помечен и не вышел на сайт."
+en = "Temporary text in a mockup. It is harmless while marked and never published."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="studio">
+  <div class="figure">
+    <svg class="mug" viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="42" cy="75" rx="34" ry="4" fill="#d9c7ac"/><path d="M66 24q22-4 19 16t-25 18" fill="none" stroke="#2f5d62" stroke-width="8"/><path d="M10 10h60l-5 52q-2 12-14 12H29q-12 0-14-12z" fill="#2f5d62"/><path d="M10 10h60l-2 20q-7 9-14 2t-13 3-13-1-16-3z" fill="#e9dcc3"/><path d="M20 38l2 22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/><ellipse cx="40" cy="10" rx="30" ry="5" fill="#6b3f1d"/></svg>
+    <p><b class="big" data-is="number"></b><span class="unit"></span></p>
+    <svg class="stars" viewBox="0 0 100 18" aria-hidden="true"><path d="M9 1l2.5 5.5 6 .6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 6-.6zM29 1l2.5 5.5 6 .6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 6-.6zM49 1l2.5 5.5 6 .6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 6-.6zM69 1l2.5 5.5 6 .6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 6-.6zM89 1l2.5 5.5 6 .6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 6-.6z" fill="#7c3aed"/></svg>
+  </div>
+  <div class="review">
+    <p class="words"></p>
+    <div class="by">
+      <svg class="face" viewBox="0 0 40 40" data-is="author" aria-hidden="true">
+        <g class="nobody"><circle cx="20" cy="20" r="20" fill="#c9cfdb"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M6 34q3-11 14-11t14 11q-6 6-14 6T6 34z" fill="#fff"/></g>
+        <g class="cup"><circle cx="20" cy="20" r="20" fill="#f1d9c4"/><path d="M10 12h18l-2 16q0 3-4 3h-6q-4 0-4-3z" fill="#2f5d62"/><path d="M27.5 15q7-1 6 5t-7 5" fill="none" stroke="#2f5d62" stroke-width="3"/><path d="M10.7 17h16.7l-.5 4q-8 3-15.7 0z" fill="#f6efe3"/></g>
+      </svg>
+      <p class="who"></p>
+      <span class="origin" data-is="source"></span>
+    </div>
+  </div>
+</div>
+<div class="flip" role="group" aria-label="View">
+  <button type="button" class="ask" aria-pressed="false">[[Откуда?|Source?]]</button>
+  <button type="button" class="fix" aria-pressed="false">[[Честно|Honest]]</button>
+</div>
+'''
+css = '''
+.studio { display: grid; gap: 10px; padding: 12px 12px 10px; border-radius: 14px; background: linear-gradient(135deg, #eef0ff, #fff 60%, #f3ecff); color: #1d1a2e; container-type: inline-size; }
+.figure { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 88px; text-align: center; }
+.figure p { display: grid; gap: 4px; }
+.stars { width: 100px; }
+.mug { display: none; width: 84px; }
+.honest .figure { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 14px; text-align: left; }
+.honest .big { justify-self: start; }
+.honest .mug { display: block; }
+.honest .stars { display: none; }
+.big { justify-self: center; font-size: clamp(2rem, 14cqi, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.unit { font-size: 0.9375rem; line-height: 1.2; }
+.review { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid #c9cfdb; }
+.words { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.by { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px; min-height: 44px; }
+.face { width: 40px; height: 40px; }
+.who { font-size: 0.875rem; line-height: 1.2; }
+.origin { max-width: 100px; padding: 4px 8px; border: 1.5px dashed #5a6078; border-radius: 6px; background: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.cup { display: none; }
+.studio.asked:not(.honest) .origin { border: 2px solid #b3261e; color: #b3261e; }
+.studio.asked:not(.honest) .big { text-decoration: line-through 4px #b3261e; }
+.honest { border-radius: 2px; background: #f6efe3; color: #2b1d14; }
+.honest .big { color: #2f5d62; font-family: Georgia, "Times New Roman", serif; }
+.honest .review { border-color: #8a6b52; }
+.honest .cup { display: block; }
+.honest .nobody { display: none; }
+.honest.asked .origin { border: 2px solid #1c6b45; color: #1c5c3c; }
+.flip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 44px 0; }
+.flip button { min-height: 44px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.flip [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const get = (name) => demo.querySelector(name), studio = get(".studio");
+const TEXT = {
+  fake: { ".big": ["10 000+", "10,000+"], ".unit": ["счастливых клиентов", "happy customers"], ".words": ["Это изменило мою жизнь!", "It changed my life!"], ".who": ["Анна К., клиент", "Anna K., client"] },
+  real: { ".big": ["37", "37"], ".unit": ["чашек обожгли в ноябре", "cups fired in November"], ".words": ["Ручка не греется", "The handle stays cool"], ".who": ["Ольга Ветрова", "Olga Vetrova"] },
+};
+function draw() {
+  const honest = studio.classList.contains("honest"), asked = studio.classList.contains("asked");
+  for (const [name, words] of Object.entries(TEXT[honest ? "real" : "fake"])) kit.say(get(name), ...words);
+  kit.say(get(".origin"), ...(!asked ? ["источник?", "source?"] : honest ? ["заказ 214, 2 декабря", "order 214, 2 December"] : ["нет", "none"]));
+  if (honest && asked) kit.say(get(".unit"), "чашек обожгли в ноябре, по журналу печи", "cups fired in November, per the kiln log");
+  get(".ask").ariaPressed = asked;
+  get(".fix").ariaPressed = honest;
+}
+get(".ask").addEventListener("click", () => { studio.classList.toggle("asked"); draw(); });
+get(".fix").addEventListener("click", () => { studio.classList.toggle("honest"); draw(); });
+draw();
+'''

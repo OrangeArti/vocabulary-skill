@@ -4,6 +4,7 @@ kind = "heuristic"
 sources = [
   "https://www.nngroup.com/articles/progressive-disclosure/",
   "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
 ]
 
 [what]
@@ -31,6 +32,7 @@ name = "details"
 side = "below"
 ru = "Редкие и сложные настройки. Пока закрыты, никому не мешают."
 en = "Rare and complex settings. While closed, they are in nobody’s way."
+pro = { ru = "Выпадающую панель часто растят из кнопки, которая её открыла: `transform-origin` на её стороне.", en = "A popup panel is often grown from the button that opened it: set `transform-origin` on that side." }
 
 [[options]]
 name = "accordion"
@@ -51,6 +53,10 @@ en = "Two are usually enough: the main part and the rest. On a third level peopl
 name = "staged disclosure"
 ru = "Близкий приём: один шаг за другим, как в мастере установки."
 en = "A close relative: one step after another, as in a setup wizard."
+
+[tip]
+ru = "Прячьте редкое, но не глубже двух уровней: дальше люди обычно теряются."
+en = "Hide the rare things, but no deeper than two levels: beyond that people usually get lost."
 
 [prompt]
 ru = "Примени progressive disclosure: оставь на виду число копий и кнопку печати, остальное убери под «Ещё настройки». Сделай кнопку с aria-expanded, запоминай, что блок открыт, и показывай, если внутри что-то изменено."

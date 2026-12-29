@@ -5,6 +5,8 @@ aliases = ["side sheet", "offcanvas", "slide-over", "side panel"]
 sources = [
   "https://getbootstrap.com/docs/5.3/components/offcanvas/",
   "https://mui.com/material-ui/react-drawer/",
+  "https://emilkowal.ski/ui/building-a-drawer-component",
+  "https://github.com/emilkowalski/vaul",
 ]
 
 [what]
@@ -79,6 +81,26 @@ value = 320
 min = 280
 max = 480
 step = 20
+
+[tip]
+ru = "Дайте панели идти за пальцем и закрываться не только по пройденному расстоянию, но и по быстрому взмаху."
+en = "Let the panel follow the finger, and close it on a quick flick too, not only after it has been dragged far enough."
+
+[[practice]]
+ru = "Двигайте панель вслед за пальцем через `transform: translate`."
+en = "Move the panel with the finger using `transform: translate`."
+
+[[practice]]
+ru = "Замедляйте её, если тянут дальше края: чем дальше, тем меньше сдвиг."
+en = "Damp it when dragged past its edge: the further the pull, the smaller the shift."
+
+[[practice]]
+ru = "Закрывайте после четверти пути или быстрого взмаха (в библиотеке Vaul: 25% и 0.4 px/ms)."
+en = "Close it after a quarter of the way or a fast flick (the Vaul library uses 25% and 0.4 px/ms)."
+
+[[practice]]
+ru = "Иначе плавно верните панель на место."
+en = "Otherwise glide the panel back into place."
 
 [prompt]
 ru = "Сделай корзину в drawer: side {side}, ширина {width} px, на телефоне почти во весь экран. Выезжает за 250 ms, под ним backdrop. Закрывается крестиком, по Escape и нажатием на backdrop. При prefers-reduced-motion без движения."

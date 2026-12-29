@@ -1,0 +1,166 @@
+term = "Hide on scroll"
+level = "base"
+kind = "heuristic"
+aliases = ["partially persistent header", "auto-hiding header"]
+sources = [
+  "https://www.nngroup.com/articles/sticky-headers/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+  "https://web.dev/articles/animations-guide",
+]
+
+[what]
+ru = "Листаете вниз — шапка уезжает и освобождает место. Чуть листнули вверх — она сразу возвращается."
+en = "Scroll down and the header slides away to free up space. Scroll up a little and it comes right back."
+
+[search]
+ru = ["шапка прячется при прокрутке вниз", "меню возвращается при прокрутке вверх", "скрыть верхнюю панель при скролле", "исчезающая шапка"]
+en = ["header disappears when scrolling down", "menu comes back when I scroll up", "hide the top bar on scroll"]
+
+[[parts]]
+name = "header"
+side = "above"
+ru = "Шапка. Уезжает за верхний край и возвращается, страница под ней не сдвигается."
+en = "The header. It slides past the top edge and returns; the page under it does not shift."
+pro = { ru = "Двигайте её через `transform`, а не меняйте высоту: иначе текст под ней прыгнет.", en = "Move it with `transform` instead of changing its height, or the text below will jump." }
+
+[[options]]
+name = "direction"
+ru = "Вниз — спрятать, вверх — показать. Важна сторона, а не место на странице."
+en = "Down hides, up shows. What matters is the direction, not the place on the page."
+
+[[options]]
+name = "threshold"
+ru = "Сколько пикселей надо пролистать, чтобы шапка отреагировала. Без порога она дёргается от дрожания пальца."
+en = "How many pixels of scrolling it takes to react. Without a threshold the header twitches when a finger trembles."
+
+[[options]]
+name = "bottom bar"
+ru = "Так же прячут нижнюю панель или круглую кнопку."
+en = "A bottom bar or a floating button can hide in the same way."
+
+[[options]]
+name = "always visible"
+ru = "Если шапка нужна постоянно, например в ней корзина или поиск, лучше её не прятать."
+en = "If people need the header all the time, say for a cart or search, it is better not to hide it."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 300
+min = 0
+max = 1000
+step = 50
+good = [300, 400]
+
+[[knobs]]
+id = "threshold"
+ru = "Порог"
+en = "Threshold"
+unit = "px"
+value = 8
+min = 0
+max = 80
+step = 4
+
+[tip]
+ru = "Возвращайте шапку после нескольких пикселей вверх, за 300–400 ms. Не ждите, пока человек долистает до начала страницы."
+en = "Bring the header back after a few pixels up, in 300–400 ms. Do not wait until the person reaches the top of the page."
+
+[[practice]]
+ru = "Следите за направлением прокрутки и добавьте порог в несколько пикселей."
+en = "Watch the scroll direction and add a threshold of a few pixels."
+
+[[practice]]
+ru = "Уводите шапку через `transform` за 300–400 ms. Начала движение — пусть доедет, даже если прокрутка остановилась."
+en = "Slide the header with `transform` in 300–400 ms. Once it starts, let it finish even if the scrolling stops."
+
+[[practice]]
+ru = "Держите шапку на виду в самом начале страницы."
+en = "Keep the header visible at the very top of the page."
+
+[[practice]]
+ru = "Верните её, когда на ссылку в шапке перешли с клавиатуры, иначе фокус окажется за экраном."
+en = "Bring it back when keyboard focus moves to a link inside it, or the focus ends up off screen."
+
+[[practice]]
+ru = "Сделайте фон непрозрачным: шапка возвращается поверх текста."
+en = "Give it a solid background: the header comes back on top of the text."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` прячьте и показывайте без движения."
+en = "Under `prefers-reduced-motion` hide and show it without motion."
+
+[prompt]
+ru = "Сделай шапке hide on scroll: при прокрутке вниз больше чем на {threshold} px она уезжает вверх, при прокрутке вверх сразу возвращается. transform, {duration} ms, ease-out. В начале страницы и при фокусе внутри шапка всегда видна. При prefers-reduced-motion без движения."
+en = "Give the header hide on scroll: after more than {threshold} px down it slides up, and on scrolling up it comes straight back. Use transform, {duration} ms, ease-out. At the top of the page and when focus is inside, the header is always visible. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "sticky"
+ru = "Шапка прилипла и видна всегда, в какую сторону ни листай."
+en = "The header sticks and stays visible whichever way you scroll."
+
+[[confused]]
+name = "shrinking header"
+ru = "Шапка не исчезает, а становится ниже."
+en = "The header does not disappear, it only gets shorter."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="phone">
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="hide-on-scroll-name">
+      <p class="hidden" id="hide-on-scroll-name">[[Лента новостей|News feed]]</p>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+      <span class="pic"></span><span class="line"></span><span class="line short"></span>
+    </div>
+    <div class="header" data-is="header"><b>[[Новости|News]]</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Листать вниз|Scroll down]]</button>
+    <button type="button" class="btn ghost">[[Чуть вверх|Up a bit]]</button>
+  </div>
+</div>
+'''
+css = '''
+.phone { position: relative; width: 100%; max-width: 320px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #fff; color: var(--ink); }
+.scroller { display: grid; gap: 12px; height: 184px; padding: 60px 16px 16px; overflow: hidden auto; }
+.short { width: 60%; margin-bottom: 8px; }
+.header { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; background: var(--ink); color: #fff; transition: translate var(--duration) cubic-bezier(0, 0, 0.3, 1); }
+.header.away { translate: 0 -100%; }
+.row { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .header { transition: none; } }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const header = demo.querySelector(".header");
+const [down, up] = demo.querySelectorAll("button");
+let threshold = 0, last = 0, turn = 0, goingDown = false;
+scroller.addEventListener("scroll", () => {
+  const now = Math.max(0, scroller.scrollTop);
+  if (now === last) return;
+  if (now > last !== goingDown) {
+    goingDown = now > last;
+    turn = last;
+  }
+  last = now;
+  if (now < header.offsetHeight) header.classList.remove("away");
+  else if (Math.abs(now - turn) > threshold) header.classList.toggle("away", goingDown);
+});
+const go = (top) => scroller.scrollBy({ top, behavior: kit.calm.matches ? "instant" : "smooth" });
+down.addEventListener("click", () => {
+  // Лента кончилась: начинаем сначала
+  if (scroller.scrollTop + scroller.clientHeight > scroller.scrollHeight - 4) scroller.scrollTo({ top: 0, behavior: "instant" });
+  go(140);
+});
+up.addEventListener("click", () => go(-40));
+return (knobs) => {
+  threshold = knobs.threshold;
+  demo.style.setProperty("--duration", knobs.duration + "ms");
+};
+'''

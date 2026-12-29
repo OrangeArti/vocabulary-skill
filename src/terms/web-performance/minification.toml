@@ -2,7 +2,10 @@ term = "Minification"
 level = "base"
 kind = "standard"
 aliases = ["minify", "code minification"]
-sources = ["https://developer.mozilla.org/en-US/docs/Glossary/Minification"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Minification",
+  "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+]
 
 [what]
 ru = "Из кода убирают всё, что нужно только людям: пробелы, комментарии, длинные имена. Работает так же, весит меньше."
@@ -47,6 +50,10 @@ en = "A file that links the minified code to the original. It is used to track d
 name = "HTML, CSS"
 ru = "Сжимают не только JavaScript, но и разметку, и стили."
 en = "Not only JavaScript: markup and styles are minified too."
+
+[tip]
+ru = "Проверьте, что сервер ещё и сжимает файлы через Brotli или gzip: это отдельный шаг поверх minification."
+en = "Check that the server also compresses files with Brotli or gzip: that is a separate step on top of minification."
 
 [prompt]
 ru = "Включи minification для JavaScript и CSS в production-сборке. Сделай source map для поиска ошибок, но не публикуй их открыто. Покажи размер файлов до и после, отдельно с gzip."

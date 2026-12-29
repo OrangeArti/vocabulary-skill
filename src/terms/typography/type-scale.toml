@@ -5,6 +5,7 @@ aliases = ["typographic scale", "modular scale"]
 sources = [
   "https://webtypography.net/3.1.1",
   "https://spencermortensen.com/articles/typographic-scale/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp",
 ]
 
 [what]
@@ -75,6 +76,26 @@ unit = "px"
 value = 16
 min = 14
 max = 20
+
+[tip]
+ru = "В `clamp()` задавайте границы в rem, максимум — не больше 2,5 минимумов, и проверьте страницу при увеличении 200%."
+en = "In `clamp()` set the limits in rem, keep the maximum at no more than 2.5 times the minimum, and check the page at 200% zoom."
+
+[[practice]]
+ru = "Выберите основной размер и проверьте абзац на телефоне."
+en = "Pick the body size and check a paragraph on a phone."
+
+[[practice]]
+ru = "Посчитайте ступени и округлите до удобных значений."
+en = "Calculate the steps and round them to convenient values."
+
+[[practice]]
+ru = "Назначьте каждой ступени роль: подпись, текст, заголовки."
+en = "Assign each step a role: caption, body, headings."
+
+[[practice]]
+ru = "Задайте высоту строки: крупным заголовкам меньше, абзацам больше."
+en = "Set line heights: tighter for large headings, looser for paragraphs."
 
 [prompt]
 ru = "Сделай шкалу размеров текста: основной {base} px, множитель {ratio}, одна ступень вниз и три вверх. Запиши размеры в rem как переменные CSS и не используй других."

@@ -5,6 +5,8 @@ aliases = ["dropdown", "menu button", "action menu"]
 sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
   "https://www.radix-ui.com/primitives/docs/components/dropdown-menu",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://atlassian.design/foundations/motion/",
 ]
 
 [what]
@@ -77,6 +79,26 @@ unit = "px"
 value = 8
 min = 0
 max = 24
+
+[tip]
+ru = "Пусть меню растёт от своей кнопки, а не из центра: задайте `transform-origin` на её стороне и около 150 ms."
+en = "Let the menu grow from its button, not from its center: set `transform-origin` on that side and about 150 ms."
+
+[[practice]]
+ru = "Задайте точку роста у кнопки через `transform-origin`."
+en = "Set the growth point at the button with `transform-origin`."
+
+[[practice]]
+ru = "Начинайте с `scale` 0.9 или выше и `opacity: 0`, не с нуля."
+en = "Start from `scale` 0.9 or higher and `opacity: 0`, not from zero."
+
+[[practice]]
+ru = "Покажите меню за 150 ms с ease-out."
+en = "Bring the menu in over 150 ms with ease-out."
+
+[[practice]]
+ru = "Уберите его быстрее, чем показали."
+en = "Take it away faster than you showed it."
 
 [prompt]
 ru = "Сделай dropdown menu на кнопке «Действия»: align {align}, отступ {offset} px. Пункты: переименовать, дублировать, после separator — удалить. Закрывается по Escape и по нажатию мимо, стрелки двигают выбор."

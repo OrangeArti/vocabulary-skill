@@ -1,0 +1,178 @@
+term = "Pop art"
+level = "base"
+kind = "historical"
+aliases = ["pop", "comic-book style"]
+sources = [
+  "https://www.tate.org.uk/art/art-terms/p/pop-art",
+  "https://en.wikipedia.org/wiki/Ben-Day_process",
+]
+
+[what]
+ru = "Искусство, которое берёт сюжеты из рекламы, упаковки и комиксов: обычный товар крупно, ярко и много раз подряд."
+en = "Art that borrows from ads, packaging and comics: an ordinary product shown big, bright and many times over."
+
+[search]
+ru = ["яркий плакат как комикс", "один предмет много раз в разных цветах", "стиль рекламы шестидесятых", "яркая банка на плакате", "поп-арт"]
+en = ["comic style poster", "same object repeated in colors", "sixties ad art"]
+
+[[parts]]
+name = "repetition"
+side = "above"
+ru = "Один и тот же рисунок подряд, меняются только цвета."
+en = "The same drawing again and again, only the colors change."
+
+[[parts]]
+name = "Ben Day dots"
+side = "above"
+ru = "Точки одного размера вместо бледного тона. Так печатали дешёвые комиксы."
+en = "Dots of one size instead of a pale tone. Cheap comics were printed this way."
+pro = { ru = "Закройте точками один тон, а не всю картинку: иначе они превращаются в узор.", en = "Cover one tone with dots, not the whole picture: otherwise they turn into wallpaper." }
+
+[[parts]]
+name = "product"
+side = "below"
+ru = "Герой картинки — вещь из магазина."
+en = "The hero is a thing from a shop."
+
+[[options]]
+name = "roots"
+ru = "Середина 1950-х в Британии, конец 1950-х в Америке."
+en = "Mid-1950s in Britain, late 1950s in America."
+
+[[options]]
+name = "color"
+ru = "Плоские яркие цвета, часто нарочно спорящие друг с другом."
+en = "Flat bright colors that often clash on purpose."
+
+[[options]]
+name = "outline"
+ru = "Толстый чёрный контур. Пришёл из комиксов."
+en = "A thick black outline. It comes from comics."
+
+[[options]]
+name = "humor"
+ru = "Серьёзный вид при пустяковом предмете. Без этой шутки останется просто яркая картинка."
+en = "A solemn treatment of a trivial thing. Without that joke it is only a bright picture."
+
+[[options]]
+name = "best for"
+ru = "Упаковка, реклама еды, афиши, обложки, мерч."
+en = "Packaging, food ads, posters, covers, merch."
+
+[[knobs]]
+id = "row"
+ru = "Копий в ряду"
+en = "Copies in a row"
+value = 2
+min = 1
+max = 4
+
+[[knobs]]
+id = "dots"
+ru = "Точки"
+en = "Dots"
+unit = "px"
+value = 4
+min = 0
+max = 7
+
+[tip]
+ru = "Начните с обычного товара, а не с точек и «БАХ!». Банка, губка или чек, повторённые 4 раза с серьёзным видом, уже поп-арт."
+en = "Start with an ordinary product, not with dots and “POW!”. A tin, a sponge or a receipt repeated 4 times with a straight face is already pop art."
+
+[[practice]]
+ru = "Возьмите самую будничную вещь из своей темы."
+en = "Take the most everyday thing from your subject."
+
+[[practice]]
+ru = "Нарисуйте её один раз: толстый контур, 3–4 плоских цвета."
+en = "Draw it once: a thick outline, 3–4 flat colors."
+
+[[practice]]
+ru = "Повторите без изменений, сеткой."
+en = "Repeat it unchanged, in a grid."
+
+[[practice]]
+ru = "Поменяйте в каждой клетке только цвета, пары берите контрастные."
+en = "Change only the colors in each cell and pick contrasting pairs."
+
+[[practice]]
+ru = "Добавьте точки в один тон или обойдитесь без них."
+en = "Add dots to one tone, or do without them."
+
+[prompt]
+ru = "Сделай блок в стиле pop art: одна SVG-банка сардин повторяется сеткой, {row} в ряду, рисунок один, цвета у каждой копии свои через CSS-переменные. Толстый чёрный контур, плоская заливка, точки Ben Day {dots} px только на фоне. По клику копия меняет палитру."
+en = "Build a pop art block: one SVG tin of sardines repeated in a grid, {row} in a row, the same drawing with its own colors for each copy through CSS variables. Thick black outline, flat fills, {dots} px Ben Day dots only in the background. A click changes the palette of a copy."
+
+[image]
+ru = "Открытая банка сардин, повторённая четыре раза сеткой два на два, в каждой клетке своя пара спорящих цветов, плоская печать, толстый чёрный контур, ровные точки Ben Day только на фоне, краска чуть мимо контура, белая рамка."
+en = "An open tin of sardines repeated four times in a two-by-two grid, each panel in its own pair of clashing colors, flat print, thick black outline, even Ben Day dots in the background only, ink slightly off-register, white border."
+
+[[confused]]
+name = "screen print"
+ru = "Способ печати. Поп-арт часто им пользуется, но это направление, а не техника."
+en = "A printing method. Pop art often uses it, but pop art is a movement, not a technique."
+
+[[confused]]
+name = "halftone"
+ru = "Там точки разного размера передают свет и тень. Точки Ben Day одинаковые."
+en = "There dots of different sizes carry light and shade. Ben Day dots are all alike."
+
+[[confused]]
+name = "Memphis"
+ru = "Дизайн 1980-х из узоров и фигур, без товаров и комиксов."
+en = "1980s design of patterns and shapes, with no products or comics."
+
+[demo]
+plate = "plain"
+html = '''
+<svg width="0" height="0" class="store" aria-hidden="true"><defs>
+  <g id="pop-art-tin" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path style="fill: var(--d)" d="M22 32h76a10 10 0 0 1 10 10v30a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V42a10 10 0 0 1 10-10z"/>
+    <path style="fill: var(--b)" d="M22 26h76a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10z"/>
+    <path fill="#111" d="M27 32h66a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8z"/>
+    <g id="pop-art-fish"><path style="fill: var(--c)" d="M25 41c10-7 44-8 60-2 4 2 8 4 10 6-2 2-6 4-10 5-16 5-50 3-60-3-2-2-2-4 0-6z"/><path fill="none" stroke-width="2.4" d="M77 38c-3 4-3 8 0 12M34 45h34M40 40h20"/><circle cx="85" cy="43" r="1.6" fill="#111" stroke-width="1.5"/></g>
+    <use href="#pop-art-fish" y="13"/>
+    <path style="fill: var(--d)" d="M16 26c-5-2-6-13 0-15h88c6 2 5 13 0 15z"/>
+    <path fill="none" stroke-width="2.4" d="M22 18.500h50M80 18.500h8"/>
+    <path fill="none" d="M104 18h9m-1-7v14"/>
+  </g>
+</defs></svg>
+<div class="wall">
+<div class="sheet"></div>
+<i class="first" data-is="product"></i><i class="spots" data-is="Ben Day dots"></i><i class="other" data-is="repetition"></i>
+</div>
+<p class="note">[[Нажмите на банку|Press a tin]]</p>
+'''
+css = '''
+.store { position: absolute; }
+.wall { position: relative; max-width: 420px; margin: 0 auto; }
+.sheet { display: grid; grid-template-columns: repeat(var(--row, 2), 1fr); gap: 5px; padding: 8px; background: #fff; box-shadow: 0 2px 10px rgb(22 32 58 / 0.25); }
+.sheet button { display: block; min-width: 0; padding: 0; border: 0; background: radial-gradient(circle, var(--dot) var(--r), transparent calc(var(--r) + 0.6px)) 0 0 / 9px 9px, var(--a); }
+.sheet svg { display: block; width: 100%; }
+i { position: absolute; pointer-events: none; }
+.first { left: 14%; top: 74%; width: 22%; height: 16%; }
+.spots { left: 4%; top: 6%; width: 6%; height: 7%; }
+.other { left: 66%; top: 14%; width: 20%; height: 12%; }
+.note { max-width: 420px; margin: 10px auto 0; text-align: right; }
+'''
+js = '''
+// Фон, банка, рыба, крышка, точки
+const LOOKS = [["#ff3d7f", "#ffe100", "#7fe3ff", "#00a7e1", "#ffa3c4"], ["#00b8d9", "#ff5a1f", "#ffe100", "#fff", "#8cecff"], ["#ffe100", "#e4002b", "#ffb3d1", "#1f4bd8", "#ff9f1c"], ["#2fbf4a", "#ff8ac4", "#ff5a1f", "#ffe100", "#a4f07c"], ["#ff5a1f", "#1f4bd8", "#fff", "#7fe3ff", "#ffc09e"], ["#7a2fd0", "#2fd3a5", "#ffe100", "#ff3d7f", "#c79bff"]];
+const sheet = demo.querySelector(".sheet"), picks = Array.from({ length: 16 }, (_, index) => (index + Math.floor(index / 4)) % LOOKS.length);
+function paint(tile, index) { LOOKS[picks[index]].forEach((color, at) => tile.style.setProperty(["--a", "--b", "--c", "--d", "--dot"][at], color)); }
+for (const index of picks.keys()) {
+  const tile = document.createElement("button");
+  tile.type = "button";
+  tile.innerHTML = '<svg viewBox="0 0 120 94" aria-hidden="true"><use href="#pop-art-tin"/></svg><span class="hidden"></span>';
+  kit.say(tile.lastChild, "Банка " + (index + 1) + ", сменить цвета", "Tin " + (index + 1) + ", change colors");
+  tile.addEventListener("click", () => { picks[index] = (picks[index] + 1) % LOOKS.length; paint(tile, index); });
+  paint(tile, index);
+  sheet.append(tile);
+}
+return (knobs) => {
+  sheet.style.setProperty("--row", knobs.row);
+  sheet.style.setProperty("--r", knobs.dots / 2 + (knobs.dots > 0 ? 0 : -1) + "px");
+  [...sheet.children].forEach((tile, index) => { tile.hidden = index >= knobs.row ** 2; });
+};
+'''

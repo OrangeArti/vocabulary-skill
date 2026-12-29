@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -58,6 +59,26 @@ en = "A CSS function: two colors at once, the browser takes the right one."
 name = "brand theme"
 ru = "Те же компоненты в цветах другого бренда. Нужна, когда продукт продают под чужим именем."
 en = "The same components in another brand’s colors. Needed when a product is sold under other names."
+
+[tip]
+ru = "На время смены темы отключайте transitions, иначе элементы перекрашиваются вразнобой."
+en = "Switch transitions off while the theme changes, or elements recolor at different speeds."
+
+[[practice]]
+ru = "Вынесите цвета в CSS-переменные по ролям."
+en = "Move colors into CSS variables named by role."
+
+[[practice]]
+ru = "Задайте `color-scheme` для каждой темы."
+en = "Set `color-scheme` for each theme."
+
+[[practice]]
+ru = "Примените сохранённую тему до первой отрисовки."
+en = "Apply the saved theme before the first paint."
+
+[[practice]]
+ru = "Проверьте контраст и тени в обеих темах."
+en = "Check contrast and shadows in both themes."
 
 [prompt]
 ru = "Добавь темы light, dark и system. Цвета держи в CSS-переменных, тему — в data-theme на html, выбор сохраняй. Поставь color-scheme и примени тему до первой отрисовки, чтобы страница не мигала. Проверь контраст в обеих темах."

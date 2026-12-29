@@ -5,6 +5,7 @@ aliases = ["wrapper", "page container"]
 sources = [
   "https://getbootstrap.com/docs/5.3/layout/containers/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-width",
+  "https://baymard.com/blog/line-length-readability",
 ]
 
 [what]
@@ -72,6 +73,10 @@ value = 1080
 min = 640
 max = 1440
 step = 20
+
+[tip]
+ru = "Ограничивайте не только всю страницу: текстовую колонку внутри держите в пределах 50–75 знаков в строке."
+en = "Do not stop at the page container: keep the text column inside it to about 50–75 characters per line."
 
 [prompt]
 ru = "Собери содержимое страницы в контейнер: max-width {max} px, по центру через margin-inline: auto, поля по бокам не меньше 24 px. Проверь, как это выглядит на экране {screen} px."

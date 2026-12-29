@@ -1,0 +1,169 @@
+term = "Card deck"
+level = "base"
+kind = "heuristic"
+aliases = ["stacked cards", "pile of cards"]
+sources = [
+  "https://webdesign.tutsplus.com/css-stack-hover-effects--cms-34820t",
+  "https://daisyui.com/components/stack/",
+]
+
+[what]
+ru = "Карточки лежат стопкой, и края нижних выглядывают из-под верхней. Видно, что их несколько, а места занимает одна."
+en = "Cards lie in a pile, and the edges of the lower ones peek out. You see there are several, yet they take the space of one."
+
+[search]
+ru = ["стопка карточек", "карточки друг на друге", "колода карточек с листанием", "из-под карточки видны другие"]
+en = ["pile of cards", "cards on top of each other", "swipe through a stack of cards"]
+
+[[parts]]
+name = "front card"
+side = "above"
+ru = "Верхняя карточка. Видна целиком, работает только она."
+en = "The top card. It is fully visible and the only one you can use."
+
+[[parts]]
+name = "peeking edge"
+side = "below"
+ru = "Края следующих карточек. Говорят «там есть ещё»."
+en = "Edges of the next cards. They say “there is more”."
+pro = { ru = "Покажите одну-две, даже если карточек двадцать. Точное число дайте цифрой.", en = "Show one or two, even if there are twenty cards. Give the exact number as a figure." }
+
+[[parts]]
+name = "count"
+side = "below"
+ru = "Счётчик: какая карточка сейчас и сколько всего."
+en = "The counter: which card this is and how many there are."
+
+[[options]]
+name = "offset"
+ru = "Каждая следующая сдвинута на один и тот же шаг, например 8 и 16 px."
+en = "Each next card is shifted by the same step, for example 8 and 16 px."
+
+[[options]]
+name = "rotation"
+ru = "Карточки повёрнуты, часто на 1–3°, в разные стороны: живая неровная стопка вместо строгой."
+en = "Cards are turned, often by 1–3°, in different directions: a loose, lively pile instead of a strict one."
+
+[[options]]
+name = "scale"
+ru = "Нижние чуть меньше и темнее, будто дальше от глаз."
+en = "Lower cards are a little smaller and darker, as if further away."
+
+[[options]]
+name = "best for"
+ru = "Карточки для запоминания, подборка дня, фото, уведомления на одну тему."
+en = "Flashcards, picks of the day, photos, notifications on one topic."
+
+[[knobs]]
+id = "offset"
+ru = "Сдвиг"
+en = "Offset"
+unit = "px"
+value = 9
+min = 0
+max = 14
+
+[[knobs]]
+id = "turn"
+ru = "Поворот"
+en = "Rotation"
+unit = "°"
+value = 2
+min = 0
+max = 5
+
+[tip]
+ru = "Хватит двух краёв снизу и шага 8 px. Рядом поставьте счётчик и кнопку «Дальше»: о свайпе догадаются не все."
+en = "Two edges and an 8 px step are enough. Add a counter and a Next button: not everyone will guess they can swipe."
+
+[[practice]]
+ru = "Поставьте все карточки в одну ячейку `grid` и сдвиньте через `transform`."
+en = "Put all cards in one `grid` cell and shift them with `transform`."
+
+[[practice]]
+ru = "Покажите верхнюю и две следующие, остальные скройте."
+en = "Show the top card and the next two, hide the rest."
+
+[[practice]]
+ru = "Уберите нижние карточки из порядка Tab и от скринридера через `inert`."
+en = "Take the lower cards out of the Tab order and away from screen readers with `inert`."
+
+[[practice]]
+ru = "Листайте кнопкой и свайпом. Если карточки нужно сравнивать, возьмите обычную сетку."
+en = "Turn them with a button and a swipe. If people need to compare cards, use an ordinary grid."
+
+[prompt]
+ru = "Сделай стопку карточек ночных маршрутов: верхняя целиком, из-под неё видны две следующие, каждая сдвинута ещё на {offset} px, повёрнуты на {turn}° в разные стороны. Кнопка «Дальше» и свайп убирают верхнюю в конец стопки за 300 ms, рядом счётчик «1 из 4». Нижним карточкам inert. При prefers-reduced-motion смена без движения."
+en = "Make a deck of night route cards: the top one in full, the next two peeking out, each shifted by {offset} px more and turned by {turn}° in opposite directions. A Next button and a swipe send the top card to the back in 300 ms, with a “1 of 4” counter beside it. Mark the lower cards inert. Under prefers-reduced-motion switch without motion."
+
+[[confused]]
+name = "carousel"
+ru = "Карточки стоят в ряд и едут вбок. В стопке они лежат друг на друге."
+en = "Cards stand in a row and slide sideways. In a deck they lie on top of each other."
+
+[[confused]]
+name = "stacking cards"
+ru = "Эффект прокрутки: карточки наезжают друг на друга, пока листаешь страницу."
+en = "A scroll effect: cards slide over each other as you scroll the page."
+
+[[confused]]
+name = "stack"
+ru = "Раскладка в столбик с одинаковым отступом, без наложения."
+en = "A layout in a column with equal gaps and no overlap."
+
+[demo]
+html = '''
+<div class="deck">
+  <div class="route" style="--c: #143a66"><b>N1</b><p>[[Порт — Сад|Harbour — Park]]</p><small>00:20 — 04:50</small></div>
+  <div class="route dark" style="--c: #f3ad16"><b>N4</b><p>[[Вокзал — Маяк|Station — Lighthouse]]</p><small>23:40 — 05:10</small></div>
+  <div class="route" style="--c: #0e6650"><b>N7</b><p>[[Театр — Холмы|Theatre — Hills]]</p><small>00:05 — 04:35</small></div>
+  <div class="route dark" style="--c: #f4ede0"><b>N9</b><p>[[Мост — Рынок|Bridge — Market]]</p><small>01:00 — 05:00</small></div>
+  <i class="whole" data-is="front card"></i><i class="peek" data-is="peeking edge"></i>
+</div>
+<div class="turner"><button type="button">[[Дальше|Next]]</button><span role="status" data-is="count"></span></div>
+'''
+css = '''
+overflow-x: clip;
+.deck { --offset: 9px; position: relative; display: grid; width: calc(100% - 60px); max-width: 300px; margin: 6px auto 46px; left: -12px; }
+.route { position: relative; grid-area: 1 / 1; z-index: calc(9 - var(--i)); min-height: 156px; padding: 14px 18px 40px; border-radius: 14px; background: var(--c); color: #fff; line-height: 1.3; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 4px 10px rgb(0 0 0 / 0.3); translate: calc(var(--i) * var(--offset)) calc(var(--i) * var(--offset)); rotate: calc(var(--way) * var(--turn) * 1deg); }
+.route.dark { color: #1c1a16; }
+.route.away { visibility: hidden; }
+.route b { font-size: 2.75rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.route p { font-weight: 700; }
+.route[inert] > *, .route[inert]::after { opacity: 0; }
+.route small { display: block; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.route::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 18px; height: 12px; background: radial-gradient(circle, var(--c) 2.5px, currentColor 3px 5.5px, #0000 6px) 0 0 / 25% 100% round, linear-gradient(currentColor, currentColor) 50% 50% / 88% 3px no-repeat; }
+.whole { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.peek { position: absolute; right: calc(var(--offset) * -2 - 4px); bottom: calc(var(--offset) * -2 - 4px); width: 20px; height: calc(var(--offset) * 2 + 4px); }
+.turner { position: relative; left: -12px; display: flex; align-items: center; gap: 14px; width: calc(100% - 60px); max-width: 300px; margin: 0 auto; }
+.turner button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; }
+.turner span { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .route { transition: translate 0.3s ease-out, rotate 0.3s ease-out; } }
+'''
+js = '''
+const deck = demo.querySelector(".deck"), routes = [...demo.querySelectorAll(".route")], count = demo.querySelector("[role=status]");
+let now = 0;
+function lay() {
+  routes.forEach((route, i) => {
+    const place = (i - now + routes.length) % routes.length;
+    route.style.setProperty("--i", place);
+    route.style.setProperty("--way", [0, 1, -1, 0][place]);
+    route.classList.toggle("away", place > 2);
+    route.inert = place > 0;
+  });
+  kit.say(count, now + 1 + " из " + routes.length, now + 1 + " of " + routes.length);
+}
+function next() {
+  const gone = routes[now];
+  now = (now + 1) % routes.length;
+  lay();
+  if (!kit.calm.matches) gone.animate({ translate: ["0 0", "-45% -6px"], rotate: ["0deg", "-9deg"], opacity: [1, 0], visibility: ["visible", "visible"], zIndex: [20, 20] }, { duration: 300, easing: "ease-out" });
+}
+demo.querySelector("button").addEventListener("click", next);
+let from = null;
+deck.addEventListener("pointerdown", (event) => { from = event.clientX; });
+deck.addEventListener("pointerup", (event) => { if (from !== null && Math.abs(event.clientX - from) > 30) next(); from = null; });
+deck.style.touchAction = "pan-y";
+lay();
+return ({ offset, turn }) => { deck.style.setProperty("--offset", offset + "px"); deck.style.setProperty("--turn", turn); };
+'''

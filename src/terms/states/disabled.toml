@@ -8,6 +8,7 @@ sources = [
   "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
   "https://m3.material.io/foundations/interaction/states/state-layers",
   "https://getbootstrap.com/docs/5.3/components/buttons/",
+  "https://design-system.service.gov.uk/components/button/",
 ]
 
 [what]
@@ -68,6 +69,10 @@ unit = "%"
 value = 45
 min = 20
 max = 90
+
+[tip]
+ru = "Часто лучше не выключать кнопку, а по нажатию объяснить, чего не хватает: бледную кнопку плохо видно и легко не понять."
+en = "Often it is better to keep the button enabled and explain on click what is missing: a faded button is hard to see and confusing."
 
 [prompt]
 ru = "Кнопка «В корзину» disabled, пока не выбран размер: opacity {opacity}%, cursor: not-allowed. Рядом короткая причина: «Выберите размер». Размеры не в наличии тоже disabled."

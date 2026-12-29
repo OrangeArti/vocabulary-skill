@@ -2,14 +2,18 @@ term = "Skeuomorphism"
 level = "base"
 kind = "standard"
 aliases = ["skeuomorphic design"]
-sources = ["https://www.nngroup.com/articles/skeuomorphism/", "https://en.wikipedia.org/wiki/Skeuomorph"]
+sources = [
+  "https://www.nngroup.com/articles/skeuomorphism/",
+  "https://en.wikipedia.org/wiki/Skeuomorph",
+  "https://www.joshwcomeau.com/css/designing-shadows/",
+]
 
 [what]
 ru = "Стиль, где элементы экрана похожи на настоящие предметы: металлическая ручка, кожа, стеклянная лампочка."
 en = "A style where things on the screen look like real objects: a metal dial, leather, a glass bulb."
 
 [search]
-ru = ["как настоящие предметы", "кнопки как на старом приёмнике", "реалистичные иконки", "дизайн старого айфона"]
+ru = ["как настоящие предметы", "кнопки как на старом приёмнике", "реалистичные иконки", "дизайн старого айфона", "скевоморфизм"]
 en = ["looks like a real object", "old iPhone style", "realistic buttons and dials"]
 
 [[parts]]
@@ -66,9 +70,29 @@ value = 8
 min = 0
 max = 16
 
+[tip]
+ru = "Свет на всём экране должен падать с одной стороны: иначе объём выглядит фальшиво."
+en = "Light every element from the same direction, or the depth looks fake."
+
+[[practice]]
+ru = "Выберите предмет, которым человек правда умеет пользоваться."
+en = "Choose an object people really know how to use."
+
+[[practice]]
+ru = "Задайте один свет сверху и держите его во всех бликах и тенях."
+en = "Set one light from above and keep it in every highlight and shadow."
+
+[[practice]]
+ru = "Перенесите поведение, а не только вид: ручка должна крутиться."
+en = "Bring over the behavior, not just the look: a dial must turn."
+
 [prompt]
 ru = "Сделай регулятор громкости в стиле skeuomorphism: металлическая ручка, которую крутят, на кожаной панели, тень глубиной {depth} px, свет сверху. Внутри оставь обычный input range, чтобы работали клавиатура и экранный диктор."
 en = "Make a volume control in a skeuomorphic style: a metal dial you turn, on a leather panel, shadow {depth} px deep, light from above. Keep a real input range inside so the keyboard and screen readers work."
+
+[image]
+ru = "Иконка радиоприёмника, нарисованная как настоящий предмет: шлифованная металлическая ручка, прошитая коричневая кожа, стеклянная шкала с тёплой подсветкой. Свет строго сверху, мягкая тень снизу, вид спереди, нейтральный фон."
+en = "An icon of a radio drawn as a real object: a brushed metal dial, stitched brown leather, a glass scale with a warm glow. Light straight from above, a soft shadow below, frontal view, neutral background."
 
 [[confused]]
 name = "neumorphism"

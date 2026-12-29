@@ -1,0 +1,178 @@
+term = "Film noir lighting"
+level = "base"
+kind = "historical"
+aliases = ["noir", "noir lighting"]
+sources = [
+  "https://en.wikipedia.org/wiki/Film_noir",
+  "https://en.wikipedia.org/wiki/Low-key_lighting",
+]
+
+[what]
+ru = "Свет старых детективов: один резкий источник, глубокая чернота и длинные тени. Половину кадра не видно."
+en = "The light of old crime films: one hard source, deep black and long shadows. Half the frame is hidden."
+
+[search]
+ru = ["чёрно-белый детектив", "свет как в старом кино", "длинная тень в дверях", "мрачный контрастный кадр", "нуар"]
+en = ["old detective movie look", "long shadow in a doorway", "dark moody black and white"]
+
+[[parts]]
+name = "key light"
+side = "above"
+ru = "Главный свет: один, жёсткий, часто из двери, окна или от лампы."
+en = "The main light: single, hard, often from a door, a window or a lamp."
+
+[[parts]]
+name = "black area"
+side = "above"
+ru = "Чернота без деталей. Она занимает большую часть кадра и скрывает лишнее."
+en = "Black with no detail. It takes most of the frame and hides the rest."
+pro = { ru = "Оставьте её пустой: сюда встанет название или цена.", en = "Keep it empty: the title or the price goes here." }
+
+[[parts]]
+name = "long shadow"
+side = "above"
+ru = "Тень с чётким краем. В кадре она работает как ещё один герой."
+en = "A shadow with a crisp edge. In the frame it acts as one more character."
+
+[[options]]
+name = "8:1"
+ru = "Пример низкого ключа: главный свет намного сильнее заполняющего, тени почти чёрные."
+en = "An example of low key: the main light far outweighs the fill, shadows are almost black."
+
+[[options]]
+name = "1:1"
+ru = "К этому стремится высокий ключ: теней почти нет, как в рекламе зубной пасты."
+en = "What high key moves toward: hardly any shadows, as in a toothpaste ad."
+
+[[options]]
+name = "camera"
+ru = "Низкая точка, широкий угол, наклонённый горизонт."
+en = "A low viewpoint, a wide angle, a tilted horizon."
+
+[[options]]
+name = "best for"
+ru = "Афиши, обложки детективов, духи, виски, часы, ночные истории."
+en = "Posters, crime covers, perfume, whisky, watches, night stories."
+
+[[knobs]]
+id = "ratio"
+ru = "Свет к тени, x:1"
+en = "Key to fill, x:1"
+value = 8
+min = 1
+max = 16
+
+[[knobs]]
+id = "tilt"
+ru = "Наклон камеры"
+en = "Camera tilt"
+unit = "°"
+value = 5
+min = 0
+max = 15
+
+[tip]
+ru = "Просите свет, а не реквизит: одна жёсткая лампа, отношение 8:1. Жалюзи, шляпа и сигарета давно стали штампом."
+en = "Ask for the light, not the props: one hard lamp, a ratio of 8:1. Blinds, a fedora and a cigarette became cliches long ago."
+
+[[practice]]
+ru = "Оставьте один источник света и поставьте его сбоку или за героем."
+en = "Keep one light source and put it to the side of or behind the character."
+
+[[practice]]
+ru = "Уберите заполняющий свет, пока тени не станут почти чёрными, около 8:1."
+en = "Take away the fill light until shadows are almost black, around 8:1."
+
+[[practice]]
+ru = "Найдите тень, которая рассказывает историю: фигура в дверях, перила, рука."
+en = "Find a shadow that tells a story: a figure in a doorway, a banister, a hand."
+
+[[practice]]
+ru = "Опустите камеру и слегка наклоните её."
+en = "Lower the camera and tilt it slightly."
+
+[[practice]]
+ru = "Уберите цвет и добавьте зерно плёнки."
+en = "Remove the color and add film grain."
+
+[prompt]
+ru = "Сделай первый экран сериала в духе film noir: чёрно-белый кадр, один жёсткий свет из открытой двери, отношение ключа к заполнению {ratio}:1, наклон кадра {tilt}°. Большая чёрная область слева оставлена под заголовок. Поверх лёгкое зерно. Текст белый, контраст не ниже 4.5:1."
+en = "Make the first screen of a series in a film noir mood: a black-and-white frame, one hard light from an open door, key-to-fill ratio {ratio}:1, frame tilt {tilt}°. A large black area on the left is kept for the headline. Light grain on top. White text, contrast at least 4.5:1."
+
+[image]
+ru = "Чёрно-белый кадр старого детектива: тёмная комната, один жёсткий свет из открытой двери, в проёме силуэт женщины в пальто, её длинная тень тянется по полу к телефону со снятой трубкой. Отношение света {ratio}:1, половина кадра в полной черноте, низкая камера, горизонт слегка завален, зерно плёнки, пустое тёмное место слева."
+en = "Black-and-white still from an old crime film: a dark room, one hard light from an open door, a woman in a coat silhouetted in the doorway, her long shadow reaching across the floor to a telephone left off the hook. Key-to-fill ratio {ratio}:1, half the frame in full black, low camera, slightly tilted horizon, film grain, empty dark area on the left."
+
+[[confused]]
+name = "dark mode"
+ru = "Тёмные цвета интерфейса. Film noir — это свет и тени в кадре."
+en = "Dark interface colors. Film noir is about light and shadow in a picture."
+
+[[confused]]
+name = "low-key and high-key"
+ru = "Сама схема света. Film noir берёт low-key и добавляет сюжет, наклон и чёрно-белую плёнку."
+en = "The lighting scheme itself. Film noir takes low-key and adds a story, a tilt and black-and-white film."
+
+[[confused]]
+name = "cyberpunk"
+ru = "Тоже ночь и дождь, но с цветным неоном и техникой."
+en = "Also night and rain, but with colored neon and machines."
+
+[demo]
+html = '''
+<p class="hidden">[[Женщина в дверях, её тень тянется к телефону|A woman in a doorway, her shadow reaching a telephone]]</p>
+<div class="scene">
+<div class="frame">
+  <svg viewBox="0 0 320 178" aria-hidden="true">
+    <defs>
+      <pattern id="film-noir-paper" width="16" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H16V22H0Z" fill="#a9a9a9"/><path d="M8 3q4 5 0 10q-4-5 0-10M8 13v6M0 14q3 3 0 7M16 14q-3 3 0 7" fill="none" stroke="#878787" stroke-width="1.4"/></pattern>
+      <linearGradient id="film-noir-beam" x1="0.75" y1="0" x2="0.3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b5b5b5"/></linearGradient>
+      <linearGradient id="film-noir-door" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4e4e4"/></linearGradient>
+      <filter id="film-noir-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.62"/></filter>
+      <filter id="film-noir-soft"><feGaussianBlur stdDeviation="0.5"/></filter>
+      <mask id="film-noir-lit" maskUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="300"><path fill="#fff" d="M-60-60H380V240H-60Z"/><path d="M214 30H258V122L196 240H-30L214 122Z" filter="url(#film-noir-soft)"/></mask>
+      <path id="film-noir-woman" d="M236 48c-5 0-8 4-8 9 0 4 1 7 3 9-6 2-10 4-11 10l-4 28 4 2 3-10-2 23c4 2 7 2 10 2l1 13h5V121h1V134h5l1-13c3 0 6 0 10-2l-2-23 3 10 4-2-4-28c-1-6-5-8-11-10 2-2 3-5 3-9 0-5-3-9-8-9z"/>
+    </defs>
+    <g class="room">
+      <path fill="url(#film-noir-paper)" d="M-60-60H380V122H-60Z"/>
+      <path fill="#7d7d7d" d="M-60 112H380V122H-60Z"/><path fill="#8d8d8d" d="M-60 122H380V240H-60Z"/>
+      <path stroke="#6d6d6d" stroke-width="1" d="M236 122L-60 170M236 122L-20 240M236 122L70 240M236 122L160 240M236 122V240M236 122L312 240M236 122L380 220M236 122L380 165"/>
+      <path fill="#5f5f5f" d="M76 34h52v40H76z"/><path fill="#c9c9c9" d="M80 38h44v32H80z"/><path fill="#8a8a8a" d="M80 70V58l12-9 9 8 9-12 14 15v10z"/>
+      <path fill="#5a5a5a" d="M282 122V60h5v62zM268 62l8-24h17l8 24zM274 122h21v4h-21z"/>
+      <path fill="#696969" d="M22 134V92q0-12 12-12h22q12 0 12 12v14h8q8 0 8 8v24h-8v8h-6v-8H28v8h-6z"/><path fill="#7c7c7c" d="M30 112h36v12H30z"/>
+      <path fill="#474747" d="M208 24H264V122H258V30H214V122H208Z"/><path fill="url(#film-noir-door)" d="M214 30H258V122H214Z"/>
+      <path fill="url(#film-noir-beam)" d="M214 122H258L196 240H-30Z"/>
+      <rect class="dark" x="-60" y="-60" width="440" height="300" mask="url(#film-noir-lit)"/>
+      <use href="#film-noir-woman" fill="#050505" filter="url(#film-noir-soft)" transform="matrix(1.35 0 0.95 -0.5 -207.900 193.500)"/>
+      <use href="#film-noir-woman" fill="#070707"/>
+      
+      <g transform="translate(-66 2)"><path fill="#0b0b0b" d="M124 142h70l5 7v3h-80v-3zM126 152h6l-3 40h-5zM186 152h6l3 40h-5z"/><path fill="#d8d8d8" d="M124 142h70l1.500 2H122.500z"/>
+        <path fill="#101010" d="M142 142c0-8 5-13 8-18h16c3 5 8 10 8 18z"/><path fill="none" stroke="#f2f2f2" stroke-width="1.300" d="M166 124c3 5 8 10 8 18M150 124h16"/><circle cx="158" cy="134" r="5" fill="#0b0b0b" stroke="#cfcfcf"/><circle cx="158" cy="134" r="1.600" fill="#cfcfcf"/><path fill="none" stroke="#0b0b0b" stroke-width="2.500" d="M150 123v-3M166 123v-3"/>
+        <path fill="none" stroke="#111" stroke-width="1.400" d="M143 140c-6 3-8-4-12 0s-4 8-7 12-2 8 1 11"/><path fill="#0d0d0d" d="M119 160c3-3 6-2 7 1l3 11c1 3 4 3 4 6 0 4-6 6-9 3-4-5-7-12-7-17 0-2 1-3 2-4z"/><path fill="none" stroke="#e8e8e8" stroke-width="1" d="M126 161l3 11c1 3 4 3 4 6"/></g>
+    </g>
+    <rect width="320" height="178" filter="url(#film-noir-grain)" opacity="0.2"/>
+  </svg>
+  <i class="lamp" data-is="key light"></i><i class="void" data-is="black area"></i><i class="trail" data-is="long shadow"></i>
+</div>
+  <p class="line-said">[[— Не бери трубку. Он ещё в доме.|“Don’t pick up. He is still in the house.”]]</p>
+</div>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 4px; background: #000; color: #fff; }
+svg { display: block; width: 100%; height: auto; }
+.room { transform-origin: 160px 89px; transform: rotate(var(--tilt)) scale(1.16); }
+.dark { fill: #000; opacity: var(--dark); }
+.line-said { margin: 0; padding: 8px 12px 10px; text-align: center; text-wrap: balance; font: italic 0.9375rem/1.25 Georgia, "Times New Roman", serif; }
+i { position: absolute; }
+.lamp { left: 72%; top: 18%; width: 9%; height: 12%; }
+.void { left: 16%; top: 12%; width: 18%; height: 20%; }
+.trail { left: 54%; top: 88%; width: 5%; height: 6%; }
+.frame { position: relative; }
+'''
+js = '''
+const scene = demo.querySelector(".scene");
+return (knobs) => {
+  scene.style.setProperty("--dark", 1 - 1 / knobs.ratio);
+  scene.style.setProperty("--tilt", -knobs.tilt + "deg");
+};
+'''

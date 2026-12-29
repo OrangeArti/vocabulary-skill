@@ -1,0 +1,152 @@
+term = "XML sitemap"
+level = "base"
+kind = "standard"
+aliases = ["sitemap.xml"]
+sources = [
+  "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+  "https://www.sitemaps.org/protocol.html",
+]
+
+[what]
+ru = "Файл со списком страниц, которые поисковик должен найти. Выручает, когда на страницу не ведёт ни одна ссылка."
+en = "A file that lists the pages you want search engines to find. It helps when no link leads to a page."
+
+[search]
+ru = ["карта сайта", "поисковик не видит страницу", "список всех страниц для гугла", "ускорить попадание в поиск"]
+en = ["list of pages for Google", "search engine cannot find my page", "site map file"]
+
+[[parts]]
+name = "sitemap.xml"
+side = "below"
+ru = "Сам файл: список адресов и дата последней правки у каждого."
+en = "The file itself: a list of addresses, each with the date of its last change."
+
+[[parts]]
+name = "crawler"
+side = "above"
+ru = "Робот поисковика. Идёт от главной по ссылкам."
+en = "The search engine’s robot. It starts at the home page and follows links."
+
+[[parts]]
+name = "orphan page"
+side = "below"
+ru = "Страница-сирота: она есть, но ни одна ссылка на неё не ведёт."
+en = "A page that exists, but no link leads to it."
+
+[[options]]
+name = "loc"
+ru = "Полный адрес страницы. Обязательная строка."
+en = "The full address of the page. This line is required."
+
+[[options]]
+name = "lastmod"
+ru = "Дата последней правки. Ставьте настоящую, а не дату сборки сайта."
+en = "The date of the last change. Use the real one, not the date the site was built."
+
+[[options]]
+name = "sitemap index"
+ru = "Список списков. Нужен, если адресов больше 50 000: столько вмещает один файл."
+en = "A list of lists. You need it past 50,000 addresses: that is what one file holds."
+
+[[options]]
+name = "Sitemap:"
+ru = "Строка в `robots.txt` с адресом файла, чтобы роботы нашли его сами."
+en = "A line in `robots.txt` with the file address, so that robots find it themselves."
+
+[tip]
+ru = "Сначала поставьте на страницу обычную ссылку. До 500 страниц с хорошими ссылками, по словам Google, файл может и не понадобиться."
+en = "Give the page an ordinary link first. Under about 500 well-linked pages, Google says you might not need the file at all."
+
+[[practice]]
+ru = "Найдите страницы, на которые ничего не ведёт, и поставьте на них ссылки."
+en = "Find pages nothing leads to and link to them."
+
+[[practice]]
+ru = "Собирайте файл автоматически при сборке сайта, не руками."
+en = "Generate the file when the site is built, not by hand."
+
+[[practice]]
+ru = "Кладите только главные адреса: без `noindex`, переадресаций и дублей."
+en = "List main addresses only: no `noindex` pages, redirects or duplicates."
+
+[[practice]]
+ru = "Укажите файл в `robots.txt` и отправьте его в кабинет поисковика."
+en = "Point to the file in `robots.txt` and submit it in the search engine’s console."
+
+[prompt]
+ru = "Собирай sitemap.xml автоматически при сборке сайта: только главные адреса, полные ссылки, lastmod из настоящей даты правки. Не включай noindex, редиректы и дубли. Добавь строку Sitemap в robots.txt. Отдельно покажи страницы, на которые не ведёт ни одна внутренняя ссылка."
+en = "Generate sitemap.xml when the site is built: main addresses only, absolute links, lastmod from the real change date. Leave out noindex pages, redirects and duplicates. Add a Sitemap line to robots.txt. Separately, show me the pages no internal link leads to."
+
+[[confused]]
+name = "information architecture"
+ru = "Как страницы разложены по разделам для людей. Sitemap — файл для роботов."
+en = "How pages are arranged into sections for people. A sitemap is a file for robots."
+
+[[confused]]
+name = "robots.txt and noindex"
+ru = "Там просят не заходить или не показывать. Здесь просят найти."
+en = "Those ask robots to stay out or not to show. This one asks them to find."
+
+[demo]
+html = '''
+<div class="acts"><button type="button" class="btn ghost go" data-is="crawler"><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M14 6V2" stroke="#16203a" stroke-width="2.500"/><rect x="3" y="6" width="22" height="18" rx="6" fill="#ffd23f" stroke="#16203a" stroke-width="2.500"/><circle cx="10" cy="15" r="2.500" fill="#16203a"/><circle cx="18" cy="15" r="2.500" fill="#16203a"/></svg><span>[[Пустить|Send]]</span></button><p class="note" role="status">[[Найдёт ли он все 6?|Will it find all 6?]]</p></div>
+<div class="site">
+  <svg class="wires" aria-hidden="true"></svg>
+  <span class="leaf home">[[Маяк|Home]]</span>
+  <span class="leaf a">[[Билеты|Tickets]]</span><span class="leaf b">[[История|History]]</span><span class="leaf c">[[Дорога|Route]]</span>
+  <span class="leaf d">[[Группы|Groups]]</span>
+  <button type="button" class="file" aria-pressed="false" data-is="sitemap.xml">sitemap<br>.xml</button>
+  <span class="leaf lost" data-is="orphan page">[[Ночной тур|Night tour]]</span>
+  <span class="bot" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M14 6V2" stroke="#16203a" stroke-width="2.500"/><rect x="3" y="6" width="22" height="18" rx="6" fill="#ffd23f" stroke="#16203a" stroke-width="2.500"/><circle cx="10" cy="15" r="2.500" fill="#16203a"/><circle cx="18" cy="15" r="2.500" fill="#16203a"/></svg></span>
+</div>
+'''
+css = '''
+.site { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 14px; padding: 14px; border-radius: 12px; background: #fff; color: var(--ink); }
+.leaf, .file { position: relative; display: grid; place-content: center; min-height: 40px; padding: 2px 4px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.15; text-align: center; }
+.home { grid-column: 2; }
+.a { grid-column: 1; }
+.d { grid-column: 1; }
+.lost { grid-column: 3; border-style: dashed; }
+.leaf[data-found] { background: #bfe8c9; }
+.file { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.75rem; border: 2px dashed var(--border); border-radius: 0 10px 0 0; }
+.file[aria-pressed="true"] { border: 2px solid #1a3fae; background: #1a3fae; color: #fff; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wires path { fill: none; stroke: var(--border); stroke-width: 2.5; }
+.wires .new { stroke: #1a3fae; stroke-dasharray: 5 4; }
+.bot { position: absolute; left: 0; top: 0; width: 28px; height: 28px; }
+.bot svg { display: block; }
+.acts { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.go { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; }
+.note { flex: 1; min-height: 2.5em; margin: 0; font-size: 0.9375rem; line-height: 1.25; }
+'''
+js = '''
+const site = demo.querySelector(".site"), wires = demo.querySelector(".wires"), bot = demo.querySelector(".bot"), file = demo.querySelector(".file"), note = demo.querySelector(".note");
+const get = (name) => demo.querySelector("." + name), leaves = demo.querySelectorAll(".leaf");
+const LINKS = [["home", "a"], ["home", "b"], ["home", "c"], ["a", "d"]];
+let at = "home", on = false;
+const point = (item, y) => [item.offsetLeft + item.offsetWidth / 2, item.offsetTop + item.offsetHeight * y];
+const put = () => { const item = get(at); bot.style.translate = item.offsetLeft + item.offsetWidth - 16 + "px " + (item.offsetTop - 16) + "px"; };
+function draw() {
+  let art = "";
+  for (const [from, to] of LINKS) { const [x, y] = point(get(from), 1), [u, v] = point(get(to), 0), m = (y + v) / 2; art += '<path d="M' + x + " " + y + "V" + m + "H" + u + "V" + v + '"/>'; }
+  if (on) { const lost = get("lost"), y = lost.offsetTop + lost.offsetHeight / 2; art += '<path class="new" d="M' + (file.offsetLeft + file.offsetWidth) + " " + y + "H" + lost.offsetLeft + '"/>'; }
+  wires.innerHTML = art;
+  put();
+}
+file.addEventListener("click", () => { on = !on; file.ariaPressed = on; for (const leaf of leaves) delete leaf.dataset.found; at = "home"; draw(); if (on) kit.say(note, "Файл подключён", "The file is on"); else kit.say(note, "Файла нет", "No file"); });
+kit.run(demo.querySelector(".go"), async () => {
+  for (const leaf of leaves) delete leaf.dataset.found;
+  let count = 0;
+  for (const name of ["home", "a", "d", "b", "c", ...(on ? ["file", "lost"] : [])]) {
+    const from = bot.style.translate;
+    at = name; put();
+    if (!kit.calm.matches) bot.animate({ translate: [from, bot.style.translate] }, { duration: 300, easing: "ease-in-out" });
+    await kit.wait(360);
+    if (name !== "file") { get(name).dataset.found = ""; count++; }
+  }
+  if (count === 6) kit.say(note, "Нашёл 6 из 6", "Found 6 of 6");
+  else kit.say(note, "Нашёл 5 из 6: к туру нет ссылки", "Found 5 of 6: no link to the tour");
+});
+new ResizeObserver(draw).observe(site);
+draw();
+'''

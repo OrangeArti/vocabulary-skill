@@ -1,0 +1,172 @@
+term = "Sliding indicator"
+level = "base"
+kind = "heuristic"
+aliases = ["sliding pill", "active pill", "animated tab indicator"]
+sources = [
+  "https://motion.dev/docs/react-layout-animations",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
+  "https://interfaces.rauno.me/",
+]
+
+[what]
+ru = "Подложка под выбранным пунктом не гаснет и не вспыхивает, а плавно переезжает к новому. Видно, откуда и куда сместился выбор."
+en = "The highlight behind the selected item does not blink off and on. It glides to the new one, so you see where the choice moved."
+
+[search]
+ru = ["таблетка переезжает между вкладками", "плавное движение выбора в нижнем меню", "подсветка скользит к выбранному пункту", "анимация переключателя"]
+en = ["pill slides between tabs", "highlight glides to the selected item", "animated bottom menu selection"]
+
+[[parts]]
+name = "indicator"
+side = "below"
+ru = "Подложка. Она одна на всю панель и ездит под надписями."
+en = "The highlight. There is only one for the whole bar and it travels under the labels."
+pro = { ru = "По пути чуть вытягивается и сплющивается, на 3–5%, и к остановке уже ровная. Так движение выглядит живым.", en = "It stretches and flattens by 3–5% on the way and is square again by the time it stops. That makes the move feel alive." }
+
+[[parts]]
+name = "active item"
+side = "above"
+ru = "Выбранный пункт. Его место и ширину берёт indicator."
+en = "The selected item. The indicator copies its position and width."
+
+[[parts]]
+name = "track"
+side = "below"
+ru = "Панель, внутри которой ездит indicator."
+en = "The bar the indicator moves inside."
+
+[[options]]
+name = "transform"
+ru = "Сдвиг через `transform`, а не `left`: соседи не пересчитываются, движение не дёргается."
+en = "Move it with `transform`, not `left`: nothing else is recalculated and the motion stays smooth."
+
+[[options]]
+name = "layoutId"
+ru = "В React с библиотекой Motion: одинаковый `layoutId` у подложки, и библиотека сама анимирует переезд."
+en = "In React with Motion: give the highlight the same `layoutId` and the library animates the move."
+
+[[options]]
+name = "anchor positioning"
+ru = "На чистом CSS: подложка привязана к выбранному пункту через `position-anchor`. В старых браузерах не работает."
+en = "In pure CSS: tie the highlight to the selected item with `position-anchor`. Older browsers do not support it."
+
+[[options]]
+name = "underline"
+ru = "То же движение, но вместо таблетки линия под вкладкой."
+en = "The same motion with a line under the tab instead of a pill."
+
+[[knobs]]
+id = "duration"
+ru = "Длительность"
+en = "Duration"
+unit = "ms"
+value = 250
+min = 0
+max = 1000
+step = 50
+good = [200, 300]
+
+[[knobs]]
+id = "stretch"
+ru = "Вытягивание"
+en = "Stretch"
+unit = "%"
+value = 5
+min = 0
+max = 30
+
+[tip]
+ru = "Подложка одна на всех и едет 200–300 ms с ease-out. У выбранного пункта меняйте цвет, но не толщину шрифта: ширина прыгнет."
+en = "Use one highlight, moved in 200–300 ms with ease-out. Change the text color of the active item, not its weight, or the width will jump."
+
+[[practice]]
+ru = "Сделайте подложку отдельным элементом под надписями, а не фоном каждого пункта."
+en = "Make the highlight a separate element under the labels, not a background on every item."
+
+[[practice]]
+ru = "Измеряйте место и ширину выбранного пункта. На другом языке подписи другой длины, поэтому измеряйте заново при изменении размера."
+en = "Measure the position and width of the selected item. Labels differ in length between languages, so measure again on resize."
+
+[[practice]]
+ru = "При первом показе поставьте подложку на место без анимации, иначе она прилетит из угла."
+en = "On first render put the highlight in place without animation, or it will fly in from the corner."
+
+[[practice]]
+ru = "Двигайте её 200–300 ms с ease-out. Без отскока: подложка не должна вылетать за край панели."
+en = "Move it in 200–300 ms with ease-out. No bounce: the highlight should not fly past the edge of the bar."
+
+[[practice]]
+ru = "Содержимое меняйте сразу, не дожидаясь конца движения."
+en = "Switch the content at once, without waiting for the motion to end."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` переставляйте подложку мгновенно."
+en = "Under `prefers-reduced-motion` move the highlight instantly."
+
+[prompt]
+ru = "Сделай в нижней навигации sliding indicator: одна подложка-таблетка переезжает к выбранному пункту за {duration} ms с ease-out, через transform, и по пути вытягивается на {stretch}%. Ширину бери у пункта. Содержимое меняй сразу. При prefers-reduced-motion без движения."
+en = "Add a sliding indicator to the bottom navigation: one pill moves to the selected item in {duration} ms with ease-out, using transform, and stretches by {stretch}% on the way. Take the width from the item. Switch content at once. No motion under prefers-reduced-motion."
+
+[[confused]]
+name = "segmented control"
+ru = "Сам переключатель. Sliding indicator — это движение подложки внутри него, такое же бывает во вкладках и меню."
+en = "The control itself. A sliding indicator is the motion of its highlight; tabs and menus can have the same."
+
+[[confused]]
+name = "view transition"
+ru = "Плавно меняет целый экран, а не подсветку одного пункта."
+en = "Smoothly changes a whole screen, not the highlight of one item."
+
+[demo]
+html = '''
+<div class="phone">
+  <div class="body"><b class="now" role="status"></b><span class="line"></span><span class="line short"></span></div>
+  <div class="bar" role="group" aria-label="Sliding indicator" data-is="track">
+    <span class="pill" data-is="indicator"></span>
+    <button type="button" aria-pressed="false">[[Дом|Home]]</button>
+    <button type="button" aria-pressed="true" data-is="active item">[[Сообщения|Messages]]</button>
+    <button type="button" aria-pressed="false">[[Я|Me]]</button>
+  </div>
+</div>
+'''
+css = '''
+.phone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 320px; margin: 0 auto; padding: 12px; border-radius: 20px; background: #fff; color: var(--ink); }
+.body { display: grid; gap: 12px; }
+.short { width: 60%; }
+.bar { position: relative; display: flex; justify-content: space-between; padding: 4px; border-radius: 99px; background: var(--surface); }
+button { position: relative; min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 99px; background: none; font-weight: 600; transition: color 0.15s; }
+button[aria-pressed="true"] { color: #fff; }
+.pill { position: absolute; left: 0; top: 4px; height: 44px; border-radius: 99px; background: var(--movement); }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+'''
+js = '''
+const pill = demo.querySelector(".pill");
+const buttons = [...demo.querySelectorAll("button")];
+let set = { duration: 0, stretch: 0 };
+const place = () => {
+  const active = demo.querySelector("[aria-pressed=true]");
+  pill.style.width = active.offsetWidth + "px";
+  pill.style.translate = active.offsetLeft + "px 0";
+};
+const pick = (button) => {
+  const from = { translate: getComputedStyle(pill).translate, width: getComputedStyle(pill).width };
+  for (const other of buttons) {
+    other.setAttribute("aria-pressed", other === button);
+    delete other.dataset.is;
+  }
+  button.dataset.is = "active item";
+  demo.querySelector(".now").replaceChildren(...button.cloneNode(true).childNodes);
+  for (const running of pill.getAnimations()) running.cancel();
+  place();
+  if (kit.calm.matches || !set.duration) return;
+  const easing = "cubic-bezier(0.16, 1, 0.3, 1)";
+  pill.animate([from, { translate: pill.style.translate, width: pill.style.width }], { duration: set.duration, easing });
+  const part = set.stretch / 100;
+  pill.animate({ scale: ["1 1", (1 + part) + " " + (1 - part), "1 1"] }, { duration: set.duration * 0.7, easing: "ease-out" });
+};
+for (const button of buttons) button.addEventListener("click", () => pick(button));
+demo.querySelector(".now").replaceChildren(...buttons[1].cloneNode(true).childNodes);
+new ResizeObserver(place).observe(demo.querySelector(".bar"));
+for (const button of buttons) new ResizeObserver(place).observe(button);
+return (knobs) => { set = knobs; };
+'''

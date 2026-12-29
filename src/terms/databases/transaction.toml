@@ -45,6 +45,10 @@ name = "savepoint"
 ru = "Отметка внутри transaction. Можно вернуться к ней, а не к самому началу."
 en = "A mark inside a transaction. You can go back to it instead of the very start."
 
+[tip]
+ru = "На уровнях `Repeatable Read` и `Serializable` база может отменить transaction из-за соседней. Код должен повторить её целиком."
+en = "At `Repeatable Read` and `Serializable` the database may abort a transaction because of a concurrent one. Your code must retry all of it."
+
 [prompt]
 ru = "Списание и зачисление денег выполняй в одной transaction: при любой ошибке ROLLBACK. Письмо клиенту отправляй только после COMMIT. Добавь тест со сбоем между двумя шагами."
 en = "Run the debit and the credit in one transaction and ROLLBACK on any error. Send the customer email only after COMMIT. Add a test with a failure between the two steps."

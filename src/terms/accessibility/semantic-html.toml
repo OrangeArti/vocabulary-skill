@@ -5,6 +5,7 @@ aliases = ["semantic markup", "semantic tags"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
   "https://html.spec.whatwg.org/multipage/sections.html",
+  "https://www.w3.org/WAI/tutorials/page-structure/regions/",
 ]
 
 [what]
@@ -60,6 +61,10 @@ name = "<button>, <a>"
 ru = "Кнопка выполняет действие, ссылка ведёт на другую страницу или в другое место этой. До обеих доходит Tab, их нажимают с клавиатуры."
 en = "A button does something, a link goes to another page or another place on this one. Tab reaches both and the keyboard can press them."
 
+[tip]
+ru = "Если блоков `nav` несколько, дайте каждому имя через `aria-label`, например «Основное» и «В подвале»: так их различат на слух."
+en = "With several `nav` blocks, name each with `aria-label`, such as \"Main\" and \"Footer\", so they can be told apart by ear."
+
 [prompt]
 ru = "Перепиши разметку на семантический HTML: header, nav, main, footer, заголовки по порядку. Всё, что нажимается, сделай через button или a, а не через div с onclick. Внешний вид не меняй."
 en = "Rewrite the markup in semantic HTML: header, nav, main, footer, headings in order. Make everything clickable a button or an a, not a div with onclick. Keep the look the same."
@@ -113,6 +118,7 @@ css = '''
 .chip[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--point); }
 .voice { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 12px; font-weight: 700; line-height: 1.3; }
 .voice svg { flex: none; }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 const screen = demo.querySelector(".screen");

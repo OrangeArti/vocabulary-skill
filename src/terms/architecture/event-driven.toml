@@ -5,6 +5,7 @@ aliases = ["EDA", "event-driven"]
 sources = [
   "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
   "https://martinfowler.com/articles/201701-event-driven.html",
+  "https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md",
 ]
 
 [what]
@@ -54,6 +55,10 @@ en = "One event can arrive twice. The handler must cope with it and not charge t
 name = "eventual consistency"
 ru = "Склад узнает о заказе чуть позже оплаты. Экран не должен обещать, что всё уже готово."
 en = "The warehouse learns about the order a bit after the payment. The screen should not promise that all is done."
+
+[tip]
+ru = "Давайте каждому событию уникальный номер и не меняйте его при повторной отправке: по нему подписчик узнает дубль."
+en = "Give each event a unique ID and keep it on redelivery: that is how a subscriber spots a duplicate."
 
 [prompt]
 ru = "После оплаты публикуй событие `order.paid` в брокер. Письмо, склад и аналитика подписываются на него независимо друг от друга. Если подписчик недоступен, событие должно его дождаться. Повторное событие обрабатывай один раз."

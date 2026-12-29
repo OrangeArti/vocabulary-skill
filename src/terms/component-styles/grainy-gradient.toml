@@ -1,0 +1,163 @@
+term = "Grainy gradient"
+level = "base"
+kind = "trend"
+aliases = ["noise gradient", "grain texture gradient", "gradient with film grain"]
+sources = [
+  "https://css-tricks.com/grainy-gradients/",
+  "https://blog.master.dev/grainy-gradients/",
+]
+
+[what]
+ru = "Плавный переход цвета, в который подмешано мелкое зерно, как у плёнки или краски из баллончика. Уходит пластиковая гладкость."
+en = "A smooth color blend mixed with fine grain, like film or spray paint. The plastic smoothness goes away."
+
+[search]
+ru = ["градиент с шумом", "зернистый фон", "градиент как напыление", "эффект плёнки на фоне", "шумный градиент"]
+en = ["gradient with noise", "sprayed color background", "film grain background", "noisy gradient"]
+
+[[parts]]
+name = "grain"
+side = "above"
+ru = "Мелкие крупинки. Сильнее всего видны там, где один цвет переходит в другой."
+en = "Fine specks. They show most where one color turns into another."
+pro = { ru = "Зерно должно путать цвета перехода, а не лежать серой пылью сверху.", en = "Grain should mix the colors of the blend, not lie on top as gray dust." }
+
+[[parts]]
+name = "blend"
+side = "above"
+ru = "Сам переход: два-три цвета, большие мягкие пятна."
+en = "The blend itself: two or three colors in large soft areas."
+
+[[options]]
+name = "feTurbulence"
+ru = "Шум рисует SVG-фильтр. Для начала `baseFrequency` 0.65 и `numOctaves` 3."
+en = "An SVG filter draws the noise. Start with `baseFrequency` 0.65 and `numOctaves` 3."
+
+[[options]]
+name = "contrast"
+ru = "Шум усиливают фильтром. В известном примере это `contrast(170%) brightness(1000%)`."
+en = "A filter makes the noise stronger. A well-known sample uses `contrast(170%) brightness(1000%)`."
+
+[[options]]
+name = "image tile"
+ru = "Маленькая повторяющаяся картинка шума. Проще и легче для браузера, если фон двигается."
+en = "A small repeating noise image. Simpler, and lighter for the browser if the background moves."
+
+[[options]]
+name = "best for"
+ru = "Обложки, афиши, музыка, первый экран с крупной надписью."
+en = "Covers, posters, music, a first screen with large type."
+
+[[knobs]]
+id = "grain"
+ru = "Сила зерна"
+en = "Grain strength"
+unit = "%"
+value = 45
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "size"
+ru = "Размер крупинки"
+en = "Speck size"
+unit = "px"
+value = 1
+min = 1
+max = 4
+
+[tip]
+ru = "Возьмите 2–3 цвета из темы и крупинку 1 px. Мелкий текст ставьте на ровную часть, а не на переход с зерном."
+en = "Take 2–3 colors from the subject and 1 px specks. Put small text on the even area, not on the grainy transition."
+
+[[practice]]
+ru = "Начните с гладкого градиента и проверьте, что он хорош уже без зерна."
+en = "Start with a smooth gradient and make sure it works before any grain."
+
+[[practice]]
+ru = "Сделайте одно ясное пятно света: круг, край, горизонт. Размытые кляксы без формы выглядят случайно."
+en = "Make one clear area of light: a circle, an edge, a horizon. Shapeless blurs look accidental."
+
+[[practice]]
+ru = "Добавляйте зерно, пока оно не станет видно с обычного расстояния, и остановитесь."
+en = "Add grain until you can see it at a normal distance, then stop."
+
+[[practice]]
+ru = "Не анимируйте сам SVG-фильтр: шум пересчитывается в каждом кадре. Двигайте готовый слой."
+en = "Do not animate the SVG filter itself: noise is recalculated on every frame. Move a finished layer."
+
+[prompt]
+ru = "Сделай фон первого экрана: градиент из трёх цветов нашей палитры с зерном. Шум через SVG feTurbulence, baseFrequency 0.65, numOctaves 3, сила зерна {grain}%, крупинка около {size} px, сильнее на переходах. Слой с шумом pointer-events: none и aria-hidden. Текст держи на ровной тёмной части, контраст от 4.5:1. Фильтр не анимируй."
+en = "Make the first-screen background a gradient of three colors from our palette with grain. Noise from SVG feTurbulence, baseFrequency 0.65, numOctaves 3, grain strength {grain}%, specks of about {size} px, stronger in the transitions. The noise layer gets pointer-events: none and aria-hidden. Keep text on the even dark part with contrast from 4.5:1. Do not animate the filter."
+
+[image]
+ru = "Абстрактный плакат: большое светящееся солнце над тёмным морем, три краски — мандариновая, розоватая и тёмно-бирюзовая. Мягкие переходы как из аэрографа, заметное мелкое зерно, гуще на границах цвета, матовая бумага, внизу спокойное тёмное место для надписи."
+en = "An abstract poster: a large glowing sun above a dark sea, three inks: tangerine, soft pink and deep teal. Soft airbrushed transitions with visible fine grain, denser where colors meet, matte paper, a calm dark area at the bottom for lettering."
+
+[[confused]]
+name = "texture noise"
+ru = "Зерно поверх чего угодно, даже одного цвета. Здесь оно часть перехода."
+en = "Grain on top of anything, even a single color. Here it is part of the blend."
+
+[[confused]]
+name = "aurora gradient"
+ru = "Такие же мягкие цветные пятна, но совершенно гладкие."
+en = "The same soft color areas, but perfectly smooth."
+
+[[confused]]
+name = "risograph"
+ru = "Печать отдельными красками: зерно от станка, цвета со сдвигом и нахлёстом."
+en = "Printing with separate inks: the grain comes from the press, and colors shift and overlap."
+
+[demo]
+html = '''
+<div class="cover">
+  <canvas aria-hidden="true"></canvas>
+  <i class="spot" data-is="grain"></i><i class="low" data-is="blend"></i>
+  <p class="band">[[Тихий берег|Quiet Shore]]</p>
+  <p class="info">[[Концерт в маяке, 21:00|Lighthouse concert, 21:00]]</p>
+</div>
+<div class="acts">
+  <button type="button" value="0" aria-pressed="true">[[Закат|Sunset]]</button>
+  <button type="button" value="1" aria-pressed="false">[[Туман|Fog]]</button>
+  <button type="button" value="2" aria-pressed="false">[[Лето|Summer]]</button>
+</div>
+'''
+css = '''
+.cover { position: relative; display: grid; align-content: end; height: 210px; padding: 14px 16px; overflow: hidden; background: #062f38; color: #fff; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.spot { position: absolute; left: 44%; top: 30px; width: 60px; height: 60px; translate: -50%; border-radius: 50%; }
+.low { position: absolute; right: 3%; top: 106px; width: 48px; height: 26px; }
+.band { position: relative; font-size: clamp(1.75rem, 11cqi, 3rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.info { position: relative; margin-top: 6px; font-size: 0.875rem; font-weight: 600; }
+.acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.acts button { min-height: 40px; padding: 0 2px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+.acts [aria-pressed="true"] { background: #fff; color: var(--ink); }
+container-type: inline-size;
+'''
+js = '''
+// От тёмного к светлому; первый цвет — спокойное место под надпись
+const INKS = [["#062f38", "#0e6a70", "#f2603c", "#ffb35c", "#ffe9c2"], ["#1f2a2e", "#5b6f70", "#a9b7a8", "#dfe0cd", "#fbf7e6"], ["#0d3b2a", "#157a4c", "#f0b429", "#ffd95e", "#fff3b8"]]
+  .map((inks) => inks.map((hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16))));
+const cover = demo.querySelector(".cover"), canvas = demo.querySelector("canvas"), context = canvas.getContext("2d"), buttons = [...demo.querySelectorAll(".acts button")];
+let inks = INKS[0], set = { grain: 45, size: 1 };
+function draw() {
+  const width = canvas.width = Math.ceil(cover.clientWidth / set.size), height = canvas.height = Math.ceil(cover.clientHeight / set.size);
+  if (!width || !height) return;
+  const image = context.createImageData(width, height), sun = height * 0.36, spread = set.grain / 100 * 0.5;
+  for (let y = 0, at = 0; y < height; y++) for (let x = 0; x < width; x++, at += 4) {
+    const away = Math.hypot(x - width / 2, y - height * 0.44) / sun, deep = y / height;
+    let tone = away < 1 ? 1 - deep * 0.95 + (1 - away) * 0.1 : 0.62 - deep * 0.45 + Math.max(0, 1.6 - away) * 0.12;
+    tone *= Math.min(1, Math.max(0, (0.78 - deep) / 0.2));
+    tone += (Math.random() - 0.5) * spread * Math.min(1, tone * 4);
+    const place = Math.min(0.999, Math.max(0, tone)) * (inks.length - 1), low = Math.floor(place), part = place - low;
+    for (let c = 0; c < 3; c++) image.data[at + c] = inks[low][c] + (inks[low + 1][c] - inks[low][c]) * part;
+    image.data[at + 3] = 255;
+  }
+  context.putImageData(image, 0, 0);
+}
+for (const button of buttons) button.addEventListener("click", () => { inks = INKS[button.value]; for (const other of buttons) other.ariaPressed = other === button; draw(); });
+new ResizeObserver(draw).observe(cover);
+return (knobs) => { set = knobs; draw(); };
+'''

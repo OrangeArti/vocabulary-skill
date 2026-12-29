@@ -33,6 +33,7 @@ name = "tab bar"
 side = "below"
 ru = "Панель разделов. Парит над содержимым, и оно просвечивает снизу."
 en = "The bar with sections. It floats over the content, which shows through."
+pro = { ru = "Liquid Glass оставляйте панелям и кнопкам: в слое самого содержимого Apple просит его не использовать.", en = "Keep Liquid Glass for bars and controls: Apple asks you not to use it in the content layer." }
 
 [[options]]
 name = "pt"
@@ -63,6 +64,10 @@ en = "The translucent material of bars and buttons. It is not used for the conte
 name = "safe area"
 ru = "Часть экрана, которую не закрывают вырез, панели и скругления."
 en = "The part of the screen not covered by the cutout, bars or rounded corners."
+
+[tip]
+ru = "Своей кнопке обязательно сделайте состояние нажатия: без него кажется, что приложение не услышало."
+en = "Always give a custom button a press state: without one the app seems not to have heard you."
 
 [prompt]
 ru = "Сделай экран настроек по Apple HIG: large title, сгруппированный список со строками от 44 pt, toggle без кнопки «Сохранить», tab bar внизу. Используй системный шрифт и Dynamic Type, учитывай safe area. Бери стандартные компоненты SwiftUI."

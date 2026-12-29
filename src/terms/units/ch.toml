@@ -5,6 +5,7 @@ aliases = ["character unit"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length",
   "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
+  "https://baymard.com/blog/line-length-readability",
 ]
 
 [what]
@@ -55,6 +56,10 @@ unit = "ch"
 value = 20
 min = 10
 max = 24
+
+[tip]
+ru = "Для основного текста берите 50–75 знаков в строке: слишком длинную и слишком короткую строку читать труднее."
+en = "For body text aim at 50–75 characters per line: lines much longer or shorter are harder to read."
 
 [prompt]
 ru = "Ограничь ширину этого текста: max-width {width}ch. Для длинных статей поставь около 60ch."

@@ -2,7 +2,11 @@ term = "Text align"
 level = "base"
 kind = "standard"
 aliases = ["text-align", "text alignment"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align",
+  "https://practicaltypography.com/justified-text.html",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hyphens",
+]
 
 [what]
 ru = "К какому краю прижаты строки текста: к левому, правому, по центру или к обоим сразу."
@@ -48,6 +52,10 @@ ru = "Выравнивание"
 en = "Alignment"
 choices = ["start","center","end","justify"]
 
+[tip]
+ru = "Если всё же нужен `justify`, включите переносы `hyphens: auto` и задайте `lang`, иначе между словами будут дыры."
+en = "If you do need `justify`, turn on `hyphens: auto` and set `lang`, or wide gaps appear between words."
+
 [prompt]
 ru = "Поставь тексту text-align: {align}. Числа в таблицах прижми к end и добавь font-variant-numeric: tabular-nums, чтобы разряды стояли друг под другом."
 en = "Set the text to text-align: {align}. Align numbers in tables to end and add font-variant-numeric: tabular-nums so the digits line up."
@@ -61,6 +69,11 @@ en = "Moves boxes inside flex or grid. It does not touch lines of text."
 name = "margin auto"
 ru = "Ставит по центру сам блок, а текст в нём остаётся как был."
 en = "Centers the box itself while the text inside stays as it was."
+
+[[confused]]
+name = "optical alignment"
+ru = "Сдвиг на пару px, чтобы ровно выглядело. Text-align ставит строки по краю точно."
+en = "A shift of a couple of px so it looks even. Text-align sets lines to the edge exactly."
 
 [demo]
 html = '''

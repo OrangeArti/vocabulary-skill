@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Glossary/Repaint",
   "https://web.dev/articles/rendering-performance",
   "https://developer.chrome.com/docs/devtools/rendering/performance",
+  "https://tobiasahlin.com/blog/how-to-animate-box-shadow/",
 ]
 
 [what]
@@ -45,6 +46,10 @@ en = "On a layer of their own they need no paint. This is why they are used for 
 name = "Paint flashing"
 ru = "Настройка на вкладке Rendering в Chrome DevTools: перерисованные места вспыхивают зелёным."
 en = "A setting in the Rendering tab of Chrome DevTools: repainted areas flash green."
+
+[tip]
+ru = "Чтобы тень плавно росла при наведении, не анимируйте `box-shadow`: нарисуйте вторую тень на `::after` и меняйте только её `opacity`."
+en = "To grow a shadow on hover, don’t animate `box-shadow`: put the second shadow on `::after` and change only its `opacity`."
 
 [prompt]
 ru = "При прокрутке страница подтормаживает. Включи Paint flashing в Chrome DevTools, найди, что перерисовывается на каждом кадре, и убери лишний repaint: тяжёлые тени, размытие, анимацию цвета."

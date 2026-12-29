@@ -1,0 +1,186 @@
+term = "Video player"
+level = "base"
+kind = "standard"
+aliases = ["captions", "subtitles", "poster", "autoplay"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+  "https://www.w3.org/WAI/media/av/captions/",
+]
+
+[what]
+ru = "Видео с кнопками, обложкой и субтитрами. Фоновое видео — другое дело: оно немое и служит украшением."
+en = "Video with controls, a cover picture and captions. Background video is another matter: it is silent and only decorates."
+
+[search]
+ru = ["видеоплеер", "видео не запускается само", "субтитры к видео", "обложка видео", "видео на фоне сайта"]
+en = ["video does not start by itself", "subtitles for a video", "video cover picture", "background video"]
+
+[[parts]]
+name = "poster"
+side = "above"
+ru = "Кадр-обложка, пока видео не запустили."
+en = "The cover frame shown until the video starts."
+pro = { ru = "Выберите кадр сами. Первый кадр часто чёрный или смазанный.", en = "Pick the frame yourself. The first one is often black or blurred." }
+
+[[parts]]
+name = "captions"
+ru = "Субтитры: речь и важные звуки текстом."
+en = "Speech and important sounds as text."
+pro = { ru = "Автоматические субтитры вычитывает человек: ошибки в именах и терминах меняют смысл.", en = "A person must correct automatic captions: slips in names and terms change the meaning." }
+
+[[parts]]
+name = "timeline"
+side = "below"
+ru = "Дорожка: сколько прошло, сколько осталось. По ней перематывают."
+en = "The track: how much has played and how much is left. Drag it to seek."
+
+[[options]]
+name = "autoplay"
+ru = "Запуск без нажатия. Обычно браузер разрешает его, только если звук выключен."
+en = "Starts without a press. A browser generally allows it only when the sound is off."
+
+[[options]]
+name = "muted, loop, playsinline"
+ru = "Набор для фонового видео: без звука, по кругу, не разворачиваясь на весь экран телефона."
+en = "The set for background video: silent, looping, not opening full screen on a phone."
+
+[[options]]
+name = "track"
+ru = "Файл субтитров в формате WebVTT рядом с видео."
+en = "A captions file in the WebVTT format next to the video."
+
+[[options]]
+name = "preload"
+ru = "Сколько качать заранее: `none`, `metadata` или `auto`."
+en = "How much to download in advance: `none`, `metadata` or `auto`."
+
+[[knobs]]
+id = "captions"
+ru = "Размер субтитров"
+en = "Caption size"
+unit = "px"
+value = 15
+min = 12
+max = 20
+
+[tip]
+ru = "Видео само играет дольше 5 секунд рядом с текстом? Дайте кнопку паузы. И всегда запускайте его без звука."
+en = "Does a video start by itself and run over 5 seconds beside other content? Add a pause button, and always start it muted."
+
+[[practice]]
+ru = "Решите, что это: рассказ, который смотрят, или фон."
+en = "Decide what it is: a story to watch or a background."
+
+[[practice]]
+ru = "Для рассказа поставьте обложку, кнопки и субтитры. Сам он не запускается."
+en = "For a story add a cover, controls and captions. It does not start by itself."
+
+[[practice]]
+ru = "Для фона уберите звук, сделайте короткий круг и видимую кнопку паузы."
+en = "For a background remove the sound, make a short loop and show a pause button."
+
+[[practice]]
+ru = "Вычитайте субтитры и посмотрите видео без звука: всё ли понятно?"
+en = "Proofread the captions and watch the video muted: does it still make sense?"
+
+[[practice]]
+ru = "При `prefers-reduced-motion` оставьте вместо фона обложку."
+en = "Under `prefers-reduced-motion` keep the cover instead of the moving background."
+
+[prompt]
+ru = "Добавь видео через тег video: обложка poster, видимые кнопки, субтитры WebVTT размером {captions} px на тёмной подложке, preload=\"metadata\". Без autoplay. Все кнопки работают с клавиатуры и подписаны. Если видео не загрузилось, покажи обложку и ссылку на файл."
+en = "Add a video with the video tag: a poster, visible controls, WebVTT captions at {captions} px on a dark backing, preload=\"metadata\". No autoplay. All controls work from the keyboard and have labels. If the video fails to load, show the poster and a link to the file."
+
+[[confused]]
+name = "carousel"
+ru = "Листает отдельные кадры или карточки. У видео есть время, звук и субтитры."
+en = "Pages through separate pictures or cards. A video has time, sound and captions."
+
+[[confused]]
+name = "GIF"
+ru = "Картинка-анимация без звука, паузы и субтитров. Короткое немое видео обычно легче."
+en = "An animated picture with no sound, pause or captions. A short silent video is usually lighter."
+
+[demo]
+html = '''
+<div class="player">
+  <div class="film" data-is="poster"><canvas width="640" height="360" role="img" aria-label="A clay pot growing on a potter's wheel"></canvas><p class="subs"><span data-is="captions"></span></p></div>
+  <div class="bar">
+    <button type="button" class="play"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span class="hidden">[[Играть|Play]]</span></button>
+    <input type="range" min="0" max="12" step="0.1" value="0" aria-label="Timeline" data-is="timeline">
+    <button type="button" class="sound" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z"/><path class="off" d="M13 7l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2"/><path class="wave" d="M13.500 6.500q3 3.500 0 7m2.500-9.500q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hidden">[[Без звука|Mute]]</span></button>
+    <button type="button" class="cc" aria-pressed="true">CC</button>
+  </div>
+</div>
+<div class="under"><button type="button" class="btn ghost auto">[[Автозапуск|Autoplay]]</button><p class="note" role="status">[[Звук включён|Sound is on]]</p></div>
+'''
+css = '''
+.player { overflow: hidden; border-radius: 10px; background: #14100e; color: #fff; }
+.film { position: relative; }
+canvas { display: block; width: 100%; }
+.subs { position: absolute; left: 8px; right: 8px; bottom: 8px; min-height: 1.5em; margin: 0; font-size: calc(var(--captions, 15) * 1px); line-height: 1.35; text-align: center; }
+.subs span { padding: 2px 6px; border-radius: 3px; background: #14100e; color: #fff; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.subs[data-off] { opacity: 0; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 4px 6px; }
+.bar button { display: grid; flex: none; place-items: center; min-width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: none; color: #fff; font-size: 0.8125rem; font-weight: 700; }
+.bar svg { fill: currentColor; }
+.bar .cc { border: 2px solid #fff; height: 28px; }
+.cc[aria-pressed="true"] { background: #fff; color: #14100e; }
+.bar input { flex: 1; min-width: 0; accent-color: #ff8a4c; }
+.off { display: none; }
+[aria-pressed="true"] .off { display: inline; }
+[aria-pressed="true"] .wave { display: none; }
+.under { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; }
+.note { margin: 0; font-size: 0.875rem; line-height: 1.25; }
+'''
+js = '''
+const LENGTH = 12, LINES = [[0, "Кладём глину в центр", "Clay goes in the middle"], [3, "[круг гудит] Давим пальцами", "[wheel hums] Press thumbs in"], [6, "Тянем стенку вверх", "Pull the wall up slowly"], [9, "Готово, сушим две недели", "Done, two weeks to dry"]];
+const canvas = demo.querySelector("canvas"), pen = canvas.getContext("2d"), play = demo.querySelector(".play"), sound = demo.querySelector(".sound"), line = demo.querySelector(".bar input"), subs = demo.querySelector(".subs"), cc = demo.querySelector(".cc"), note = demo.querySelector(".note");
+let time = 0, playing = false, muted = false, last = 0, shown = -1;
+function draw() {
+  const grow = Math.min(1, time / 10), middle = 320, floor = 236, high = 46 + grow * 128, belly = 78 - grow * 14 + Math.sin(grow * 3.1) * 16, neck = 74 - grow * 34;
+  pen.fillStyle = "#3a2a24"; pen.fillRect(0, 0, 640, 360);
+  const glow = pen.createRadialGradient(150, 40, 10, 150, 40, 420); glow.addColorStop(0, "#f0b475"); glow.addColorStop(1, "#3a2a2400"); pen.fillStyle = glow; pen.fillRect(0, 0, 640, 360);
+  pen.fillStyle = "#241915"; pen.fillRect(440, 60, 200, 8);
+  pen.fillStyle = "#c9b291"; pen.fillRect(466, 22, 30, 38); pen.fillStyle = "#7d9a8c"; pen.beginPath(); pen.ellipse(542, 40, 22, 20, 0, 0, 7); pen.fill(); pen.fillStyle = "#b4522d"; pen.fillRect(588, 32, 34, 28);
+  pen.fillStyle = "#1c1411"; pen.beginPath(); pen.ellipse(middle, 256, 170, 30, 0, 0, 7); pen.fill();
+  pen.fillStyle = "#8d8078"; pen.beginPath(); pen.ellipse(middle, 246, 160, 26, 0, 0, 7); pen.fill();
+  pen.strokeStyle = "#6c605a"; pen.lineWidth = 3;
+  for (const ring of [0.55, 0.78]) { pen.beginPath(); pen.ellipse(middle, 246, 160 * ring, 26 * ring, 0, time * 5, time * 5 + 4.6); pen.stroke(); }
+  const side = pen.createLinearGradient(middle - 90, 0, middle + 90, 0); side.addColorStop(0, "#e39a6a"); side.addColorStop(0.45, "#b8653c"); side.addColorStop(1, "#6d3520");
+  pen.fillStyle = side; pen.beginPath(); pen.moveTo(middle - 58, floor); pen.bezierCurveTo(middle - belly - 24, floor - high * 0.4, middle - neck, floor - high * 0.7, middle - neck, floor - high); pen.lineTo(middle + neck, floor - high); pen.bezierCurveTo(middle + neck, floor - high * 0.7, middle + belly + 24, floor - high * 0.4, middle + 58, floor); pen.ellipse(middle, floor, 58, 12, 0, 0, Math.PI); pen.fill();
+  pen.fillStyle = grow > 0.2 ? "#4a2316" : "#d08a5c"; pen.beginPath(); pen.ellipse(middle, floor - high, neck, 11, 0, 0, 7); pen.fill(); pen.strokeStyle = "#eaa677"; pen.lineWidth = 5; pen.stroke();
+  pen.fillStyle = "#e8b48f";
+  const hold = floor - high * (0.45 + grow * 0.2);
+  for (const way of [-1, 1]) { pen.beginPath(); pen.moveTo(middle + way * 330, 370); pen.quadraticCurveTo(middle + way * 200, hold + 60, middle + way * 74, hold - 16); pen.quadraticCurveTo(middle + way * 58, hold + 4, middle + way * 76, hold + 24); pen.quadraticCurveTo(middle + way * 170, hold + 120, middle + way * 230, 380); pen.fill(); }
+  line.value = time;
+  const index = LINES.findLastIndex(([start]) => time >= start);
+  if (index !== shown) { shown = index; kit.say(subs.firstChild, LINES[index][1], LINES[index][2]); }
+}
+function set(on) {
+  playing = on;
+  play.querySelector("path").setAttribute("d", on ? "M4 3h4v14H4zm8 0h4v14h-4z" : "M5 3l12 7-12 7z");
+  kit.say(play.querySelector("span"), ...(on ? ["Пауза", "Pause"] : ["Играть", "Play"]));
+  if (on) { if (time >= LENGTH) time = 0; last = performance.now(); requestAnimationFrame(tick); }
+}
+function tick(now) {
+  if (!playing) return;
+  if (!demo.isConnected) return set(false);
+  const step = Math.max(0, now - last) / 1000;
+  if (!kit.calm.matches || step >= 1) { last = now; time = Math.min(LENGTH, time + step); draw(); }
+  if (time >= LENGTH) return set(false);
+  requestAnimationFrame(tick);
+}
+play.addEventListener("click", () => set(!playing));
+line.addEventListener("input", () => { time = +line.value; draw(); });
+cc.addEventListener("click", () => { const on = cc.ariaPressed !== "true"; cc.ariaPressed = on; subs.toggleAttribute("data-off", !on); });
+sound.addEventListener("click", () => { muted = !muted; sound.ariaPressed = muted; kit.say(note, ...(muted ? ["Звук выключен", "Sound is off"] : ["Звук включён", "Sound is on"])); });
+demo.querySelector(".auto").addEventListener("click", () => {
+  time = 0; draw();
+  if (muted) { set(true); kit.say(note, "Без звука браузер пустил", "Muted, so the browser let it play"); }
+  else { set(false); kit.say(note, "Браузер не пустил: звук включён", "Blocked by the browser: sound is on"); }
+});
+draw();
+return (knobs) => subs.style.setProperty("--captions", knobs.captions);
+'''

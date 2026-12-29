@@ -5,9 +5,11 @@
   --surface: #eef1f6;
   --point: #ffd23f;
   --visual: #1d3fbb;
+  --movement: #84450a;
   --logic: #6a2a78;
   --backend: #0a5a46;
   --design: #a8271c;
+  --ai: #0b5468;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +26,7 @@ ul { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-underline-offset: 3px; }
-code { padding: 0 2px; border-radius: 4px; background: var(--surface); font: inherit; font-weight: 600; }
+code { padding: 0 2px; border-radius: 4px; background: var(--surface); font: inherit; font-weight: 600; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--visual); outline-offset: 2px; }
 [hidden] { display: none !important; }
 
@@ -111,7 +113,7 @@ h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
 .aliases, .facts { color: var(--muted); }
 .intro .what { margin-top: 8px; }
 
-.cards:not(.single) .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.cards:not(.single) .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .cards:not(.single) :is(.aliases, .facts, .rest, .knobs p, .knobs label:nth-of-type(n + 3)) { display: none; }
 .cards:not(.single) .card:has(.tag.open) { z-index: 2; }
 .cards:not(.single) .plate { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
@@ -131,6 +133,7 @@ h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
 
 .plate { position: relative; min-width: 0; padding: 24px; border-radius: 12px 12px 0 0; background: var(--plate); color: var(--on-plate); }
 .single .plate { padding: 40px 24px; }
+.single .card { scroll-margin-top: 240px; }
 .plate:not(:has(+ .knobs)) { border-radius: 12px; }
 .stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
 .demo { position: relative; isolation: isolate; }
@@ -189,17 +192,43 @@ h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
 .tag.above .tip::before { top: auto; bottom: -10px; }
 .tag.open .tip { display: block; }
 
-.knobs { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 24px; border-radius: 0 0 12px 12px; background: var(--surface); }
+.knobs { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px 24px; border-radius: 0 0 12px 12px; background: var(--surface); }
 .knobs p { width: 100%; font-weight: 700; }
-.knobs label { flex: 1 1 120px; max-width: 240px; }
+.knobs label { flex: 1 1 120px; min-width: 0; max-width: 240px; }
 .knobs input, .knobs select { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--accent); }
 .knobs select { border: 1px solid var(--border); border-radius: 6px; background: #fff; }
 .knobs b { font-variant-numeric: tabular-nums; }
+.knobs .good { position: relative; display: block; padding-top: 6px; color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
+/* Полоска привычных значений. 16px — ширина ручки: её центр не доходит до краёв на половину */
+.knobs .good span { white-space: nowrap; }
+input + .good::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(6px + var(--from) * (100% - 16px));
+  width: calc(4px + (var(--to) - var(--from)) * (100% - 16px));
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Совет профи: под карточкой, в подсказке к части и в списке частей */
+
+.pro b { color: var(--accent); }
+.card > .pro { margin-top: 12px; padding-left: 12px; border-left: 4px solid var(--accent); }
+.cards:not(.single) .card > .pro { grid-row: 4; align-self: start; }
+.single .card > .pro { max-width: 60ch; margin-top: 24px; font-size: 1.25rem; line-height: 1.5; }
+.tip .pro { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.parts .pro { margin-top: 4px; }
 
 /* Подробности: видны только в открытой карточке */
 
 .rest h3 { margin-bottom: 16px; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 .columns { display: grid; gap: 40px; margin: 40px 0; }
+.practice { margin-top: 40px; }
+.practice ol { display: grid; gap: 12px; max-width: 70ch; margin: 0; padding-left: 24px; }
+.practice li { padding-left: 8px; }
+.practice li::marker { color: var(--accent); font-weight: 700; }
 .list { display: grid; gap: 16px; }
 .list dt, .parts button { font-weight: 700; }
 .parts button {
@@ -259,8 +288,8 @@ h1 a { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
   pointer-events: none;
 }
 .demo .packet.bad { background: #ffb4a8; }
-.demo :focus-visible { outline-color: var(--point); }
-.demo .panel :focus-visible { outline-color: var(--visual); }
+/* Yellow on an ink base: one of the two shows on any background a demo draws. */
+.demo :focus-visible { outline-color: var(--point); box-shadow: 0 0 0 7px var(--ink); }
 
 @media (min-width: 720px) {
   .top { grid-template-columns: auto minmax(0, 1fr) auto auto; padding: 8px 16px; }

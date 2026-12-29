@@ -5,6 +5,7 @@ sources = [
   "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/",
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling",
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For",
 ]
 
 [what]
@@ -59,6 +60,10 @@ en = "The go-between works, but the program behind it gave no answer or a broken
 name = "504 Gateway Timeout"
 ru = "Программа за посредником не успела ответить вовремя."
 en = "The program behind the go-between did not answer in time."
+
+[tip]
+ru = "Не верьте `X-Forwarded-For` целиком: клиент может вписать туда что угодно. Берите только то, что добавил ваш собственный proxy."
+en = "Don’t trust all of `X-Forwarded-For`: a client can put anything there. Use only what your own proxy added."
 
 [prompt]
 ru = "Поставь nginx как reverse proxy для shop.example: путь `/api` передавай на порт 4000, всё остальное на 3000. HTTPS принимай на proxy, порты приложений наружу не открывай. Передавай заголовки Host, X-Forwarded-For и X-Forwarded-Proto."

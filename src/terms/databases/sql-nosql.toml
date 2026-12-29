@@ -33,7 +33,7 @@ en = "A new property is added to the whole table. Rows without it get `NULL`."
 [[parts]]
 name = "document"
 ru = "NoSQL: запись целиком, похожа на JSON. Поля могут отличаться от соседних."
-en = "NoSQL: a whole record that looks like JSON. Its fields may differ from its neighbours."
+en = "NoSQL: a whole record that looks like JSON. Its fields may differ from its neighbors."
 
 [[options]]
 name = "relational"
@@ -54,6 +54,10 @@ en = "Pairs of key and value, as in Redis. Often used for caches and sessions."
 name = "JSON column"
 ru = "Середина: столбец с JSON внутри обычной таблицы. В PostgreSQL обычно берут тип `jsonb`."
 en = "The middle way: a JSON column inside a normal table. In PostgreSQL the usual type is `jsonb`."
+
+[tip]
+ru = "Если по полям внутри `jsonb` ищут, добавьте GIN index. То, что нужно почти в каждом запросе, лучше вынести в обычный столбец."
+en = "If you search inside `jsonb`, add a GIN index. Anything nearly every query needs is better as a normal column."
 
 [prompt]
 ru = "Возьми PostgreSQL: у нас клиенты, заказы и оплаты, они связаны между собой. Характеристики товаров, которые у всех разные, храни в столбце типа jsonb. Если видишь причину взять NoSQL, сначала объясни её."

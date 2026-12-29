@@ -2,7 +2,10 @@ term = "Tabular numbers"
 level = "advanced"
 kind = "standard"
 aliases = ["tabular figures", "tabular-nums", "tnum"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric",
+  "https://interfaces.rauno.me/",
+]
 
 [what]
 ru = "Цифры одинаковой ширины. Разряды в таблице встают ровно друг под другом, а счётчик не дрожит, когда числа меняются."
@@ -46,6 +49,10 @@ en = "A zero with a slash, so it is not mistaken for the letter O."
 name = "font support"
 ru = "Работает, если такие цифры есть в самом шрифте. У многих, например у Arial, цифры и так равной ширины."
 en = "Works only if the font has such digits. In many fonts, Arial for one, digits have equal width anyway."
+
+[tip]
+ru = "Числа, которые меняются на глазах, всегда делайте tabular: таймер, цену, счётчик. Соседний текст перестанет дёргаться."
+en = "Always use tabular figures for numbers that change live, such as timers, prices and counters. The text next to them stops jittering."
 
 [prompt]
 ru = "Во всех таблицах, ценах, таймерах и счётчиках включи font-variant-numeric: tabular-nums, числа выровняй по правому краю. Проверь, что в нашем шрифте есть tabular-цифры."

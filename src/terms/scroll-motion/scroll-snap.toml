@@ -1,0 +1,162 @@
+term = "Scroll snap"
+level = "base"
+kind = "standard"
+aliases = ["scroll snapping", "CSS scroll snap"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap/Basic_concepts",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-stop",
+  "https://web.dev/articles/css-scroll-snap",
+]
+
+[what]
+ru = "Прокрутка сама доезжает до ближайшей карточки и встаёт ровно по ней, а не замирает на половине."
+en = "Scrolling glides to the nearest card and stops exactly on it instead of halting halfway."
+
+[search]
+ru = ["прокрутка останавливается ровно на карточке", "карусель примагничивается", "листать по одной карточке", "прилипание при прокрутке к слайду"]
+en = ["scroll stops exactly on a card", "carousel snaps into place", "magnetic scrolling"]
+
+[[parts]]
+name = "scroll container"
+side = "above"
+ru = "Область с прокруткой. На ней включают `scroll-snap-type`."
+en = "The scrolling area. `scroll-snap-type` is set on it."
+
+[[parts]]
+name = "snap point"
+side = "above"
+ru = "Место, к которому встаёт карточка: край или середина области."
+en = "The place a card lines up with: the edge or the middle of the area."
+
+[[parts]]
+name = "next card"
+side = "above"
+ru = "Краешек следующей карточки."
+en = "The edge of the next card."
+pro = { ru = "Не прячьте его: видно, что ряд продолжается и его можно листать.", en = "Keep it visible: it shows that the row goes on and can be scrolled." }
+
+[[options]]
+name = "mandatory"
+ru = "Прокрутка всегда заканчивается на карточке. Подходит для галерей."
+en = "Scrolling always ends on a card. Good for galleries."
+
+[[options]]
+name = "proximity"
+ru = "Встаёт по карточке, только если до неё близко. Подходит для длинных страниц с разделами."
+en = "Snaps only when a card is close. Good for long pages with sections."
+
+[[options]]
+name = "scroll-snap-align"
+ru = "Чем вставать: `start` — началом, `center` — серединой, `end` — концом."
+en = "What to line up: `start`, `center` or `end` of the card."
+
+[[options]]
+name = "scroll-snap-stop"
+ru = "`always` не даёт проскочить несколько карточек одним сильным движением."
+en = "`always` stops one strong swipe from flying past several cards."
+
+[[options]]
+name = "scroll-padding"
+ru = "Отступ от края, чтобы карточка не прижималась к нему и не уходила под шапку."
+en = "An inset so the card does not touch the edge or slide under a header."
+
+[[knobs]]
+id = "align"
+ru = "Выравнивание"
+en = "Align"
+choices = ["center", "start"]
+
+[[knobs]]
+id = "type"
+ru = "Строгость"
+en = "Strictness"
+choices = ["mandatory", "proximity"]
+
+[tip]
+ru = "Для галереи берите `mandatory`, для страницы с разделами `proximity`. Карточка выше экрана с `mandatory` не долистается до конца."
+en = "Use `mandatory` for a gallery and `proximity` for page sections. With `mandatory`, a card taller than the screen cannot be read to the end."
+
+[[practice]]
+ru = "Включите `scroll-snap-type` на области прокрутки, а `scroll-snap-align` на каждой карточке."
+en = "Set `scroll-snap-type` on the scrolling area and `scroll-snap-align` on every card."
+
+[[practice]]
+ru = "Сделайте карточку чуть уже области, чтобы был виден край следующей."
+en = "Make the card a little narrower than the area so the edge of the next one shows."
+
+[[practice]]
+ru = "Добавьте `scroll-padding`, если карточка прижимается к краю или её закрывает шапка."
+en = "Add `scroll-padding` if the card touches the edge or a header covers it."
+
+[[practice]]
+ru = "Поставьте рядом кнопки «назад» и «вперёд»: мышью листать вбок неудобно."
+en = "Add back and forward buttons: scrolling sideways with a mouse is awkward."
+
+[prompt]
+ru = "Сделай галерею на CSS scroll snap: scroll-snap-type: x {type} на контейнере, scroll-snap-align: {align} на карточках, виден край следующей. Добавь scroll-padding и кнопки «назад» и «вперёд», чтобы листать с мыши и клавиатуры. Без библиотек."
+en = "Build a gallery with CSS scroll snap: scroll-snap-type: x {type} on the container, scroll-snap-align: {align} on the cards, with the edge of the next card visible. Add scroll-padding and back and forward buttons for mouse and keyboard. No libraries."
+
+[[confused]]
+name = "carousel"
+ru = "Готовый элемент с кнопками и точками. Scroll snap — только способ остановки внутри него."
+en = "A whole component with buttons and dots. Scroll snap is only how it stops."
+
+[[confused]]
+name = "smooth scroll"
+ru = "Плавно везёт к выбранному месту по нажатию. Scroll snap поправляет остановку, когда листает сам человек."
+en = "Glides to a chosen place on click. Scroll snap adjusts the stop when the person scrolls."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="window" data-is="scroll container">
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="scroll-snap-name">
+      <p class="hidden" id="scroll-snap-name">[[Галерея городов|City gallery]]</p>
+      <div class="item one"><b>[[Рим|Rome]]</b></div><div class="item two"><b>[[Осло|Oslo]]</b></div><div class="item three"><b>[[Токио|Tokyo]]</b></div>
+      <div class="item one"><b>[[Лима|Lima]]</b></div><div class="item two"><b>[[Каир|Cairo]]</b></div><div class="item three"><b>[[Прага|Prague]]</b></div>
+    </div>
+    <span class="peek" data-is="next card"></span>
+    <span class="mark" data-is="snap point"></span>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Толкнуть|Push]]</button>
+    <button type="button" class="btn ghost">[[Без snap|No snap]]</button>
+  </div>
+</div>
+'''
+css = '''
+.col { grid-template-columns: minmax(0, 1fr); }
+.window { position: relative; width: 100%; max-width: 360px; margin: 0 auto; padding-top: 10px; border-radius: 12px; background: #fff; color: var(--ink); }
+.scroller { position: relative; display: flex; gap: 12px; padding: 12px; scroll-padding: 12px; overflow: auto hidden; scrollbar-width: thin; }
+.item { flex: 0 0 72%; display: flex; align-items: end; height: 112px; padding: 12px; border-radius: 10px; color: #fff; font-size: 1.25rem; }
+.one { background: var(--movement); }
+.two { background: var(--backend); }
+.three { background: var(--logic); }
+.peek { position: absolute; right: 0; top: 22px; width: 8%; height: 112px; pointer-events: none; }
+.mark { position: absolute; top: 4px; left: var(--mark); width: 16px; height: 12px; margin-left: -8px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.row { justify-content: center; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const items = scroller.querySelectorAll(".item");
+const [snap, free] = demo.querySelectorAll("button");
+let type = "mandatory";
+const push = (snapping) => {
+  scroller.style.scrollSnapType = snapping ? "x " + type : "none";
+  const step = items[1].offsetLeft - items[0].offsetLeft;
+  const atEnd = scroller.scrollLeft + scroller.clientWidth > scroller.scrollWidth - 8;
+  const behavior = kit.calm.matches ? "instant" : "smooth";
+  // Толчок на 60% карточки: со snap доедет до целой, без него застрянет на половине
+  if (atEnd) scroller.scrollTo({ left: 0, behavior });
+  else scroller.scrollBy({ left: step * 0.6, behavior });
+};
+snap.addEventListener("click", () => push(true));
+free.addEventListener("click", () => push(false));
+return (knobs) => {
+  type = knobs.type;
+  scroller.style.scrollSnapType = "x " + type;
+  for (const item of items) item.style.scrollSnapAlign = knobs.align;
+  demo.style.setProperty("--mark", knobs.align === "center" ? "50%" : "12px");
+};
+'''

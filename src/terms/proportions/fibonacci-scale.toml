@@ -45,6 +45,10 @@ name = "no magic"
 ru = "Ряд удобен тем, что ступени явно разные. Доказательств, что он красивее других, нет."
 en = "The row is handy because its steps are clearly different. There is no proof it looks better than others."
 
+[tip]
+ru = "Не берите соседние ступени для разных уровней связи: 8 и 13 на глаз близки. Пропускайте одну: 8 и 21."
+en = "Do not use neighboring steps for different levels of grouping: 8 and 13 look close. Skip one: 8 and 21."
+
 [prompt]
 ru = "Возьми для отступов ряд Фибоначчи: 8, 13, 21, 34, 55 px. Между связанными элементами 8, внутри карточки 21, между секциями 55. Если есть сетка 4 px, округли до 8, 12, 20, 32, 56."
 en = "Use a Fibonacci row for spacing: 8, 13, 21, 34, 55 px. 8 between related items, 21 inside a card, 55 between sections. If there is a 4 px grid, round to 8, 12, 20, 32, 56."

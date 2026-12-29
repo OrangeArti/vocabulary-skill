@@ -73,9 +73,29 @@ min = 60
 max = 140
 step = 5
 
+[tip]
+ru = "Рисуйте то, что объясняет именно этот экран, в одной палитре и с одной толщиной деталей. Иначе это просто украшение."
+en = "Draw what explains this particular screen, in one palette and one level of detail. Otherwise it is just decoration."
+
+[[practice]]
+ru = "Спросите, что картинка объясняет. Если ничего, покажите продукт."
+en = "Ask what the picture explains. If nothing, show the product."
+
+[[practice]]
+ru = "Дайте героям узнаваемое дело и предметы вашей профессии вместо прыжков в пустоте."
+en = "Give the people a real task and tools of your trade in place of leaps in the void."
+
+[[practice]]
+ru = "Измените хотя бы одну черту стиля: пропорции, линию или палитру. Иначе вас не отличить."
+en = "Change at least one trait of the style: proportions, line or palette. Otherwise nobody can tell you apart."
+
 [prompt]
 ru = "Нарисуй SVG-иллюстрацию в стиле Corporate Memphis: человек машет рукой, голова {head}% от обычной, руки и ноги {limbs}% от обычных, заливки flat color без теней, кожа фиолетовая. Используй цвета из палитры проекта, без градиентов."
 en = "Draw an SVG illustration in the Corporate Memphis style: a person waving, head at {head}% of normal size, arms and legs at {limbs}%, flat color fills with no shading, purple skin. Use the project palette, no gradients."
+
+[image]
+ru = "Плоская векторная сцена: садовник с очень маленькой головой и длинными гнущимися руками поливает дерево, кожа синяя, четыре ровных цвета без теней и градиентов, простые листья на заднем плане, много пустого места справа."
+en = "A flat vector scene: a gardener with a very small head and long bendy arms waters a tree, blue skin, four solid colors with no shading or gradients, simple leaves behind, plenty of empty space on the right."
 
 [[confused]]
 name = "Memphis"

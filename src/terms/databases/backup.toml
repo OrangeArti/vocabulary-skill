@@ -7,6 +7,7 @@ sources = [
   "https://www.postgresql.org/docs/current/continuous-archiving.html",
   "https://csrc.nist.gov/glossary/term/recovery_point_objective",
   "https://csrc.nist.gov/glossary/term/recovery_time_objective",
+  "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
 ]
 
 [what]
@@ -74,6 +75,30 @@ value = 24
 min = 2
 max = 36
 step = 2
+
+[tip]
+ru = "Держитесь правила 3-2-1: три копии данных, на двух разных видах носителей, одна из них в другом месте."
+en = "Follow the 3-2-1 rule: three copies of the data, on two kinds of storage, with one of them off-site."
+
+[[practice]]
+ru = "Поднимите пустую базу отдельно от рабочей."
+en = "Start an empty database away from production."
+
+[[practice]]
+ru = "Восстановите в неё последнюю копию."
+en = "Restore the latest backup into it."
+
+[[practice]]
+ru = "Проверьте, что нужные записи на месте."
+en = "Check that the records you care about are there."
+
+[[practice]]
+ru = "Замерьте, сколько это заняло, и сравните с RTO."
+en = "Time the restore and compare it with your RTO."
+
+[[practice]]
+ru = "Повторяйте такую проверку по расписанию."
+en = "Repeat this drill on a schedule."
 
 [prompt]
 ru = "Настрой автоматический backup базы раз в {interval} ч. Храни копии 30 дней в отдельном хранилище, не на сервере базы, и в зашифрованном виде. Напиши инструкцию по восстановлению и проверь её на пустой базе."

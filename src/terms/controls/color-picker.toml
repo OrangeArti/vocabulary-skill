@@ -5,6 +5,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color",
   "https://react-aria.adobe.com/ColorPicker",
   "https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API",
+  "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
 ]
 
 [what]
@@ -66,6 +67,10 @@ en = "A row of ready colors, such as brand colors."
 name = 'type="color"'
 ru = "Готовый выбор цвета от браузера. Выглядит в каждом по-своему."
 en = "The browser’s built-in picker. It looks different in each browser."
+
+[tip]
+ru = "Нажатие в любую точку поля или полосы должно сразу переносить туда бегунок: не всем удобно тащить."
+en = "A single click anywhere on the area or slider should move the handle there: not everyone can drag."
 
 [prompt]
 ru = "Добавь color picker: color area для насыщенности и яркости, hue slider, swatch и поле HEX. Всё связано: меняется одно, обновляются остальные. Работает с клавиатуры, неверный HEX не ломает выбранный цвет."

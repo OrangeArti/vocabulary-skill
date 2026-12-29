@@ -5,6 +5,7 @@ aliases = ["popup", "flyout"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
   "https://www.radix-ui.com/primitives/docs/components/popover",
+  "https://emilkowal.ski/ui/7-practical-animation-tips",
 ]
 
 [what]
@@ -70,6 +71,10 @@ unit = "px"
 value = 12
 min = 8
 max = 32
+
+[tip]
+ru = "Пусть окошко вырастает из своей кнопки: задайте `transform-origin` со стороны trigger, а не по центру."
+en = "Let the popover grow out of its button: set `transform-origin` on the trigger side, not the center."
 
 [prompt]
 ru = "Добавь к кнопке «Фильтры» popover: side {side}, отступ {offset} px, со стрелкой. Внутри чекбоксы и кнопка «Применить». Закрывается нажатием мимо и по Escape. Если не помещается, открывается с другой стороны. Используй атрибут popover и CSS anchor positioning."

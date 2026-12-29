@@ -1,0 +1,171 @@
+term = "Type-first design"
+level = "base"
+kind = "trend"
+aliases = ["typographic website", "oversized type", "big type"]
+sources = [
+  "https://www.figma.com/resource-library/web-design-trends/",
+  "https://trends.daisyui.com/trend/type-first-design/",
+  "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+  "https://en.wikipedia.org/wiki/Kinetic_typography",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+]
+
+[what]
+ru = "Буквы работают вместо картинки: одно огромное слово держит всю страницу, остальное мелкое и тихое."
+en = "Letters do the job of a picture: one huge word holds the whole page, everything else is small and quiet."
+
+[search]
+ru = ["сайт из огромных букв", "гигантский заголовок на весь экран", "дизайн без картинок, только текст", "буквы обрезаны краем экрана"]
+en = ["website with giant letters", "huge headline fills the screen", "design with no images, only text"]
+
+[[parts]]
+name = "display word"
+side = "above"
+ru = "Главное слово. Оно и заголовок, и картинка."
+en = "The main word. It is both the headline and the picture."
+pro = { ru = "Чем крупнее буквы, тем теснее их ставят: на таком размере обычный промежуток кажется дырой.", en = "The larger the letters, the tighter they are set: at this size normal spacing looks like a gap." }
+
+[[parts]]
+name = "small text"
+side = "below"
+ru = "Мелкий текст рядом. Он нужен, чтобы слово казалось огромным."
+en = "Small text nearby. It is there to make the word feel huge."
+
+[[parts]]
+name = "crop"
+side = "below"
+ru = "Край режет буквы. Слово кажется больше экрана, но читается."
+en = "The edge cuts the letters. The word feels bigger than the screen yet stays readable."
+
+[[options]]
+name = "size contrast"
+ru = "Во сколько раз главное слово крупнее текста. Разница в 1,5 раза выглядит случайной, от 3 раз — решением."
+en = "How many times larger the main word is than the text. 1.5 times looks accidental, 3 times and up looks decided."
+
+[[options]]
+name = "weight contrast"
+ru = "Жирное против тонкого: 800–900 рядом с 100–200, а не 600 рядом с 400."
+en = "Heavy against light: 800–900 next to 100–200, not 600 next to 400."
+
+[[options]]
+name = "kinetic type"
+ru = "Буквы двигаются. Приём пришёл из кино: титры «К северу через северо-запад», 1959 год."
+en = "Letters that move. It came from film: the titles of North by Northwest, 1959."
+
+[[options]]
+name = "clamp()"
+ru = "Размер, который растёт вместе с экраном, но в пределах: `clamp(4rem, 22vw, 20rem)`."
+en = "A size that grows with the screen within limits: `clamp(4rem, 22vw, 20rem)`."
+
+[[options]]
+name = "best for"
+ru = "Когда есть сильное короткое слово и нет хороших фото: афиши, студии, кафе, события."
+en = "When you have a strong short word and no good photos: posters, studios, cafes, events."
+
+[[knobs]]
+id = "contrast"
+ru = "Слово крупнее в"
+en = "Word is larger by"
+unit = "×"
+value = 8
+min = 1
+max = 10
+
+[[knobs]]
+id = "weight"
+ru = "Жирность"
+en = "Weight"
+value = 900
+min = 400
+max = 900
+step = 50
+
+[tip]
+ru = "Выберите одно короткое слово и сделайте его в 3 и более раз крупнее текста. Всё остальное держите в одном-двух размерах."
+en = "Choose one short word and make it at least 3 times larger than the text. Keep everything else to one or two sizes."
+
+[[practice]]
+ru = "Найдите короткое слово, которое говорит о деле: имя, товар, дата."
+en = "Find a short word that says what this is about: a name, a product, a date."
+
+[[practice]]
+ru = "Возьмите шрифт с характером и проверьте в нём все нужные буквы, русские тоже."
+en = "Take a typeface with character and check it has every letter you need, in each language."
+
+[[practice]]
+ru = "Растяните слово почти на всю ширину и сожмите промежутки между буквами и строками."
+en = "Stretch the word almost to full width and tighten the space between letters and lines."
+
+[[practice]]
+ru = "Попробуйте обрезать край и попросите кого-нибудь прочитать слово вслух."
+en = "Try cropping an edge and ask someone to read the word aloud."
+
+[[practice]]
+ru = "Если буквы двигаются дольше 5 секунд, добавьте паузу. Одного движения достаточно."
+en = "If letters move for more than 5 seconds, add a pause. One movement is enough."
+
+[prompt]
+ru = "Сделай страницу пекарни в стиле type-first: название хлеба вместо фото, в {contrast} раз крупнее основного текста, жирность {weight}, буквы сжаты, низ обрезан краем экрана. Остальное одним мелким размером. Размер слова через clamp, на 320 px слово читается. При смене хлеба буквы поднимаются по одной, при prefers-reduced-motion сразу."
+en = "Make a bakery page in a type-first style: the name of the bread instead of a photo, {contrast} times larger than the body text, weight {weight}, tight letters, the bottom cropped by the screen edge. Everything else in one small size. Size the word with clamp and keep it readable at 320 px. Letters rise one by one when the bread changes, instantly under prefers-reduced-motion."
+
+[image]
+ru = "Плакат пекарни из одного слова «РОЖЬ»: гигантский сверхжирный гротеск почти чёрной краской на горчичном фоне, буквы стоят вплотную и срезаны нижним краем листа. В левом верхнем углу одна строка мелкого текста. Две краски, плоская печать, лёгкое зерно бумаги, вертикальный формат."
+en = "A bakery poster made of one word, “RYE”: a giant ultra-bold sans serif in near-black ink on mustard, letters packed tight and cut by the bottom edge of the sheet. One line of tiny text in the top left corner. Two inks, flat printing, light paper grain, vertical format."
+
+[[confused]]
+name = "editorial style"
+ru = "Журнальная страница: крупное фото, колонки, буквица. Здесь фото нет, его роль у слова."
+en = "A magazine page: a large photo, columns, a drop cap. Here there is no photo, the word plays its part."
+
+[[confused]]
+name = "Swiss style"
+ru = "Шрифт тоже главный, но служит порядку и сетке. Type-first бьёт размером."
+en = "Type leads there too, but it serves order and the grid. Type-first strikes with size."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="bakery">
+  <div class="menu" role="group" aria-label="Bread"><button type="button">[[Ржаной|Dark]]</button><button type="button">[[Белый|White]]</button><button type="button">[[Сладкий|Sweet]]</button></div>
+  <p class="hidden now"></p><p class="word" aria-hidden="true"><span class="big" data-is="display word"></span></p>
+  <div class="base"><p class="small" role="status" data-is="small text"></p><i class="cut" data-is="crop"></i></div>
+</div>
+'''
+css = '''
+container-type: inline-size;
+.bakery { --small: clamp(14px, 3.2cqi, 20px); overflow: hidden; background: var(--ground); color: #17120c; font-size: var(--small); line-height: 1.35; transition: background 0.3s; }
+.menu { display: flex; gap: 14px; padding: 6px 14px 0; }
+.menu button { min-height: 40px; padding: 0; border: 0; background: none; font-size: inherit; font-weight: 500; }
+.menu [aria-pressed="true"] { text-decoration: underline 2px; text-underline-offset: 5px; }
+.word { position: relative; overflow: hidden; height: 1.5em; min-height: 60px; font-size: calc(var(--small) * var(--contrast)); }
+.big { position: absolute; left: 10px; bottom: -0.1em; font-weight: var(--weight); line-height: 0.76; letter-spacing: calc(-0.004em * var(--contrast)); white-space: nowrap; }
+.big b { display: block; font-weight: inherit; }
+.big i { display: inline-block; font-style: normal; }
+.plain .word { height: 60px; }
+.plain .big { bottom: 10px; left: 14px; }
+.plain .big b { display: inline; }
+@container (min-width: 440px) { .word { height: 0.74em; } .big b { display: inline; } }
+.base { position: relative; display: flex; justify-content: space-between; min-height: 56px; padding: 8px 14px 10px; background: #fff; }
+.small { width: 74%; }
+.cut { position: absolute; right: 8%; top: 0; width: 22%; height: 2px; }
+@media (prefers-reduced-motion: reduce) { .bakery { transition: none; } }
+'''
+js = '''
+const bakery = demo.querySelector(".bakery"), word = demo.querySelector(".big"), now = demo.querySelector(".now"), small = demo.querySelector(".small"), buttons = [...demo.querySelectorAll("button")];
+const BREADS = [["#f0b323", "РОЖЬ", "MALT", "Из печи в 7:10. Буханка 900 г, 180 ₽", "Out of the oven at 7:10. 900 g loaf, $6"], ["#f4a9b8", "ПИТА", "PITA", "Из печи в 8:30. С кармашком, 95 ₽", "Out of the oven at 8:30. Opens like a pocket, $4"], ["#7fc4e8", "КЕКС", "CAKE", "Из печи в 9:00. С изюмом, 120 ₽", "Out of the oven at 9:00. With raisins, $3"]];
+const show = (index, moving) => {
+  const [ground, ru, en, ...text] = BREADS[index];
+  bakery.style.setProperty("--ground", ground);
+  kit.say(now, ru, en);
+  kit.say(word, ru, en);
+  // На узком экране слово ломается пополам
+  for (const part of word.children) part.innerHTML = [part.textContent.slice(0, 2), part.textContent.slice(2)].map((half) => "<b>" + [...half].map((sign) => "<i>" + sign + "</i>").join("") + "</b>").join("");
+  kit.say(small, ...text);
+  buttons.forEach((button, at) => { button.ariaPressed = at === index; });
+  if (!moving || kit.calm.matches) return;
+  for (const part of word.children) part.querySelectorAll("i").forEach((letter, at) => letter.animate({ translate: ["0 100%", "0 0"] }, { duration: 420, delay: at * 45, fill: "backwards", easing: "cubic-bezier(0.16, 1, 0.3, 1)" }));
+};
+buttons.forEach((button, index) => button.addEventListener("click", () => show(index, true)));
+show(0);
+return (knobs) => { bakery.classList.toggle("plain", knobs.contrast < 4); bakery.style.setProperty("--contrast", knobs.contrast); bakery.style.setProperty("--weight", knobs.weight); };
+'''

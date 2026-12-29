@@ -1,0 +1,209 @@
+term = "Retrofuturism"
+level = "advanced"
+kind = "trend"
+aliases = ["retro-future"]
+sources = [
+  "https://en.wikipedia.org/wiki/Retrofuturism",
+  "https://en.wikipedia.org/wiki/Raygun_Gothic",
+  "https://en.wikipedia.org/wiki/Steampunk",
+]
+
+[what]
+ru = "Будущее, каким его видели в прошлом: видеозвонок из латуни и дерева, кухня 2000 года глазами 1958-го."
+en = "The future as the past imagined it: a video call made of brass and wood, a kitchen of the year 2000 seen from 1958."
+
+[search]
+ru = ["будущее глазами прошлого", "ретро космос пятидесятых", "стимпанк, латунь и пар", "старая реклама будущего", "ретрофутуризм"]
+en = ["future as imagined in the past", "50s space age look", "steampunk brass and steam"]
+
+[[parts]]
+name = "old casing"
+side = "above"
+ru = "Материалы и формы выбранного года: латунь, бакелит, эмаль, бежевый пластик."
+en = "The materials and shapes of the chosen year: brass, Bakelite, enamel, beige plastic."
+pro = { ru = "Возьмите только то, что тогда делали: ручки, стрелки, лампы. Один сенсорный экран рушит всё.", en = "Use only what was made then: knobs, needles, lamps. One touchscreen ruins it." }
+
+[[parts]]
+name = "modern task"
+side = "above"
+ru = "Дело из нашего времени, которое решают старыми средствами."
+en = "A job from our time done with old means."
+
+[[parts]]
+name = "ad line"
+side = "below"
+ru = "Восторженный голос рекламы той поры."
+en = "The enthusiastic voice of advertising of that time."
+
+[[options]]
+name = "steampunk"
+ru = "Викторианская ветвь: пар, латунь, заклёпки, дерево."
+en = "The Victorian branch: steam, brass, rivets, wood."
+
+[[options]]
+name = "Raygun Gothic"
+ru = "Обтекаемые формы, ар-деко и придорожные кафе. Слово Уильяма Гибсона из рассказа 1981 года."
+en = "Streamlined shapes, art deco and roadside cafes. William Gibson's word from a 1981 story."
+
+[[options]]
+name = "space age"
+ru = "1950-е и 1960-е: ракеты, антенны, бирюзовая эмаль, улыбки."
+en = "The 1950s and 1960s: rockets, antennas, turquoise enamel, smiles."
+
+[[options]]
+name = "early computers"
+ru = "1980-е: бежевый пластик, крупные клавиши, янтарный экран."
+en = "The 1980s: beige plastic, chunky keys, an amber screen."
+
+[[options]]
+name = "best for"
+ru = "Упаковка, плакаты, игры, реклама новинки, которую надо сделать понятной и тёплой."
+en = "Packaging, posters, games, ads for a new product that has to feel clear and warm."
+
+[[knobs]]
+id = "year"
+ru = "Откуда смотрим"
+en = "Seen from"
+choices = ["1958", "1890", "1935", "1983"]
+
+[tip]
+ru = "Всегда называйте год, из которого смотрят в будущее. «Ретрофутуризм» без года даёт шестерёнки и летающую машину."
+en = "Always name the year from which the future is seen. “Retrofuturism” with no year gives you gears and a flying car."
+
+[[practice]]
+ru = "Выберите год и посмотрите журнальную рекламу того времени."
+en = "Pick a year and look at magazine ads of that time."
+
+[[practice]]
+ru = "Выпишите три материала, два цвета и способ печати."
+en = "Write down three materials, two colors and the printing method."
+
+[[practice]]
+ru = "Возьмите современное дело: видеозвонок, доставку, навигатор."
+en = "Take a modern task: a video call, a delivery, a route planner."
+
+[[practice]]
+ru = "Решите его деталями того года: рупором, стрелкой, кассетой."
+en = "Solve it with parts of that year: a horn, a needle, a cassette."
+
+[[practice]]
+ru = "Добавьте строку рекламы с тогдашним оптимизмом и проверьте, не затесалась ли вещь из другого десятилетия."
+en = "Add an ad line with the optimism of the time and check that nothing from another decade slipped in."
+
+[prompt]
+ru = "Сделай промостраницу видеозвонков в стиле retrofuturism, будущее глазами {year} года: материалы, цвета и шрифты только той поры, устройство крупной SVG-иллюстрацией, короткая строка в духе рекламы тех лет. Кнопки и форма обычные, удобные, контраст текста 4.5:1."
+en = "Make a promo page for video calls in a retrofuturism style, the future as seen from {year}: materials, colors and type of that time only, the device as a large SVG illustration, one short line in the voice of ads of those years. Buttons and form ordinary and easy to use, 4.5:1 text contrast."
+
+[image]
+ru = "Журнальная иллюстрация {year} года: аппарат для видеозвонка в доме будущего, только материалы и механизмы той поры, ручки и стрелки вместо сенсорного экрана, на экране машет родственница, радостный тон рекламы, гуашь, слегка выцветшая печать, пустое место сверху под строку."
+en = "A magazine illustration from {year}: a video call machine in the home of the future, only materials and mechanisms of that time, knobs and needles instead of a touchscreen, a relative waving on the screen, a cheerful advertising tone, gouache, slightly faded print, empty space at the top for one line."
+
+[[confused]]
+name = "cyberpunk"
+ru = "Мрачное будущее, увиденное из 1980-х. Ретрофутуризм чаще светлый и смотрит из любой эпохи."
+en = "A grim future seen from the 1980s. Retrofuturism is more often cheerful and can look from any era."
+
+[[confused]]
+name = "mid-century modern"
+ru = "Настоящие вещи 1950-х. Здесь выдуманное будущее тех же лет."
+en = "Real things of the 1950s. Here it is the made-up future of the same years."
+
+[[confused]]
+name = "Art Deco"
+ru = "Настоящий стиль 1920–1930-х, а не мечта о завтрашнем дне."
+en = "A real style of the 1920s and 1930s, not a dream about tomorrow."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="page" data-year="1958">
+  <svg viewBox="0 0 320 176" role="img" aria-label="Retrofuturism">
+    <defs>
+      <linearGradient id="retrofuturism-brass" x2="0" y2="1"><stop stop-color="#f6dc8d"/><stop offset=".5" stop-color="#b98328"/><stop offset="1" stop-color="#6e4310"/></linearGradient>
+      <linearGradient id="retrofuturism-wood"><stop stop-color="#4a1f0e"/><stop offset=".5" stop-color="#8a4222"/><stop offset="1" stop-color="#4a1f0e"/></linearGradient>
+      <linearGradient id="retrofuturism-shell"><stop stop-color="#3b1710"/><stop offset=".3" stop-color="#8c3a22"/><stop offset="1" stop-color="#2b0f0a"/></linearGradient>
+      <pattern id="retrofuturism-scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v1.6H0z" fill="#1a0b00"/></pattern>
+    </defs>
+    <g class="set y1890">
+      <path d="M0 150h320v26H0z" fill="#c9ab72"/><path d="M0 150h320M0 156h320M0 163h320M0 171h320" stroke="#8c6a35"/>
+      <path d="M214 74c26 2 34-26 66-46 8 22 10 56 2 78-30-14-40-22-68-18z" fill="url(#retrofuturism-brass)" stroke="#4b2c08" stroke-width="2"/><ellipse cx="283" cy="67" rx="9" ry="39" fill="#5a3710" stroke="#4b2c08" stroke-width="2"/>
+      <path d="M58 152V58c0-10 16-10 16 0v30h30" fill="none" stroke="#4b2c08" stroke-width="11"/><path d="M58 152V58c0-10 16-10 16 0v30h30" fill="none" stroke="#d8a544" stroke-width="7"/><circle cx="66" cy="36" r="13" fill="#fff6dd" stroke="#8a5a17" stroke-width="5"/><path d="M66 36l6-7" stroke="#8d1d0c" stroke-width="2.5"/>
+      <path d="M104 26c20-20 92-20 112 0v126H104z" fill="url(#retrofuturism-wood)" stroke="#2b1006" stroke-width="2"/><path d="M96 150h128v10H96z" fill="url(#retrofuturism-brass)" stroke="#4b2c08"/>
+      <path d="M116 142h88M160 12v8" stroke="#d8a544" stroke-width="3"/><circle cx="126" cy="134" r="6" fill="url(#retrofuturism-brass)"/><circle cx="194" cy="134" r="6" fill="url(#retrofuturism-brass)"/>
+      <ellipse cx="160" cy="76" rx="48" ry="53" fill="url(#retrofuturism-brass)" stroke="#4b2c08" stroke-width="2"/><ellipse cx="160" cy="76" rx="37" ry="42" fill="#efe0b8"/>
+      <g fill="#5a3710"><circle cx="160" cy="28.500" r="2.500"/><circle cx="160" cy="123.500" r="2.500"/><circle cx="117.500" cy="76" r="2.500"/><circle cx="202.500" cy="76" r="2.500"/><circle cx="130" cy="42" r="2.500"/><circle cx="190" cy="42" r="2.500"/><circle cx="130" cy="110" r="2.500"/><circle cx="190" cy="110" r="2.500"/></g>
+    </g>
+    <g class="set y1935">
+      <path d="M160 96L-20-40M160 96L60-60M160 96L160-60M160 96L260-60M160 96L340-40M160 96L380 40M160 96L-60 40" stroke="#1d6a6c" stroke-width="16"/>
+      <path d="M0 154h320v22H0z" fill="#0a2c30"/>
+      <path d="M62 156V88c0-46 34-70 98-70s98 24 98 70v68z" fill="url(#retrofuturism-shell)" stroke="#1c0a06" stroke-width="2"/>
+      <path d="M62 128h196M62 137h196M62 146h196" stroke="#f0d9a6" stroke-width="3"/><path d="M148 18V6h24v12" fill="#f0d9a6"/>
+      <path d="M78 74v38M86 62v50M94 54v58M226 54v58M234 62v50M242 74v38" stroke="#e2b765" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="160" cy="76" r="50" fill="#f0d9a6"/><circle cx="160" cy="76" r="44" fill="#4a2015"/><circle cx="160" cy="76" r="40" fill="#cfe3cf"/>
+    </g>
+    <g class="set y1958">
+      <circle cx="262" cy="42" r="26" fill="#ef5a3c"/><ellipse cx="262" cy="42" rx="42" ry="9" fill="none" stroke="#fff6dd" stroke-width="3" transform="rotate(-18 262 42)"/>
+      <path d="M40 30l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM292 96l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff6dd"/>
+      <path d="M118 128l-22 44M202 128l22 44M160 130v42" stroke="#3a2317" stroke-width="5" stroke-linecap="round"/><g fill="#ef5a3c"><circle cx="96" cy="172" r="4"/><circle cx="224" cy="172" r="4"/><circle cx="160" cy="172" r="4"/></g>
+      <path d="M146 18L122-6M174 18l24-24" stroke="#3a2317" stroke-width="3"/>
+      <path d="M78 34c30-20 134-20 164 0 10 30 10 62-4 94-38 12-118 12-156 0-14-32-14-64-4-94z" fill="#1fa39a" stroke="#0b4f4d" stroke-width="2.500"/>
+      <path d="M72 70L38 96l36 12zM248 70l34 26-36 12z" fill="#fff6dd" stroke="#0b4f4d" stroke-width="2.500"/>
+      <path d="M92 40c26-12 86-13 108-2 8 24 7 48-1 72-26 8-80 8-106 0-8-24-9-46-1-70z" fill="#fff6dd"/><path d="M98 45c24-10 74-11 95-1 7 20 6 41-1 61-22 6-71 6-93 0-7-20-8-41-1-60z" fill="#bfe3d8"/>
+      <circle cx="222" cy="58" r="11" fill="#fff6dd" stroke="#0b4f4d" stroke-width="2.500"/><path d="M222 58l5-7" stroke="#ef5a3c" stroke-width="3"/><g fill="#ffd34d" stroke="#0b4f4d" stroke-width="2"><circle cx="222" cy="84" r="6"/><circle cx="220" cy="102" r="6"/></g>
+    </g>
+    <g class="set y1983">
+      <path d="M0 146h320v30H0z" fill="#1d2440"/><path d="M0 146h320" stroke="#f0a33a" stroke-width="3"/><path d="M0 24h320M0 32h320M0 40h320" stroke="#f0a33a" stroke-width="3"/><path d="M0 40h320" stroke="#d8492f" stroke-width="3"/>
+      <path d="M78 8h164l8 118H70z" fill="#d9cfb4" stroke="#6e6650" stroke-width="2"/><path d="M92 18h104v98H88z" fill="#2a251b"/><path d="M100 26c26-5 62-5 88 0 4 26 4 54 0 80-26 5-62 5-88 0-4-26-4-54 0-80z" fill="#241200"/>
+      <path d="M204 22h32l2 34h-34z" fill="#2a251b"/><circle cx="213" cy="39" r="5" fill="#d9cfb4"/><circle cx="228" cy="39" r="5" fill="#d9cfb4"/><path d="M204 66h34M204 73h34M205 80h34M205 87h34" stroke="#8b8168" stroke-width="3"/><circle cx="212" cy="104" r="4" fill="#e5341d"/><circle cx="226" cy="104" r="4" fill="#5b543f"/>
+      <path d="M52 134h216l16 34H36z" fill="#cbbf9f" stroke="#6e6650" stroke-width="2"/><path d="M62 143h176M58 151h180M54 159h184" stroke="#4b4534" stroke-width="5.500" stroke-dasharray="11 3"/><path d="M248 143h14M250 151h14M252 159h16" stroke="#d8492f" stroke-width="5.500"/>
+    </g>
+    <g class="caller"><g transform="translate(124 39) scale(.84)"><path class="hair" d="M40 8c15 0 21 11 20 25-1 9-5 13-9 15H29c-5-3-9-8-9-16C20 18 27 8 40 8z"/><circle class="hair" cx="41" cy="7" r="8"/><path class="skin" d="M34 44h13v16H34z"/><path class="dress" d="M10 82c2-20 14-26 30-26s28 6 30 26z"/>
+      <path class="skin" d="M28 24c4 1 14 0 20-5 3 4 4 7 4 12 0 11-6 17-12 17s-12-6-12-17z"/><path class="ink" d="M34 30v2M46 30v2M34 38c3 4 9 4 12 0"/></g><g class="arm"><path class="dress" d="M181 100l7-22 9 3-5 24z"/><path class="skin" d="M186 79c-3-9-3-13-1-14l3 6 0-10h3l1 9 3-8 3 1-2 9 4-5 2 2c-3 6-4 9-7 13z"/></g></g>
+    <path class="beam" d="M100 26c26-5 62-5 88 0 4 26 4 54 0 80-26 5-62 5-88 0-4-26-4-54 0-80z" fill="url(#retrofuturism-scan)"/>
+  </svg>
+  <i class="spot a" data-is="old casing"></i><i class="spot b" data-is="modern task"></i><i class="spot c" data-is="ad line"></i>
+  <p class="slogan"></p>
+</div>
+<button type="button" class="btn">[[Помахать|Wave]]</button>
+'''
+css = '''
+.page { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; border-radius: 3px; background: #f7c548; color: #3a2317; container-type: inline-size; }
+svg { display: block; width: 100%; height: auto; }
+.set, .beam { display: none; }
+[data-year="1890"] .y1890, [data-year="1935"] .y1935, [data-year="1958"] .y1958, [data-year="1983"] .y1983, [data-year="1983"] .beam { display: inline; }
+.skin { fill: #ffcfa8; } .hair { fill: #7a2e1c; } .dress { fill: #ef5a3c; } .ink { fill: none; stroke: #3a2317; stroke-width: 2.5; stroke-linecap: round; }
+[data-year="1958"] .caller { transform: translate(-14px, 1px); }
+.arm { transform-box: fill-box; transform-origin: 20% 100%; }
+.slogan { margin: 0; padding: 5px 12px 9px 17%; font: italic 800 clamp(1.0625rem, 6.4cqi, 1.625rem)/1.1 Futura, "Century Gothic", "Trebuchet MS", sans-serif; }
+[data-year="1890"] { background: #ead9ad; color: #3b1f0a; }
+[data-year="1890"] .slogan { font: 700 clamp(1.0625rem, 6.6cqi, 1.75rem)/1.1 "Bodoni 72", Didot, Georgia, serif; }
+[data-year="1890"] .skin { fill: #e2c792; } [data-year="1890"] .hair { fill: #5a3616; } [data-year="1890"] .dress { fill: #8c6431; }
+[data-year="1935"] { background: #0f4c50; color: #ffe9bd; }
+[data-year="1935"] .slogan { background: #0a2c30; font: 700 clamp(1rem, 6cqi, 1.5rem)/1.15 Futura, "Century Gothic", "Trebuchet MS", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+[data-year="1935"] .skin { fill: #f3e6c4; } [data-year="1935"] .hair { fill: #1c0a06; } [data-year="1935"] .dress { fill: #0f4c50; }
+[data-year="1983"] { background: #2f3f7a; color: #ffc163; }
+[data-year="1983"] .slogan { background: #1d2440; font: 700 clamp(1rem, 6cqi, 1.5rem)/1.15 ui-monospace, Menlo, Consolas, monospace; }
+[data-year="1983"] :is(.skin, .hair, .dress) { fill: #241200; stroke: #ffb347; stroke-width: 2; }
+[data-year="1983"] .ink { stroke: #ffb347; }
+[data-year="1983"] .caller { transform: translate(-16px, -4px); }
+.spot { position: absolute; width: 10%; height: 8%; }
+.a { left: 20%; top: 36%; }
+.b { left: 48%; top: 20%; }
+.c { left: 13%; bottom: 0; }
+.btn { display: block; min-height: 40px; margin: 10px auto 0; }
+'''
+js = '''
+const page = demo.querySelector(".page"), slogan = demo.querySelector(".slogan"), arm = demo.querySelector(".arm");
+const LINES = {
+  1890: ["Говорящий портрет!", "The speaking portrait!"],
+  1935: ["Увидьте голос", "See the voice"],
+  1958: ["Тётя сразу на кухне!", "Auntie, live at home!"],
+  1983: ["ТЁТЯ НА ЛИНИИ_", "AUNTIE ON LINE_"],
+};
+let up = false;
+demo.querySelector("button").addEventListener("click", () => {
+  if (kit.calm.matches) { up = !up; arm.style.rotate = up ? "18deg" : ""; return; }
+  arm.animate({ rotate: ["0deg", "24deg", "-10deg", "24deg", "-10deg", "0deg"] }, { duration: 1300, easing: "ease-in-out" });
+});
+return (knobs) => { page.dataset.year = knobs.year; kit.say(slogan, ...LINES[knobs.year]); };
+'''

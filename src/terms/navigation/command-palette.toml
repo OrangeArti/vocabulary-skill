@@ -6,6 +6,7 @@ sources = [
   "https://code.visualstudio.com/docs/getstarted/userinterface",
   "https://ui.shadcn.com/docs/components/command",
   "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "https://emilkowal.ski/ui/great-animations",
 ]
 
 [what]
@@ -63,6 +64,10 @@ en = "While the field is empty, recent commands come first."
 name = "empty state"
 ru = "Текст на случай, когда ничего не нашлось."
 en = "The text shown when nothing is found."
+
+[tip]
+ru = "Открывайте без анимации: это клавиатурное действие, которое повторяют много раз, и задержка раздражает."
+en = "Open it with no animation: it is a keyboard action repeated all day, and any delay grates."
 
 [prompt]
 ru = "Добавь command palette по ⌘K и Ctrl+K: поле поиска, список команд группами, справа shortcut. Fuzzy search, стрелки двигают выбор, Enter выполняет, Escape закрывает. Для React возьми cmdk."

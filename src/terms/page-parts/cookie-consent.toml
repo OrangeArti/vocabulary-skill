@@ -1,0 +1,197 @@
+term = "Cookie consent"
+level = "base"
+kind = "standard"
+aliases = ["cookie banner", "consent banner"]
+sources = [
+  "https://gdpr-info.eu/art-7-gdpr/",
+  "https://www.cnil.fr/en/cookies-and-other-tracking-devices-cnil-publishes-new-guidelines",
+  "https://gdpr.eu/cookies/",
+]
+
+[what]
+ru = "Просьба разрешить необязательные cookie и слежку. До ответа они не загружаются. Правила зависят от страны."
+en = "A request to allow non-essential cookies and trackers. They do not load before the answer. Rules depend on the country."
+
+[search]
+ru = ["окно про cookie", "согласие на куки", "баннер мы используем cookie", "кнопка принять все", "отказаться от слежки"]
+en = ["cookie banner", "accept all cookies popup", "reject tracking", "GDPR notice on a site"]
+
+[[parts]]
+name = "purpose"
+side = "above"
+ru = "Зачем это нужно, простыми словами."
+en = "What it is for, in plain words."
+
+[[parts]]
+name = "reject"
+side = "below"
+ru = "Отказ. Сайт после него продолжает работать."
+en = "Refusal. The site keeps working after it."
+pro = { ru = "Делайте отказ такой же кнопкой на том же экране, а не бледной ссылкой в настройках.", en = "Make refusal the same kind of button on the same screen, not a pale link inside settings." }
+
+[[parts]]
+name = "accept"
+side = "below"
+ru = "Согласие. Только после него загружаются аналитика и реклама."
+en = "Consent. Only after it do analytics and ads load."
+
+[[options]]
+name = "strictly necessary"
+ru = "Без них сайт не работает: вход, корзина. Согласие не нужно, но объяснить их стоит."
+en = "The site cannot work without them: sign-in, a cart. No consent needed, but do explain them."
+
+[[options]]
+name = "by category"
+ru = "Аналитика и реклама выбираются отдельно, галочки сначала пустые."
+en = "Analytics and ads are chosen separately, and the boxes start empty."
+
+[[options]]
+name = "change later"
+ru = "Ссылка «Настройки cookie», обычно внизу страницы. Передумать так же легко, как согласиться."
+en = "A “Cookie settings” link, usually in the footer. Changing your mind is as easy as agreeing."
+
+[[options]]
+name = "notice only"
+ru = "«Мы используем cookie» с одной кнопкой «ОК». Это объявление, а не согласие."
+en = "“We use cookies” with a single OK button. That is an announcement, not consent."
+
+[[options]]
+name = "consent record"
+ru = "Запись, кто, когда и на что согласился."
+en = "A record of who agreed, when and to what."
+
+[[knobs]]
+id = "banner"
+ru = "Баннер"
+en = "Banner"
+choices = ["working", "decorative"]
+
+[tip]
+ru = "Попросите агента не нарисовать баннер, а не загружать аналитику и рекламу до согласия. Для ЕС это главное требование."
+en = "Ask the agent to hold back analytics and ads until consent, not just to draw a banner. In the EU that is the core rule."
+
+[[practice]]
+ru = "Выпишите всё, что сайт загружает: аналитику, рекламу, карты, видео, чаты."
+en = "List everything the site loads: analytics, ads, maps, videos, chats."
+
+[[practice]]
+ru = "Отделите необходимое для работы от остального."
+en = "Separate what the site needs to work from the rest."
+
+[[practice]]
+ru = "Заблокируйте остальное до согласия и проверьте в инструментах браузера, что запросов нет."
+en = "Block the rest until consent and check in the browser tools that no requests go out."
+
+[[practice]]
+ru = "Поставьте «Отклонить» и «Принять» рядом, одинакового размера."
+en = "Put Reject and Accept side by side at the same size."
+
+[[practice]]
+ru = "Добавьте постоянную ссылку «Настройки cookie», чтобы передумать."
+en = "Add a permanent “Cookie settings” link for changing your mind."
+
+[[practice]]
+ru = "Уточните правила своих стран у юриста: они меняются."
+en = "Ask a lawyer about the rules in your countries: they change."
+
+[prompt]
+ru = "Сделай cookie consent, вид: {banner}. До согласия не загружай ни одного скрипта аналитики и рекламы и не ставь их cookie. «Отклонить» и «Принять» — одинаковые кнопки рядом, «Настроить» открывает категории с пустыми галочками. Выбор запомни, в footer добавь «Настройки cookie». После отказа сайт работает полностью. Покажи список запросов до и после согласия."
+en = "Build cookie consent, type: {banner}. Before consent load no analytics or ad scripts and set none of their cookies. Reject and Accept are equal buttons side by side, Customize opens categories with empty checkboxes. Remember the choice and add “Cookie settings” to the footer. After refusal the whole site still works. Show the list of requests before and after consent."
+
+[[confused]]
+name = "cookie"
+ru = "Сама маленькая запись в браузере. Consent — разрешение её оставить."
+en = "The small record in the browser itself. Consent is the permission to leave it."
+
+[[confused]]
+name = "privacy policy"
+ru = "Документ о том, что делают с данными. Прочитать его — ещё не согласиться."
+en = "A document about what happens to data. Reading it is not agreeing."
+
+[[confused]]
+name = "dark patterns"
+ru = "Уловки: спрятанный отказ, яркое «Принять». С ними согласие ненастоящее."
+en = "Tricks: a hidden refusal, a loud Accept. They make the consent worthless."
+
+[demo]
+html = '''
+<p class="loaded" role="status"><span class="kind on">[[Вход|Login]]</span><span class="kind" data-kind="stats">[[Аналитика|Analytics]]</span><span class="kind" data-kind="ads">[[Реклама|Ads]]</span></p>
+<div class="site">
+  <svg viewBox="0 0 300 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h300v92H0z" fill="#bfe3ea"/><path d="M0 30h34V18h30v20h26V10h36v26h40V22h28v16h34V12h30v22h42v58H0z" fill="#93c9d3"/><path d="M0 8h300" stroke="#16203a" stroke-width="1.500"/><path d="M150 8l-12 12 12 8" fill="none" stroke="#16203a" stroke-width="2.500"/><path d="M62 28h176q10 0 12 10l4 34H46l4-34q2-10 12-10z" fill="#c8321f"/><path d="M56 56h188l2 8H54z" fill="#ffe9b8"/><path d="M66 35h28v17H63zM100 35h28v17h-28zM172 35h28v17h-28zM206 35h28l3 17h-31z" fill="#fff"/><path d="M134 35h15v34h-15zM151 35h15v34h-15z" fill="#7d1c10"/><path d="M80 72h50v7H80zM170 72h50v7h-50z" fill="#16203a"/><circle cx="92" cy="80" r="6" fill="#16203a"/><circle cx="118" cy="80" r="6" fill="#16203a"/><circle cx="182" cy="80" r="6" fill="#16203a"/><circle cx="208" cy="80" r="6" fill="#16203a"/><path d="M0 87h300" stroke="#16203a" stroke-width="3"/></svg>
+  <div class="ask4">
+    <p class="why" data-is="purpose"></p>
+    <div class="types" hidden><label><input type="checkbox" value="stats"> [[Аналитика|Analytics]]</label><label><input type="checkbox" value="ads"> [[Реклама|Ads]]</label></div>
+    <div class="pair"><button type="button" class="btn no" data-is="reject">[[Отклонить|Reject]]</button><button type="button" class="btn yes" data-is="accept"></button></div>
+    <button type="button" class="tune" aria-expanded="false"></button>
+  </div>
+  <div class="after" hidden><b>[[Музей трамвая|Tram Museum]]</b><span>[[Открыт до 19:00|Open until 7 pm]]</span><button type="button" class="again">[[Настройки cookie|Cookie settings]]</button></div>
+</div>
+'''
+css = '''
+.site { overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
+.site svg { display: block; width: 100%; height: 72px; }
+.ask4, .after { display: grid; align-content: center; gap: 8px; min-height: 146px; padding: 10px 12px 6px; }
+.why { font-size: 0.9375rem; line-height: 1.3; }
+.types { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.types label { display: flex; align-items: center; gap: 6px; min-height: 39px; font-size: 0.9375rem; font-weight: 600; }
+.types input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.pair { display: flex; gap: 8px; }
+.pair .btn { flex: 1 1 0; min-height: 40px; padding: 0 6px; }
+.tune, .again { justify-self: center; min-height: 32px; padding: 0 8px; border: 0; background: none; font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.after { justify-items: center; }
+.after b { font-size: 1.25rem; }
+.loaded { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
+.kind { display: flex; align-items: center; gap: 3px; padding: 4px; border: 2px dashed #fff; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.kind::before { content: ""; width: 8px; height: 8px; border: 2px solid currentColor; border-radius: 50%; }
+.loaded .on { border: 2px solid #fff; background: #fff; color: var(--ink); }
+.loaded .on::before { background: #1f7a55; border-color: #1f7a55; }
+.loaded .early { border-color: #b3261e; background: #b3261e; color: #fff; }
+.loaded .early::before { background: #fff; border-color: #fff; }
+'''
+js = '''
+const find = (selector) => demo.querySelector(selector);
+const why = find(".why"), types = find(".types"), tune = find(".tune"), yes = find(".yes"), no = find(".no"), boxes = [...demo.querySelectorAll(".types input")];
+let real = true, chosen = [];
+function load(kinds, early) {
+  chosen = kinds;
+  for (const item of demo.querySelectorAll("[data-kind]")) {
+    item.classList.toggle("on", kinds.includes(item.dataset.kind));
+    item.classList.toggle("early", Boolean(early) && kinds.includes(item.dataset.kind));
+  }
+}
+function tuning(open) {
+  types.hidden = !open;
+  why.hidden = open;
+  tune.ariaExpanded = open;
+  for (const box of boxes) box.checked = open && chosen.includes(box.value);
+  kit.say(tune, ...(open ? ["Сохранить выбор", "Save choices"] : ["Настроить", "Customize"]));
+}
+function show(asking) {
+  find(".ask4").hidden = !asking;
+  find(".after").hidden = asking;
+}
+function answer(kinds) {
+  if (real) load(kinds);
+  show(false);
+}
+function open() {
+  tuning(false);
+  no.hidden = tune.hidden = !real;
+  if (real) kit.say(why, "Можно посчитать, какие залы вам интересны, и показать рекламу?", "May we count which halls you visit and show you ads?");
+  else kit.say(why, "Мы используем cookie. Оставаясь на сайте, вы соглашаетесь.", "We use cookies. By staying on the site you agree.");
+  kit.say(yes, ...(real ? ["Принять", "Accept"] : ["ОК", "OK"]));
+  show(true);
+}
+yes.addEventListener("click", () => answer(["stats", "ads"]));
+no.addEventListener("click", () => answer([]));
+tune.addEventListener("click", () => {
+  if (types.hidden) tuning(true);
+  else answer(boxes.filter((box) => box.checked).map((box) => box.value));
+});
+find(".again").addEventListener("click", open);
+return ({ banner }) => {
+  real = banner === "working";
+  load(real ? [] : ["stats", "ads"], !real);
+  open();
+};
+'''

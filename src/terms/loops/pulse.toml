@@ -1,0 +1,180 @@
+term = "Pulse"
+level = "base"
+kind = "heuristic"
+aliases = ["pulsing dot", "ping animation", "live dot"]
+sources = [
+  "https://tailwindcss.com/docs/animation",
+  "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+]
+
+[what]
+ru = "От точки расходится и тает кольцо, снова и снова. Так показывают, что прямо сейчас что-то идёт: эфир, запись, связь."
+en = "A ring spreads from a dot and fades, over and over. It shows that something is happening right now: a stream, a recording, a call."
+
+[search]
+ru = ["живая точка в эфире", "мигающая красная точка", "кольцо расходится от точки", "пульсирующий индикатор"]
+en = ["blinking red live dot", "ring spreading from a dot", "pulsing status indicator"]
+
+[[parts]]
+name = "dot"
+side = "above"
+ru = "Сама точка. Её размер и цвет не меняются."
+en = "The dot itself. Its size and color stay the same."
+pro = { ru = "Рядом с точкой поставьте слово: «В эфире», «Запись». Одного цвета мало, его видят не все.", en = "Put a word next to the dot: “Live”, “Recording”. Color alone is not enough, not everyone can see it." }
+
+[[parts]]
+name = "ring"
+side = "below"
+ru = "Кольцо того же цвета. Растёт из точки и к концу становится прозрачным."
+en = "A ring of the same color. It grows out of the dot and ends up transparent."
+
+[[options]]
+name = "ping"
+ru = "Кольцо растёт и тает. В Tailwind это `animate-ping`: до 2 размеров точки за 1 s."
+en = "The ring grows and fades. In Tailwind it is `animate-ping`: up to 2 times the dot in 1 s."
+
+[[options]]
+name = "opacity pulse"
+ru = "Элемент бледнеет до 50% и возвращается, размер прежний. В Tailwind это `animate-pulse`, 2 s."
+en = "The element fades to 50% and back, the size stays. In Tailwind it is `animate-pulse`, 2 s."
+
+[[options]]
+name = "3 per second"
+ru = "Предел для вспышек по WCAG. Чаще мигать опасно: это может вызвать приступ."
+en = "The WCAG limit for flashes. Flashing faster is dangerous: it can cause a seizure."
+
+[[knobs]]
+id = "time"
+ru = "Один удар"
+en = "One beat"
+unit = "ms"
+value = 1500
+min = 500
+max = 4000
+step = 100
+good = [1000, 2000]
+
+[[knobs]]
+id = "scale"
+ru = "Размер кольца"
+en = "Ring size"
+unit = "×"
+value = 2
+min = 1.5
+max = 3
+step = 0.5
+
+[tip]
+ru = "Один удар за 1–2 s, и пусть на экране пульсирует только одна точка. Когда мигает всё, не видно главного."
+en = "One beat every 1–2 s, and only one pulsing dot on the screen. When everything blinks, nothing stands out."
+
+[[practice]]
+ru = "Нарисуйте два слоя: неподвижную точку и кольцо под ней."
+en = "Draw two layers: a still dot and a ring under it."
+
+[[practice]]
+ru = "Растите кольцо через `transform: scale()` и одновременно ведите `opacity` к нулю, с ease-out."
+en = "Grow the ring with `transform: scale()` and take `opacity` to zero at the same time, with ease-out."
+
+[[practice]]
+ru = "Оставьте короткую паузу перед следующим ударом. Так похоже на пульс, а не на тревогу."
+en = "Leave a short rest before the next beat. It then feels like a heartbeat, not an alarm."
+
+[[practice]]
+ru = "Выключайте пульс, когда событие закончилось: точка серая, слово другое."
+en = "Turn the pulse off when the event ends: a gray dot and a different word."
+
+[[practice]]
+ru = "Если пульс начался сам и идёт дольше 5 секунд, дайте его остановить. При `prefers-reduced-motion` оставьте просто точку."
+en = "If it starts by itself and lasts over 5 seconds, let people stop it. Under `prefers-reduced-motion` leave just the dot."
+
+[prompt]
+ru = "Добавь к надписи «В эфире» пульсирующую точку: кольцо растёт до {scale} размеров точки и тает, один удар {time} ms, ease-out, transform и opacity. Сама точка неподвижна. После эфира точка серая и без пульса. При prefers-reduced-motion без кольца."
+en = "Add a pulsing dot to the “Live” label: a ring grows to {scale} times the dot and fades, {time} ms per beat, ease-out, transform and opacity. The dot itself stays still. After the stream the dot is gray with no pulse. No ring under prefers-reduced-motion."
+
+[[confused]]
+name = "badge"
+ru = "Метка с числом или словом. Может стоять неподвижно, а pulse — это движение."
+en = "A label with a number or a word. It can stand still, while a pulse is motion."
+
+[[confused]]
+name = "spinner"
+ru = "Просит подождать. Pulse ждать не просит: событие уже идёт."
+en = "Asks you to wait. A pulse does not: the event is already on."
+
+[[confused]]
+name = "ripple"
+ru = "Круг от нажатия, один раз. Pulse повторяется сам."
+en = "A circle from a tap, once. A pulse repeats by itself."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="panel">
+    <span class="spot"><span class="ring" data-is="ring"></span><span class="dot" data-is="dot"></span></span>
+    <div><b role="status">[[В эфире|Live]]</b><span class="name">[[Утреннее шоу|Morning show]]</span></div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn">[[Запустить пульс|Start the pulse]]</button>
+    <button type="button" class="btn ghost">[[Закончить эфир|End the stream]]</button>
+  </div>
+  <p class="note" role="status"></p>
+</div>
+'''
+css = '''
+.col { width: min(100%, 300px); margin: 0 auto; }
+.panel { display: flex; align-items: center; gap: 24px; padding: 28px 8px 28px 26px; --live: #d3202f; }
+b { display: block; font-size: 1.25rem; }
+.spot { position: relative; flex: none; width: 24px; height: 24px; }
+.dot, .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--live); }
+.ring { scale: var(--scale, 2); opacity: 0.3; }
+.off { --live: #6b7690; }
+.off .ring { scale: 1; }
+.name { color: var(--muted); }
+.row { flex-direction: column; align-items: end; margin-top: 8px; }
+.note { min-height: 0; text-align: right; }
+'''
+js = '''
+const panel = demo.querySelector(".panel");
+const ring = demo.querySelector(".ring");
+const [pulse, stream] = demo.querySelectorAll("button");
+let set = { time: 1500, scale: 2 }, beat = null;
+const start = () => {
+  beat?.cancel();
+  const end = { scale: set.scale, opacity: 0 };
+  beat = ring.animate([{ scale: 1, opacity: 0.75, easing: "cubic-bezier(0, 0, 0.2, 1)" }, { ...end, offset: 0.75 }, end], { duration: set.time, iterations: Infinity });
+};
+const stop = () => { beat?.cancel(); beat = null; };
+const air = (on) => {
+  panel.classList.toggle("off", !on);
+  if (on) kit.say(demo.querySelector("b"), "В эфире", "Live");
+  else kit.say(demo.querySelector("b"), "Эфир окончен", "Stream ended");
+  if (on) kit.say(stream, "Закончить эфир", "End the stream");
+  else kit.say(stream, "Выйти в эфир", "Go live");
+};
+const name = () => {
+  if (beat) kit.say(pulse, "Остановить пульс", "Stop the pulse");
+  else kit.say(pulse, "Запустить пульс", "Start the pulse");
+};
+const calmed = () => kit.calm.matches && (kit.say(demo.querySelector(".note"), "Движение отключено в системе", "Motion is off in your system"), true);
+pulse.addEventListener("click", () => {
+  if (calmed()) return;
+  if (beat) stop();
+  else { air(true); start(); }
+  name();
+});
+stream.addEventListener("click", () => {
+  const on = panel.classList.contains("off");
+  air(on);
+  if (!on) stop();
+  else if (!calmed()) start();
+  name();
+});
+return (knobs) => {
+  set = knobs;
+  demo.style.setProperty("--scale", knobs.scale);
+  if (beat) start();
+};
+'''

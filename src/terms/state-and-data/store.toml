@@ -2,7 +2,10 @@ term = "Store"
 level = "base"
 kind = "standard"
 aliases = ["global store", "state store"]
-sources = ["https://redux.js.org/tutorials/fundamentals/part-4-store"]
+sources = [
+  "https://redux.js.org/tutorials/fundamentals/part-4-store",
+  "https://redux.js.org/style-guide/",
+]
 
 [what]
 ru = "Общее хранилище state для всей страницы. Любая её часть берёт данные отсюда, поэтому шапка и корзина показывают одно и то же."
@@ -47,6 +50,10 @@ en = "A part of the store about one topic: cart, user, filters."
 name = "library"
 ru = "Например, Redux Toolkit или Zustand для React, Pinia для Vue."
 en = "For example, Redux Toolkit or Zustand for React, Pinia for Vue."
+
+[tip]
+ru = "Кладите в общий store только то, что нужно в разных местах. Черновики форм и открытость меню оставляйте в самих компонентах."
+en = "Put only data that several places need into the shared store. Keep form drafts and open-menu flags inside their components."
 
 [prompt]
 ru = "Вынеси корзину в общий store. Шапка и страница корзины должны читать количество оттуда, а кнопка товара — отправлять action addItem. Своих копий количества в компонентах не держи."

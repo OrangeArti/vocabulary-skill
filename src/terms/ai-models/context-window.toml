@@ -1,0 +1,145 @@
+term = "Context window"
+level = "base"
+kind = "standard"
+aliases = ["context length", "context size"]
+sources = [
+  "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+]
+
+[what]
+ru = "Всё, что модель видит, пока отвечает: указания, файлы, переписка и сам ответ. Чего в окне нет, о том она не помнит."
+en = "Everything the model can see while it answers: instructions, files, the chat and the answer itself. It does not remember what is outside."
+
+[search]
+ru = ["почему ИИ забыл начало разговора", "сколько текста помещается в нейросеть", "память чата закончилась", "окно контекста"]
+en = ["why AI forgot the start of the chat", "how much text fits into a model", "chat got too long", "AI forgets earlier messages"]
+
+[[parts]]
+name = "files"
+side = "above"
+ru = "Файлы и документы, которые вы приложили или агент открыл сам."
+en = "Files and documents you attached or the agent opened."
+
+[[parts]]
+name = "history"
+side = "above"
+ru = "Переписка. Растёт с каждой репликой, даже короткой."
+en = "The conversation. It grows with every message, even a short one."
+pro = { ru = "Новая задача — новый чат. Старая переписка занимает место и сбивает.", en = "New task, new chat. Old conversation takes up room and distracts." }
+
+[[parts]]
+name = "free space"
+side = "above"
+ru = "Остаток. Сюда должен поместиться и ответ."
+en = "What is left. The answer has to fit here too."
+
+[[options]]
+name = "size"
+ru = "Размер измеряют в токенах, у каждой модели он свой."
+en = "Measured in tokens; every model has its own size."
+
+[[options]]
+name = "compaction"
+ru = "Сжатие: старую переписку заменяют коротким пересказом. Мелочи при этом теряются."
+en = "Old conversation is replaced with a short summary. Small details get lost."
+
+[[options]]
+name = "overflow"
+ru = "Не поместилось: программа вернёт ошибку, сожмёт начало или отбросит его. Зависит от продукта."
+en = "Too much: the app returns an error, summarizes the start or drops it. It depends on the product."
+
+[[options]]
+name = "context rot"
+ru = "Чем больше текста в окне, тем хуже модель находит в нём нужное."
+en = "The more text in the window, the worse the model finds what matters."
+
+[tip]
+ru = "Кладите в окно нужное, а не всё подряд: чем оно полнее, тем ниже точность. Под новую задачу начинайте новый чат."
+en = "Put in what matters, not everything: accuracy falls as the window fills up. Start a new chat for a new task."
+
+[[practice]]
+ru = "Начните новый чат, когда меняется задача."
+en = "Start a new chat when the task changes."
+
+[[practice]]
+ru = "Дайте только те файлы, без которых задачу не решить."
+en = "Give only the files the task cannot do without."
+
+[[practice]]
+ru = "Запишите важные решения в файл проекта: он переживёт и сжатие, и новый чат."
+en = "Write key decisions into a project file: it survives both compaction and a new chat."
+
+[[practice]]
+ru = "Повторите главное условие, если разговор затянулся."
+en = "Repeat the main condition if the chat has grown long."
+
+[prompt]
+ru = "Контекст заканчивается. Запиши в docs/handoff.md, что решили, какие файлы изменили, что осталось и как проверить. Коротко, без пересказа переписки. Я продолжу в новом чате с этого файла."
+en = "We are running out of context. Write to docs/handoff.md what we decided, which files changed, what is left and how to check it. Keep it short and do not retell the chat. I will continue from this file in a new chat."
+
+[[confused]]
+name = "token"
+ru = "Единица, в которой меряют окно. Само окно — вместимость."
+en = "The unit the window is measured in. The window is the capacity."
+
+[[confused]]
+name = "RAG"
+ru = "Способ положить в окно только подходящие куски документов."
+en = "A way to put only the matching pieces of your documents into the window."
+
+[demo]
+html = '''
+<div class="bar"><i class="rules"></i><i class="files" data-is="files"></i><i class="chat" data-is="history"></i><i class="free" data-is="free space"></i></div>
+<p class="first"><small>[[Начало чата|Start of the chat]]</small> <span>[[Библиотека закрыта по средам|The library is closed on Wednesdays]]</span></p>
+<div class="acts">
+  <button type="button" class="btn ghost" value="file">[[+ Файл|+ File]]</button>
+  <button type="button" class="btn ghost" value="chat">[[+ Реплики|+ Messages]]</button>
+  <button type="button" class="btn ghost" value="squeeze">[[Сжать|Compact]]</button>
+  <button type="button" class="btn" value="ask">[[Когда закрыто?|Closed when?]]</button>
+</div>
+<p class="note" role="status">[[Занято 60%|60% full]]</p>
+<p class="fine">[[Упрощённая модель, ответы готовы заранее|A simplified model with prepared answers]]</p>
+'''
+css = '''
+.bar { display: flex; gap: 2px; height: 48px; padding: 4px; border-radius: 10px; background: #fff; }
+.bar i { flex: 0 1 auto; min-width: 8px; border-radius: 5px; transition: width 0.3s ease-out; }
+.rules { width: 10%; background: var(--ink); }
+.files { background: #2f7fb8; }
+.chat { background: #f0a020; }
+.bar .free { flex: 1 1 8px; background: repeating-linear-gradient(135deg, #e6eaf2 0 5px, #fff 5px 10px); }
+.full { box-shadow: 0 0 0 4px #ff8d7a; }
+.first { margin: 12px 0; padding: 8px 12px; border: 2px solid #f0a020; border-radius: 4px 14px 14px 14px; background: #fff; color: var(--ink); font-size: 0.9375rem; line-height: 1.3; }
+.first small { display: block; color: var(--muted); font-size: 0.8125rem; }
+.first.gone { border: 2px dashed #fff; background: none; color: #fff; }
+.gone small { color: #fff; }
+.gone span { text-decoration: line-through; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.acts .btn { min-height: 40px; padding: 0 4px; font-size: 0.875rem; }
+.acts .btn:not(.ghost) { border-color: #fff; }
+.note { min-height: 48px; line-height: 1.3; }
+.fine { font-size: 0.8125rem; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+'''
+js = '''
+const bar = demo.querySelector(".bar"), first = demo.querySelector(".first"), note = demo.querySelector(".note");
+let files = 25, chat = 25, kept = true;
+function show() {
+  demo.querySelector(".files").style.width = files + "%";
+  demo.querySelector(".chat").style.width = chat + "%";
+  bar.classList.toggle("full", files + chat >= 80);
+  first.classList.toggle("gone", !kept);
+}
+const ACTS = {
+  file() { if (files < 75) files += 25; return fit(); },
+  chat() { chat += 20; return fit(); },
+  squeeze() { chat = Math.min(chat, 8); return kept ? ["Вместо переписки короткий пересказ. Про среду в нём есть", "The chat is now a short summary. Wednesday is still in it"] : ["Пересказ короткий, но про среду в нём уже ничего нет", "The summary is short, but Wednesday was lost before it"]; },
+  ask() { return kept ? ["«По средам». Начало чата ещё в окне", "“On Wednesdays.” The start of the chat is still in the window"] : ["«Не знаю». Начало чата выпало из окна", "“I don’t know.” The start of the chat fell out of the window"]; },
+};
+function fit() {
+  const extra = files + chat - 90;
+  if (extra > 0) { chat = Math.max(0, chat - extra); kept = false; return ["Окно полно: начало чата выпало", "The window is full: the start of the chat fell out"]; }
+  return ["Занято " + (files + chat + 10) + "%", files + chat + 10 + "% full"];
+}
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => { const said = ACTS[button.value](); show(); kit.say(note, ...said); });
+show();
+'''

@@ -1,0 +1,162 @@
+term = "Human in the loop"
+level = "base"
+kind = "heuristic"
+aliases = ["HITL", "approval step"]
+sources = [
+  "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+  "https://web.dev/learn/ai/ux-patterns",
+]
+
+[what]
+ru = "Человек одобряет, правит или отклоняет действие ИИ до того, как оно случится. Чем дороже ошибка, тем строже проверка."
+en = "A person approves, edits or rejects an AI action before it happens. The more a mistake costs, the stricter the check."
+
+[search]
+ru = ["чтобы ИИ спрашивал перед действием", "подтверждение действий агента", "человек проверяет решение нейросети", "агент без спроса удалил файлы"]
+en = ["make AI ask before acting", "approve agent actions", "person checks the AI decision"]
+
+[[parts]]
+name = "risk"
+side = "above"
+ru = "Цена ошибки. По ней решают, спрашивать ли человека."
+en = "The cost of a mistake. It decides whether to ask a person."
+
+[[parts]]
+name = "exact change"
+side = "below"
+ru = "Что именно изменится: было и станет, кому, сколько."
+en = "What exactly will change: before and after, who, how many."
+pro = { ru = "«Отправить письмо?» мало. Покажите текст, число получателей и первого из них.", en = "“Send the email?” is not enough. Show the text, the number of recipients and the first one." }
+
+[[options]]
+name = "low"
+ru = "Прочитать файл, поискать. Достаточно проверить права."
+en = "Read a file, search. Checking access is enough."
+
+[[options]]
+name = "medium"
+ru = "Записать файл. Нужно одобрение человека."
+en = "Write a file. Needs a person’s approval."
+
+[[options]]
+name = "high"
+ru = "Отправить письмо, запустить код. Одобрение, и действие не должно измениться после него."
+en = "Send an email, run code. Approval, and the action must not change after it."
+
+[[options]]
+name = "critical"
+ru = "Удалить записи, перевести деньги. Одобрение и повторный вход."
+en = "Delete records, move money. Approval plus signing in again."
+
+[[knobs]]
+id = "gate"
+ru = "Спрашивать с риска"
+en = "Ask from risk"
+choices = ["medium", "high", "critical", "low"]
+good = ["medium"]
+
+[tip]
+ru = "Спрашивайте по риску, а не каждый раз: если окон много, часто жмут «да» не читая. Чтение пропускайте, запись и отправку — нет."
+en = "Ask by risk, not every time: with too many prompts people often click yes without reading. Let reads through, stop writes and sends."
+
+[[practice]]
+ru = "Выпишите всё, что агент умеет, и поставьте каждому действию риск."
+en = "List everything the agent can do and give each action a risk level."
+
+[[practice]]
+ru = "Держите этот список там, где агент не может его изменить."
+en = "Keep the list where the agent cannot change it."
+
+[[practice]]
+ru = "Покажите в запросе, что именно изменится."
+en = "Show in the request what exactly will change."
+
+[[practice]]
+ru = "Дайте три выхода: одобрить, поправить, отклонить."
+en = "Offer three ways out: approve, edit, reject."
+
+[[practice]]
+ru = "Записывайте, кто и что одобрил."
+en = "Log who approved what."
+
+[prompt]
+ru = "Добавь подтверждение действий агента. Раздели их на риск low, medium, high и critical, таблицу держи на сервере. Начиная с {gate} действие ждёт человека: покажи, что изменится, и кнопки «Одобрить», «Изменить», «Отклонить». Для critical попроси войти ещё раз. Если риск неизвестен, не выполняй. Решения пиши в лог."
+en = "Add approval for agent actions. Split them into low, medium, high and critical risk and keep the table on the server. From {gate} up, the action waits for a person: show what will change and the buttons Approve, Edit, Reject. For critical, ask to sign in again. If the risk is unknown, do not run it. Log the decisions."
+
+[[confused]]
+name = "alert dialog"
+ru = "Переспрашивает человека о его собственном нажатии. Здесь человек проверяет чужое решение."
+en = "Asks people about their own click. Here a person checks someone else’s decision."
+
+[[confused]]
+name = "undo"
+ru = "Отменяет уже сделанное. Здесь действие ещё не случилось."
+en = "Reverses what is done. Here the action has not happened yet."
+
+[demo]
+html = '''
+<ol class="queue"><li data-is="risk"></li></ol>
+<div class="acts"><button type="button" class="btn yes">[[Одобрить|Approve]]</button><button type="button" class="btn ghost no">[[Отклонить|Reject]]</button></div>
+<div class="change" data-is="exact change" role="status"></div>
+'''
+css = '''
+.queue { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.queue li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 20px; gap: 8px; align-items: center; min-height: 34px; padding: 3px 8px 3px 4px; border-radius: 7px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.2; }
+.queue .waits { box-shadow: 0 0 0 3px var(--point); font-weight: 700; }
+.risk { padding: 3px 0; border-radius: 5px; font-size: 0.75rem; font-weight: 700; text-align: center; }
+.low { background: #d3efd7; color: #14532d; }
+.medium { background: #ffe9a8; color: #5a3a00; }
+.high { background: #ffcfa6; color: #6b2a00; }
+.critical { background: #a3200f; color: #fff; }
+.mark { font-weight: 800; text-align: center; }
+.mark svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 8px; }
+.acts .btn { min-height: 40px; padding: 0 4px; font-size: 0.875rem; }
+.acts .yes { border-color: #fff; }
+.acts .alone { grid-column: 1 / -1; }
+.change { min-height: 62px; padding: 8px 12px; border-radius: 8px; background: #06212a; font-size: 0.9375rem; line-height: 1.4; }
+.change b { display: block; font-size: 0.8125rem; }
+del { color: #ffb4a8; }
+ins { color: #a8e6a1; text-decoration: none; font-weight: 700; }
+'''
+js = '''
+const LEVELS = ["low", "medium", "high", "critical"];
+const JOBS = [
+  { name: ["Прочитать меню", "Read the menu"], text: ["Читает menu.csv, ничего не меняет", "Reads menu.csv, changes nothing"] },
+  { name: ["Исправить цену", "Change a price"], was: ["Капучино 180", "Cappuccino 3.20"], will: ["210", "3.60"] },
+  { name: ["Написать гостям", "Email the guests"], text: ["«В субботу закрыты», 214 адресов", "“Closed on Saturday”, 214 addresses"] },
+  { name: ["Удалить брони", "Delete bookings"], text: ["1 380 записей до 2024 года, вернуть нельзя", "1,380 records before 2024, cannot be undone"] },
+];
+const ICONS = { done: "M3 10l4 4 9-10", no: "M4 4l11 11M15 4L4 15", wait: "M6 4v11M13 4v11", next: "M9.5 9.5h.1" };
+const queue = demo.querySelector(".queue"), yes = demo.querySelector(".yes"), no = demo.querySelector(".no"), change = demo.querySelector(".change");
+let gate = 1, states = [], at = 0;
+const element = (name, className, text) => { const made = document.createElement(name); made.className = className; if (text) kit.say(made, ...text); return made; };
+const rows = JOBS.map((job, index) => {
+  const row = element("li", ""), risk = element("span", "risk " + LEVELS[index]), mark = element("span", "mark");
+  risk.textContent = LEVELS[index];
+  if (!index) risk.dataset.is = "risk";
+  row.append(risk, element("span", "", job.name), mark);
+  return row;
+});
+queue.replaceChildren(...rows);
+function advance() { while (at < JOBS.length && at < gate) states[at++] = "done"; show(); }
+function show() {
+  rows.forEach((row, index) => {
+    const state = states[index] || (index === at ? "wait" : "next");
+    row.classList.toggle("waits", state === "wait");
+    row.querySelector(".mark").innerHTML = '<svg viewBox="0 0 19 19" aria-hidden="true"><path d="' + ICONS[state] + '"/></svg>';
+  });
+  const job = JOBS[at];
+  no.hidden = !job;
+  yes.classList.toggle("alone", !job);
+  kit.say(yes, ...(job ? ["Одобрить", "Approve"] : ["Сначала", "Start over"]));
+  if (!job) return kit.say(change, "Очередь пуста, решения записаны", "The queue is empty, decisions are logged");
+  const title = element("b", "", ["Что изменится", "What will change"]);
+  if (job.text) return change.replaceChildren(title, element("span", "", job.text));
+  change.replaceChildren(title, element("del", "", job.was), " ", element("ins", "", job.will));
+}
+function restart() { states = []; at = 0; advance(); }
+yes.addEventListener("click", () => { if (at === JOBS.length) return restart(); states[at++] = "done"; show(); });
+no.addEventListener("click", () => { states[at++] = "no"; show(); });
+return (knobs) => { gate = LEVELS.indexOf(knobs.gate); restart(); };
+'''

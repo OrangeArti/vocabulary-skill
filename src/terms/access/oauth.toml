@@ -48,6 +48,10 @@ name = "PKCE"
 ru = "Защита, при которой украденный код бесполезен без второй половины."
 en = "A protection that makes a stolen code useless without its other half."
 
+[tip]
+ru = "Адрес возврата сравнивайте с заранее записанным точно, знак в знак, без масок и «начинается с»."
+en = "Match the return address against the registered one exactly, character for character, with no wildcards or \"starts with\"."
+
 [prompt]
 ru = "Подключи календарь через OAuth 2.0: authorization code с PKCE. Проси только scope на чтение событий. Токены храни на сервере и сделай кнопку «Отключить», которая их отзывает."
 en = "Connect the calendar through OAuth 2.0: authorization code with PKCE. Ask only for the scope that reads events. Keep tokens on the server and add a Disconnect button that revokes them."

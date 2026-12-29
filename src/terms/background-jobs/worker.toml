@@ -5,6 +5,7 @@ aliases = ["background worker", "job runner"]
 sources = [
   "https://docs.celeryq.dev/en/stable/userguide/workers.html",
   "https://www.rabbitmq.com/tutorials/tutorial-two-python",
+  "https://github.com/sidekiq/sidekiq/wiki/Best-Practices",
 ]
 
 [what]
@@ -53,6 +54,10 @@ en = "Number of workers"
 value = 2
 min = 1
 max = 4
+
+[tip]
+ru = "Кладите в задание не весь объект, а его номер: свежие данные worker прочтёт из базы в момент выполнения."
+en = "Put an ID in the job, not the whole object: the worker then reads fresh data from the database when it runs."
 
 [prompt]
 ru = "Вынеси создание PDF в background worker: запрос только ставит job в очередь и сразу отвечает. Запусти {workers} worker, каждому заданию дай timeout 60 секунд и до 3 попыток. Статус показывай на странице."

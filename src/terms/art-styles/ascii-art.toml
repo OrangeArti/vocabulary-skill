@@ -1,0 +1,153 @@
+term = "ASCII art"
+level = "base"
+kind = "historical"
+aliases = ["text art", "ANSI art", "typewriter art"]
+sources = [
+  "https://en.wikipedia.org/wiki/ASCII_art",
+  "https://en.wikipedia.org/wiki/ANSI_art",
+]
+
+[what]
+ru = "Картинка, набранная из букв и знаков. Густые знаки, как @ и #, дают плотный тон, редкие, как точка, едва заметный."
+en = "A picture typed out of letters and signs. Dense characters such as @ and # give a strong tone, sparse ones such as a dot a faint one."
+
+[search]
+ru = ["картинка из символов", "рисунок буквами", "портрет из текста", "символьная графика", "аски арт"]
+en = ["picture made of characters", "drawing with letters", "text symbols image"]
+
+[[parts]]
+name = "character grid"
+side = "above"
+ru = "Сетка знаков одинаковой ширины. Каждая клетка — одна точка картинки."
+en = "A grid of equally wide characters. Each cell is one dot of the picture."
+pro = { ru = "Клетка выше своей ширины примерно вдвое, поэтому строк берут вдвое меньше, чем столбцов. Иначе круг вытянется.", en = "A cell is about twice as tall as it is wide, so use half as many rows as columns. Otherwise a circle stretches." }
+
+[[parts]]
+name = "density ramp"
+side = "below"
+ru = "Знаки по порядку, от пустого к самому густому. По нему яркость превращается в букву."
+en = "Characters in order from empty to densest. It turns brightness into a letter."
+
+[[options]]
+name = "ASCII"
+ru = "Только 95 печатных знаков: латиница, цифры, знаки препинания. Самый узнаваемый вид."
+en = "Only the 95 printable characters: Latin letters, digits, punctuation. The most recognizable look."
+
+[[options]]
+name = "ANSI"
+ru = "Набор из 256 знаков с квадратами и рамками, 16 цветов текста и 8 цветов фона."
+en = "A set of 256 characters with blocks and frames, 16 text colors and 8 background colors."
+
+[[options]]
+name = "outline"
+ru = "Контур из `/ \\ | _` без полутонов. Подходит для логотипа или маленького значка."
+en = "A contour of `/ \\ | _` with no shades. Good for a logo or a small sign."
+
+[[options]]
+name = "best for"
+ru = "Афиши, обложки, музыка, хакерская и ретротема, заставка программы в терминале."
+en = "Posters, covers, music, hacker and retro themes, a splash screen in a terminal."
+
+[[knobs]]
+id = "columns"
+ru = "Знаков в строке"
+en = "Characters per row"
+value = 44
+min = 16
+max = 80
+step = 2
+
+[[knobs]]
+id = "set"
+ru = "Набор"
+en = "Set"
+choices = ["ASCII", "blocks"]
+
+[tip]
+ru = "Генераторы часто рисуют шум, похожий на буквы. Сделайте контрастную картинку и прогоните её через настоящий конвертер в символы."
+en = "Generators often paint noise that only looks like letters. Make a high-contrast picture and run it through a real character converter."
+
+[[practice]]
+ru = "Возьмите простой сюжет с одним источником света: лицо, предмет, силуэт."
+en = "Pick a simple subject with one light source: a face, an object, a silhouette."
+
+[[practice]]
+ru = "Поднимите контраст и уберите фон: мелкие детали в знаках пропадут."
+en = "Raise the contrast and drop the background: small details vanish in characters."
+
+[[practice]]
+ru = "Переведите яркость в знаки и подберите ширину: чем меньше знаков в строке, тем условнее рисунок."
+en = "Map brightness to characters and choose the width: fewer characters per row make the drawing more abstract."
+
+[[practice]]
+ru = "Наберите результат моноширинным шрифтом с плотными строками."
+en = "Set the result in a monospaced font with tight lines."
+
+[[practice]]
+ru = "На сайте спрячьте знаки от скринридера и дайте картинке обычное описание."
+en = "On a site, hide the characters from screen readers and give the picture a plain description."
+
+[prompt]
+ru = "Сделай на первом экране ASCII art: переведи картинку в знаки на canvas, {columns} знаков в строке, набор {set}, моноширинный шрифт, один зелёный цвет на почти чёрном. Свет следует за курсором. Скрой знаки от скринридера и добавь текстовое описание. На телефоне уменьши число знаков."
+en = "Put ASCII art on the first screen: convert the picture to characters with canvas, {columns} characters per row, the {set} set, a monospaced font, one green on near black. The light follows the cursor. Hide the characters from screen readers and add a text description. Use fewer characters on a phone."
+
+[image]
+ru = "Портрет, целиком составленный из знаков пишущей машинки: густые @ и # на свету, точки и пустота в тенях, одна зелёная краска на чёрном, ровная видимая сетка знаков, вид строго спереди, без обычного рисунка под знаками."
+en = "A portrait built entirely from typewriter characters: dense @ and # in the highlights, dots and blank space in the shadows, a single green ink on black, a visible even character grid, straight frontal view, no ordinary drawing under the characters."
+
+[[confused]]
+name = "pixel art"
+ru = "Рисуют цветными квадратами, а не буквами."
+en = "Drawn with colored squares, not letters."
+
+[[confused]]
+name = "terminal style"
+ru = "Весь интерфейс выглядит как командная строка. ASCII art — отдельная картинка."
+en = "A whole interface that looks like a command line. ASCII art is a single picture."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="screen">
+  <p class="hidden">[[Шар, нарисованный знаками|A ball drawn with characters]]</p>
+  <pre class="art" data-is="character grid" aria-hidden="true"></pre>
+  <pre class="ramp" data-is="density ramp" aria-hidden="true"></pre>
+</div>
+<label class="light">[[Свет|Light]] <input type="range" min="0" max="100" value="22"></label>
+'''
+css = '''
+.screen { padding: 12px; border-radius: 12px; background: #07130c; color: #5dff9b; container-type: inline-size; cursor: crosshair; }
+pre { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+.art { width: max-content; margin: 0 auto; font-size: calc(100cqi / var(--columns, 44) / 0.605); line-height: 1.15; }
+.ramp { width: max-content; margin: 10px auto 0; padding: 2px 8px; border: 1px solid #2f8f57; border-radius: 4px; font-size: 1rem; letter-spacing: 0.2em; }
+.light { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 600; }
+.light input { flex: 1; min-width: 0; accent-color: var(--accent); }
+'''
+js = '''
+const RAMPS = { ASCII: " .:-=+*#%@", blocks: " ░▒▓█" };
+const art = demo.querySelector(".art");
+const ramp = demo.querySelector(".ramp");
+const slider = demo.querySelector(".light input");
+let set = { columns: 44, set: "ASCII" }, light = { x: -0.55, y: -0.6 };
+function draw() {
+  const signs = RAMPS[set.set], rows = Math.round(set.columns * 0.42), length = Math.hypot(light.x, light.y, 0.7);
+  let text = "";
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < set.columns; column++) {
+      const x = ((column + 0.5) / set.columns * 2 - 1) * 1.25, y = (row + 0.5) / rows * 2 - 1, inside = 1 - x * x - y * y;
+      const glow = inside > 0 ? Math.max(0.12, (x * light.x + y * light.y + Math.sqrt(inside) * 0.7) / length) : 0;
+      text += signs[Math.min(signs.length - 1, Math.round(glow * (signs.length - 1)))];
+    }
+    text += "\n";
+  }
+  art.textContent = text;
+  ramp.textContent = signs;
+}
+slider.addEventListener("input", () => { light = { x: slider.value / 50 - 1, y: -0.6 }; draw(); });
+demo.querySelector(".screen").addEventListener("pointermove", (event) => {
+  const box = art.getBoundingClientRect();
+  light = { x: (event.clientX - box.left) / box.width * 2 - 1, y: (event.clientY - box.top) / box.height * 2 - 1 };
+  draw();
+});
+return (knobs) => { set = knobs; art.style.setProperty("--columns", set.columns); draw(); };
+'''

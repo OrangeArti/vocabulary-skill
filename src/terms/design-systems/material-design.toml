@@ -6,6 +6,7 @@ sources = [
   "https://m3.material.io/",
   "https://developer.android.com/develop/ui/compose/designsystems/material3",
   "https://support.google.com/accessibility/android/answer/7101858",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -64,6 +65,10 @@ name = "elevation"
 ru = "Высота над фоном. В Material 3 её чаще показывают оттенком, чем тенью."
 en = "Height above the background. Material 3 shows it more by tint than by shadow."
 
+[tip]
+ru = "Скругления вложенных блоков согласуйте: внутреннее не больше внешнего, обычно внешнее минус отступ."
+en = "Match nested corners: the inner radius is no larger than the outer one, usually the outer radius minus the gap."
+
 [prompt]
 ru = "Сделай экран по Material Design 3: top app bar, список, FAB для нового письма и navigation bar на три раздела. Палитру построй из одного seed color, скругления бери из шкалы M3, области нажатия — не меньше 48 dp."
 en = "Build the screen with Material Design 3: a top app bar, a list, a FAB for a new email and a navigation bar with three sections. Generate the palette from one seed color, take corners from the M3 scale and keep touch targets at 48 dp or more."
@@ -115,6 +120,7 @@ svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 .nav [aria-pressed="true"] svg { background: var(--box); color: var(--on-box); }
 .wave { position: absolute; width: 160px; height: 160px; margin: -80px; border-radius: 50%; background: currentColor; pointer-events: none; }
 .seeds button { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: var(--seed); }
+:focus-visible { outline-color: var(--visual); }
 '''
 js = '''
 // Готовые палитры M3: фон, контейнер, текст на нём

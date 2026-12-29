@@ -1,0 +1,165 @@
+term = "Identical card grid"
+level = "base"
+kind = "heuristic"
+aliases = ["card soup", "three feature cards", "SaaS cards", "cards in cards"]
+sources = [
+  "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4",
+  "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+  "https://impeccable.style/slop/",
+  "https://gigazine.net/gsc_news/en/20260423-design-slop/",
+]
+
+[what]
+ru = "Всё на странице разложено по одинаковым коробочкам со значком сверху. Размер у всех один, поэтому непонятно, что главное."
+en = "Everything on the page sits in the same little box with an icon on top. All are one size, so nothing looks important."
+
+[search]
+ru = ["три одинаковые карточки", "все блоки одинаковые", "карточки в карточках", "слишком много карточек на странице", "иконка заголовок текст три раза"]
+en = ["three identical boxes", "too many cards on the page", "icon title text repeated", "everything is a card"]
+
+[[parts]]
+name = "lead item"
+side = "above"
+ru = "Главное предложение. В одинаковой сетке оно тонет, в продуманной занимает больше всех места."
+en = "The main offer. In an even grid it drowns, in a planned one it takes the most room."
+
+[[parts]]
+name = "picture"
+side = "above"
+ru = "Картинка: значок на цветной плитке или сам товар."
+en = "The picture: an icon on a tinted tile, or the product itself."
+pro = { ru = "Замените значок рисунком или фото товара. Если показать нечего, уберите и плитку.", en = "Swap the icon for a drawing or photo of the product. If there is nothing to show, drop the tile too." }
+
+[[parts]]
+name = "other items"
+side = "below"
+ru = "Остальное. Чаще хватает простых строк с линией между ними."
+en = "Everything else. Plain rows with a line between them are often enough."
+
+[[options]]
+name = "one radius"
+ru = "Одинаковое скругление у карточки, кнопки и картинки, без разницы в важности."
+en = "The same rounding on the card, the button and the image, whatever their importance."
+
+[[options]]
+name = "nested cards"
+ru = "Карточка внутри карточки. Внутреннюю рамку почти всегда заменяет отступ или линия."
+en = "A card inside a card. Spacing or a line can almost always replace the inner frame."
+
+[[options]]
+name = "instead of cards"
+ru = "Отступы, столбцы, линии, список, один крупный пример."
+en = "Spacing, columns, lines, a list, one large example."
+
+[[options]]
+name = "when cards fit"
+ru = "Карточку целиком нажимают, перетаскивают или сравнивают: товар, файл, задача на доске."
+en = "The whole card is clicked, dragged or compared: a product, a file, a task on a board."
+
+[[options]]
+name = "not proof"
+ru = "Такую сетку делали и до нейросетей: это признак шаблона, а не ИИ. Одинаковые карточки со значком нашлись у 20,1% из 500 проектов с Show HN."
+en = "People built this grid before AI as well: it is a sign of a template, not of AI. Identical icon cards were on 20.1% of 500 Show HN projects."
+
+[tip]
+ru = "Уберите рамку, тень и фон. Если всё по-прежнему понятно, карточка не нужна: хватит отступа или линии."
+en = "Remove the border, shadow and background. If it is still clear, you do not need a card: spacing or a line will do."
+
+[[practice]]
+ru = "Выпишите блоки и отметьте один главный."
+en = "List the blocks and mark the single most important one."
+
+[[practice]]
+ru = "Дайте главному больше места и настоящую картинку."
+en = "Give it more room and a real picture."
+
+[[practice]]
+ru = "Остальное поставьте строками или столбцами без рамок."
+en = "Set the rest as rows or columns without frames."
+
+[[practice]]
+ru = "Верните рамку только тому, что нажимают или перетаскивают целиком."
+en = "Bring a frame back only for things that are clicked or dragged as a whole."
+
+[prompt]
+ru = "Убери сетку одинаковых карточек. Главное здесь — липовый мёд: покажи его крупно, с рисунком банки и ценой. Экскурсию и доставку сделай двумя простыми строками с линией между ними, без рамок, теней и значков на плитках. Карточку оставь только там, где её нажимают целиком."
+en = "Remove the grid of identical cards. The main thing here is the linden honey: show it large, with a drawing of the jar and the price. Make the tour and the delivery two plain rows with a line between them, with no frames, shadows or icon tiles. Keep a card only where the whole card is clickable."
+
+[[confused]]
+name = "card"
+ru = "Полезный компонент. Беда начинается, когда в карточку кладут всё подряд."
+en = "A useful component. Trouble starts when everything goes into one."
+
+[[confused]]
+name = "bento grid"
+ru = "Там плитки нарочно разного размера: крупная важнее мелкой."
+en = "Its tiles differ in size on purpose: a large one matters more than a small one."
+
+[[confused]]
+name = "feature section"
+ru = "Раздел о возможностях. Сетка из трёх карточек — лишь один из способов его сделать."
+en = "A section about features. Three cards are only one way to build it."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="shelf" data-look="cards">
+  <i class="at" data-is="other items"></i>
+  <div class="item lead" data-is="lead item">
+    <span class="art">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg>
+      <svg class="jar" viewBox="0 0 100 116" data-is="picture" aria-hidden="true">
+        <path d="M18 34h64q10 8 10 22v42q0 14-14 14H22q-14 0-14-14V56q0-14 10-22z" fill="#fff" opacity="0.55"/>
+        <path d="M13 48h74q2 4 2 10v38q0 12-12 12H23q-12 0-12-12V58q0-6 2-10z" fill="#d97a00"/><path d="M20 56q-2 22 1 42" fill="none" stroke="#ffd27a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M20 16h60v16H20z" fill="#3b2408"/><path d="M14 8q36-10 72 0l4 16q-6 6-10 0-5 6-10 0-5 6-10 0-5 6-10 0-5 6-10 0-5 6-10 0-5 6-10 0-4 6-10 0z" fill="#fff8e6" stroke="#3b2408" stroke-width="2"/>
+        <path d="M32 62h48v34H32z" fill="#fff8e6"/><path d="M56 68l3 5 5-3-2 6h5l-5 4 4 4-6-1-1 6h-3l-1-6-6 1 4-4-5-4h5l-2-6 5 3z" fill="#5a7a1e"/>
+      </svg>
+    </span>
+    <b>[[Липовый мёд|Linden honey]]</b><small>[[900 ₽ за литр|$12 a jar]]</small>
+  </div>
+  <div class="others" data-is="other items">
+    <div class="item"><span class="art"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></span><b>[[Пасека|Bee yard]]</b><small>[[тур по субботам|Saturday tours]]</small></div>
+    <div class="item"><span class="art" data-is="picture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><b>[[Доставка|Delivery]]</b><small>[[по городу за день|in a day]]</small></div>
+  </div>
+</div>
+<div class="looks" role="group" aria-label="Look">
+  <button type="button" value="cards" aria-pressed="true">[[Карточки|Cards]]</button>
+  <button type="button" value="bare" aria-pressed="false">[[Без рамок|No frames]]</button>
+  <button type="button" value="own" aria-pressed="false">[[По делу|On purpose]]</button>
+</div>
+'''
+css = '''
+.shelf { position: relative; display: grid; grid-template-columns: 1fr 2fr; gap: 6px; align-content: center; min-height: 184px; container-type: inline-size; }
+/* Отсюда идёт выноска: точка стоит над промежутком между кнопками */
+.at { position: absolute; bottom: 0; left: calc(66.667% + 1.5px); width: 1px; height: 1px; }
+.at.hot { outline: 0; }
+.others { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.item { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 14px 3px; border: 1px solid #dde1ea; border-radius: 14px; background: #fff; box-shadow: 0 6px 14px rgb(0 0 0 / 0.1); text-align: center; }
+.item b { font-size: 0.875rem; line-height: 1.15; }
+.item small { color: var(--muted); font-size: 0.8125rem; line-height: 1.25; }
+.art { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e6e4fb; }
+.icon { width: 22px; fill: none; stroke: #4f46e5; stroke-width: 2; stroke-linejoin: round; }
+.jar { display: none; }
+[data-look="bare"] .item { border-color: transparent; background: none; box-shadow: none; }
+[data-look="own"] { grid-template-columns: 1fr; gap: 0; }
+[data-look="own"] .lead { grid-template-columns: auto 1fr; grid-template-rows: 1fr 1fr; justify-items: start; column-gap: 16px; min-height: 116px; padding: 12px 14px; border: 0; border-radius: 0; background: #ffc12e; box-shadow: none; text-align: left; }
+[data-look="own"] .lead .art { grid-row: span 2; align-self: center; width: clamp(80px, 22cqi, 128px); height: auto; border-radius: 0; background: none; }
+[data-look="own"] .jar { display: block; width: 100%; }
+[data-look="own"] .icon, [data-look="own"] .others .art { display: none; }
+[data-look="own"] .lead b { align-self: end; color: #3b2408; font-size: clamp(1.375rem, 9cqi, 3rem); font-weight: 900; line-height: 1; }
+[data-look="own"] .lead small { color: #3b2408; font-size: 1rem; font-weight: 600; }
+[data-look="own"] .others { grid-template-columns: 1fr; gap: 0; }
+[data-look="own"] .others .item { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 2px; border: 0; border-bottom: 2px solid #3b2408; border-radius: 0; background: none; box-shadow: none; text-align: right; }
+[data-look="own"] .others b { font-size: 1rem; }
+[data-look="own"] .others small { color: var(--ink); }
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.looks button { min-height: 40px; padding: 0 2px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.1; }
+.looks [aria-pressed="true"] { background: var(--ink); color: #fff; }
+'''
+js = '''
+const shelf = demo.querySelector(".shelf"), buttons = [...demo.querySelectorAll(".looks button")];
+for (const button of buttons) button.addEventListener("click", () => {
+  shelf.dataset.look = button.value;
+  for (const other of buttons) other.ariaPressed = other === button;
+});
+'''

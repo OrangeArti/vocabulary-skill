@@ -1,0 +1,184 @@
+term = "Localization"
+level = "base"
+kind = "standard"
+aliases = ["l10n", "i18n", "internationalization"]
+sources = [
+  "https://www.w3.org/International/questions/qa-i18n",
+  "https://www.w3.org/International/articles/article-text-size",
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules",
+]
+
+[what]
+ru = "Подгонка продукта под язык и страну: не только перевод, но и даты, числа, цены, формы слов и длина надписей."
+en = "Fitting a product to a language and country: not only translation but also dates, numbers, prices, plurals and text length."
+
+[search]
+ru = ["перевести сайт на другой язык", "формат даты для разных стран", "1 ночь 2 ночи 5 ночей", "многоязычный интерфейс", "локализация"]
+en = ["translate the app", "date format for each country", "plural forms", "support several languages"]
+
+[[parts]]
+name = "date"
+side = "above"
+ru = "Дата в привычном порядке. 5/3 в США — это 3 мая, а в Европе — 5 марта."
+en = "The date in the familiar order. 5/3 is 3 May in the US and 5 March in Europe."
+
+[[parts]]
+name = "plural form"
+side = "above"
+ru = "Слово рядом с числом. В английском две формы, в русском больше, в арабском шесть."
+en = "The word next to a number. English has two forms, Russian has more, Arabic has six."
+pro = { ru = "Не пишите «ночей» через условие «если не 1». Форму выберет `Intl.PluralRules`.", en = "Do not code “add an s unless it is 1”. `Intl.PluralRules` picks the form for you." }
+
+[[parts]]
+name = "button text"
+ru = "Перевод почти всегда другой длины. Кнопка должна расти вместе с ним."
+en = "A translation is almost always a different length. The button has to grow with it."
+
+[[options]]
+name = "i18n"
+ru = "Подготовка кода, чтобы язык добавлялся без переделки. Между i и n в слове internationalization 18 букв."
+en = "Preparing the code so a language can be added without a rebuild. There are 18 letters between i and n in internationalization."
+
+[[options]]
+name = "l10n"
+ru = "Сама адаптация к языку и стране. Между l и n 10 букв."
+en = "The adaptation itself, for one language and country. 10 letters between l and n."
+
+[[options]]
+name = "locale"
+ru = "Код языка и страны: `en-US`, `en-GB`, `ru-RU`. От него зависят даты и числа."
+en = "A code for language and country: `en-US`, `en-GB`, `ru-RU`. Dates and numbers depend on it."
+
+[[options]]
+name = "Intl"
+ru = "Встроенный в браузер набор: даты, числа, валюты и формы слов для разных языков."
+en = "A set built into the browser: dates, numbers, currencies and plural forms for many languages."
+
+[[options]]
+name = "price"
+ru = "Знак валюты, пробелы и запятая стоят по местным правилам: 1 237,50 € и €1,237.50. Сумма та же."
+en = "The currency sign, spaces and comma follow local rules: €1,237.50 and 1 237,50 €. The amount is the same."
+
+[[options]]
+name = "text expansion"
+ru = "Средняя длина перевода с английского на европейские языки: до 10 знаков — 200–300% исходной, больше 70 — 130%."
+en = "Average length of a translation from English into European languages: 200–300% of the source up to 10 characters, 130% over 70."
+
+[[knobs]]
+id = "nights"
+ru = "Ночей"
+en = "Nights"
+value = 3
+min = 1
+max = 22
+
+[[knobs]]
+id = "button"
+ru = "Ширина кнопки"
+en = "Button width"
+choices = ["flexible", "fixed"]
+
+[tip]
+ru = "Не фиксируйте ширину кнопок: перевод английской надписи до 10 знаков в среднем в 2–3 раза длиннее неё."
+en = "Do not fix button widths: English labels of up to 10 characters average 2–3 times that length once translated."
+
+[[practice]]
+ru = "Вынесите все надписи из кода в словарь: один ключ, по строке на язык."
+en = "Move every text out of the code into a dictionary: one key, one string per language."
+
+[[practice]]
+ru = "Переводите фразу целиком, с местом для числа. Не склеивайте её из кусочков: порядок слов в языках разный."
+en = "Translate whole phrases with a slot for the number. Do not glue pieces together: word order differs."
+
+[[practice]]
+ru = "Отдайте даты, числа, цены и формы слов встроенному `Intl`."
+en = "Leave dates, numbers, prices and plurals to the built-in `Intl`."
+
+[[practice]]
+ru = "Уберите фиксированную ширину и высоту там, где есть текст."
+en = "Remove fixed widths and heights wherever there is text."
+
+[[practice]]
+ru = "Проверьте экран на самом длинном языке и на языке справа налево."
+en = "Check the screen in the longest language and in a right-to-left one."
+
+[prompt]
+ru = "Подготовь карточку брони к localization: en, ru, de, ar. Надписи вынеси в словарь, дату и цену форматируй через Intl, форму слова «ночь» для числа {nights} выбирай через Intl.PluralRules. Ширина кнопки: {button}, текст не обрезается. Для арабского поставь lang и dir=\"rtl\". Валюту не пересчитывай."
+en = "Prepare the booking card for localization: en, ru, de, ar. Move texts into a dictionary, format the date and price with Intl, pick the form of “night” for the number {nights} with Intl.PluralRules. Button width: {button}, the text is never cut off. For Arabic set lang and dir=\"rtl\". Do not convert the currency."
+
+[[confused]]
+name = "translation"
+ru = "Только слова. Localization меняет ещё даты, числа, формы слов и раскладку."
+en = "Only the words. Localization also changes dates, numbers, plurals and layout."
+
+[[confused]]
+name = "RTL layout"
+ru = "Зеркальная раскладка для арабского и иврита. Одна из задач localization."
+en = "A mirrored layout for Arabic and Hebrew. One of the jobs inside localization."
+
+[[confused]]
+name = "currency conversion"
+ru = "Меняет сумму по курсу. Localization меняет лишь запись той же суммы."
+en = "Changes the amount by a rate. Localization only changes how the same amount is written."
+
+[demo]
+html = '''
+<div class="stay">
+  <svg viewBox="0 0 72 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h72v132H0z" fill="#17325c"/><path d="M36 30 72 12v30z" fill="#ffd23f"/><path d="M36 30 0 18v22z" fill="#ffd23f" opacity=".5"/><path d="M27 44h18l6 66H21z" fill="#fff"/><path d="m25.500 60 21 0 1.500 16H24zM22.700 92h26.600l1.700 18H21z" fill="#d5341f"/><path d="M28 24h16v16H28z" fill="#ffd23f"/><path d="M24 40h24v5H24zM26 24l10-10 10 10z" fill="#d5341f"/><path d="M0 116q18-14 36-6t36-2v24H0z" fill="#0b1a33"/></svg>
+  <div class="facts4">
+    <span class="when" data-is="date"></span>
+    <span class="count" role="status"><span data-is="plural form"></span><small lang="en"></small></span>
+    <b class="name"></b>
+    <strong class="sum"></strong>
+    <button type="button" class="book" data-is="button text"></button>
+  </div>
+</div>
+<div class="langs4" role="group" aria-label="Language">
+  <button type="button" value="en-US" lang="en" aria-pressed="false">English</button>
+  <button type="button" value="ru-RU" lang="ru" aria-pressed="true">Русский</button>
+  <button type="button" value="de-DE" lang="de" aria-pressed="false">Deutsch</button>
+  <button type="button" value="ar-EG" lang="ar" aria-pressed="false">العربية</button>
+</div>
+'''
+css = '''
+.langs4 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-top: 10px; }
+.langs4 button { min-height: 36px; padding: 0 3px; border: 0; border-radius: 8px; background: none; color: #fff; font-size: 0.8125rem; font-weight: 600; }
+.langs4 [aria-pressed="true"] { background: #fff; color: var(--ink); }
+.stay { display: grid; grid-template-columns: 44px minmax(0, 1fr); overflow: hidden; border-radius: 14px; background: #fff; color: var(--ink); }
+.stay svg { display: block; width: 100%; height: 0; min-height: 100%; }
+.facts4 { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; align-content: space-between; gap: 6px 4px; min-height: 176px; padding: 12px; font-size: 0.9375rem; line-height: 1.25; }
+.name { grid-column: 1 / -1; font-size: 1.0625rem; }
+.sum { font-size: 1.0625rem; }
+.when, .count { font-size: 0.875rem; white-space: nowrap; }
+.count { display: grid; justify-self: end; font-weight: 700; white-space: nowrap; text-align: end; }
+.count small { color: var(--muted); font: 600 0.75rem/1.3 ui-monospace, Menlo, Consolas, monospace; }
+.sum, .book { grid-column: 1 / -1; justify-self: start; }
+.book { min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #d5341f; color: #fff; font-weight: 700; white-space: nowrap; }
+.fixed .book { width: 92px; overflow: hidden; text-align: start; }
+'''
+js = '''
+const WORDS = {
+  "en-US": { name: "A night in a lighthouse", book: "Book", done: "Booked", one: "{n} night", other: "{n} nights" },
+  "ru-RU": { name: "Ночь на маяке", book: "Забронировать", done: "Забронировано", one: "{n} ночь", few: "{n} ночи", many: "{n} ночей", other: "{n} ночи" },
+  "de-DE": { name: "Eine Nacht im Leuchtturm", book: "Jetzt reservieren", done: "Reserviert", one: "{n} Nacht", other: "{n} Nächte" },
+  "ar-EG": { name: "ليلة في المنارة", book: "احجز الآن", done: "تم الحجز", one: "ليلة واحدة", two: "ليلتان", few: "{n} ليالٍ", many: "{n} ليلة", other: "{n} ليلة" },
+};
+const buttons = [...demo.querySelectorAll(".langs4 button")], stay = demo.querySelector(".stay"), box = demo.querySelector(".facts4");
+let set = { nights: 3, button: "flexible" }, locale = "ru-RU", booked = false;
+function draw() {
+  const words = WORDS[locale], form = new Intl.PluralRules(locale).select(set.nights);
+  box.lang = locale;
+  box.dir = locale === "ar-EG" ? "rtl" : "ltr";
+  demo.querySelector(".name").textContent = words.name;
+  demo.querySelector(".when").textContent = new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(2027, 4, 3));
+  demo.querySelector(".count span").textContent = words[form].replace("{n}", new Intl.NumberFormat(locale).format(set.nights));
+  demo.querySelector(".sum").textContent = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format(set.nights * 412.5);
+  demo.querySelector(".book").textContent = booked ? words.done : words.book;
+  demo.querySelector(".count small").textContent = form;
+  stay.classList.toggle("fixed", set.button === "fixed");
+  for (const button of buttons) button.ariaPressed = button.value === locale;
+}
+for (const button of buttons) button.addEventListener("click", () => { locale = button.value; booked = false; draw(); });
+demo.querySelector(".book").addEventListener("click", () => { booked = !booked; draw(); });
+return (knobs) => { set = { nights: Number(knobs.nights), button: knobs.button }; draw(); };
+'''

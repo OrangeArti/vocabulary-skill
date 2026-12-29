@@ -1,0 +1,181 @@
+term = "Streaming response"
+level = "advanced"
+kind = "standard"
+aliases = ["token streaming", "streamed answer"]
+sources = [
+  "https://platform.claude.com/docs/en/build-with-claude/streaming",
+  "https://developer.chrome.com/docs/ai/render-llm-responses",
+]
+
+[what]
+ru = "Ответ показывают по кускам, пока он ещё готовится. Читать можно сразу, поэтому ждать легче. Так отвечают чаты с ИИ."
+en = "The answer appears piece by piece while it is still being made. You can start reading at once, so waiting feels easier. AI chats do this."
+
+[search]
+ru = ["ответ печатается постепенно", "текст появляется по словам, как в чате с ИИ", "не ждать весь ответ целиком", "потоковый ответ"]
+en = ["text appears word by word", "typing answer like in ChatGPT", "show the answer while it is generated", "stream AI output"]
+
+[[parts]]
+name = "whole answer"
+side = "above"
+ru = "Обычный ответ. Пока он не готов целиком, показать нечего."
+en = "An ordinary answer. Until all of it is ready there is nothing to show."
+
+[[parts]]
+name = "growing text"
+side = "above"
+ru = "Текст прирастает новыми кусками. Уже показанное не меняется."
+en = "Text grows with each new piece. What is already shown stays put."
+pro = { ru = "Не тяните страницу вниз, если человек пролистал вверх: он читает начало.", en = "Do not pull the page down if the person has scrolled up: they are reading the beginning." }
+
+[[parts]]
+name = "stop button"
+side = "below"
+ru = "Прерывает ответ. Уже полученный текст остаётся на экране."
+en = "Cuts the answer short. The text received so far stays on screen."
+
+[[options]]
+name = "delta"
+ru = "Один кусок ответа: слово, часть слова или несколько слов."
+en = "One piece of the answer: a word, part of a word or several words."
+
+[[options]]
+name = "server-sent events"
+ru = "Частый способ доставки: сервер шлёт куски по одному открытому ответу HTTP. Так устроен и Claude API."
+en = "A common way to deliver it: the server sends pieces over one open HTTP response. The Claude API works this way."
+
+[[options]]
+name = "end event"
+ru = "Отдельный сигнал «это всё». Без него не отличить конец ответа от обрыва связи."
+en = "A separate “that is all” signal. Without it you cannot tell the end of an answer from a broken connection."
+
+[[options]]
+name = "break"
+ru = "Связь пропала на середине. Сохраните полученное и предложите продолжить."
+en = "The connection dropped halfway. Keep what has arrived and offer to continue."
+
+[[knobs]]
+id = "interval"
+ru = "Обновлять раз в"
+en = "Update every"
+unit = "ms"
+value = 100
+min = 50
+max = 600
+step = 50
+
+[tip]
+ru = "Сразу попросите кнопку «Стоп» и поведение при обрыве. Текст модели очищайте перед вставкой: в нём может оказаться чужой HTML."
+en = "Ask for a Stop button and for what happens on a break. Sanitize model text before inserting it: it may carry someone else’s HTML."
+
+[[practice]]
+ru = "Покажите состояние ожидания сразу после вопроса, до первого куска."
+en = "Show a waiting state right after the question, before the first piece."
+
+[[practice]]
+ru = "Добавляйте новые куски в конец, не перерисовывая весь текст."
+en = "Append new pieces to the end instead of redrawing the whole text."
+
+[[practice]]
+ru = "Очищайте всё накопленное, а не каждый кусок: опасный тег может прийти по частям."
+en = "Sanitize everything received so far, not each piece: a dangerous tag may arrive in parts."
+
+[[practice]]
+ru = "Замените «Отправить» на «Стоп», пока идёт ответ."
+en = "Swap Send for Stop while the answer is coming."
+
+[[practice]]
+ru = "При обрыве оставьте текст и дайте кнопку «Продолжить»."
+en = "On a break keep the text and offer a Continue button."
+
+[prompt]
+ru = "Показывай ответ модели потоком через server-sent events. Обновляй экран не чаще раза в {interval} ms и добавляй текст в конец, без полной перерисовки. Пока идёт ответ, вместо «Отправить» кнопка «Стоп». При обрыве оставь полученное и покажи «Продолжить». Markdown разбирай потоковым парсером, HTML очищай через DOMPurify."
+en = "Stream the model’s answer with server-sent events. Update the screen at most every {interval} ms and append text instead of redrawing everything. While the answer is coming, show Stop in place of Send. On a break keep what arrived and offer Continue. Parse Markdown with a streaming parser and sanitize HTML with DOMPurify."
+
+[[confused]]
+name = "typewriter"
+ru = "Только анимация: весь текст уже есть, его показывают медленно. Поток экономит ожидание, а печатная машинка добавляет."
+en = "Just an animation: the text is all there and is shown slowly. Streaming saves waiting time, a typewriter effect adds it."
+
+[[confused]]
+name = "streaming SSR"
+ru = "По кускам приходит сама страница, а не ответ на вопрос."
+en = "The page itself arrives in pieces, not the answer to a question."
+
+[[confused]]
+name = "WebSocket"
+ru = "Связь в обе стороны. Для потокового ответа хватает одного направления."
+en = "A two-way connection. A streamed answer needs only one direction."
+
+[demo]
+html = '''
+<div class="duel">
+  <div class="pane whole" data-is="whole answer"><b>[[Целиком|All at once]]</b><p></p><small></small></div>
+  <div class="pane flow" data-is="growing text"><b>[[Потоком|Streamed]]</b><p></p><small></small></div>
+</div>
+<div class="keys">
+  <button type="button" class="ask">[[Как доехать?|How to get there?]]</button>
+  <button type="button" class="stop" data-is="stop button">[[Стоп|Stop]]</button>
+  <button type="button" class="cut">[[Обрыв|Break]]</button>
+</div>
+<p class="hidden" role="status"></p>
+'''
+css = '''
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pane { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; padding: 10px; border-radius: 12px 12px 12px 2px; background: #fff; color: #16203a; }
+.pane b { font-size: 0.875rem; }
+.pane p { min-height: 132px; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.pane small { min-height: 34px; padding-top: 4px; border-top: 1px solid #6b7690; font-size: 0.8125rem; line-height: 1.15; }
+.wait p { background: repeating-linear-gradient(#0000 0 5px, #dfe4ee 5px 13px, #0000 13px 18px); }
+.busy p .ru::after, .busy p .en::after { content: ""; display: inline-block; width: 8px; height: 1em; margin-left: 2px; background: #c1361f; vertical-align: -2px; }
+.broken small { color: #a3200f; font-weight: 700; }
+.keys { display: flex; gap: 6px; margin-top: 10px; }
+.keys button { min-width: 0; min-height: 44px; padding: 0 6px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.1; }
+.keys .ask { flex: 1; background: #ffd23f; border-color: #ffd23f; color: #16203a; }
+.keys .stop { background: #fff; color: #16203a; }
+'''
+js = '''
+const RU = "Трамвай 7 от рынка, четыре остановки. Депо слева, за мостом.";
+const EN = "Take tram 7 from the market, four stops. The depot is on the left.";
+const whole = demo.querySelector(".whole"), flow = demo.querySelector(".flow"), ask = demo.querySelector(".ask"), said = demo.querySelector("[role=status]");
+const TOTAL = 3000;
+let interval = 100, part = 0.42, run = 0, broken = false;
+const put = (pane, name, ...text) => kit.say(pane.querySelector(name), ...text);
+function draw(state) {
+  const done = part >= 1;
+  put(flow, "p", RU.slice(0, Math.round(RU.length * part)), EN.slice(0, Math.round(EN.length * part)));
+  put(whole, "p", ...(done ? [RU, EN] : ["", ""]));
+  whole.classList.toggle("wait", state === "run");
+  flow.classList.toggle("busy", state === "run");
+  for (const pane of [whole, flow]) pane.classList.toggle("broken", state === "cut");
+  const first = (interval / 1000).toFixed(2), all = (TOTAL / 1000).toFixed(0);
+  put(flow, "small", ...{ run: ["начало: " + first.replace(".", ",") + "\xa0с", "starts: " + first + "\xa0s"], stop: ["остановлен", "stopped"], cut: ["связь пропала", "connection lost"], done: ["готово", "done"] }[state]);
+  put(whole, "small", ...{ run: ["ждём весь ответ…", "waiting for all of it…"], stop: ["пусто", "empty"], cut: ["всё потеряно", "all lost"], done: ["начало: " + all + "\xa0с", "starts: " + all + "\xa0s"] }[state]);
+  kit.say(ask, ...(broken ? ["Продолжить", "Continue"] : ["Как доехать?", "How to get there?"]));
+}
+async function start() {
+  const mine = ++run;
+  if (!broken) part = 0;
+  broken = false;
+  draw("run");
+  while (part < 1) {
+    await kit.wait(interval);
+    if (mine !== run) return;
+    part = Math.min(1, part + interval / TOTAL);
+    draw(part < 1 ? "run" : "done");
+  }
+  kit.say(said, "Ответ готов. " + RU, "The answer is ready. " + EN);
+}
+function halt(state, ...text) {
+  if (part >= 1) return;
+  run++;
+  broken = state === "cut";
+  draw(state);
+  kit.say(said, ...text);
+}
+ask.addEventListener("click", start);
+demo.querySelector(".stop").addEventListener("click", () => halt("stop", "Ответ остановлен", "The answer is stopped"));
+demo.querySelector(".cut").addEventListener("click", () => halt("cut", "Связь пропала, текст сохранён", "Connection lost, the text is kept"));
+let begun = false;
+return (knobs) => { interval = knobs.interval; if (!begun) draw("run"); begun = true; };
+'''

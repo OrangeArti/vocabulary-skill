@@ -6,6 +6,7 @@ sources = [
   "https://www.chartjs.org/docs/latest/",
   "https://www.chartjs.org/docs/latest/axes/",
   "https://echarts.apache.org/handbook/en/concepts/legend/",
+  "https://www.datawrapper.de/blog/text-in-data-visualizations",
 ]
 
 [what]
@@ -72,6 +73,10 @@ id = "type"
 ru = "Вид"
 en = "Type"
 choices = ["line", "bar"]
+
+[tip]
+ru = "Где есть место, подписывайте линии прямо у их концов: глазу не придётся бегать к legend и обратно."
+en = "Where there is room, label lines right at their ends, so the eye does not travel to the legend and back."
 
 [prompt]
 ru = "Построй {type} chart: на x axis месяцы, на y axis количество от нуля, два series — заказы и возвраты. Legend сверху, tooltip с точными числами при наведении. Цвета различимы и для дальтоников."

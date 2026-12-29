@@ -69,6 +69,10 @@ value = 10
 min = 2
 max = 35
 
+[tip]
+ru = "Считайте доли по площади на самом заполненном экране: кнопки, значки и графики вместе легко съедают лишний акцент."
+en = "Measure the shares by area on your busiest screen: buttons, icons and charts together easily use up far more accent than planned."
+
 [prompt]
 ru = "Распредели цвета по площади примерно так: secondary {second}%, accent {accent}%, всё остальное спокойный фон dominant. Акцентом крась только главное действие."
 en = "Split colors by area roughly like this: secondary {second}%, accent {accent}%, everything else the calm dominant background. Use the accent only for the main action."

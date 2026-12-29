@@ -6,6 +6,8 @@ sources = [
   "https://docs.npmjs.com/about-packages-and-modules/",
   "https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/",
   "https://docs.npmjs.com/about-semantic-versioning/",
+  "https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities",
+  "https://top10.owasp.org/2025/",
 ]
 
 [what]
@@ -30,6 +32,7 @@ en = "The list of what the project needs, with allowed versions."
 name = "lockfile"
 ru = "Точные версии всего, что установлено. С ним у всех одинаковый набор."
 en = "The exact versions of everything installed. With it, everyone gets the same set."
+pro = { ru = "Изменения в lockfile просматривайте перед слиянием: неожиданно много новых пакетов — повод разобраться.", en = "Look over lockfile changes before merging: an unexpected pile of new packages is worth checking." }
 
 [[options]]
 name = "^4.1.0"
@@ -55,6 +58,15 @@ en = "Installs exactly what the lockfile says. Good for servers and CI."
 name = "node_modules"
 ru = "Папка, куда всё скачано. В git её не кладут."
 en = "The folder with everything downloaded. It does not go into git."
+
+[[options]]
+name = "supply chain"
+ru = "Цепочка поставки: чужой пакет приносит с собой свои пакеты, и вредный код может прийти с любым. В OWASP Top 10 2025 этот риск третий."
+en = "A package brings packages of its own, and harmful code can arrive with any of them. This risk is number three in the OWASP Top 10 for 2025."
+
+[tip]
+ru = "Проверяйте зависимости на известные уязвимости: `npm audit`, перед релизом и по расписанию в CI."
+en = "Check dependencies for known vulnerabilities with `npm audit`, before a release and on a schedule in CI."
 
 [prompt]
 ru = "Установи библиотеку через тот package manager, чей lockfile уже есть в проекте. Перед этим проверь, что нужного нет в уже установленных. Закоммить package.json вместе с lockfile."

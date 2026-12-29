@@ -2,7 +2,10 @@ term = "JWT"
 level = "advanced"
 kind = "standard"
 aliases = ["JSON Web Token"]
-sources = ["https://www.rfc-editor.org/rfc/rfc7519.html"]
+sources = [
+  "https://www.rfc-editor.org/rfc/rfc7519.html",
+  "https://www.rfc-editor.org/rfc/rfc8725.html",
+]
 
 [what]
 ru = "Пропуск с подписью: внутри написано, кто вы и до какого времени он действует. Подделку выдаёт подпись."
@@ -46,6 +49,10 @@ en = "One secret key both signs and verifies."
 name = "RS256"
 ru = "Подписывает закрытый ключ, проверяет открытый. Удобно, когда проверяют другие сервисы."
 en = "A private key signs, a public one verifies. Handy when other services do the checking."
+
+[tip]
+ru = "Проверяйте и то, кто выдал токен и кому он предназначен (`iss`, `aud`): настоящий токен от другого сервиса не должен подойти."
+en = "Also check who issued the token and who it is for (`iss`, `aud`): a genuine token meant for another service must not work."
 
 [prompt]
 ru = "Выдавай после входа JWT со сроком 15 минут: в payload только sub, role и exp. На каждом запросе проверяй signature и exp, алгоритм задай явно. Не клади в payload ничего секретного."

@@ -2,7 +2,11 @@ term = "Flexbox"
 level = "base"
 kind = "standard"
 aliases = ["flex", "flexible box layout"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width",
+  "https://interfaces.rauno.me/",
+]
 
 [what]
 ru = "Способ выстроить элементы вдоль одной линии, в ряд или в столбик, и распределить между ними свободное место."
@@ -35,6 +39,7 @@ name = "flex item"
 side = "below"
 ru = "Прямой потомок контейнера. Может растягиваться и сжиматься."
 en = "A direct child of the container. It can grow and shrink."
+pro = { ru = "В списках и меню обычно не оставляют мёртвых промежутков между пунктами: увеличивают padding, чтобы нажималась вся полоса.", en = "In lists and menus, people usually leave no dead space between items: they add padding so the whole strip is clickable." }
 
 [[options]]
 name = "justify-content"
@@ -78,6 +83,10 @@ id = "direction"
 ru = "Flex-direction"
 en = "Flex-direction"
 choices = ["row", "column"]
+
+[tip]
+ru = "Если длинный текст распирает ряд, дайте этому элементу `min-width: 0`: по умолчанию он не сжимается меньше содержимого."
+en = "If long text pushes a row apart, give that item `min-width: 0`: by default it will not shrink below its content."
 
 [prompt]
 ru = "Выстрой элементы через flexbox: flex-direction: {direction}, justify-content: {justify}, align-items: {align}, gap 8 px. Если места мало, переноси на новую строку."

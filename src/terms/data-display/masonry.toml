@@ -73,6 +73,10 @@ value = 8
 min = 4
 max = 20
 
+[tip]
+ru = "Картинкам ниже первого экрана ставьте `loading=\"lazy\"`, а видимым сразу не ставьте: иначе они появятся позже."
+en = "Add `loading=\"lazy\"` to images below the first screen but not to those visible at once, or they will show up later."
+
 [prompt]
 ru = "Сделай галерею в раскладке masonry: {columns} столбца на широком экране, gap {gap} px, картинки сохраняют пропорции. Размеры картинок укажи заранее, чтобы страница не прыгала. Порядок в HTML совпадает с порядком чтения."
 en = "Lay out the gallery as masonry: {columns} columns on a wide screen, {gap} px gap, images keep their proportions. Set image sizes in advance so the page does not jump. The HTML order matches the reading order."

@@ -1,0 +1,188 @@
+term = "Kawaii"
+level = "base"
+kind = "trend"
+aliases = ["kawaii style", "cute character style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Kawaii",
+  "https://en.wikipedia.org/wiki/Cuteness",
+]
+
+[what]
+ru = "Японская милота: пастель, круглые формы, большие глаза и крошечный рот. Лицо появляется даже у пакета молока."
+en = "Japanese cuteness: pastels, round shapes, big eyes and a tiny mouth. Even a milk carton gets a face."
+
+[search]
+ru = ["милые рожицы на предметах", "японский милый стиль", "пастельные наклейки с глазками", "еда с личиком", "каваи"]
+en = ["cute faces on objects", "Japanese cute style", "food with a little face"]
+
+[[parts]]
+name = "big eyes"
+side = "above"
+ru = "Крупные тёмные глаза с белым бликом. Стоят широко и низко."
+en = "Large dark eyes with a white glint. They sit wide apart and low."
+pro = { ru = "Опустите глаза ниже середины и раздвиньте: лоб станет большим, как у малыша.", en = "Put the eyes below the middle and wide apart: the forehead gets big, like a baby’s." }
+
+[[parts]]
+name = "tiny mouth"
+side = "below"
+ru = "Рот в одну короткую линию, между глазами, а не под ними."
+en = "A mouth in one short line, set between the eyes rather than below them."
+
+[[parts]]
+name = "blush"
+side = "above"
+ru = "Розовые щёки. Два пятна без контура."
+en = "Pink cheeks. Two spots with no outline."
+
+[[options]]
+name = "pastels"
+ru = "Чаще всего розовый, голубой и белый."
+en = "Most often pink, blue and white."
+
+[[options]]
+name = "round shapes"
+ru = "Углы скруглены, тело короткое, ножки и ручки маленькие или их нет."
+en = "Rounded corners, a short body, small limbs or none."
+
+[[options]]
+name = "origin"
+ru = "Мода расцвела в Японии в 1970-х вместе с круглым девичьим почерком с сердечками."
+en = "It took off in Japan in the 1970s together with girls’ round handwriting full of hearts."
+
+[[options]]
+name = "best for"
+ru = "Наклейки, сладости, канцелярия, детские товары, талисман сервиса, пустые экраны."
+en = "Stickers, sweets, stationery, children’s goods, a service mascot, empty screens."
+
+[[knobs]]
+id = "eyes"
+ru = "Размер глаз"
+en = "Eye size"
+unit = "%"
+value = 70
+min = 10
+max = 100
+step = 5
+
+[[knobs]]
+id = "face"
+ru = "Высота лица"
+en = "Face height"
+unit = "%"
+value = 35
+min = 20
+max = 75
+step = 5
+
+[tip]
+ru = "Опустите лицо в нижнюю половину и поставьте рот между глазами. Дайте герою одну привычку, иначе это просто наклейка."
+en = "Drop the face into the lower half and set the mouth between the eyes. Give the hero one habit, or it is just a sticker."
+
+[[practice]]
+ru = "Возьмите простой предмет и скруглите ему углы."
+en = "Take a simple object and round its corners."
+
+[[practice]]
+ru = "Поставьте глаза ниже середины, широко друг от друга."
+en = "Set the eyes below the middle, far apart."
+
+[[practice]]
+ru = "Добавьте маленький рот между глазами и розовые щёки."
+en = "Add a small mouth between the eyes and pink cheeks."
+
+[[practice]]
+ru = "Возьмите 3–4 пастельных цвета и один тёмный для лица и контура."
+en = "Use 3–4 pastel colors and one dark one for the face and outline."
+
+[[practice]]
+ru = "Придумайте герою характер: сонный, обжора, боится сквозняков."
+en = "Invent a character for the hero: sleepy, greedy, afraid of drafts."
+
+[prompt]
+ru = "Нарисуй в SVG талисман для магазина сладостей в стиле kawaii: пакет клубничного молока, скруглённые углы, толстый тёмно-сливовый контур, белая обводка как у наклейки. Глаза: размер {eyes}% от крупных, широко расставлены, лицо на {face}% высоты от низа. Рот маленький, между глазами, щёки розовые. По нажатию жмурится и чуть сплющивается, при prefers-reduced-motion только жмурится."
+en = "Draw an SVG mascot for a sweet shop in kawaii style: a strawberry milk carton, rounded corners, a thick dark plum outline, a white sticker border. Eyes at {eyes}% of the largest size, wide apart, the face at {face}% of the height from the bottom. A small mouth between the eyes, pink cheeks. On press it squints and squashes a little; under prefers-reduced-motion it only squints."
+
+[image]
+ru = "Наклейка в стиле kawaii: пакет клубничного молока с личиком, рядом клубника и печенье. Круглые формы, большие тёмные глаза с белым бликом, широко расставлены и посажены низко, крошечный рот, розовые щёки. Пастельные розовый, голубой, сливочный, толстый тёмно-сливовый контур, белая кайма, ровные заливки, чистый розовый фон."
+en = "A kawaii sticker: a strawberry milk carton with a little face, a strawberry and a cookie beside it. Round shapes, big dark eyes with a white glint set wide and low, a tiny mouth, pink cheeks. Pastel pink, sky blue and cream, a thick dark plum outline, a white border, flat fills, plain pink background."
+
+[[confused]]
+name = "mascot"
+ru = "Персонаж бренда в любом стиле. Kawaii — один из способов его нарисовать."
+en = "A brand character in any style. Kawaii is one way to draw it."
+
+[[confused]]
+name = "claymorphism"
+ru = "Пухлые объёмные кнопки и карточки, без лиц и характера."
+en = "Puffy 3D buttons and cards, with no faces or character."
+
+[[confused]]
+name = "corporate illustration"
+ru = "Люди с мелкой головой и длинными руками. В kawaii наоборот: голова большая, тело крошечное."
+en = "People with small heads and long limbs. Kawaii is the reverse: a big head, a tiny body."
+
+[demo]
+html = '''
+<div class="scene">
+  <p class="hidden">[[Пакет молока, клубника и печенье с милыми лицами|A milk carton, a strawberry and a cookie with cute faces]]</p>
+  <svg viewBox="0 0 320 212" aria-hidden="true">
+    <defs><pattern id="kawaii-dots" width="32" height="32" patternUnits="userSpaceOnUse"><path fill="#fff" opacity="0.75" d="M8 6c2-3 6 0 0 5-6-5-2-8 0-5z"/><circle cx="24" cy="23" r="2" fill="#fff" opacity="0.75"/></pattern></defs>
+    <path fill="url(#kawaii-dots)" d="M0 0H320V212H0Z"/>
+    <ellipse cx="160" cy="193" rx="132" ry="9" fill="#f39db7" opacity="0.55"/>
+    <g class="hero" data-x="67" data-top="98" data-tall="92" data-wide="19" data-size="0.72">
+      <path class="border" d="M67 190C44 184 24 150 28 128C32 108 52 104 67 108C82 104 102 108 106 128C110 150 90 184 67 190ZM67 110V92"/>
+      <path class="ink" fill="#ff8fa3" d="M67 190C44 184 24 150 28 128C32 108 52 104 67 108C82 104 102 108 106 128C110 150 90 184 67 190Z"/>
+      <path fill="#fff3c9" d="M42 128l3 5M58 122l2 5M78 121l-2 5M93 129l-3 5M50 172l2 4M84 171l-2 4M67 178v4" stroke="#fff3c9" stroke-width="3" stroke-linecap="round"/>
+      <path class="ink" fill="#8fd6a3" d="M67 112c-10 8-20 4-26-2 8 0 12-4 16-8-4-1-7-4-9-7 8-2 14 0 19 5 5-5 11-7 19-5-2 3-5 6-9 7 4 4 8 8 16 8-6 6-16 10-26 2z"/>
+      <g class="face"></g>
+    </g>
+    <g class="hero" data-x="160" data-top="66" data-tall="124" data-wide="26" data-size="1">
+      <path class="border" d="M118 78L136 44H184L202 78V180Q202 190 192 190H128Q118 190 118 180ZM134 44V30Q134 26 138 26H182Q186 26 186 30V44"/>
+      <path class="ink" fill="#fff" d="M118 78H202V180Q202 190 192 190H128Q118 190 118 180Z"/><path fill="#ffc2d4" d="M120 160q10-8 20 0t20 0 20 0 20 0v20q0 8-8 8h-64q-8 0-8-8z"/>
+      <path class="ink" fill="#a9dcf5" d="M118 78L136 44H184L202 78Z"/><path class="ink" fill="#d9f1fc" d="M134 44V30Q134 26 138 26H182Q186 26 186 30V44Z"/>
+      <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M140 52l-8 16"/>
+      <path class="ink thin" fill="#ff8fa3" d="M160 74c-8-3-13-9-11-14 2-4 8-4 11-2 3-2 9-2 11 2 2 5-3 11-11 14z"/><path fill="#5cb57a" d="M160 59l-6-3 5-1 1-4 1 4 5 1z"/>
+      <g class="face"></g>
+    </g>
+    <g class="hero" data-x="253" data-top="110" data-tall="80" data-wide="20" data-size="0.76">
+      <path class="border" d="M253 110a40 40 0 1 0 .1 0Z"/><path class="ink" fill="#f7cf94" d="M253 110a40 40 0 1 0 .1 0Z"/>
+      <path fill="#9c5a3c" d="M231 126q4-4 8 0t-2 7q-7 1-6-7zM263 119q5-3 8 1t-3 6q-6-1-5-7zM278 140q5-1 5 4t-5 4q-4-4 0-8zM224 160q5-1 5 4t-5 3q-4-3 0-7zM268 178q5-3 7 1t-4 5q-4-2-3-6z"/>
+      <g class="face"></g>
+    </g>
+  </svg>
+  <i class="gaze" data-is="big eyes"></i><i class="smile" data-is="tiny mouth"></i><i class="cheek" data-is="blush"></i>
+  <button type="button">[[Погладить|Pat]]</button>
+</div>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 20px; background: #ffd3df; }
+svg { display: block; width: 100%; height: auto; }
+.ink { stroke: #4a2140; stroke-width: 4; stroke-linejoin: round; }
+.thin { stroke-width: 2.5; }
+.border { fill: #fff; stroke: #fff; stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; }
+.hero { transform-box: fill-box; transform-origin: 50% 100%; }
+i { position: absolute; }
+button { position: absolute; left: 7px; top: 7px; min-height: 34px; padding: 0 9px; border: 2.5px solid #4a2140; border-radius: 99px; background: #fff; color: #4a2140; font-size: 0.8125rem; font-weight: 700; }
+'''
+js = '''
+const heroes = [...demo.querySelectorAll(".hero")], spots = ["gaze", "smile", "cheek"].map((name) => demo.querySelector("." + name));
+let set = { eyes: 70, face: 35 }, happy = false, timer;
+const put = (spot, x, y, w, h) => Object.assign(spot.style, { left: x / 3.2 + "%", top: y / 2.12 + "%", width: w / 3.2 + "%", height: h / 2.12 + "%" });
+function draw() {
+  heroes.forEach((hero, index) => {
+    const { x, top, tall, wide, size } = Object.fromEntries(Object.entries(hero.dataset).map(([key, value]) => [key, Number(value)]));
+    const y = top + tall * (1 - set.face / 100), r = (1.5 + set.eyes * 0.085) * size, far = Math.min(1, 0.55 + set.eyes * 0.0065) * wide, L = x - far, R = x + far, dark = "#4a2140";
+    const eye = (X) => happy ? '<path fill="none" stroke="' + dark + '" stroke-width="' + 3.4 * size + '" stroke-linecap="round" d="M' + (X - r) + " " + (y + r * 0.4) + "Q" + X + " " + (y - r) + " " + (X + r) + " " + (y + r * 0.4) + '"/>' :
+      '<ellipse cx="' + X + '" cy="' + y + '" rx="' + r * 0.92 + '" ry="' + r + '" fill="' + dark + '"/><circle cx="' + (X - r * 0.28) + '" cy="' + (y - r * 0.38) + '" r="' + r * 0.36 + '" fill="#fff"/><circle cx="' + (X + r * 0.32) + '" cy="' + (y + r * 0.42) + '" r="' + r * 0.17 + '" fill="#fff"/>';
+    const m = 4.2 * size, low = y + r * 0.55;
+    hero.querySelector(".face").innerHTML = [L - r * 0.9, R + r * 0.9].map((X) => '<ellipse cx="' + X + '" cy="' + (y + r * 1.25) + '" rx="' + 6 * size + '" ry="' + 3.8 * size + '" fill="' + (index ? "#ff9db5" : "#e8486b") + '" opacity="0.85"/>').join("") + eye(L) + eye(R) +
+      '<path fill="' + (happy ? "#e8486b" : "none") + '" stroke="' + dark + '" stroke-width="' + 2.6 * size + '" stroke-linecap="round" stroke-linejoin="round" d="' + (happy ? "M" + (x - m) + " " + low + "h" + 2 * m + "q-" + m + " " + 2.6 * m + "-" + 2 * m + " 0z" : "M" + (x - m) + " " + low + "q" + m / 2 + " " + m + " " + m + " 0q" + m / 2 + " " + m + " " + m + " 0") + '"/>';
+    if (index === 1) { put(spots[0], L - r, y - r, r * 2, r * 2); put(spots[1], x - m, low - 1, m * 2, m); put(spots[2], R + r * 0.9 - 6, y + r * 1.25 - 4, 12, 8); }
+  });
+}
+demo.querySelector("button").addEventListener("click", () => {
+  happy = true; draw(); clearTimeout(timer); timer = setTimeout(() => { happy = false; draw(); }, 1200);
+  if (!kit.calm.matches) heroes.forEach((hero, index) => hero.animate({ scale: ["1 1", "1.08 0.88", "0.96 1.06", "1 1"] }, { duration: 420, delay: index * 90, easing: "ease-out" }));
+});
+return (knobs) => { set = knobs; draw(); };
+'''

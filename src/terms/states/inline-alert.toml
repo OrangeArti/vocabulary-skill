@@ -6,6 +6,7 @@ sources = [
   "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
   "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines",
   "https://react-spectrum.adobe.com/InlineAlert",
+  "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role",
 ]
 
 [what]
@@ -70,6 +71,10 @@ id = "type"
 ru = "Вид"
 en = "Type"
 choices = ["warning", "error", "info", "success"]
+
+[tip]
+ru = "Элемент с `role=\"alert\"` держите на странице заранее и пустым, а текст вписывайте потом: иначе его часто не прочтут вслух."
+en = "Keep the `role=\"alert\"` element on the page empty from the start and fill in the text later, or it is often not announced."
 
 [prompt]
 ru = "Покажи inline alert вида {type} над формой оплаты: icon, короткий текст, кнопка действия и крестик. Не закрывай им страницу и не прячь сам. Если появляется после загрузки, добавь role=\"alert\"."

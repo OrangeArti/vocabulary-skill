@@ -62,6 +62,10 @@ value = 48
 min = 32
 max = 56
 
+[tip]
+ru = "Меняя шрифт, не переносите размеры по числам: сравните рядом один абзац и подберите кегль заново."
+en = "When you change fonts, do not carry sizes over by number: compare the same paragraph side by side and retune the size."
+
 [prompt]
 ru = "Запасной шрифт у нас {font}. Выровняй его с основным по x-height через font-size-adjust, чтобы при размере {size} px текст не казался мельче. Проверь на строчных буквах."
 en = "Our fallback font is {font}. Match its x-height to the main font with font-size-adjust, so text at {size} px does not look smaller. Check it on lowercase letters."

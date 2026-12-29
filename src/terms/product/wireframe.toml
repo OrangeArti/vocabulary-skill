@@ -1,0 +1,162 @@
+term = "Wireframe"
+level = "base"
+kind = "heuristic"
+aliases = ["low-fidelity layout", "screen sketch"]
+sources = ["https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/"]
+
+[what]
+ru = "Черновик экрана из рамок и линий. Показывает, что на нём есть и в каком порядке, без цветов и картинок."
+en = "A rough sketch of a screen made of boxes and lines. It shows what is there and in what order, without colors or pictures."
+
+[search]
+ru = ["вайрфрейм", "набросок экрана", "схема страницы из прямоугольников", "черновик макета", "чёрно-белый макет"]
+en = ["sketch of a page", "boxes and lines layout", "rough page plan", "black and white mockup"]
+
+[[parts]]
+name = "image box"
+side = "above"
+ru = "Прямоугольник с крестом: здесь будет картинка."
+en = "A rectangle with a cross: a picture goes here."
+
+[[parts]]
+name = "text lines"
+side = "below"
+ru = "Толстая линия — заголовок, тонкие — обычный текст."
+en = "A thick line is a headline, thin ones are body text."
+pro = { ru = "Заголовок и кнопку подпишите настоящими словами: по ним сразу видно, понятен ли экран.", en = "Write the real headline and button text: they show at once whether the screen makes sense." }
+
+[[parts]]
+name = "main action"
+side = "below"
+ru = "Главная кнопка. Её место решают на черновике."
+en = "The main button. Its place is decided on the sketch."
+
+[[options]]
+name = "low fidelity"
+ru = "Быстрый набросок от руки. Можно сделать несколько и выбросить лишние."
+en = "A quick hand sketch. Make several and throw away the rest."
+
+[[options]]
+name = "high fidelity"
+ru = "Аккуратная схема с настоящими текстами и размерами, но ещё без стиля."
+en = "A neat scheme with real copy and sizes, still without a style."
+
+[[options]]
+name = "conventions"
+ru = "Крест в рамке — картинка, толстая линия — заголовок, тонкая — текст."
+en = "A crossed box is an image, a thick line is a header, a thin line is body text."
+
+[[options]]
+name = "ASCII layout"
+ru = "Рамки, набранные знаками прямо в сообщении. Удобно, когда рисовать негде."
+en = "Boxes typed with characters right in the message. Handy when there is nowhere to draw."
+
+[[knobs]]
+id = "finish"
+ru = "Готовый вид"
+en = "Finished look"
+unit = "%"
+value = 45
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Сначала договоритесь о порядке блоков, потом о стиле. Агенту хватит фото наброска или списка блоков сверху вниз."
+en = "Agree on the order of blocks first, on style later. A photo of a sketch or a top-to-bottom list is enough for an agent."
+
+[[practice]]
+ru = "Выберите экран: телефон или монитор. От этого зависит форма листа."
+en = "Pick the screen, phone or monitor. It sets the shape of the sheet."
+
+[[practice]]
+ru = "Выпишите блоки и пронумеруйте по важности."
+en = "List the blocks and number them by importance."
+
+[[practice]]
+ru = "Нарисуйте самые большие части: шапку, картинку, заголовок."
+en = "Draw the biggest parts: the header, the picture, the headline."
+
+[[practice]]
+ru = "Набросайте второй вариант с другим порядком и сравните."
+en = "Sketch a second version in another order and compare."
+
+[[practice]]
+ru = "Попросите агента собрать экран серым и добавить стиль отдельным шагом."
+en = "Ask the agent to build the screen in gray and add style as a separate step."
+
+[prompt]
+ru = "Собери страницу ночёвки на маяке по wireframe, сверху вниз: картинка во всю ширину, заголовок «Ночь на маяке», две строки текста, кнопка «Забронировать». Степень отделки сейчас {finish}%, где 0 — серые рамки, 100 — готовый вид. Порядок блоков не меняй, а стиль предложи отдельным шагом."
+en = "Build the lighthouse stay page from this wireframe, top to bottom: a full-width picture, the headline “A night in the lighthouse”, two lines of text, a Book button. The level of finish now is {finish}%, where 0 is gray boxes and 100 is the final look. Keep the order of blocks and suggest the style as a separate step."
+
+[[confused]]
+name = "prototype"
+ru = "Его можно нажимать. Wireframe — неподвижный рисунок."
+en = "You can click it. A wireframe is a still drawing."
+
+[[confused]]
+name = "mockup"
+ru = "Картинка готового вида: цвета, шрифты, фото. Wireframe идёт раньше."
+en = "A picture of the final look: colors, type, photos. A wireframe comes before it."
+
+[[confused]]
+name = "skeleton"
+ru = "Серые блоки, которые видит посетитель, пока грузится страница. Wireframe видит только команда."
+en = "Gray blocks a visitor sees while a page loads. Only the team sees a wireframe."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="view">
+  <div class="layer real" aria-hidden="true">
+    <svg class="a" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#12304a"/><g transform="matrix(-1 0 0 1 300 0)"><circle cx="58" cy="28" r="10" fill="#ffe9b0"/><path d="M206 34 0 2v52z" fill="#ffe08a" opacity=".5"/><path d="M206 34 300 14v44z" fill="#ffe08a" opacity=".5"/><path d="M198 42h16l5 60h-26z" fill="#f4efe4"/><path d="m197 56 18 0 1 13h-20zM195 82h22l1 12h-24z" fill="#cf3f2e"/><path d="M197 28h18v14h-18z" fill="#ffd75e"/><path d="M194 28 206 17l12 11z" fill="#cf3f2e"/><path d="M160 120q10-22 44-22t52 22z" fill="#0a1c2c"/><path d="M0 104q25-8 50 0t50 0 50 0 50 0 50 0 50 0v16H0z" fill="#1f5a78"/></g></svg>
+    <p class="b">[[Ночь на маяке|A night in the lighthouse]]</p>
+    <p class="c">[[Комната под фонарём, ужин и рассвет над морем.|A room under the lamp, supper and a sunrise over the sea.]]</p>
+    <p class="d"><span>[[Забронировать|Book]]</span></p>
+  </div>
+  <div class="layer wire" aria-hidden="true">
+    <div class="a" data-is="image box"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M1 2 99 98M99 1 2 99"/></svg></div>
+    <p class="b"><i></i></p>
+    <p class="c" data-is="text lines"><i></i><i></i></p>
+    <p class="d"><span data-is="main action">[[Кнопка|Button]]</span></p>
+  </div>
+  <i class="edge" aria-hidden="true"></i>
+</div>
+<div class="tools"><button type="button" class="btn ghost" aria-pressed="false">[[Поднять кнопку|Move button up]]</button><p class="hidden" role="status"></p></div>
+'''
+css = '''
+.view { position: relative; display: grid; max-width: 320px; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 1px #c6cedd; }
+.layer { grid-area: 1 / 1; display: grid; grid-template-rows: 96px 32px 44px 40px; gap: 4px; padding-bottom: 12px; color: #12304a; }
+.layer > * { padding: 0 14px; }
+.view.up .layer { grid-template-rows: 96px 32px 40px 44px; }
+.view.up .c { grid-row: 4; }
+.view.up .d { grid-row: 3; }
+.a { width: 100%; height: 100%; }
+.real { clip-path: inset(0 calc(100% - var(--finish)) 0 0); background: #f3f7f8; }
+.wire { clip-path: inset(0 0 0 var(--finish)); background: #fbfaf5; color: #333; }
+.real .a { padding: 0; min-height: 0; }
+.real .b { align-self: center; font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+.real .c { font-size: 0.875rem; line-height: 1.35; }
+.d span { display: grid; place-items: center; width: 60%; min-width: 132px; height: 38px; border-radius: 99px; background: #cf3f2e; color: #fff; font-size: 0.9375rem; font-weight: 700; }
+.wire .a { padding: 8px 14px 0; }
+.wire .a svg { display: block; width: 100%; height: 100%; border: 2px solid #444; border-radius: 3px 8px 4px 6px; }
+.wire path { fill: none; stroke: #444; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.wire .b { align-self: center; }
+.wire i { display: block; height: 3px; border-radius: 3px; background: #777; }
+.wire .b i { width: 78%; height: 10px; background: #444; rotate: -0.4deg; }
+.wire .c { display: grid; align-content: space-evenly; }
+.wire .c i:last-child { width: 64%; }
+.wire .d span { border: 2px solid #444; border-radius: 9px 6px 10px 5px; background: none; color: #333; }
+.edge { position: absolute; top: 0; bottom: 0; left: var(--finish); width: 3px; margin-left: -1.5px; background: var(--accent); }
+.tools { display: flex; justify-content: center; margin-top: 12px; }
+'''
+js = '''
+const view = demo.querySelector(".view"), button = demo.querySelector("button"), status = demo.querySelector("[role=status]");
+button.addEventListener("click", () => {
+  const up = view.classList.toggle("up");
+  kit.say(button, ...(up ? ["Опустить кнопку", "Move button down"] : ["Поднять кнопку", "Move button up"]));
+  kit.say(status, ...(up ? ["Кнопка стоит над текстом", "The button is above the text"] : ["Кнопка стоит под текстом", "The button is below the text"]));
+  button.ariaPressed = up;
+});
+return (knobs) => view.style.setProperty("--finish", knobs.finish + "%");
+'''

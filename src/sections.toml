@@ -14,8 +14,21 @@ groups = [
   { id = "data-display", ru = "Показ данных", en = "Showing data" },
   { id = "states", ru = "Состояния", en = "States" },
   { id = "text", ru = "Текст", en = "Text" },
-  { id = "motion", ru = "Движение", en = "Motion" },
+  { id = "media", ru = "Картинки и видео", en = "Images and video" },
   { id = "units", ru = "Единицы измерения", en = "Units" },
+]
+[[sections]]
+id = "movement"
+ru = "Движение и анимация"
+en = "Motion and animation"
+groups = [
+  { id = "motion", ru = "Основы движения", en = "Motion basics" },
+  { id = "micro-interactions", ru = "Микро­взаимодействия", en = "Micro-interactions" },
+  { id = "reveals", ru = "Появление и исчезновение", en = "Appearing and leaving" },
+  { id = "screen-motion", ru = "Переходы и перестановки", en = "Transitions and reordering" },
+  { id = "scroll-motion", ru = "Движение при прокрутке", en = "Scroll motion" },
+  { id = "gestures", ru = "Жесты", en = "Gestures" },
+  { id = "loops", ru = "Постоянное движение", en = "Looping motion" },
 ]
 
 [[sections]]
@@ -28,6 +41,7 @@ groups = [
   { id = "state-and-data", ru = "Состояние и данные", en = "State and data" },
   { id = "network", ru = "Связь с сервером", en = "Talking to the server" },
   { id = "web-performance", ru = "Скорость", en = "Speed" },
+  { id = "seo", ru = "Поиск и превью ссылок", en = "Search engines and link previews" },
   { id = "browser-storage", ru = "Хранение в браузере", en = "Storage in the browser" },
   { id = "accessibility", ru = "Доступность", en = "Accessibility" },
   { id = "dev-tools", ru = "Инструменты разработки", en = "Development tools" },
@@ -54,11 +68,25 @@ id = "design"
 ru = "Дизайн"
 en = "Design"
 groups = [
+  { id = "product", ru = "От идеи к задаче", en = "From idea to task" },
   { id = "color", ru = "Цвет", en = "Color" },
   { id = "proportions", ru = "Пропорции и отступы", en = "Proportions and spacing" },
   { id = "typography", ru = "Типографика", en = "Typography" },
   { id = "optics", ru = "Оптические поправки", en = "Optical corrections" },
   { id = "perception", ru = "Восприятие и UX", en = "Perception and UX" },
   { id = "design-systems", ru = "Дизайн-системы", en = "Design systems" },
-  { id = "styles", ru = "Стили", en = "Styles" },
+  { id = "styles", ru = "Стили сайтов и приложений", en = "Website and app styles" },
+  { id = "component-styles", ru = "Стили компонентов", en = "Component styles" },
+  { id = "art-styles", ru = "Стили для картинок и рекламы", en = "Styles for images and ads" },
+  { id = "image-craft", ru = "Как описать картинку", en = "How to describe an image" },
+  { id = "anti-slop", ru = "Без ИИ-слопа", en = "Avoiding AI slop" },
+]
+
+[[sections]]
+id = "ai"
+ru = "Работа с ИИ"
+en = "Working with AI"
+groups = [
+  { id = "ai-models", ru = "Модели и запросы", en = "Models and prompts" },
+  { id = "ai-agents", ru = "Агенты", en = "Agents" },
 ]

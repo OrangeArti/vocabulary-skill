@@ -50,6 +50,10 @@ ru = "Правило для p"
 en = "Rule for p"
 choices = ["display: none", "visibility: hidden", "opacity: 0"]
 
+[tip]
+ru = "Меню, которое гаснет через `opacity`, после исчезновения переводите в `visibility: hidden`, чтобы по нему нельзя было нажать или попасть клавишей Tab."
+en = "After fading a menu out with `opacity`, set `visibility: hidden` so it can’t be clicked or reached with Tab."
+
 [prompt]
 ru = "Скрой подсказку через `{css}`. Проверь, не осталось ли на её месте пустоты и нельзя ли случайно нажать на невидимое."
 en = "Hide the hint with `{css}`. Check that it leaves no gap and that nobody can click the invisible element by accident."

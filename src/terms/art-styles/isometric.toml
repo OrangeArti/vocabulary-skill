@@ -1,0 +1,170 @@
+term = "Isometric illustration"
+level = "base"
+kind = "standard"
+aliases = ["isometric view", "isometry"]
+sources = [
+  "https://en.wikipedia.org/wiki/Isometric_projection",
+  "https://en.wikipedia.org/wiki/Isometric_video_game_graphics",
+]
+
+[what]
+ru = "Объём без перспективы: параллельные края не сходятся, а дальние предметы не становятся меньше."
+en = "Depth without perspective: parallel edges never meet, and things far away do not get smaller."
+
+[search]
+ru = ["домик в разрезе сбоку сверху", "картинка как в старых стратегиях", "объёмная схема без перспективы", "комната без передней стены", "изометрия"]
+en = ["room with walls cut away", "3D drawing without perspective", "angled view like old strategy games"]
+
+[[parts]]
+name = "parallel edges"
+side = "above"
+ru = "Края одного направления идут параллельно и никогда не сходятся."
+en = "Edges of one direction run parallel and never meet."
+
+[[parts]]
+name = "three faces"
+side = "below"
+ru = "У каждого предмета видны три стороны: верх и два бока. У каждой свой ровный тон."
+en = "Every object shows three sides: the top and two flanks. Each has its own flat tone."
+pro = { ru = "Свет один на всю картинку: верх самый светлый, один бок средний, другой тёмный.", en = "Use one light for the whole picture: the top is lightest, one flank is medium, the other dark." }
+
+[[options]]
+name = "true isometric"
+ru = "Между осями по 120°, горизонтальные края наклонены на 30°. Масштаб по всем осям один."
+en = "Axes are 120° apart and horizontal edges tilt by 30°. All axes share one scale."
+
+[[options]]
+name = "2:1 pixel"
+ru = "Наклон 26,57°: два пикселя вбок, один вверх. Вид старых игр, строго говоря это диметрия."
+en = "A 26.57° tilt: two pixels across, one up. The look of old games, strictly speaking dimetric."
+
+[[options]]
+name = "cutaway"
+ru = "Две стены и крышу убирают, чтобы показать, что внутри."
+en = "Two walls and the roof are removed to show the inside."
+
+[[options]]
+name = "best for"
+ru = "Как устроен процесс, здание или услуга. Карты, инструкции, игры."
+en = "How a process, a building or a service works. Maps, instructions, games."
+
+[[knobs]]
+id = "perspective"
+ru = "Перспектива"
+en = "Perspective"
+unit = "%"
+value = 0
+min = 0
+max = 100
+step = 5
+
+[[knobs]]
+id = "angle"
+ru = "Наклон"
+en = "Tilt"
+choices = ["30°", "26.57°"]
+
+[tip]
+ru = "Покажите одно настоящее место с его странными мелочами. Пастельный офис на парящей плитке с человечками уже видели все."
+en = "Show one real place with its odd small details. Everyone has seen the pastel office on a floating tile with tiny people."
+
+[[practice]]
+ru = "Выберите наклон, 30° или 26,57°, и не смешивайте их на одной картинке."
+en = "Pick a tilt, 30° or 26.57°, and never mix the two in one picture."
+
+[[practice]]
+ru = "Начертите сетку пола и ставьте предметы по ней, как коробки."
+en = "Draw a floor grid and place objects on it like boxes."
+
+[[practice]]
+ru = "Уберите две ближние стены и крышу."
+en = "Remove the two near walls and the roof."
+
+[[practice]]
+ru = "Назначьте каждому цвету три тона: верх, левый бок, правый бок."
+en = "Give every color three tones: top, left flank, right flank."
+
+[[practice]]
+ru = "Добавьте вещи, по которым место узнают: печь, мешки муки, багеты в корзине."
+en = "Add things that identify the place: an oven, flour sacks, baguettes in a basket."
+
+[prompt]
+ru = "Нарисуй в SVG изометрическую пекарню в разрезе: наклон осей {angle}, перспектива {perspective}%, пол по сетке, две дальние стены, печь, прилавок, стеллаж с хлебом. У каждого цвета три ровных тона: верх светлый, левый бок средний, правый тёмный. Кнопка поворачивает комнату на 90°."
+en = "Draw an isometric cutaway bakery in SVG: axis tilt {angle}, perspective {perspective}%, a floor grid, two back walls, an oven, a counter, a rack of bread. Each color has three flat tones: light top, medium left flank, dark right flank. A button turns the room by 90°."
+
+[image]
+ru = "Изометрический разрез маленькой пекарни: ортографическая камера, параллельные линии без точки схода, две дальние стены, кирпичная печь, прилавок с хлебом, мешки муки. Три ровных тона на предмет, свет слева сверху. Кремовый, кирпичный, бирюзовый. Чистый кремовый фон, комната в центре."
+en = "Isometric cutaway of a small bakery: orthographic camera, parallel lines with no vanishing point, two back walls, a brick oven, a counter with bread, flour sacks. Three flat tones per object, light from the upper left. Cream, brick red and teal. Plain cream background, the room centered."
+
+[[confused]]
+name = "low poly"
+ru = "Про поверхность из крупных граней, камера любая. Изометрия — про камеру."
+en = "About a surface made of large facets, seen from any camera. Isometry is about the camera."
+
+[[confused]]
+name = "blueprint"
+ru = "Чертёж с размерами, часто плоские виды спереди и сбоку."
+en = "A measured drawing, often flat front and side views."
+
+[demo]
+html = '''
+<p class="hidden">[[Пекарня в разрезе|Cutaway bakery]]</p>
+<div class="scene">
+  <svg viewBox="0 0 320 214" aria-hidden="true"></svg>
+  <i class="edge" data-is="parallel edges"></i><i class="faces" data-is="three faces"></i>
+  <button type="button">[[Повернуть|Turn]]</button>
+</div>
+'''
+css = '''
+.scene { position: relative; overflow: hidden; border-radius: 12px; background: #f7e6c8; }
+svg { display: block; width: 100%; height: auto; }
+i { position: absolute; }
+.edge { left: 62%; top: 14%; width: 7%; height: 8%; }
+.faces { left: 44%; bottom: 4%; width: 12%; height: 12%; }
+button { position: absolute; left: 6px; top: 6px; min-height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: #7a2a1c; color: #fff; font-size: 0.8125rem; font-weight: 600; }
+'''
+js = '''
+const svg = demo.querySelector("svg"), BRICK = "#c4553b", WOOD = "#b97a3f", TEAL = "#3f8f88", CRUST = "#d9923f", CREAM = "#fff3dc";
+const items = [];
+const add = (x, y, z, w, d, h, color, wall) => items.push({ x, y, z, w, d, h, color, wall });
+const loaf = (x, y, z, long, wide) => { add(x, y, z, long, wide, 0.24, CRUST); add(x + 0.07, y + 0.07, z + 0.24, long - 0.14, wide - 0.14, 0.1, "#efb566"); };
+add(0.1, 0.1, 0, 2.1, 1.9, 1.7, BRICK); add(0.35, 0.3, 1.7, 1.6, 1.4, 0.35, "#a9452f"); add(0.7, 0.5, 2.05, 0.7, 0.7, 1.75, BRICK);
+add(0.5, 2, 0.65, 1.3, 0.03, 0.75, "#3a1a14"); add(0.7, 2.03, 0.65, 0.9, 0.02, 0.35, "#ffb52e"); add(0.4, 2, 0.5, 1.5, 0.35, 0.13, "#f0d9b5");
+add(2.8, 0.1, 0, 2.9, 0.08, 2.7, "#8a5527");
+for (const z of [0.3, 1.1, 1.9]) { add(2.8, 0.18, z, 2.9, 0.6, 0.1, WOOD); for (let k = 0; k < 4; k++) if (z !== 1.1 || k !== 2) loaf(2.95 + k * 0.7, 0.25, z + 0.1, 0.5, 0.42); }
+add(4.2, 2, 0, 0.9, 3.5, 1, TEAL); add(4.1, 1.9, 1, 1.1, 3.7, 0.12, CREAM);
+for (let k = 0; k < 3; k++) loaf(4.3, 2.1 + k * 0.6, 1.12, 0.7, 0.42);
+add(4.3, 4.4, 1.12, 0.65, 0.65, 0.4, "#8a5527"); for (let k = 0; k < 4; k++) add(4.38 + (k % 2) * 0.28, 4.48 + (k >> 1) * 0.28, 1.52, 0.18, 0.18, 0.65 - k * 0.08, CRUST);
+add(1.2, 3.2, 0, 1.5, 1.2, 0.75, WOOD); add(1.1, 3.1, 0.75, 1.7, 1.4, 0.1, CREAM); add(1.4, 3.4, 0.85, 0.5, 0.5, 0.25, "#fbe3b0"); add(2.1, 3.5, 0.85, 0.12, 0.8, 0.12, "#8a5527");
+for (const [x, y] of [[0.2, 4.8], [0.95, 5], [0.25, 5.45]]) { add(x, y, 0, 0.6, 0.5, 0.7, "#f3ead6"); add(x + 0.18, y + 0.14, 0.7, 0.24, 0.22, 0.16, "#cdbb95"); }
+add(0, 3, 1.35, 0.05, 1.7, 1.3, CREAM, 1); add(0.05, 3.12, 1.47, 0.02, 0.68, 1.06, "#9fd8e6", 1); add(0.05, 3.9, 1.47, 0.02, 0.68, 1.06, "#9fd8e6", 1);
+add(1.4, 5.95, 0, 1.3, 0.05, 2.5, "#7a2a1c", 1); add(5.95, 1.2, 1.35, 0.05, 1.6, 1.3, CREAM, 1); add(5.93, 1.32, 1.47, 0.02, 1.36, 1.06, "#9fd8e6", 1);
+const tone = (color, part) => "#" + [1, 3, 5].map((at) => Math.round(Math.min(255, parseInt(color.slice(at, at + 2), 16) * part)).toString(16).padStart(2, "0")).join("");
+let turns = 0, set = { perspective: 0, angle: "30°" };
+const point = (x, y, z) => {
+  const lift = set.angle === "30°" ? 0.61548 : Math.PI / 6;
+  const near = ((x + y - 6) * 0.7071) * Math.cos(lift) + (z - 1.2) * Math.sin(lift);
+  const size = 25 / (1 - set.perspective / 100 * near * 0.075);
+  return [160 + (x - y) * 0.7071 * size, 120 + ((x + y - 6) * 0.7071 * Math.sin(lift) - (z - 1.2) * Math.cos(lift)) * size].map((n) => n.toFixed(1));
+};
+const face = (points, color) => '<path fill="' + color + '" stroke="' + color + '" stroke-width="0.4" d="M' + points.map((p) => point(...p)).join("L") + 'Z"/>';
+const box = ({ x, y, z, w, d, h, color }) => {
+  const X = x + w, Y = y + d, Z = z + h;
+  return face([[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]], tone(color, 0.86)) + face([[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]], tone(color, 0.66)) + face([[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], tone(color, 1.06));
+};
+const front = (a, b) => a.x >= b.x + b.w - 1e-6 || a.y >= b.y + b.d - 1e-6 || a.z >= b.z + b.h - 1e-6;
+const line = (from, to) => { const a = point(...from), b = point(...to); return '<path d="M' + a + "L" + b + '" stroke="#7a2a1c" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>'; };
+function draw() {
+  let rest = items.map((item) => { let { x, y, w, d } = item; for (let k = 0; k < turns; k++) [x, y, w, d] = [y, 6 - x - w, d, w]; return { ...item, x, y, w, d }; }).filter((item) => !item.wall || item.x < 0.1 || item.y < 0.1);
+  let out = box({ x: -0.2, y: -0.2, z: -0.35, w: 6.2, d: 6.2, h: 0.35, color: BRICK });
+  for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) out += face([[x, y, 0], [x + 1, y, 0], [x + 1, y + 1, 0], [x, y + 1, 0]], (x + y) % 2 ? "#f0d3a0" : "#fbe9c8");
+  out += box({ x: -0.2, y: -0.2, z: 0, w: 0.2, d: 6.2, h: 3.3, color: "#8cc3b8" }) + box({ x: 0, y: -0.2, z: 0, w: 6, d: 0.2, h: 3.3, color: "#a5d6ca" });
+  while (rest.length) {
+    const next = rest.find((a) => !rest.some((b) => b !== a && front(a, b) && !front(b, a))) || rest[0];
+    out += box(next); rest = rest.filter((item) => item !== next);
+  }
+  svg.innerHTML = out + line([6, -0.2, 3.3], [8, -0.2, 3.3]) + line([6, 6, -0.35], [8, 6, -0.35]) + line([-0.2, 6, 3.3], [-0.2, 8, 3.3]) + line([6, 6, -0.35], [6, 8, -0.35]);
+}
+demo.querySelector("button").addEventListener("click", () => { turns = (turns + 1) % 4; draw(); });
+return (knobs) => { set = knobs; draw(); };
+'''

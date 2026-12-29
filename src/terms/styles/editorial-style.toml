@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/initial-letter",
   "https://en.wikipedia.org/wiki/Pull_quote",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/columns",
+  "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
 ]
 
 [what]
@@ -77,9 +78,33 @@ value = 3
 min = 1
 max = 5
 
+[tip]
+ru = "Ограничьте строку: не больше 80 знаков. Для этого хватает `max-width` в единицах `ch`."
+en = "Limit line length to 80 characters at most. A `max-width` in `ch` units does it."
+
+[[practice]]
+ru = "Начните с текста: заголовок, подзаголовок, цитата. Вид вырастет из них."
+en = "Start from the text: headline, standfirst, quote. The look grows out of them."
+
+[[practice]]
+ru = "Сделайте заголовок заметно крупнее остального и доверьтесь пустым полям."
+en = "Make the headline clearly larger than the rest and trust empty margins."
+
+[[practice]]
+ru = "Подберите фотографии с одним настроением и светом."
+en = "Choose photos that share one mood and light."
+
+[[practice]]
+ru = "Не ограничивайтесь кремовым фоном и терракотой: это уже штамп. Возьмите цвет из снимка."
+en = "Go beyond a cream background and terracotta: it is already a cliche. Take a color from the photo."
+
 [prompt]
 ru = "Свёрстай статью в editorial style: kicker над заголовком, headline крупным шрифтом с засечками, число колонок: {columns}, высота drop cap в строках: {lines}, один pull quote между абзацами. На телефоне одна колонка, основной текст не мельче 16 px."
 en = "Lay out the article in an editorial style: a kicker above the headline, the headline in a large serif, columns: {columns}, drop cap height in lines: {lines}, one pull quote between paragraphs. One column on a phone, body text no smaller than 16 px."
+
+[image]
+ru = "Журнальный разворот на кремовой бумаге: слева фотография рынка на рассвете с естественным светом, справа крупный заголовок контрастным шрифтом с засечками, две узкие колонки текста и буквица. Широкие поля, один тёмно-красный акцент."
+en = "A magazine spread on cream paper: on the left a photo of a market at dawn in natural light, on the right a large headline in a high-contrast serif, two narrow text columns and a drop cap. Wide margins, one dark red accent."
 
 [[confused]]
 name = "Swiss style"

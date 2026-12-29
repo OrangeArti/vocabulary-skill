@@ -2,7 +2,10 @@ term = "Gap"
 level = "base"
 kind = "standard"
 aliases = ["gutter"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap",
+  "https://www.nngroup.com/articles/gestalt-proximity/",
+]
 
 [what]
 ru = "Промежуток между соседними элементами. По внешним краям его нет, в отличие от margin у каждого элемента."
@@ -61,6 +64,10 @@ unit = "px"
 value = 20
 min = 4
 max = 32
+
+[tip]
+ru = "Расстояние внутри группы делайте меньше, чем между группами: близкое глаз считает связанным без всяких рамок."
+en = "Make the space inside a group smaller than between groups: the eye reads close things as related, no boxes needed."
 
 [prompt]
 ru = "Задай расстояния между карточками через gap: {row} px между рядами и {column} px между колонками. Margin у самих карточек убери, чтобы не было лишних отступов по краям."

@@ -5,6 +5,7 @@ aliases = ["authn"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication",
   "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+  "https://pages.nist.gov/800-63-4/sp800-63b.html",
 ]
 
 [what]
@@ -24,6 +25,7 @@ en = "Who the person claims to be: a login, an email or a phone number."
 name = "credential"
 ru = "Доказательство: пароль, код, ключ на устройстве."
 en = "The proof: a password, a code, a key on a device."
+pro = { ru = "Дайте вводить не меньше 64 знаков и вставлять пароль из менеджера; новый пароль сверяйте со списком утёкших.", en = "Allow at least 64 characters and pasting from a password manager; check new passwords against a list of leaked ones." }
 
 [[parts]]
 name = "user"
@@ -54,6 +56,10 @@ en = "A key kept on a device or in a password manager. A fingerprint, a face or 
 name = "401 Unauthorized"
 ru = "Ответ сервера, когда личность не подтверждена. Название сбивает с толку: речь о входе, а не о правах."
 en = "The server’s answer when identity is not proven. The name is misleading: it is about signing in, not about permissions."
+
+[tip]
+ru = "Требуйте длину, а не «цифру и символ»: для входа только по паролю NIST велит минимум 15 знаков и не требовать смены по расписанию."
+en = "Ask for length, not \"a digit and a symbol\": for password-only login NIST requires at least 15 characters and no scheduled password changes."
 
 [prompt]
 ru = "Сделай authentication по email и паролю. Пароли храни только как hash. При ошибке отвечай одинаково, не уточняя, что неверно: email или пароль. Ограничь число попыток входа."

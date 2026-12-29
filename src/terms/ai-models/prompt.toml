@@ -1,0 +1,162 @@
+term = "Prompt"
+level = "base"
+kind = "heuristic"
+aliases = ["AI request", "model instruction"]
+sources = [
+  "https://web.dev/learn/ai/prompt-engineering",
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "https://code.claude.com/docs/en/best-practices",
+]
+
+[what]
+ru = "Текст, который вы даёте модели. Хороший называет задачу, обстоятельства, рамки и вид ответа. Чего в нём нет, модель додумает."
+en = "The text you give a model. A good one names the task, the context, the limits and the shape of the answer. The model guesses the rest."
+
+[search]
+ru = ["как правильно писать запрос нейросети", "промпт", "почему ИИ отвечает общими словами", "что написать, чтобы нейросеть поняла"]
+en = ["how to ask AI properly", "why AI gives vague answers", "write a good request for a model", "what to write to ChatGPT"]
+
+[[parts]]
+name = "context"
+side = "above"
+ru = "Обстоятельства: кто, что, где, для кого. Модель их не знает."
+en = "The circumstances: who, what, where, for whom. The model does not know them."
+
+[[parts]]
+name = "limits"
+side = "above"
+ru = "Рамки: длина, тон, что не трогать."
+en = "The limits: length, tone, what to leave alone."
+pro = { ru = "Говорите, что делать. «Пиши одним абзацем» понятнее, чем «не пиши списком».", en = "Say what to do. “Write one paragraph” is clearer than “no lists”." }
+
+[[parts]]
+name = "format"
+side = "above"
+ru = "Вид ответа: заголовок, таблица, JSON, готовый файл."
+en = "The shape of the answer: a headline, a table, JSON, a finished file."
+
+[[parts]]
+name = "answer"
+side = "below"
+ru = "Ответ. По нему видно, чего не хватило в запросе."
+en = "The answer. It shows what the request was missing."
+
+[[options]]
+name = "task"
+ru = "Сама просьба, один глагол и предмет: «напиши объявление», «почини форму»."
+en = "The request itself, one verb and one thing: “write a notice”, “fix the form”."
+
+[[options]]
+name = "examples"
+ru = "Образцы нужного ответа. Они задают тон и вид точнее описаний."
+en = "Samples of the answer you want. They set tone and shape better than descriptions."
+
+[[options]]
+name = "long document"
+ru = "Большой текст ставьте в начало, вопрос в конец. Так советует документация Claude."
+en = "Put a long text first and the question last. The Claude docs advise this."
+
+[[options]]
+name = "check"
+ru = "Для кодового агента: тест или снимок экрана, по которому он сам увидит, готово ли."
+en = "For a coding agent: a test or a screenshot that tells it whether the work is done."
+
+[tip]
+ru = "Покажите 3–5 непохожих примеров нужного ответа, так советует Anthropic. Кодовому агенту дайте проверку, которую он запустит сам."
+en = "Show 3–5 varied examples of the answer you want, as Anthropic advises. Give a coding agent a check it can run itself."
+
+[[practice]]
+ru = "Назовите задачу одним предложением."
+en = "State the task in one sentence."
+
+[[practice]]
+ru = "Добавьте то, чего модель не знает: для кого это, где лежит, что уже пробовали."
+en = "Add what the model cannot know: who it is for, where it lives, what you already tried."
+
+[[practice]]
+ru = "Поставьте рамки: длина, тон, чего не менять."
+en = "Set limits: length, tone, what must not change."
+
+[[practice]]
+ru = "Покажите пример или опишите вид ответа."
+en = "Show an example or describe the shape of the answer."
+
+[[practice]]
+ru = "Прочитайте ответ и допишите в запрос то, что модель угадала неверно."
+en = "Read the answer and add to the request whatever the model guessed wrong."
+
+[prompt]
+ru = "Задача: добавь в форму заказа поле «Комментарий курьеру». Контекст: форма лежит в src/order, цвета и отступы берём из токенов. Рамки: до 200 знаков, без новых библиотек. Готово, когда проходит npm test и на ширине 320 px нет прокрутки вбок. Сначала покажи план."
+en = "Task: add a “Note for the courier” field to the order form. Context: the form is in src/order, colors and spacing come from tokens. Limits: up to 200 characters, no new libraries. Done when npm test passes and there is no sideways scroll at 320 px. Show the plan first."
+
+[[confused]]
+name = "system prompt"
+ru = "Постоянные указания от автора продукта. Prompt пишут под одну задачу."
+en = "Standing instructions from the product’s author. A prompt is written for one task."
+
+[[confused]]
+name = "agent instructions"
+ru = "Файл с правилами проекта, агент читает его каждый раз сам."
+en = "A file of project rules that the agent reads on its own every time."
+
+[demo]
+html = '''
+<div class="adds" role="group" aria-label="Prompt">
+  <button type="button" value="context" aria-pressed="false" data-is="context">[[Контекст|Context]]</button>
+  <button type="button" value="limits" aria-pressed="false" data-is="limits">[[Рамки|Limits]]</button>
+  <button type="button" value="format" aria-pressed="false" data-is="format">[[Формат|Format]]</button>
+</div>
+<p class="ask"><b>[[Напиши объявление: пропал кот.|Write a notice: our cat is missing.]]</b> <span class="context" hidden>[[Тиша, рыжий, одна лапа белая. Пропал 3 мая у пруда. Телефон 555-0142.|Biscuit, ginger, one white paw. Lost on 3 May by the pond. Phone 555-0142.]] </span><span class="limits" hidden>[[До 15 слов, без вступлений.|Up to 15 words, no preamble.]] </span><span class="format" hidden>[[Крупный заголовок и отрывные телефоны.|A big headline and tear-off phone tabs.]]</span></p>
+<p class="fine">[[Ответы подготовлены заранее|Answers are prepared in advance]]</p>
+<div class="notice" data-is="answer">
+  <div class="body" role="status">
+    <svg viewBox="0 0 60 64" aria-hidden="true"><path class="fur" d="M9 4 22 13a24 24 0 0 1 16 0L51 4l2 24c2 16-9 26-23 26S5 44 7 28Z"/><g class="face"><circle cx="21" cy="30" r="3"/><circle cx="39" cy="30" r="3"/><path d="M27 38h6l-3 3zM4 36l12 2M4 44l12-2M56 36l-12 2M56 44l-12-2" stroke="#16203a" stroke-width="1.5"/></g><text class="who" x="30" y="40" text-anchor="middle">?</text></svg>
+    <b class="big" hidden>[[ПРОПАЛ КОТ|LOST CAT]]</b>
+    <span class="words"></span>
+  </div>
+  <div class="phones" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+</div>
+'''
+css = '''
+.adds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+button { min-height: 40px; padding: 0 2px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 0.875rem; font-weight: 600; }
+[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.ask { margin: 10px 0 4px; font-size: 0.875rem; line-height: 1.35; }
+.notice { max-width: 420px; margin: 0 auto; background: #fffdf3; color: var(--ink); box-shadow: 0 6px 14px rgb(0 0 0 / 0.3); rotate: -0.6deg; }
+.body { min-height: 92px; padding: 12px; overflow: hidden; font-size: 0.8125rem; line-height: 1.35; }
+svg { float: left; width: 56px; margin: 0 10px 2px 0; }
+.fur { fill: #b9bfcc; }
+.face { display: none; }
+.who { font-size: 26px; font-weight: 700; fill: #16203a; }
+.known .fur { fill: #f08a24; }
+.known .face { display: block; }
+.known .who { display: none; }
+.big { display: block; font-size: 1.3125rem; font-weight: 900; line-height: 1.1; color: #b3200e; }
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px dashed var(--border); }
+.phones i { padding: 5px 0; border-left: 1px dashed var(--border); font-size: 0.75rem; font-style: normal; white-space: nowrap; text-align: center; }
+.phones i:first-child { border-left: 0; }
+.fine { margin-bottom: 8px; font-size: 0.8125rem; color: #c5ebf4; }
+'''
+js = '''
+const on = { context: false, limits: false, format: false };
+const notice = demo.querySelector(".notice"), words = demo.querySelector(".words");
+const TEXT = {
+  "00": ["Дорогие соседи! К сожалению, пропал наш любимый кот. Он очень дорог всей семье. Если вы его увидите, пожалуйста, сообщите нам. Заранее спасибо!", "Dear neighbors! Sadly, our beloved cat has gone missing. He means the world to us. If you happen to see him, please let us know. Thank you so much!"],
+  "10": ["Дорогие соседи! К сожалению, 3 мая у пруда пропал наш любимый Тиша, рыжий, одна лапа белая. Если вы его увидите, пожалуйста, позвоните: 555-0142. Заранее спасибо!", "Dear neighbors! Sadly, on 3 May by the pond we lost our beloved Biscuit, ginger with one white paw. If you happen to see him, please call 555-0142. Thank you!"],
+  "01": ["Пропал кот. Видели его? Сообщите нам.", "Our cat is missing. Seen him? Let us know."],
+  "11": ["Тиша, рыжий, одна лапа белая. Пропал 3 мая у пруда. Видели? 555-0142", "Biscuit, ginger, one white paw. Lost 3 May by the pond. Seen him? 555-0142"],
+};
+function show() {
+  for (const key in on) demo.querySelector(".ask ." + key).hidden = !on[key];
+  notice.classList.toggle("known", on.context);
+  demo.querySelector(".big").hidden = demo.querySelector(".phones").hidden = !on.format;
+  for (const strip of demo.querySelectorAll(".phones i")) strip.textContent = on.context ? "555-0142" : "?";
+  kit.say(words, ...TEXT[(on.context ? "1" : "0") + (on.limits ? "1" : "0")]);
+}
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => {
+  on[button.value] = !on[button.value];
+  button.ariaPressed = on[button.value];
+  show();
+});
+show();
+'''

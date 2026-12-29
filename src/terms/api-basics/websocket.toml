@@ -5,6 +5,7 @@ aliases = ["WebSockets", "WS"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
   "https://www.rfc-editor.org/rfc/rfc6455.html",
+  "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html",
 ]
 
 [what]
@@ -49,6 +50,10 @@ en = "Connecting again after a drop. The browser does not do it for you: you nee
 name = "ping, pong"
 ru = "Короткие служебные сообщения: проверяют, что связь жива."
 en = "Short service messages that check the connection is alive."
+
+[tip]
+ru = "При открытии соединения проверяйте заголовок `Origin` по списку своих адресов: иначе чужой сайт может открыть его от имени вошедшего человека."
+en = "On connect, check the `Origin` header against a list of your own addresses, or another site can open the socket as your signed-in user."
 
 [prompt]
 ru = "Сделай чат через WebSocket: новые сообщения приходят сразу. После обрыва подключайся снова с растущей паузой и догружай пропущенное. Проверяй, что человек вошёл, до открытия соединения."

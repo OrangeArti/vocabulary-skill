@@ -5,6 +5,8 @@ aliases = ["pill"]
 sources = [
   "https://developer.android.com/develop/ui/compose/components/chip",
   "https://mui.com/material-ui/react-chip/",
+  "https://interfaces.rauno.me/",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
 ]
 
 [what]
@@ -37,6 +39,7 @@ name = "remove button"
 side = "below"
 ru = "Крестик, который убирает chip."
 en = "The cross that removes the chip."
+pro = { ru = "Крестик рисуйте маленьким, но область нажатия делайте не меньше 24×24 px.", en = "Draw the cross small but make its hit area at least 24×24 px." }
 
 [[options]]
 name = "filter"
@@ -85,6 +88,10 @@ unit = "px"
 value = 16
 min = 0
 max = 20
+
+[tip]
+ru = "Не меняйте толщину текста у выбранного chip: надпись станет шире и ряд прыгнет."
+en = "Do not change the text weight of a selected chip: the label widens and the row jumps."
 
 [prompt]
 ru = "Над списком сделай ряд filter chips: можно выбрать несколько, у выбранного галочка слева. Высота {height} px, скругление {radius} px, ряд переносится на новую строку. Адресатов в поле показывай как input chips с крестиком."

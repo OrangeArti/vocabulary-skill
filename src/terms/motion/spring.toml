@@ -5,6 +5,7 @@ aliases = ["spring animation"]
 sources = [
   "https://motion.dev/docs/spring",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/linear",
+  "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
 ]
 
 [what]
@@ -73,6 +74,10 @@ en = "Damping"
 value = 10
 min = 2
 max = 40
+
+[tip]
+ru = "В обычном интерфейсе отскок часто не нужен вовсе. Оставьте его для перетаскивания и игровых моментов, причём слабый: bounce 0.1–0.3."
+en = "Most UI usually needs no bounce at all. Keep it for drag gestures and playful moments, and keep it small: bounce 0.1–0.3."
 
 [prompt]
 ru = "Открывай карточку со spring-анимацией: stiffness {stiffness}, damping {damping}, mass 1. Прозрачность меняй без пружины, при prefers-reduced-motion убери отскок."

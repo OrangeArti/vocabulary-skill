@@ -1,0 +1,152 @@
+term = "robots.txt and noindex"
+level = "advanced"
+kind = "standard"
+aliases = ["crawler rules", "robots meta tag", "Disallow"]
+sources = [
+  "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+  "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+  "https://www.rfc-editor.org/rfc/rfc9309.html",
+]
+
+[what]
+ru = "`robots.txt` говорит роботам, какие адреса не открывать. `noindex` на самой странице просит не показывать её в поиске."
+en = "`robots.txt` tells crawlers which addresses not to open. `noindex` on the page itself asks search engines not to show it."
+
+[search]
+ru = ["скрыть страницу из поиска", "запретить индексацию", "страница не должна быть в гугле", "файл для поисковых роботов"]
+en = ["hide a page from Google", "block search engines", "stop indexing a page"]
+
+[[parts]]
+name = "crawler"
+side = "above"
+ru = "Робот поисковика: ходит по ссылкам и читает страницы."
+en = "The search engine’s robot: it follows links and reads pages."
+
+[[parts]]
+name = "Disallow"
+side = "above"
+ru = "Строка в `robots.txt`: сюда не заходить. Это просьба, вежливые роботы её слушаются."
+en = "A line in `robots.txt`: do not enter. It is a request, and polite robots follow it."
+
+[[parts]]
+name = "noindex"
+side = "above"
+ru = "Метка внутри страницы. Чтобы её прочитать, робот должен войти."
+en = "A mark inside the page. A robot has to get in to read it."
+
+[[parts]]
+name = "search result"
+side = "below"
+ru = "Что увидит человек в поиске."
+en = "What a person will see in search."
+
+[[options]]
+name = "Disallow: /staff"
+ru = "Не открывать адреса, которые начинаются с `/staff`. Экономит силы робота и сервера."
+en = "Do not open addresses that start with `/staff`. It saves work for the robot and the server."
+
+[[options]]
+name = "noindex"
+ru = "Тег `<meta name=\"robots\" content=\"noindex\">` или такой же HTTP-заголовок. Google убирает страницу из выдачи, когда его прочтёт."
+en = "The `<meta name=\"robots\" content=\"noindex\">` tag or the same HTTP header. Google drops the page from results once it reads it."
+
+[[options]]
+name = "password"
+ru = "Только вход по паролю прячет содержимое по-настоящему. `robots.txt` может открыть любой."
+en = "Only a login really hides the content. Anyone can open `robots.txt`."
+
+[tip]
+ru = "Прячете страницу из поиска? Поставьте `noindex` и не закрывайте её в `robots.txt`, иначе робот не увидит вашу метку."
+en = "Hiding a page from search? Use `noindex` and do not block it in `robots.txt`, or the robot will never see your mark."
+
+[[practice]]
+ru = "Решите, что нужно: не тратить силы робота, убрать из поиска или спрятать от людей."
+en = "Decide what you need: spare the robot, leave search results or hide from people."
+
+[[practice]]
+ru = "Закройте паролем всё секретное. Поисковые метки тут не помогут."
+en = "Put anything secret behind a login. Search marks do not help here."
+
+[[practice]]
+ru = "Поставьте `noindex` на то, что открыто, но в поиске лишнее: корзина, спасибо за заказ."
+en = "Add `noindex` to pages that are open but useless in search: the cart, the thank-you page."
+
+[[practice]]
+ru = "Проверьте перед запуском, что запрет с тестового сайта не уехал на настоящий."
+en = "Check before launch that the block from the test site did not travel to the live one."
+
+[prompt]
+ru = "Убери из поиска корзину, страницу «Спасибо за заказ» и внутренний поиск: поставь на них noindex и не закрывай их в robots.txt. На тестовом сайте закрой всё паролем. Проверь, что на рабочем сайте нет случайного Disallow: / и лишних noindex."
+en = "Remove the cart, the thank-you page and internal search from search results: add noindex to them and do not block them in robots.txt. Put the whole test site behind a password. Check that the live site has no stray Disallow: / and no extra noindex."
+
+[[confused]]
+name = "sitemap"
+ru = "Наоборот: список того, что робота просят найти."
+en = "The opposite: a list of what you want the robot to find."
+
+[[confused]]
+name = "authorization"
+ru = "Проверяет, кому можно открыть страницу. `robots.txt` никого не останавливает."
+en = "Checks who may open a page. `robots.txt` stops no one."
+
+[demo]
+html = '''
+<div class="road">
+  <svg viewBox="0 0 280 96" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M0 88h280" stroke="#fff" stroke-width="3"/>
+    <g class="bot"><path d="M34 26v-9" stroke="#fff" stroke-width="3"/><circle cx="34" cy="14" r="4" fill="#ffd23f"/><rect x="14" y="26" width="40" height="30" rx="9" fill="#fff"/><circle cx="26" cy="40" r="4.500" fill="#16203a"/><circle cx="42" cy="40" r="4.500" fill="#16203a"/><rect x="19" y="59" width="30" height="15" rx="4" fill="#ffd23f"/><circle cx="24" cy="80" r="7" fill="#16203a" stroke="#fff" stroke-width="3"/><circle cx="44" cy="80" r="7" fill="#16203a" stroke="#fff" stroke-width="3"/></g>
+    <rect x="96" y="44" width="12" height="44" rx="3" fill="#fff"/>
+    <g class="arm"><rect x="98" y="50" width="76" height="11" rx="4" fill="#fff"/><path d="M112 50h12l-6 11h-12zm24 0h12l-6 11h-12zm24 0h12l-6 11h-12z" fill="#c8372d"/></g>
+    <rect x="196" y="10" width="72" height="78" rx="4" fill="#fff"/><path d="M206 22h38M206 32h52" stroke="#6b7690" stroke-width="4"/>
+  </svg>
+  <span class="spot gate" data-is="Disallow"></span><span class="spot robot" data-is="crawler"></span>
+  <span class="mark" data-is="noindex">noindex</span>
+</div>
+<div class="keys">
+  <button type="button" value="closed" aria-pressed="true">Disallow: /staff</button>
+  <button type="button" value="quiet" aria-pressed="true">noindex</button>
+</div>
+<div class="found" data-is="search result" role="status"><b></b><span></span></div>
+'''
+css = '''
+.road { position: relative; max-width: 380px; margin: 0 auto; }
+.road svg { display: block; width: 100%; }
+.arm { transform-origin: 102px 56px; transition: transform 0.35s ease-out; }
+.bot { transition: transform 0.6s ease-in-out; }
+.road[data-open] .arm { transform: rotate(-78deg); }
+.road[data-open] .bot { transform: translateX(126px); }
+.spot { position: absolute; pointer-events: none; }
+.robot { left: 4%; top: 10%; width: 16%; height: 78%; }
+.road[data-open] .robot { left: 49%; }
+.gate { left: 34%; top: 45%; width: 28%; height: 48%; }
+.mark { position: absolute; right: 5%; top: 48%; padding: 3px 4px; border-radius: 4px; background: #a3231a; color: #fff; font: 700 0.75rem/1.2 ui-monospace, Menlo, Consolas, monospace; }
+.mark[data-off] { background: #fff; color: var(--muted); outline: 1px dashed var(--muted); text-decoration: line-through; }
+.keys { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin: 12px 0; }
+.keys button { min-height: 36px; padding: 0 4px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font: 600 0.8125rem ui-monospace, Menlo, Consolas, monospace; text-decoration: line-through; }
+.keys [aria-pressed="true"] { background: #fff; color: var(--ink); text-decoration: none; }
+.found { display: grid; align-content: center; gap: 2px; min-height: 76px; padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.875rem; line-height: 1.3; }
+.found[data-look="gone"] { background: var(--surface); }
+.found b { font-size: 1rem; }
+.found[data-look="shown"] b, .found[data-look="bare"] b { color: #1a3fae; }
+@media (prefers-reduced-motion: reduce) { .arm, .bot { transition: none; } }
+'''
+js = '''
+const road = demo.querySelector(".road"), mark = demo.querySelector(".mark"), found = demo.querySelector(".found"), [name, about] = found.children;
+const state = { closed: true, quiet: true };
+const ANSWER = {
+  shown: [["Смены ночных автобусов", "Night bus shifts"], ["Робот вошёл, прочитал и показывает страницу", "The robot went in, read it and shows the page"]],
+  bare: [["night-bus.example/staff", "night-bus.example/staff"], ["Может появиться без описания, если на неё ссылаются", "May appear with no description if others link to it"]],
+  trap: [["night-bus.example/staff", "night-bus.example/staff"], ["Всё равно может появиться: робот не вошёл и не увидел noindex", "May still appear: the robot did not get in to see noindex"]],
+  gone: [["В поиске пусто", "Nothing in search"], ["Робот вошёл, прочитал noindex и убрал страницу", "The robot went in, read noindex and dropped the page"]],
+};
+function draw() {
+  const key = state.closed ? (state.quiet ? "trap" : "bare") : state.quiet ? "gone" : "shown";
+  road.toggleAttribute("data-open", !state.closed);
+  mark.toggleAttribute("data-off", !state.quiet);
+  found.dataset.look = key === "trap" ? "bare" : key;
+  kit.say(name, ...ANSWER[key][0]);
+  kit.say(about, ...ANSWER[key][1]);
+}
+for (const button of demo.querySelectorAll("button")) button.addEventListener("click", () => { state[button.value] = !state[button.value]; button.ariaPressed = state[button.value]; draw(); });
+draw();
+'''

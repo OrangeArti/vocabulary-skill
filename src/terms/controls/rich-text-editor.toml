@@ -6,6 +6,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable",
   "https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand",
   "https://prosemirror.net/docs/guide/",
+  "https://tiptap.dev/docs/editor/extensions/marks/bold",
 ]
 
 [what]
@@ -68,6 +69,10 @@ en = "Strips extra styling from text pasted from Word or a website."
 name = "slash menu"
 ru = "Меню блоков, которое открывается по `/`."
 en = "A menu of blocks opened with `/`."
+
+[tip]
+ru = "Включите оформление прямо при наборе: `**слово**` само становится жирным. Опытные пишут, не отрывая рук от клавиатуры."
+en = "Turn on formatting while typing: `**word**` becomes bold by itself, so fluent users never leave the keyboard."
 
 [prompt]
 ru = "Добавь rich text editor на готовой библиотеке: жирный, курсив, список, ссылка. Кнопки toolbar показывают состояние текста под курсором, работают Ctrl/⌘+B и Ctrl/⌘+I. Сохраняй HTML и очищай его на сервере, при вставке убирай чужое оформление."

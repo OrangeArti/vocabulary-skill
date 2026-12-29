@@ -2,7 +2,10 @@ term = "Font size"
 level = "base"
 kind = "standard"
 aliases = ["font-size", "text size"]
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size",
+  "https://vercel.com/design/guidelines",
+]
 
 [what]
 ru = "Размер шрифта. Это высота площадки, в которую вписаны все буквы, а не высота одной буквы."
@@ -51,6 +54,10 @@ unit = "px"
 value = 48
 min = 12
 max = 72
+
+[tip]
+ru = "В полях ввода на телефоне ставьте не меньше 16 px, иначе Safari на iPhone сам приблизит страницу."
+en = "Use at least 16 px in inputs on phones, or Safari on iPhone zooms the page on its own."
 
 [prompt]
 ru = "Сделай заголовок размером {size} px, но запиши его в rem, чтобы он рос вместе с настройкой шрифта в браузере. Основной текст оставь 1rem."

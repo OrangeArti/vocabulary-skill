@@ -1,0 +1,184 @@
+term = "A/B test"
+level = "advanced"
+kind = "standard"
+aliases = ["split test", "online experiment"]
+sources = [
+  "https://www.nngroup.com/articles/ab-testing/",
+  "https://developers.google.com/search/docs/crawling-indexing/website-testing",
+]
+
+[what]
+ru = "Посетителям случайно показывают версию A или B, и цифры решают, какая работает лучше. Почему лучше, тест не скажет."
+en = "Visitors randomly see version A or B, and the numbers decide which works better. The test does not say why."
+
+[search]
+ru = ["А/Б-тест", "сравнить две версии страницы", "какая кнопка работает лучше", "сплит-тест", "когда можно верить результату теста"]
+en = ["compare two versions of a page", "which button works better", "split traffic experiment", "when to trust test results"]
+
+[[parts]]
+name = "control"
+side = "above"
+ru = "Версия A: то, что есть сейчас. С ней сравнивают."
+en = "Version A: what you have now. The other one is compared with it."
+
+[[parts]]
+name = "variant"
+side = "above"
+ru = "Версия B: отличается чем-то одним."
+en = "Version B: it differs in one thing."
+pro = { ru = "Меняйте одну вещь. Если поменять цвет, текст и место сразу, не узнаете, что сработало.", en = "Change one thing. If the color, the copy and the place all change, you won't know what worked." }
+
+[[parts]]
+name = "metric"
+side = "below"
+ru = "Число, по которому судят. Главное выбирают одно и заранее."
+en = "The number that decides. One main metric is chosen in advance."
+
+[[options]]
+name = "split"
+ru = "Как делят людей, часто 50/50. Если версия B рискованная, ей дают меньше."
+en = "How people are divided, often 50/50. A risky version B gets a smaller share."
+
+[[options]]
+name = "sample size"
+ru = "Сколько людей нужно. Считают заранее: чем меньше разница, тем больше людей."
+en = "How many people you need. Worked out in advance: the smaller the difference, the more people."
+
+[[options]]
+name = "significance"
+ru = "Насколько можно быть уверенным, что это не случайность. Порог обычно 95%."
+en = "How sure you want to be that the result is not chance. The threshold is usually 95%."
+
+[[options]]
+name = "duration"
+ru = "NN/g советует хотя бы 1–2 недели: день на день не приходится."
+en = "NN/g advises at least 1–2 weeks, because behavior changes from day to day."
+
+[[options]]
+name = "search engines"
+ru = "Для разных адресов Google советует ссылку canonical на исходный и временный редирект 302."
+en = "For separate addresses Google advises a canonical link to the original and a temporary 302 redirect."
+
+[[knobs]]
+id = "effect"
+ru = "B правда лучше на"
+en = "B is truly better by"
+unit = "%"
+value = 20
+min = 0
+max = 40
+step = 5
+
+[tip]
+ru = "До старта запишите одно число для сравнения и сколько людей нужно. Не останавливайте тест, когда кто-то вырвался вперёд."
+en = "Before the start, write down one metric and how many people you need. Don't stop the test when one side pulls ahead."
+
+[[practice]]
+ru = "Сформулируйте догадку: что меняем, что вырастет и почему."
+en = "State a guess: what changes, what goes up and why."
+
+[[practice]]
+ru = "Выберите одно главное число и наименьшую разницу, ради которой стоит стараться."
+en = "Choose one main metric and the smallest difference worth the effort."
+
+[[practice]]
+ru = "Посчитайте размер выборки калькулятором. Не набрать столько людей — проведите usability test."
+en = "Work out the sample size with a calculator. If you can't get that many people, run a usability test."
+
+[[practice]]
+ru = "Держите человека в одной версии: вернулся — увидел ту же."
+en = "Keep a person in one version: when they come back, they see the same one."
+
+[[practice]]
+ru = "Дождитесь конца и только тогда решайте, потом удалите проигравший код."
+en = "Wait for the end, decide only then, and delete the losing code."
+
+[prompt]
+ru = "Подготовь A/B test кнопки на странице шахматного клуба: A — «Вступить», B — «Сыграть». Дели посетителей 50/50 и запоминай версию. Главное число — доля записавшихся. Посчитай, сколько людей нужно, чтобы заметить рост на {effect}% при значимости 95%. Если рост 0%, объясни, почему тест не нужен. Срок не меньше двух недель, решаем один раз, в конце."
+en = "Set up an A/B test of the button on the chess club page: A says “Join”, B says “Play a game”. Split visitors 50/50 and remember their version. The main metric is the share who sign up. Work out how many people we need to notice a {effect}% lift at 95% significance. If the lift is 0%, explain why there is nothing to test. Run it for at least two weeks and decide once, at the end."
+
+[[confused]]
+name = "feature flag"
+ru = "Выключатель, который показывает версию части людей. Тест добавляет к нему сравнение цифр."
+en = "A switch that shows a version to some people. A test adds a comparison of numbers."
+
+[[confused]]
+name = "canary release"
+ru = "Новую версию дают немногим, чтобы поймать поломки. Тест ищет, что работает лучше."
+en = "A few people get the new version first to catch failures. A test looks for what works better."
+
+[[confused]]
+name = "usability test"
+ru = "Смотрят на нескольких человек и понимают почему. A/B test считает тысячи и отвечает только «что»."
+en = "You watch a few people and learn why. An A/B test counts thousands and answers only what."
+
+[demo]
+html = '''
+<div class="pair">
+  <div class="club a" data-is="control"><span class="board" aria-hidden="true"></span><b>A</b><span class="join">[[Вступить|Join]]</span><strong></strong></div>
+  <div class="club b" data-is="variant"><span class="board" aria-hidden="true"></span><b>B</b><span class="join">[[Сыграть|Play a game]]</span><strong></strong></div>
+</div>
+<div class="row go"><button type="button" class="btn ghost">[[+1 день|+1 day]]</button><button type="button" class="btn ghost">[[До конца|To the end]]</button></div>
+<p class="note" role="status"></p>
+<div class="chart" data-is="metric"><svg viewBox="0 0 140 60" preserveAspectRatio="none" aria-hidden="true"><path class="goal" d="M139 0v60"/><path class="la"/><path class="lb"/></svg><p><span>[[Записались, %, данные придуманы|Signed up, %, made-up data]]</span><span class="day"></span></p></div>
+'''
+css = '''
+.pair, .chart, .note { max-width: 400px; margin-inline: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.club { position: relative; display: grid; justify-items: center; gap: 6px; padding-bottom: 8px; border-radius: 8px; overflow: hidden; background: #fbf5e6; color: #2b1b10; }
+.board { width: 100%; height: 30px; background: conic-gradient(#6d4022 25%, #e9d3a8 0 50%, #6d4022 0 75%, #e9d3a8 0) 0 0 / 30px 30px; }
+.club > b { position: absolute; left: 6px; top: 4px; width: 22px; border-radius: 4px; background: #fff; line-height: 22px; text-align: center; }
+.join { padding: 4px 10px; border-radius: 6px; background: #2b1b10; color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.b .join { background: #a8271c; }
+.club strong { font-size: 1.125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.go { justify-content: center; margin-top: 10px; }
+.go .btn { padding: 0 12px; }
+.note { min-height: 42px; margin-top: 6px; font-size: 0.9375rem; line-height: 1.3; text-align: center; }
+.chart { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: #fbf5e6; color: #2b1b10; }
+.chart svg { display: block; width: 100%; height: 56px; }
+.chart path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.la { stroke: #2b1b10; stroke-dasharray: 5 5; }
+.lb { stroke: #a8271c; }
+.chart .goal { stroke: #a08c68; stroke-width: 2; }
+.chart p { display: flex; justify-content: space-between; font-size: 0.8125rem; }
+'''
+js = '''
+const DAYS = 14, PEOPLE = 280, BASE = 0.1;
+// The seed is picked so that the early leader changes and the end is clear
+function simulate(effect) {
+  let seed = 2584, a = 0, b = 0;
+  const random = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let mix = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    mix = (mix + Math.imul(mix ^ (mix >>> 7), 61 | mix)) ^ mix;
+    return ((mix ^ (mix >>> 14)) >>> 0) / 4294967296;
+  };
+  return Array.from({ length: DAYS }, (_, day) => {
+    for (let person = 0; person < PEOPLE; person++) {
+      if (random() < BASE) a++;
+      if (random() < BASE * (1 + effect / 100)) b++;
+    }
+    const seen = (day + 1) * PEOPLE, mean = (a + b) / (2 * seen);
+    return { a: a / seen, b: b / seen, z: (b - a) / seen / Math.sqrt(2 * mean * (1 - mean) / seen) };
+  });
+}
+let results = simulate(20), day = 5;
+const [next, finish] = demo.querySelectorAll(".btn"), note = demo.querySelector(".note");
+const line = (side) => "M" + results.slice(0, day).map((point, index) => (index + 1) * 10 - 1 + " " + (59 - Math.min(1, Math.max(0, (point[side] - 0.05) / 0.12)) * 58).toFixed(1)).join("L") + (day === 1 ? "h1" : "");
+const percent = (value) => (value * 100).toFixed(1);
+function draw() {
+  const { a, b, z } = results[day - 1];
+  demo.querySelector(".la").setAttribute("d", line("a"));
+  demo.querySelector(".lb").setAttribute("d", line("b"));
+  for (const [name, value] of [["a", a], ["b", b]]) kit.say(demo.querySelector("." + name + " strong"), percent(value).replace(".", ",") + "%", percent(value) + "%");
+  kit.say(demo.querySelector(".day"), "день " + day + " из 14", "day " + day + " of 14");
+  const leader = a > b ? "A" : "B", over = day === DAYS;
+  kit.say(next, ...(over ? ["Сначала", "Restart"] : ["+1 день", "+1 day"]));
+  if (!over) kit.say(note, "Впереди " + leader + ", но решать рано", leader + " is ahead, but it is too early to decide");
+  else if (Math.abs(z) >= 1.96) kit.say(note, "Победила " + leader + ": порог 95% пройден", leader + " wins: past the 95% threshold");
+  else kit.say(note, "Ясной разницы нет: это может быть случай", "No clear difference: it may be chance");
+}
+next.addEventListener("click", () => { day = day === DAYS ? 1 : day + 1; draw(); });
+finish.addEventListener("click", () => { day = DAYS; draw(); });
+return (knobs) => { results = simulate(knobs.effect); draw(); };
+'''

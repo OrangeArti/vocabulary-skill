@@ -1,0 +1,179 @@
+term = "Anti-design"
+level = "advanced"
+kind = "trend"
+aliases = ["ugly on purpose", "deliberately bad design", "chaos design"]
+sources = [
+  "https://www.nngroup.com/articles/brutalism-antidesign/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+]
+
+[what]
+ru = "Правила ломают нарочно: кричащие цвета, нет главного, странный курсор. Цепляет и запоминается, но пользоваться трудно."
+en = "Rules broken on purpose: clashing colors, nothing leads, a strange cursor. It grabs attention but is hard to use."
+
+[search]
+ru = ["специально некрасивый сайт", "дизайн против правил", "хаос на странице", "странный курсор и кричащие цвета", "кислотный безумный сайт"]
+en = ["ugly website on purpose", "chaotic page design", "breaking design rules", "weird cursor site"]
+
+[[parts]]
+name = "color clash"
+side = "above"
+ru = "Кричащие пары цветов, каждая надпись на своей плашке."
+en = "Screaming color pairs, with every line on its own patch."
+
+[[parts]]
+name = "no hierarchy"
+side = "above"
+ru = "Всё одинаково громкое. Глаз не знает, с чего начать."
+en = "Everything is equally loud. The eye has no idea where to start."
+
+[[parts]]
+name = "noise pattern"
+side = "above"
+ru = "Узор, который спорит с текстом, а не помогает ему."
+en = "A pattern that fights the text instead of helping it."
+
+[[parts]]
+name = "weird cursor"
+side = "below"
+ru = "Огромный курсор закрывает то, на что показывает."
+en = "A giant cursor that covers whatever it points at."
+pro = { ru = "Место нажатия должно остаться точным, а с клавиатуры всё работать как обычно.", en = "Keep the hit point exact and everything working as usual from the keyboard." }
+
+[[options]]
+name = "one broken rule"
+ru = "Сломать что-то одно: цвет, порядок или курсор. Шутка читается, страница работает."
+en = "Break just one thing: color, order or cursor. The joke lands and the page still works."
+
+[[options]]
+name = "full chaos"
+ru = "Сломано всё. Годится афише на один вечер, но не магазину."
+en = "Everything is broken. Fine for a one-night poster, not for a store."
+
+[[options]]
+name = "never break"
+ru = "Меню, формы, оплату, контраст текста и работу с клавиатуры."
+en = "Menus, forms, payment, text contrast and keyboard use."
+
+[[options]]
+name = "best for"
+ru = "Портфолио художника, клуб, фестиваль, розыгрыш: там, где поймут иронию."
+en = "An artist's portfolio, a club, a festival, a prank: places where the irony is understood."
+
+[[knobs]]
+id = "chaos"
+ru = "Хаос"
+en = "Chaos"
+unit = "%"
+value = 85
+min = 0
+max = 100
+step = 5
+
+[tip]
+ru = "Ломайте вид, но не меню, формы и контраст. Проверка: незнакомый человек сам находит дату и место."
+en = "Break the look, never the menu, forms or contrast. The test: a stranger finds the date and place unaided."
+
+[[practice]]
+ru = "Убедитесь, что публика поймёт шутку: дизайнеры, художники, музыканты."
+en = "Make sure the audience will get the joke: designers, artists, musicians."
+
+[[practice]]
+ru = "Сверстайте сначала обычную, понятную страницу."
+en = "Build an ordinary, clear page first."
+
+[[practice]]
+ru = "Ломайте по одному правилу и после каждого смотрите, находят ли люди главное."
+en = "Break one rule at a time and check after each whether people still find the main thing."
+
+[[practice]]
+ru = "Оставьте выход: кнопку «Показать нормально» или простую версию страницы."
+en = "Leave a way out: a “Show it normally” button or a plain version of the page."
+
+[prompt]
+ru = "Сделай афишу шумового концерта в стиле anti-design, уровень хаоса {chaos}%: плашки кричащих цветов под разными углами, шрифты вразнобой, узор в фоне, огромный курсор. Каждая надпись с контрастом от 4.5:1, порядок в HTML обычный, всё работает с клавиатуры. Добавь кнопку «Показать нормально». Без мигания, при prefers-reduced-motion без движения."
+en = "Make a noise concert poster in an anti-design style, chaos level {chaos}%: patches of screaming color at odd angles, mismatched typefaces, a pattern in the background, a giant cursor. Every line has at least 4.5:1 contrast, the HTML order is normal, everything works from the keyboard. Add a “Show it normally” button. No flashing, and no motion under prefers-reduced-motion."
+
+[image]
+ru = "Афиша концерта, нарочно нескладная: плашки кислотно-жёлтого, синего, розового и зелёного под разными углами, пять несочетаемых шрифтов одного размера, растянутые буквы, волны чёрно-белого узора в фоне, грубо вырезанная рука с пальцем поверх текста, плоская цифровая печать, композиция без центра."
+en = "A concert poster that is awkward on purpose: patches of acid yellow, blue, pink and green at odd angles, five mismatched typefaces at one size, stretched letters, waves of a black and white pattern behind, a crudely cut-out pointing hand over the text, flat digital print, a composition with no center."
+
+[[confused]]
+name = "brutalism"
+ru = "Голая разметка без украшений, но порядок на месте. Anti-design ломает сам порядок."
+en = "Bare markup with no decoration, but the order is intact. Anti-design breaks the order itself."
+
+[[confused]]
+name = "maximalism"
+ru = "Много всего, но красиво и продумано: главное видно сразу."
+en = "Plenty of everything, but composed: the main thing is clear at once."
+
+[[confused]]
+name = "acid graphics"
+ru = "Рейверская графика с хромом и искажёнными буквами. У неё свой вкус, а не отказ от него."
+en = "Rave graphics with chrome and warped letters. It has a taste of its own rather than refusing one."
+
+[demo]
+plate = "plain"
+html = '''
+<div class="poster">
+  <i class="waves" data-is="noise pattern"></i>
+  <button type="button" class="t1"><span data-is="color clash">[[ШУМ-13|NOISE 13]]</span></button>
+  <button type="button" class="t2" value="date"><span>[[13 ноября|13 Nov]]</span></button>
+  <button type="button" class="t3"><span>[[Депо № 11|Depot 11]]</span></button>
+  <button type="button" class="t4"><span data-is="no hierarchy">[[вход с 18|over 18s]]</span></button>
+  <button type="button" class="t5"><span>[[билет 1311|ticket 13.11]]</span></button>
+  <svg class="hand" data-is="weird cursor" viewBox="0 0 60 70" aria-hidden="true"><path d="M8 3l7-1 14 26 5-6 7 3 5-2 6 6 5 14-3 21-26 5-14-16-10-12 5-5 9 5z"/></svg>
+</div>
+<div class="game"><button type="button" class="start">[[Найти дату|Find the date]]</button><span role="status">[[Сколько секунд?|How many seconds?]]</span></div>
+'''
+css = '''
+container-type: inline-size;
+.poster { position: relative; height: 206px; overflow: hidden; background: #fff; color: #000; font-family: "Helvetica Neue", Arial, sans-serif; }
+.waves { position: absolute; inset: 0; background: repeating-radial-gradient(ellipse at 20% 120%, #000 0 5px, #fff 5px 10px), #fff; opacity: calc(var(--c) * 0.9); }
+.poster button { position: absolute; left: calc((var(--x0) * (1 - var(--c)) + var(--x1) * var(--c)) * 1%); top: calc((var(--y0) * (1 - var(--c)) + var(--y1) * var(--c)) * 1%); min-height: 24px; padding: 0; border: 0; background: none; cursor: inherit; font-size: calc((var(--s0) * (1 - var(--c)) + var(--s1) * var(--c)) * var(--unit)); line-height: 1.05; white-space: nowrap; rotate: calc(var(--r) * var(--c) * 1deg); scale: 1 calc(1 + var(--tall) * var(--c)); }
+.poster { --unit: 0.0625rem; }
+.poster span { display: inline-block; padding: 2px 5px; }
+.t1 { --x0: 4; --y0: 5; --s0: 46; --x1: 37; --y1: 40; --s1: 25; --r: 9; --tall: 0.5; font-weight: 900; }
+.t2 { --x0: 4; --y0: 35; --s0: 26; --x1: 3; --y1: 74; --s1: 18; --r: -11; --tall: 0; font-weight: 700; }
+.t3 { --x0: 4; --y0: 54; --s0: 17; --x1: 5; --y1: 8; --s1: 27; --r: -5; --tall: 0.3; }
+.t4 { --x0: 4; --y0: 68; --s0: 14; --x1: 47; --y1: 14; --s1: 22; --r: 7; --tall: 0; }
+.t5 { --x0: 4; --y0: 82; --s0: 14; --x1: 4; --y1: 42; --s1: 17; --r: -78; --tall: 0; }
+.wild { cursor: none; }
+.wild .t1 { font-family: "Comic Sans MS", "Chalkboard SE", cursive; } .wild .t1 span { background: #ffee00; color: #0000ff; }
+.wild .t2 { font-family: "Times New Roman", serif; font-style: italic; } .wild .t2 span { background: #00ff66; color: #a3006a; }
+.wild .t3 { font-family: Impact, "Arial Black", sans-serif; } .wild .t3 span { background: #ff2bd6; color: #000; }
+.wild .t4 { font-family: "Courier New", monospace; font-weight: 700; } .wild .t4 span { background: #0019ff; color: #00ffe1; }
+.wild .t5 { font-family: Papyrus, Georgia, serif; font-weight: 700; } .wild .t5 span { background: #ff5a00; color: #000; }
+.hand { position: absolute; left: var(--hx, 40%); top: var(--hy, 64%); width: calc(14px + 58px * var(--c)); fill: #fff; stroke: #000; stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+.wild .hand { fill: #ffb48a; }
+.game { display: flex; align-items: center; gap: 22px; margin-top: 10px; font-weight: 600; line-height: 1.2; }
+.start { flex: none; min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; font-weight: 700; }
+@container (min-width: 460px) { .poster { height: 330px; --unit: 0.135rem; } }
+'''
+js = '''
+const poster = demo.querySelector(".poster"), status = demo.querySelector("[role=status]"), items = [...demo.querySelectorAll(".poster button")];
+let started = 0;
+demo.querySelector(".start").addEventListener("click", () => {
+  started = Date.now();
+  kit.say(status, "Время пошло", "The clock is running");
+  if (!kit.calm.matches && poster.classList.contains("wild")) items.forEach((item, index) => item.animate({ translate: ["0 0", (index % 2 ? 9 : -9) + "px 6px", "0 0"] }, { duration: 420 + index * 60, iterations: 4 }));
+});
+for (const item of items) item.addEventListener("click", () => {
+  if (item.value !== "date") return kit.say(status, "Это не дата", "Not the date");
+  const time = ((Date.now() - started) / 1000).toFixed(1);
+  if (started) kit.say(status, "Нашли за " + time.replace(".", ",") + " с", "Found in " + time + " s");
+  else kit.say(status, "Да, это дата", "Yes, that is it");
+  started = 0;
+});
+poster.addEventListener("pointermove", (event) => {
+  const box = poster.getBoundingClientRect();
+  poster.style.setProperty("--hx", event.clientX - box.left - 6 + "px");
+  poster.style.setProperty("--hy", event.clientY - box.top - 2 + "px");
+});
+poster.addEventListener("pointerleave", () => { poster.style.removeProperty("--hx"); poster.style.removeProperty("--hy"); });
+return (knobs) => {
+  poster.style.setProperty("--c", knobs.chaos / 100);
+  poster.classList.toggle("wild", knobs.chaos >= 30);
+};
+'''

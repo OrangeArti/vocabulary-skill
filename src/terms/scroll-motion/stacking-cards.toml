@@ -1,0 +1,175 @@
+term = "Stacking cards"
+level = "advanced"
+kind = "trend"
+aliases = ["stacked cards", "sticky cards"]
+sources = [
+  "https://scroll-driven-animations.style/demos/stacking-cards/css/",
+  "https://css-tricks.com/stacked-cards-with-sticky-positioning-and-a-dash-of-sass/",
+  "https://codyhouse.co/tutorials/how-stacking-cards",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position",
+]
+
+[what]
+ru = "При прокрутке карточки прилипают к верху и ложатся одна на другую, как стопка. От нижних остаётся виден край."
+en = "As you scroll, cards stick to the top and land on each other like a deck. An edge of each lower card stays visible."
+
+[search]
+ru = ["карточки складываются стопкой при прокрутке", "карточки наезжают друг на друга", "стопка карточек при скролле", "следующий блок накрывает предыдущий"]
+en = ["cards pile up while scrolling", "next card covers the previous one", "deck of cards on scroll"]
+
+[[parts]]
+name = "stuck card"
+side = "above"
+ru = "Карточка, которая доехала до верха и прилипла."
+en = "A card that has reached the top and stuck there."
+
+[[parts]]
+name = "next card"
+side = "below"
+ru = "Следующая. Едет вместе с прокруткой и накрывает прежнюю."
+en = "The next one. It moves with the scroll and covers the card before it."
+
+[[options]]
+name = "position: sticky"
+ru = "Основа эффекта: каждая карточка прилипает сама, скрипт не нужен."
+en = "The basis of the effect: each card sticks by itself, no script needed."
+
+[[options]]
+name = "offset"
+ru = "На сколько ниже прилипает каждая следующая. Благодаря ему видны края стопки."
+en = "How much lower each next card sticks. It keeps the edges of the deck visible."
+
+[[options]]
+name = "scale"
+ru = "Накрытая карточка чуть уменьшается и будто уходит вглубь."
+en = "A covered card shrinks slightly, as if it moved further away."
+
+[[options]]
+name = "static list"
+ru = "Запасной вид: обычный список карточек друг под другом."
+en = "The fallback: a plain list of cards one under another."
+
+[[knobs]]
+id = "offset"
+ru = "Видимый край"
+en = "Visible edge"
+unit = "px"
+value = 12
+min = 0
+max = 20
+
+[[knobs]]
+id = "scale"
+ru = "Уменьшение"
+en = "Shrink"
+unit = "%"
+value = 5
+min = 0
+max = 10
+
+[tip]
+ru = "Оставляйте от каждой накрытой карточки видимый край, часто 10–20 px. Без него стопка похожа на простую замену картинки."
+en = "Leave a visible edge of every covered card, often 10–20 px. Without it the deck looks like one picture replacing another."
+
+[[practice]]
+ru = "Возьмите 3–5 карточек с короткими мыслями. Длинный текст накроют раньше, чем его дочитают."
+en = "Take 3–5 cards with short ideas. Long text gets covered before people finish it."
+
+[[practice]]
+ru = "Дайте карточкам `position: sticky` и `top`, который растёт на один шаг у каждой следующей."
+en = "Give the cards `position: sticky` and a `top` that grows by one step for each next card."
+
+[[practice]]
+ru = "Проверьте, что карточка ниже экрана: у прилипшей высокой карточки низ не увидеть."
+en = "Check that each card is shorter than the screen: the bottom of a tall stuck card cannot be seen."
+
+[[practice]]
+ru = "Уменьшайте накрытую карточку через `scale` от верхнего края, вслед за прокруткой."
+en = "Shrink the covered card with `scale` from its top edge, following the scroll."
+
+[[practice]]
+ru = "При `prefers-reduced-motion` уберите уменьшение или покажите обычный список."
+en = "Under `prefers-reduced-motion` drop the shrinking or show a plain list."
+
+[prompt]
+ru = "Сделай блок stacking cards: карточки с position: sticky ложатся стопкой при прокрутке, каждая следующая прилипает на {offset} px ниже. Накрытая уменьшается на {scale}% через scale от верхнего края. Карточка ниже экрана. При prefers-reduced-motion без уменьшения."
+en = "Build a stacking cards section: cards with position: sticky pile up on scroll, each one sticking {offset} px lower. A covered card shrinks by {scale}% with scale from its top edge. Cards are shorter than the screen. No shrinking under prefers-reduced-motion."
+
+[[confused]]
+name = "pinned section"
+ru = "Замирает один блок, и меняется то, что внутри него. Здесь замирают сами карточки, одна за другой."
+en = "One block freezes and its inside changes. Here the cards themselves freeze, one after another."
+
+[[confused]]
+name = "carousel"
+ru = "Карточки листают вбок, они сменяют друг друга и не копятся."
+en = "Cards are swiped sideways and replace each other instead of piling up."
+
+[demo]
+html = '''
+<div class="col">
+  <div class="scroller" tabindex="0" role="region" aria-labelledby="stacking-cards-name">
+    <p class="hidden" id="stacking-cards-name">[[Как это работает|How it works]]</p>
+    <div class="slot" data-is="stuck card"><div class="item one"><b>[[1. Выберите|1. Choose]]</b><span class="line"></span><span class="line short"></span></div></div>
+    <div class="slot" data-is="next card"><div class="item two"><b>[[2. Оплатите|2. Pay]]</b><span class="line"></span><span class="line short"></span></div></div>
+    <div class="slot"><div class="item three"><b>[[3. Получите|3. Receive]]</b><span class="line"></span><span class="line short"></span></div></div>
+    <div class="slot"><div class="item four"><b>[[4. Оцените|4. Rate]]</b><span class="line"></span><span class="line short"></span></div></div>
+  </div>
+  <div class="row"><button type="button" class="btn">[[Дальше|Next]]</button></div>
+</div>
+'''
+css = '''
+.scroller { position: relative; width: 100%; max-width: 360px; height: 208px; margin: 0 auto; padding: 0 12px; border-radius: 12px; overflow: hidden auto; background: #fff; }
+.slot { position: sticky; height: 76px; }
+.slot + .slot { margin-top: 16px; }
+.item { display: grid; align-content: start; gap: 8px; height: 100%; padding: 12px 16px; border-radius: 12px; color: #fff; font-size: 1.125rem; transform-origin: 50% 0; box-shadow: 0 0 0 2px #fff; }
+.line { background: rgb(255 255 255 / 0.5); }
+.short { width: 60%; }
+.one { background: var(--movement); }
+.two { background: var(--backend); }
+.three { background: var(--logic); }
+.four { background: var(--visual); }
+.row { width: 100%; max-width: 360px; margin: 0 auto; }
+'''
+js = '''
+const scroller = demo.querySelector(".scroller");
+const slots = [...demo.querySelectorAll(".slot")];
+const next = demo.querySelector("button");
+const gap = 16, high = 76, first = 12;
+let set = { offset: 0, scale: 0 };
+// Прокрутка, при которой карточка с этим номером ложится на стопку
+const landing = (index) => index * (high + gap - set.offset);
+const shrink = () => {
+  slots.forEach((slot, index) => {
+    const from = landing(index), to = landing(index + 1);
+    const covered = index === slots.length - 1 || kit.calm.matches ? 0 : Math.min(1, Math.max(0, (scroller.scrollTop - from) / (to - from)));
+    slot.firstElementChild.style.transform = "scale(" + (1 - covered * set.scale / 100) + ")";
+  });
+};
+const go = (top) => scroller.scrollTo({ top, behavior: kit.calm.matches ? "instant" : "smooth" });
+// Метки переходят к карточкам, которые сейчас лежат сверху и едут следом
+const mark = () => {
+  const top = Math.min(slots.length - 2, Math.max(0, slots.findLastIndex((slot, index) => landing(index) <= scroller.scrollTop + 4)));
+  if (slots[top].dataset.is === "stuck card") return;
+  for (const slot of slots) delete slot.dataset.is;
+  slots[top].dataset.is = "stuck card";
+  slots[top + 1].dataset.is = "next card";
+};
+scroller.addEventListener("scroll", () => {
+  shrink();
+  mark();
+});
+next.addEventListener("click", () => {
+  const index = slots.findIndex((slot, number) => landing(number) > scroller.scrollTop + 4);
+  go(index < 0 ? 0 : landing(index));
+});
+return (knobs) => {
+  set = knobs;
+  slots.forEach((slot, index) => { slot.style.top = index * knobs.offset + "px"; });
+  scroller.style.paddingTop = first + "px";
+  // Прокрутка кончается ровно тогда, когда легла последняя карточка
+  const last = slots.length - 1;
+  scroller.style.paddingBottom = Math.max(0, 208 - first - last * knobs.offset - high) + "px";
+  shrink();
+};
+'''

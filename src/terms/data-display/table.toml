@@ -5,6 +5,7 @@ aliases = ["data table"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
   "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+  "https://www.nngroup.com/articles/data-tables/",
 ]
 
 [what]
@@ -74,6 +75,10 @@ unit = "px"
 value = 40
 min = 28
 max = 56
+
+[tip]
+ru = "Подсвечивайте строку под курсором, а в широкой таблице закрепляйте и шапку, и первый столбец: взгляд не теряет место."
+en = "Highlight the row under the pointer, and in a wide table freeze both the header and the first column so eyes keep their place."
 
 [prompt]
 ru = "Сделай table с сортировкой по щелчку на header row, у активного столбца стрелка и aria-sort. Строки {height} px, числа выровнены вправо, шапка sticky. На телефоне таблица прокручивается вбок."

@@ -5,6 +5,7 @@ aliases = ["selection", "selected state"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected",
   "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -71,6 +72,10 @@ unit = "px"
 value = 4
 min = 2
 max = 8
+
+[tip]
+ru = "Не делайте выбранный пункт жирнее: соседи сдвинутся. Меняйте фон, рамку и добавляйте галочку."
+en = "Do not make the selected item bolder: its neighbors shift. Change the background or border and add a check mark."
 
 [prompt]
 ru = "Сделай выбор фото в сетке, режим {mode}. У выбранного рамка {border} px цвета акцента и галочка в углу. Снизу счётчик и действия с выбранными. Выбор работает с клавиатуры и не сбивается при прокрутке."

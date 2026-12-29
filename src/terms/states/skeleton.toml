@@ -5,6 +5,7 @@ aliases = ["skeleton screen", "skeleton loader"]
 sources = [
   "https://www.nngroup.com/articles/skeleton-screens/",
   "https://mui.com/material-ui/react-skeleton/",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -26,6 +27,7 @@ name = "text line"
 side = "below"
 ru = "Полоска на месте строки текста. Последнюю часто делают короче."
 en = "A bar in place of a line of text. The last one is often shorter."
+pro = { ru = "Повторяйте настоящую раскладку: пустая рамка из шапки и подвала ничего не говорит о том, что появится.", en = "Mirror the real layout: a bare frame of header and footer says nothing about what is coming." }
 
 [[parts]]
 name = "shimmer"
@@ -67,6 +69,10 @@ value = 1200
 min = 400
 max = 3000
 step = 100
+
+[tip]
+ru = "Ждите 150–300 ms перед показом, а показав, держите не меньше 300–500 ms: быстрые ответы не будут мигать."
+en = "Wait 150–300 ms before showing it and then keep it for at least 300–500 ms, so fast responses do not flicker."
 
 [prompt]
 ru = "Пока список грузится, показывай skeleton: круг на месте avatar и две text lines, вторая короче. Размеры как у готовой строки, чтобы ничего не прыгало. Shimmer пробегает за {time} ms, при prefers-reduced-motion его нет."

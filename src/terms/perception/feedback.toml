@@ -5,6 +5,8 @@ aliases = ["system feedback", "visibility of system status"]
 sources = [
   "https://www.nngroup.com/articles/visibility-system-status/",
   "https://www.nngroup.com/articles/response-times-3-important-limits/",
+  "https://vercel.com/design/guidelines",
+  "https://www.nngroup.com/articles/progress-indicators/",
 ]
 
 [what]
@@ -26,6 +28,7 @@ name = "progress"
 side = "above"
 ru = "Показывает, что работа идёт и сколько осталось."
 en = "Shows that work is going on and how much is left."
+pro = { ru = "Зацикленный спиннер меньше секунды только отвлекает.", en = "A looping spinner that lasts under a second only distracts." }
 
 [[parts]]
 name = "result"
@@ -67,6 +70,30 @@ value = 3000
 min = 100
 max = 8000
 step = 100
+
+[tip]
+ru = "Спиннер не показывайте сразу: выждите 150–300 ms, а показав, держите хотя бы 300–500 ms, чтобы не мигал."
+en = "Don’t show a spinner at once: wait 150–300 ms, and once shown keep it at least 300–500 ms so it doesn’t flicker."
+
+[[practice]]
+ru = "Измените вид кнопки в момент нажатия."
+en = "Change the button the moment it is pressed."
+
+[[practice]]
+ru = "Заблокируйте повторную отправку, пока идёт запрос."
+en = "Block a second submit while the request runs."
+
+[[practice]]
+ru = "Покажите крутящийся индикатор, если ждать 2–9 секунд."
+en = "Show a looping indicator for waits of 2–9 seconds."
+
+[[practice]]
+ru = "Замените его на проценты и отмену, если ждать дольше 10 секунд."
+en = "Switch to percent done and a cancel button beyond 10 seconds."
+
+[[practice]]
+ru = "Напишите результат рядом с местом действия."
+en = "State the result next to where the action happened."
 
 [prompt]
 ru = "Сохранение занимает около {delay} ms. Сразу после нажатия покажи pressed state и заблокируй повтор. Пока ждём, показывай прогресс, в конце напиши результат. При ошибке скажи, что делать."

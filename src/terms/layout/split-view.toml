@@ -2,7 +2,10 @@ term = "Split view"
 level = "base"
 kind = "standard"
 aliases = ["split pane", "resizable panels"]
-sources = ["https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"]
+sources = [
+  "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/",
+  "https://vercel.com/design/guidelines",
+]
 
 [what]
 ru = "Две области рядом, а между ними граница, которую можно тянуть. Как список файлов и код в редакторе."
@@ -23,6 +26,7 @@ name = "splitter"
 side = "above"
 ru = "Граница, которую тянут. Меняет размер обеих областей сразу. В W3C её зовут window splitter."
 en = "The border you drag. It resizes both areas at once. W3C calls it a window splitter."
+pro = { ru = "Пока границу тянут, отключают выделение текста, чтобы оно не тянулось следом за курсором.", en = "While dragging, turn off text selection so it does not trail behind the pointer." }
 
 [[parts]]
 name = "handle"
@@ -63,6 +67,10 @@ unit = "%"
 value = 20
 min = 20
 max = 40
+
+[tip]
+ru = "Линия может быть в 1 px, но хватать её должно быть легко: область захвата делают не уже 24 px."
+en = "The line can be 1 px, but it must be easy to grab: make the drag area at least 24 px wide."
 
 [prompt]
 ru = "Сделай split view: две области и splitter между ними, который можно тянуть мышью, пальцем и стрелками. Минимальный размер каждой области {min}%. Запоминай положение."

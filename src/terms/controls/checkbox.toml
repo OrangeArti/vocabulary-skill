@@ -5,6 +5,7 @@ aliases = ["tick box"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox",
   "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/",
+  "https://design-system.service.gov.uk/components/checkboxes/",
 ]
 
 [what]
@@ -68,6 +69,10 @@ unit = "px"
 value = 8
 min = 4
 max = 24
+
+[tip]
+ru = "Не ставьте галочку за человека: так он может не заметить вопрос и отправить не тот ответ."
+en = "Do not tick the box for people: they may miss the question and send the wrong answer."
 
 [prompt]
 ru = "Сделай список checkbox: квадратик {size} px, gap до label {gap} px, нажимается вся строка. Сверху checkbox «Выбрать все»: если отмечена только часть, показывай indeterminate."

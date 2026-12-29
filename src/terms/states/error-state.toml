@@ -3,6 +3,7 @@ level = "base"
 kind = "standard"
 sources = [
   "https://www.nngroup.com/articles/error-message-guidelines/",
+  "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
 ]
 
 [what]
@@ -59,6 +60,10 @@ en = "Support needs it. Show it small or behind a button."
 name = "keep input"
 ru = "Всё, что человек ввёл, остаётся на месте."
 en = "Everything the person typed stays in place."
+
+[tip]
+ru = "Не ругайте, пока человек ещё печатает: ошибку поля показывайте, когда он его закончил и перешёл дальше."
+en = "Do not scold while the person is still typing: show a field error once they finish the field and move on."
 
 [prompt]
 ru = "Сделай error state для блока заказов: icon, message «Заказы не загрузились», next step «Проверьте интернет» и retry. Остальная страница работает. Код ошибки пиши в журнал, а человеку не показывай."

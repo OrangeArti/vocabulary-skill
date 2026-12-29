@@ -5,6 +5,7 @@ aliases = ["grain", "film grain", "noise overlay"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
   "https://css-tricks.com/grainy-gradients/",
+  "https://interfaces.rauno.me/",
 ]
 
 [what]
@@ -64,6 +65,10 @@ min = 0.1
 max = 1.5
 step = 0.1
 
+[tip]
+ru = "Кладите зерно неподвижным слоем с `pointer-events: none`, чтобы оно не перехватывало нажатия."
+en = "Keep the grain on a static layer with `pointer-events: none`, so it never catches clicks."
+
 [prompt]
 ru = "Добавь на фон hero noise texture: слой SVG feTurbulence, baseFrequency {grain}, непрозрачность {strength}%, blend mode overlay. Слой не ловит нажатия и лежит под текстом. Проверь, что прокрутка не тормозит."
 en = "Add a noise texture to the hero background: an SVG feTurbulence layer, baseFrequency {grain}, {strength}% opacity, overlay blend mode. The layer must not catch clicks and sits under the text. Check that scrolling stays smooth."
@@ -77,6 +82,11 @@ en = "A pattern repeats and you can see it: stripes, checks. Grain is random."
 name = "blur"
 ru = "Наоборот, сглаживает. Их часто ставят вместе: размытый фон и зерно сверху."
 en = "The opposite: it smooths things out. They often go together: a blurred background with grain on top."
+
+[[confused]]
+name = "halftone"
+ru = "Точки разного размера сами рисуют картинку. Зерно лишь лежит поверх неё."
+en = "Dots of different sizes draw the picture itself. Grain only lies on top of it."
 
 [demo]
 html = '''

@@ -65,6 +65,10 @@ min = 400
 max = 900
 step = 20
 
+[tip]
+ru = "Сравнивайте темы на настоящих экранах, в том числе на обычном, не retina: там разница в толщине виднее всего."
+en = "Compare the themes on real screens, including a non-retina one: that is where the difference in weight shows most."
+
 [prompt]
 ru = "В тёмной теме текст кажется жирнее. Поставь там font-weight {dark} вместо {light} через переменную CSS и сравни обе темы рядом: толщина должна казаться одинаковой."
 en = "Text looks bolder in dark mode. Set font-weight {dark} there instead of {light} through a CSS variable and compare both themes side by side: the thickness should look the same."

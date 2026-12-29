@@ -1,0 +1,151 @@
+term = "Pill shape"
+level = "base"
+kind = "heuristic"
+aliases = ["pill button", "capsule", "stadium shape"]
+sources = [
+  "https://cloudfour.com/thinks/jagged-little-pill-issues-with-rounded-buttons/",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius",
+]
+
+[what]
+ru = "Форма таблетки: на концах ровные полукруги, потому что радиус не меньше половины высоты. Выглядит мягко и просит нажать."
+en = "The shape of a pill: the ends are perfect half circles because the radius is at least half the height. Looks soft and tappable."
+
+[search]
+ru = ["кнопка с круглыми краями", "кнопка как таблетка", "овальная кнопка", "полностью скруглённая кнопка"]
+en = ["fully rounded button", "button with round ends", "oval button"]
+
+[[parts]]
+name = "lost corner"
+side = "above"
+ru = "Срезанный угол. Он уже не кнопка: нажатие сюда не сработает."
+en = "The cut corner. It is no longer the button: a tap here does nothing."
+pro = { ru = "На длинной кнопке потеря мала, у круглой больше 20% площади. Добавьте ей размер.", en = "On a long button the loss is small, a round one loses over 20% of its area. Make that one bigger." }
+
+[[parts]]
+name = "round end"
+side = "above"
+ru = "Полукруг. Его радиус равен половине высоты."
+en = "A half circle. Its radius equals half the height."
+
+
+[[options]]
+name = "999px"
+ru = "Значение с запасом: браузер сам уменьшит его до половины высоты."
+en = "A value with room to spare: the browser cuts it down to half the height."
+
+[[options]]
+name = "50%"
+ru = "Ошибка: на широкой кнопке выйдет эллипс, а не таблетка."
+en = "A mistake: on a wide button it gives an ellipse, not a pill."
+
+[[options]]
+name = "icon only"
+ru = "Уберите надпись, и таблетка станет кругом. Поэтому кнопка легко сворачивается."
+en = "Drop the label and the pill becomes a circle. That is why such a button collapses easily."
+
+[[options]]
+name = "side padding"
+ru = "Больше, чем у прямоугольной: полукруг съедает место у краёв надписи."
+en = "Larger than on a rectangle: the half circle eats space next to the label."
+
+[[knobs]]
+id = "radius"
+ru = "Радиус"
+en = "Radius"
+unit = "px"
+value = 40
+min = 0
+max = 40
+[[knobs]]
+id = "height"
+ru = "Высота"
+en = "Height"
+unit = "px"
+value = 56
+min = 36
+max = 72
+step = 2
+
+[tip]
+ru = "Пишите радиус 999px, а не 50%, и держите надпись в одну строку. С двумя строками таблетка превращается в пузырь."
+en = "Set the radius to 999px, not 50%, and keep the label on one line. With two lines the pill turns into a bubble."
+
+[[practice]]
+ru = "Задайте кнопке высоту и `border-radius: 999px`."
+en = "Give the button a height and `border-radius: 999px`."
+
+[[practice]]
+ru = "Увеличьте отступы по бокам, пока надпись не отойдёт от полукругов."
+en = "Widen the side padding until the label clears the half circles."
+
+[[practice]]
+ru = "Запретите перенос через `white-space: nowrap` и проверьте самый длинный перевод."
+en = "Forbid wrapping with `white-space: nowrap` and test the longest translation."
+
+[[practice]]
+ru = "Выберите, что будет таблеткой: кнопки или метки. Если круглое всё, непонятно, что нажимается."
+en = "Choose what gets the pill: buttons or labels. If everything is round, it is unclear what can be clicked."
+
+[prompt]
+ru = "Сделай кнопку «Еду на нём» формой pill shape: высота {height} px, радиус {radius} px. Если это меньше половины высоты, поставь 999px: концы должны быть полукругом. Надпись в одну строку. При прокрутке кнопка сворачивается в круг со значком и подписью для скринридера."
+en = "Make the Take this bus button a pill shape: {height} px high, {radius} px radius. If that is less than half the height, use 999px: the ends must be half circles. Label on one line. On scroll the button collapses into a circle with an icon and a label for screen readers."
+
+[[confused]]
+name = "corner radius"
+ru = "Это само свойство. Таблетка — случай, когда радиус дошёл до половины высоты."
+en = "That is the property itself. A pill is the case where the radius reaches half the height."
+
+[[confused]]
+name = "squircle"
+ru = "Углы там сглажены, но стороны остаются прямыми, полукруга нет."
+en = "There the corners are smoothed but the sides stay straight, with no half circle."
+
+[[confused]]
+name = "chip"
+ru = "Маленький элемент для фильтра или метки. Он часто в форме таблетки, но таблеткой бывает и кнопка."
+en = "A small element for a filter or a label. It is often pill-shaped, but a button can be a pill too."
+
+[demo]
+html = '''
+<div class="stop">
+  <div class="box"><button type="button" class="ride"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2v2h-3v-2H8v2H5v-2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v6h14V6zm1 8v3h3v-3zm9 0v3h3v-3z"/></svg><span class="word">[[Еду на нём|Take this bus]]</span></button><i class="lost" data-is="lost corner"></i><i class="end" data-is="round end"></i></div>
+  <div class="info"><b class="route">N7</b><span><b>[[Через 4 минуты|In 4 minutes]]</b><span class="loss" role="status"></span></span></div>
+</div>
+'''
+css = '''
+.stop { display: grid; gap: 18px; justify-items: center; }
+.info { justify-self: stretch; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #101a33; color: #fff; font-size: 0.9375rem; line-height: 1.3; }
+.info span b, .loss { display: block; }
+.route { padding: 4px 8px; border-radius: 6px; background: #ffd23f; color: #101a33; font-size: 1.25rem; font-weight: 800; }
+.box { position: relative; background: repeating-linear-gradient(45deg, #fff 0 2px, transparent 2px 5px); outline: 1px dashed #fff; }
+.ride { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: var(--h); height: var(--h); padding: 0 24px; border: 0; border-radius: var(--r); background: #ffd23f; color: #101a33; font-size: 1.125rem; font-weight: 800; white-space: nowrap; }
+.ride:hover { background: #ffe07a; }
+.ride:active { background: #f0bd17; }
+.ride:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ride svg { flex: none; width: 24px; fill: currentColor; }
+.small .ride { width: var(--h); padding: 0; }
+.small .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.box i { position: absolute; pointer-events: none; }
+.lost { top: 0; right: 0; width: max(8px, var(--cut)); height: max(8px, var(--cut)); }
+.end { inset: 0 auto 0 0; width: max(12px, var(--cut)); }
+'''
+js = '''
+const box = demo.querySelector(".box"), ride = demo.querySelector(".ride"), loss = demo.querySelector(".loss");
+let radius = 0;
+function draw() {
+  const { offsetWidth: width, offsetHeight: height } = ride;
+  if (!width) return;
+  const cut = Math.min(radius, width / 2, height / 2), part = Math.round((4 - Math.PI) * cut * cut / (width * height) * 100);
+  box.style.setProperty("--cut", cut + "px");
+  kit.say(loss, "Срезано " + part + "%", part + "% cut off");
+}
+ride.addEventListener("click", () => { box.classList.toggle("small"); draw(); });
+new ResizeObserver(draw).observe(ride);
+return (knobs) => {
+  radius = knobs.radius;
+  box.style.setProperty("--r", radius + "px");
+  box.style.setProperty("--h", knobs.height + "px");
+  draw();
+};
+'''

@@ -6,6 +6,7 @@ sources = [
   "https://developer.apple.com/design/human-interface-guidelines/icons",
   "https://bjango.com/articles/opticaladjustments/",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box-trim",
+  "https://vercel.com/design/guidelines",
 ]
 
 [what]
@@ -56,6 +57,10 @@ unit = "px"
 value = 6
 min = 0
 max = 12
+
+[tip]
+ru = "Выровняйте по числам, посмотрите глазами и поправьте на 1 px там, где край кажется кривым."
+en = "Align by the numbers first, then look, and nudge by 1 px wherever an edge still seems off."
 
 [prompt]
 ru = "Крупный заголовок выглядит сдвинутым относительно текста под ним. Подвинь его влево на {shift} px, чтобы край буквы встал на линию текста. Проверь на разных первых буквах: запас у них разный."

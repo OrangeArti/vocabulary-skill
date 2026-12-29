@@ -1,7 +1,11 @@
 term = "Padding and margin"
 level = "base"
 kind = "standard"
-sources = ["https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"]
+sources = [
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+  "https://vercel.com/design/guidelines",
+  "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+]
 
 [what]
 ru = "Два отступа: padding внутри элемента, от рамки до содержимого, и margin снаружи, от рамки до соседей."
@@ -86,6 +90,10 @@ unit = "px"
 value = 4
 min = 1
 max = 8
+
+[tip]
+ru = "Значок может быть маленьким, а область нажатия нет: добавьте padding хотя бы до 24 px, на телефоне до 44 px."
+en = "The icon may be small but the hit area should not: pad it to at least 24 px, and 44 px on phones."
 
 [prompt]
 ru = "Сделай у элемента padding {padding} px, border {border} px и margin {margin} px. Поставь box-sizing: border-box, чтобы ширина не выросла."

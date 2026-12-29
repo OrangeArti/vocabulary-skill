@@ -5,6 +5,7 @@ sources = [
   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
   "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+  "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
 ]
 
 [what]
@@ -62,6 +63,10 @@ en = "Keep ready"
 value = 0
 min = 0
 max = 3
+
+[tip]
+ru = "Создавайте подключения и клиенты SDK вне функции-обработчика: тёплая копия использует их повторно и отвечает быстрее."
+en = "Create database connections and SDK clients outside the handler function: a warm instance reuses them and responds faster."
 
 [prompt]
 ru = "Сделай отправку писем serverless-функцией: один HTTP-запрос запускает одну функцию. Держи готовыми копий: {ready}. Ничего не храни в памяти между запросами, timeout поставь 10 секунд, подключения к базе открывай через общий connection pool."

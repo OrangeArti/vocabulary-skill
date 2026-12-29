@@ -1,0 +1,187 @@
+term = "Blueprint"
+level = "base"
+kind = "historical"
+aliases = ["blueprint style", "technical drawing style"]
+sources = [
+  "https://en.wikipedia.org/wiki/Blueprint",
+]
+
+[what]
+ru = "Чертёж белыми линиями на синем, как старые инженерные копии. Полутонов нет, предмет показан в видах и с размерами."
+en = "A drawing in white lines on blue, like old engineering copies. No halftones; the object is shown in views with dimensions."
+
+[search]
+ru = ["чертёж на синем фоне", "белые линии на синем", "рисунок как у инженера с размерами", "схема предмета в разрезе", "синий чертёж", "блюпринт"]
+en = ["white lines on blue drawing", "technical drawing with dimensions", "engineer style sketch"]
+
+[[parts]]
+name = "dimension line"
+side = "above"
+ru = "Размерная линия со стрелками и числом. Показывает, что именно измерено."
+en = "A line with arrows and a number. It shows exactly what is measured."
+pro = { ru = "Ставьте настоящие размеры или никаких: выдуманные цифры замечают сразу.", en = "Use true dimensions or none: people spot invented numbers at once." }
+
+[[parts]]
+name = "hatching"
+side = "above"
+ru = "Штриховка. Отмечает разрезанный материал, потому что серого тона в такой печати нет."
+en = "Hatching. It marks cut material, because this print has no gray."
+
+[[parts]]
+name = "title block"
+side = "below"
+ru = "Рамка с подписью: что это, в каких единицах, номер листа."
+en = "A framed label: what it is, in which units, the sheet number."
+
+[[options]]
+name = "blueprint"
+ru = "Белые линии на синем. Способ копирования появился в 1842 году."
+en = "White lines on blue. The copying process dates from 1842."
+
+[[options]]
+name = "whiteprint"
+ru = "Синие линии на белом. С начала 1940-х такие копии вытесняли синие."
+en = "Blue lines on white. From the early 1940s these copies pushed out the blue ones."
+
+[[options]]
+name = "views"
+ru = "Спереди, сбоку, в разрезе. Все виды в одном масштабе и на одной линии."
+en = "Front, side, section. All views share one scale and one baseline."
+
+[[options]]
+name = "best for"
+ru = "Товар, у которого важно устройство: мебель, инструмент, велосипед, упаковка."
+en = "A product whose construction matters: furniture, a tool, a bike, packaging."
+
+[[knobs]]
+id = "width"
+ru = "Ширина ящика"
+en = "Box width"
+unit = "mm"
+value = 150
+min = 100
+max = 200
+step = 5
+
+[[knobs]]
+id = "print"
+ru = "Печать"
+en = "Print"
+choices = ["blueprint", "whiteprint"]
+
+[tip]
+ru = "Чертите свой настоящий предмет: 2–3 вида и 3–5 верных размеров. Случайные круги и выдуманные цифры выдают декорацию."
+en = "Draw your real object: 2–3 views and 3–5 true dimensions. Random circles and invented numbers give the decoration away."
+
+[[practice]]
+ru = "Измерьте предмет и выберите 3–5 размеров, которые помогают его понять."
+en = "Measure the object and choose 3–5 dimensions that help people understand it."
+
+[[practice]]
+ru = "Поставьте вид спереди и вид сбоку на одну линию, в одном масштабе."
+en = "Put the front and side views on one baseline, at one scale."
+
+[[practice]]
+ru = "Чертите контур толстой линией, размеры и оси тонкой."
+en = "Draw the outline with a thick line, dimensions and axes with a thin one."
+
+[[practice]]
+ru = "Заштрихуйте места разреза вместо серой заливки."
+en = "Hatch the cut areas instead of filling them with gray."
+
+[[practice]]
+ru = "Добавьте рамку с названием и единицами."
+en = "Add a title block with the name and the units."
+
+[prompt]
+ru = "Сделай блок «Как устроен» в виде чертежа в SVG, печать {print}. Скворечник: вид спереди и разрез сбоку на одной линии, ширина {width} mm, размерные линии со стрелками, разрез заштрихован, в углу рамка с названием. Один цвет линий, без заливок и теней. Числа считай из тех же данных, что и рисунок."
+en = "Make a “How it is built” block as a technical drawing in SVG, {print} style. A birdhouse: front view and side section on one baseline, width {width} mm, dimension lines with arrows, hatched section, a title block in the corner. One line color, no fills or shadows. Compute the numbers from the same data as the drawing."
+
+[image]
+ru = "Лист старого чертежа-синьки: скворечник спереди, сбоку в разрезе и в разобранном виде. Только белые линии на неровном фоне цвета берлинской лазури, толстый контур, тонкие размерные линии со стрелками, штриховка вместо тени. Виды выровнены по сетке, рамка с названием в правом нижнем углу, следы сгибов."
+en = "A sheet of old blueprint: a birdhouse from the front, in side section and exploded. White lines only on uneven Prussian blue, thick outlines, thin dimension lines with arrows, hatching in place of shade. Views aligned on a grid, a title block in the lower right corner, fold marks."
+
+[[confused]]
+name = "line art"
+ru = "Рисунок линией без размеров. Чертёж можно измерить."
+en = "A line drawing with no dimensions. A blueprint can be measured."
+
+[[confused]]
+name = "blueprint grid"
+ru = "Стиль сайта с сеткой и тонкими линиями на фоне. Здесь чертят сам предмет."
+en = "A website style with a grid and thin lines behind the content. Here the object itself is drawn."
+
+[[confused]]
+name = "isometric"
+ru = "Показывает три стороны сразу. На чертеже виды плоские и стоят рядом."
+en = "Shows three sides at once. A blueprint puts flat views next to each other."
+
+[demo]
+html = '''
+<p class="hidden">[[Чертёж скворечника|Birdhouse drawing]]</p>
+<div class="sheet">
+  <svg viewBox="0 0 320 212" aria-hidden="true">
+    <filter id="blueprint-stain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.33"/></filter>
+    <rect class="stain" width="320" height="212" filter="url(#blueprint-stain)"/>
+    <path class="fold" d="M107 0v212M213 0v212M0 106h320"/>
+    <g class="draw"></g>
+  </svg>
+  <i class="size" data-is="dimension line"></i><i class="cut" data-is="hatching"></i><i class="name" data-is="title block"></i>
+  <button type="button">[[Снаружи|Outside]]</button>
+</div>
+'''
+css = '''
+--ground: #123f73;
+--trace: #fff;
+.sheet { position: relative; overflow: hidden; border-radius: 4px; background: var(--ground); color: var(--trace); }
+.sheet.white { --ground: #f4f1e8; --trace: #1f3f95; }
+svg { display: block; width: 100%; height: auto; }
+.stain { opacity: 0.35; }
+.white .stain { opacity: 0; }
+.fold { stroke: var(--trace); stroke-width: 1.5; opacity: 0.13; fill: none; }
+.draw { fill: none; stroke: var(--trace); stroke-width: 0.8; }
+.draw .bold { stroke-width: 2; stroke-linejoin: round; }
+.draw .axis { stroke-dasharray: 8 2 2 2; }
+.draw .dash { stroke-dasharray: 4 3; }
+.draw text { fill: var(--trace); stroke: none; font: 600 11.5px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; }
+i { position: absolute; }
+.size { left: 27%; top: 8%; width: 8%; height: 10%; }
+.cut { left: 62%; top: 24%; width: 20%; height: 8%; }
+.name { right: 3%; bottom: 4%; width: 45%; height: 18%; }
+button { position: absolute; left: 4.2%; bottom: 5%; min-height: 28px; padding: 0 10px; border: 1.5px solid var(--trace); border-radius: 0; background: var(--ground); color: var(--trace); font: 600 0.8125rem ui-monospace, Menlo, Consolas, monospace; }
+'''
+js = '''
+const sheet = demo.querySelector(".sheet"), draw = demo.querySelector(".draw"), button = demo.querySelector("button");
+let open = true, set = { width: 150, print: "blueprint" };
+const say = (ru, en) => '<tspan class="ru">' + ru + '</tspan><tspan class="en">' + en + "</tspan>";
+const path = (d, kind) => '<path class="' + (kind || "") + '" d="' + d + '"/>';
+const text = (x, y, value, more) => '<text x="' + x + '" y="' + y + '" ' + (more || "") + ">" + value + "</text>";
+const across = (x, X, y, value) => path("M" + x + " " + y + "H" + X + "M" + (x + 5) + " " + (y - 2.5) + "l-5 2.5 5 2.5M" + (X - 5) + " " + (y - 2.5) + "l5 2.5-5 2.5M" + x + " " + (y - 5) + "V" + (y + 17) + "M" + X + " " + (y - 5) + "V" + (y + 17)) + text((x + X) / 2, y - 5, value);
+const down = (x, y, Y, value) => path("M" + x + " " + y + "V" + Y + "M" + (x - 2.5) + " " + (y + 5) + "l2.5-5 2.5 5M" + (x - 2.5) + " " + (Y - 5) + "l2.5 5 2.5-5M" + (x - 5) + " " + y + "h17M" + (x - 5) + " " + Y + "h17") + text(x - 5, (y + Y) / 2, value, 'transform="rotate(-90 ' + (x - 5) + " " + (y + Y) / 2 + ')"');
+function hatch(points) {
+  const id = "blueprint-cut" + Math.round(points[0][0] * 10 + points[0][1]);
+  let lines = "";
+  for (let k = -120; k < 260; k += 4) lines += "M" + (150 + k) + " 30l130 130";
+  return '<clipPath id="' + id + '"><path d="M' + points.join("L") + 'Z"/></clipPath><path clip-path="url(#' + id + ')" d="' + lines + '"/>' + path("M" + points.join("L") + "Z", "bold");
+}
+function render() {
+  const k = 0.4, w = set.width * k, mid = 100, L = mid - w / 2, R = mid + w / 2, floor = 156, top = 60, back = 46, t = 6.5;
+  const a = 200, b = a + 60;
+  let out = path("M5 5H315V207H5Z") + path("M9 9H311V203H9Z", "bold");
+  out += path("M" + L + " " + top + "V" + floor + "H" + R + "V" + top, "bold") + path("M" + (L - 7) + " " + (top - 8) + "H" + (R + 7) + "V" + top + "H" + (L - 7) + "Z", "bold");
+  out += '<circle class="bold" cx="' + mid + '" cy="92" r="10.5"/>' + path("M" + mid + " 46V161M" + (mid - 17) + " 92h34", "axis") + path("M" + (mid - 1.5) + " 118h3v16h-3z", "bold");
+  out += across(L, R, 33, set.width) + down(38, top, floor, 240) + path("M" + (mid + 7.5) + " 99.5L" + (mid + 17) + " 112H" + (R + 30)) + text(R + 17, 109, "⌀50");
+  const slope = (x, up) => [x, back + (x - a) * 0.2 - up];
+  const roof = [slope(a - 5, 7), slope(b + 14, 7), slope(b + 14, 0), slope(a - 5, 0)];
+  if (open) {
+    out += hatch([slope(a, 0), slope(a + t, 0), [a + t, floor], [a, floor]]) + hatch([[a + t, floor - t], [b - t, floor - t], [b - t, floor], [a + t, floor]]);
+    out += hatch([slope(b - t, 0), slope(b, 0), [b, 81.5], [b - t, 81.5]]) + hatch([[b - t, 102.5], [b, 102.5], [b, floor], [b - t, floor]]) + hatch(roof);
+    out += path("M" + (a - 4) + " 92H" + (b + 16), "axis");
+  } else out += path("M" + slope(a, 0) + "V" + floor + "H" + b + "V" + slope(b, 0)[1], "bold") + path("M" + roof.join("L") + "Z", "bold") + path("M" + (b - t) + " 64V" + (floor - t) + "H" + (a + t) + "V54", "dash");
+  out += path("M" + b + " 122h14", "bold");
+  out += path("M168 169H311M168 169V203M168 186H311") + text(239.5, 181.5, say("СКВОРЕЧНИК", "BIRDHOUSE")) + text(239.5, 198.5, say("мм · лист 1", "mm · sheet 1"));
+  draw.innerHTML = out;
+}
+button.addEventListener("click", () => { open = !open; kit.say(button, ...(open ? ["Снаружи", "Outside"] : ["В разрезе", "Section"])); render(); });
+return (knobs) => { set = knobs; sheet.classList.toggle("white", set.print === "whiteprint"); render(); };
+'''

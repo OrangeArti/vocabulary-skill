@@ -5,6 +5,7 @@ sources = [
   "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
   "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
   "https://web.dev/learn/pwa/service-workers",
+  "https://web.dev/articles/service-worker-lifecycle",
 ]
 
 [what]
@@ -60,6 +61,30 @@ en = "Required. `http://localhost` is fine for development."
 name = "skipWaiting()"
 ru = "Новая версия включается сразу. Без этого она ждёт, пока закроют все открытые страницы сайта."
 en = "The new version takes over at once. Without it, it waits until all open pages of the site are closed."
+
+[tip]
+ru = "Не меняйте имя файла service worker от версии к версии (`sw-v2.js`): старые копии страницы продолжат регистрировать прежний."
+en = "Do not rename the service worker file per version (`sw-v2.js`): cached copies of the page keep registering the old one."
+
+[[practice]]
+ru = "Оставьте файлу один постоянный адрес, например `/sw.js`."
+en = "Keep one permanent address for the file, such as `/sw.js`."
+
+[[practice]]
+ru = "Дайте cache имя с номером версии."
+en = "Give the cache a versioned name."
+
+[[practice]]
+ru = "Удалите старые cache в событии `activate`."
+en = "Delete old caches in the `activate` event."
+
+[[practice]]
+ru = "Выпустите вторую версию и проверьте обновление на открытом сайте."
+en = "Ship a second version and check the update on an open site."
+
+[[practice]]
+ru = "Отключите сеть в DevTools и пройдите главные страницы."
+en = "Go offline in DevTools and walk through the main pages."
 
 [prompt]
 ru = "Добавь service worker: страницы — network first, картинки и шрифты — cache first. Без интернета показывай сохранённую страницу или понятный экран «Нет сети». После выхода новой версии удаляй старый cache и предлагай обновить страницу."

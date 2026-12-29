@@ -5,6 +5,8 @@ aliases = ["border line"]
 sources = [
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border",
   "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing",
+  "https://vercel.com/design/guidelines",
+  "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
 ]
 
 [what]
@@ -71,6 +73,10 @@ id = "style"
 ru = "Вид линии"
 en = "Line style"
 choices = ["solid", "dashed", "dotted", "double"]
+
+[tip]
+ru = "Чтобы край карточки был чётче, часто берут полупрозрачную рамку в 1 px вместе с мягкой тенью."
+en = "For a crisper card edge, people often pair a semi-transparent 1 px border with a soft shadow."
 
 [prompt]
 ru = "Добавь карточке border: {width} px, {style}, цвет из токена рамок. Поставь box-sizing: border-box, чтобы размер карточки не изменился. При наведении меняй только цвет рамки, не толщину."

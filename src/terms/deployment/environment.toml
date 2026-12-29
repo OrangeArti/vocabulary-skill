@@ -5,6 +5,7 @@ aliases = ["deployment environment", "dev, staging, production"]
 sources = [
   "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments",
   "https://12factor.net/dev-prod-parity",
+  "https://12factor.net/build-release-run",
 ]
 
 [what]
@@ -54,6 +55,10 @@ en = "Environments are kept alike: same database, same version. That means fewer
 name = "approval"
 ru = "Выпуск в production ждёт подтверждения человека."
 en = "A release to production waits for a person to approve it."
+
+[tip]
+ru = "Собирайте версию один раз и переносите ту же сборку из staging в production, меняя только настройки."
+en = "Build once and promote that same build from staging to production, changing only the settings."
 
 [prompt]
 ru = "Заведи три environments: development, staging и production. У каждой своя база и свои переменные окружения. В production выпускай только то, что проверено на staging и подтверждено мной. Данные клиентов в другие среды не копируй."
